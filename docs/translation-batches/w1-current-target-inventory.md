@@ -4,7 +4,7 @@ The [owner's decision](https://github.com/stop-cran/learning-japanese-ru/issues/
 fixes the completion target at EN `d63eadfadc0f2615c8266870c5c8a3d61ddf273f`: **11,051 runtime objects**.
 RU `38351f9e2eee9a40d70dfad32a8246efafc82d2b` still publishes B256's **5,799 objects**.
 This is a comparison of the two English revisions against the existing RU ledger, not acceptance against
-the new revision. Later English changes, including unreviewed B196, are outside it.
+the new revision. English commits after `d63eadf` are outside this fixed target.
 
 | Report status on the selected target | Objects | What the next owner can conclude |
 |---|---:|---|
