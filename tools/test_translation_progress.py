@@ -1,6 +1,7 @@
 """Contributor provenance regressions; fixture approvals are not real review evidence."""
 
 from copy import deepcopy
+from hashlib import sha256
 from pathlib import Path
 import subprocess
 import tempfile
@@ -150,7 +151,11 @@ class TranslationProgressTests(unittest.TestCase):
 
     def test_unknown_maps_path_escape_and_overwriting_receipts_fail_closed(self):
         for value in [{"newMedia": {}}, {"files": {"../private.md": "a" * 64}},
-                      {"images": {"words/日.md": "a" * 64}}]:
+                      {"images": {"words/日.md": "a" * 64}},
+                      {"reading": {"articles/test.md": "a" * 64}},
+                      {"files": {"reading/test.json": "a" * 64}},
+                      {"reading": {"reading/../test.json": "a" * 64}},
+                      {"reading": {"reading/test.json": "invalid"}}]:
             with self.subTest(value=value), self.assertRaises(ValueError):
                 runtime(value)
         with tempfile.TemporaryDirectory() as directory:
@@ -166,6 +171,15 @@ class TranslationProgressTests(unittest.TestCase):
         (root / "content-language.json").write_bytes(canonical({"baseLanguage": "ru", "targetLanguage": "ja"}))
         return root, canonical(build_manifest(root))
 
+    def init_source(self, root):
+        def git(*args):
+            return subprocess.check_output(["git", "-C", str(root), *args], stderr=subprocess.DEVNULL)
+        git("init")
+        git("config", "user.name", "Fixture")
+        git("config", "user.email", "fixture@example.invalid")
+        (root / ".gitattributes").write_text("* -text\n", encoding="utf-8")
+        return git
+
     def test_local_manifest_rejects_duplicate_and_escaped_duplicate_schema(self):
         with tempfile.TemporaryDirectory() as directory:
             root, manifest = self.duplicate_manifest_root(directory)
@@ -178,12 +192,7 @@ class TranslationProgressTests(unittest.TestCase):
     def test_frozen_git_manifest_rejects_duplicate_and_escaped_duplicate_schema(self):
         with tempfile.TemporaryDirectory() as directory:
             root, manifest = self.duplicate_manifest_root(directory)
-            def git(*args):
-                return subprocess.check_output(["git", "-C", str(root), *args], stderr=subprocess.DEVNULL)
-            git("init")
-            git("config", "user.name", "Fixture")
-            git("config", "user.email", "fixture@example.invalid")
-            (root / ".gitattributes").write_text("* -text\n", encoding="utf-8")
+            git = self.init_source(root)
             for key in ("schemaVersion", r"\u0073chemaVersion"):
                 with self.subTest(key=key):
                     (root / "manifest.json").write_bytes(('{"' + key + '":1,').encode() + manifest[1:])
@@ -196,16 +205,11 @@ class TranslationProgressTests(unittest.TestCase):
     def test_inventory_reads_git_blobs_not_dirty_worktree_or_normalized_assets(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            def git(*args):
-                return subprocess.check_output(["git", "-C", str(root), *args], stderr=subprocess.DEVNULL)
-            git("init")
-            git("config", "user.name", "Fixture")
-            git("config", "user.email", "fixture@example.invalid")
+            git = self.init_source(root)
             (root / "articles").mkdir()
             (root / "images").mkdir()
             (root / "articles" / "test.md").write_bytes("# 日\r\n".encode())
             (root / "images" / "test.webp").write_bytes(b"fixture\r\nbinary")
-            (root / ".gitattributes").write_text("* -text\n", encoding="utf-8")
             (root / ".github" / "instructions").mkdir(parents=True)
             guide = root / ".github" / "instructions" / "new.instructions.md"
             guide.write_text('---\napplyTo: "articles/**"\n---\nRule.\n', encoding="utf-8")
@@ -221,6 +225,56 @@ class TranslationProgressTests(unittest.TestCase):
             self.assertIn(".github/instructions/new.instructions.md", value["guidance"])
             with self.assertRaises(ValueError):
                 inventory(root, "HEAD")
+
+    def test_pinned_reading_is_a_pending_text_change_with_separate_guidance(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            git = self.init_source(root)
+            manifest = build_manifest(root)
+            (root / "manifest.json").write_bytes(canonical(manifest))
+            git("add", ".")
+            git("-c", "commit.gpgsign=false", "commit", "-m", "before reading")
+            revision = git("rev-parse", "HEAD").decode().strip()
+            before = inventory(root, revision)
+            reading = "reading/test.json"
+            guide = "docs/reading-n5.md"
+            lesson = '{"title":"月"}\n'.encode()
+            raw = lesson.replace(b"\n", b"\r\n")
+            (root / "reading").mkdir()
+            (root / reading).write_bytes(raw)
+            (root / "docs").mkdir()
+            (root / guide).write_bytes(b"Reading rules\n")
+            manifest["reading"] = {reading: sha256(lesson).hexdigest()}
+            (root / "manifest.json").write_bytes(canonical(manifest))
+            git("add", "reading", "docs", "manifest.json")
+            git("-c", "commit.gpgsign=false", "commit", "-m", "add reading")
+            updated = git("rev-parse", "HEAD").decode().strip()
+            (root / reading).write_bytes(b"dirty")
+            after = inventory(root, updated)
+            entry = after["files"][reading]
+            self.assertEqual("reading", entry["map"])
+            self.assertEqual(sha256(lesson).hexdigest(), entry["sha256"])
+            self.assertEqual(sha256(raw).hexdigest(), entry["rawSha256"])
+            self.assertEqual(git("rev-parse", f"{updated}:{reading}").decode().strip(), entry["gitBlob"])
+            self.assertEqual(sha256(b"Reading rules\n").hexdigest(), after["guidance"][guide]["sha256"])
+            audit = report(before, after, {"schemaVersion": 1, "targetCommit": revision, "records": []}, {})
+            self.assertEqual([{"path": reading, "change": "added"}], audit["sourceChanges"])
+            self.assertEqual({"pending": 1}, audit["statuses"])
+            self.assertIn(guide, audit["unreconciledGuidance"])
+            self.assertFalse(audit["checkpointReady"])
+
+            declared = canonical(manifest)
+            bad = {
+                "duplicate JSON field": declared.replace(b'"reading/test.json":', b'"reading/test.json":"x","reading/test.json":'),
+                "Manifest does not match frozen Git blob": declared.replace(entry["sha256"].encode(), b"0" * 64),
+            }
+            for error, data in bad.items():
+                with self.subTest(error=error):
+                    (root / "manifest.json").write_bytes(data)
+                    git("add", "manifest.json")
+                    git("-c", "commit.gpgsign=false", "commit", "-m", "invalid reading declaration")
+                    with self.assertRaisesRegex(ValueError, error):
+                        inventory(root, git("rev-parse", "HEAD").decode().strip())
 
 
 if __name__ == "__main__":

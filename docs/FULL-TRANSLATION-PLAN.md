@@ -1,5 +1,9 @@
 # Full Russian translation: execution after the two pilots
 
+**Completion target (2026-12-04):** [W1 inventory and recovery queue](translation-batches/w1-current-target-inventory.md)
+compares the fixed 11,051-object English target `d63eadfa` with public B256 and its historical ledger.
+The milestones below retain their original source bindings; W1 does not accept or publish learner content.
+
 ## Reviewed source milestone: batch256 thirty words (general word queue)
 
 Word batch 95 adds 30 Russian word articles from frozen EN `6af98cb7`. There are no additional dependency
