@@ -9417,6 +9417,15 @@ Checkpoint recomputes the current RU tree and manifest instead of trusting an ol
 It needs a nonempty explicit adopted scope, complete current review, reconciled guidance,
 the exact batch target and an explicit human authority record. It records exact source/RU
 hashes; it is not release approval. Renames are candidates, never automatic identity/review moves.
+
+Since W2 of [#7](https://github.com/stop-cran/learning-japanese-ru/issues/7) (2026-12-04, B257),
+the current `docs/translation-progress.json` is reported in the program frame: `--before`
+`docs\translation-batches\w1-en-6af98cb-inventory.json` and `--after`
+`docs\translation-batches\w1-en-d63eadf-inventory.json` (EN `d63eadf`). The ledger's
+`targetCommit` stays `6af98cb`; per-record `sourceCommit` says which EN revision each record binds.
+After B257 (manifest `128552be0a916cc1`, 5,824 files) this frame reports **4,819 reviewed-current /
+1,010 source-changed / 7 reviewed runtime-blocked / 1 draft-review-stale / 5,214 pending of 11,051**;
+see the [B257 reconciliation](translation-batches/257-words-batch-96-reconciliation-001.md).
 Changed English-only prose still expires review even when the invariant projection is unchanged.
 
 `translation-tracking.json` retains the 51 Pilot A and30 Pilot B runtime review records and
