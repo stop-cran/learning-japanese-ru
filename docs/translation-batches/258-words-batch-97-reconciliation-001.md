@@ -14,7 +14,7 @@ The [intake](258-words-batch-97-intake.json) records every payload's EN source, 
 
 ## Deviations from the draft
 
-- **No historical review.** The draft carries no review, CI or validation evidence. Acceptance rests only on the W3 independent review linked from the reviewed-source record.
+- **No historical review.** The draft carries no review, CI or validation evidence. Acceptance rests only on the W3 [independent review](258-words-batch-97-w3-independent-review-001.md) and its [recheck](258-words-batch-97-w3-independent-recheck-001.md), both listed in the [reviewed-source record](258-words-batch-97-reviewed-source.json).
 - **Example layout restored.** All 30 draft cards rendered example items with full-width brackets (`（…）—`), 60 items in total. Each final card restores the EN byte-identical ` (reading) — ` layout; prose readings keep full-width brackets.
 - **Draft-only links removed.** Three draft links have no EN counterpart and were removed for link parity: 外れる → 当たる, 日にち → 毎日, 日の入り → 日の出.
 - **Titles and exclusions revised.** 19 titles and three quiz-exclusion lists changed from the draft (listed in the intake's `authorControls.draftReconciliation`). Russian-only exclusions beyond the EN prefix are 政党+党 and 文芸+小説 (kept from the draft), 教わる+知る, 敷地+区域 and 新幹線+特急/急行 (new). Each is a direct pair on the new card only, not a transitive group.
@@ -74,8 +74,8 @@ Deferred (not counted as adopted): links to the absent kanji 斉, 整, 敷, 遣,
 
 ## Progress frame
 
-At candidate stage `docs/translation-progress.json` is unchanged and still reports B257 (content version `128552be0a916cc1`); no source progress is promoted. At acceptance it is regenerated from the committed W1 receipts `w1-en-6af98cb-inventory.json` (before) and `w1-en-d63eadf-inventory.json` (after) with the updated ledger. The ledger's `targetCommit` keeps its historical value.
+At candidate stage `docs/translation-progress.json` was unchanged and still reported B257 (content version `128552be0a916cc1`); no source progress was promoted. At acceptance it is regenerated from the committed W1 receipts `w1-en-6af98cb-inventory.json` (before) and `w1-en-d63eadf-inventory.json` (after) with the updated ledger. It reports content version `0063d93a9c399f49` and **4,851 reviewed-current / 1,008 source-changed / 7 draft-reviewed-runtime-blocked / 1 draft-review-stale / 5,184 pending of 11,051** entries, up from B257's 4,819 / 1,010 / 7 / 1 / 5,214: the 30 new cards leave pending, and 敷く and 言葉遣い leave source-changed. The ledger's `targetCommit` keeps its historical value.
 
 ## Authority
 
-This record grants no runtime, device, media, voice, release or ordinary-activation approval. Acceptance of the learner content depends on the W3 independent review linked from the reviewed-source record.
+This record grants no runtime, device, media, voice, release or ordinary-activation approval. Acceptance of the learner content rests on W3 independent review 001 and recheck 001 (all three facets CLEAN at `a8b14662`), recorded in the reviewed-source record.
