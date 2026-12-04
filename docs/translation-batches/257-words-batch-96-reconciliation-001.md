@@ -1,7 +1,7 @@
 # B257 (words batch 96) — W2 recovery and reconciliation to d63eadf
 
 Date: 2026-12-04. Wave W2 of program [#7](https://github.com/stop-cran/learning-japanese-ru/issues/7), ticket [#145](https://github.com/stop-cran/learning-japanese-ru/issues/145).
-It does not rewrite historical records; it adds a new, dated W2 execution on top of the preserved B257 records.
+It does not alter the preserved originals; three public copies carry the documented W2 local-path redaction (see Deviations). It adds a new, dated W2 execution on top of the preserved B257 records.
 
 ## What was recovered
 
@@ -14,6 +14,7 @@ It does not rewrite historical records; it adds a new, dated W2 execution on top
 
 - **Execution 003 is unavailable.** All four rechecks link to `257-words-batch-96-review-execution-003.json`. That file exists neither on the preserved branch nor at the session-artifact paths named in the [handoff](ru-handoff-20261125.md). It was not reconstructed. Its execution facts are unverified; the W2 independent review recorded with this batch supersedes it as the acceptance evidence.
 - **Local paths redacted.** `257-words-batch-96-review-consistency-001.md`, `-recheck-003.md` and `-recheck-004.md` quoted a reviewer workstation prefix. The public copies replace only that prefix with `<local-repos>\` and carry a first-line notice with the original Git blob and SHA-256. Quoted report-body hashes identify the original bodies, preserved on the branch.
+- **Bytecode in branch history.** The W2 recovery commit `ec8403d7` accidentally added two `tools/__pycache__/*.pyc` files whose embedded source paths name a local worktree; `00c198ef` removed them, and no runtime tree contains them. A merge commit keeps them in history, as with the batch-172 precedent (`b266fb9e`); rewriting would invalidate the review snapshots `ec8403d7`/`a41c5e30` cited below.
 
 ## Reconciliation to the fixed English target
 
