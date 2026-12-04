@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MAPS = {
     "files": {"kanji", "words", "articles", "strokes", "counters", "grammar"},
     "images": {"images"}, "scenes": {"scenes"}, "curriculum": {"curriculum"},
-    "listening": {"listening"}, "audio": {"audio"},
+    "listening": {"listening"}, "audio": {"audio"}, "reading": {"reading"},
     "listeningTasks": {"listening-tasks"}, "listeningTaskAudio": {"task-audio"},
     "listeningTaskImages": {"task-images"},
 }
@@ -22,7 +22,7 @@ BINARY = {"images", "audio", "listeningTaskAudio", "listeningTaskImages"}
 NORMATIVE = {
     "README.md", "REVIEW.md", "docs/content-format.md", "docs/jlpt-levels.md",
     "docs/confusable-words.md", "docs/grammar-authoring-sources.md",
-    "docs/listening-n5.md", "docs/listening-tasks.md", "docs/listening-n4.md",
+    "docs/listening-n5.md", "docs/listening-tasks.md", "docs/listening-n4.md", "docs/reading-n5.md",
     "docs/counter-n5.md", "docs/counter-n4.md", "docs/grammar-curriculum-sources.json",
 }
 PROSE = {"title", "translation", "en", "gloss", "meaning", "explanation",
