@@ -29,6 +29,11 @@
    },
    "words/問答.md": {
     "bytesEqualDraft": false,
+    "draftQuizExclusions": [
+     "会話",
+     "議論",
+     "論争"
+    ],
     "titleKept": true
    },
    "words/干す.md": {
@@ -128,6 +133,13 @@
    },
    "words/揚げる.md": {
     "bytesEqualDraft": false,
+    "draftQuizExclusions": [
+     "上げる",
+     "持ち上げる",
+     "挙げる",
+     "焼く",
+     "立てる"
+    ],
     "draftTitle": "жарить во фритюре; поднимать флаг",
     "titleKept": false
    },
@@ -137,6 +149,10 @@
    },
    "words/損得.md": {
     "bytesEqualDraft": false,
+    "draftQuizExclusions": [
+     "長短",
+     "利益"
+    ],
     "titleKept": true
    },
    "words/摩擦.md": {
@@ -153,6 +169,11 @@
    },
    "words/擦る.md": {
     "bytesEqualDraft": false,
+    "draftQuizExclusions": [
+     "ごしごし",
+     "磨く",
+     "削る"
+    ],
     "draftTitle": "тереть; натирать; скрести (соскабливать)",
     "titleKept": false
    }
@@ -413,6 +434,19 @@
     ]
    },
    "words/問答.md": {
+    "quiz_exclusions": [
+     [
+      "会話",
+      "議論",
+      "論争"
+     ],
+     [
+      "会話",
+      "議論",
+      "論争",
+      "話"
+     ]
+    ],
     "title": [
      "question-and-answer exchange; dialogue",
      "вопросы и ответы; диалог"
@@ -608,12 +642,13 @@
       "持ち上げる",
       "挙げる",
       "焼く",
-      "立てる"
+      "立てる",
+      "飛ばす"
      ]
     ],
     "title": [
      "deep-fry; hoist",
-     "жарить во фритюре; поднимать (флаг, змея)"
+     "жарить во фритюре; поднимать (флаг, воздушного змея)"
     ]
    },
    "words/換気.md": {
@@ -623,15 +658,6 @@
     ]
    },
    "words/損得.md": {
-    "quiz_exclusions": [
-     [
-      "長短"
-     ],
-     [
-      "長短",
-      "利益"
-     ]
-    ],
     "title": [
      "loss and gain; advantages and disadvantages",
      "выгода и убыток; плюсы и минусы"
@@ -656,6 +682,19 @@
     ]
    },
    "words/擦る.md": {
+    "quiz_exclusions": [
+     [
+      "ごしごし",
+      "磨く",
+      "削る"
+     ],
+     [
+      "ごしごし",
+      "磨く",
+      "削る",
+      "掻く"
+     ]
+    ],
     "title": [
      "rub; scrub; scrape",
      "тереть; оттирать; скрести"
@@ -827,7 +866,7 @@
    "words/損得.md": 2,
    "words/摩擦.md": 3,
    "words/撫でる.md": 2,
-   "words/撮影.md": 0,
+   "words/撮影.md": 2,
    "words/擦る.md": 2
   }
  },
@@ -835,8 +874,8 @@
  "batchId": "259-words-batch-98",
  "candidateRepository": "stop-cran/learning-japanese-ru",
  "candidateValidation": {
-  "contentVersion": "8dec55cae909468b",
-  "manifestRawSha256": "1520bfd86170cc3a651f8cf0baa40600bf8fe809680b91f6ddec41f9613abaf6",
+  "contentVersion": "1781e913352fd676",
+  "manifestRawSha256": "ab9b5bc35c2970c16c6779cafd3be8427c63dba16979563f69f5f5b3311b79ba",
   "runs": [
    {
     "command": [
@@ -846,12 +885,12 @@
      "-B",
      "tools\\build_manifest.py"
     ],
-    "completedAt": "2026-12-04T22:23:07.439269+00:00",
+    "completedAt": "2026-12-04T22:54:15.246709+00:00",
     "exitCode": 0,
-    "mergedOutputRawSha256": "9f2b9dc27ac470a1a5ce68b130c328fe3c237043825688765a76dd1e6fc10aa7",
-    "startedAt": "2026-12-04T22:23:05.278829+00:00",
+    "mergedOutputRawSha256": "0a49eca6348c33f9951ca0efca2cd2e2e2f2437abec316e05417ede81594f027",
+    "startedAt": "2026-12-04T22:54:13.480489+00:00",
     "summary": [
-     "manifest.json: 5889 files incl. 3 images, 2 scene catalogs, 0 listening passages, 0 curriculum catalogs, 0 listening tasks, version 8dec55cae909468b"
+     "manifest.json: 5889 files incl. 3 images, 2 scene catalogs, 0 listening passages, 0 curriculum catalogs, 0 listening tasks, version 1781e913352fd676"
     ]
    },
    {
@@ -862,10 +901,10 @@
      "-B",
      "tools\\validate.py"
     ],
-    "completedAt": "2026-12-04T22:23:25.425215+00:00",
+    "completedAt": "2026-12-04T22:54:32.911695+00:00",
     "exitCode": 0,
     "mergedOutputRawSha256": "c87d0897e6616b01474906213df2ff35e9e0eeb5e6e86eaa0367145b271abcc5",
-    "startedAt": "2026-12-04T22:23:07.439480+00:00",
+    "startedAt": "2026-12-04T22:54:15.246882+00:00",
     "summary": [
      "0 error(s)"
     ]
@@ -884,12 +923,12 @@
      "-p",
      "test_*.py"
     ],
-    "completedAt": "2026-12-04T22:24:01.573975+00:00",
+    "completedAt": "2026-12-04T22:55:10.184448+00:00",
     "exitCode": 0,
-    "mergedOutputRawSha256": "04564722f03ffd7c7242cdd76ecbd7c8738d6b9807ee0790838879e73fc356ed",
-    "startedAt": "2026-12-04T22:23:25.425341+00:00",
+    "mergedOutputRawSha256": "22adc51d9b4075065ca692b442119ef6b589001c91fd7c29977e846d774f6bb4",
+    "startedAt": "2026-12-04T22:54:32.911808+00:00",
     "summary": [
-     "Ran 125 tests in 35.288s",
+     "Ran 125 tests in 36.854s",
      "OK"
     ]
    },
@@ -901,12 +940,12 @@
      "-B",
      "tools\\check_content_budget.py"
     ],
-    "completedAt": "2026-12-04T22:24:05.701218+00:00",
+    "completedAt": "2026-12-04T22:55:14.599852+00:00",
     "exitCode": 0,
-    "mergedOutputRawSha256": "fdf9cf65a88b9e508950522a9f01668d916355e91eedf7ab27d4febbdd8d9e45",
-    "startedAt": "2026-12-04T22:24:01.574097+00:00",
+    "mergedOutputRawSha256": "e6724c562b74c5effd9fce36a8b4252d3f8c76eb6fc4b8ee4a7be3533f76e945",
+    "startedAt": "2026-12-04T22:55:10.184591+00:00",
     "summary": [
-     "{'files': 5898, 'entries': 5907, 'retainedBytes': 17067472, 'inflatedBytes': 17085636, 'localZipBytes': 8564753, 'listeningTaskMediaBytes': 0}"
+     "{'files': 5898, 'entries': 5907, 'retainedBytes': 17067530, 'inflatedBytes': 17085694, 'localZipBytes': 8564765, 'listeningTaskMediaBytes': 0}"
     ]
    }
   ],
@@ -920,8 +959,10 @@
   "All 30 new cards were re-authored against EN d63eadf, using the draft only as a seed; 6 draft titles changed.",
   "Navigation edits equal the draft bytes; visible wording is unchanged.",
   "挙げる, 片仮名 and 送り仮名 rebind to d63eadf: their only EN deltas link kanji (挙, 仮) that have no Russian card and stay plain. Other navigation files keep their recorded binding.",
-  "Ledger correction (W3 advisory): stale omittedOptionalLinks entries in 教える, 習う and kanji/捜 are removed because those targets are now linked.",
-  "RU-only quiz exclusions beyond the EN prefix need independent review: 挟む+挿す; 捕る+捕まえる; 採る+応ずる/承る; 揚げる+焼く/立てる; 損得+利益.",
+  "Ledger correction (W3 advisory): the acceptance ledger update removes the stale omittedOptionalLinks entries in 教える, 習う and kanji/捜, because those targets are now linked.",
+  "Post-review candidate: W4 independent review 001 read the first candidate 4d219847 (content version 8dec55cae909468b). Its fixes changed the 揚げる title to «поднимать (флаг, воздушного змея)», added the direct pairs 揚げる+飛ばす, 擦る+掻く and 問答+話, and removed 損得+利益. This intake describes the post-review candidate.",
+  "unchangedExamplePairCounts counts bullet examples and paragraph examples in the full-width （reading） — layout that EN uses in 撮影.",
+  "RU-only quiz exclusions beyond the EN prefix need independent review: 問答+話; 挟む+挿す; 捕る+捕まえる; 採る+応ずる/承る; 揚げる+焼く/立てる/飛ばす; 擦る+掻く.",
   "The draft manifest was stale and was not copied; manifest.json was regenerated.",
   "No source progress promoted at candidate stage. No publication, pin change, media/package, device, voice or ordinary activation clearance."
  ],
@@ -987,8 +1028,8 @@
    "sourceSha256": "90c1cde71c07f345c285ab8d6179fc7db4e15ca70fcd484422d4a312b9886bb8"
   },
   {
-   "candidateGitBlob": "c27368ea68bf4c5aa87588aae9dde0001b1000f1",
-   "candidateRawSha256": "b9224cf3737d9529767c4f11ce76660615e231e7b6653fa1c2f5b8c355b23392",
+   "candidateGitBlob": "97a15389fb5308fb29535a97fa6a1e9e18eaad18",
+   "candidateRawSha256": "5f6ccf4bf28294abbb2fe554dc50f8fcb5136e5ae0cd112135d6ee866db4cbbb",
    "kind": "new-word",
    "path": "words/問答.md",
    "scratchGitBlob": "c8d1a9b9bf2cb598dcd2c67ac1a4930d014677f3",
@@ -1203,8 +1244,8 @@
    "sourceSha256": "17f33e0e0b240cc5b0399ecbfad68a969296309a2fa35d280840f09d44b9a6ef"
   },
   {
-   "candidateGitBlob": "3828d91cab6014ef729f42885d2b83b4ef9fc4ee",
-   "candidateRawSha256": "fc1f8adbfb880768524d1f7c4ade780770498c7bccec2dc0fbf5085dd43bb82e",
+   "candidateGitBlob": "5570d5ec832541f3749ac33ef45891eef5758cfa",
+   "candidateRawSha256": "19c73f787883cbcd75c317fd2ebb66a8165ac294451ca796104288f4bac9955f",
    "kind": "new-word",
    "path": "words/揚げる.md",
    "scratchGitBlob": "c4fbae7b6f24c9b535e497ec7384aa20a2eead4b",
@@ -1227,8 +1268,8 @@
    "sourceSha256": "3e407d4fed0c442626d02e7e570f2706041b68a201ddfc49f868bb1552e72a17"
   },
   {
-   "candidateGitBlob": "fc9b94a0059486fdd7942c4481640042daea86ab",
-   "candidateRawSha256": "902301c8eb3f8fe45cdcb10fb7ff5b4f2155b0e175b8d6a1885b729f2ee7725b",
+   "candidateGitBlob": "a3a7d4e782c0b83e3036931aa9127fbf7a04ceb3",
+   "candidateRawSha256": "ff5ba2f6399cf5900806bf98b9d1a6fe9ac46c4577a59fc3cf5f2bd951f89d55",
    "kind": "new-word",
    "path": "words/損得.md",
    "scratchGitBlob": "f429e995d2e16e4e2516433cb437bfdcf81023e6",
@@ -1275,8 +1316,8 @@
    "sourceSha256": "7a2e143beec0f09b059cd44e086cdc059b2747049f99b9770a92a5ada7dcc634"
   },
   {
-   "candidateGitBlob": "0b43e47697161e6c3d55bc71115b2c054824cbbe",
-   "candidateRawSha256": "264da992d54fb7eb5a7e735564bddfe51f4200c87627c5293a986e3cba5ffe74",
+   "candidateGitBlob": "7fd1a9c0f25d5965f1b1d91d9923f81c284b3641",
+   "candidateRawSha256": "49798f38e07edb0db05f84a0b52506b710830d8779d95b1b4a41eca53142beeb",
    "kind": "new-word",
    "path": "words/擦る.md",
    "scratchGitBlob": "612e64be0fc4ff2d92edb1ca6a4c66f4f9f5b5cf",
