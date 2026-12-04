@@ -8,7 +8,7 @@ It does not rewrite historical records; it adds a new, dated W2 execution on top
 - Preserved branch `romanko-microsoft-russian-batch-257` at `a1de18054b228dd8c6438aed1ee24548597a342b`, whose sole parent is signed learner fix 4 `fc7d195e010a02dc0bc163fb7da877bfdbade803` (tree `4691d166cddf3d033b850c2f7264203a7e4b65c4`, signature status `G`, key `9D94B9D311BD26A7`). `a1de1805` only adds the four recheck records.
 - The four recheck records match the handoff byte counts and SHA-256: recheck-001 23566 B `c76f8027…`, recheck-002 10453 B `90c6e810…`, recheck-003 45011 B `fdebd700…`, recheck-004 38266 B `6022f024…`.
 - 49 paths were taken from `a1de1805` through Git objects: 30 new word cards, the 汗 correction, five navigation-only edits and 13 B257 records. None of them changed on `main` since merge-base `f6b5413d`. The B256 publication-verification file on that branch belongs to B256 and was not taken. The branch itself was not moved, rebased or merged.
-- `manifest.json` was regenerated: content version `5481a3ac3cb1e345` → `edfb911307b5669f`, identical to the manifest at fix 4; runtime files 5799 → 5829.
+- `manifest.json` was regenerated: content version `5481a3ac3cb1e345` → `edfb911307b5669f` at recovery (identical to the manifest at fix 4), then `128552be0a916cc1` after the review fixes; runtime files 5799 → 5829.
 
 ## Deviations from the preserved record
 
@@ -17,20 +17,21 @@ It does not rewrite historical records; it adds a new, dated W2 execution on top
 
 ## Reconciliation to the fixed English target
 
-The B257 records reviewed the cohort against frozen EN `6af98cb717755690a9ca793e5454a96ebd7a8f9f`. The program target is `d63eadfadc0f2615c8266870c5c8a3d61ddf273f`. EN was read only from immutable Git objects. Six of the 36 cohort paths differ between the two EN revisions; no Russian learner byte was changed by W2.
+The B257 records reviewed the cohort against frozen EN `6af98cb717755690a9ca793e5454a96ebd7a8f9f`. The program target is `d63eadfadc0f2615c8266870c5c8a3d61ddf273f`. EN was read only from immutable Git objects. Six of the 36 cohort paths differ between the two EN revisions. The reconciliation itself changed no Russian learner byte; the W2 independent review then changed four lines (日の出, 写る, 映す, 下旬; see [review 001](257-words-batch-96-w2-independent-review-001.md)). RU hashes below are SHA-256 prefixes of the final bytes.
+
 | Path | Kind | EN 6af98cb→d63eadf | Decision | RU SHA-256 |
 |---|---|---|---|---|
 | `kanji/方.md` | navigation-only | identical | keep: EN unchanged; binding stays 6af98cb | `5e24dbb05c49e7ea` |
 | `kanji/明.md` | navigation-only | changed | defer d63eadf delta (明瞭 pair + JMdict metadata line; `words/明瞭.md` absent in RU); record keeps 6af98cb binding, stays source-changed vs d63eadf | `4c32f6fc31a5587c` |
 | `words/カーブ.md` | navigation-only | identical | keep: EN unchanged; binding stays 6af98cb | `6d47cda518d5b7fd` |
-| `words/下旬.md` | new | changed | keep: d63eadf only links 旬; `kanji/旬.md` absent in RU, left plain | `f560b86f100f561d` |
+| `words/下旬.md` | new | changed | keep: d63eadf only links 旬; `kanji/旬.md` absent in RU, left plain | `9b9edeea5970260a` |
 | `words/光線.md` | new | identical | keep: EN unchanged; bind to d63eadf | `87d49de14386b8d5` |
 | `words/写す.md` | navigation-only | identical | keep: EN unchanged; binding stays 6af98cb | `ea32470542ff53d2` |
-| `words/写る.md` | new | identical | keep: EN unchanged; bind to d63eadf | `83e6e72599331370` |
+| `words/写る.md` | new | identical | keep: EN unchanged; bind to d63eadf | `c2dfaf6e1d14739d` |
 | `words/工夫.md` | new | identical | keep: EN unchanged; bind to d63eadf | `90457d2afa0cc899` |
 | `words/捩る.md` | new | identical | keep: EN unchanged; bind to d63eadf | `34a453d180cbb76c` |
 | `words/捻る.md` | new | identical | keep: EN unchanged; bind to d63eadf | `51538ce23b686071` |
-| `words/日の出.md` | new | identical | keep: EN unchanged; bind to d63eadf | `1d53774fb636be3a` |
+| `words/日の出.md` | new | identical | keep: EN unchanged; bind to d63eadf | `e6a0ca4aa8ed8b0c` |
 | `words/日差し.md` | new | identical | keep: EN unchanged; bind to d63eadf | `b85b0b48a8a1b829` |
 | `words/日帰り.md` | new | identical | keep: EN unchanged; bind to d63eadf | `592207337ef028ba` |
 | `words/日当たり.md` | new | identical | keep: EN unchanged; bind to d63eadf | `fb099ece069e261d` |
@@ -41,7 +42,7 @@ The B257 records reviewed the cohort against frozen EN `6af98cb717755690a9ca793e
 | `words/日陰.md` | new | changed | keep: d63eadf only links 陰; `kanji/陰.md` absent in RU, left plain | `425e328e88810b1b` |
 | `words/早口.md` | new | identical | keep: EN unchanged; bind to d63eadf | `9a836bbce113e4f2` |
 | `words/明け方.md` | new | identical | keep: EN unchanged; bind to d63eadf | `1001011f642c8621` |
-| `words/映す.md` | new | identical | keep: EN unchanged; bind to d63eadf | `96adae718f55ae34` |
+| `words/映す.md` | new | identical | keep: EN unchanged; bind to d63eadf | `24ee651ec69d0472` |
 | `words/映る.md` | new | identical | keep: EN unchanged; bind to d63eadf | `3ce01bad99b21ba3` |
 | `words/昼寝.md` | new | identical | keep: EN unchanged; bind to d63eadf | `efec8c334fff22f2` |
 | `words/普及.md` | new | changed | keep: d63eadf only links 及; `kanji/及.md` absent in RU, left plain | `d3ac51c0eb48e7b0` |
@@ -67,4 +68,4 @@ Deferred (not counted as adopted): the 明瞭 word pair and metadata line in 明
 
 ## Authority
 
-This record grants no runtime, device, media, voice, release or ordinary-activation approval. Acceptance of the learner content depends on the W2 independent review linked from the reviewed-source record.
+This record grants no runtime, device, media, voice, release or ordinary-activation approval. Acceptance of the learner content rests on the W2 [independent review 001](257-words-batch-96-w2-independent-review-001.md) of `ec8403d7` and its [recheck 001](257-words-batch-96-w2-independent-recheck-001.md) of `a41c5e30` (all three facets CLEAN), as summarised in [the reviewed-source record](257-words-batch-96-reviewed-source.json).
