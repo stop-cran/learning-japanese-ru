@@ -7,7 +7,7 @@ No earlier B258 review exists. This record documents a new, dated W3 authoring a
 
 - The only remote copy of B258 is the unreviewed lane draft commit `1646940da43b8de37360a9746cc2dcce6698351f` (committed 2026-11-23, parent `56b1bb0d96d28932c707707845cd7c7da34fd7bd`) on `scratch/b253fix-b263-lane-chain-do-not-merge` (tip `2b1878132bd19a174f2f5c77e9b24ade0970e5a9`). The [handoff](ru-handoff-20261125.md) marks scratch branches as backups, not merge candidates, with no CI or review. The draft was read only through Git objects; the branch was not moved, rebased, merged or pushed.
 - The draft's cohort: 30 new word cards and navigation-only link insertions in 11 existing files (14 insertions). It was used only as a seed. All 30 cards were re-authored against EN `d63eadf`; none of the 30 candidate files equals its draft bytes. The navigation insertions were re-applied to current `main` bytes with visible wording unchanged; nine of the 11 files are byte-identical to the draft, while 日の出 and 民間 differ because `main` changed them after the draft was written.
-- The draft's `manifest.json` was stale and was not copied. `manifest.json` was regenerated: content version `128552be0a916cc1` → `8505d983afef6aef` at candidate stage; manifest files 5824 → 5854.
+- The draft's `manifest.json` was stale and was not copied. `manifest.json` was regenerated: content version `128552be0a916cc1` → `0063d93a9c399f49` after the review fixes (the first candidate `90e03b9f` had `8505d983afef6aef`); manifest files 5824 → 5854.
 - The private B258–B270 session drafts and the replay receipt `b258-b270-on-signed-b257-fix-001.json` are not on this host; they confer nothing and none is claimed.
 
 The [intake](258-words-batch-97-intake.json) records every payload's EN source, draft and candidate Git blobs and SHA-256, the link-parity check, draft-to-final title and exclusion changes, and the serial candidate validation runs.
@@ -45,7 +45,7 @@ The program target is `d63eadfadc0f2615c8266870c5c8a3d61ddf273f`. EN was read on
 | `words/政党.md` | new | identical | keep: EN unchanged; bind to d63eadf | `9ddf8dc399931372` |
 | `words/教える.md` | navigation-only | identical | keep: EN unchanged; binding stays 6af98cb | `85d96bdf21e7a065` |
 | `words/教わる.md` | new | identical | keep: EN unchanged; bind to d63eadf | `882c58fd53a8f6f0` |
-| `words/敬語.md` | new | identical | keep: EN unchanged; bind to d63eadf | `1fac42d28315fa15` |
+| `words/敬語.md` | new | identical | keep: EN unchanged; bind to d63eadf | `a859dcaacfc65123` |
 | `words/整う.md` | new | changed | keep: d63eadf only links 整; `kanji/整.md` absent in RU, left plain; bind to d63eadf | `1212a296a371080e` |
 | `words/整数.md` | new | changed | keep: d63eadf only links 整; `kanji/整.md` absent in RU, left plain; bind to d63eadf | `21159a3c62662c58` |
 | `words/敷く.md` | navigation-only | changed | keep: d63eadf only links 敷; `kanji/敷.md` absent in RU, left plain; rebind to d63eadf | `408e24aeea60e990` |
@@ -59,7 +59,7 @@ The program target is `d63eadfadc0f2615c8266870c5c8a3d61ddf273f`. EN was read on
 | `words/斬る.md` | new | identical | keep: EN unchanged; bind to d63eadf | `78a2911adb192b3e` |
 | `words/断定.md` | new | identical | keep: EN unchanged; bind to d63eadf | `b73dfe69597949bc` |
 | `words/新幹線.md` | new | identical | keep: EN unchanged; bind to d63eadf | `2496f94d6ded00df` |
-| `words/方程式.md` | new | identical | keep: EN unchanged; bind to d63eadf | `654936b7d4942f3e` |
+| `words/方程式.md` | new | identical | keep: EN unchanged; bind to d63eadf | `6b1e7607e6e1af4c` |
 | `words/方言.md` | new | identical | keep: EN unchanged; bind to d63eadf | `9defee5c30e1623d` |
 | `words/日にち.md` | new | identical | keep: EN unchanged; bind to d63eadf | `9e3272f9c2a189ea` |
 | `words/日の入り.md` | new | changed | keep: d63eadf adds the 日没 synonym line; rendered with 日没 plain because `words/日没.md` is absent in RU; bind to d63eadf | `bab9348f3042d9ff` |
@@ -74,7 +74,7 @@ Deferred (not counted as adopted): links to the absent kanji 斉, 整, 敷, 遣,
 
 ## Progress frame
 
-`docs/translation-progress.json` is regenerated from the committed W1 receipts `w1-en-6af98cb-inventory.json` (before) and `w1-en-d63eadf-inventory.json` (after). The ledger's `targetCommit` keeps its historical value.
+At candidate stage `docs/translation-progress.json` is unchanged and still reports B257 (content version `128552be0a916cc1`); no source progress is promoted. At acceptance it is regenerated from the committed W1 receipts `w1-en-6af98cb-inventory.json` (before) and `w1-en-d63eadf-inventory.json` (after) with the updated ledger. The ledger's `targetCommit` keeps its historical value.
 
 ## Authority
 
