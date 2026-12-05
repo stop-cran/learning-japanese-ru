@@ -1,0 +1,144 @@
+{
+ "schemaVersion": 1,
+ "kind": "author-mechanical-validation-not-semantic-acceptance",
+ "date": "2026-12-05",
+ "revision": "12020326885e8b9dbd6f5442c2864050e84271ef",
+ "previousRevision": "b23057036dc87a95c031ce0516420c32d18db1b5",
+ "baseRevision": "0d2a21d268687a5ecb7dc62acc0657e8adb1a287",
+ "sourceRevision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "environment": {
+  "platform": "Windows",
+  "python": "3.13.14",
+  "git": "2.56.1.windows.1",
+  "gh": "2.103.3"
+ },
+ "negativeControl": {
+  "reference": "docs/translation-batches/w10-author-validation-001.json",
+  "checkerUnchanged": true,
+  "testsUnchanged": true,
+  "evidence": "git diff b23057036dc87a95c031ce0516420c32d18db1b5 12020326885e8b9dbd6f5442c2864050e84271ef -- docs/translation-batches/w10-closure-check.py tools/test_w10_closure.py is empty",
+  "scope": "The 24 mutations were not rerun for this revision; the result recorded in validation 001 applies to the same checker and test bytes."
+ },
+ "localChecks": [
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p \"test_*.py\"",
+   "exitCode": 0,
+   "outputTail": "Ran 146 tests in 85.801s\n\nOK"
+  },
+  {
+   "command": "python -X utf8 -B tools\\validate.py",
+   "exitCode": 0,
+   "output": "0 error(s)"
+  },
+  {
+   "command": "python -X utf8 -B tools\\build_manifest.py",
+   "exitCode": 0,
+   "repeatedGenerationUnchanged": true,
+   "trackedDiffCommand": "git diff --exit-code manifest.json",
+   "trackedDiffExitCode": 0,
+   "fileMapEntries": 6184,
+   "additionalImages": 3,
+   "additionalSceneCatalogs": 2,
+   "contentVersion": "bed719b0a9b6855f"
+  },
+  {
+   "command": "python -X utf8 -B tools\\check_content_budget.py",
+   "exitCode": 0,
+   "afterManifestGeneration": true,
+   "result": {
+    "files": 6198,
+    "entries": 6207,
+    "retainedBytes": 18169629,
+    "inflatedBytes": 18187793,
+    "localZipBytes": 9071874,
+    "listeningTaskMediaBytes": 0
+   }
+  },
+  {
+   "command": "python -X utf8 -B docs\\translation-batches\\w10-closure-check.py --output <temporary-file>",
+   "exitCode": 0,
+   "outputByteIdenticalTo": "docs/translation-batches/w10-kanji-intake.json",
+   "sha256": "07d913ed88607e9fa2698fe4b8e842bb562d59c572056d0caa091a24caabca32",
+   "inboundCards": 95,
+   "inboundByBaseStatus": {
+    "reviewed-current": 72,
+    "source-changed": 23
+   },
+   "wrapperClosureCards": 63,
+   "addedLinkOccurrences": 66,
+   "wholeReconciledSourceChangedCards": 23,
+   "restorationCards": 12,
+   "restorationInboundLinkOccurrences": 25,
+   "restoredExclusionPairs": 27,
+   "restoredDistractors": 2,
+   "newRuntimeLessons": 34,
+   "keptSourceExclusionOccurrences": 68,
+   "deferredSourceExclusionOccurrences": 31,
+   "addedRuExclusionOccurrences": 28,
+   "replacedDistractorOccurrences": 23,
+   "newLessonOmittedQuizReadings": 4,
+   "newLessonOmittedLinkEntries": 71,
+   "unexpectedChanges": 0,
+   "errorCount": 0
+  }
+ ],
+ "ci": {
+  "url": "https://github.com/stop-cran/learning-japanese-ru/actions/runs/47572281268",
+  "head": "12020326885e8b9dbd6f5442c2864050e84271ef",
+  "workflow": "Validate Russian content",
+  "check": "validate",
+  "conclusion": "success",
+  "observedSuccessfulSteps": [
+   "full unit suite",
+   "content validator",
+   "content budget",
+   "manifest generation and tracked diff check"
+  ],
+  "coverageThreshold": "No numeric coverage gate is configured in the repository or its CI workflow; the required unit and content checks are separate."
+ },
+ "exports": [
+  {
+   "kind": "local-git-archive",
+   "commandTemplate": "git archive --format=zip --prefix=repository/ --output=<local-file> <revision>",
+   "revision": "12020326885e8b9dbd6f5442c2864050e84271ef",
+   "sha256": "378db19dbea6fe0984675dc60197d2fed687042d1d338dae8f804d36ee5f5133",
+   "bytes": 9183588,
+   "root": "repository/",
+   "entries": 6207,
+   "byteIdenticalChangedRuntimeFiles": 167,
+   "includedLicenseFiles": [
+    "LICENSE",
+    "NOTICE.md",
+    "UNICODE-LICENSE.txt"
+   ],
+   "developerDocsExcluded": true
+  },
+  {
+   "kind": "public-github-commit-zip",
+   "url": "https://codeload.github.com/stop-cran/learning-japanese-ru/zip/12020326885e8b9dbd6f5442c2864050e84271ef",
+   "revision": "12020326885e8b9dbd6f5442c2864050e84271ef",
+   "sha256": "7ebdef2e259b153393099b74a1cb5a052db56c7b3afb2fc914e4e5e872cdd27a",
+   "bytes": 9816702,
+   "root": "learning-japanese-ru-12020326885e8b9dbd6f5442c2864050e84271ef/",
+   "entries": 6207,
+   "byteIdenticalChangedRuntimeFiles": 167,
+   "byteIdenticalLicenseFiles": [
+    "LICENSE",
+    "NOTICE.md",
+    "UNICODE-LICENSE.txt"
+   ],
+   "developerDocsExcluded": true,
+   "contentVersion": "bed719b0a9b6855f",
+   "scope": "Actual public commit ZIP downloaded on a computer; the 167 runtime files changed against the base (34 new lessons, 34 stroke files, 12 restoration lessons, 86 changed words, manifest.json) were compared with the commit's Git blobs, with 0 mismatches and 0 missing. Not evidence of an application or device download."
+  }
+ ],
+ "corrections": [
+  "w10-author-validation-001.json states its date, and the date in its negativeControl scope, as 2026-12-06. Its checks ran on 2026-12-05 (UTC+1), before it was committed in f09cf98f919858347fce0134b22b86ef3ca30276 at 2026-12-05T22:01:10+01:00. That record stays as committed; review resolution 002 records the same correction."
+ ],
+ "limits": [
+  "Independent language and acceptance review is not supplied by these mechanical checks.",
+  "No Android, physical device, native-speaker, pilot movement or ordinary Russian release approval.",
+  "Archive byte counts and hashes are distinct export variants, not interchangeable measurements.",
+  "A later learner-content change requires new checks for the changed bytes; this record remains bound to its stated revision."
+ ]
+}
