@@ -1,0 +1,121 @@
+{
+ "schemaVersion": 1,
+ "kind": "author-mechanical-validation-not-semantic-acceptance",
+ "date": "2026-12-05",
+ "revision": "the commit that adds this record; its parent is previousRevision",
+ "previousRevision": "b4471105786417fac7ea6dfc6800c476ac6bcbdb",
+ "baseRevision": "c9042d017c509e9e34b09b75ab365998936f913a",
+ "sourceRevision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "environment": {
+  "platform": "Windows",
+  "python": "3.13.14",
+  "git": "2.56.1.windows.1",
+  "gh": "2.103.3"
+ },
+ "negativeControl": {
+  "checker": "docs/translation-batches/w9-closure-check.py in the commit that adds this record",
+  "checkerSha256": "319b51fb0a5fb58a405a469e7a0558791f716f757120139c8c6c1d9da9212d05",
+  "testsFrom": "tools/test_w9_closure.py in the commit that adds this record",
+  "testsSha256": "622578ec6a9457c89fb8427d47d39ad6f5f5945430a5ec02049b0e61c02c35be",
+  "command": "python -X utf8 -B -m unittest tools.test_w9_closure",
+  "method": "Each mutation replaces one exact snippet occurring once in the checker source in memory, loads the mutated checker in place of the module the tests import, and runs the W9 test module. No tracked file is edited. The run used the working tree before this commit; the checker and test bytes it used are byte-identical to this commit's blobs (SHA-256 above). Mutations 1-17 use the same snippets as w9-author-validation-002.json.",
+  "mutations": [
+   "reconcile-counts",
+   "reconcile-examples",
+   "reconcile-available-links",
+   "deferred-card-edited",
+   "baseline-status",
+   "baseline-prelinked",
+   "wrapper-only",
+   "wrapper-target-counts",
+   "unwrap-only-added",
+   "dropped-word-authored",
+   "dropped-inbound-edited",
+   "not-authored",
+   "japanese-metadata",
+   "retained-exclusions",
+   "lesson-examples",
+   "lesson-available-links",
+   "fullwidth-reading-layout",
+   "metadata-key-union",
+   "main-exit-code"
+  ],
+  "newMutations": {
+   "metadata-key-union": "The preserved-metadata key set `(en_meta.keys() | ru_meta.keys())` is narrowed to `en_meta.keys()`.",
+   "main-exit-code": "`return 1 if report[\"errors\"] else 0` is replaced with `return 0`."
+  },
+  "failedMutations": 19,
+  "survivingMutations": [],
+  "unmutatedOutputTail": "Ran 7 tests OK",
+  "previousTests": {
+   "testsFrom": "b4471105786417fac7ea6dfc6800c476ac6bcbdb:tools/test_w9_closure.py",
+   "testsSha256": "5599091d183c942facad14cae1b29d3bd7f84b26608ae4b16c352cee8932f9ab",
+   "checkerSha256": "319b51fb0a5fb58a405a469e7a0558791f716f757120139c8c6c1d9da9212d05",
+   "failedMutations": 17,
+   "survivingMutations": [
+    "metadata-key-union",
+    "main-exit-code"
+   ],
+   "unmutatedOutputTail": "Ran 6 tests OK"
+  },
+  "resolves": "Self-review findings T1 and T2 on b4471105: with the previous tests, exactly these two mutations pass; with this commit's tests, both fail (FAILED (failures=1) each).",
+  "scope": "Proves only the listed guards and the exit status, not the semantic content."
+ },
+ "localChecks": [
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p \"test_*.py\"",
+   "exitCode": 0,
+   "outputTail": "Ran 138 tests in 62.683s\n\nOK"
+  },
+  {
+   "command": "python -X utf8 -B tools\\validate.py",
+   "exitCode": 0,
+   "output": "0 error(s)"
+  },
+  {
+   "command": "python -X utf8 -B tools\\build_manifest.py",
+   "exitCode": 0,
+   "fileMapEntries": 6116,
+   "additionalImages": 3,
+   "additionalSceneCatalogs": 2,
+   "contentVersion": "18e54884dc79537e",
+   "committedManifestEqualsGenerated": true
+  },
+  {
+   "command": "python -X utf8 -B tools\\check_content_budget.py",
+   "exitCode": 0,
+   "afterManifestGeneration": true,
+   "result": {
+    "files": 6130,
+    "entries": 6139,
+    "retainedBytes": 17865825,
+    "inflatedBytes": 17883989,
+    "localZipBytes": 8943131,
+    "listeningTaskMediaBytes": 0
+   }
+  },
+  {
+   "command": "python -X utf8 -B docs\\translation-batches\\w9-closure-check.py --output <temporary file>",
+   "exitCode": 0,
+   "outputSha256": "95df3ac2381cb3da65d13931e7fc957c3190c28d7142a6912eb2e7bb6f84b9be",
+   "equalsCommittedIntake": true,
+   "errorCount": 0
+  },
+  {
+   "command": "python -X utf8 -B docs\\translation-batches\\w9-closure-check.py",
+   "exitCode": 0,
+   "note": "Without --output, the script prints the summary and writes nothing."
+  }
+ ],
+ "contentVersions": {
+  "base": "6bf2ce7673907128",
+  "candidate": "18e54884dc79537e",
+  "changedByThisCommit": false
+ },
+ "limits": [
+  "Independent language and acceptance review is not supplied by these mechanical checks.",
+  "No archive export was rerun: this commit changes no runtime file, manifest.json or contentVersion. The export evidence in w9-author-validation-002.json covers the unchanged runtime bytes.",
+  "The local checks ran on the working tree with the checker and test bytes above, before this record and w9-pr-review-resolution-001.md were added.",
+  "No Android, physical device, native-speaker, pilot movement or ordinary Russian release approval."
+ ]
+}
