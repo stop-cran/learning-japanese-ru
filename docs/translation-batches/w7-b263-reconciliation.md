@@ -12,7 +12,7 @@ The lane commit was read as immutable objects, not merged. Its manifest was disc
 
 ## What changed
 
-- **Examples follow the target layout.** The 62 listed sentence/reading fragments in the 30 new cards match the target exactly. The draft wrote each pair as `。（…）—`; the target uses a space and ASCII parentheses, sometimes with the reading on its own indented line. A separate scan of the whole target text of these cards found 83 sentence or phrase spans with an ASCII-parenthesized reading, listed examples included; each appears in RU unchanged once whitespace and link markup are collapsed. That scan does not compare line breaks in prose. Single-word reading notes in prose keep the RU full-width style. At the author candidate, 24 cards differ from the draft only in this layout. In `平日` a link also moves across a line break; the rendered text is unchanged.
+- **Examples follow the target layout.** The 62 listed sentence/reading fragments in the 30 new cards match the target exactly. The draft wrote each pair as `。（…）—`; the target uses a space and ASCII parentheses, sometimes with the reading on its own indented line. A separate scan of the whole target text of these cards found 83 sentence or phrase spans with an ASCII-parenthesized reading, listed examples included; each appears in RU unchanged once whitespace and link markup are collapsed. That scan does not compare line breaks in prose. Single-word reading notes in prose keep the RU full-width style. At the author candidate `f0c926c3`, 24 cards differ from the draft only in formatting: 21 only in this layout, and `分量`, `寄せる` and `寺院` also in using en dashes instead of ASCII hyphens in their cited JMdict sense ranges. In `平日` a link also moves across a line break; the rendered text is unchanged.
 - **Six new cards changed beyond layout.** Each change follows the target line named.
   - `体積`: the draft linked 面積 in the comparison. The target leaves it plain there, so RU does too, although `面積` has an RU card.
   - `寝台`: adds the target's warning that JMdict's “couch” belongs to the bed/lying-down meaning and is not a rule that every living-room ソファー is ordinarily called 寝台. RU renders “couch” as «кушетка как ложе для лежания».
@@ -77,9 +77,9 @@ The [second recheck](w7-b263-independent-recheck-002.md) of `a3a57339` resolved 
 | Finding | Author disposition |
 |---|---|
 | F263-5 | The first recheck's header no longer says the manifest includes the acceptance records: `manifest.json` lists no `docs/` path. |
-| Optional: verbatim report | Both persisted reports again end with the reviewer's own `Model:` line; the headers no longer repeat it. |
+| Optional: verbatim report | Both persisted reports now end with the reviewer's own `Model:` line; the headers no longer repeat it. |
 
-The [third recheck](w7-b263-independent-recheck-003.md) of `4a99fc98` resolved F263-5 and gave four CLEAN verdicts for that commit. Its optional note found one extra blank line after `Findings:` in the initial review record; the author deleted it, so that record's body again matches the reviewer's message byte for byte.
+The [third recheck](w7-b263-independent-recheck-003.md) of `4a99fc98` resolved F263-5 and gave four CLEAN verdicts for that commit. Its optional note found one extra blank line after `Findings:` in the initial review record; the author deleted it, so that record's body now matches the reviewer's message byte for byte.
 
 ## Measured ledger delta on source acceptance
 
@@ -92,3 +92,12 @@ The [third recheck](w7-b263-independent-recheck-003.md) of `4a99fc98` resolved F
 The 19 added entries name 18 distinct targets: 14 kanji cards (寮, 就, 岬, 峠, 崎, 巡, 整, 査, 棋, 照, 芸, 造, 遣, 量) and four word cards (せめて, 包帯, 半島, 携帯). Each is absent from RU at the baseline and from the W7 tree. W7 adds no kanji cards.
 
 `words/整う.md` has the same unlisted `kanji/整.md` omission as `整数` at the baseline. It is not a W7 card, so its record is unchanged here.
+
+## Corrections after the PR self-review
+
+2026-12-05. The author's self-review of PR [#156](https://github.com/stop-cran/learning-japanese-ru/pull/156) at `24949006` found two inaccurate rationales in the [intake](263-words-batch-102-w7-intake.json). The intake belongs to the accepted snapshot `4a99fc98` and stays byte for byte unchanged; this section corrects it. No learner text, link, ledger count or review verdict changes.
+
+- **`kanji/将.md`, intake line 124.** The rationale says W7 moves the 将棋 link “from the explanatory prose” to the reading-table and word-list positions. No link moved. Line 20 mentions 将棋 as plain text in every compared revision: the lane parent `54f36554`, the draft `33724b0a`, the RU baseline `4b888753`, the W7 head, and EN `6af98cb` and `d63eadf`. Compared with the RU baseline, W7 adds the links at lines 28 and 41, where the target has them, and removes none. Compared with the draft, those lines are unchanged. This is the “`将棋` (2)” navigation edit above; the visible text is unchanged, as the intake says.
+- **`kanji/帯.md`, intake line 173.** “The two 包帯 destinations” are two link occurrences of one destination: at both `6af98cb` and `d63eadf`, EN lines 28 and 40 link the same `../words/包帯.md`. The ledger records it once, as the table above shows.
+
+The same review also led to in-place wording fixes. The formatting-only count in “What changed” now names the three cards with en-dash sense ranges. The notes after the second and third rechecks, and the author header of the [third recheck](w7-b263-independent-recheck-003.md), say “now” instead of “again”, because no earlier committed version had that state: both report bodies first end with their `Model:` line at `4a99fc98`, and the extra blank line in the initial review record was deleted at `24949006`. The reviewer's text in the recheck is unchanged.

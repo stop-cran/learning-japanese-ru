@@ -1,6 +1,6 @@
 # W7 — third independent recheck and acceptance of B263
 
-The same native nested reviewer returned this report on 2026-12-05 for the signed commit `4a99fc98`, which fixed F263-5. Its four CLEAN verdicts accept the W7 learner content, intake and manifest as they stand in that commit. After it, the author deleted the one extra blank line it reported in the initial review record, so that record's body again matches the reviewer's message byte for byte. This report does not cover that edit, acceptance metadata added later (the reviewed-source record, tracking and progress), or a manifest regenerated later.
+The same native nested reviewer returned this report on 2026-12-05 for the signed commit `4a99fc98`, which fixed F263-5. Its four CLEAN verdicts accept the W7 learner content, intake and manifest as they stand in that commit. After it, the author deleted the one extra blank line it reported in the initial review record, so that record's body now matches the reviewer's message byte for byte. This report does not cover that edit, acceptance metadata added later (the reviewed-source record, tracking and progress), or a manifest regenerated later.
 
 Snapshot: Recheck 3 / acceptance review of 4a99fc98161461a600251ddc13827c3d364fb95c, parent a3a573399b13ed28020e879e006f8e27fd39fc42; RU baseline 4b888753c881ed2cb1822a0244f520488c616fad; EN d63eadfadc0f2615c8266870c5c8a3d61ddf273f. No working-copy changes included.
 
