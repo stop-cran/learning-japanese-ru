@@ -12,7 +12,7 @@ The lane commit was read as immutable objects, not merged. Its manifest was disc
 
 ## What changed
 
-- **Examples follow the target layout.** The 61 listed sentence/reading fragments in the 30 new cards match the target exactly: parentheses, inline spacing and indented line breaks. That count does not cover examples embedded in prose; after review, the 12 multi-word sentence or phrase spans in prose (10 cards) also keep the target's space and ASCII parentheses. Single-word reading notes in prose keep the full-width RU style. At the author candidate, for 27 cards the layout of the examples is the only difference from the draft. In existing `盆地` and `級`, the merged reviewed text writes the reading brackets full-width （）. Their four fragments otherwise match the target and were not reformatted.
+- **Examples follow the target layout.** The 61 listed sentence/reading fragments in the 30 new cards match the target exactly: parentheses, inline spacing and indented line breaks. That count does not cover examples embedded in prose; after review, the 12 sentence/reading pairs that the target supplies in prose (10 cards) also keep its space and ASCII parentheses. Where the target gives a Japanese phrase in prose without a reading, RU adds a full-width reading aid in seven places (`幾分`, `広場`, `建つ` ×2, `引き受ける`, `引っ掛かる`, `引っ込む`); the recheck accepted them as accurate reading help, not as source text. Single-word reading notes in prose also keep the full-width RU style. At the author candidate, for 27 cards the layout of the examples is the only difference from the draft. In existing `盆地` and `級`, the merged reviewed text writes the reading brackets full-width （）. Their four fragments otherwise match the target and were not reformatted.
 - **Three new cards changed beyond layout.**
   - `引き分け`: the draft dropped the target's note that English “tie” also names a necktie, ネクタイ. RU adapts it for a Russian reader: dictionaries such as JMdict gloss the word as *draw; tie*, and English *tie* also means «галстук», the unrelated word ネクタイ. The ネクタイ link follows the target.
   - `学年`: the draft linked 年度 in the comparison with 学期 and クラス. The target leaves 年度 plain there, so RU does too, although `年度` is a card in this cohort.
@@ -38,7 +38,7 @@ The English exclusions remain in order. Each additional pair is direct, not tran
 | 差し引き | 違い | review F262-5 | «итоговая разница» can take «различие; разница»; the 違い card itself covers numerical differences. |
 | 強引 | うるさい | review F262-6 | «навязчивый» overlaps «назойливый» in the pestering sense; no general Japanese synonymy is claimed. |
 
-The draft's 客間–応接 pair was removed (F262-7): «приём посетителей (гостей)» names the activity, not a room, so it is not a valid answer for «комната для приёма гостей; гостевая комната». The reviewer's optional 店屋–レストラン/食堂 safeguard for the literary てんや eating-place reading was not added: no evidence shows that reading is current enough to need protection. A scan of the new titles against all RU titles found no exact-label overlap needing a further pair. No runtime option draw or device behavior was observed.
+The draft's 客間–応接 pair was removed (F262-7): «приём посетителей (гостей)» names the activity, not a room, so it is not a valid answer for «комната для приёма гостей; гостевая комната». The reviewer's optional 店屋–レストラン/食堂 safeguard for the dictionary-attested てんや eating-place reading, illustrated by a literary example, was not added: the evidence establishes neither its modern frequency nor that the extra protection is needed. Its necessity is unestablished, not disproved. A scan of the new titles against all RU titles found no exact-label overlap needing a further pair. No runtime option draw or device behavior was observed.
 
 ## Changes after the first B262 review
 
@@ -53,9 +53,11 @@ The [initial review](262-words-batch-101-w6-independent-review-001.md) of `708e0
 | F262-5 | Add `差し引き`–`違い`. |
 | F262-6 | Add `強引`–`うるさい`. |
 | F262-7 | Remove `客間`–`応接` and its rationale. |
-| F262-8 | Restore the target's space and ASCII parentheses in all 12 multi-word prose examples: the eight named spans in `幾分`, `座敷`, `引き分け`, `引き算`, `引っ掛かる`, `張り切る` and `強気` (2), and the same pattern in `学年`, `差し引き` (2) and `当日`. `幾分` keeps the target's line break between sentence and reading. Japanese wording, readings and Russian glosses are unchanged. |
+| F262-8 | Restore the target's space and ASCII parentheses in all 12 sentence/reading pairs that the target supplies in prose: the eight named spans in `幾分`, `座敷`, `引き分け`, `引き算`, `引っ掛かる`, `張り切る` and `強気` (2), and the same pattern in `学年`, `差し引き` (2) and `当日`. `幾分` keeps the target's line break between sentence and reading. Japanese wording, readings and Russian glosses are unchanged. |
 
 The optional erratum wording note was adopted: the erratum now names the four affected tracking records and learner cards, not the whole tracking file.
+
+The same reviewer [rechecked](w6-b262-independent-recheck-001.md) the fix commit `0c249970`: correctness, coverage/source fidelity, Russian comprehensibility and Russian quiz choices CLEAN; F262-1 to F262-8 resolved; no new regression. Its optional wording notes are adopted above: the 12-pair count names target-supplied pairs only, the seven RU-added reading aids are listed, and the てんや wording is narrowed. These edits change only this note, not learner bytes.
 
 ## Measured ledger delta on source acceptance
 
