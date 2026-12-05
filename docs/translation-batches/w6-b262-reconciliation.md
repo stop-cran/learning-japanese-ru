@@ -68,3 +68,20 @@ The same reviewer [rechecked](w6-b262-independent-recheck-001.md) the fix commit
 | Existing, removed | 0 | — |
 
 No placeholder kanji or word cards were added. The other English cards that link to the new words (kanji 布, 床, 張, 敷, 稚, 童, 算; words バランス, マイナス, 企てる, 伯仲, 割り算, 学級, 小学生, 平衡, 稚拙) are absent in RU, so no further reciprocal edits are due.
+
+## Binding and checks
+
+The [reviewed-source receipt](262-words-batch-101-w6-reviewed-source.json) binds the 37 payloads to the rechecked revision `0c249970` and EN `d63eadf`. `tools/translation_progress.py report` was run twice from the bound ledger; the two outputs were byte-identical.
+
+| Measure | W5 baseline `0f1d7eae` | After W6 |
+|---|---:|---:|
+| Manifest files / contentVersion | 5,944 / `2ea7991fd65a2583` | 5,974 / `0bb5ba7e8fbe251f` |
+| Tracking records / omitted-link entries | 5,949 / 437 | 5,979 / 453 |
+| Progress: reviewed-current | 4,945 | 4,978 |
+| Progress: source-changed | 1,004 | 1,001 |
+| Progress: pending | 5,094 | 5,064 |
+| Progress: draft-reviewed-runtime-blocked / draft-review-stale | 7 / 1 | 7 / 1 |
+
+The 33 new reviewed-current entries are the 30 new words plus the three source-changed cards `kanji/児.md`, `words/盆地.md` and `words/級.md`. The total stays at 11,051. `docs/translation-ledger.json` is unchanged.
+
+On the binding tree: `tools/validate.py` reports 0 errors; the unit tests pass (125); `tools/grammar_vocabulary.py check` reports 4/4 reviewed prompts; `tools/check_content_budget.py` passes with 5,988 files, 5,997 entries, 17,355,797 retained bytes and 8,708,374 local ZIP bytes. Binding changes no manifest entry.
