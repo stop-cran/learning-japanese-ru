@@ -1,0 +1,57 @@
+{
+ "schemaVersion": 1,
+ "kind": "author-mechanical-validation-not-semantic-acceptance",
+ "date": "2026-12-05",
+ "revision": "cf7c156257085c5a476f53cf896b204dbab1b466",
+ "parent": "42681641aca705b9e2226480ce682b083126b54f",
+ "sourceRevision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "localChecks": [
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p \"test_*.py\"",
+   "exitCode": 0,
+   "outputTail": "Ran 127 tests in 39.039s\n\nOK"
+  },
+  {
+   "command": "python -X utf8 -B tools\\validate.py",
+   "exitCode": 0,
+   "output": "0 error(s)"
+  },
+  {
+   "operation": "build_manifest(root) serialized in memory with the generator's JSON formatting, compared with committed and working manifest bytes",
+   "exactSerializedMatch": true,
+   "fileMapEntries": 6064,
+   "contentVersion": "6bf2ce7673907128",
+   "changedRuntimeHashesFromParent": ["kanji/献.md"],
+   "changedCardRawSha256": "c7edf7d879b6097bc38c3da609f8792994d7dda681e1d57c9597e13f637681d3"
+  },
+  {
+   "command": "python -X utf8 -B docs\\translation-batches\\w8-closure-check.py",
+   "exitCode": 0,
+   "errorCount": 0,
+   "wrapperOnlyCards": 106,
+   "wrapperOnlyOccurrences": 110,
+   "wholeReconciledCards": 19,
+   "wholeReconciledOccurrences": 19,
+   "rawIdenticalStrokeBlobs": 30
+  },
+  {
+   "command": "python -X utf8 -B tools\\check_content_budget.py",
+   "exitCode": 0,
+   "afterManifestGeneration": true,
+   "result": {
+    "files": 6078,
+    "entries": 6087,
+    "retainedBytes": 17706496,
+    "inflatedBytes": 17724660,
+    "localZipBytes": 8863746,
+    "listeningTaskMediaBytes": 0
+   }
+  }
+ ],
+ "limits": [
+  "The independent five-path recheck is recorded separately; these author runs do not extend its semantic scope.",
+  "No public ZIP or hosted CI result for this revision is claimed here.",
+  "No Android, device, native-speaker, pilot movement or ordinary Russian release approval.",
+  "Later acceptance metadata does not change the reviewed runtime bytes but needs its own bookkeeping check."
+ ]
+}
