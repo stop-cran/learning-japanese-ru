@@ -56,13 +56,22 @@ The [B261 report](261-words-batch-100-w5-independent-review-001.md) was prepared
 | F261-5 | The interim B260 fix restored the three previously listed inline fragments of `主役` and `刻む`; also restore the `少し心得ている (すこしこころえている)` example in `心得る`. The 65 listed fragments are a separate count. |
 | Optional clarity | `思いっきり` now explains the doubled consonant before き, not an independently pronounced つ. In `形容動詞`, the term «именное прилагательное» names its referent explicitly. |
 
-## Planned ledger delta on acceptance
+## Measured ledger delta on source acceptance
 
 | Batch | Omissions on the 30 new records (path occurrences) | Added on existing records | Removed on existing records |
 |---|---:|---|---|
 | B260 | 21 | None | None |
 | B261 | 17 | `words/従兄弟.md` → `../kanji/従.md` | `words/掘る.md` → `彫る.md` |
 
-The intakes enumerate each source article’s live and deferred targets. `words/掘る.md` still defers `../kanji/掘.md`. Full file sets, not just totals, must match the ledger at acceptance. There are no missing mandatory quiz targets in this cohort.
+The final path sets were compared against the actual ledger, including additions and removals on existing records. `words/掘る.md` still defers `../kanji/掘.md`. The 60 new records and nine updated records are the entire ledger delta. The [B260](260-words-batch-99-w5-reviewed-source.json) and [B261](261-words-batch-100-w5-reviewed-source.json) reviewed-source records enumerate the exact final blobs, direct options and live and deferred links per card. All mandatory quiz targets exist.
 
-The author candidate has 5,944 entries in manifest `files`, up from 5,884; three images and two scene catalogs are separate maps. At this stage neither tracking nor progress was changed. A new dated independent review, disposition of findings and fresh checks on final bytes are separate from these author decisions. This work grants no checkpoint, ordinary RU activation, media, device or release authority.
+The [final independent recheck](w5-b260-b261-independent-recheck-001.md) binds `d5e3147e7fab6bb6a8c3089f89d290d47ab680d3`: 13 changed cards read in full, 56 unchanged checked against their reviewed bytes. The eight initial findings are resolved. All 60 new cards differ from their unreviewed seeds; seven existing navigation files match the lane bytes and two existing files (`掘る`, `従兄弟`) differ. None of the seed blobs carried an earlier B260/B261 review.
+
+| Public corpus measure | W4 baseline | W5 reviewed learner tree |
+|---|---:|---:|
+| Manifest `files` (three images and two scene catalogs counted separately) | 5,884 | 5,944 |
+| Content version | `c951fee5ccd73cc8` | `2ea7991fd65a2583` |
+| Reviewed-current / source-changed / pending of 11,051 pinned entries | 4,884 / 1,005 / 5,154 | 4,945 / 1,004 / 5,094 |
+| Reviewed drafts blocked from runtime / stale draft review | 7 / 1 | 7 / 1 |
+
+On the signed learner revision, all 125 unit tests passed; `validate.py` reported 0 errors; grammar vocabulary remained 4/4 reviewed pilot prompts; a second manifest build was unchanged. The post-manifest archive-budget result was 5,958 files, 5,967 entries, 17,260,035 retained bytes, 17,278,199 inflated bytes, 8,660,517 local ZIP bytes, and zero task-media bytes. The two pinned W1 inventories were used to regenerate progress. The historic tracking target and checkpoint authority are unchanged. Qualified source acceptance is not ordinary RU activation, media or device approval, or release authorization.
