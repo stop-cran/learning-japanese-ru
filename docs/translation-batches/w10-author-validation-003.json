@@ -1,0 +1,113 @@
+{
+ "schemaVersion": 1,
+ "kind": "author-mechanical-validation-not-semantic-acceptance",
+ "date": "2026-12-06",
+ "revision": "500b85ae3752651971371c859d2122011eff523b",
+ "previousRevision": "c736b1fa25b07e99cf91e38b37d7f27a37ccc89f",
+ "baseRevision": "0d2a21d268687a5ecb7dc62acc0657e8adb1a287",
+ "sourceRevision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "environment": {
+  "platform": "Windows",
+  "python": "3.13.14",
+  "git": "2.56.1.windows.1",
+  "gh": "2.103.3"
+ },
+ "change": {
+  "scope": "Tooling only. git diff c736b1fa25b07e99cf91e38b37d7f27a37ccc89f 500b85ae3752651971371c859d2122011eff523b changes only docs/translation-batches/w10-closure-check.py and tools/test_w10_closure.py; both are export-ignore, so no runtime archive, manifest, ledger or learner-facing byte changes.",
+  "reason": "Author self-review of c736b1fa, all findings low and non-blocking: an unused check(local) parameter and tree mode (F1); an untested branch where a dropped quiz reading has no linked source example, which reported the misleading 'dropped although its example exists' (F2); a Russian quizOnyomi/quizKunyomi key added where the source has none passed without error (F3, latent: no changed kanji adds such a key). The challenger asked for this dated record of the fixed checker (N1).",
+  "checkerChanges": [
+   "check() no longer takes an unused local parameter; tree() no longer binds an unused mode.",
+   "A quiz-reading key added although the source has none is reported as an error.",
+   "A dropped quiz reading without a linked source example has its own error, separate from a dropped reading whose example exists."
+  ],
+  "testChanges": [
+   "test_quiz_reading_narrowing_requires_subset_and_absent_example adds subtests for a removed key and an added key.",
+   "test_quiz_reading_drop_requires_a_linked_source_example is new; fixture() takes the source lesson as a parameter."
+  ]
+ },
+ "negativeControl": {
+  "reference": "docs/translation-batches/w10-author-validation-001.json",
+  "previousMutations": "The 24 mutations recorded in validation 001 were not rerun; the guards they cover are unchanged.",
+  "method": "Each new guard was removed in place, tools.test_w10_closure was run, and the original checker bytes were restored and compared.",
+  "mutations": [
+   {
+    "guard": "reject a quiz-reading key the source does not have",
+    "exitCode": 1,
+    "failingTest": "test_quiz_reading_narrowing_requires_subset_and_absent_example (subtest: quizKunyomi added although the source has none)"
+   },
+   {
+    "guard": "reject a non-list or removed quiz-reading value",
+    "exitCode": 1,
+    "failingTest": "test_quiz_reading_narrowing_requires_subset_and_absent_example (subtest: quizOnyomi is not an ordered subset of the source)"
+   },
+   {
+    "guard": "report a dropped reading without a linked source example",
+    "exitCode": 1,
+    "failingTest": "test_quiz_reading_drop_requires_a_linked_source_example"
+   }
+  ],
+  "checkerRestoredByteIdentical": true
+ },
+ "localChecks": [
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p \"test_*.py\"",
+   "exitCode": 0,
+   "outputTail": "Ran 147 tests in 83.519s\n\nOK"
+  },
+  {
+   "command": "python -X utf8 -B tools\\validate.py",
+   "exitCode": 0,
+   "output": "0 error(s)"
+  },
+  {
+   "command": "python -X utf8 -B tools\\build_manifest.py",
+   "exitCode": 0,
+   "trackedDiffCommand": "git diff --exit-code manifest.json",
+   "trackedDiffExitCode": 0,
+   "fileMapEntries": 6184,
+   "additionalImages": 3,
+   "additionalSceneCatalogs": 2,
+   "contentVersion": "bed719b0a9b6855f"
+  },
+  {
+   "command": "python -X utf8 -B tools\\check_content_budget.py",
+   "exitCode": 0,
+   "afterManifestGeneration": true,
+   "result": {
+    "files": 6198,
+    "entries": 6207,
+    "retainedBytes": 18169629,
+    "inflatedBytes": 18187793,
+    "localZipBytes": 9071874,
+    "listeningTaskMediaBytes": 0
+   }
+  },
+  {
+   "command": "python -X utf8 -B docs\\translation-batches\\w10-closure-check.py --output <temporary-file>",
+   "exitCode": 0,
+   "outputByteIdenticalTo": "docs/translation-batches/w10-kanji-intake.json",
+   "sha256": "07d913ed88607e9fa2698fe4b8e842bb562d59c572056d0caa091a24caabca32",
+   "errorCount": 0,
+   "unexpectedChanges": 0
+  }
+ ],
+ "ranAt": "2026-12-06T00:16:49+01:00 to 2026-12-06T00:19:53+01:00, on a clean working tree at the stated revision",
+ "ci": {
+  "url": "https://github.com/stop-cran/learning-japanese-ru/actions/runs/47581473201",
+  "head": "500b85ae3752651971371c859d2122011eff523b",
+  "workflow": "Validate Russian content",
+  "check": "validate",
+  "conclusion": "success",
+  "observedSuccessfulSteps": [
+   "full unit suite",
+   "content validator",
+   "content budget",
+   "manifest generation"
+  ]
+ },
+ "limits": [
+  "Independent language and acceptance review is not supplied by these mechanical checks; reviews 001 and recheck 001 remain bound to their stated revisions, and this change does not alter the bytes they reviewed.",
+  "Exports were not regenerated: the diff touches only export-ignore paths, so the archive evidence in validation 002 still describes the runtime bytes.",
+  "No Android, physical device, native-speaker, pilot movement or ordinary Russian release approval."
+ ]
+}
