@@ -1,8 +1,6 @@
 # B263 — independent review of the W7 author candidate
 
-2026-12-05 · [#155](https://github.com/stop-cran/learning-japanese-ru/issues/155). The single native nested read-only reviewer returned this initial pass on the original immutable candidate. This report is not a recheck or acceptance of corrected bytes.
-
-W7 / B263 independent review — model unknown (Auto mode; underlying model not established)
+2026-12-05 · [#155](https://github.com/stop-cran/learning-japanese-ru/issues/155). The single native nested reviewer returned this initial pass on the original immutable candidate. Its [first recheck](w7-b263-independent-recheck-001.md) corrects this pass's provenance: the reviewer created a scratch clone, so the pass was not wholly read-only. This report is not a recheck or acceptance of corrected bytes.
 
 Snapshot: RU candidate f0c926c316b0cf99ba57c3e7aa014823ba7e229e (read only via Git objects; clean shared --no-checkout clone at f0c926c3 for tools); base 4b888753c881ed2cb1822a0244f520488c616fad; EN d63eadfadc0f2615c8266870c5c8a3d61ddf273f (and 6af98cb for 帯 history); draft 33724b0a hash-checked only. No uncommitted changes included.
 
@@ -46,3 +44,5 @@ Optional:
 - Out of scope, pre-existing: words/児童.md quiz_exclusions lists 児童 itself; words/外.md links 中 where EN leaves it plain.
 
 Limits: semantic quiz review = stem scans + manual judgment over all RU titles, not an exhaustive pairwise semantic audit; source captures/TSV not independently re-verified beyond what cards cite; I did not recompute the reconciliation's 62 sentence/reading fragment, 83 ASCII-span and 24 layout-only counts (card reading is consistent with the conventions); no app/old-reader/device check; no native-speaker judgment.
+
+Model: unknown (Auto mode; underlying model not established).

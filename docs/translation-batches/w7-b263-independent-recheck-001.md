@@ -1,8 +1,6 @@
 # W7 — independent recheck of the B263 fixes
 
-The same native nested reviewer that wrote the [initial review](263-words-batch-102-w7-independent-review-001.md) returned this report on 2026-12-05, after the signed fix commit `a0ab825f`. It covers learner content and the two W7 documents as of that commit. It does not cover the later F263-4 fix or acceptance metadata added later: the reviewed-source record, tracking, progress and the manifest that includes them. Its limits include a provenance correction to the initial review: in the first pass the reviewer created a scratch clone, so the initial report's read-only claim is qualified. The initial report is preserved unchanged.
-
-W7 / B263 independent recheck 001 — model unknown (Auto mode; actual report model not independently established)
+The same native nested reviewer that wrote the [initial review](263-words-batch-102-w7-independent-review-001.md) returned this report on 2026-12-05, after the signed fix commit `a0ab825f`. It covers learner content and the two W7 documents as of that commit. It does not cover the later F263-4 fix, acceptance metadata added later (the reviewed-source record, tracking and progress), or a manifest regenerated later. Its limits include a provenance correction to the initial review: in the first pass the reviewer created a scratch clone, so the initial report's read-only claim is qualified. The initial report's text is preserved unchanged.
 
 Snapshot: Recheck a0ab825f2f8ad12e925ae2efafcfc67971124615, parent f0c926c316b0cf99ba57c3e7aa014823ba7e229e; RU baseline 4b888753c881ed2cb1822a0244f520488c616fad; EN d63eadfadc0f2615c8266870c5c8a3d61ddf273f, with 6af98cb717755690a9ca793e5454a96ebd7a8f9f for source history; draft 33724b0a0255eaabf1fe4d4ec5d74d60c86ad7a3 for byte bindings only. No working-copy changes included.
 
@@ -36,3 +34,5 @@ Optional: none beyond the resolved notes above.
 Limits / provenance correction:
 The earlier phase created/extracted a scratch clone, violating the assignment's no-file-creation restriction; its claim to be wholly read-only must not stand unqualified. This repeat did not reuse or delete that scratch material: candidate evidence came from Git objects and in-memory transforms only. The host automatically spooled three oversized tool outputs before bounded rereads, so I cannot certify literally zero host-side file creation. No repository content, branch, commit or remote was changed in this repeat. Preserve the historical report and attach this correction rather than silently rewriting it.
 Pinned JSON families were actually read; public dictionary pages and original dictionary XML were not freshly reacquired, and author inspection summaries were not treated as fresh independent retrieval. No app/old-reader/device/native-speaker check. The reconciliation's separate 83 prose-span / 24 layout-only counts were not independently reproduced; the 62 listed fragments were. CLEAN is limited to the content and evidence stated above, not release acceptance.
+
+Model: unknown (Auto mode; actual report model not independently established).

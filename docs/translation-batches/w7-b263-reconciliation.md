@@ -68,7 +68,7 @@ The [recheck](w7-b263-independent-recheck-001.md) of `a0ab825f` resolved F263-1,
 |---|---|
 | F263-4 | Add `寄せる`–`組み立てる` and `寄せる`–`組む`, each on its own evidence (see the quiz table). |
 
-The recheck also corrects the initial report: its first pass created a scratch clone, so that report's claim to be read-only does not stand unqualified. The initial report is kept unchanged; the correction is in the recheck.
+The recheck also corrects the initial report: its first pass created a scratch clone, so that report's claim to be read-only does not stand unqualified. The report text is kept unchanged; its header now points to the correction in the recheck.
 
 ## Measured ledger delta on source acceptance
 
