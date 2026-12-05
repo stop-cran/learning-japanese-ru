@@ -67,7 +67,7 @@ class W10ClosureTests(unittest.TestCase):
         destination.write_bytes(data)
 
     @contextmanager
-    def fixture(self):
+    def fixture(self, lesson=LESSON):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
 
@@ -107,7 +107,7 @@ class W10ClosureTests(unittest.TestCase):
                 "words/央.md": RECONCILED,
                 "words/中央線.md": DEFERRED.replace(
                     "央".encode(), "[央](../kanji/央.md)".encode()),
-                "kanji/央.md": LESSON,
+                "kanji/央.md": lesson,
                 "kanji/甲.md": RESTORED_SOURCE,
                 "strokes/央.json": stroke,
             }
@@ -203,13 +203,27 @@ class W10ClosureTests(unittest.TestCase):
 
     def test_quiz_reading_narrowing_requires_subset_and_absent_example(self):
         with self.fixture() as root:
-            self.assert_rejected(
-                root, "kanji/央.md",
-                RUSSIAN.replace(b"quizOnyomi: []", "quizOnyomi: [ケイ]".encode()),
-                "kanji/央.md: quizOnyomi is not an ordered subset of the source")
+            cases = [
+                (RUSSIAN.replace(b"quizOnyomi: []", "quizOnyomi: [ケイ]".encode()),
+                 "kanji/央.md: quizOnyomi is not an ordered subset of the source"),
+                (RUSSIAN.replace(b"quizOnyomi: []\n", b""),
+                 "kanji/央.md: quizOnyomi is not an ordered subset of the source"),
+                (RUSSIAN.replace(b"quizOnyomi: []\n", b"quizOnyomi: []\nquizKunyomi: []\n"),
+                 "kanji/央.md: quizKunyomi added although the source has none"),
+            ]
+            for data, error in cases:
+                with self.subTest(error=error):
+                    self.assert_rejected(root, "kanji/央.md", data, error)
             self.write(root, "words/央央.md", "# 央央\n".encode())
             self.assertIn("kanji/央.md: quizOnyomi オウ dropped although its example exists",
                           CHECKER.check()["errors"])
+
+    def test_quiz_reading_drop_requires_a_linked_source_example(self):
+        unlinked = LESSON.replace("[央央](../words/央央.md)".encode(), "央央".encode())
+        with self.fixture(unlinked):
+            self.assertIn(
+                "kanji/央.md: quizOnyomi オウ dropped without a linked source example",
+                CHECKER.check()["errors"])
 
     def test_restoration_without_restored_distractors_keeps_base_distractors(self):
         with self.fixture(), patch.object(CHECKER, "RESTORED_DISTRACTORS", {}):

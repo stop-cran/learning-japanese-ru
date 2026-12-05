@@ -40,7 +40,7 @@ def tree(revision):
     for item in git("ls-tree", "-r", "-z", revision, "--", "kanji", "words", "strokes").split(b"\0"):
         if item:
             info, path = item.split(b"\t", 1)
-            mode, kind, oid = info.split()
+            _mode, kind, oid = info.split()
             if kind == b"blob":
                 entries.append((path.decode("utf-8"), oid))
     raw = subprocess.check_output(
@@ -158,9 +158,9 @@ def restoration(path, original, current, source, exists, errors):
     return row
 
 
-def check(local=None):
+def check():
     base, source = tree(BASE), tree(SOURCE)
-    local = local_tree() if local is None else local
+    local = local_tree()
     exists = local.__contains__
     ledger = json.loads(git("show", f"{BASE}:docs/translation-tracking.json"))
     records = {r["path"]: r for r in ledger["records"]}
@@ -291,12 +291,17 @@ def check(local=None):
                 continue
             dropped = [v for v in en_readings or [] if v not in (ru_readings or [])]
             narrowed[key] = dropped
-            if not isinstance(ru_readings, list) or \
-                    ordered_subset(en_readings or [], ru_readings) != ru_readings:
+            if en_readings is None:
+                errors.append(f"{path}: {key} added although the source has none")
+            elif not isinstance(ru_readings, list) or \
+                    ordered_subset(en_readings, ru_readings) != ru_readings:
                 errors.append(f"{path}: {key} is not an ordered subset of the source")
             for reading in dropped:
-                if not reading_links(path, source[path], reading) or any(
-                        exists(p) for p in reading_links(path, source[path], reading)):
+                linked = reading_links(path, source[path], reading)
+                if not linked:
+                    errors.append(
+                        f"{path}: {key} {reading} dropped without a linked source example")
+                elif any(exists(p) for p in linked):
                     errors.append(f"{path}: {key} {reading} dropped although its example exists")
         row["omittedQuizReadings"] = narrowed
         if not row["strokeByteIdentical"]:
