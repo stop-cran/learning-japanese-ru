@@ -1,0 +1,29 @@
+# W7 — second independent recheck of the B263 fixes
+
+The same native nested reviewer returned this report on 2026-12-05, after the signed commit `a3a57339`, which fixed F263-4. It covers the five files changed in `a0ab825f..a3a57339`; earlier content judgments carry only for unchanged bytes. It does not cover the later F263-5 correction, acceptance metadata added later (the reviewed-source record, tracking and progress), or a manifest regenerated later.
+
+Snapshot: Recheck 2 of a3a573399b13ed28020e879e006f8e27fd39fc42, parent a0ab825f2f8ad12e925ae2efafcfc67971124615; RU baseline 4b888753c881ed2cb1822a0244f520488c616fad; EN d63eadfadc0f2615c8266870c5c8a3d61ddf273f. No working-copy changes included.
+
+Scope / read ledger: All five changed files in a0ab825f..a3a57339: words/寄せる.md (exact delta and full-byte invariants); docs/translation-batches/263-words-batch-102-w7-intake.json (complete parsed delta); docs/translation-batches/w7-b263-reconciliation.md (all 83 lines); docs/translation-batches/w7-b263-independent-recheck-001.md (all 38 lines, compared with my exact sent report); manifest.json (all payload hashes recalculated). Reread words/組み立てる.md:1-38 and words/組む.md:1-38, and all 97 lines of tools/build_manifest.py. Previous source-backed content judgments are retained only for unchanged bytes; this is not another full 30-card/source audit. No fresh dictionary retrieval.
+
+Verdicts for a3a573399b13ed28020e879e006f8e27fd39fc42: correctness CLEAN; coverage NEEDS FIX (one new documentary claim, F263-5); Russian comprehensibility CLEAN; Russian quiz choices CLEAN. The learner-content fix is complete, but I cannot give four-CLEAN acceptance of these five files until the small documentary correction below.
+
+Verified technical results:
+- The only card change is appending 組み立てる and 組む to 寄せる.quiz_exclusions at line 9. Its original 27 exclusions remain in order; all 29 IDs are unique and resolve to word cards. All other bytes of this card, including Japanese text, Russian title/body and examples, are unchanged. Both comparison cards are unchanged.
+- The intake has exactly one changed record out of 41. Its only changed fields are candidateGitBlob, candidateRawSha256, candidateSha256, quizExclusions and rationale. All three new hash/blob bindings match the actual card; the list matches exactly. The other 40 records and every non-payload field are unchanged.
+- Recomputed all 6,009 manifest payload hashes (6,004 files, 3 images, 2 scene catalogs) from Git blobs in memory. Result: dc40f5c88576f015; semantic equality and canonical-byte equality both true. Only words/寄せる.md has a changed payload hash. Manifest raw SHA-256: 2e969c2c86294877295a569bc6a1c904c3c0234b8ebce806ce3c98d27309a8e1.
+- Reconciliation lines 45-46 preserve two independent Russian-polysemy rationales; lines 65-71 correctly record F263-4 and the provenance correction. All six relative Markdown link occurrences in this document resolve.
+- The initial historical review, translation-tracking.json and translation-progress.json are byte-identical to the parent. The new persisted recheck preserves every finding, verdict, limitation and provenance correction. It is faithful in substance but NOT literally verbatim: the terminal Model line was moved into the added header at line 5. Exact comparison confirms there is no other report-body change. Persisted file raw SHA-256: 4ee14a1edea903c614c1f8fe8f8dc20f4019b6fef61d519c17902b550a0dc2b9.
+
+Findings / dispositions:
+F263-4 resolved (high confidence). words/寄せる.md:9 now contains both direct pairs, supported separately by words/組み立てる.md:4,16-18 and words/組む.md:15-19. The intake and reconciliation agree. No new Japanese meaning was introduced and no transitive exclusion was substituted. F263-1/2/3 remain resolved; their bytes are unchanged. The two previous optional notes remain resolved, and the 児童 self-exclusion allegation remains withdrawn.
+
+F263-5 — Low; facet 2 / documentary accuracy; unresolved; docs/translation-batches/w7-b263-independent-recheck-001.md:3.
+The added header says the later acceptance metadata are “the reviewed-source record, tracking, progress and the manifest that includes them”. The runtime manifest does not include those developer documents. Its actual 6,009 payload paths contain zero docs/ entries; docs/translation-tracking.json and docs/translation-progress.json are absent. tools/build_manifest.py:14,25-28,31-72 enumerates only content/media folders. This wording can wrongly suggest that a manifest hash binds the acceptance records.
+Fix only the author-added header, preserving the historical report body. For example: “It does not cover the later F263-4 fix, subsequent acceptance metadata (the reviewed-source record, tracking and progress), or a subsequently regenerated manifest.” Evidence: exact header, inspected generator, and the freshly reconstructed manifest membership. Confidence: high. This is a documentation-only issue, not a content, manifest-generation or quiz regression.
+
+Optional: If literal “verbatim” preservation is desired, restore the final “Model: unknown (Auto mode; actual report model not independently established).” line inside the report body. Its information is already retained in the header, so no substantive attribution was lost.
+
+Limits: No repository files/clones/artifacts were created, edited or deleted in this second recheck; only Git-object reads and in-memory scripts were used. No generator, validator, test suite, archive budget, runtime option draw, app/device or native-speaker check was run. Previous bounded semantic-review limitations still apply; unchanged prior evidence is not a new whole-corpus audit. Tracking/progress acceptance updates remain outside this snapshot. Review of content is not release permission.
+
+Model: unknown (Auto mode; actual report model not independently established).
