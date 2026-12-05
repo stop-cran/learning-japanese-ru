@@ -629,10 +629,56 @@ class ValidateTests(unittest.TestCase):
                 self.check_card(self.word_path)
                 self.assertEqual([], validate.errors)
 
-    def test_word_quiz_exclusion_rule_does_not_change_legacy_kanji_behavior(self):
-        self.write("kanji/日.md", KANJI_HEADER + "\nquiz_exclusions: []\nquiz_exclusions: []", KANJI_BODY)
-        self.check_card(self.kanji_path)
-        self.assertEqual([], validate.errors)
+    def test_kanji_exclusions_allow_absent_empty_and_one_sided_declarations(self):
+        (self.root / "kanji" / "火.md").touch()
+        for extra in ("", "\nquiz_exclusions: []", "\nquiz_exclusions: [火]",
+                      "\nquiz_exclusions: ['火']", "\nquiz_exclusions: [\"火\"]",
+                      "\n# quiz_exclusions: [月]\nquiz_exclusions: [火]"):
+            with self.subTest(extra=extra):
+                validate.errors.clear()
+                self.write("kanji/日.md", KANJI_HEADER + extra, KANJI_BODY)
+                self.check_card(self.kanji_path)
+                self.assertEqual([], validate.errors)
+
+    def test_kanji_exclusions_reject_non_lists_and_malformed_declarations(self):
+        for extra in ("quiz_exclusions: null", "quiz_exclusions: 火",
+                      "quiz_exclusions: [1]", "quiz_exclusions: [true]",
+                      "quiz_exclusions: []\nquiz_exclusions: []",
+                      "'quiz_exclusions': []", " quiz_exclusions: []",
+                      "quiz_exclusions: [] # hidden", "quiz_exclusions:\n  - 火",
+                      r'"\u0071uiz_exclusions": [火]' + "\nquiz_exclusions: []",
+                      "!!str quiz_exclusions: [火]\nquiz_exclusions: []",
+                      "&key quiz_exclusions: [火]\nquiz_exclusions: []"):
+            with self.subTest(extra=extra):
+                validate.errors.clear()
+                self.write("kanji/日.md", KANJI_HEADER + "\n" + extra, KANJI_BODY)
+                meta, _ = validate.parse(self.kanji_path)
+                if meta is not None:
+                    validate.check_kanji(self.kanji_path, meta, {})
+                self.assert_error("'quiz_exclusions'")
+
+    def test_kanji_exclusions_reject_invalid_references_and_distractor_overlap(self):
+        (self.root / "kanji" / "火.md").touch()
+        original, _ = validate.parse(self.kanji_path)
+        for choices, message in (
+                (["火", "火"], "must not contain repeated"),
+                (["日"], "must not include the card itself"),
+                (["水"], "has no card with that exact ID"),
+                (["月"], "also listed in 'quiz_exclusions'"),
+                (["火山"], "single non-control kanji ID"),
+                ([""], "single non-control kanji ID"),
+                (["/"], "single non-control kanji ID"),
+                (["\\"], "single non-control kanji ID"),
+                ([" "], "single non-control kanji ID"),
+                (["\x00"], "single non-control kanji ID"),
+                (["\x7f"], "single non-control kanji ID"),
+                (["\ud800"], "single non-control kanji ID"),
+                (["\ufdd0"], "single non-control kanji ID"),
+                (["\uffff"], "single non-control kanji ID")):
+            with self.subTest(choices=choices):
+                validate.errors.clear()
+                validate.check_kanji(self.kanji_path, dict(original, quiz_exclusions=choices), {})
+                self.assert_error(message)
 
     def test_word_keys_reject_encoded_tagged_and_anchored_duplicate_exclusions(self):
         for key in (r'"\u0071uiz_exclusions"', r'"\x71uiz_exclusions"',
