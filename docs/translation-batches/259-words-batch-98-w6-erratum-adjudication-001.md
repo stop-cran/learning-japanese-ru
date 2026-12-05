@@ -32,6 +32,6 @@ The B259 intake is accurate: its `words/片仮名.md` entry lists both `kanji/�
 
 ## Scope of this erratum
 
-- The tracking ledger and the learner bytes were correct at `f8c2d28f` and are unchanged at RU `0f1d7eae`.
+- The four affected tracking records and learner cards were correct at `f8c2d28f` and are unchanged at RU `0f1d7eae`. The tracking file as a whole did change in W5.
 - No acceptance, binding, progress count or content version changes.
 - The W6 independent reviewer checks this receipt; see the [W6 reconciliation](w6-b262-reconciliation.md).
