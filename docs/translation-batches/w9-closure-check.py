@@ -255,10 +255,10 @@ def check():
     return result
 
 
-if __name__ == "__main__":
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     report = check()
     if args.output:
         args.output.write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n",
@@ -266,4 +266,8 @@ if __name__ == "__main__":
     print(json.dumps(report["summary"], ensure_ascii=False, sort_keys=True))
     for error in report["errors"]:
         print(error)
-    raise SystemExit(bool(report["errors"]))
+    return 1 if report["errors"] else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

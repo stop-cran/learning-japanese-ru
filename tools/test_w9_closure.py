@@ -147,6 +147,17 @@ class W9ClosureTests(unittest.TestCase):
         self.assertEqual(["無"], lesson["omittedQuizExclusions"])
         self.assertEqual(["無.md"], lesson["omittedOptionalLinks"])
 
+    def test_main_writes_report_and_exits_nonzero_on_errors(self):
+        with (self.fixture() as root, tempfile.TemporaryDirectory() as directory,
+              patch("builtins.print")):
+            output = Path(directory) / "intake.json"
+            self.assertEqual(0, CHECKER.main(["--output", str(output)]))
+            self.assertEqual([], json.loads(output.read_text(encoding="utf-8"))["errors"])
+            (root / "words/新語.md").unlink()
+            self.assertEqual(1, CHECKER.main(["--output", str(output)]))
+            self.assertIn("words/新語.md: not authored",
+                          json.loads(output.read_text(encoding="utf-8"))["errors"])
+
     def test_examples_accept_fullwidth_reading_layout(self):
         with self.fixture() as root:
             self.write(root, "words/新語.md", RUSSIAN.replace(
@@ -159,6 +170,9 @@ class W9ClosureTests(unittest.TestCase):
                 ("words/新語.md", None, "words/新語.md: not authored"),
                 ("words/新語.md", RUSSIAN.replace(
                     "reading: しんご".encode(), "reading: しんごう".encode()),
+                 "words/新語.md: Japanese metadata differs"),
+                ("words/新語.md", RUSSIAN.replace(
+                    "reading: しんご\n".encode(), "reading: しんご\njlpt: 5\n".encode()),
                  "words/新語.md: Japanese metadata differs"),
                 ("words/新語.md", RUSSIAN.replace(
                     "quiz_exclusions: [中]".encode(), b"quiz_exclusions: []"),
