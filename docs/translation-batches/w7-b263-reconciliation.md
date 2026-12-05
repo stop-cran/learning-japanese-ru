@@ -12,7 +12,7 @@ The lane commit was read as immutable objects, not merged. Its manifest was disc
 
 ## What changed
 
-- **Examples follow the target layout.** The 62 listed sentence/reading fragments in the 30 new cards match the target exactly. The draft wrote each pair as `。（…）—`; the target uses a space and ASCII parentheses, sometimes with the reading on its own indented line. At the author candidate, 24 cards differ from the draft only in this layout. In `平日` a link also moves across a line break; the rendered text is unchanged.
+- **Examples follow the target layout.** The 62 listed sentence/reading fragments in the 30 new cards match the target exactly. The draft wrote each pair as `。（…）—`; the target uses a space and ASCII parentheses, sometimes with the reading on its own indented line. A separate scan of the whole target text of these cards found 83 sentence or phrase spans with an ASCII-parenthesized reading, listed examples included; each appears in RU unchanged once whitespace and link markup are collapsed. That scan does not compare line breaks in prose. Single-word reading notes in prose keep the RU full-width style. At the author candidate, 24 cards differ from the draft only in this layout. In `平日` a link also moves across a line break; the rendered text is unchanged.
 - **Six new cards changed beyond layout.** Each change follows the target line named.
   - `体積`: the draft linked 面積 in the comparison. The target leaves it plain there, so RU does too, although `面積` has an RU card.
   - `寝台`: adds the target's warning that JMdict's “couch” belongs to the bed/lying-down meaning and is not a rule that every living-room ソファー is ordinarily called 寝台. RU renders “couch” as «кушетка как ложе для лежания».
