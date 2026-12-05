@@ -9429,9 +9429,10 @@ see the [B257 reconciliation](translation-batches/257-words-batch-96-reconciliat
 After B258 (W3, manifest `0063d93a9c399f49`, 5,854 files) it reports **4,851 reviewed-current /
 1,008 source-changed / 7 reviewed runtime-blocked / 1 draft-review-stale / 5,184 pending of 11,051**;
 see the [B258 reconciliation](translation-batches/258-words-batch-97-reconciliation-001.md).
-After B259 (W4, manifest `1781e913352fd676`, 5,884 files) it reports **4,884 reviewed-current /
+After B259 (W4, manifest `c951fee5ccd73cc8`, 5,884 files) it reports **4,884 reviewed-current /
 1,005 source-changed / 7 reviewed runtime-blocked / 1 draft-review-stale / 5,154 pending of 11,051**;
-see the [B259 reconciliation](translation-batches/259-words-batch-98-reconciliation-001.md).
+see the [B259 reconciliation](translation-batches/259-words-batch-98-reconciliation-001.md)
+and its [self-review fix](translation-batches/259-words-batch-98-w4-self-review-fix-001.md).
 Changed English-only prose still expires review even when the invariant projection is unchanged.
 
 `translation-tracking.json` retains the 51 Pilot A and30 Pilot B runtime review records and
