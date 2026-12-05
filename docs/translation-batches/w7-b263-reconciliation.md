@@ -23,19 +23,40 @@ The lane commit was read as immutable objects, not merged. Its manifest was disc
 - **Rebind to the merged W6 cards, not to the lane's base.** The draft was written on top of the unreviewed B262 draft, which W6 re-authored. The draft's link `引き返す` → `帰す` is applied to W6's merged `引き返す` text; nothing else in the draft's older `引き返す` text is kept. `小学生` links W6's `児童` and quotes its merged title «дети; младшие школьники».
 - **Reconcile the whole changed-source card.** `kanji/帯.md` changed in content between `6af98cb` and `d63eadf`. RU adds the 携帯 word item (RU `words/携帯.md` is absent, so it stays plain) and extends the JMdict metadata line with the continuation snapshot 2026-12-01, entry 1250680, as the target does.
 - **Navigation edits.** Each adds links to new cards of this cohort at the places the target links them: `kanji/寺.md` → `寺院`; `kanji/専.md` → `専制` (2); `kanji/将.md` → `将棋` (2); `kanji/帯.md` → `寒帯`; `words/外.md` → `屋外`; `words/対立.md` → `対照`; `words/引き返す.md` → `帰す`; `words/整数.md` → `小数`; `words/構造.md` → `工事`; `words/職人.md` → `工員`; `words/面積.md` → `体積`. Apart from 帯 and 整数, the target bytes of these cards are identical at `6af98cb` and `d63eadf`. `整数` was already bound to `d63eadf` at the baseline. Except for 帯, the visible text is unchanged.
-- **Three older omissions are now listed.** At the baseline, `kanji/帯.md` left `words/包帯.md` plain and `words/構造.md` left `kanji/造.md` plain, although the target already linked both at `6af98cb`. `words/整数.md` was bound to `d63eadf` in W3 with `kanji/整.md` plain; the [W3 reconciliation](258-words-batch-97-reconciliation-001.md) states that deferral, but the ledger record did not list it. W7 lists all three. This is the same kind of description gap that W6 recorded for 団 → 団地.
+- **Older unlisted omissions.** At the baseline, the ledger records of the 11 existing cards W7 edits listed only `外` → `屋外` and `引き返す` → `帰す`. Those cards also left these target-linked paths plain without listing them: `kanji/寺.md` → `寺院`; `kanji/専.md` → `専制`; `kanji/将.md` → `将棋`; `kanji/帯.md` → `包帯`, `寒帯`; `words/対立.md` → `対照`; `words/整数.md` → `整`, `小数`; `words/構造.md` → `造`, `工事`; `words/職人.md` → `工員`; `words/面積.md` → `体積`. W7 links every one of these that it adds. Three stay absent after W7, and W7 now lists them:
+  - `kanji/帯.md` leaves `words/包帯.md` plain;
+  - `words/構造.md` leaves `kanji/造.md` plain;
+  - `words/整数.md` leaves `kanji/整.md` plain.
+
+  The target already linked the first two at `6af98cb`. `整数` was bound to `d63eadf` in W3; the [W3 reconciliation](258-words-batch-97-reconciliation-001.md) states that deferral, but the ledger record did not list it. This is the same kind of description gap that W6 recorded for 団 → 団地.
 
 ## Russian quiz choices
 
-The English exclusions remain in order. Each additional pair is direct, not transitive, and is declared on the new card. All three were already in the draft:
+The English exclusions remain in order. Each additional pair is direct, not transitive, and is declared on the new card. The draft had the first three; the [independent review](263-words-batch-102-w7-independent-review-001.md) found the last three:
 
 | Bare prompt | Additional excluded option | Evidence and boundary |
 |---|---|---|
 | 分量 | 多少 | 分量 «количество (ингредиентов и т. п.); объём (текста, работы)» and 多少 «немного; количество» share the answer «количество». The Japanese words are not synonyms. |
 | 寄せる | くっつける | 寄せる «придвигать; собирать; присылать; прибавлять» and くっつける «приклеивать; придвигать вплотную»: «придвигать» fits both prompts. |
 | 寝台 | ベッド | In EN both titles are exactly “bed”, and the [word quiz](https://github.com/stop-cran/learning-japanese/blob/d63eadfadc0f2615c8266870c5c8a3d61ddf273f/docs/content-format.md#word-article) deduplicates exact titles. RU «кровать; спальное место» and «кровать» differ as strings but not as answers, so the pair must be declared. |
+| 帰す | 放す | 帰す «отпускать домой; отправлять назад» and 放す «отпускать; выпускать на волю»: «отпускать» fits a 帰す prompt (its example «Учитель рано отпустил учеников домой»), and «отпускать домой» is a plausible pick for 放す. The overlap is RU-introduced: the target's “send home; send back” and “release; let go” share no label. |
+| 帰す | 送る | 送る «отправлять; провожать»: bare «отправлять» also covers sending a person back. Inherited from the target (“send home; send back” and “send; escort”, unpaired there). Declared conservatively; it does not equate escorting someone with sending them home. |
+| 寺院 | 神社 | 寺院 «храм; культовое сооружение» and 神社 «синтоистское святилище»: a shrine is a «культовое сооружение», and Russian often calls it «синтоистский храм». Partly inherited (“temple; religious building” and “Shinto shrine”, unpaired in the target); the card itself contrasts 神社 and allows 寺院 for other religions. |
 
 An exact-label scan compared each `;`-separated label of the 30 new titles with every RU `words/` and `kanji/` title. Each word–word overlap it found is already a declared pair: 寄せる–拾う and 寄せる–集める («собирать»), 寄せる–足す («прибавлять»), 寝台–ベッド, 巡る–関わる and 巡査–警官. It also found «собирать» in the kanji titles 収, 拾 and 集. The [target format](https://github.com/stop-cran/learning-japanese/blob/d63eadfadc0f2615c8266870c5c8a3d61ddf273f/docs/content-format.md) declares word exclusions by word ID and kanji exclusions by kanji ID; it has no word–kanji pair, so none is declared. The scan matches strings only; semantic overlaps are left to the independent review. No runtime option draw or device behavior was observed.
+
+## Changes after the first B263 review
+
+The [initial review](263-words-batch-102-w7-independent-review-001.md) of `f0c926c3` found three quiz issues and made three optional notes. The regenerated intake records the corrected bytes; it is not a review of the fixes.
+
+| Finding | Author disposition |
+|---|---|
+| F263-1 | Add `帰す`–`放す` (see the quiz table). |
+| F263-2 | Add `帰す`–`送る`. |
+| F263-3 | Add `寺院`–`神社`. |
+| Optional: `小学生` | The guidance sentence now ends «а не судите о ступени обучения по одному 小», as the target warns against using “small” alone to infer someone's school level. It no longer says the school level shows a child's age. |
+| Optional: older omissions | The bullet now lists every target-linked path the 11 existing cards left plain and unlisted at the baseline, and names the three that stay absent. |
+| Optional: `児童` self-exclusion | Not reproduced. `words/児童.md` lists `[子, 子供, 少年, 生徒]`, as the target does; no RU `words/` or `kanji/` card lists itself. The extra `外` → `中` link is pre-existing and outside W7. |
 
 ## Measured ledger delta on source acceptance
 
