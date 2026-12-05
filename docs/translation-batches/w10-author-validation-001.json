@@ -1,0 +1,161 @@
+{
+ "schemaVersion": 1,
+ "kind": "author-mechanical-validation-not-semantic-acceptance",
+ "date": "2026-12-06",
+ "revision": "b23057036dc87a95c031ce0516420c32d18db1b5",
+ "baseRevision": "0d2a21d268687a5ecb7dc62acc0657e8adb1a287",
+ "sourceRevision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "environment": {
+  "platform": "Windows",
+  "python": "3.13.14",
+  "git": "2.56.1.windows.1",
+  "gh": "2.103.3"
+ },
+ "negativeControl": {
+  "checker": "b23057036dc87a95c031ce0516420c32d18db1b5:docs/translation-batches/w10-closure-check.py",
+  "testsFrom": "b23057036dc87a95c031ce0516420c32d18db1b5:tools/test_w10_closure.py",
+  "command": "python -X utf8 -B -m unittest tools.test_w10_closure",
+  "method": "Each mutation replaces one exact snippet occurring once in the checker, runs the W10 test module, then restores the checker bytes.",
+  "mutations": [
+   "reconcile-counts",
+   "reconcile-examples",
+   "reconcile-available-links",
+   "deferred-card-edited",
+   "baseline-status",
+   "restoration-link-counts",
+   "unwrap-only-added",
+   "wrapper-only",
+   "wrapper-target-counts",
+   "restoration-other-metadata",
+   "restoration-exclusions",
+   "restoration-exclusion-order",
+   "restoration-exclusion-duplicates",
+   "restoration-distractors",
+   "unrestored-distractors-unchanged",
+   "out-of-scope-change",
+   "not-authored",
+   "stroke-bytes",
+   "japanese-metadata",
+   "retained-exclusions",
+   "lesson-distractor-order",
+   "lesson-available-links",
+   "reading-ordered-subset",
+   "reading-dropped-with-example"
+  ],
+  "failedMutations": 24,
+  "survivingMutations": [],
+  "restoredOutputTail": "Ran 8 tests in 14.754s OK",
+  "history": "An earlier author run on uncommitted bytes left 4 of 24 mutations surviving; tests for those guards were added before this revision. This record covers only the rerun against the committed revision.",
+  "scope": "Author rerun on 2026-12-06 against the committed checker and tests. It proves only the listed guards, not the semantic content."
+ },
+ "localChecks": [
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p \"test_*.py\"",
+   "exitCode": 0,
+   "outputTail": "Ran 146 tests in 72.591s\n\nOK"
+  },
+  {
+   "command": "python -X utf8 -B tools\\validate.py",
+   "exitCode": 0,
+   "output": "0 error(s)"
+  },
+  {
+   "command": "python -X utf8 -B tools\\build_manifest.py",
+   "exitCode": 0,
+   "repeatedGenerationUnchanged": true,
+   "fileMapEntries": 6184,
+   "additionalImages": 3,
+   "additionalSceneCatalogs": 2,
+   "contentVersion": "08bf19502b1a0372"
+  },
+  {
+   "command": "python -X utf8 -B tools\\check_content_budget.py",
+   "exitCode": 0,
+   "afterManifestGeneration": true,
+   "result": {
+    "files": 6198,
+    "entries": 6207,
+    "retainedBytes": 18169150,
+    "inflatedBytes": 18187314,
+    "localZipBytes": 9071758,
+    "listeningTaskMediaBytes": 0
+   }
+  },
+  {
+   "command": "python -X utf8 -B docs\\translation-batches\\w10-closure-check.py --output docs\\translation-batches\\w10-kanji-intake.json",
+   "exitCode": 0,
+   "evidence": "docs/translation-batches/w10-kanji-intake.json",
+   "inboundCards": 95,
+   "inboundByBaseStatus": {
+    "reviewed-current": 72,
+    "source-changed": 23
+   },
+   "wrapperClosureCards": 63,
+   "addedLinkOccurrences": 66,
+   "wholeReconciledSourceChangedCards": 23,
+   "restorationCards": 12,
+   "restorationInboundLinkOccurrences": 25,
+   "restoredExclusionPairs": 27,
+   "restoredDistractors": 2,
+   "newRuntimeLessons": 34,
+   "unexpectedChanges": 0,
+   "errorCount": 0
+  }
+ ],
+ "ci": {
+  "url": "https://github.com/stop-cran/learning-japanese-ru/actions/runs/47568508152",
+  "head": "b23057036dc87a95c031ce0516420c32d18db1b5",
+  "workflow": "Validate Russian content",
+  "check": "validate",
+  "conclusion": "success",
+  "observedSuccessfulSteps": [
+   "full unit suite",
+   "content validator",
+   "content budget",
+   "manifest generation and tracked diff check"
+  ],
+  "coverageThreshold": "No numeric coverage gate is configured in the repository or its CI workflow; the required unit and content checks are separate."
+ },
+ "exports": [
+  {
+   "kind": "local-git-archive",
+   "commandTemplate": "git archive --format=zip --prefix=repository/ --output=<local-file> <revision>",
+   "revision": "b23057036dc87a95c031ce0516420c32d18db1b5",
+   "sha256": "6e518d87f60b869f116fc9363b68be633a240947114e01edbb62303b1b8f4544",
+   "bytes": 9183472,
+   "root": "repository/",
+   "entries": 6207,
+   "byteIdenticalChangedRuntimeFiles": 167,
+   "includedLicenseFiles": [
+    "LICENSE",
+    "NOTICE.md",
+    "UNICODE-LICENSE.txt"
+   ],
+   "developerDocsExcluded": true
+  },
+  {
+   "kind": "public-github-commit-zip",
+   "url": "https://codeload.github.com/stop-cran/learning-japanese-ru/zip/b23057036dc87a95c031ce0516420c32d18db1b5",
+   "revision": "b23057036dc87a95c031ce0516420c32d18db1b5",
+   "sha256": "f78d1993a9fa6330b076821638fac5739f698b4695c700deea8c0fc4c76acbb0",
+   "bytes": 9816586,
+   "root": "learning-japanese-ru-b23057036dc87a95c031ce0516420c32d18db1b5/",
+   "entries": 6207,
+   "byteIdenticalChangedRuntimeFiles": 167,
+   "byteIdenticalLicenseFiles": [
+    "LICENSE",
+    "NOTICE.md",
+    "UNICODE-LICENSE.txt"
+   ],
+   "developerDocsExcluded": true,
+   "contentVersion": "08bf19502b1a0372",
+   "scope": "Actual public commit ZIP downloaded on a computer; the 167 changed runtime files (34 new lessons, 34 stroke files, 12 restoration lessons, 86 changed words, manifest.json) were compared with the commit's Git blobs, with 0 mismatches and 0 missing. Not evidence of an application or device download."
+  }
+ ],
+ "limits": [
+  "Independent language and acceptance review is not supplied by these mechanical checks.",
+  "No Android, physical device, native-speaker, pilot movement or ordinary Russian release approval.",
+  "Archive byte counts and hashes are distinct export variants, not interchangeable measurements.",
+  "A later learner-content change requires new checks for the changed bytes; this record remains bound to its stated revision."
+ ]
+}
