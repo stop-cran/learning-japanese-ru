@@ -180,6 +180,9 @@ class W9ClosureTests(unittest.TestCase):
                  "words/中央.md: wrapper or target-count mismatch"),
                 ("words/中央.md", WRAPPER_BASE,
                  "words/中央.md: wrapper or target-count mismatch"),
+                ("words/中央.md", WRAPPER_CURRENT.replace(
+                    "См. 中".encode(), "См. [中](中.md)".encode()),
+                 "words/中央.md: wrapper or target-count mismatch"),
                 ("words/菓.md", RECONCILED.replace(
                     "[新語](新語.md)".encode(), "[新語](新語.md)、[新語](新語.md)".encode()),
                  "words/菓.md: reconciliation links or examples differ"),

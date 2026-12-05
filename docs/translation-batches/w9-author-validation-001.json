@@ -1,0 +1,151 @@
+{
+ "schemaVersion": 1,
+ "kind": "author-mechanical-validation-not-semantic-acceptance",
+ "date": "2026-12-05",
+ "revision": "614c65142be3ee281098704ff66107a63f45c355",
+ "baseRevision": "c9042d017c509e9e34b09b75ab365998936f913a",
+ "sourceRevision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "environment": {
+  "platform": "Windows",
+  "python": "3.13.14",
+  "git": "2.56.1.windows.1",
+  "gh": "2.103.3"
+ },
+ "negativeControl": {
+  "checker": "614c65142be3ee281098704ff66107a63f45c355:docs/translation-batches/w9-closure-check.py",
+  "testsFrom": "614c65142be3ee281098704ff66107a63f45c355:tools/test_w9_closure.py",
+  "command": "python -X utf8 -B -m unittest tools.test_w9_closure",
+  "method": "Each mutation replaces one exact snippet occurring once in the checker, runs the W9 test module, then restores the checker bytes.",
+  "mutations": [
+   "reconcile-counts",
+   "reconcile-examples",
+   "reconcile-available-links",
+   "deferred-card-edited",
+   "baseline-status",
+   "baseline-prelinked",
+   "wrapper-only",
+   "wrapper-target-counts",
+   "unwrap-only-added",
+   "dropped-word-authored",
+   "dropped-inbound-edited",
+   "not-authored",
+   "japanese-metadata",
+   "retained-exclusions",
+   "lesson-examples",
+   "lesson-available-links",
+   "fullwidth-reading-layout"
+  ],
+  "failedMutations": 16,
+  "survivingMutations": [
+   "unwrap-only-added"
+  ],
+  "restoredOutputTail": "Ran 6 tests in 10.630s OK",
+  "finding": "At this revision no test covered the guard that unwraps only target-added cohort links: replacing `if destination in additions:` with `if True:` passed, so an extra non-cohort wrapper on a wrapper-only card would go undetected. A rejecting test case was added after this revision; its result is recorded with the next author revision.",
+  "scope": "Author rerun on 2026-12-05 against the committed checker and tests. It proves only the listed guards, not the semantic content."
+ },
+ "localChecks": [
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p \"test_*.py\"",
+   "exitCode": 0,
+   "outputTail": "Ran 137 tests in 53.813s\n\nOK"
+  },
+  {
+   "command": "python -X utf8 -B tools\\validate.py",
+   "exitCode": 0,
+   "output": "0 error(s)"
+  },
+  {
+   "command": "python -X utf8 -B tools\\build_manifest.py",
+   "exitCode": 0,
+   "repeatedGenerationUnchanged": true,
+   "fileMapEntries": 6116,
+   "additionalImages": 3,
+   "additionalSceneCatalogs": 2,
+   "contentVersion": "36ec849c78ee05f5"
+  },
+  {
+   "command": "python -X utf8 -B tools\\check_content_budget.py",
+   "exitCode": 0,
+   "afterManifestGeneration": true,
+   "result": {
+    "files": 6130,
+    "entries": 6139,
+    "retainedBytes": 17865769,
+    "inflatedBytes": 17883933,
+    "localZipBytes": 8943118,
+    "listeningTaskMediaBytes": 0
+   }
+  },
+  {
+   "command": "python -X utf8 -B docs\\translation-batches\\w9-closure-check.py --output docs\\translation-batches\\w9-words-intake.json",
+   "exitCode": 0,
+   "evidence": "docs/translation-batches/w9-words-intake.json",
+   "inboundCards": 69,
+   "wrapperOnlyCards": 63,
+   "wrapperOnlyOccurrences": 92,
+   "wholeReconciledCards": 6,
+   "wholeReconciledOccurrences": 7,
+   "deferredInboundLinks": 1,
+   "newRuntimeLessons": 52,
+   "newLessonSourceExamples": 107,
+   "errorCount": 0
+  }
+ ],
+ "ci": {
+  "url": "https://github.com/stop-cran/learning-japanese-ru/actions/runs/47544882145",
+  "head": "614c65142be3ee281098704ff66107a63f45c355",
+  "workflow": "Validate Russian content",
+  "check": "validate",
+  "conclusion": "success",
+  "observedSuccessfulSteps": [
+   "full unit suite",
+   "content validator",
+   "content budget",
+   "manifest generation and tracked diff check"
+  ],
+  "coverageThreshold": "No numeric coverage gate is configured in the repository or its CI workflow; the required unit and content checks are separate."
+ },
+ "exports": [
+  {
+   "kind": "local-git-archive",
+   "commandTemplate": "git archive --format=zip --prefix=repository/ --output=<local-file> HEAD",
+   "revision": "614c65142be3ee281098704ff66107a63f45c355",
+   "sha256": "1a958fa598c1c27f264727efae55037d141f4c786b230ca6de34f0b2874b7931",
+   "bytes": 9053608,
+   "root": "repository/",
+   "entries": 6139,
+   "byteIdenticalChangedRuntimeFiles": 122,
+   "includedLicenseFiles": [
+    "LICENSE",
+    "NOTICE.md",
+    "UNICODE-LICENSE.txt"
+   ],
+   "developerDocsExcluded": true
+  },
+  {
+   "kind": "public-github-commit-zip",
+   "url": "https://codeload.github.com/stop-cran/learning-japanese-ru/zip/614c65142be3ee281098704ff66107a63f45c355",
+   "revision": "614c65142be3ee281098704ff66107a63f45c355",
+   "sha256": "b31c8aebf0e2ff6e79f4054d1e1e542f25f8b9e853e9d91074c47617ced21772",
+   "bytes": 9679786,
+   "root": "learning-japanese-ru-614c65142be3ee281098704ff66107a63f45c355/",
+   "entries": 6139,
+   "byteIdenticalChangedRuntimeFiles": 122,
+   "byteIdenticalLicenseFiles": [
+    "LICENSE",
+    "NOTICE.md",
+    "UNICODE-LICENSE.txt"
+   ],
+   "developerDocsExcluded": true,
+   "contentVersion": "36ec849c78ee05f5",
+   "scope": "Actual public commit ZIP downloaded on a computer; the 122 changed runtime files (52 new lessons, 69 changed inbound cards, manifest.json) were compared with the commit's Git blobs, with 0 mismatches and 0 missing. Not evidence of an application or device download."
+  }
+ ],
+ "limits": [
+  "Independent language and acceptance review is not supplied by these mechanical checks.",
+  "The negative control found one untested guard at this revision; the fix is outside this revision.",
+  "No Android, physical device, native-speaker, pilot movement or ordinary Russian release approval.",
+  "Archive byte counts and hashes are distinct export variants, not interchangeable measurements.",
+  "A later learner-content change requires new checks for the changed bytes; this record remains bound to its stated revision."
+ ]
+}
