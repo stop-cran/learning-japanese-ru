@@ -28,7 +28,7 @@ At the author candidate the English exclusions remain in order. The additional p
 | 役者 | 俳優 | Both actual RU titles are «актёр; актриса». The secondary “clever person” sense of 役者 does not remove the acting sense. |
 | 意義 | 意味 | The RU title for 意味 includes «смысл», which fits 意義, despite the latter’s emphasis on significance or value. |
 | 御手洗 | お手洗い, トイレ, 手洗い | EN batch 10 `reviewEvidence.comparisonEntryFamilies["1002100"]` lists the exact spelling 御手洗, reading おてあらい and unrestricted restroom sense. Each RU option includes that sense. This does **not** teach the shrine word みたらし as “restroom”. |
-| 御無沙汰 | 無沙汰, 久しぶり | The first is the base word for the same lack of contact. The second title, «после долгого перерыва», can fit a greeting after long silence; it is broader outside that setting. The draft’s 不通 safeguard was dropped: its «перерыв сообщения; отсутствие связи» concerns disrupted or unavailable communication. Long personal silence does not establish an outage. |
+| 御無沙汰 | 無沙汰, 久しぶり | The first is the base word for the same lack of contact. The second title, «после долгого перерыва», can fit a greeting after long silence; it is broader outside that setting. At this first candidate the draft’s 不通 safeguard was dropped because the Japanese words describe different things. That decision missed the breadth of the Russian answer and was reversed after F261-2 below. |
 
 The source rows, existing comparison articles and actual Russian titles support these specific choices. No runtime option draw or device behavior was observed; neither title matching nor the repository validator establishes exhaustive semantic separation.
 
@@ -42,6 +42,19 @@ The intakes remain a record of `85be7de1`, not a substitute for a review of the 
 | F260-2 | Add `憎らしい`–`嫌`: «противный» is a possible answer for the unpleasant sense of 嫌. This is separate from the pre-existing `嫌い` pair and does not turn refusal into hatred. |
 | F260-3 | Restore the whole inline example `言い出した手前、断れません (いいだしたてまえ、ことわれません)` in `手前`. The author also restored target layout for the application-procedure example in `手続き`, the performer-arrival example in `主役` and the two clock examples in `刻む`. The Japanese wording, readings and Russian glosses in those passages are unchanged. |
 | Optional skill-label overlap | Instead of adding two inferred pairs with `上手` and `スマート`, replace «на диво искусный (с иронией)» with «восхитительный (с иронией)» in `憎い` and its quoted comparison in `憎らしい`. The dictionary’s second sense is admiration, not limited to skill. The staging example still illustrates grudging admiration for something well done. `見事`, whose Russian title actually includes «восхитительный», already has a direct exclusion on `憎い`. |
+
+## Changes after the first B261 review
+
+The [B261 report](261-words-batch-100-w5-independent-review-001.md) was prepared independently against the same original candidate, not against the B260 fixes.
+
+| Finding | Author disposition |
+|---|---|
+| F261-1 | EN batch 86 comparison entry 2834938 lists exact 役所 read やくどころ (“assigned role; duty; position”). For bare 役所, add `役`, `役割`, `役目`, `務め`, `義務`: each actual RU answer says «роль» or «обязанность». The author also found the unqualified «должность» on `職`, which can name an assigned position; add that direct pair, without equating every paid job with a role. Separately, add `主役`–`役目`: «роль» fits even when it is the lead role. None is inferred through a transitive chain. |
+| F261-2 | Restore `御無沙汰`–`不通`: the option «отсутствие связи» can describe a person's silence even though the Japanese `不通` may describe a communications outage. The revised example explanation identifies the person who has not been in touch; the old `不通` card remains unchanged. |
+| F261-3 | Add `心当たり`–`予想` and `心当たり`–`想像`. Both options include unqualified «предположение», a plausible answer for having an idea of where the keys were lost (JMdict 1360890). Prediction and imagination are not taught as synonyms. |
+| F261-4 | Narrow the `役所` title to «орган государственной или местной администрации»: an office of government, not any state-owned institution. Rebind the comparison in `役人`. The main reading remains やくしょ (1538020); the second reading and its meanings are identified separately. |
+| F261-5 | The interim B260 fix restored the three previously listed inline fragments of `主役` and `刻む`; also restore the `少し心得ている (すこしこころえている)` example in `心得る`. The 65 listed fragments are a separate count. |
+| Optional clarity | `思いっきり` now explains the doubled consonant before き, not an independently pronounced つ. In `形容動詞`, the term «именное прилагательное» names its referent explicitly. |
 
 ## Planned ledger delta on acceptance
 
