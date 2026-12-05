@@ -1,0 +1,44 @@
+# W5: reconciling B260 and B261 to the pinned English source
+
+2026-12-05 · [Wave ticket #151](https://github.com/stop-cran/learning-japanese-ru/issues/151) · [Program #7](https://github.com/stop-cran/learning-japanese-ru/issues/7)
+
+The baseline is RU `f8c2d28f4fe06cb74aad197e8e97f7c2581394f9`, after B259. The translation target is EN `d63eadfadc0f2615c8266870c5c8a3d61ddf273f`. Neither later English content nor the interleaved B250–253 syncs are part of W5.
+
+| Author intake | Unreviewed lane input | New words | Existing cards | Decision against **draft** bytes |
+|---|---|---:|---:|---|
+| [B260: paths, source rows, hashes, edits and deferred links](260-words-batch-99-w5-intake.json) | `71cff974`, parent `11a74391` | 30 | 4 | Change all 30 new cards. Keep four navigation edits. |
+| [B261: paths, source rows, hashes, edits and deferred links](261-words-batch-100-w5-intake.json) | `71f8081b`, parent `e9f7de97` | 30 | 5 | Change all 30 new cards and two existing cards; keep three navigation edits. |
+
+Both lane commits were read as immutable objects, not merged. Their manifests were discarded. All 60 new articles were compared with the target articles, their N2 source rows and primary JMdict families. The two intakes bind the source, lane and candidate separately and distinguish raw from LF-normalized hashes. A matching blob establishes identity, not an independent review. There is no earlier B260/B261 review to transfer.
+
+## What changed
+
+- **The Japanese example and its reading travel together.** The author checked 62 sentence/reading fragments in B260 and 65 in B261 (including two in existing `従兄弟`). Parentheses, inline spacing and indented line breaks match the target. Russian translations were read separately. Eight other existing cards were checked for the new navigation in the context of the full article; their old visible text was not reformatted.
+- **Pinned corrections take precedence over the seeds.** In `待ち合わせる`, the complete parts are 待ち and 合わせる, but 待 and 合 write only ま and あ. `扇子` explains 子 as a nominal ending in the Chinese formation, rather than “child”. `投書` restores the target contrast with 貢献: contributing to a cause is not the same as submitting a letter. The grammatical descriptions of 形容詞 and 形容動詞 explain Japanese inflection without introducing a new claim about Russian adjectives.
+- **Rebind B259, do not reinstate it.** The `乾かす` comparison and `乾燥` quiz dependency in `拭く`, and the `掘る` comparison in `彫る`, use the merged RU cards. Existing `掘る` keeps W4’s authored wording and gains the reciprocal link. The lane’s `性` edit is to `words/性.md`, not `kanji/性.md`; the latter does not acquire a link to 性別 in the EN target and is untouched.
+- **Reconcile the whole changed-source card.** `words/従兄弟.md` was checked in full: the male-cousin meaning, complete reading いとこ, spelling, examples, point of the comparison with 従姉妹, and lexical source 1335290. The new English link to absent `kanji/従.md` is deferred; the link to `words/従姉妹.md` is live. The travel example now reads «Мы с двоюродным братом ездили в путешествие».
+- **Two live RU-only links are intentional.** `括弧` points to `格好` at the explicit sound/spelling contrast, and `御無沙汰` points to its base `無沙汰`. These are not English omissions. No placeholder kanji or word cards were added.
+
+## Russian quiz choices
+
+At the author candidate the English exclusions remain in order. The additional pairs are direct, not transitive:
+
+| Bare prompt | Additional excluded options | Evidence and boundary |
+|---|---|---|
+| 役者 | 俳優 | Both actual RU titles are «актёр; актриса». The secondary “clever person” sense of 役者 does not remove the acting sense. |
+| 意義 | 意味 | The RU title for 意味 includes «смысл», which fits 意義, despite the latter’s emphasis on significance or value. |
+| 御手洗 | お手洗い, トイレ, 手洗い | EN batch 10 `reviewEvidence.comparisonEntryFamilies["1002100"]` lists the exact spelling 御手洗, reading おてあらい and unrestricted restroom sense. Each RU option includes that sense. This does **not** teach the shrine word みたらし as “restroom”. |
+| 御無沙汰 | 無沙汰, 久しぶり | The first is the base word for the same lack of contact. The second title, «после долгого перерыва», can fit a greeting after long silence; it is broader outside that setting. The draft’s 不通 safeguard was dropped: its «перерыв сообщения; отсутствие связи» concerns disrupted or unavailable communication. Long personal silence does not establish an outage. |
+
+The source rows, existing comparison articles and actual Russian titles support these specific choices. No runtime option draw or device behavior was observed; neither title matching nor the repository validator establishes exhaustive semantic separation.
+
+## Planned ledger delta on acceptance
+
+| Batch | Omissions on the 30 new records (path occurrences) | Added on existing records | Removed on existing records |
+|---|---:|---|---|
+| B260 | 21 | None | None |
+| B261 | 17 | `words/従兄弟.md` → `../kanji/従.md` | `words/掘る.md` → `彫る.md` |
+
+The intakes enumerate each source article’s live and deferred targets. `words/掘る.md` still defers `../kanji/掘.md`. Full file sets, not just totals, must match the ledger at acceptance. There are no missing mandatory quiz targets in this cohort.
+
+The author candidate has 5,944 entries in manifest `files`, up from 5,884; three images and two scene catalogs are separate maps. At this stage neither tracking nor progress was changed. A new dated independent review, disposition of findings and fresh checks on final bytes are separate from these author decisions. This work grants no checkpoint, ordinary RU activation, media, device or release authority.
