@@ -1,0 +1,122 @@
+{
+ "schemaVersion": 1,
+ "kind": "author-mechanical-validation-not-semantic-acceptance",
+ "date": "2026-12-05",
+ "revision": "42681641aca705b9e2226480ce682b083126b54f",
+ "toolingRevision": "52ed8777a0dad998ae68aae62ee8d98e937d95ce",
+ "sourceRevision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "environment": {
+  "platform": "Windows",
+  "python": "3.13.14",
+  "git": "2.56.1.windows.1",
+  "gh": "2.103.3"
+ },
+ "negativeControl": {
+  "productionValidator": "0d4b31de3650f333e4995b60ef0d3c1f22cdff7b:tools/validate.py",
+  "testsFrom": "52ed8777a0dad998ae68aae62ee8d98e937d95ce:tools/test_validate.py",
+  "tests": [
+   "test_kanji_exclusions_allow_absent_empty_and_one_sided_declarations",
+   "test_kanji_exclusions_reject_non_lists_and_malformed_declarations",
+   "test_kanji_exclusions_reject_invalid_references_and_distractor_overlap"
+  ],
+  "retainedOutputTail": "Ran 3 tests in 0.150s\n\nFAILED (failures=26)",
+  "scope": "Actual author-run negative control retained from the tooling phase; 26 failing subcases, zero errors. This is not a new independent execution."
+ },
+ "localChecks": [
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p \"test_*.py\"",
+   "exitCode": 0,
+   "outputTail": "Ran 127 tests in 35.978s\n\nOK"
+  },
+  {
+   "command": "python -X utf8 -B tools\\validate.py",
+   "exitCode": 0,
+   "output": "0 error(s)"
+  },
+  {
+   "command": "python -X utf8 -B tools\\build_manifest.py",
+   "exitCode": 0,
+   "repeatedGenerationUnchanged": true,
+   "fileMapEntries": 6064,
+   "additionalImages": 3,
+   "additionalSceneCatalogs": 2,
+   "contentVersion": "b53229146a7c4ae8"
+  },
+  {
+   "command": "python -X utf8 -B tools\\check_content_budget.py",
+   "exitCode": 0,
+   "afterManifestGeneration": true,
+   "result": {
+    "files": 6078,
+    "entries": 6087,
+    "retainedBytes": 17706558,
+    "inflatedBytes": 17724722,
+    "localZipBytes": 8863769,
+    "listeningTaskMediaBytes": 0
+   }
+  },
+  {
+   "command": "python -X utf8 -B docs\\translation-batches\\w8-closure-check.py --output docs\\translation-batches\\w8-kanji-intake.json",
+   "exitCode": 0,
+   "evidence": "docs/translation-batches/w8-kanji-intake.json",
+   "wrapperOnlyCards": 106,
+   "wrapperOnlyOccurrences": 110,
+   "wholeReconciledCards": 19,
+   "wholeReconciledOccurrences": 19,
+   "rawIdenticalStrokeBlobs": 30
+  }
+ ],
+ "ci": {
+  "url": "https://github.com/stop-cran/learning-japanese-ru/actions/runs/47521540330",
+  "head": "42681641aca705b9e2226480ce682b083126b54f",
+  "workflow": "Validate Russian content",
+  "check": "validate",
+  "conclusion": "success",
+  "observedSuccessfulSteps": [
+   "full unit suite",
+   "content validator",
+   "content budget",
+   "manifest generation and tracked diff check"
+  ],
+  "coverageThreshold": "No numeric coverage gate is configured in the repository or its CI workflow; the required unit and content checks are separate."
+ },
+ "exports": [
+  {
+   "kind": "local-git-archive",
+   "commandTemplate": "git archive --format=zip --prefix=repository/ --output=<local-file> HEAD",
+   "revision": "42681641aca705b9e2226480ce682b083126b54f",
+   "sha256": "231738f3f4c5615799d66d0b1f488d2677593595e7da186810ef5acbeb97cff6",
+   "bytes": 8973323,
+   "root": "repository/",
+   "rawIdenticalSourceStrokes": 30,
+   "includedLicenseFiles": [
+    "LICENSE",
+    "NOTICE.md",
+    "UNICODE-LICENSE.txt"
+   ],
+   "developerDocsExcluded": true
+  },
+  {
+   "kind": "public-github-commit-zip",
+   "url": "https://codeload.github.com/stop-cran/learning-japanese-ru/zip/42681641aca705b9e2226480ce682b083126b54f",
+   "revision": "42681641aca705b9e2226480ce682b083126b54f",
+   "sha256": "c9212a262dd549578e0b020d5dfb940b8093adff4eda1d802122d71ef7bce16f",
+   "bytes": 9594197,
+   "root": "learning-japanese-ru-42681641aca705b9e2226480ce682b083126b54f/",
+   "rawIdenticalSourceStrokes": 30,
+   "byteIdenticalLicenseFiles": [
+    "LICENSE",
+    "NOTICE.md",
+    "UNICODE-LICENSE.txt"
+   ],
+   "contentVersion": "b53229146a7c4ae8",
+   "scope": "Actual public commit ZIP downloaded on a computer, compared with immutable source/commit blobs. Not evidence of an application or device download."
+  }
+ ],
+ "limits": [
+  "Independent language and acceptance review is not supplied by these mechanical checks.",
+  "No Android, physical device, native-speaker, pilot movement or ordinary Russian release approval.",
+  "Archive byte counts and hashes are distinct export variants, not interchangeable measurements.",
+  "A later learner-content change requires new checks for the changed bytes; this record remains bound to its stated revision."
+ ]
+}
