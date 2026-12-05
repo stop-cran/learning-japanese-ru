@@ -32,7 +32,7 @@ The lane commit was read as immutable objects, not merged. Its manifest was disc
 
 ## Russian quiz choices
 
-The English exclusions remain in order. Each additional pair is direct, not transitive, and is declared on the new card. The draft had the first three; the [independent review](263-words-batch-102-w7-independent-review-001.md) found the last three:
+The English exclusions remain in order. Each additional pair is direct, not transitive, and is declared on the new card. The draft had the first three; the [independent review](263-words-batch-102-w7-independent-review-001.md) found the next three and its [recheck](w7-b263-independent-recheck-001.md) the last two:
 
 | Bare prompt | Additional excluded option | Evidence and boundary |
 |---|---|---|
@@ -42,6 +42,8 @@ The English exclusions remain in order. Each additional pair is direct, not tran
 | 帰す | 放す | 帰す «отпускать домой; отправлять назад» and 放す «отпускать; выпускать на волю»: «отпускать» fits a 帰す prompt (its example «Учитель рано отпустил учеников домой»), and «отпускать домой» is a plausible pick for 放す. The overlap is RU-introduced: the target's “send home; send back” and “release; let go” share no label. |
 | 帰す | 送る | 送る «отправлять; провожать»: bare «отправлять» also covers sending a person back. Inherited from the target (“send home; send back” and “send; escort”, unpaired there). Declared conservatively; it does not equate escorting someone with sending them home. |
 | 寺院 | 神社 | 寺院 «храм; культовое сооружение» and 神社 «синтоистское святилище»: a shrine is a «культовое сооружение», and Russian often calls it «синтоистский храм». Partly inherited (“temple; religious building” and “Shinto shrine”, unpaired in the target); the card itself contrasts 神社 and allows 寺院 for other religions. |
+| 寄せる | 組み立てる | 組み立てる «собирать из деталей; выстраивать (рассказ, фразу)», with the example «Я собрал стеллаж»: bare «собирать» from 寄せる is a valid Russian answer for this prompt. This is Russian polysemy; it does not claim that 寄せる means assembling. In the target's sources the senses differ (“assemble; put together” for 組み立てる, “collect; gather” for 寄せる). |
+| 寄せる | 組む | 組む «составлять (из частей); объединяться (с кем-то)» teaches Xを組む as «собрать, составить X», with the example «Мы вдвоём собрали каркас стола». Declared on its own evidence, not inferred from the 組み立てる pair. |
 
 An exact-label scan compared each `;`-separated label of the 30 new titles with every RU `words/` and `kanji/` title. Each word–word overlap it found is already a declared pair: 寄せる–拾う and 寄せる–集める («собирать»), 寄せる–足す («прибавлять»), 寝台–ベッド, 巡る–関わる and 巡査–警官. It also found «собирать» in the kanji titles 収, 拾 and 集. The [target format](https://github.com/stop-cran/learning-japanese/blob/d63eadfadc0f2615c8266870c5c8a3d61ddf273f/docs/content-format.md) declares word exclusions by word ID and kanji exclusions by kanji ID; it has no word–kanji pair, so none is declared. The scan matches strings only; semantic overlaps are left to the independent review. No runtime option draw or device behavior was observed.
 
@@ -57,6 +59,16 @@ The [initial review](263-words-batch-102-w7-independent-review-001.md) of `f0c92
 | Optional: `小学生` | The guidance sentence now ends «а не судите о ступени обучения по одному 小», as the target warns against using “small” alone to infer someone's school level. It no longer says the school level shows a child's age. |
 | Optional: older omissions | The bullet now lists every target-linked path the 11 existing cards left plain and unlisted at the baseline, and names the three that stay absent. |
 | Optional: `児童` self-exclusion | Not reproduced. `words/児童.md` lists `[子, 子供, 少年, 生徒]`, as the target does; no RU `words/` or `kanji/` card lists itself. The extra `外` → `中` link is pre-existing and outside W7. |
+
+## Changes after the first recheck
+
+The [recheck](w7-b263-independent-recheck-001.md) of `a0ab825f` resolved F263-1, F263-2, F263-3 and both optional notes, and withdrew the `児童` claim as its own error. It found one new issue:
+
+| Finding | Author disposition |
+|---|---|
+| F263-4 | Add `寄せる`–`組み立てる` and `寄せる`–`組む`, each on its own evidence (see the quiz table). |
+
+The recheck also corrects the initial report: its first pass created a scratch clone, so that report's claim to be read-only does not stand unqualified. The initial report is kept unchanged; the correction is in the recheck.
 
 ## Measured ledger delta on source acceptance
 
