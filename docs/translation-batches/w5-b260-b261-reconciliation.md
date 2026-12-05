@@ -13,7 +13,7 @@ Both lane commits were read as immutable objects, not merged. Their manifests we
 
 ## What changed
 
-- **The Japanese example and its reading travel together.** The author checked 62 sentence/reading fragments in B260 and 65 in B261 (including two in existing `従兄弟`). Parentheses, inline spacing and indented line breaks match the target. Russian translations were read separately. Eight other existing cards were checked for the new navigation in the context of the full article; their old visible text was not reformatted.
+- **Listed examples and examples in prose are distinct.** In candidate `85be7de1`, the author checked 62 listed sentence/reading fragments in B260 and 65 in B261 (including two in existing `従兄弟`). Their parentheses, inline spacing and indented line breaks match the target. These counts do not cover examples embedded in prose; the [B260 review](260-words-batch-99-w5-independent-review-001.md) identified one such formatting difference in `手前`. Russian translations were read separately. Eight other existing cards were checked for the new navigation in the context of the full article; their old visible text was not reformatted.
 - **Pinned corrections take precedence over the seeds.** In `待ち合わせる`, the complete parts are 待ち and 合わせる, but 待 and 合 write only ま and あ. `扇子` explains 子 as a nominal ending in the Chinese formation, rather than “child”. `投書` restores the target contrast with 貢献: contributing to a cause is not the same as submitting a letter. The grammatical descriptions of 形容詞 and 形容動詞 explain Japanese inflection without introducing a new claim about Russian adjectives.
 - **Rebind B259, do not reinstate it.** The `乾かす` comparison and `乾燥` quiz dependency in `拭く`, and the `掘る` comparison in `彫る`, use the merged RU cards. Existing `掘る` keeps W4’s authored wording and gains the reciprocal link. The lane’s `性` edit is to `words/性.md`, not `kanji/性.md`; the latter does not acquire a link to 性別 in the EN target and is untouched.
 - **Reconcile the whole changed-source card.** `words/従兄弟.md` was checked in full: the male-cousin meaning, complete reading いとこ, spelling, examples, point of the comparison with 従姉妹, and lexical source 1335290. The new English link to absent `kanji/従.md` is deferred; the link to `words/従姉妹.md` is live. The travel example now reads «Мы с двоюродным братом ездили в путешествие».
@@ -31,6 +31,17 @@ At the author candidate the English exclusions remain in order. The additional p
 | 御無沙汰 | 無沙汰, 久しぶり | The first is the base word for the same lack of contact. The second title, «после долгого перерыва», can fit a greeting after long silence; it is broader outside that setting. The draft’s 不通 safeguard was dropped: its «перерыв сообщения; отсутствие связи» concerns disrupted or unavailable communication. Long personal silence does not establish an outage. |
 
 The source rows, existing comparison articles and actual Russian titles support these specific choices. No runtime option draw or device behavior was observed; neither title matching nor the repository validator establishes exhaustive semantic separation.
+
+## Changes after the first B260 review
+
+The intakes remain a record of `85be7de1`, not a substitute for a review of the fixes.
+
+| Finding | Author disposition |
+|---|---|
+| F260-1 | Add `憎い`–`悪い`. At EN batch 64, JMdict 1403390 lists the spelling 悪い and unrestricted reading にくい with the “hateful” sense; the old card still teaches わるい. No relative frequency is asserted. |
+| F260-2 | Add `憎らしい`–`嫌`: «противный» is a possible answer for the unpleasant sense of 嫌. This is separate from the pre-existing `嫌い` pair and does not turn refusal into hatred. |
+| F260-3 | Restore the whole inline example `言い出した手前、断れません (いいだしたてまえ、ことわれません)` in `手前`. The author also restored target layout for the application-procedure example in `手続き`, the performer-arrival example in `主役` and the two clock examples in `刻む`. The Japanese wording, readings and Russian glosses in those passages are unchanged. |
+| Optional skill-label overlap | Instead of adding two inferred pairs with `上手` and `スマート`, replace «на диво искусный (с иронией)» with «восхитительный (с иронией)» in `憎い` and its quoted comparison in `憎らしい`. The dictionary’s second sense is admiration, not limited to skill. The staging example still illustrates grudging admiration for something well done. `見事`, whose Russian title actually includes «восхитительный», already has a direct exclusion on `憎い`. |
 
 ## Planned ledger delta on acceptance
 
