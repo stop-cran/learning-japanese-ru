@@ -70,6 +70,17 @@ The [recheck](w7-b263-independent-recheck-001.md) of `a0ab825f` resolved F263-1,
 
 The recheck also corrects the initial report: its first pass created a scratch clone, so that report's claim to be read-only does not stand unqualified. The report text is kept unchanged; its header now points to the correction in the recheck.
 
+## Changes after the second recheck
+
+The [second recheck](w7-b263-independent-recheck-002.md) of `a3a57339` resolved F263-4 and found no learner-content issue. It found one documentary issue:
+
+| Finding | Author disposition |
+|---|---|
+| F263-5 | The first recheck's header no longer says the manifest includes the acceptance records: `manifest.json` lists no `docs/` path. |
+| Optional: verbatim report | Both persisted reports again end with the reviewer's own `Model:` line; the headers no longer repeat it. |
+
+The [third recheck](w7-b263-independent-recheck-003.md) of `4a99fc98` resolved F263-5 and gave four CLEAN verdicts for that commit. Its optional note found one extra blank line after `Findings:` in the initial review record; the author deleted it, so that record's body again matches the reviewer's message byte for byte.
+
 ## Measured ledger delta on source acceptance
 
 | Records | Omissions (path occurrences) | Detail |

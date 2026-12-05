@@ -24,7 +24,6 @@ Verified technical results:
 - Lessons checked: 帰す transitivity/roles correct («Учитель рано отпустил учеников домой»; 帰る/返す/還す/帰らせる/きす handled); no reversed comparisons or hedge→categorical strengthening found; 尖る "sour" kept as mood, not taste; 平日 ひらび sense-2 restriction kept; 寺院 broad-use hedge kept.
 
 Findings:
-
 F263-1 — Medium; facet 4 (quiz); words/帰す.md:4 (title), :9 (quiz_exclusions [返す, 戻す]).
 Defect: RU title «отпускать домой; отправлять назад» vs existing words/放す.md:4 «отпускать; выпускать на волю». For a 帰す prompt, the 放す label «отпускать» is a defensible answer (帰す's own example: «Учитель рано отпустил учеников домой»); conversely «отпускать домой» is a plausible pick for 放す. Neither card lists the other. Overlap is RU-introduced: EN "send home; send back" vs "release; let go" does not share a label.
 Fix: add direct pair (放す in 帰す quiz_exclusions, and/or 帰す in 放す) with an intake/reconciliation row, or reword the 帰す title to avoid bare «отпускать».
