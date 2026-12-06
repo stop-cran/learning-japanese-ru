@@ -21,8 +21,11 @@ WHOLE = {f"words/{w}.md" for w in """
 主張 作製 倣う 刺激 引っ張る 急激 恩 拡張 極める 欲張り 比較的 消極的 激しい 激増 的確 目的 積極的 索引 緊張 製品
 製造 道徳 鉛筆 鑑賞 随筆
 """.split()}
-# Russian-only direct guards appended after the available source exclusions; evidence in EVIDENCE.
-RU_ONLY_EXCLUSIONS = {"kanji/氏.md": ["姓"], "kanji/倣.md": ["則"]}
+# Russian-only direct guards appended after the available source exclusions; evidence in EVIDENCE
+# (氏, 倣) and in w14-kanji-review-resolution-001.md (筆, 祭, 弧, 扱, 挟).
+RU_ONLY_EXCLUSIONS = {"kanji/氏.md": ["姓"], "kanji/倣.md": ["則"], "kanji/筆.md": ["房", "書", "文", "記"],
+                      "kanji/祭.md": ["拝"], "kanji/弧.md": ["線", "筋"], "kanji/扱.md": ["処"],
+                      "kanji/挟.md": ["間", "持"]}
 # Curated distractors whose source kanji has no Russian lesson, replaced in the same position.
 REPLACED_DISTRACTORS = {
     "kanji/凝.md": {"准": "次", "冗": "写"}, "kanji/激.md": {"撃": "敷", "滴": "漢", "漱": "洗"},
