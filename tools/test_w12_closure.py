@@ -3,9 +3,11 @@
 from contextlib import redirect_stdout
 from copy import deepcopy
 import io
+import json
 from pathlib import Path
 import runpy
 import unittest
+from unittest.mock import patch
 
 
 SCRIPT = Path(__file__).resolve().parents[1] / "docs/translation-batches/w12-closure-check.py"
@@ -101,8 +103,28 @@ class W12ClosureTests(unittest.TestCase):
         self.assertEqual([f"{WORD}: broken outgoing link"],self.errors())
 
     def test_revision_and_ledger_mode_distinguish_candidate_and_acceptance_receipts(self):
-        with redirect_stdout(io.StringIO()) as output:
-            self.check["main"](["--revision","test-revision","--ledger"],loader=lambda rev,ledger:{
-                "revision":rev,"records":{},"errors":[]})
-        self.assertIn('"revision": "test-revision"',output.getvalue())
-        self.assertIn('"verifiedLedger": true',output.getvalue())
+        trees = {self.check["BASE"]: self.base, self.check["SOURCE"]: self.source, "resolved": self.current}
+        tracking = ("show", "resolved:docs/translation-tracking.json")
+        objects = {
+            ("rev-parse", "--verify", "candidate^{commit}"): b"resolved\n",
+            ("show", "resolved:docs/translation-batches/w12-status-edits.json"):
+                json.dumps({"edits": self.edits}).encode(),
+        }
+        def invoke(*flags):
+            with redirect_stdout(io.StringIO()) as output:
+                rc = self.check["main"](["--revision", "candidate", *flags])
+            report = json.loads(output.getvalue())
+            self.assertEqual("resolved", report.get("revision"))
+            return rc, report["verifiedLedger"], report["errors"]
+
+        with patch.dict(self.check["snapshot"].__globals__, COHORT={NEW}, WHOLE={WORD}), \
+             patch.dict(self.check["W10"], git=lambda *args: objects[args], tree=trees.__getitem__):
+            self.assertEqual((0, False, []), invoke())
+            def ledger():
+                return json.dumps({"records": [dict(path=p, **r) for p, r in self.records.items()]}).encode()
+            objects[tracking] = ledger()
+            self.assertEqual((0, True, []), invoke("--ledger"))
+            del self.records[NEW]["omittedQuizExclusions"]
+            objects[tracking] = ledger()
+            self.assertEqual((1, False, [f"{NEW}: omittedQuizExclusions differs from expected ['失']"]),
+                             invoke("--ledger"))
