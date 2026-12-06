@@ -12,6 +12,8 @@ HERE = Path(__file__).resolve().parent
 W10 = runpy.run_path(str(HERE / "w10-closure-check.py"))
 BASE = "8364ea0a24af1194fdae97db2fff7f0d808480eb"
 SOURCE = W10["SOURCE"]
+# Raw status register reviewed on b6ddbbf0; the audited revision cannot extend its own exceptions.
+STATUS_EDITS_SHA256 = "5c5e9bcd03993b34528f1447c7109f87c694950cb92c271168edcfe2899efe7c"
 COHORT = {f"kanji/{k}.md" for k in "促凌励及司奨嬢届履循恵憶掲握昇案系統維至苗蔵触訓設貯盆級薦序鷹"}
 WHOLE = {f"words/{w}.md" for w in (
     "お嬢さん 乃至 伝統 及ぼす 大統領 奨学金 履く 循環 掲示 握る 握手 案 案内 案外 盆 知恵 答案 系統 統一 統計 維持 至る 至急 草履 記憶 高級").split()}
@@ -120,6 +122,7 @@ def audit(base, source, current, cohort, whole, edits, records=None):
         row["addedLinks"] = dict(required-counts(original))
         expect(counts(current[p])==required,p,"cohort destination counts differ")
         if p in whole:
+            expect(meta(current[p]) == meta(original), p, "whole-word metadata differs from base")
             count,missing = W10["examples"](source[p],current[p])
             row["examplePairs"] = count
             expect(not missing,p,"source example/reading pairs missing")
@@ -154,7 +157,11 @@ def snapshot(revision, ledger):
     tree = W10["tree"]
     git = W10["git"]
     revision = git("rev-parse","--verify",revision+"^{commit}").decode().strip()
-    edits = json.loads(git("show",f"{revision}:docs/translation-batches/w12-status-edits.json"))["edits"]
+    register = git("show",f"{revision}:docs/translation-batches/w12-status-edits.json")
+    if W10["digest"](register) != STATUS_EDITS_SHA256:
+        return {"revision":revision, "base":BASE, "source":SOURCE, "records":{},
+                "errors":["status edit register differs from the reviewed bytes"]}
+    edits = json.loads(register)["edits"]
     records = None
     if ledger:
         records = {r["path"]:r for r in json.loads(git("show",f"{revision}:docs/translation-tracking.json"))["records"]}

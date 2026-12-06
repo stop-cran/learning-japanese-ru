@@ -2,6 +2,7 @@
 
 from contextlib import redirect_stdout
 from copy import deepcopy
+from hashlib import sha256
 import io
 import json
 from pathlib import Path
@@ -78,6 +79,13 @@ class W12ClosureTests(unittest.TestCase):
         del records[STROKE]
         self.assertEqual([f"{STROKE}: missing ledger record"],self.errors(records=records))
 
+    def test_whole_word_cannot_lose_a_reviewed_quiz_exclusion(self):
+        self.base[WORD] = self.base[WORD].replace(b"\n---\n", "\nquiz_exclusions: [招待]\n---\n".encode())
+        self.current[WORD] = self.current[WORD].replace(b"\n---\n", "\nquiz_exclusions: [招待]\n---\n".encode())
+        self.assertEqual([], self.errors())
+        self.current[WORD] = self.current[WORD].replace("quiz_exclusions: [招待]\n".encode(), b"")
+        self.assertIn(f"{WORD}: whole-word metadata differs from base", self.errors())
+
     def test_exit_status_follows_actual_audit(self):
         for wrong,rc in ((False,0),(True,1)):
             if wrong:self.current[STROKE]+=b"x"
@@ -105,10 +113,10 @@ class W12ClosureTests(unittest.TestCase):
     def test_revision_and_ledger_mode_distinguish_candidate_and_acceptance_receipts(self):
         trees = {self.check["BASE"]: self.base, self.check["SOURCE"]: self.source, "resolved": self.current}
         tracking = ("show", "resolved:docs/translation-tracking.json")
+        register = ("show", "resolved:docs/translation-batches/w12-status-edits.json")
         objects = {
             ("rev-parse", "--verify", "candidate^{commit}"): b"resolved\n",
-            ("show", "resolved:docs/translation-batches/w12-status-edits.json"):
-                json.dumps({"edits": self.edits}).encode(),
+            register: json.dumps({"edits": self.edits}).encode(),
         }
         def invoke(*flags):
             with redirect_stdout(io.StringIO()) as output:
@@ -117,7 +125,8 @@ class W12ClosureTests(unittest.TestCase):
             self.assertEqual("resolved", report.get("revision"))
             return rc, report["verifiedLedger"], report["errors"]
 
-        with patch.dict(self.check["snapshot"].__globals__, COHORT={NEW}, WHOLE={WORD}), \
+        with patch.dict(self.check["snapshot"].__globals__, COHORT={NEW}, WHOLE={WORD},
+                        STATUS_EDITS_SHA256=sha256(objects[register]).hexdigest()), \
              patch.dict(self.check["W10"], git=lambda *args: objects[args], tree=trees.__getitem__):
             self.assertEqual((0, False, []), invoke())
             def ledger():
@@ -128,3 +137,7 @@ class W12ClosureTests(unittest.TestCase):
             objects[tracking] = ledger()
             self.assertEqual((1, False, [f"{NEW}: omittedQuizExclusions differs from expected ['失']"]),
                              invoke("--ledger"))
+            self.current[OLD] = self.current[OLD].replace(b"Keep.", b"Changed.")
+            objects[register] = json.dumps({"edits": self.edits + [
+                {"path": OLD, "before": "Keep.", "after": "Changed."}]}).encode()
+            self.assertEqual((1, False, ["status edit register differs from the reviewed bytes"]), invoke())
