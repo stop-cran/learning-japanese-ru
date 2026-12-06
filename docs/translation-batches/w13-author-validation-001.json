@@ -1,0 +1,151 @@
+{
+  "kind": "author-mechanical-validation-not-semantic-acceptance",
+  "date": "2026-12-06",
+  "base": "1ea9a086ddee149ac23b7a4b034e702bd39d637f",
+  "source": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "learnerRevision": "48b2ee2cf0e8f5cab6ca1deaeb2ee01ce4d37018",
+  "checkerAndTestsRevision": "905d6831650d7a38c460849cf0801529a4083d8e",
+  "environment": "Windows, Python 3.13.14",
+  "results": {
+    "contentValidation": {
+      "command": "python -X utf8 -B tools/validate.py",
+      "exit": 0,
+      "output": "0 error(s)"
+    },
+    "unitTests": {
+      "command": "python -X utf8 -B -m unittest discover -s tools -p test_*.py",
+      "exit": 0,
+      "tests": 169,
+      "seconds": 72.176
+    },
+    "historicalFixtureTestsOnThisBranch": {
+      "w8": 4,
+      "w9": 7,
+      "w10": 9,
+      "w11": 6,
+      "w12": 8,
+      "exit": 0
+    },
+    "w13FixtureTests": {
+      "exit": 0,
+      "tests": 8,
+      "checkerSha256": "8962b328e4d4ae39740f46161d675e22d0920ce1c19975fe4b7320f777721cdd",
+      "testsSha256": "27b41dfb1e78b7446729e1739e165b8bf10b21c770134dac9571d3f2cfd715b1"
+    },
+    "w13RealClosure": {
+      "command": "python -X utf8 -B docs/translation-batches/w13-closure-check.py --revision 48b2ee2cf0e8f5cab6ca1deaeb2ee01ce4d37018",
+      "exit": 0,
+      "errors": 0,
+      "authoredLessons": 58,
+      "wrapperOnlyCards": 4,
+      "restorationCards": 2,
+      "inboundWrappers": 19,
+      "statusRegisterEdits": 1,
+      "output": "w13-closure-candidate-001.json"
+    },
+    "proposedOmissionChanges": {
+      "optionalLinksToClose": 6,
+      "optionalLinksToDefer": 0,
+      "quizExclusionsToAddOrRemove": 0,
+      "quizReadingsToRestore": 2,
+      "actualLedgerChangedAtThisStage": false
+    },
+    "historicalReplay": {
+      "acceptedTrees": {
+        "w8": [
+          "c9042d017c509e9e34b09b75ab365998936f913a",
+          0
+        ],
+        "w9": [
+          "0d2a21d268687a5ecb7dc62acc0657e8adb1a287",
+          0
+        ],
+        "w10": [
+          "d9381479af052f59cfc39da44b4c87484baa3412",
+          0
+        ],
+        "w11": [
+          "8364ea0a24af1194fdae97db2fff7f0d808480eb",
+          0
+        ],
+        "w12": [
+          "1ea9a086ddee149ac23b7a4b034e702bd39d637f",
+          0
+        ]
+      },
+      "liveErrorsOnLearnerRevision": {
+        "w8": 2,
+        "w9": 11,
+        "w10": 243,
+        "w11": 1,
+        "w12": 60
+      },
+      "note": "Each [revision, errors] pair exited 0 on its own accepted tree. Live results are informational; see w13-words-reconciliation.md."
+    },
+    "generatedManifest": {
+      "entriesBefore": 6305,
+      "entriesAfter": 6363,
+      "added": 58,
+      "modified": 6,
+      "deleted": 0,
+      "bytes": 571037,
+      "sha256": "2bfa401ee07ece2981b4b982a2f2c2cfa3c17cc79a0b53a5fcc7ebd2ad247718",
+      "contentVersion": [
+        "8f843385f90a9fa6",
+        "8bc3eda53f5b75dc"
+      ],
+      "generatedTwiceByteIdentically": true
+    },
+    "archiveBudgetAfterGeneration": {
+      "exit": 0,
+      "files": 6372,
+      "entries": 6381,
+      "retainedBytes": 18732361,
+      "inflatedBytes": 18750525,
+      "localZipBytes": 9345189,
+      "listeningTaskMediaBytes": 0
+    }
+  },
+  "negativeControls": {
+    "method": "Load the eight fixture methods against an unmodified copy of the checker, then replace one guard at a time in an independent temporary copy and rerun. Mutants cover cohort lesson presence, example pairs, exclusions, outbound links and present destinations; inbound card presence, wrapper counts, unwrapped bytes and newlines; the status register (uniqueness, inbound-card scope and pinned SHA-256); unexpected runtime paths; ledger fields, hashes, reviewStatus/coverage, untouched records and the base-ledger comparison; verifiedLedger; and the exit status. Counts are failing tests or subtests; no tracked file was mutated.",
+    "mutants": 31,
+    "survived": 0,
+    "withTestErrors": 0,
+    "killedByFailuresOnly": 31,
+    "failingTestsOrSubtestsPerMutant": [
+      1,
+      2,
+      3,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      23,
+      1,
+      2,
+      1,
+      9,
+      1,
+      1,
+      3,
+      1,
+      6,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      4,
+      1,
+      1,
+      1,
+      1,
+      2
+    ],
+    "unmodifiedPasses": true
+  },
+  "limits": "These local checks describe the author's initial candidate. They do not establish semantic correctness, accept reviewed source, change the ledger, report GitHub CI or public archive bytes, or show device behavior. Historical W8-W12 checkers are replayed on their own accepted trees; their nonzero live results on this candidate are expected and described in w13-words-reconciliation.md."
+}
