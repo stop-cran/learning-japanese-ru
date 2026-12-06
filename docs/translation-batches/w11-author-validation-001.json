@@ -1,0 +1,31 @@
+{
+ "kind": "author-mechanical-validation-not-semantic-acceptance",
+ "date": "2026-12-06",
+ "base": "d9381479af052f59cfc39da44b4c87484baa3412",
+ "source": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "learnerRevision": "b547963f25ec10e8b355fa523d6684655837a57c",
+ "checkerAndTestsRevision": "b321c7db78fa1f1e2b0cbd2e51421d64f0e90c47",
+ "workingManifestSha256": "f2b7654ae1024738b19e24c9c420825b25c7ac54f763ceb1ba443f704d39bdb4",
+ "environment": "Windows, Python 3.13.14",
+ "results": {
+  "contentValidation": {"command": "python -X utf8 -B tools/validate.py", "exit": 0, "output": "0 error(s)"},
+  "unitTests": {"command": "python -X utf8 -B -m unittest discover -s tools -p test_*.py", "exit": 0, "tests": 153, "seconds": 75.363},
+  "w9FixtureTests": {"exit": 0, "tests": 7},
+  "w11FixtureTests": {"exit": 0, "tests": 6, "checkerSha256": "ba175d63d9c81d872ed0c31655e86d2c23ff23a91626695a85b8d73cbb8b9395", "testsSha256": "6a08a4580239a63bf87f8ab7532da97008c392d798923bff1f5daa976fa4e4b9"},
+  "w11RealClosure": {"exit": 0, "inboundCards": 19, "occurrences": 34, "strictWrapperCards": 13, "strictWrapperOccurrences": 20, "readingAndStatusCards": 2, "readingAndStatusOccurrences": 9, "wholeReconciliations": 4, "wholeReconciliationOccurrences": 5, "output": "w11-closure-candidate-001.json"},
+  "actualOmissionsAgainstPinnedText": {"newOptionalLinksToDefer": 2, "existingOptionalLinksToClose": 9, "quizExclusionsToAddOrRemove": 0, "quizReadingsToRestore": 3, "actualLedgerChangedAtThisStage": false},
+  "generatedManifest": {"entries": 6243, "contentVersion": "48a21b5f15f9b8e5", "bytes": 560131},
+  "archiveBudgetAfterGeneration": {"exit": 0, "files": 6252, "entries": 6261, "retainedBytes": 18315987, "inflatedBytes": 18334151, "localZipBytes": 9147919, "listeningTaskMediaBytes": 0}
+ },
+ "negativeControls": {
+  "method": "Run the six fixture methods on an unmodified in-memory copy of the checker, then remove one failure signal at a time from independent copies and repeat. Values count failing assertions/subtests, not failing processes; no mutant produced a test error. No tracked production file was mutated.",
+  "missingCohortCard": 1,
+  "absentRequiredTarget": 1,
+  "missingInboundCard": 1,
+  "destinationCounts": 4,
+  "unwrappedBytes": 10,
+  "nonzeroCliReturn": 1,
+  "unmodified": 0
+ },
+ "limits": "The generated manifest describes the initial candidate. These local checks do not accept reviewed source, authorize release or report GitHub CI, public archive bytes or device behavior. W9's original checker is deliberately replayed on its historical accepted tree; see w11-words-reconciliation.md for the nonzero live result."
+}
