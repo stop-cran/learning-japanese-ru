@@ -22,9 +22,10 @@ WHOLE = {f"words/{w}.md" for w in """
 製造 道徳 鉛筆 鑑賞 随筆
 """.split()}
 # Russian-only direct guards appended after the available source exclusions; evidence in EVIDENCE
-# (氏, 倣) and in w14-kanji-review-resolution-001.md (筆, 祭, 弧, 扱, 挟).
-RU_ONLY_EXCLUSIONS = {"kanji/氏.md": ["姓"], "kanji/倣.md": ["則"], "kanji/筆.md": ["房", "書", "文", "記"],
-                      "kanji/祭.md": ["拝"], "kanji/弧.md": ["線", "筋"], "kanji/扱.md": ["処"],
+# (氏, 倣), in w14-kanji-review-resolution-001.md (筆, 祭, 弧, 扱, 挟) and in
+# w14-kanji-independent-recheck-002.md (筆→画, 祭→礼).
+RU_ONLY_EXCLUSIONS = {"kanji/氏.md": ["姓"], "kanji/倣.md": ["則"], "kanji/筆.md": ["房", "書", "文", "記", "画"],
+                      "kanji/祭.md": ["拝", "礼"], "kanji/弧.md": ["線", "筋"], "kanji/扱.md": ["処"],
                       "kanji/挟.md": ["間", "持"]}
 # Curated distractors whose source kanji has no Russian lesson, replaced in the same position.
 REPLACED_DISTRACTORS = {
