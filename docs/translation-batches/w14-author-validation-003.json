@@ -1,0 +1,253 @@
+{
+ "kind": "corrected-learner-mechanical-validation",
+ "date": "2026-12-06",
+ "supersedesForCurrentLearnerBytes": "w14-author-validation-002.json",
+ "publishedBaseline": "56c24c84b3c0563b7d5369d88f2f16d6123c8da2",
+ "englishTarget": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "learnerRevision": "77397ff9d4a9314baee5b2ca8b96ed9b835e17a9",
+ "generatedManifestRevision": "a6344e00d09368eea1a9ef8697877170c04a896c",
+ "acceptanceRevision": "c5a42994ff9417cf51e4f52c1726fc11d2dc1ef1",
+ "environment": "Windows, Python 3.13.14",
+ "manifest": {
+  "sha256": "3b0ebbbf1b5ad2f0ba3f8bd9faa1e58c856ddba5e736d75bd0b336c32da7be0f",
+  "bytes": 577197,
+  "entries": 6433,
+  "contentVersion": "7429304f3515b6b2",
+  "generatedTwiceByteIdentically": true,
+  "note": "Regenerated twice on the acceptance revision; both outputs equal the manifest committed at a6344e00."
+ },
+ "contentValidator": {
+  "command": "python -X utf8 -B tools/validate.py",
+  "exit": 0,
+  "output": "0 error(s)"
+ },
+ "unitTests": {
+  "command": "python -X utf8 -B -m unittest discover -s tools -p test_*.py",
+  "exit": 0,
+  "tests": 182,
+  "seconds": 70.613
+ },
+ "closureSuites": {
+  "command": "python -X utf8 -B -m unittest discover -s tools -p test_w*_closure.py",
+  "exit": 0,
+  "tests": 55,
+  "seconds": 31.988,
+  "perWave": {
+   "w8": 4,
+   "w9": 7,
+   "w10": 9,
+   "w11": 6,
+   "w12": 8,
+   "w13": 9,
+   "w14": 12
+  }
+ },
+ "w14Closure": {
+  "checkerSha256": "a194af6f87385c734fd1c3677be83fd05b6382ed7d0726cd0c722f7e0f547dc9",
+  "testsSha256": "6283056e021e2bac7f2793714fbb130c766668bc579a0770ea0123adb7f5b743",
+  "fixtureTests": 12,
+  "russianOnlyGuards": {
+   "cards": 8,
+   "values": 16,
+   "pairs": "氏→姓; 倣→則; 筆→房, 書, 文, 記, 画; 弧→線, 筋; 祭→拝, 礼; 扱→処; 挟→間, 持; 凝→凍, 固"
+  },
+  "mutants": {
+   "count": 80,
+   "survived": 0,
+   "withTestErrors": 0,
+   "checkerSha256": "a194af6f87385c734fd1c3677be83fd05b6382ed7d0726cd0c722f7e0f547dc9",
+   "ranAt": "2026-12-06T12:34:41+00:00",
+   "method": "Same method as w14-author-validation-001.json negativeControls, extended with the four mutants for the hardened checks of 711afde2. Run on the current checker and tests, which are byte-identical at the learner and acceptance revisions.",
+   "failingTestsOrSubtestsPerMutant": [
+    3,
+    2,
+    1,
+    5,
+    1,
+    1,
+    1,
+    13,
+    1,
+    1,
+    61,
+    1,
+    2,
+    1,
+    2,
+    4,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    4,
+    6,
+    7,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    1,
+    4,
+    9,
+    1,
+    1,
+    74,
+    75,
+    1,
+    1,
+    32,
+    4,
+    1,
+    72,
+    72,
+    72,
+    1,
+    2,
+    1,
+    1,
+    1,
+    75,
+    75,
+    74,
+    74,
+    69,
+    69,
+    72,
+    71,
+    75,
+    75,
+    75,
+    1,
+    1,
+    6,
+    4,
+    1,
+    4,
+    7,
+    2,
+    2,
+    1,
+    2
+   ]
+  },
+  "learnerRevisionWithoutLedger": {
+   "command": "python -X utf8 -B docs/translation-batches/w14-closure-check.py --revision 77397ff9d4a9314baee5b2ca8b96ed9b835e17a9",
+   "exit": 0,
+   "errors": [],
+   "verifiedLedger": false,
+   "output": "w14-closure-candidate-005.json",
+   "outputSha256": "d0328ce7994f3a6a665f7e5898520efbee668e5850bc5028a8ef18b38fd07f3f"
+  },
+  "acceptanceRevisionWithLedger": {
+   "command": "python -X utf8 -B docs/translation-batches/w14-closure-check.py --revision c5a42994ff9417cf51e4f52c1726fc11d2dc1ef1 --ledger",
+   "exit": 0,
+   "errors": [],
+   "verifiedLedger": true,
+   "decisions": {
+    "author": 35,
+    "restore": 14,
+    "wrap": 51,
+    "copy-strokes": 35,
+    "whole": 25
+   },
+   "output": "w14-closure-final.json",
+   "outputSha256": "e27c888a8e041303c911e33157dcc866d4d64053021040fc3a83d27bb4297e7a"
+  },
+  "learnerRevisionWithLedgerNegativeControl": {
+   "exit": 1,
+   "errors": 4,
+   "messages": [
+    "kanji/凝.md: ledger ruRawSha256 differs",
+    "kanji/凝.md: ledger ruSha256 differs",
+    "kanji/激.md: ledger ruRawSha256 differs",
+    "kanji/激.md: ledger ruSha256 differs"
+   ],
+   "note": "At 77397ff9 the committed ledger is still the one accepted at 6ee5f3aa, so only the two self-review lesson edits differ. This shows that --ledger reads the revision's own committed ledger."
+  },
+  "russianProseNegativeControl": "Not applicable: the checker does not judge the meaning of Russian prose, so the F9 wording change in kanji/激.md has no mechanical negative control. F9 rests on the independent recheck recorded in w14-kanji-independent-recheck-003.md."
+ },
+ "historicalReplay": {
+  "acceptedTrees": {
+   "w8": [
+    "c9042d017c509e9e34b09b75ab365998936f913a",
+    0
+   ],
+   "w9": [
+    "0d2a21d268687a5ecb7dc62acc0657e8adb1a287",
+    0
+   ],
+   "w10": [
+    "d9381479af052f59cfc39da44b4c87484baa3412",
+    0
+   ],
+   "w11": [
+    "8364ea0a24af1194fdae97db2fff7f0d808480eb",
+    0
+   ],
+   "w12": [
+    "1ea9a086ddee149ac23b7a4b034e702bd39d637f",
+    0
+   ],
+   "w13": [
+    "84f30c232864b979f6dd3ed8c51e6ff829963c9b",
+    0
+   ]
+  },
+  "checkerBytesUnchangedAtAcceptance": true,
+  "materializedFiles": {
+   "w8": 6040,
+   "w9": 6092,
+   "w10": 6160
+  },
+  "note": "Rerun on the acceptance revision c5a42994. Each historical checker exited 0 with no errors on its own accepted tree. W8-W10 read their working root, so each ran in a temporary tree holding that checker and the accepted kanji, words and strokes blobs. Live counts on the current tree were not re-measured; see w14-author-validation-002.json."
+ },
+ "postManifestArchiveBudget": {
+  "exit": 0,
+  "files": 6442,
+  "entries": 6451,
+  "retainedBytes": 18991380,
+  "inflatedBytes": 19009544,
+  "localZipBytes": 9460868,
+  "listeningTaskMediaBytes": 0
+ },
+ "afterIndependentRecheck": {
+  "contentVersion": [
+   "60ebd43604c087f5",
+   "7429304f3515b6b2"
+  ],
+  "progress": {
+   "reviewed-current": [
+    5441,
+    5536
+   ],
+   "source-changed": [
+    922,
+    897
+   ],
+   "pending": [
+    4686,
+    4616
+   ],
+   "draft-reviewed-runtime-blocked": [
+    2,
+    2
+   ]
+  },
+  "progressGeneratedTwiceSha256": "8c7cee36e045c45b21ee5d031288ec2f47c64580c4cd3ee1fe5a63c42a1df1d2",
+  "trackingSha256": "ebefdfefe5cca14f5c1d19d0fb1f92382685215cf475c1521b0a904d37c17b46",
+  "reviewedSourceSha256": "976d9f0be9c3a1b2c9495800db1977924db24ec61ec14f87843bb8ac35129d07",
+  "audit": "Between the earlier acceptance 6ee5f3aa and c5a42994, tracking changes only the 凝 and 激 hashes, the 凝 adaptation note and two evidence paths on the 160 W14 records; no omitted* field changes. The record, family, omission and counts in w14-author-validation-002.json afterIndependentRecheck therefore still hold. The ledger target stays at 6af98cb7 and the progress comparison target stays at d63eadfa. No checkpoint authority."
+ },
+ "limits": "These checks measure the learner bytes at 77397ff9, the regenerated manifest and the ledger accepted at c5a42994. They are not a semantic verdict, and they do not cover GitHub CI, a public archive or device behavior. The progress statuses are the generator's output for this ledger and tree; they do not claim that a source unit is fully translated. The 80-mutant campaign is not exhaustive."
+}
