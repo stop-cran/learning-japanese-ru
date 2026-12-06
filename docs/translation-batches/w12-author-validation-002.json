@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-06",
+  "scope": "Checker and test corrections to the first W12 PR head; no learner, manifest, tracking or progress edits.",
+  "firstPRHead": "f95e22e8be9a386b81d298aa9b5104deda8982d4",
+  "ledgerModeTestRevision": "02112e6982a9aae7dd1d66bf3a7dd8e1473df755",
+  "correctedCheckerAndTests": "ef0c19abc7fa44c581c58fdc33e807b4500d34ce",
+  "reviewedLearnerRevision": "c05afde729ad43c3cf8ac2e9d96b02d93d6e347a",
+  "changedBehavior": [
+    "The CLI test exercises the actual snapshot and audit instead of discarding the ledger argument. Candidate-only, verified ledger and rejected ledger outcomes are distinct.",
+    "The checker rejects a whole-word front matter change relative to the published RU baseline. All 26 actual reconciled word metadata maps match that baseline.",
+    "The checker rejects a status-edit register with different bytes from the independently reviewed original. Its SHA-256 is 5c5e9bcd03993b34528f1447c7109f87c694950cb92c271168edcfe2899efe7c, derived from b6ddbbf089bd9adcf98d12a518688880e8473db1."
+  ],
+  "regressionEvidence": {
+    "cliTest": "w12-ledger-mode-test-recheck.md",
+    "beforeCheckerCorrections": "Two fixture assertions failed: withdrawing a whole-word exclusion was not reported; changing both the status register and the learner sentence returned exit 0 with an empty error list.",
+    "afterCheckerCorrections": {"focusedTests":8,"fullTests":161,"fullExit":0,"fullSeconds":82.785},
+    "mutationScope": "Twenty separate in-memory reversions each caused at least one assertion failure and no test errors. This is evidence for those exact reversions, not exhaustive checker coverage."
+  },
+  "immutableReplay": {
+    "candidate": "The corrected checker on c05afde729ad43c3cf8ac2e9d96b02d93d6e347a reproduced the existing w12-closure-final.json byte for byte; that report intentionally does not verify the ledger.",
+    "ledger": "At ef0c19abc7fa44c581c58fdc33e807b4500d34ce, --ledger returned verifiedLedger true, zero errors and exit 0 for all 132 paths."
+  },
+  "unchangedRuntime": "See w12-author-validation-001.json for the exact runtime, omission, progress and budget deltas. No reviewed learner file changed; neither human approval nor release, device or checkpoint authority follows."
+}
