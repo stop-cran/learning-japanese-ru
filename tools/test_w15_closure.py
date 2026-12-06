@@ -386,6 +386,23 @@ class W15ClosureTests(unittest.TestCase):
                 {"path": OLD, "before": "Keep.", "after": "Changed."}]}).encode()
             self.assertEqual((1, False, ["status edit register differs from the reviewed bytes"]), invoke())
 
+    def test_script_entry_point_exits_with_audit_status(self):
+        def run(register):
+            def git(command, **_):
+                self.assertEqual("git", command[0])
+                if command[1:3] == ["rev-parse", "--verify"]:
+                    return b"resolved\n"
+                if command[1:] == ["show", "resolved:docs/translation-batches/w15-status-edits.json"]:
+                    return register
+                self.fail(f"unexpected Git call: {command}")
+            with patch("subprocess.check_output", git), redirect_stdout(io.StringIO()) as output, \
+                 patch("sys.argv", [str(SCRIPT), "--revision", "candidate"]), \
+                 self.assertRaises(SystemExit) as raised:
+                runpy.run_path(str(SCRIPT), run_name="__main__")
+            return raised.exception.code, json.loads(output.getvalue())["errors"]
+
+        self.assertEqual((1, ["status edit register differs from the reviewed bytes"]), run(b'{"edits": []}'))
+
 
 if __name__ == "__main__":
     unittest.main()
