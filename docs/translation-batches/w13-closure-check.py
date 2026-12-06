@@ -24,10 +24,14 @@ COHORT = {f"words/{w}.md" for w in """
 それなのに ためらう ため息 たんす ちり紙
 """.split()}
 WHOLE = set()
-# Russian-only quiz guards, appended after the source list; evidence is in w13-words-reconciliation.md.
+# Russian-only quiz guards, appended after the source list; evidence is in w13-words-reconciliation.md
+# and, for しつこい, w13-words-review-resolution-001.md.
 RU_ONLY_EXCLUSIONS = {"words/存じる.md": ["存ずる"], "words/信ずる.md": ["信じる"], "words/出迎え.md": ["迎え"],
-                      "words/さじ.md": ["スプーン"], "words/司会.md": ["アナウンサー"]}
+                      "words/さじ.md": ["スプーン"], "words/司会.md": ["アナウンサー"], "words/しつこい.md": ["強引", "うるさい"]}
 JAPANESE = re.compile(r"[\u3005\u3040-\u30ff\u3400-\u9fff]+")
+# A Japanese sentence, the exact separator (spaces, or one line break), and its parenthesized kana reading.
+FRAGMENT = re.compile(r"([\u3005\u3040-\u30ff\u3400-\u9fff\uff01-\uff5e「」『』、。…〜ー・0-9A-Za-z]+?[。？！?!])"
+                      r"([ \t]*(?:\n[ \t]*)?)([(（][^()（）\n]*[\u3040-\u30ff][^()（）\n]*[)）])")
 LINK, links, meta, digest = (W10[key] for key in ("LINK", "links", "metadata", "digest"))
 
 
@@ -55,6 +59,10 @@ def tree(revision):
 
 def body(data):
     return data.decode("utf-8").split("---", 2)[2]
+
+
+def fragments(data):
+    return [m.groups() for m in FRAGMENT.finditer(body(data).replace("\r\n", "\n"))]
 
 
 def reference_fields(path, source, current):
@@ -124,9 +132,10 @@ def audit(base, source, current, cohort, whole, edits, records=None, base_record
             errors.append(f"{p}: required source destination absent: {missing}")
         expect(set(links(p, source[p])) == set(links(p, current[p])), p,
                "outgoing link destinations differ from source")
-        count, missing = W10["examples"](source[p], current[p])
-        row["examplePairs"] = count
-        expect(not missing, p, "source example/reading pairs missing")
+        wanted = fragments(source[p])
+        row["exampleFragments"] = len(wanted)
+        expect(fragments(current[p]) == wanted, p,
+               "example/reading fragments differ from source (text, separator or order)")
         text = body(current[p])
         absent = sorted({t for t in JAPANESE.findall(body(source[p])) if t not in text})
         expect(not absent, p, f"source Japanese text missing: {absent}")

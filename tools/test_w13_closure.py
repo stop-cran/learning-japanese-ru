@@ -29,14 +29,14 @@ class W13ClosureTests(unittest.TestCase):
             STROKE: b"strokes\r\n"}
         self.source = {
             NEW: raw("---\r\ntitle: new\r\njlpt: 2\r\nquiz_exclusions: [例]\r\n---\r\n## Meaning\r\n\r\n"
-                     "- 新しいです。（あたらしいです。）\r\n\r\n[例](例.md)\r\n"),
+                     "- 新しいです。（あたらしいです。）\r\n- 古いです。\r\n(ふるいです。)\r\n\r\n[例](例.md)\r\n"),
             OLD: raw("---\r\nquizOnyomi: [コ, ク]\r\n---\r\n| コ | on | [新](../words/新.md) |\r\n"
                      "| ク | on | [欠](../words/欠.md) |\r\n"),
             WORD: raw("---\r\ntitle: example\r\nquiz_exclusions: [無]\r\n---\r\n[新](新.md) and old.\r\n"),
             KEPT: raw("---\r\ntitle: old\r\n---\r\nsource\r\n"), STROKE: b"x"}
         self.current = {**self.base,
             NEW: raw("---\ntitle: новый\njlpt: 2\nquiz_exclusions: [例, 旧]\n---\n## Значение\n\n"
-                     "- 新しいです。（あたらしいです。）\n\n[例](例.md)\n"),
+                     "- 新しいです。（あたらしいです。）\n- 古いです。\n(ふるいです。)\n\n[例](例.md)\n"),
             OLD: raw("---\nquizOnyomi: [コ]\n---\n| コ | онное | [新](../words/新.md) |\n| ク | онное | 欠 |\n"
                      "新 is present. Keep.\n"),
             WORD: raw("---\ntitle: пример\n---\n[新](新.md) и старое.\n")}
@@ -71,7 +71,7 @@ class W13ClosureTests(unittest.TestCase):
         self.assertEqual({"quizOnyomi": ["コ"]}, rows[OLD]["restoredFields"])
         self.assertEqual({NEW: 1}, rows[OLD]["addedLinks"])
         self.assertEqual(["旧"], rows[NEW]["ruOnlyExclusions"])
-        self.assertEqual(1, rows[NEW]["examplePairs"])
+        self.assertEqual(2, rows[NEW]["exampleFragments"])
         self.assertEqual([], self.errors(records=self.records, base_records=self.base_records))
 
     def test_cohort_lesson_guards(self):
@@ -81,7 +81,7 @@ class W13ClosureTests(unittest.TestCase):
                  ("[例, 旧]", "[例, 旧, 古]", "quiz_exclusions differ"),
                  ("[例](例.md)", "例", "outgoing link destinations differ"),
                  ("[例](例.md)", "[例](例.md) [x](x.md)", "outgoing link destinations differ"),
-                 ("（あたらしいです。）", "（новое）", "source example/reading pairs missing"),
+                 ("（あたらしいです。）", "（новое）", "example/reading fragments differ"),
                  ("新しいです。", "Новое.", "source Japanese text missing"))
         for old, new, message in cases:
             with self.subTest(old=old, new=new):
@@ -92,6 +92,19 @@ class W13ClosureTests(unittest.TestCase):
         self.assertIn(f"{NEW}: Russian-only exclusion target absent: 旧", self.errors(without_kept))
         without_word = {k: v for k, v in self.current.items() if k != WORD}
         self.assertIn(f"{NEW}: required source destination absent: words/例.md", self.errors(without_word))
+
+    def test_example_fragments_must_match_text_separator_and_order(self):
+        fragment = f"{NEW}: example/reading fragments differ from source (text, separator or order)"
+        cases = (("新しいです。（あたらしいです。）\n- 古いです。\n(ふるいです。)",
+                  "古いです。\n(ふるいです。)\n- 新しいです。（あたらしいです。）"),
+                 ("古いです。\n(ふるいです。)", "古いです。 (ふるいです。)"),
+                 ("です。（あたらしい", "です。 （あたらしい"))
+        for old, new in cases:
+            with self.subTest(old=old, new=new):
+                self.assertEqual([fragment], self.errors(self.changed(NEW, old, new)))
+        moved = self.changed(NEW, "（あたらしいです。）", "（ちがう。）")
+        moved[NEW] = moved[NEW].replace("[例](例.md)".encode(), "[例](例.md) （あたらしいです。）".encode())
+        self.assertEqual([fragment], self.errors(moved))
 
     def test_existing_cards_change_only_by_wrappers_restore_and_register(self):
         for path, old, new in ((OLD, "[コ]", "[]"), (OLD, "[コ]", "[コ, ク]"), (OLD, "is present.", "is absent."),
