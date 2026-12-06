@@ -1,0 +1,300 @@
+{
+  "kind": "author-mechanical-validation-not-semantic-acceptance",
+  "date": "2026-12-06",
+  "base": "4f9ce57a1ce9c4a602dd734df7ce3a813afe78cb",
+  "source": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "learnerRevision": "e4e4d2757889a992cfe647e7b75c4a2720d4c489",
+  "checkerAndTestsRevision": "4bece46618d6f30d2e0640bfd5bc023ea39e7960",
+  "environment": "Windows, Python 3.13.14",
+  "results": {
+    "contentValidation": {
+      "command": "python -X utf8 -B tools/validate.py",
+      "revision": "4bece46618d6f30d2e0640bfd5bc023ea39e7960",
+      "exit": 0,
+      "output": "0 error(s)"
+    },
+    "unitTests": {
+      "command": "python -X utf8 -B -m unittest discover -s tools -p test_*.py",
+      "revision": "4bece46618d6f30d2e0640bfd5bc023ea39e7960",
+      "exit": 0,
+      "tests": 196,
+      "seconds": 79.734
+    },
+    "historicalFixtureTestsOnThisBranch": {
+      "w8": 4,
+      "w9": 7,
+      "w10": 9,
+      "w11": 6,
+      "w12": 8,
+      "w13": 9,
+      "w14": 12,
+      "exit": 0
+    },
+    "w15FixtureTests": {
+      "exit": 0,
+      "tests": 14,
+      "checkerSha256": "66cb95a979ddb8802e68b993b305d41e82764e321d6d78c1a5853862f1d8270d",
+      "testsSha256": "532f41ed26688216b4ea6da5b983f7a55cd55822e7730cb2cf2a0ce47e4885f5"
+    },
+    "w15RealClosure": {
+      "command": "python -X utf8 -B docs/translation-batches/w15-closure-check.py --revision e4e4d2757889a992cfe647e7b75c4a2720d4c489",
+      "exit": 0,
+      "errors": 0,
+      "authoredWordCards": 55,
+      "wholeReconciledCards": 5,
+      "wrapperOnlyCards": 8,
+      "restorationCards": 10,
+      "inboundCardsWithWrappers": 23,
+      "inboundWrappers": 68,
+      "inboundWrappersByDecision": {
+        "restore": 46,
+        "wrap": 17,
+        "whole": 5
+      },
+      "restoredQuizReadingValues": 16,
+      "restoredQuizReadingRecords": 10,
+      "restoredFieldsNote": "restoredFields lists each restored field whole: 17 values, because kanji/凹 quizKunyomi is listed as [へこ.む, ぼこ]; ぼこ was already present and now follows へこ.む as in the target.",
+      "statusRegisterEdits": 14,
+      "statusRegisterSha256": "245f97501fa532c4fa60cd1d2c201a3997797591c6c48673f7ba38a15f886ac6",
+      "output": "w15-closure-candidate-001.json",
+      "outputSha256": "5df7f78e1406c767af7cf525b749fbab0d3f098ad46951666cc6cddcc215c838",
+      "rerunOnCheckerAndTestsRevision": {
+        "command": "python -X utf8 -B docs/translation-batches/w15-closure-check.py --revision 4bece46618d6f30d2e0640bfd5bc023ea39e7960",
+        "exit": 0,
+        "errors": 0,
+        "decisions": {
+          "author": 55,
+          "restore": 10,
+          "wrap": 8,
+          "whole": 5
+        },
+        "verifiedLedger": false
+      }
+    },
+    "proposedOmissionChanges": {
+      "optionalLinks": {
+        "beforeEntries": 648,
+        "beforeRecords": 431,
+        "removed": 23,
+        "removedFromRecords": 16,
+        "recordsCleared": 7,
+        "added": 2,
+        "addedEntries": {
+          "kanji/固.md": [
+            "../words/塊.md"
+          ],
+          "words/慰める.md": [
+            "../kanji/慰.md"
+          ]
+        },
+        "newCohortRecordEntries": 0,
+        "afterEntries": 627,
+        "afterRecords": 426
+      },
+      "quizExclusions": {
+        "beforeEntries": 32,
+        "beforeRecords": 16,
+        "removed": 0,
+        "added": 0,
+        "afterEntries": 32,
+        "afterRecords": 16
+      },
+      "quizReadings": {
+        "beforeRecords": 11,
+        "beforeValues": 18,
+        "removedValues": 16,
+        "recordsCleared": 9,
+        "afterRecords": 2,
+        "afterValues": 2,
+        "remaining": {
+          "kanji/耐.md": {
+            "quizOnyomi": [
+              "タイ"
+            ]
+          },
+          "kanji/倣.md": {
+            "quizOnyomi": [
+              "ホウ"
+            ]
+          }
+        }
+      },
+      "actualLedgerChangedAtThisStage": false
+    },
+    "historicalReplay": {
+      "acceptedTrees": {
+        "w8": [
+          "c9042d017c509e9e34b09b75ab365998936f913a",
+          0
+        ],
+        "w9": [
+          "0d2a21d268687a5ecb7dc62acc0657e8adb1a287",
+          0
+        ],
+        "w10": [
+          "d9381479af052f59cfc39da44b4c87484baa3412",
+          0
+        ],
+        "w11": [
+          "8364ea0a24af1194fdae97db2fff7f0d808480eb",
+          0
+        ],
+        "w12": [
+          "1ea9a086ddee149ac23b7a4b034e702bd39d637f",
+          0
+        ],
+        "w13": [
+          "84f30c232864b979f6dd3ed8c51e6ff829963c9b",
+          0
+        ],
+        "w14": [
+          "88b00032bb52a06d598b63d04fef60570de1d2b6",
+          0
+        ]
+      },
+      "acceptedTreesWithLedger": {
+        "w12": 0,
+        "w13": 0,
+        "w14": 0
+      },
+      "liveErrorsOnLearnerRevision": {
+        "w8": 3,
+        "w9": 13,
+        "w10": 448,
+        "w11": 1,
+        "w12": 270,
+        "w13": 226,
+        "w14": 67
+      },
+      "note": "Each [revision, exit] pair is the checker run on its own accepted tree; W12-W14 also exit 0 there with --ledger. Live results on the learner revision are informational: those checkers are receipts bound to their own trees, and this wave edits cards they cover. See w15-words-reconciliation.md."
+    },
+    "generatedManifest": {
+      "entriesBefore": 6433,
+      "entriesAfter": 6488,
+      "added": 55,
+      "modified": 23,
+      "deleted": 0,
+      "bytes": 582266,
+      "sha256": "c0d334835906d9ebaf4ff40c46fdba733677f8c35db2b62cf719cf7c27d37d5e",
+      "contentVersion": [
+        "7429304f3515b6b2",
+        "45384c717b5adc7b"
+      ],
+      "generatedTwiceByteIdentically": true
+    },
+    "archiveBudgetAfterGeneration": {
+      "exit": 0,
+      "files": 6497,
+      "entries": 6506,
+      "retainedBytes": 19176682,
+      "inflatedBytes": 19194846,
+      "localZipBytes": 9550207,
+      "listeningTaskMediaBytes": 0
+    }
+  },
+  "negativeControls": {
+    "method": "Run the W15 fixture tests against an unmodified copy of the checker, then change one site at a time in an independent temporary copy and rerun. Kinds: replace an expect condition with True (24), drop an errors.append (10), or remove a named semantic guard (58), including the exit status and the pinned register hash. Counts are failing tests or subtests; no tracked file was mutated. The checker bytes were the same in all four campaigns; only the tests changed. Campaign 001 (12 tests) left three survivors (restoring kunyomi, whole-card decision precedence, the same-group quiz guard) and five mutants detected only by test errors; tests were added or tightened through campaigns 002 (13 tests) and 003 (13 tests) to campaign 004 (14 tests, the committed bytes), in which every mutant made at least one test fail.",
+    "mutants": 92,
+    "survived": 0,
+    "withTestErrors": 1,
+    "withTestErrorsDetail": "Removing the skip for files absent from the source gave 1 failing test and 57 erroring tests or subtests.",
+    "killedByFailuresOnly": 91,
+    "failingTestsOrSubtestsPerMutant": [
+      7,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      5,
+      3,
+      3,
+      1,
+      2,
+      5,
+      1,
+      2,
+      1,
+      1,
+      12,
+      2,
+      1,
+      1,
+      50,
+      1,
+      1,
+      1,
+      3,
+      1,
+      1,
+      3,
+      6,
+      4,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      43,
+      43,
+      1,
+      5,
+      2,
+      3,
+      27,
+      27,
+      27,
+      1,
+      1,
+      27,
+      1,
+      1,
+      44,
+      43,
+      1,
+      43,
+      44,
+      43,
+      43,
+      43,
+      44,
+      2,
+      1,
+      44,
+      1,
+      1,
+      1,
+      3,
+      44,
+      1,
+      1,
+      1,
+      3,
+      1,
+      43,
+      1,
+      43,
+      1,
+      2,
+      44,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      43
+    ],
+    "unmodifiedPasses": true,
+    "exhaustive": false
+  },
+  "limits": "These local checks describe the author's initial candidate. They do not establish semantic correctness, accept reviewed source, change the ledger, report GitHub CI or public archive bytes, or show device behavior. Historical W8-W14 checkers are replayed on their own accepted trees; their nonzero live results on this candidate are expected and described in w15-words-reconciliation.md. The mutation campaign samples chosen sites and is not exhaustive."
+}
