@@ -106,6 +106,42 @@ At `6b88bb4d` the reviewer's verdicts were:
 
 The corrections above answer each one. The same reviewer is asked to recheck them at the commit that adds this record; its answer will be appended here in a later commit.
 
+## Recheck of the corrections
+
+The same reviewer rechecked the corrections at `2b3019a06a0c0c766f286a89f4aac3368eebe93b`, the commit that adds this record. Its learner revision is `2ae0226be9b611b657595c501a5713f378379d83`. The reviewer compared the records and the checker with `6b88bb4d` and the lesson fields with `fac1c342`. It made no tracked changes and published nothing. Its model is unknown: Auto mode selects the model.
+
+**Scope.** Only the answers to F5–F8. That covers both lesson-field changes, the checker's data and comment, candidate output 003, the manifest delta, and every line of this record above, including the corrections and the author's verification claims. It was not a fresh semantic audit of other pairs. The reviewer confirmed that the EN batch-068 capture holds JMdict 礼 1557450 sense 5, “ceremony; ritual”.
+
+**Reproduced.** It counted 14 Russian-only values on seven cards and reproduced candidate output 003 byte for byte. The sizes and SHA-256 values of the checker, the candidate and the manifest match this record. The manifest has 6,428 file entries, 3 images and 2 scenes, with `contentVersion` `50c578ca270a6587`. Against `6b88bb4d`, only `contentVersion` and the entries of 筆 and 祭 differ, and both entries equal the committed lesson bytes. The earlier review and resolution records, the focused tests and the ledger are unchanged.
+
+**Commands.** The reviewer ran these one after another on a temporary tree of 6,472 Git blobs from the snapshot, not on its own older checkout:
+
+- the new checker with `--revision 2ae0226b`: exit 0, errors `[]`; 35 author, 14 restore, 51 wrap, 35 copy-strokes and 25 whole decisions; `verifiedLedger: false`;
+- `python -X utf8 -B tools\validate.py`: exit 0, «0 error(s)»;
+- `python -X utf8 -B -m unittest discover -s tools -p test_w14_closure.py`: exit 0, «Ran 12 tests in 0.601s», OK;
+- the new checker on `fac1c342`: exit 1, with exactly two exclusion mismatches, for 祭 and 筆;
+- the unmodified `6b88bb4d` checker on `2ae0226b`: exit 1, with the same two mismatches.
+
+The last two are the expected negative controls, not failures of the new snapshot.
+
+| Finding | Disposition | Reviewer's reason |
+|---|---|---|
+| F5 | resolved | The correction gives 12 values at `fac1c342` and 14 after F6 and F7. The checker and the lesson fields agree, and the old receipts were not rewritten. |
+| F6 | resolved | 筆 line 12 is `[房, 書, 文, 記, 画]`. 画 is appended after the earlier guards, the checker requires it, and the generated files include it. The record keeps the direct overlap with a secondary meaning and withdraws only that decline. |
+| F7 | resolved | 祭 line 12 is `[拝, 礼]`. The pair is declared directly, not inferred through another pair. The record still distinguishes bowing from worship and still notes that how often the app selects both is unmeasured. |
+| F8 | resolved | The record now names the manifest as generated runtime metadata outside the checker's eight folders. It separates exported content from the export-ignored `docs` and `tools`, and gives the initial review's actual sources: Git objects, clean snapshot worktree files and blob-verified scratch copies. |
+
+The reviewer found no new confirmed defect and no regression where the files changed.
+
+**Verdicts for this correction delta:**
+
+- correctness: CLEAN;
+- coverage: CLEAN for the narrow scope;
+- Russian comprehensibility: CLEAN for the changed lines;
+- records: CLEAN within the boundary between what the reviewer checked itself and what the author reports.
+
+**Reviewer's limits.** The recheck closes F5–F8 only; it is not a new approval of the whole corpus. The full suite, the closure suites, the 76-mutant campaign, the double manifest regeneration and the archive budget remain author-reported: the record attributes them correctly, but the reviewer did not certify them by rerunning them. The reviewer accepted no ledger and ran no device or reader test. It made no release acceptance, frequency claim or claim of exhaustive quiz safety. The earlier review's other scope limits still apply.
+
 ## Limits
 
 - The seven added guards and the edited 堪 passages introduced no confirmed regression.
