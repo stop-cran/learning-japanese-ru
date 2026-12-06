@@ -85,3 +85,31 @@ The correction above answers F9 and the record qualification. The same reviewer 
 - The app's co-selection of any pair, how often a meaning occurs, and device or reader behaviour were not measured.
 - The reviewer did not rerun these author checks: the full suite, the closure suites, mutation campaign 007, the double manifest regeneration and the archive budget. It did not inspect the self-review orchestration or the PR-description edits for CS-1 and CS-2.
 - No ledger was accepted by this recheck.
+
+## Recheck of the corrections — 2026-12-06 UTC
+
+**Snapshot:** `a6344e00d09368eea1a9ef8697877170c04a896c`, the commit that added this record; learner `77397ff9d4a9314baee5b2ca8b96ed9b835e17a9`; comparison `711afde2`. The same reviewer session verified `FETCH_HEAD`, ran its checks in a clean detached temporary checkout whose relevant files it checked against the Git blobs, then removed that checkout. It does not identify its model (Auto mode). It included no uncommitted change, edited no tracked file and published nothing.
+
+**Scope:** the F9 learner delta; all 87 lines of this record, read against the reviewer's saved `711afde2` report; the candidate 004 → 005 and manifest diffs; the stated sizes and hashes; and the unchanged checker, test file, historical resolution record and tracking file. It reread the KANJIDIC2 entries of 激 and 摩 from the immutable EN objects. It did not audit other meanings or pairs.
+
+**Reruns,** in order:
+
+- Checker `--revision 77397ff9` with scratch `--output`: exit 0, errors `[]`. Decisions: 35 author, 14 restore, 51 wrap, 35 copy-strokes, 25 whole. `verifiedLedger: false`. The scratch output equals the committed candidate 005 byte for byte.
+- `tools/validate.py`: «0 error(s)», exit 0.
+- `unittest` on `test_w14_closure.py`: 12 tests, OK.
+
+| Item | Status |
+|---|---|
+| F9 | **Resolved.** `kanji/激.md:56` no longer says that 激 has the rubbing sense «натирать»; it separates a shared English word from a shared Japanese meaning, and the learner does not need English to follow it. That clause is the only learner change; the title, readings, exclusions and nearby text are unchanged, and no regression was found. The English meanings of 激 (violent, get excited, enraged, chafe, incite) and 摩 (chafe, rub, polish, grind, scrape) intersect in exactly "chafe". The fix withdraws an unsupported equivalence; it neither proves that equivalence nor proves the rubbing sense absent everywhere. |
+| POL-1 record qualification | **Resolved.** The correction above qualifies the earlier "No Japanese fact changed", and the historical resolution record is byte-identical. The EN target excludes 激 → 摩; candidate 005 keeps `[暴, 摩, 鋭]` deferred, and this tree has no `kanji/摩.md`. These are bounded record facts, not a clearance of a future 摩 pair. |
+| Transcription | **Resolved.** This record faithfully keeps the earlier dispositions, the F9 gap, its evidence and the limits. The earlier UNVERIFIED verdict is marked as historical, the later answer was not attributed to the reviewer before it existed, and the author verification is kept apart from the reviewer's own runs. |
+| Artifacts | **Resolved.** Candidate 005 differs from 004 only in its revision and the `ruRaw` of 激. The manifest changes only `contentVersion` (`7429304f3515b6b2`) and the 激 entry; its counts (6,428 files, three images, two scenes) are unchanged. All five sizes and hashes in the author-verification table match. The +141 bytes of 激 match the reported retained-byte growth; that is a consistency check, not an independent budget run. The checker, the test file and `docs/translation-tracking.json` are byte-identical to `711afde2`. |
+
+**Verdicts:** Japanese correctness CLEAN for the revised, qualified claim; coverage CLEAN within this assignment; Russian comprehensibility CLEAN; records CLEAN within the boundary the reviewer checked. No new finding and no optional item.
+
+**Limits:**
+
+- The checker does not judge the meaning of Russian prose, so it has no F9-specific negative control; the structural pass is not what resolves F9.
+- The recheck does not establish or rule out a rubbing sense of 激, reopen other pairs, clear the corpus, or accept the ledger or a release.
+- These author checks were not rerun: the 182-test suite, the 55-test closure suites, mutation campaign 007, the double manifest regeneration and the archive budget.
+- The app, the reader, devices, pair co-selection and meaning frequency were not tested.
