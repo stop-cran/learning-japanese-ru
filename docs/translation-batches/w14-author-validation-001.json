@@ -1,0 +1,226 @@
+{
+  "kind": "author-mechanical-validation-not-semantic-acceptance",
+  "date": "2026-12-06",
+  "base": "56c24c84b3c0563b7d5369d88f2f16d6123c8da2",
+  "source": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "learnerRevision": "fd8611fe92379ccd8ac9922a3e3e0022ebc7d7e2",
+  "checkerAndTestsRevision": "6a8273886ec6b0274ce1cdb2a25cfc23168d6b7d",
+  "environment": "Windows, Python 3.13.14",
+  "results": {
+    "contentValidation": {
+      "command": "python -X utf8 -B tools/validate.py",
+      "exit": 0,
+      "output": "0 error(s)"
+    },
+    "unitTests": {
+      "command": "python -X utf8 -B -m unittest discover -s tools -p test_*.py",
+      "exit": 0,
+      "tests": 182,
+      "seconds": 81.418
+    },
+    "historicalFixtureTestsOnThisBranch": {
+      "w8": 4,
+      "w9": 7,
+      "w10": 9,
+      "w11": 6,
+      "w12": 8,
+      "w13": 9,
+      "exit": 0
+    },
+    "w14FixtureTests": {
+      "exit": 0,
+      "tests": 12,
+      "checkerSha256": "fdf143a461d697c7498bb4c2aa7975742ad6729d6a590928aeef32793f09f50b",
+      "testsSha256": "48aea64deb6fc671bef65891ff712b562f4ac26a07b5cbecc4eec9cc1410b16f"
+    },
+    "w14RealClosure": {
+      "command": "python -X utf8 -B docs/translation-batches/w14-closure-check.py --revision fd8611fe92379ccd8ac9922a3e3e0022ebc7d7e2",
+      "exit": 0,
+      "errors": 0,
+      "authoredLessons": 35,
+      "copiedStrokeFiles": 35,
+      "wholeWordCards": 25,
+      "wrapperOnlyCards": 51,
+      "restorationCards": 14,
+      "inboundCardsWithWrappers": 64,
+      "inboundWrappers": 87,
+      "restoredExclusions": 30,
+      "restoredDistractors": 3,
+      "statusRegisterEdits": 2,
+      "output": "w14-closure-candidate-001.json"
+    },
+    "proposedOmissionChanges": {
+      "optionalLinks": {
+        "before": 621,
+        "removed": 52,
+        "added": 79,
+        "after": 648
+      },
+      "quizExclusions": {
+        "beforeEntries": 42,
+        "beforeRecords": 13,
+        "removed": 30,
+        "added": 20,
+        "afterEntries": 32,
+        "afterRecords": 16
+      },
+      "quizReadings": {
+        "beforeRecords": 3,
+        "beforeValues": 6,
+        "addedRecords": 8,
+        "addedValues": 12,
+        "afterRecords": 11,
+        "afterValues": 18
+      },
+      "actualLedgerChangedAtThisStage": false
+    },
+    "historicalReplay": {
+      "acceptedTrees": {
+        "w8": [
+          "c9042d017c509e9e34b09b75ab365998936f913a",
+          0
+        ],
+        "w9": [
+          "0d2a21d268687a5ecb7dc62acc0657e8adb1a287",
+          0
+        ],
+        "w10": [
+          "d9381479af052f59cfc39da44b4c87484baa3412",
+          0
+        ],
+        "w11": [
+          "8364ea0a24af1194fdae97db2fff7f0d808480eb",
+          0
+        ],
+        "w12": [
+          "1ea9a086ddee149ac23b7a4b034e702bd39d637f",
+          0
+        ],
+        "w13": [
+          "84f30c232864b979f6dd3ed8c51e6ff829963c9b",
+          0
+        ]
+      },
+      "liveErrorsOnLearnerRevision": {
+        "w8": 3,
+        "w9": 13,
+        "w10": 385,
+        "w11": 1,
+        "w12": 206,
+        "w13": 160
+      },
+      "note": "Each [revision, errors] pair exited 0 on its own accepted tree. Live results are informational; see w14-kanji-reconciliation.md."
+    },
+    "generatedManifest": {
+      "entriesBefore": 6363,
+      "entriesAfter": 6433,
+      "added": 70,
+      "modified": 90,
+      "deleted": 0,
+      "bytes": 577197,
+      "sha256": "3e267db8a62d4550013a5760233e344f81c77f837bf7cdb8ccbc032c2a3826fd",
+      "contentVersion": [
+        "60ebd43604c087f5",
+        "16e253cc8f6a8fa6"
+      ],
+      "generatedTwiceByteIdentically": true
+    },
+    "archiveBudgetAfterGeneration": {
+      "exit": 0,
+      "files": 6442,
+      "entries": 6451,
+      "retainedBytes": 18991147,
+      "inflatedBytes": 19009311,
+      "localZipBytes": 9460727,
+      "listeningTaskMediaBytes": 0
+    }
+  },
+  "negativeControls": {
+    "method": "Run the 12 fixture tests against an unmodified copy of the checker, then change one site at a time in an independent temporary copy and rerun. Kinds: replace an expect condition with True (28), drop an errors.append (10), or remove a named semantic guard (38), including the exit status and the pinned register hash. Counts are failing tests or subtests; no tracked file was mutated. An earlier campaign of 75 mutants left three survivors (the whole-card skip, the cohort skip in the existing-card loop, restoration extended to kanji only); tests and an explicit guard were added before this campaign.",
+    "mutants": 76,
+    "survived": 0,
+    "withTestErrors": 0,
+    "killedByFailuresOnly": 76,
+    "failingTestsOrSubtestsPerMutant": [
+      3,
+      2,
+      4,
+      5,
+      1,
+      1,
+      1,
+      13,
+      1,
+      1,
+      61,
+      1,
+      2,
+      1,
+      2,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      4,
+      6,
+      7,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      1,
+      4,
+      9,
+      1,
+      1,
+      70,
+      33,
+      1,
+      1,
+      32,
+      4,
+      1,
+      68,
+      68,
+      68,
+      1,
+      2,
+      1,
+      1,
+      1,
+      71,
+      71,
+      70,
+      70,
+      69,
+      69,
+      68,
+      67,
+      71,
+      71,
+      71,
+      1,
+      1,
+      6,
+      4,
+      1,
+      4,
+      7,
+      2,
+      2,
+      1,
+      2
+    ],
+    "unmodifiedPasses": true,
+    "exhaustive": false
+  },
+  "limits": "These local checks describe the author's initial candidate. They do not establish semantic correctness, accept reviewed source, change the ledger, report GitHub CI or public archive bytes, or show device behavior. Historical W8-W13 checkers are replayed on their own accepted trees; their nonzero live results on this candidate are expected and described in w14-kanji-reconciliation.md."
+}
