@@ -13,6 +13,7 @@ from unittest.mock import patch
 
 SCRIPT = Path(__file__).resolve().parents[1] / "docs/translation-batches/w13-closure-check.py"
 NEW, OLD, WORD, KEPT, STROKE = "words/新.md", "kanji/古.md", "words/例.md", "words/旧.md", "strokes/古.json"
+HELD = "kanji/今.md"
 
 
 class W13ClosureTests(unittest.TestCase):
@@ -24,25 +25,31 @@ class W13ClosureTests(unittest.TestCase):
         def raw(text):
             return text.encode()
         self.base = {
-            OLD: raw("---\nquizOnyomi: []\n---\n| コ | онное | 新 |\n| ク | онное | 欠 |\n新 is absent. Keep.\n"),
+            OLD: raw("---\nquizOnyomi: [ゴ]\n---\n| コ | онное | 新 |\n| ク | онное | 欠 |\n新 is absent. Keep.\n"),
             WORD: raw("---\ntitle: пример\n---\n新 и старое.\n"), KEPT: raw("---\ntitle: старый\n---\nold\n"),
+            HELD: raw("---\nquizOnyomi: [コン, キン]\n---\n| コン | онное | 新 |\n"),
             STROKE: b"strokes\r\n"}
         self.source = {
             NEW: raw("---\r\ntitle: new\r\njlpt: 2\r\nquiz_exclusions: [例]\r\n---\r\n## Meaning\r\n\r\n"
-                     "- 新しいです。（あたらしいです。）\r\n- 古いです。\r\n(ふるいです。)\r\n\r\n[例](例.md)\r\n"),
-            OLD: raw("---\r\nquizOnyomi: [コ, ク]\r\n---\r\n| コ | on | [新](../words/新.md) |\r\n"
+                     "- 新しいです。（あたらしいです。）\r\n- 古いです。\r\n(ふるいです。)\r\n- 高いです。 (たかいです。)\r\n"
+                     "\r\n[例](例.md)\r\n"),
+            OLD: raw("---\r\nquizOnyomi: [コ, ク, ゴ]\r\n---\r\n| コ | on | [新](../words/新.md) |\r\n"
                      "| ク | on | [欠](../words/欠.md) |\r\n"),
             WORD: raw("---\r\ntitle: example\r\nquiz_exclusions: [無]\r\n---\r\n[新](新.md) and old.\r\n"),
-            KEPT: raw("---\r\ntitle: old\r\n---\r\nsource\r\n"), STROKE: b"x"}
+            KEPT: raw("---\r\ntitle: old\r\n---\r\nsource\r\n"), STROKE: b"x",
+            HELD: raw("---\r\nquizOnyomi: [コン, キン]\r\n---\r\n| コン | on | [新](../words/新.md) |\r\n")}
         self.current = {**self.base,
             NEW: raw("---\ntitle: новый\njlpt: 2\nquiz_exclusions: [例, 旧]\n---\n## Значение\n\n"
-                     "- 新しいです。（あたらしいです。）\n- 古いです。\n(ふるいです。)\n\n[例](例.md)\n"),
-            OLD: raw("---\nquizOnyomi: [コ]\n---\n| コ | онное | [新](../words/新.md) |\n| ク | онное | 欠 |\n"
+                     "- 新しいです。（あたらしいです。）\n- 古いです。\n(ふるいです。)\n- 高いです。 (たかいです。)\n"
+                     "\n[例](例.md)\n"),
+            OLD: raw("---\nquizOnyomi: [コ, ゴ]\n---\n| コ | онное | [新](../words/新.md) |\n| ク | онное | 欠 |\n"
                      "新 is present. Keep.\n"),
-            WORD: raw("---\ntitle: пример\n---\n[新](新.md) и старое.\n")}
+            WORD: raw("---\ntitle: пример\n---\n[新](新.md) и старое.\n"),
+            HELD: raw("---\nquizOnyomi: [コン, キン]\n---\n| コン | онное | [新](../words/新.md) |\n")}
         self.edits = [{"path": OLD, "before": "新 is absent.", "after": "新 is present."}]
-        omitted = {NEW: {}, WORD: {"omittedQuizExclusions": ["無"]}, OLD: {"omittedOptionalLinks": ["../words/欠.md"],
-                                           "omittedQuizReadings": {"quizOnyomi": ["ク"]}}}
+        omitted = {NEW: {}, HELD: {}, WORD: {"omittedQuizExclusions": ["無"]},
+                   OLD: {"omittedOptionalLinks": ["../words/欠.md"],
+                         "omittedQuizReadings": {"quizOnyomi": ["ク"]}}}
         self.base_records = {KEPT: {"path": KEPT, "reviewStatus": "accepted"}, STROKE: {"path": STROKE}}
         self.records = deepcopy(self.base_records)
         for p, fields in omitted.items():
@@ -66,12 +73,13 @@ class W13ClosureTests(unittest.TestCase):
         report = self.audit()
         self.assertEqual([], report["errors"])
         rows = report["records"]
-        self.assertEqual({NEW: "author", OLD: "restore", WORD: "wrap"},
+        self.assertEqual({NEW: "author", OLD: "restore", WORD: "wrap", HELD: "wrap"},
                          {p: r["decision"] for p, r in rows.items()})
-        self.assertEqual({"quizOnyomi": ["コ"]}, rows[OLD]["restoredFields"])
+        self.assertEqual({"quizOnyomi": ["コ", "ゴ"]}, rows[OLD]["restoredFields"])
         self.assertEqual({NEW: 1}, rows[OLD]["addedLinks"])
         self.assertEqual(["旧"], rows[NEW]["ruOnlyExclusions"])
-        self.assertEqual(2, rows[NEW]["exampleFragments"])
+        self.assertEqual(3, rows[NEW]["exampleFragments"])
+        self.assertNotIn("restoredFields", rows[HELD])
         self.assertEqual([], self.errors(records=self.records, base_records=self.base_records))
 
     def test_cohort_lesson_guards(self):
@@ -98,7 +106,8 @@ class W13ClosureTests(unittest.TestCase):
         cases = (("新しいです。（あたらしいです。）\n- 古いです。\n(ふるいです。)",
                   "古いです。\n(ふるいです。)\n- 新しいです。（あたらしいです。）"),
                  ("古いです。\n(ふるいです。)", "古いです。 (ふるいです。)"),
-                 ("です。（あたらしい", "です。 （あたらしい"))
+                 ("です。（あたらしい", "です。 （あたらしい"),
+                 ("高いです。 (たかいです。)", "高いです。\n(たかいです。)"))
         for old, new in cases:
             with self.subTest(old=old, new=new):
                 self.assertEqual([fragment], self.errors(self.changed(NEW, old, new)))
@@ -107,7 +116,8 @@ class W13ClosureTests(unittest.TestCase):
         self.assertEqual([fragment], self.errors(moved))
 
     def test_existing_cards_change_only_by_wrappers_restore_and_register(self):
-        for path, old, new in ((OLD, "[コ]", "[]"), (OLD, "[コ]", "[コ, ク]"), (OLD, "is present.", "is absent."),
+        for path, old, new in ((OLD, "[コ, ゴ]", "[ゴ]"), (OLD, "[コ, ゴ]", "[コ, ク, ゴ]"), (OLD, "[コ, ゴ]", "[コ]"),
+                               (OLD, "is present.", "is absent."),
                                (OLD, "Keep.", "Keep!"), (OLD, "| ク | онное | 欠 |", "| ク | онное | [欠](../words/欠.md) |"),
                                (OLD, "新 is present", "[新](../words/新.md) is present"), (OLD, "\n", "\r\n"),
                                (WORD, "[新](新.md)", "新"), (WORD, "старое", "новое"), (WORD, "пример", "образец")):
@@ -115,6 +125,10 @@ class W13ClosureTests(unittest.TestCase):
                 self.assertTrue(self.errors(self.changed(path, old, new)))
         self.assertIn(f"{WORD}: missing inbound/restoration card",
                       self.errors({k: v for k, v in self.current.items() if k != WORD}))
+        for side in (self.source, self.current):
+            side[HELD] = side[HELD].replace("[コン, キン]".encode(), "[キン, コン]".encode())
+        self.assertEqual([f"{HELD}: unlisted byte change after removing wrappers"], self.errors())
+        self.setUp()
         for path, data in ((KEPT, b"changed"), (STROKE, b"strokes\n"), ("words/extra.md", b"x")):
             with self.subTest(unexpected=path):
                 self.assertEqual([f"{path}: unexpected runtime change"], self.errors({**self.current, path: data}))
