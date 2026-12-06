@@ -1,0 +1,403 @@
+{
+  "kind": "author-mechanical-validation-not-semantic-acceptance",
+  "date": "2026-12-06",
+  "base": "4f9ce57a1ce9c4a602dd734df7ce3a813afe78cb",
+  "source": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "learnerRevision": "2d1dd56e3fbe664d1a621aadb0f75a3667b3eef2",
+  "checkerAndTestsRevision": "549231dbff6a3ff581a1d60aa60c8b88ad7b2748",
+  "follows": {
+    "record": "w15-author-validation-001.json",
+    "learnerRevision": "e4e4d2757889a992cfe647e7b75c4a2720d4c489",
+    "checkerAndTestsRevision": "4bece46618d6f30d2e0640bfd5bc023ea39e7960",
+    "note": "Validation-001 stays unchanged as the receipt for its own revisions. This record covers the corrections for review 001 (F1-F5) and the author's guard scan, described in w15-words-review-resolution-001.md."
+  },
+  "learnerChangesSinceValidation001": {
+    "commits": [
+      "e29e3b5cc9fb266cf8412d7e31dacc4b5e0f8afb",
+      "2d1dd56e3fbe664d1a621aadb0f75a3667b3eef2"
+    ],
+    "cards": [
+      "words/どっと.md",
+      "words/はしご.md",
+      "words/ばつ.md",
+      "words/ばね.md",
+      "words/ひとまず.md",
+      "words/ひとりでに.md",
+      "words/ぶらさげる.md",
+      "words/まもなく.md",
+      "words/全般.md",
+      "words/凝固.md",
+      "words/凹む.md",
+      "words/取り入れる.md"
+    ],
+    "changedLines": 25,
+    "onlyQuizExclusionsLines": true,
+    "check": "git diff -U0 over words/ and kanji/ from 8d862c17 to e29e3b5c and from fc5590c9 to 2d1dd56e: 25 added or removed lines, each starting with quiz_exclusions:, on the 12 listed cards."
+  },
+  "environment": "Windows, Python 3.13.14",
+  "results": {
+    "contentValidation": {
+      "command": "python -X utf8 -B tools/validate.py",
+      "revision": "549231dbff6a3ff581a1d60aa60c8b88ad7b2748",
+      "exit": 0,
+      "output": "0 error(s)"
+    },
+    "unitTests": {
+      "command": "python -X utf8 -B -m unittest discover -s tools -p test_*.py",
+      "revision": "549231dbff6a3ff581a1d60aa60c8b88ad7b2748",
+      "exit": 0,
+      "tests": 197,
+      "seconds": 72.812
+    },
+    "historicalFixtureTestsOnThisBranch": {
+      "w8": 4,
+      "w9": 7,
+      "w10": 9,
+      "w11": 6,
+      "w12": 8,
+      "w13": 9,
+      "w14": 12,
+      "exit": 0
+    },
+    "w15FixtureTests": {
+      "exit": 0,
+      "tests": 15,
+      "checkerSha256": "1edd505a8c7f01aa6d261cfa23418194a16dbe24a74dbe91d3e0bbd4f0786acd",
+      "testsSha256": "9df646ebf9769cd238140644a5a82c92c96d43d06c3b449a059273ef9632be95",
+      "newTest": "tools/test_w15_closure.py:389-404 runs the script entry point and requires a nonzero process exit on a structured audit failure (review 001 F5)."
+    },
+    "w15RealClosure": {
+      "command": "python -X utf8 -B docs/translation-batches/w15-closure-check.py --revision 2d1dd56e3fbe664d1a621aadb0f75a3667b3eef2",
+      "exit": 0,
+      "errors": 0,
+      "authoredWordCards": 55,
+      "wholeReconciledCards": 5,
+      "wrapperOnlyCards": 8,
+      "restorationCards": 10,
+      "inboundCardsWithNewLinks": 23,
+      "inboundLinkOccurrences": 68,
+      "inboundLinkOccurrencesByDecision": {
+        "restore": 46,
+        "whole": 5,
+        "wrap": 17
+      },
+      "inboundLinkOccurrencesNote": "Validation-001 named this count inboundWrappers. The 68 new link occurrences are 65 wrappers around existing text and 3 links in inserted lines, as w15-words-reconciliation.md distinguishes.",
+      "restoredQuizReadingValues": 16,
+      "restoredQuizReadingRecords": 10,
+      "restoredFieldsNote": "restoredFields lists each restored field whole: 17 values, because kanji/凹 quizKunyomi is listed as [へこ.む, ぼこ]; ぼこ was already present and now follows へこ.む as in the target.",
+      "russianOnlyExclusionPairs": 27,
+      "russianOnlyExclusionCards": 16,
+      "russianOnlyExclusionsNote": "w15-closure-check.py:27-33 lists the direct pairs the checker allows beyond the source lists: the 5 of the intake, 20 added in e29e3b5c and 2 added in 2d1dd56e.",
+      "statusRegisterEdits": 14,
+      "statusRegisterSha256": "245f97501fa532c4fa60cd1d2c201a3997797591c6c48673f7ba38a15f886ac6",
+      "output": "w15-closure-candidate-003.json",
+      "outputSha256": "0041a278d576b6db06cc0aa874b8263036b76590e5905d89d8e9ed3c5c7e0edb",
+      "outputChangesFromCandidate001": "Apart from the revision, only ruOnlyExclusions and ruRaw differ, on the 12 corrected cards.",
+      "rerunOnCheckerAndTestsRevision": {
+        "command": "python -X utf8 -B docs/translation-batches/w15-closure-check.py --revision 549231dbff6a3ff581a1d60aa60c8b88ad7b2748",
+        "exit": 0,
+        "errors": 0,
+        "decisions": {
+          "author": 55,
+          "restore": 10,
+          "wrap": 8,
+          "whole": 5
+        },
+        "verifiedLedger": false,
+        "recordsIdenticalToOutput": true
+      }
+    },
+    "proposedOmissionChanges": {
+      "optionalLinks": {
+        "beforeEntries": 648,
+        "beforeRecords": 431,
+        "removed": 23,
+        "removedFromRecords": 16,
+        "recordsCleared": 7,
+        "added": 2,
+        "addedEntries": {
+          "kanji/固.md": [
+            "../words/塊.md"
+          ],
+          "words/慰める.md": [
+            "../kanji/慰.md"
+          ]
+        },
+        "newCohortRecordEntries": 0,
+        "afterEntries": 627,
+        "afterRecords": 426
+      },
+      "quizExclusions": {
+        "beforeEntries": 32,
+        "beforeRecords": 16,
+        "removed": 0,
+        "added": 0,
+        "afterEntries": 32,
+        "afterRecords": 16
+      },
+      "quizReadings": {
+        "beforeRecords": 11,
+        "beforeValues": 18,
+        "removedValues": 16,
+        "recordsCleared": 9,
+        "afterRecords": 2,
+        "afterValues": 2,
+        "remaining": {
+          "kanji/耐.md": {
+            "quizOnyomi": [
+              "タイ"
+            ]
+          },
+          "kanji/倣.md": {
+            "quizOnyomi": [
+              "ホウ"
+            ]
+          }
+        }
+      },
+      "actualLedgerChangedAtThisStage": false,
+      "basis": "Unchanged from validation-001: the corrections change only quiz_exclusions lines on new cards. An acceptance dry run with candidate-003 gives 627 optional-link entries on 426 records, 32 exclusion entries and 2 selected-reading values on 2 records."
+    },
+    "historicalReplay": {
+      "acceptedTrees": {
+        "w8": [
+          "c9042d017c509e9e34b09b75ab365998936f913a",
+          0
+        ],
+        "w9": [
+          "0d2a21d268687a5ecb7dc62acc0657e8adb1a287",
+          0
+        ],
+        "w10": [
+          "d9381479af052f59cfc39da44b4c87484baa3412",
+          0
+        ],
+        "w11": [
+          "8364ea0a24af1194fdae97db2fff7f0d808480eb",
+          0
+        ],
+        "w12": [
+          "1ea9a086ddee149ac23b7a4b034e702bd39d637f",
+          0
+        ],
+        "w13": [
+          "84f30c232864b979f6dd3ed8c51e6ff829963c9b",
+          0
+        ],
+        "w14": [
+          "88b00032bb52a06d598b63d04fef60570de1d2b6",
+          0
+        ]
+      },
+      "acceptedTreesWithLedger": {
+        "w12": 0,
+        "w13": 0,
+        "w14": 0
+      },
+      "acceptedTreesSource": "Carried from w15-author-validation-001.json and not rerun: the accepted trees and their checkers are immutable Git objects.",
+      "liveErrorsOnRevision": {
+        "revision": "549231dbff6a3ff581a1d60aa60c8b88ad7b2748",
+        "w8": 3,
+        "w9": 13,
+        "w10": 448,
+        "w11": 1,
+        "w12": 270,
+        "w13": 226,
+        "w14": 67
+      },
+      "note": "Live results are informational and equal those of validation-001: those checkers are receipts bound to their own trees, and this wave edits cards they cover. See w15-words-reconciliation.md."
+    },
+    "generatedManifest": {
+      "revision": "549231dbff6a3ff581a1d60aa60c8b88ad7b2748",
+      "entriesBefore": 6433,
+      "entriesAfter": 6488,
+      "added": 55,
+      "modified": 23,
+      "deleted": 0,
+      "bytes": 582266,
+      "sha256": "4e0d6d4081d9d70631de8f001c9d6f561ed621a572537821a52b4d81644bbf4f",
+      "contentVersion": [
+        "7429304f3515b6b2",
+        "d444517a6c7d07b4"
+      ],
+      "generatedTwiceByteIdentically": true,
+      "committedManifestMatches": true
+    },
+    "archiveBudgetAfterGeneration": {
+      "revision": "549231dbff6a3ff581a1d60aa60c8b88ad7b2748",
+      "exit": 0,
+      "files": 6497,
+      "entries": 6506,
+      "retainedBytes": 19176888,
+      "inflatedBytes": 19195052,
+      "localZipBytes": 9550363,
+      "listeningTaskMediaBytes": 0
+    }
+  },
+  "negativeControls": {
+    "method": "As in w15-author-validation-001.json: run the W15 fixture tests against an unmodified copy of the checker, then change one site at a time in an independent temporary copy and rerun. Kinds: replace an expect condition with True (24), drop an errors.append (10), or remove a named semantic guard (59). The new guard replaces raise SystemExit(main()) with main(), the mutation that review 001 (F5) showed surviving the 14-test suite. Counts are failing tests or subtests; no tracked file was mutated.",
+    "campaigns": [
+      {
+        "campaign": "005",
+        "checker": "uncommitted working copy before fc5590c9",
+        "checkerSha256": "c2026d825ddb8f36de1535f7081022ed1e7b77adab7a02bfba82c03de1c90135",
+        "testsSha256": "9df646ebf9769cd238140644a5a82c92c96d43d06c3b449a059273ef9632be95",
+        "tests": 15,
+        "mutants": 93,
+        "survived": 0,
+        "withTestErrors": 1,
+        "killedByFailuresOnly": 92
+      },
+      {
+        "campaign": "006",
+        "checker": "fc5590c93d2cdccfa60c81f490f4809f9b067481",
+        "checkerSha256": "0888629104e4e486fb0b6a69c350e14aae19c5383098374075ab77dd6a87f7fe",
+        "testsSha256": "9df646ebf9769cd238140644a5a82c92c96d43d06c3b449a059273ef9632be95",
+        "tests": 15,
+        "mutants": 93,
+        "survived": 0,
+        "withTestErrors": 1,
+        "killedByFailuresOnly": 92
+      },
+      {
+        "campaign": "007",
+        "checker": "549231dbff6a3ff581a1d60aa60c8b88ad7b2748",
+        "checkerSha256": "1edd505a8c7f01aa6d261cfa23418194a16dbe24a74dbe91d3e0bbd4f0786acd",
+        "testsSha256": "9df646ebf9769cd238140644a5a82c92c96d43d06c3b449a059273ef9632be95",
+        "tests": 15,
+        "mutants": 93,
+        "survived": 0,
+        "withTestErrors": 1,
+        "killedByFailuresOnly": 92
+      }
+    ],
+    "mutants": 93,
+    "survived": 0,
+    "withTestErrors": 1,
+    "withTestErrorsDetail": "Removing the skip for files absent from the source gave 1 failing test and 57 erroring tests or subtests.",
+    "killedByFailuresOnly": 92,
+    "processExitMutant": {
+      "name": "exit status propagated to the process",
+      "failingTests": 1
+    },
+    "failingTestsOrSubtestsPerMutant": [
+      7,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      5,
+      3,
+      3,
+      1,
+      2,
+      5,
+      1,
+      2,
+      1,
+      1,
+      12,
+      2,
+      1,
+      1,
+      50,
+      1,
+      1,
+      1,
+      3,
+      1,
+      1,
+      3,
+      6,
+      4,
+      3,
+      1,
+      2,
+      2,
+      2,
+      1,
+      1,
+      1,
+      43,
+      43,
+      1,
+      5,
+      2,
+      3,
+      27,
+      27,
+      27,
+      1,
+      1,
+      27,
+      1,
+      1,
+      44,
+      43,
+      1,
+      43,
+      44,
+      43,
+      43,
+      43,
+      44,
+      2,
+      1,
+      44,
+      1,
+      1,
+      1,
+      3,
+      44,
+      1,
+      1,
+      1,
+      3,
+      1,
+      43,
+      1,
+      43,
+      1,
+      2,
+      44,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      43
+    ],
+    "unmodifiedPasses": true,
+    "exhaustive": false,
+    "candidateNegativeControl": {
+      "command": "python -X utf8 -B docs/translation-batches/w15-closure-check.py --revision e4e4d2757889a992cfe647e7b75c4a2720d4c489",
+      "checkerRevision": "549231dbff6a3ff581a1d60aa60c8b88ad7b2748",
+      "exit": 1,
+      "errors": 12,
+      "cards": [
+        "words/どっと.md",
+        "words/はしご.md",
+        "words/ばつ.md",
+        "words/ばね.md",
+        "words/ひとまず.md",
+        "words/ひとりでに.md",
+        "words/ぶらさげる.md",
+        "words/まもなく.md",
+        "words/全般.md",
+        "words/凝固.md",
+        "words/凹む.md",
+        "words/取り入れる.md"
+      ],
+      "meaning": "The current checker rejects the learner tree before the corrections: each of the 12 corrected cards gives one error, because its quiz_exclusions differ from the source list plus the Russian-only guards."
+    }
+  },
+  "limits": "These local checks describe the author's candidate after the corrections for review 001. They do not establish semantic correctness, accept reviewed source, change the ledger, report GitHub CI or public archive bytes, or show device behavior. Accepted-tree replays of the W8-W14 checkers are carried from validation-001; their nonzero live results on this candidate are expected and described in w15-words-reconciliation.md. The mutation campaigns sample chosen sites and are not exhaustive. An independent recheck of these corrections is not part of this record."
+}
