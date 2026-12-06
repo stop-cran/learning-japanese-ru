@@ -22,11 +22,11 @@ WHOLE = {f"words/{w}.md" for w in """
 製造 道徳 鉛筆 鑑賞 随筆
 """.split()}
 # Russian-only direct guards appended after the available source exclusions; evidence in EVIDENCE
-# (氏, 倣), in w14-kanji-review-resolution-001.md (筆, 祭, 弧, 扱, 挟) and in
-# w14-kanji-independent-recheck-002.md (筆→画, 祭→礼).
+# (氏, 倣), in w14-kanji-review-resolution-001.md (筆, 祭, 弧, 扱, 挟), in
+# w14-kanji-independent-recheck-002.md (筆→画, 祭→礼) and in w14-pr-self-review-resolution-001.md (凝).
 RU_ONLY_EXCLUSIONS = {"kanji/氏.md": ["姓"], "kanji/倣.md": ["則"], "kanji/筆.md": ["房", "書", "文", "記", "画"],
                       "kanji/祭.md": ["拝", "礼"], "kanji/弧.md": ["線", "筋"], "kanji/扱.md": ["処"],
-                      "kanji/挟.md": ["間", "持"]}
+                      "kanji/挟.md": ["間", "持"], "kanji/凝.md": ["凍", "固"]}
 # Curated distractors whose source kanji has no Russian lesson, replaced in the same position.
 REPLACED_DISTRACTORS = {
     "kanji/凝.md": {"准": "次", "冗": "写"}, "kanji/激.md": {"撃": "敷", "滴": "漢", "漱": "洗"},
@@ -121,9 +121,11 @@ def audit(base, source, current, cohort, whole, edits, records=None, base_record
         expect(foils == [replaced.get(k, k) for k in wanted], p, "distractors differ from source plus declared replacements")
         for k in replaced:
             expect(f"kanji/{k}.md" not in current, p, f"replaced source distractor is available: {k}")
-        expect(all(f"kanji/{k}.md" in current for k in foils) and len(set(foils)) == len(foils)
-               and Path(p).stem not in foils and not set(foils) & set(ru.get("quiz_exclusions", [])),
-               p, "distractors must be distinct available kanji, not the lesson or an exclusion")
+        for k in foils:
+            expect(f"kanji/{k}.md" in current, p, f"distractor is not an available kanji: {k}")
+            expect(k != Path(p).stem, p, "distractor names the lesson itself")
+            expect(k not in ru.get("quiz_exclusions", []), p, f"distractor is also a quiz exclusion: {k}")
+        expect(len(set(foils)) == len(foils), p, "distractors repeat a kanji")
         if replaced:
             row["replacedDistractors"] = [[k, v] for k, v in replaced.items()]
         extra_links = {f"kanji/{k}.md" for k in EXTRA_LINKS.get(p, "")}
@@ -153,6 +155,7 @@ def audit(base, source, current, cohort, whole, edits, records=None, base_record
             exclusions, old = target.get("quiz_exclusions", []), before.get("quiz_exclusions", [])
             added = [k for k in exclusions if f"kanji/{k}.md" in cohort and k not in old]
             if added:
+                # Base values and restored cohort kanji in target order, then Russian-only base guards in base order.
                 restores["quiz_exclusions"] = [k for k in exclusions if k in old or k in added] + [
                     k for k in old if k not in exclusions]
             old_foils, new_foils = before.get("distractors", []), target.get("distractors", [])
@@ -179,8 +182,9 @@ def audit(base, source, current, cohort, whole, edits, records=None, base_record
             expect(expected.count(old) == 1, p, "registered edit anchor not unique in base")
             expected = expected.replace(old, new, 1)
         for key, values in restores.items():
-            expected = re.sub(rb"(?m)^" + key.encode() + rb": [^\r\n]+",
-                              f"{key}: [{', '.join(values)}]".encode(), expected)
+            line = rb"(?m)^" + key.encode() + rb": [^\r\n]+"
+            expect(len(re.findall(line, expected)) == 1, p, f"restored {key} needs exactly one base line")
+            expected = re.sub(line, f"{key}: [{', '.join(values)}]".encode(), expected)
         if restores:
             row["restoredFields"] = restores
 

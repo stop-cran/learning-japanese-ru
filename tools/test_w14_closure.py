@@ -175,11 +175,12 @@ class W14ClosureTests(unittest.TestCase):
         self.assertIn(f"{NEW}: Russian-only exclusion target absent: 末", self.errors(without_end))
         self.assertIn(f"{NEW}: replaced source distractor is available: 欠",
                       self.errors({**self.current, "kanji/欠.md": b"---\ntitle: x\n---\n"}))
-        foil = f"{NEW}: distractors must be distinct available kanji, not the lesson or an exclusion"
-        for new in ("新", "今", "古", "無"):
+        for new, message in (("新", "distractor names the lesson itself"), ("今", "distractors repeat a kanji"),
+                             ("古", "distractor is also a quiz exclusion: 古"),
+                             ("無", "distractor is not an available kanji: 無")):
             with self.subTest(replacement=new):
                 current = self.changed(NEW, "[今, 旧]", f"[今, {new}]")
-                self.assertIn(foil, self.errors(current, REPLACED_DISTRACTORS={NEW: {"欠": new}}))
+                self.assertOnly(f"{NEW}: {message}", self.errors(current, REPLACED_DISTRACTORS={NEW: {"欠": new}}))
         broken = self.changed(NEW, "и 無;", "и [無](無.md);")
         self.assertOnly(f"{NEW}: declared added link is broken", self.errors(broken, EXTRA_LINKS={NEW: "旧無"}))
         self.assertOnly(f"{NEW}: " + links, self.errors(EXTRA_LINKS={}))
@@ -227,6 +228,10 @@ class W14ClosureTests(unittest.TestCase):
         self.setUp()
         self.base[NEW] = self.current[NEW]
         self.assertOnly(f"{NEW}: cohort lesson already present at base", self.errors())
+        self.setUp()
+        self.base[OLD] = self.base[OLD].replace("quiz_exclusions: [末]\n".encode(), b"")
+        self.current[OLD] = self.current[OLD].replace("quiz_exclusions: [新, 末]\n".encode(), b"")
+        self.assertOnly(f"{OLD}: restored quiz_exclusions needs exactly one base line", self.errors())
 
     def test_whole_cards_keep_source_destinations_examples_and_register(self):
         self.both(WHOLE, "[古](../kanji/古.md)", "古")
