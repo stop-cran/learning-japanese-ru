@@ -26,7 +26,7 @@ WHOLE = {"kanji/受.md", "kanji/告.md", "kanji/固.md", "words/学問.md", "wor
 # w15-words-review-resolution-001.md for the rest (review findings F1-F4 and the author's parallel-guard scan).
 RU_ONLY_EXCLUSIONS = {"words/享受.md": ["利用"], "words/はじめまして.md": ["どうぞよろしく"],
                       "words/ひとりでに.md": ["自分", "身", "思わず"], "words/まあまあ.md": ["一応"],
-                      "words/まれ.md": ["ぱらぱら"], "words/まもなく.md": ["もう"], "words/ばね.md": ["刺激"],
+                      "words/まれ.md": ["ぱらぱら"], "words/まもなく.md": ["もう", "今", "近く"], "words/ばね.md": ["刺激"],
                       "words/ぶらさげる.md": ["運ぶ"], "words/凹む.md": ["塞ぐ"], "words/ひとまず.md": ["かぎり"],
                       "words/取り入れる.md": ["拾う", "寄せる"], "words/凝固.md": ["縮小"],
                       "words/全般.md": ["大体", "皆", "およそ"], "words/ばつ.md": ["チェック", "印", "記号", "符号"],
