@@ -1,0 +1,173 @@
+{
+ "kind": "corrected-learner-mechanical-validation",
+ "date": "2026-12-06",
+ "supersedesForCurrentLearnerBytes": "w13-author-validation-001.json",
+ "publishedBaseline": "1ea9a086ddee149ac23b7a4b034e702bd39d637f",
+ "englishTarget": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "learnerRevision": "2323af0790da8424b4eae0515cccb9467d50176f",
+ "generatedManifestRevision": "47eb5ec58914b026028d6f6068275e61bc656e58",
+ "acceptanceRevision": "41dca1006a6aef1c27fd576a4e4611fce5e08483",
+ "environment": "Windows, Python 3.13.14",
+ "manifest": {
+  "sha256": "7aee041fd48780106de9a9c7d4d0b2b5d4a632651688d44a426ea9fbe7708614",
+  "bytes": 571037,
+  "entries": 6363,
+  "contentVersion": "60ebd43604c087f5",
+  "generatedTwiceByteIdentically": true
+ },
+ "contentValidator": {
+  "exit": 0,
+  "output": "0 error(s)"
+ },
+ "unitTests": {
+  "command": "python -X utf8 -B -m unittest discover -s tools -p test_*.py",
+  "exit": 0,
+  "tests": 170,
+  "seconds": 72.01
+ },
+ "w13Closure": {
+  "checkerSha256": "747a1ad9744611c2ee05628b87750fb9a3beeaa560f281a52feff1100581df71",
+  "testsSha256": "2ba06c9a9123ceacd9d7633a09c522800c588aeffccb6e6a6fe3c89ce18d1833",
+  "fixtureTests": 9,
+  "mutants": {
+   "count": 34,
+   "survived": 0,
+   "withTestErrors": 0,
+   "ranAt": "47eb5ec58914b026028d6f6068275e61bc656e58",
+   "note": "The checker and tests are byte-identical at the acceptance revision."
+  },
+  "learnerRevisionWithoutLedger": {
+   "exit": 0,
+   "errors": [],
+   "verifiedLedger": false,
+   "output": "w13-closure-candidate-002.json"
+  },
+  "acceptanceRevisionWithLedger": {
+   "command": "python -X utf8 -B docs/translation-batches/w13-closure-check.py --revision 41dca1006a6aef1c27fd576a4e4611fce5e08483 --ledger",
+   "exit": 0,
+   "errors": [],
+   "verifiedLedger": true,
+   "decisions": {
+    "author": 58,
+    "wrap": 4,
+    "restore": 2
+   },
+   "output": "w13-closure-final.json",
+   "outputSha256": "a0e4c908f6524a2e3c148c42d7d9cf07b88b8664fa4558cd79c74e71d852f518"
+  },
+  "learnerRevisionWithLedgerNegativeControl": {
+   "exit": 1,
+   "errors": 72,
+   "note": "At 2323af07 the committed ledger is still the base ledger: 58 missing records and 14 field differences on the six existing cards. This shows that --ledger reads the revision's own committed ledger."
+  }
+ },
+ "historicalReplay": {
+  "acceptedTrees": {
+   "w8": [
+    "c9042d017c509e9e34b09b75ab365998936f913a",
+    0
+   ],
+   "w9": [
+    "0d2a21d268687a5ecb7dc62acc0657e8adb1a287",
+    0
+   ],
+   "w10": [
+    "d9381479af052f59cfc39da44b4c87484baa3412",
+    0
+   ],
+   "w11": [
+    "8364ea0a24af1194fdae97db2fff7f0d808480eb",
+    0
+   ],
+   "w12": [
+    "1ea9a086ddee149ac23b7a4b034e702bd39d637f",
+    0
+   ]
+  },
+  "liveErrorsOnAcceptanceRevision": {
+   "w8": 2,
+   "w9": 11,
+   "w10": 243,
+   "w11": 1,
+   "w12": 60
+  },
+  "note": "Each historical checker exited 0 with no errors on its own accepted tree. Live counts on the acceptance revision equal those on the initial candidate; they are informational and explained in w13-words-reconciliation.md."
+ },
+ "postManifestArchiveBudget": {
+  "exit": 0,
+  "files": 6372,
+  "entries": 6381,
+  "retainedBytes": 18732387,
+  "inflatedBytes": 18750551,
+  "localZipBytes": 9345208,
+  "listeningTaskMediaBytes": 0
+ },
+ "afterIndependentRecheck": {
+  "reviewedLearnerPaths": 64,
+  "authoredWordLessons": 58,
+  "wrapperOnlyCards": 4,
+  "restorationCards": 2,
+  "targetRuntimeEntries": 11051,
+  "contentVersion": [
+   "8f843385f90a9fa6",
+   "60ebd43604c087f5"
+  ],
+  "manifestEntries": [
+   6305,
+   6363
+  ],
+  "trackedRecords": [
+   6305,
+   6363
+  ],
+  "words": [
+   4649,
+   4707
+  ],
+  "kanji": [
+   813,
+   813
+  ],
+  "progress": {
+   "reviewed-current": [
+    5383,
+    5441
+   ],
+   "source-changed": [
+    922,
+    922
+   ],
+   "pending": [
+    4744,
+    4686
+   ],
+   "draft-reviewed-runtime-blocked": [
+    2,
+    2
+   ]
+  },
+  "omittedOptionalLinks": {
+   "before": 627,
+   "removed": 6,
+   "added": 0,
+   "after": 621
+  },
+  "omittedQuizExclusions": {
+   "before": 42,
+   "removed": 0,
+   "added": 0,
+   "after": 42
+  },
+  "omittedQuizReadings": {
+   "recordsBefore": 5,
+   "valuesBefore": 8,
+   "restored": 2,
+   "recordsAfter": 3,
+   "valuesAfter": 6,
+   "remaining": "勧: カン; 凌: リョウ, しの.ぐ; 励: レイ, はげ.む, はげ.ます"
+  },
+  "progressGeneratedTwiceSha256": "5d4586f4049abf62f4816f0130a635caf1c2031aaa40695fb0cb7e3fe9195e16",
+  "audit": "Between 1ea9a086 and the acceptance revision, tracking adds 58 records, changes 6 and removes none. The manifest adds the same 58 paths, modifies the same 6 and deletes none. Progress changes 64 entries: 58 pending to reviewed-current, and 6 that stay reviewed-current with new hashes. The omission counts above come from the committed ledgers of both revisions. The ledger target stays at 6af98cb7, the progress comparison target stays at d63eadfa, and targetChangedDuringBatch stays true, as on the baseline. No checkpoint authority."
+ },
+ "limits": "These checks measure the corrected learner bytes, the regenerated manifest and the accepted ledger. They are not a semantic verdict, and they do not cover GitHub CI, a public archive or device behavior. The progress statuses are the generator's output for this ledger and tree; they do not claim that a source unit is fully translated."
+}
