@@ -24,18 +24,19 @@ WHOLE = set()
 DEFERRED = {"words/こぼす.md"}
 # Russian-only direct guards appended after the available source exclusions; evidence in EVIDENCE.
 RU_ONLY_EXCLUSIONS = {f"kanji/{k}.md": list(v) for k, v in {
-    "裏": "側", "衣": "服", "委": "任", "永": "久", "泊": "宿", "材": "木料", "林": "森", "略": "省減", "硬": "固",
-    "符": "印", "紅": "赤", "脂": "油", "薄": "細", "被": "受塗", "超": "越過勝凌", "辺": "周際", "署": "院庁局",
-    "著": "書筆", "預": "蔵収保", "逆": "反", "府": "庁局署",
-    "照": "光", "筒": "管", "輸": "運"}.items()}
+    "裏": "側", "衣": "服装", "委": "任", "永": "久長", "泊": "宿", "材": "木料", "林": "森", "略": "省減", "硬": "固",
+    "符": "印札", "紅": "赤", "脂": "油", "薄": "細", "被": "受塗", "超": "越過勝凌", "辺": "周際岸", "署": "院庁局",
+    "著": "書筆", "預": "蔵収保委任", "逆": "反", "府": "庁局署",
+    "照": "光", "筒": "管", "輸": "運",
+    "輪": "円丸", "鈍": "遅", "郵": "便", "脳": "頭", "層": "階", "練": "習", "柱": "支", "濃": "深", "腰": "背"}.items()}
 # Curated distractors whose source kanji has no Russian lesson, replaced in the same position.
 REPLACED_DISTRACTORS = {f"kanji/{k}.md": v for k, v in {
     "輸": {"軽": "転"}, "骨": {"胃": "育", "肩": "背"}, "委": {"季": "秋"}, "永": {"氷": "泳"}, "炭": {"岩": "灰"},
-    "腰": {"肩": "背", "胸": "腹"}, "鈍": {"純": "鋭"}, "鉱": {"械": "鉄"}, "零": {"雲": "雪"}, "濃": {"浅": "混"},
+    "腰": {"肩": "服", "胸": "腹"}, "鈍": {"純": "鋭"}, "鉱": {"械": "鉄"}, "零": {"雲": "雪"}, "濃": {"浅": "混"},
     "練": {"純": "続"}, "池": {"沈": "油"}}.items()}
 # Links added by the Russian distractor explanations; every other link follows the source.
 EXTRA_LINKS = {f"kanji/{k}.md": v for k, v in {
-    "輸": "転", "骨": "育背", "委": "秋", "永": "泳", "腰": "背腹", "鈍": "鋭", "鉱": "鉄", "零": "雪", "濃": "混",
+    "輸": "転", "骨": "育背", "委": "秋", "永": "泳", "腰": "服腹", "鈍": "鋭", "鉱": "鉄", "零": "雪", "濃": "混",
     "練": "続", "池": "油"}.items()}
 # Source tokens written in the Russian inline-reading notation instead of the source's glued kanji+kana form.
 NOTATION = {
@@ -219,6 +220,12 @@ def audit(base, source, current, cohort, whole, edits, records=None, base_record
         # prove every wrapper.
         expect(LINK.sub(unwrap, current[p]) == LINK.sub(unwrap, expected), p,
                "unlisted byte change after removing wrappers")
+        # Unwrapping alone would accept a wrapper moved onto other text; each one must show its kanji.
+        for m in LINK.finditer(current[p]):
+            dest = W10["target"](p, m[2].decode())
+            if dest in cohort:
+                expect(m[1].decode() == Path(dest).stem, p,
+                       f"wrapper label differs from destination glyph: {m[1].decode()}")
         expect(set(links(p, current[p])) <= current.keys(), p, "broken outgoing link")
         if p in whole:
             expect(set(links(p, source[p])) & current.keys() <= set(links(p, current[p])), p,

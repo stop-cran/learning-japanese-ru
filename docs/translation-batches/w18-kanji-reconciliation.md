@@ -4,12 +4,16 @@
 
 **Author candidate, not source acceptance.** English `d63eadfadc0f2615c8266870c5c8a3d61ddf273f`; Russian base
 `964f534b7c58b40ba9887f8f2062d915f9234d55`; learner revisions `a18e85625591f36821f25a01154bb9e252daaa80` (lessons,
-strokes, wrappers, restorations and ruled edits) and `1badd7b82bfa3814c726aed5bad818ec3ee43a8a` (six Russian-only
-guards). All 60 planned kanji were retained. As in W14, the [candidate inventory](w18-closure-candidate-001.json) is the
-per-file intake: it identifies the 306 learner files (305 changed and the one unchanged deferred card) by path, decision
-and raw SHA-256, and lists for each the added links, deferred navigation destinations, exclusions and readings, replaced
-distractors, extra links, Russian-only exclusions and restored fields. The English material was read from Git objects,
-not from a working English directory.
+strokes, wrappers, restorations and ruled edits), `1badd7b82bfa3814c726aed5bad818ec3ee43a8a` (eight Russian-only
+exclusion pairs on six lessons) and `b7a05e3f0ca4ebeb65a6bf561c577e4aff493507` (fixes for
+[independent review 001](w18-kanji-independent-review-001.md) on 16 new lessons; see the
+[resolution](w18-kanji-review-resolution-001.md)). All 60 planned kanji were retained. As in W14, the
+[candidate inventory](w18-closure-candidate-002.json) is the per-file intake at `b7a05e3f`; it supersedes
+[candidate 001](w18-closure-candidate-001.json) at `1badd7b8`, from which only the 16 fixed lessons differ. It
+identifies the 306 learner files (305 changed and the one unchanged deferred card) by path, decision and raw SHA-256,
+and lists for each the added links, deferred navigation destinations, exclusions and readings, replaced distractors,
+extra links, Russian-only exclusions and restored fields. The English material was read from Git objects, not from a
+working English directory.
 
 | Decision | Files | What changed |
 |---|---:|---|
@@ -110,19 +114,20 @@ Group C (line deleted):
 
 The links dropped from these lines (憎→贈; 極→吸, 急, 横; 派→脈; 浴→活; 皮→破; 筋→答; 築→箱; 装→依; 課→調; 諸→緒, 都;
 贈→敗; 順→題, 顔; 領→題) point to existing lessons, so no link breaks. On 序 l46, 派 l45, 皮 l42, 築 l43, 統 l49,
-蔵 l46, 製 l49 and l50, 貯 l22 and l43, 線 l23 and l54, 農 l44 and 鉄 l45 the comparison prose stays true and gains
-wrappers only. 順's 番 exclusion bullet stays; after the deletion above it is line 47.
+蔵 l46, 製 l49, 貯 l22, 線 l54, 農 l44 and 鉄 l45 the comparison prose stays true and gains wrappers only; 製 l27 (衣
+twice) also gains wrappers. 製 l50, 貯 l43 and 線 l23 are true comparisons that stay byte-unchanged. 順's 番 exclusion
+bullet stays; after the deletion above it is line 47.
 
 **Class scan.** The rule was declared before the run. The body lines (after the closing front-matter `---`) of all 28
-restore lessons at `1badd7b8` were searched case-insensitively for «исключ», «вариант», «отвлека», «отсутств», «вместо»,
+restore lessons at `1badd7b8` (byte-identical at `b7a05e3f`) were searched case-insensitively for «исключ», «вариант», «отвлека», «отсутств», «вместо»,
 «пока нет», «нет в этом», «в этом наборе» and «выбран», and for any kanji in the symmetric difference between the base and
 current distractor lists: 35 lines on 21 lessons (45 lines on 24 lessons at the base). None is false at the current
 revision:
 
 - 9 document a quiz exclusion: 床 l45, 測 l47, 筋 l51, 線 l55, 製 l51, 課 l47, 諸 l44, 象 l46, 順 l47;
 - 17 are true comparisons: 序 l46, 派 l45, 皮 l42, 筋 l50, 築 l43, 統 l49, 線 l23, 線 l54, 蔵 l46, 製 l49, 製 l50,
-  課 l45, 諸 l43, 貯 l22, 貯 l43, 農 l44, 鉄 l45 (筋 l50, 課 l45 and 諸 l43 are the group-A results; the rest gained
-  wrappers only);
+  課 l45, 諸 l43, 貯 l22, 貯 l43, 農 l44, 鉄 l45 (筋 l50, 課 l45 and 諸 l43 are the group-A results; 線 l23, 製 l50 and
+  貯 l43 are byte-unchanged; the other 11 gained wrappers only);
 - 9 match a marker by coincidence: 憎 l48 and 極 l53 («вместо» in a shape or spelling note), 筋 l40 («выбраны», chosen
   readings), 統 l36, 蔵 l30, 蔵 l45 and 領 l43 («вариант» of a spelling or reading), 蔵 l35 («отсутствия» of examples) and
   貯 l16 (its radical 貝).
@@ -136,28 +141,35 @@ lines match and 19 of them name a cohort kanji. Exactly six of those call a coho
 pre-ruled lines: 筋 l50, 装 l48, 課 l45, 諸 l43, 贈 l42, 順 l47. The other 13 are coincidences: kanji 及 l41, 筋 l27,
 筋 l40, 蔵 l46, 電 l32 and words ゼロ l26, 宿泊 l29, 濃い l25, 略す l35, 省く l16, 衣食住 l35, 辺り l25, 預ける l25. At
 `1badd7b8` (5,792 files) 627 lines match, 14 name a cohort kanji, and none calls one absent; the only new hit is 永 l42
-(«выбранная запись», the JMdict entry for 永い). Outside that scope, `README.md`, `scenes/きらきら.json` and
-`scenes/にこにこ.json` have one marker line each, and none names a cohort kanji.
+(«выбранная запись», the JMdict entry for 永い). At `b7a05e3f` the scan returns the same 5,792 files, 627 marker lines
+and 14 cohort hits, with identical paths and line numbers; the review-001 fixes add or remove no marker line. Outside
+that scope, `README.md`, `scenes/きらきら.json` and `scenes/にこにこ.json` have one marker line each, and none names a
+cohort kanji.
 
 ### Adapted distractors on the new lessons
 
 Of the 180 target distractor positions on the 60 new lessons, 17 name another cohort kanji, 149 an existing lesson and 14
 a kanji with no Russian lesson. A new lesson keeps every available target distractor in position. The 14 positions on 12
 lessons use alternatives, each explained by shape in the lesson with a meaning contrast and linked from it (the checker
-lists these as the only extra links: 13 occurrences on 11 lessons; 炭 already links 灰 in the target):
+lists these as the only extra links: 13 occurrences on 11 lessons; 炭 already links 灰 in the target). Line numbers are at
+`b7a05e3f`:
 
 | Lesson | Target → Russian | Shared shape | Lesson | Target → Russian | Shared shape |
 |---|---|---|---|---|---|
-| 永 l44 | 氷 → 泳 | 永 on the right of 泳 | 腰 l45 | 肩 → 背, 胸 → 腹 | 月-shaped part |
-| 輸 l43 | 軽 → 転 | 車 on the left | 鈍 l50 | 純 → 鋭 | narrow 金 on the left |
+| 永 l44 | 氷 → 泳 | 永 on the right of 泳 | 腰 l46 | 肩 → 服, 胸 → 腹 | 月-shaped part on the left |
+| 輸 l43 | 軽 → 転 | 車 on the left | 鈍 l51 | 純 → 鋭 | narrow 金 on the left |
 | 骨 l44 | 胃 → 育, 肩 → 背 | lower 月-shaped part | 鉱 l44 | 械 → 鉄 | narrow 金 on the left |
 | 委 l41 | 季 → 秋 | 禾 | 零 l48 | 雲 → 雪 | 雨 on top |
-| 炭 l41 | 岩 → 灰 | 灰 is the lower part of 炭 | 濃 l42 | 浅 → 混 | 氵 on the left |
-| 池 l43 | 沈 → 油 | 氵 on the left | 練 l45 | 純 → 続 | 糸 on the left |
+| 炭 l41 | 岩 → 灰 | 灰 is the lower part of 炭 | 濃 l43 | 浅 → 混 | 氵 on the left |
+| 池 l43 | 沈 → 油 | 氵 on the left | 練 l46 | 純 → 続 | 糸 on the left |
 
-鈍/鋭 is an antonym pair and the lesson says so. For 濃, 深 («глубокий») was rejected as doubtful: a dark, deep colour can be
-described with either word. Each explanation states the distractor's own meaning; none rests on a shared English gloss, and
-none states a voice, transitivity or subject/object relation. This does not assert equal difficulty.
+鈍/鋭 is an antonym pair and the lesson says so. At `1badd7b8` 腰 used 背 («спина; рост») for 肩; review 001 (F2) showed
+that bare «спина» is a doubtful answer for 腰 (Russian `words/腰.md` l32–34 contrasts the whole back with its lower part;
+JMdict 1288340 sense 1 “lower back”). It is replaced by 服 («одежда»), and 背 is now a Russian-only exclusion on 腰; there
+is no curated 腰–背 edge left. 背 remains a distractor on 骨, whose title «кость; скелет» it cannot answer. For 濃, 深 («глубокий»)
+was rejected as a distractor because a dark, deep colour can be described with either word; since `b7a05e3f` it is also a
+Russian-only exclusion on 濃. Each explanation states the distractor's own meaning; none rests on a shared English gloss,
+and none states a voice, transitivity or subject/object relation. This does not assert equal difficulty.
 
 ### Russian-title overlap scan
 
@@ -173,8 +185,8 @@ if one side guards it with `quiz_exclusions`; a flagged pair that is a curated d
 Class O (a shared word, neither set containing the other) and class B (a segment quoted in a body line) are not
 adjudicated. The scan is a search aid, not proof that no other confusable pair exists.
 
-The scan printed 19 rows, all guarded and none a conflict. They are 18 unordered pairs: 略/省 appears once from each new
-lesson.
+The scan printed 19 rows, all guarded and none a conflict; rerun at `b7a05e3f`, after the round-1 fixes, it printed the
+same 19 rows (no title changed). They are 18 unordered pairs: 略/省 appears once from each new lesson.
 
 | Pair | Class | Titles |
 |---|---|---|
@@ -204,32 +216,60 @@ Russian-only exclusion ([#7 comment 7467321932](https://github.com/stop-cran/lea
 | 泊 (ночевать; стоять на якоре) | 宿 (ночлег; гостиница) | target 泊 l46 (Russian l47) |
 | 材 (лесоматериал; материал) | 木 (дерево; древесина), 料 (материалы; плата) | target 材 l39 calls 木 a useful comparison, not reliably wrong; Russian `words/木材.md` «древесина; лесоматериал»; target 材 l20 and l28 for 料 |
 | 林 (роща; лесистая местность) | 森 (лес) | target 林 l40 |
-| 府 (городская префектура; администрация) | 庁 (государственное ведомство), 局 (управление; отделение), 署 (подпись; госучреждение) | target 府 l37 |
-| 署 (подпись; госучреждение) | 院 (учреждение), 庁, 局 | «госучреждение» against «учреждение»; 庁 and 局 as for 府 |
-| 著 (сочинять (книгу); заметный) | 書 (писать), 筆 (кисть для письма; написание текстов) | Russian `words/著す.md` excludes 書く |
-| 預 (отдавать на хранение; принимать на хранение) | 蔵 (хранилище; хранить), 収 (собирать; хранить), 保 (оберегать; сохранять) | Russian `words/預かる.md` excludes 保存 |
+| 府 (городская префектура; администрация) | 庁 (государственное ведомство), 局 (управление; отделение), 署 (подпись; госучреждение) | 府→庁: target 府 l37 compares 庁 directly. 府→局 and 府→署 are a conservative design choice, not a claim of lexical identity: «администрация» against «управление» and «госучреждение», all naming a government body; target 府 l37 does not compare 局 or 署 |
+| 署 (подпись; госучреждение) | 院 (учреждение), 庁, 局 | 署→院: the segment «госучреждение» against «учреждение». 署→庁 and 署→局: conservative title-segment design, as for 府→局 (no direct target comparison) |
+| 著 (сочинять (книгу); заметный) | 書 (писать), 筆 (кисть для письма; написание текстов) | 著→書: Russian `words/著す.md` excludes 書く. 著→筆: conservative design on the segment «написание текстов» against «сочинять (книгу)»; the 著す–書く word guard does not by itself justify it |
+| 預 (отдавать на хранение; принимать на хранение) | 蔵 (хранилище; хранить), 収 (собирать; хранить), 保 (оберегать; сохранять) | 預→収 and 預→蔵: 預かる, pinned JMdict 1544970 sense 1 “to look after; to keep; to hold on to”, against the segment «хранить». 預→保: conservative design on «сохранять»; the cited evidence does not establish its necessity (UNVERIFIED, not disproved). Russian `words/預かる.md` excludes 保存, a word-level guard that does not itself justify these kanji pairs |
 | 逆 (обратный; противоположный) | 反 (противоположность; обратное направление) | Russian 反 title; `words/反対.md` |
 | 照 (освещать; светить) | 光 (свет) | target 照 l44 |
 | 筒 (цилиндр; трубка) | 管 (труба; надзирать) | target 筒 l41; Russian 管 l43 |
 | 輸 (перевозить; транспортировать) | 運 (переносить; удача) | Russian `words/運ぶ.md` «нести; перевозить» |
 
-The second learner revision `1badd7b8` added the guards 逆 反, 材 料, 府 庁 局 署, 照 光, 筒 管 and 輸 運. Together these
-make **38 Russian-only exclusions on 24 lessons** (18 from the scan, 20 beyond it), appended after the available target
-exclusions: 筒 管 · 裏 側 · 輸 運 · 逆 反 · 衣 服 · 泊 宿 · 委 任 · 材 木 料 · 林 森 · 永 久 · 照 光 · 略 省 減 ·
-硬 固 · 符 印 · 紅 赤 · 脂 油 · 薄 細 · 被 受 塗 · 超 越 過 勝 凌 · 辺 周 際 · 府 庁 局 署 · 署 院 庁 局 · 著 書 筆 ·
-預 蔵 収 保. Several titles were chosen to avoid overlaps: 永 avoids 久, 著 avoids class A with 書, 預 avoids 取, 森 is
-«лес» rather than «лес; чаща», and 鈍 drops «медлительный» because of 遅. A symmetric check across all 945 kanji at
-`1badd7b8` (569 with exclusions, 2,573 exclusion pairs) finds no pair that is both an exclusion and a distractor. The
-test is **pairwise** ([format reference](../content-format-reference.md)); it neither generates transitive exclusions nor
+The second learner revision `1badd7b8` added eight guard pairs on six lessons: 逆 反, 材 料, 府 庁 局 署, 照 光, 筒 管 and
+輸 運. Review 001 (F3) then showed that title matching misses defensible answers in bare or custom pools, and the learner
+revision `b7a05e3f` added 16 more guards on 14 lessons. In each row below the arrow runs from the prompt to another card's
+label that could answer it; it does not assert synonymy, and a guard on either side suffices because the test is
+pairwise:
+
+| Lesson (guard) | Direction and label segment | Evidence |
+|---|---|---|
+| 輪 (円, 丸) | 輪（わ）→ «круг» in 円 «иена; круг» and in 丸 «круглый; круг» | pinned JMdict 1555710 sense 1 “ring; circle; loop”; Russian 輪 l21, l30 |
+| 鈍 (遅) | 鈍い → «медленный» in 遅 «опаздывать; медленный» | JMdict 1582430 sense 4 “slow; sluggish”; Russian `words/鈍い.md` l9 already excludes 遅い |
+| 符 (札) | 札（ふだ）→ «амулет» in 符 «знак; талон; амулет» | JMdict 1298970 sense 5 “charm; talisman”; Russian 札 l41 |
+| 郵 (便) | 便（びん）→ «почта» in 郵 «почта; почтовая служба» | Russian 便 l59–60 |
+| 辺 (岸) | ほとり → «берег» in 岸 «берег; речной берег» | JMdict 2842190 sense 1 “side (esp. of a waterbody); edge; bank; shore”; Russian 辺 l21, l33, l44 |
+| 脳 (頭) | 頭（あたま）→ «разум» in 脳 «мозг; разум» | JMdict 1582310 sense 3 “mind; brains; intellect”, in the entity-expanded capture of [045 source adjudication](045-body-health-safety-source-adjudication.json) (not in a pinned EN extract); Russian 脳 l46 |
+| 層 (階) | 層 → «этаж» in 階 «этаж; лестница» | EN batch-06 KANJIDIC2 meanings of 層 include “story, floor”; JMdict 1164340 sense 3 (一層 “lowest floor (of a building)”); Russian 階 l3, l20 |
+| 練 (習) | 練 → «практиковаться» in 習 «учиться; практиковаться» | JMdict 1559140 (練る) sense 3 “to train; to drill”; Russian 練 l21, l45 |
+| 衣 (装) | 装（装い）→ «одежда» in 衣 «одежда; одеяние» | Russian 装 l30–33 (装い «одежда; наряд; облик»); no pinned JMdict extract for 装い was found |
+| 柱 (支) | figurative 柱 → «поддержка» in 支 «поддержка; ответвление» | JMdict 1426480 sense 2 “support; prop; mainstay”; Russian `words/柱.md` l32–33 |
+| 預 (委, 任) | 預ける → «поручать» in 委 «поручать; комитет» and in 任 «ответственность; поручать» | JMdict 1544990 sense 2 “to put (someone) in charge of; to leave (a matter) in someone's hands”; the existing 委–任 guard covers neither pair |
+| 永 (長) | temporal 長い → «долгий срок» in 永 «вечность; долгий срок» | Russian 長 l22, l29 and 永 l38 (永い, studied with 長い); [028 source adjudication](028-colour-shape-size-source-adjudication.json) l64; no pinned JMdict XML for 長い was found |
+| 濃 (深) | 濃 ↔ 深 «глубокий» for a dark colour | see the adapted-distractor note above |
+| 腰 (背) | 腰 → «спина» in 背 «спина; рост» | JMdict 1288340 sense 1 “lower back; waist; hips”; Russian `words/腰.md` l32–34 |
+
+Together these make **54 Russian-only exclusions on 33 lessons** (18 from the scan, 36 beyond it), appended after the
+available target exclusions: 筒 管 · 裏 側 · 輸 運 · 逆 反 · 衣 服 装 · 泊 宿 · 委 任 · 材 木 料 · 林 森 · 永 久 長 ·
+照 光 · 略 省 減 · 硬 固 · 符 印 札 · 紅 赤 · 脂 油 · 脳 頭 · 腰 背 · 薄 細 · 被 受 塗 · 超 越 過 勝 凌 · 輪 円 丸 ·
+辺 周 際 岸 · 郵 便 · 鈍 遅 · 府 庁 局 署 · 濃 深 · 練 習 · 署 院 庁 局 · 著 書 筆 · 預 蔵 収 保 委 任 · 層 階 · 柱 支.
+Several titles were chosen to avoid overlaps: 永 avoids 久, 著 avoids class A with 書, 預 avoids 取, 森 is «лес» rather
+than «лес; чаща». 鈍 drops «медлительный» because of 遅; as review 001 noted, that alone only hid the match, so 遅 is now
+also excluded. A symmetric check across all 945 kanji lessons at `b7a05e3f` finds 145 lessons with exclusions, 587
+directed exclusion entries (585 distinct unordered pairs) and 2,573 distinct unordered distractor pairs, and no pair that
+is both an exclusion and a distractor. (At `1badd7b8` the figures were 136 lessons, 571 entries, 569 unordered pairs and
+the same 2,573 distractor pairs; the earlier text here mislabelled 569 as lessons and 2,573 as exclusion pairs.) The test
+is **pairwise** ([format reference](../content-format-reference.md)); it neither generates transitive exclusions nor
 clears every semantic overlap in uncurated pools.
 
 Near-synonym and shape clusters named in the ticket: 筒/管/箱 (筒→管 excluded; 管 compares 筒 in its body); 編/練/組
 (編 compares 組 in its body); 輸/送/運 (輸→運 excluded; 送 on three 輸 body lines); 逆/反, 泊/宿, 材/料, 永/久, 略/省,
-硬/固, 紅/赤, 被/受, 超/越, 辺/周, 府/庁 and 著/書 are excluded; 林/森/村 (林→森 excluded; 村 is a 森 distractor);
-灰/炭 (灰 is a 炭 distractor); 照/明/光 (照→光 excluded; 明 on two 照 body lines); 脳/頭 and 濃/厚 are body
-comparisons; 鈍/鋭 is a distractor pair; 黄/色 appears on five 黄 body lines and 署/署名 on five 署 body lines; 臓 is a
-restored 蔵 distractor; 菓/果 are compared in both bodies; 貝/具 and 柱/住 are distractor pairs. 袋/包, 薄/厚, 複/重,
-預/頂, 層/階 and 額/顔 have no direct relation; the scan did not flag them, and no guard was added.
+硬/固, 紅/赤, 被/受, 超/越, 辺/周, 府/庁, 著/書, 脳/頭, 濃/深, 練/習 and 層/階 are excluded; 林/森/村 (林→森 excluded;
+村 is a 森 distractor); 灰/炭 (灰 is a 炭 distractor); 照/明/光 (照→光 excluded; 明 on two 照 body lines); 脳/頭 and 濃/厚
+are also body comparisons; 鈍/鋭 is a distractor pair; 黄/色 appears on five 黄 body lines and 署/署名 on five 署 body
+lines; 臓 is a restored 蔵 distractor; 菓/果 are compared in both bodies; 貝/具 and 柱/住 are distractor pairs. For
+袋/包, 薄/厚, 複/重, 預/頂 and 額/顔 only the current titles were compared: the scan did not flag them and neither title
+offers a label that answers the other's prompt, so no guard was added. This is not a claim that the kanji are unrelated
+(薄 and 厚 are opposites in thickness).
 
 Every target exclusion and quiz reading on the 60 new lessons is available, so none is omitted. 21 optional navigation
 destinations on 17 new lessons have no Russian card and stay plain text, each recorded in the candidate and proposed as
@@ -241,19 +281,19 @@ is disabled or a card is absent; a search of the 60 lessons for «отсутст
 него», «вместо них» and «не включ» finds nothing, as the absence-prose reading of
 [#7 comment 7461897763](https://github.com/stop-cran/learning-japanese-ru/issues/7#issuecomment-7461897763) requires.
 
-English-dependent wording was re-expressed for Russian readers (lines at `1badd7b8`):
+English-dependent wording was re-expressed for Russian readers (lines at `b7a05e3f`):
 
 | Lesson | Line | Adaptation |
 |---|---|---|
-| 泉 | 41 | The target's note on English *spring* as a season becomes a note that dictionaries gloss 泉 with English *spring*, which also means «весна»; 春 stays linked. |
+| 泉 | 41 | The target's note on English *spring* as a season becomes «泉 — родник, источник; весна — 春», with 春 linked. At `1badd7b8` the note still explained the English gloss; review 001 (O1) suggested dropping that detour. |
 | 紅 | 49 | «names black tea in English» becomes «紅茶 — это чёрный чай»; the JMdict 紅い/赤い comparison is kept. |
 | 脂 | 45 | The «broad English oil label» becomes a direct statement that 石油 is not a synonym for food fat. |
-| 脳 | 46 | English *brains* becomes colloquial Russian «мозги». |
+| 脳 | 47 | English *brains* becomes colloquial Russian «мозги» (line 46 at `1badd7b8`). |
 | 預 | 45 | «two English glosses» becomes «значений двух частей». |
 | 硬 | 21 | «English hard also means difficult» becomes a direct statement that 硬い is not a general adjective for difficult questions. |
 | 符 | 42 | «The English word sign is broad» becomes «Русское «знак» тоже широкое». |
 | 柱 | — | The target's l40 note (English *post* is not postal mail) is dropped; «столб; опора» has no such ambiguity. |
-| 橋 | 40 | 桟橋 has no Russian word card, so the note refers to the reading shown on this card rather than to the linked article. |
+| 橋 | 40 | 桟橋 has no Russian word card, so the note refers to the reading shown on this card rather than to the linked article. Since `b7a05e3f` (review 001, F4) it says that only the initial は of はし voices to ば. |
 
 On 骨 and 黄 the target's glued kanji-and-kana tokens (骨こつ, 骨ほね, 骨折こっせつ, 骨格こっかく, 黄色きいろ, 黄金こがね) are
 written in the Russian inline-reading notation, for example 骨折（こっせつ）; the checker lists each as a notation pair.
@@ -299,9 +339,14 @@ replacements, the link destinations to be the available target destinations plus
 Japanese text to be present, and the stroke file to equal its target blob. For an existing card it sets the restored
 distractor list (keeping the two adapted positions), applies each registered edit to the base bytes after requiring its
 before text to occur exactly once, requires the number of cohort links to equal the target's, and requires the current
-bytes with every cohort-link wrapper removed to equal that result, newlines included. It does not compare link positions
-with the target. The deferred card must be source-changed with bytes and ledger record unchanged. Any other runtime or
-ledger change is an error.
+bytes with every cohort-link wrapper removed to equal that result, newlines included. Since review 001 (F7) it also
+requires each cohort wrapper on an existing card to show exactly its destination's glyph as its visible label, so
+`新 и [старое](../kanji/新.md)` fails even though stripping it reproduces the expected bytes. It does not compare link
+positions with the target, so it does not show which of several occurrences of the correct glyph was linked. The
+deferred card must be source-changed and byte-unchanged. Any other change is an error only within the tree that
+the W13 helpers enumerate: the eight namespaces `words`, `kanji`, `strokes`, `articles`, `reading`, `grammar`,
+`curriculum` and `counters` (so not, for example, `scenes`, `images` or `audio`); the ledger checks, including the
+deferred record, run only with `--ledger`.
 
 ```text
 python -X utf8 -B docs/translation-batches/w18-closure-check.py --revision <revision> [--ledger] [--output <file>]
@@ -312,24 +357,28 @@ Default mode verifies the candidate bytes, **not** the ledger. `--ledger` additi
 omission fields and hashes with the source and the present destinations, including empty fields, requires an accepted
 complete record with W18 evidence and a W18 adaptation note, requires that a wrap or restore record's source was
 unchanged at the base, keeps the deferred record at the base, and rejects a change to any other record. The candidate
-output has no errors (exit 0): 306 records, of which 60 author, 60 copy strokes, 157 wrap, 28 restore and 1 defer.
-Counts and byte equality do not establish that a gloss is correct.
+output has no errors (exit 0): 306 records, of which 60 author, 60 copy strokes, 157 wrap, 28 restore and 1 defer
+([candidate output 002](w18-closure-candidate-002.json), on `b7a05e3f`; [candidate output 001](w18-closure-candidate-001.json)
+on `1badd7b8` is kept as history). Counts and byte equality do not establish that a gloss is correct.
 
-The 21 fixture tests in [the W18 test module](../../tools/test_w18_closure.py) pass with the unmodified checker. The first
+The 22 fixture tests in [the W18 test module](../../tools/test_w18_closure.py) pass with the unmodified checker. The first
 campaign of 118 single-site mutants left one survivor: a restoration that ignored whether the target distractor is a
 cohort kanji. A test case for a non-cohort adaptation now kills it. The second campaign (checker SHA-256 prefix
-`89f8fe27`) and the final campaign on this checker (`e8bed088`) ran 118 mutants each: 67 semantic, 39 that force a
-check to pass and 12 that drop an error. None survived. Two were killed only by a test error, so those paths fail closed:
-removing the kept-index bound (an index error) and removing the ledger sweep's empty base default. The campaign is not
-exhaustive. The CLI tests call `main` with an injected loader and with patched Git object reads; only the invocation
-above exercises real Git.
+`89f8fe27`) and the third (`e8bed088`) ran 118 mutants each: 67 semantic, 39 that force a check to pass and 12 that drop
+an error. None survived. After review 001 (F7) added the visible-glyph check and its negative test, a fourth campaign on
+the current checker (SHA-256 `96b1d569f39ad8de09f931286a559e80517c00ea2aa4b24421b868344862f8f1`) ran 123 mutants: the
+same 118 plus five on the glyph check (four semantic: loop skipped, any destination accepted, destination compared
+with itself, only multi-character labels checked; one forcing it to pass). None survived. In every campaign two were
+killed only by a test error, so those paths fail closed: removing the kept-index bound (an index error) and removing the
+ledger sweep's empty base default. The campaigns are not exhaustive. The CLI tests call `main` with an injected loader
+and with patched Git object reads; only the invocation above exercises real Git.
 
 The W8–W17 checkers are historical receipts, not forward-compatible W18 gates. Each returned exit 0 with no errors on its
 own accepted tree (W12–W17 also with `--ledger`): W8 `c9042d01`, W9 `0d2a21d2`, W10 `d9381479`, W11 `8364ea0a`, W12
 `1ea9a086`, W13 `84f30c23`, W14 `88b00032`, W15 `56344ff8`, W16 `4e3af28c` (merge `c53399a1` keeps its tree) and W17
 `8ce19763` (signed head `475cd7e3` adds only records; merge `964f534b` keeps that tree). For W8–W10 the replay
-materialized the historical checker's bytes and raw blobs from Git. On `1badd7b8` each reports the W18 changes, as
-expected (informational, exit 1):
+materialized the historical checker's bytes and raw blobs from Git. On `b7a05e3f` each reports the W18 changes, as
+expected (informational, exit 1); every count and error list is identical to the run on `1badd7b8`:
 
 | Checker | Errors | What they report |
 |---|---:|---|
@@ -344,13 +393,19 @@ expected (informational, exit 1):
 | W16 | 382 | 353 outside its scope; 11 unlisted; distractors and links 憎, 派, 浴, 皮, 築, 領; replaced-available 層 on 憎, 泊 on 派, 池 on 浴, 波 on 皮, 筒 on 築, 額 on 領 |
 | W17 | 305 | 304 outside its scope; 派 |
 
-All eleven closure test modules (W8–W18, 128 tests) pass on this branch. No historical checker or signed receipt was
+All eleven closure test modules (W8–W18, 129 tests) pass on this branch. No historical checker or signed receipt was
 modified. None of these measurements demonstrates device behavior or release readiness.
 
 ## Deviations and English observations
 
 - 179 wrappers, not the ticket's 180: the one link on `words/こぼす.md` is deferred with the card.
-- 38 Russian-only exclusions on 24 lessons, not about 30 on 19: 20 guards beyond the scan, 8 of them added in `1badd7b8`.
+- 54 Russian-only exclusions on 33 lessons, not about 30 on 19. The first candidate had 38 on 24: 20 guards beyond the
+  scan, eight of them (on six lessons) added in `1badd7b8`. Review 001 added 16 more on 14 lessons in `b7a05e3f`: 14
+  pairs that a title scan cannot find (F3), 濃–深 (F1) and 腰–背 (F2).
+- 腰's adapted shape distractor is 服, not the first candidate's 背: review 001 (F2) showed that «спина» can answer 腰.
+  背 is now a Russian-only exclusion.
+- Review 001 (F6) corrected several labels in the first records: the eight `1badd7b8` pairs were on six lessons, not
+  six pairs; the wrapper lines on 製, 貯 and 線; and the exclusion and distractor-pair totals.
 - 57 omitted-link entries close, not 52: the 52 match the ticket and 5 were stale. Three base gaps are added.
 - 185 updated ledger records, not 171: the 14 restore lessons without a wrapper are updated too.
 - 森's title is «лес», not the first draft «лес; чаща».

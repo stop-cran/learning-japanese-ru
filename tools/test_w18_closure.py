@@ -221,6 +221,13 @@ class W18ClosureTests(unittest.TestCase):
         self.both(WORD, "старое", "[старое](../kanji/無.md)")
         self.assertOnly(f"{WORD}: broken outgoing link", self.errors())
 
+    def test_existing_card_wrappers_show_their_destination_glyph(self):
+        moved = self.changed(WORD, "[新](../kanji/新.md) и старое.", "新 и [старое](../kanji/新.md).")
+        self.assertOnly(f"{WORD}: wrapper label differs from destination glyph: старое", self.errors(moved))
+        self.both(WORD, "старое", "старое 今")
+        swapped = self.changed(WORD, "[新](../kanji/新.md) и старое 今", "新 и старое [今](../kanji/新.md)")
+        self.assertOnly(f"{WORD}: wrapper label differs from destination glyph: 今", self.errors(swapped))
+
     def test_registered_edits_apply_to_restored_cards_and_may_carry_cohort_wrappers(self):
         self.edits.append({"path": OLD, "before": "и [旧](旧.md)", "after": "и не [旧](旧.md)"})
         self.assertEqual([], self.errors(self.changed(OLD, "и [旧](旧.md)", "и не [旧](旧.md)")))
