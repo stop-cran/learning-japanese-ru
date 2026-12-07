@@ -223,8 +223,17 @@ class W19ClosureTests(unittest.TestCase):
         narrower = self.errors(JAPANESE_ADAPTATIONS={VERB_SET: {ADAPTED: {"き", "くる"}}})
         self.assertEqual([f"{VERB_SET}: registered Japanese adaptation unused or changed"], narrower)
         wider = self.set_current(VERB_SET, lambda v: v["exercises"][0].update(explanation="Читается きて."))
-        self.assertEqual([f"{VERB_SET}: {ADAPTED}: Japanese dropped ['き', '来て']",
+        self.assertEqual([f"{VERB_SET}: {ADAPTED}: Japanese dropped ['来て']",
                           f"{VERB_SET}: registered Japanese adaptation unused or changed"], self.errors(wider))
+
+    def test_grammar_duplicate_japanese_occurrence_is_rejected(self):
+        source_set = deepcopy(self.en_sets[ADJ_SET])
+        source_set["exercises"][0]["explanation"] = "高い and 高い mean high."
+        source = {**self.source, ADJ_SET: js(source_set)}
+        current = self.set_current(
+            ADJ_SET, lambda value: value["exercises"][0].update(explanation="Высокий: 高い."))
+        self.assertEqual([f"{ADJ_SET}: exercises/0/explanation: Japanese dropped ['高い']"],
+                         self.errors(current, source=source))
 
     def test_listing_register_replay(self):
         other = [dict(self.edits[0], path=ADJ)]
@@ -283,11 +292,11 @@ class W19ClosureTests(unittest.TestCase):
 
     def test_article_text(self):
         dropped = self.text_current(ADJ, "> Заметка 高い.", "> Заметка.")
-        self.assertEqual([], self.errors(dropped))
+        self.assertEqual([f"{ADJ}: Japanese dropped ['高い']"], self.errors(dropped))
         dropped = self.text_current(ADJ, "| 高い | высокий |", "| — | высокий |")
-        self.assertEqual([], self.errors(dropped))
+        self.assertEqual([f"{ADJ}: Japanese dropped ['高い']"], self.errors(dropped))
         both = self.text_current(ADJ, "| 高い | высокий |\n> Заметка 高い.", "| — | высокий |\n> Заметка.")
-        self.assertEqual([f"{ADJ}: Japanese dropped ['高い']"], self.errors(both))
+        self.assertEqual([f"{ADJ}: Japanese dropped ['高い', '高い']"], self.errors(both))
         listing = self.text_current(LISTING, "Первая.", "Первая 高い.")
         self.assertError(f"{LISTING}: registered edits do not reproduce", self.errors(listing))
         label = {**self.source, ADJ: self.source[ADJ].replace(b"[nouns]", "[名詞]".encode())}

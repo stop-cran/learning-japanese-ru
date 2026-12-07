@@ -93,7 +93,7 @@ def links(path, text):
 
 
 def japanese(text):
-    return set(JAPANESE.findall(LINK.sub(lambda m: m[1], text)))
+    return Counter(JAPANESE.findall(LINK.sub(lambda m: m[1], text)))
 
 
 def replay(base, edits):
@@ -180,10 +180,11 @@ def audit(base, source, prior, current, paths, changed, edits, records=None, bas
                 if expect(isinstance(b, str) and CYRILLIC.search(b) and not LATIN.search(b), p,
                           f"{where}: learner text is not Russian"):
                     dropped = japanese(a) - japanese(b)
-                    if dropped and dropped == exceptions.get(where):
+                    allowed = Counter(exceptions.get(where, ()))
+                    if dropped and dropped == allowed:
                         seen.add(where)
-                    expect(not dropped - exceptions.get(where, set()), p,
-                           f"{where}: Japanese dropped {sorted(dropped)}")
+                    missing = dropped - allowed
+                    expect(not missing, p, f"{where}: Japanese dropped {sorted(missing.elements())}")
             else:
                 expect(b == a and type(b) is type(a), p, f"{where}: non-learner value differs")
 
@@ -231,7 +232,8 @@ def audit(base, source, prior, current, paths, changed, edits, records=None, bas
         omitted = sorted(wanted - kept)
         for dest in omitted:
             expect(dest not in paths, p, f"available target link omitted: {dest}")
-        expect(not japanese(en) - japanese(ru), p, f"Japanese dropped {sorted(japanese(en) - japanese(ru))}")
+        dropped = japanese(en) - japanese(ru)
+        expect(not dropped, p, f"Japanese dropped {sorted(dropped.elements())}")
         if p in NEW:
             for mark in ("#", "|", ">"):
                 counts = [sum(line.startswith(mark) for line in t.split("\n")) for t in (en, ru)]
