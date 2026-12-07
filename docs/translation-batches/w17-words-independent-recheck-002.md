@@ -20,8 +20,9 @@ The same read-only native reviewer session that wrote the [initial review](w17-w
 
 [Resolution 002](w17-words-review-resolution-002.md) gives each change, the rerun overlap scan (575 pairs; the one new row, ダブル/下宿, is class O and unguarded) and the validation of `f7aa7568`.
 
-The report below is the text the reviewer sent, as received. It has no Markdown headings, so none are demoted. The only change is that one local path is replaced by `[local temporary path]`. Before that replacement the text is 7,930 UTF-8 bytes with LF line ends and no final newline, the size [recheck 003](w17-words-independent-recheck-003.md) gives for the sent text. The "7,884 bytes" in its first line is the reviewer's own figure and is kept as sent. Commit `0ef014d2` embedded a condensed rendering here and called it verbatim; recheck 003 found this (R3), and this record now carries the received text instead.
+The report below is the text the reviewer sent, as received. It sits in a fenced text block, so GitHub shows it as sent instead of rendering it as Markdown; the fence lines are not part of the text. The only change is that one local path is replaced by `[local temporary path]`. Before that replacement the text is 7,930 UTF-8 bytes with LF line ends and no final newline, the size [recheck 003](w17-words-independent-recheck-003.md) gives for the sent text. The "7,884 bytes" in its first line is the reviewer's own figure and is kept as sent. Commit `0ef014d2` embedded a condensed rendering here and called it verbatim; recheck 003 found this (R3), and this record now carries the received text instead. [Recheck 004](w17-words-independent-recheck-004.md) compared it byte for byte with the reviewer's session log.
 
+````text
 W17 recheck report (read-only; 7,884 bytes):
 
 Snapshot: RU 8afefeb1df952a473f535d4248631a471c8f1355 (records head; local, not pushed). Its learner bytes are those of 0966d09c5d064f5a9d5a94e0627f518e0591efba. Previous reviewed head 8aed8823 (learner bytes bd72827b); EN target d63eadf. No uncommitted content is included.
@@ -97,3 +98,4 @@ Limits:
 - 8afefeb1 is local only; push state and CI not checked.
 
 Model: cannot be determined; Auto mode selects the model.
+````

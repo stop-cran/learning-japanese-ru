@@ -16,8 +16,9 @@ The same read-only native reviewer session that wrote [review 001](w17-words-ind
 
 **Limits.** As the report says, the reviewer compared the record with its own log only. It fetched no dictionary, because no Japanese changed. It did not reread the other 59 new cards, whose bytes the checker shows unchanged since `0966d09c`, and it did not rerun the mutation campaign or check push state, CI, the reader or a device.
 
-The report follows as received. It has no Markdown headings, so none are demoted. The only change is that one local path, in the Scope section's description of the temporary worktree, is replaced by `[local temporary path]`. The placeholder in R3 is the reviewer's own quotation of the recheck 002 header and is original. Before that replacement the text is 7,880 UTF-8 bytes with LF line ends and no final newline.
+The report follows as received. It sits in a fenced text block, so GitHub shows it as sent instead of rendering it as Markdown; the fence lines are not part of the text. The only change is that one local path, in the Scope section's description of the temporary worktree, is replaced by `[local temporary path]`. The placeholder in R3 is the reviewer's own quotation of the recheck 002 header and is original. Before that replacement the text is 7,880 UTF-8 bytes with LF line ends and no final newline. [Recheck 004](w17-words-independent-recheck-004.md) compared it byte for byte with the reviewer's session log.
 
+````text
 W17 recheck 003 report (read-only reviewer):
 
 Snapshot: 0ef014d21d231a07f4b8f1bc64ac8e30dfe07a04 (records head; local, not pushed; branch romanko-microsoft-ru-w17-words-175). Learner bytes = f7aa756804d02a7053b5fd8bfb4e3e43444f850c. Previous recheck 8afefeb1. EN target d63eadf (Git objects only). No uncommitted content included.
@@ -92,3 +93,4 @@ Limits:
 - I make no native-speaker or learning-effectiveness claim.
 
 Model: cannot be determined; Auto mode selects the model.
+````
