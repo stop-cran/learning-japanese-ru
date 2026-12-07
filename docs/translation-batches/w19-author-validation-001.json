@@ -4,7 +4,7 @@
  "base": "0816548a1fdd8c7cda256a8afe8b308f16cd02ce",
  "source": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
  "learnerRevision": "b6144b3c19d8cba7d2e151785da55ae975457462",
- "checkerAndTestsRevision": "b037b974874d0f3f3c86925a2bac2d3168a2d244",
+ "checkerAndTestsRevision": "df37a679dac000de132ce89b44a5e47fc9dfe289",
  "environment": "Windows, Python 3.13.14",
  "results": {
   "contentValidation": {
@@ -22,8 +22,8 @@
   "unitTests": {
    "command": "python -X utf8 -B -m unittest discover -s tools -p test_*.py",
    "exit": 0,
-   "tests": 269,
-   "seconds": 91.9
+   "tests": 270,
+   "seconds": 79.44
   },
   "historicalFixtureTestsOnThisBranch": {
    "w8": 4,
@@ -42,12 +42,12 @@
   "w19FixtureTests": {
    "command": "python -X utf8 -B -m unittest tools.test_w19_closure",
    "exit": 0,
-   "tests": 13,
-   "checkerSha256": "e71fb09efa1fee42116111ce3c462c6b0c5ad5797224960a1234eedcdee72d85",
-   "testsSha256": "b8586408c5ecb66937f8e1b69ad9229ff10f916b6d0a3dcbf84835e8daf64879"
+   "tests": 14,
+   "checkerSha256": "0c4f906c93a14e80da7a9d3312e076cf5c34700312167c7aa96edfb23c0f15ae",
+   "testsSha256": "0f40431eb618457713a4fdde01f8b12a7dc360731bce619ab442bd87e3c6b3f4"
   },
   "w19RealClosure": {
-   "command": "python -X utf8 -B docs/translation-batches/w19-closure-check.py --revision b037b974874d0f3f3c86925a2bac2d3168a2d244 --output <file>",
+   "command": "python -X utf8 -B docs/translation-batches/w19-closure-check.py --revision df37a679dac000de132ce89b44a5e47fc9dfe289 --output <file>",
    "exit": 0,
    "errors": 0,
    "decisions": {
@@ -56,7 +56,7 @@
    },
    "records": 5,
    "output": "w19-closure-candidate-001.json",
-   "outputSha256": "0a71846c539e466717058caafe43977a3b1c0983d85fe3f46c8adf3b910c7c6b",
+   "outputSha256": "fe7403185419091df31fc0b2d917d7396d42e1dc6a842963608287ef1d09f09c",
    "rerunOutputByteIdentical": true,
    "ledgerMode": "Not yet: with --ledger the checker fails as expected before acceptance, because the four new tracking records are absent and the listing record still carries its 6af98cb hashes and evidence."
   },
@@ -169,12 +169,16 @@
     "unreviewed-ru": 4
    },
    "note": "Pre-acceptance: the four new files are unreviewed-ru and the listing article is ru-changed until the ledger records are accepted. docs/translation-progress.json is not changed at this stage."
+  },
+  "japaneseMultiplicityRegression": {
+   "red": "The prior set-based checker did not detect a missing repeated 高い occurrence.",
+   "green": "Count-based validation detects the missing occurrence in article text and grammar projection; focused W19 tests pass."
   }
  },
  "negativeControls": {
-  "method": "The unmodified checker passes the 13 fixture tests, both in the repository and in each campaign's temporary tree. Each mutant changed one site in a temporary copy of the checker, placed beside a temporary copy of the tests in a temporary tree, and the 13 tests were run there; no repository file was mutated. The first campaign left five survivors, each now killed by its own test case. The second campaign left none. Because the input hashes of the first two campaigns were not recorded, a third run on the committed checker and test bytes recorded here (b037b97) again killed all 65 mutants; the site list below is from that run.",
-  "checkerSha256": "e71fb09efa1fee42116111ce3c462c6b0c5ad5797224960a1234eedcdee72d85",
-  "testSha256": "b8586408c5ecb66937f8e1b69ad9229ff10f916b6d0a3dcbf84835e8daf64879",
+  "method": "The original 13-test campaigns had five survivors, then none; a third campaign on the b037b97 commit killed all 65 mutants, with its input hashes preserved in committedBytesRun. After adding the Japanese-occurrence regression, a campaign on the fixed bytes now committed as df37a67 killed all 66 mutants; fixedBytesRun records those hashes. Each mutant changed one site in a temporary checker copy beside a temporary test copy; no repository file was mutated.",
+  "checkerSha256": "0c4f906c93a14e80da7a9d3312e076cf5c34700312167c7aa96edfb23c0f15ae",
+  "testSha256": "0f40431eb618457713a4fdde01f8b12a7dc360731bce619ab442bd87e3c6b3f4",
   "firstCampaign": {
    "mutants": 65,
    "survived": [
@@ -193,9 +197,12 @@
   "committedBytesRun": {
    "mutants": 65,
    "survived": [],
-   "siteErrors": []
+   "siteErrors": [],
+   "revision": "b037b974874d0f3f3c86925a2bac2d3168a2d244",
+   "checkerSha256": "e71fb09efa1fee42116111ce3c462c6b0c5ad5797224960a1234eedcdee72d85",
+   "testSha256": "b8586408c5ecb66937f8e1b69ad9229ff10f916b6d0a3dcbf84835e8daf64879"
   },
-  "mutants": 65,
+  "mutants": 66,
   "survived": 0,
   "sites": [
    "scope-outside",
@@ -239,6 +246,7 @@
    "link-skip-mailto",
    "link-skip-url",
    "japanese-link-labels",
+   "japanese-multiplicity",
    "article-japanese",
    "article-structure",
    "article-structure-marks",
@@ -265,7 +273,14 @@
    "main-verified"
   ],
   "unmodifiedPasses": true,
-  "exhaustive": false
+  "exhaustive": false,
+  "fixedBytesRun": {
+   "mutants": 66,
+   "survived": [],
+   "siteErrors": [],
+   "checkerSha256": "0c4f906c93a14e80da7a9d3312e076cf5c34700312167c7aa96edfb23c0f15ae",
+   "testSha256": "0f40431eb618457713a4fdde01f8b12a7dc360731bce619ab442bd87e3c6b3f4"
+  }
  },
  "limits": "These local checks describe the author's initial candidate. They do not establish semantic correctness or Russian naturalness, accept reviewed source, change the ledger or the vocabulary inventory, report GitHub CI or public archive bytes, or show device behavior. Paths outside the repository are written as [local temporary path]."
 }
