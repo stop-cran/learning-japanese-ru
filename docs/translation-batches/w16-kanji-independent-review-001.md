@@ -37,7 +37,7 @@ CLEAN is not a native-speaker or learning-effectiveness certification.
 - **O4:** glosses of newly linked cohort kanji on existing cards differ from their new titles (for example 造 on 製); meanings are consistent and no rule requires identity.
 - **O5:** weak target-inherited neighbours (派 against 組 and 団; 述 against 説; 税 against 料); no action.
 
-## Limits stated by the reviewer
+## Limits stated in the first report
 
 - KANJIDIC2 for 32 of the 37 kanji was checked against database version 2026-341, downloaded during review, not the 2026-11-02 snapshot that the lessons cite.
 - Whole-word and wrap-card prose was not reread beyond the diff, which it verified mechanically as base bytes plus links.
@@ -82,6 +82,11 @@ checkout gave the same results as before (checker exit 0, 19 tests OK, `validate
 
 The reviewer's English observation: the target has the same 毒/害 overlap, with no exclusion on either side.
 
-**Limits** added to those above: the semantic title review is not pairwise exhaustive; the old dictionary capture is
-not confirmed for the ten kanji above; mutation runs and historical replays were not rerun; no app, device or stroke
+**Limits of the replacement report:** the semantic title review is not pairwise exhaustive; the old dictionary capture
+is not confirmed for the ten kanji above; mutation runs and historical replays were not rerun; no app, device or stroke
 animation review.
+
+The added scope replaces three limits of the first report: readings now rest on the live EDRDG file only for the ten
+kanji above, not 32; the 23 whole-word cards were read in full; raw stroke identity was checked independently, not
+taken from the checker. The other first-report limits stand: wrap-card prose was verified only as base bytes plus
+links, and quiz-pool behaviour was inferred from the format reference, not an app run.

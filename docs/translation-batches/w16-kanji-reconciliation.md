@@ -104,12 +104,15 @@ and what stays true is kept. The register records the exact text and its SHA-256
 The links dropped from these lines (易, 秋, 意 and 則) point to existing lessons, so no link breaks. On 序, 掲, 握,
 農 and 鷹 the comparison prose stays true and gains wrappers only.
 
-Independent review 001 found that restoring an exclusion had made four further Russian-only sentences false: each
-listed exactly the base exclusions, so after the restoration it told the learner the restored kanji was not excluded.
-The coordinator approved the four edits as proposed and pre-ruled the class for this wave
+Independent review 001 first reported (F1) that restoring an exclusion had made four further Russian-only sentences
+false, because each listed exactly the base exclusions. Its replacement report withdrew F1: none of the four says
+"only" or denies the other exclusions, so each stayed true. Before the withdrawal, the coordinator had approved the
+four edits as proposed and pre-ruled a class for this wave
 ([7474455727](https://github.com/stop-cran/learning-japanese-ru/issues/7#issuecomment-7474455727)): a sentence, cell
-or bullet that W16's restoration makes false in the same way gets the minimal edit that makes it true for the card's
-quiz data and faithful to the target, with nothing else on the line changed. Each line now follows the target sentence:
+or bullet that W16's restoration makes false gets the minimal edit that makes it true for the card's quiz data and
+faithful to the target, with nothing else on the line changed. The four lines are not in that class. They are kept as
+a separately approved synchronization with the target, which names every current exclusion. Each line now follows the
+target sentence:
 
 - 張 line 61 (target line 61). «伸, 引, 延 и 広 исключены…» becomes «Все пять исключены…»; the exclusions are now
   伸, 引, 延, 広 and 述.
@@ -120,12 +123,21 @@ quiz data and faithful to the target, with nothing else on the line changed. Eac
   «[査](査.md) («проверять; расследовать») и [究](究.md) («основательно исследовать») исключены осторожно — из-за
   пересечения с выяснением фактов.» The following 糸 sentence is unchanged.
 
-Class scan. All 22 restore cards (序 張 循 徳 括 挙 掲 揚 握 混 溶 激 稚 童 系 索 統 維 製 贈 農 鷹) were searched for
-lines with «исключ», «отвлека», «отсутств», «вместо», «пока нет» or «нет в этом» (44 lines), and every line naming a
-restored kanji was read against the head's quiz fields. Only the four lines above were in the class. 挙 lines 62 and
-64, 揚 lines 51–53, 稚 lines 52–53, 童 line 44 and 索 lines 45, 46 and 49 stay true; 贈 line 42 was already ruled
-(層 is still absent). A search of every Russian card for absence wording that names a cohort kanji found no stale
-line; its only hits (納 line 40, 不幸 line 19, 結論 line 21) do not claim a cohort kanji is absent.
+Class scan. The body lines of all 22 restore cards (序 張 循 徳 括 挙 掲 揚 握 混 溶 激 稚 童 系 索 統 維 製 贈 農 鷹) at
+c8b70c9c were searched case-insensitively for «исключ», «отвлека», «отсутств», «вместо», «пока нет» and «нет в этом»:
+24 lines (28 at base e050b0a7). The earlier count of 44 lines could not be reproduced and is withdrawn. All 27 body
+lines that name the card's own restored kanji were read against the head's quiz fields. Apart from the five pre-ruled
+distractor lines above, no line was made false by a restoration; the four exclusion lines changed only under the
+separate approval. 挙 lines 62 and 64, 揚 lines 51–53, 稚 lines 52–53, 童 line 44 and 索 lines 45, 46 and 49 stay true;
+贈 line 42 was already ruled (層 is still absent).
+
+A second search covered every `kanji/` and `words/` Markdown file at c8b70c9c (5,647 files): a line containing any of
+the 37 cohort characters and, case-insensitively, «отсутств», «пока нет» or «нет в этом». It finds 8 lines: 献 49,
+筋 50, 納 40, 贈 42 and the words 不幸 19, 休日 32, 祝日 31 and 結論 21. None claims a cohort kanji is absent: 筋 50 and
+贈 42 name the absent 筒 and 層, 納 40 says the word 納税 has no card, 献 49 has 身 inside 献身的, and the other four use
+«отсутствие», «отсутствовать» or «пока нет» in their ordinary sense. Adding «вместо» gives five more lines (十 50, 疲 47,
+基準 23, 竹 23, 自身 33), none an absence claim; 十 50 names 干 as plain text, as target line 45 does. The earlier
+version of this record named only three of the hits and did not record its filter.
 
 A new lesson keeps every available target distractor in position. 13 positions on 13 lessons use alternatives, each
 explained by shape in the lesson and linked from it (the checker lists these as the only extra links):
@@ -194,7 +206,7 @@ or a shared compound, not on an English gloss (titles as in the tree):
 | 細 «тонкий; мелкий; подробный» | 小 «маленький» |
 | 庁 «государственное ведомство» | 局 «управление; отделение»; words/庁 adds «управление» |
 | 掃 «подметать; сметать» | 除 «убирать; исключать»; 掃除 is cleaning. 払 «платить; отряхивать» (review 001, O1): JMdict lists the spelling 掃う under 払う with the sense "to brush off; to wipe away; to clear away", so «сметать» can fit 払 |
-| 毒 «яд» | 害 «вред» (review 001, O2): JMdict 毒 sense 2 is "harm; evil influence"; the lesson already contrasts 害 |
+| 毒 «яд; отрава» | 害 «вред» (review 001, O2): JMdict 毒 sense 2 is "harm; evil influence"; the lesson already contrasts 害 |
 | 掘 «копать; рыть» | 採 «срывать; добывать; применять»; 採掘 is mining |
 | 損 «убыток; ущерб» | 害 «вред»; 失 «терять; потеря». The opposite 得 is not guarded |
 | 浴 «купаться; подвергаться воздействию» | 受 «получать; подвергаться»; 泳 «плавать» (cf. 海水浴) |
