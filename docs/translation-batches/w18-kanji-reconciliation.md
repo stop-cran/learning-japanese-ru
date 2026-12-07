@@ -7,7 +7,8 @@
 strokes, wrappers, restorations and ruled edits), `1badd7b82bfa3814c726aed5bad818ec3ee43a8a` (eight Russian-only
 exclusion pairs on six lessons) and `b7a05e3f0ca4ebeb65a6bf561c577e4aff493507` (fixes for
 [independent review 001](w18-kanji-independent-review-001.md) on 16 new lessons; see the
-[resolution](w18-kanji-review-resolution-001.md)). All 60 planned kanji were retained. As in W14, the
+[resolution](w18-kanji-review-resolution-001.md); [recheck 002](w18-kanji-independent-recheck-002.md) found the
+learner fixes clean and two record defects, fixed as [resolution 002](w18-kanji-review-resolution-002.md) says). All 60 planned kanji were retained. As in W14, the
 [candidate inventory](w18-closure-candidate-002.json) is the per-file intake at `b7a05e3f`; it supersedes
 [candidate 001](w18-closure-candidate-001.json) at `1badd7b8`, from which only the 16 fixed lessons differ. It
 identifies the 306 learner files (305 changed and the one unchanged deferred card) by path, decision and raw SHA-256,
@@ -114,8 +115,9 @@ Group C (line deleted):
 
 The links dropped from these lines (憎→贈; 極→吸, 急, 横; 派→脈; 浴→活; 皮→破; 筋→答; 築→箱; 装→依; 課→調; 諸→緒, 都;
 贈→敗; 順→題, 顔; 領→題) point to existing lessons, so no link breaks. On 序 l46, 派 l45, 皮 l42, 築 l43, 統 l49,
-蔵 l46, 製 l49, 貯 l22, 線 l54, 農 l44 and 鉄 l45 the comparison prose stays true and gains wrappers only; 製 l27 (衣
-twice) also gains wrappers. 製 l50, 貯 l43 and 線 l23 are true comparisons that stay byte-unchanged. 順's 番 exclusion
+蔵 l46, 製 l49, 貯 l22, 線 l54, 農 l44 and 鉄 l45 the comparison prose stays true and gains wrappers only; 製 l27 also
+gains a wrapper. On 製 the three wrappers are 製:27 (衣 once; the second 衣 on that line stays plain) and 製:49 (衣 and
+袋). 製 l50, 貯 l43 and 線 l23 are true comparisons that stay byte-unchanged. 順's 番 exclusion
 bullet stays; after the deletion above it is line 47.
 
 **Class scan.** The rule was declared before the run. The body lines (after the closing front-matter `---`) of all 28
@@ -238,14 +240,14 @@ pairwise:
 | 符 (札) | 札（ふだ）→ «амулет» in 符 «знак; талон; амулет» | JMdict 1298970 sense 5 “charm; talisman”; Russian 札 l41 |
 | 郵 (便) | 便（びん）→ «почта» in 郵 «почта; почтовая служба» | Russian 便 l59–60 |
 | 辺 (岸) | ほとり → «берег» in 岸 «берег; речной берег» | JMdict 2842190 sense 1 “side (esp. of a waterbody); edge; bank; shore”; Russian 辺 l21, l33, l44 |
-| 脳 (頭) | 頭（あたま）→ «разум» in 脳 «мозг; разум» | JMdict 1582310 sense 3 “mind; brains; intellect”, in the entity-expanded capture of [045 source adjudication](045-body-health-safety-source-adjudication.json) (not in a pinned EN extract); Russian 脳 l46 |
+| 脳 (頭) | 頭（あたま）→ «разум» in 脳 «мозг; разум» | JMdict 1582310 sense 3 “mind; brains; intellect”, restricted to あたま: EN `docs/n2-batch-sources/batch-19.json` l649–651, l692–702 at `d63eadfa`, and the entity-expanded capture of [045 source adjudication](045-body-health-safety-source-adjudication.json); Russian 脳 l46 |
 | 層 (階) | 層 → «этаж» in 階 «этаж; лестница» | EN batch-06 KANJIDIC2 meanings of 層 include “story, floor”; JMdict 1164340 sense 3 (一層 “lowest floor (of a building)”); Russian 階 l3, l20 |
 | 練 (習) | 練 → «практиковаться» in 習 «учиться; практиковаться» | JMdict 1559140 (練る) sense 3 “to train; to drill”; Russian 練 l21, l45 |
-| 衣 (装) | 装（装い）→ «одежда» in 衣 «одежда; одеяние» | Russian 装 l30–33 (装い «одежда; наряд; облик»); no pinned JMdict extract for 装い was found |
+| 衣 (装) | 装（装い）→ «одежда» in 衣 «одежда; одеяние» | JMdict 1855190 sense 1 “dress; outfit; …”: EN `docs/n2-batch-sources/batch-20.json` l5203–5205, l5220–5233 at `d63eadfa`; Russian 装 l30–33 (装い «одежда; наряд; облик») |
 | 柱 (支) | figurative 柱 → «поддержка» in 支 «поддержка; ответвление» | JMdict 1426480 sense 2 “support; prop; mainstay”; Russian `words/柱.md` l32–33 |
 | 預 (委, 任) | 預ける → «поручать» in 委 «поручать; комитет» and in 任 «ответственность; поручать» | JMdict 1544990 sense 2 “to put (someone) in charge of; to leave (a matter) in someone's hands”; the existing 委–任 guard covers neither pair |
-| 永 (長) | temporal 長い → «долгий срок» in 永 «вечность; долгий срок» | Russian 長 l22, l29 and 永 l38 (永い, studied with 長い); [028 source adjudication](028-colour-shape-size-source-adjudication.json) l64; no pinned JMdict XML for 長い was found |
-| 濃 (深) | 濃 ↔ 深 «глубокий» for a dark colour | see the adapted-distractor note above |
+| 永 (長) | temporal 長い → «долгий срок» in 永 «вечность; долгий срок» | JMdict 1429750 sense 2 “long (time); protracted; prolonged”, no sense-level spelling restriction, entry spellings 長い and 永い: EN `docs/n2-batch-sources/batch-12.json` l1015–1017, l1031–1052 at `d63eadfa` (pinned JSON, not the original XML); Russian 長 l22, l29 and 永 l38 (永い, studied with 長い); [028 source adjudication](028-colour-shape-size-source-adjudication.json) l64 |
+| 濃 (深) | 濃 ↔ 深 «глубокий» for a dark colour only, not depth generally | JMdict 濃い 1469890 sense 1 “deep (colour); dark”: EN `docs/n2-batch-sources/batch-14.json` l2428–2436; 深い 1362640 sense 8 “deep (color); dark”: EN `docs/n2-vocabulary-batch-sources/batch-35.json` l14473–14483, both at `d63eadfa`; see also the adapted-distractor note above |
 | 腰 (背) | 腰 → «спина» in 背 «спина; рост» | JMdict 1288340 sense 1 “lower back; waist; hips”; Russian `words/腰.md` l32–34 |
 
 Together these make **54 Russian-only exclusions on 33 lessons** (18 from the scan, 36 beyond it), appended after the
