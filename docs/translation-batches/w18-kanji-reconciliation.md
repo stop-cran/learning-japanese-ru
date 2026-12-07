@@ -329,6 +329,16 @@ Entries kept on updated records: 凝 (冗, 准), 管 (`../words/管轄.md`), 床
 article), 統 (充), 蔵 (庫), 装 (舗装, 装甲), 製 (創), 課 (賦課), 諸 (諸侯), 贈 (贈呈) and 農 (辰). Acceptance and
 progress require separate evidence.
 
+The acceptance revision `744678402ac6485fa783a09d818222e263e5d9e9`, made after
+[recheck 003](w18-kanji-independent-recheck-003.md), records these counts for the learner bytes of `b7a05e3f`. All 305
+new and updated records are accepted and complete; each cites this record, the status register, the
+[final closure output](w18-closure-final.json), the three review records, both resolutions and the
+[reviewed source](w18-kanji-reviewed-source.json), and carries a W18 adaptation note.
+On the 132 wrap records it moves `sourceCommit` from `6af98cb7` to the target `d63eadfa`, as the checker's `--ledger`
+mode requires; their source hashes are unchanged, because those English blobs are identical at both commits. The
+generated progress report moves reviewed-current from 5,753 to 5,873 and pending from 4,427 to 4,307; source-changed
+stays at 869 and draft-reviewed-runtime-blocked at 2. [Validation 003](w18-author-validation-003.json) records the audit.
+
 ## Byte proof and its limits
 
 The 13 ruled edits are recorded in the [status register](w18-status-edits.json) (raw SHA-256
@@ -362,7 +372,10 @@ complete record with W18 evidence and a W18 adaptation note, requires that a wra
 unchanged at the base, keeps the deferred record at the base, and rejects a change to any other record. The candidate
 output has no errors (exit 0): 306 records, of which 60 author, 60 copy strokes, 157 wrap, 28 restore and 1 defer
 ([candidate output 002](w18-closure-candidate-002.json), on `b7a05e3f`; [candidate output 001](w18-closure-candidate-001.json)
-on `1badd7b8` is kept as history). Counts and byte equality do not establish that a gloss is correct.
+on `1badd7b8` is kept as history). With `--ledger` on the acceptance revision `74467840` it also has no errors
+([final output](w18-closure-final.json); apart from `revision` and `verifiedLedger` it equals candidate output 002); on
+`b7a05e3f`, whose ledger is still the base's, `--ledger` fails with 1,062 errors. Counts and byte equality do not
+establish that a gloss is correct.
 
 The 22 fixture tests in [the W18 test module](../../tools/test_w18_closure.py) pass with the unmodified checker. The first
 campaign of 118 single-site mutants left one survivor: a restoration that ignored whether the target distractor is a
