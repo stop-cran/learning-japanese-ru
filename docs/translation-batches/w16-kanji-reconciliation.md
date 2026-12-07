@@ -303,10 +303,13 @@ The W8–W15 checkers are historical receipts, not forward-compatible W16 gates.
 errors on its own accepted tree, and W12–W15 also with `--ledger`: W8 `c9042d017c509e9e34b09b75ab365998936f913a`,
 W9 `0d2a21d268687a5ecb7dc62acc0657e8adb1a287`, W10 `d9381479af052f59cfc39da44b4c87484baa3412`, W11
 `8364ea0a24af1194fdae97db2fff7f0d808480eb`, W12 `1ea9a086ddee149ac23b7a4b034e702bd39d637f`, W13
-`84f30c232864b979f6dd3ed8c51e6ff829963c9b`, W14 `88b0003243d6a8ccf6dba3f0ff7c4b5bb7b40ef9` and W15
+`84f30c232864b979f6dd3ed8c51e6ff829963c9b`, W14 `88b00032bb52a06d598b63d04fef60570de1d2b6` and W15
 `56344ff8bd78a56812118c99906233dbaec83056`. For W8–W10 the replay materialized the historical checker's own bytes
 and raw `kanji`, `words` and `strokes` blobs from Git; W11–W15 accept `--revision`. On this candidate the live
-results are informational, because W16 changed cards they covered:
+results are informational, because W16 changed cards they covered. Validation 001 and an earlier version of this
+record gave the W14 tree as `88b0003243d6a8ccf6dba3f0ff7c4b5bb7b40ef9`, which is not an object in the repository;
+`88b00032bb52a06d598b63d04fef60570de1d2b6` is the W14 merge named in `w15-author-validation-001.json`, and
+validation 002 reran the W14 checker there with exit 0 and no errors, with and without `--ledger`:
 
 | Checker | Errors | Kinds |
 |---|---:|---|
