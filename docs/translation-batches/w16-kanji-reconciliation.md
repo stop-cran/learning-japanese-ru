@@ -8,13 +8,16 @@ Russian base `e050b0a70668a03d048521506613af7f7b25ed3f`; first learner revision
 [candidate inventory](w16-closure-candidate-001.json) is the per-file intake: it identifies the 217 learner files
 (215 changed and the 2 unchanged deferred cards) by path, decision and raw SHA-256, and lists for each the added links, deferred navigation destinations,
 exclusions and readings, replaced distractors, extra links, Russian-only exclusions and restored fields.
+The revised learner revision `c8b70c9c652fee94435c04fa213608f2770ae50b` answers the
+[initial review](w16-kanji-independent-review-001.md) as its [resolution](w16-kanji-review-resolution-001.md) records;
+[candidate output 002](w16-closure-candidate-002.json) is the inventory for those bytes, and this record describes them.
 The English material was read from Git objects, not from a working English directory.
 
 | Decision | Files | What changed |
 |---|---:|---|
 | Author the whole kanji lesson | 37 | Russian prose, tables and labels; Japanese metadata retained apart from the documented quiz adaptations. |
 | Keep stroke bytes | 37 | Raw equality with the corresponding target blob, including line endings. Existing KanjiVG attribution applies. |
-| Reconcile the whole existing word | 23 | Source-changed cards that link a cohort kanji. 23 cohort links added; no prose change in the source delta. |
+| Reconcile the whole existing word | 23 | Source-changed cards that link a cohort kanji. 23 cohort links added; no prose change in the source delta. One Russian clarity edit on 結ぶ after review (below). |
 | Restore links only | 96 | 88 words plus kanji 幹, 祭, 筆, 筋, 算, 管, 糸 and 脈: 97 added wrappers to 34 destinations; removing them reproduces the base bytes. |
 | Restore quiz fields | 22 | 13 exclusion pairs on 10 lessons and 13 distractor positions on 12 lessons. 20 of them also gained 26 wrappers to 21 destinations; 混 and 溶 gained none. Nine comparison lines follow the coordinator's rulings (below). |
 | Defer | 2 | kanji/疲 and words/作る: bytes and ledger records stay at the base. |
@@ -25,8 +28,10 @@ destinations. The ticket counted 116 cards (88 words, 28 kanji) and 123 occurren
 
 The 23 whole words are 中身, 保存, 保証, 出身, 基準, 検査, 標準, 派手, 独身, 立派, 結ぶ, 結婚, 結局, 結果, 結構, 結論,
 自身, 誰, 誰か, 身, 身体, 身分 and 身長. Between their recorded `sourceCommit` `6af98cb7` and the target, each changed
-only by one line that adds kanji links; none added prose, so the [status register](w16-status-edits.json) has no
-entry for them. The Russian cards gained 23 links to cohort lessons (保, 査, 派, 準, 結, 誰 and 身). 基準 (準), 検査 (査)
+only by one line that adds kanji links; none added prose. The [status register](w16-status-edits.json) has one
+entry for them, added after review: in 結ぶ «Действие выбирает дополнение» read easily as the reverse of the
+target's "The object selects the action", so lines 38–39 now say «Какое действие имеется в виду, зависит от
+дополнения» (W16 review 001, F3). The Russian cards gained 23 links to cohort lessons (保, 査, 派, 準, 結, 誰 and 身). 基準 (準), 検査 (査)
 and 標準 (準) already linked these at `6af98cb7`; the Russian cards had dropped those links without a ledger entry,
 and now carry them. The target's new links to absent kanji are deferred: 保証→証, 基準→基, 検査→検, 標準→標 and
 独身→独. The checker finds all 46 source example/reading pairs. All 51 target `quiz_exclusions` entries on these
@@ -250,7 +255,7 @@ restorations above; 張, 括, 統 and 維 leave the list. The 19 still deferred 
 
 ## Byte proof and its limits
 
-The [status register](w16-status-edits.json) binds the nine ruled lines to the base and target. The
+The [status register](w16-status-edits.json) binds the nine ruled lines and the 結ぶ clarity edit to the base and target. The
 [checker](w16-closure-check.py) reads the pinned English and Russian commits from Git. For each cohort lesson it
 requires the target metadata apart from title and the quiz fields, every Japanese run of the target body (with the
 declared notation), each narrowed reading as a table row, every available target exclusion plus only the listed
