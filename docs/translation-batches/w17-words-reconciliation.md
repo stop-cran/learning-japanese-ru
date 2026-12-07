@@ -13,6 +13,12 @@ Russian-only ones also listed separately) and the three omission fields. It also
 inventory on the first learner revision: decision, raw hashes, added links, restored fields and the omissions
 that remain. The English material was read from Git objects, not from a working English directory.
 
+The revised learner revision `0966d09c5d064f5a9d5a94e0627f518e0591efba` answers the
+[initial review](w17-words-independent-review-001.md) as its [resolution](w17-words-review-resolution-001.md)
+records: it changes one or two lines in seven of the new lessons and nothing else. [Candidate output 002](w17-closure-candidate-002.json)
+is the inventory for those bytes, and this record describes them; the intake and candidate output 001 keep the
+hashes of the first revision.
+
 | Decision | Files | What changed |
 |---|---:|---|
 | Author the whole word lesson | 60 | Russian titles, prose, glosses and labels. Japanese metadata, examples, source URLs and links retained; 28 Russian-only exclusions on nine cards (below). |
