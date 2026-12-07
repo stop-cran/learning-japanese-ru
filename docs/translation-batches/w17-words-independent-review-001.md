@@ -21,7 +21,7 @@ The reviewer, a native nested app session, returned one report on this snapshot.
 | Russian comprehensibility | NEEDS FIX (F1–F3, minor wording) |
 | Records | CLEAN |
 
-CLEAN is not a native-speaker or learning-effectiveness certification.
+CLEAN is not a native-speaker certification: the reviewer claims no native-speaker naturalness.
 
 ## Findings
 
@@ -49,10 +49,10 @@ No Japanese-correctness defect was found. The reviewer confirmed, among others:
 
 ## Optional points
 
-- **O1:** `words/めまい.md:25` «составляйте выдуманное регулярное онное сочетание» is awkward.
-- **O2:** `words/よこす.md:16` «в сторону говорящего или его стороны» repeats «сторон».
-- **O3:** `words/シャッター.md:16` «рольставня» is narrower than the target's "security shutter" (line 33 says «часто рулонную»).
-- **O4:** the ダブル title «…двуспальная кровать или номер»: a bare «номер» is ambiguous. Line 35 «значение, которым обозначают идентичность человека» is vague; the target is equally vague, and JMdict sense 7 is "biracial person".
+- **O1:** `words/めまい.md:25` «составляйте выдуманное регулярное онное сочетание» is awkward. Suggested, for example: «а не собирайте его из онных чтений кандзи».
+- **O2:** `words/よこす.md:16` «в сторону говорящего или его стороны» repeats «сторон». Suggested, for example: «к говорящему или к его людям/кругу».
+- **O3:** `words/シャッター.md:16` «рольставня» is narrower than the target's "security shutter" (line 33 says «часто рулонную»). Suggested, for example: «защитная штора (часто рольставня)».
+- **O4:** the ダブル title «…двуспальная кровать или номер»: a bare «номер» is ambiguous. Suggested, for example: «номер с двуспальной кроватью», if length allows. Line 35 «значение, которым обозначают идентичность человека» is vague; the target is equally vague, and JMdict sense 7 is "biracial person"; a clarification is optional.
 - **O5:** `words/代名詞.md:21` «стало синонимом успеха» against line 35 «не обязательно буквальный синоним»; «олицетворением успеха» would match the title.
 - **O6:** the 結わえる title «перевязывать; привязывать»: «перевязывать» first evokes wound dressing (the 包帯 exclusion compensates); «связывать; привязывать» would be closer to "bind; fasten; tie up".
 - **O7:** pre-existing, not W17: `kanji/結.md` lines 34, 35, 40 and 41 gloss 結う and 結わえる differently from the new titles.

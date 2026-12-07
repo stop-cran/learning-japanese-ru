@@ -16,8 +16,11 @@ that remain. The English material was read from Git objects, not from a working 
 The revised learner revision `0966d09c5d064f5a9d5a94e0627f518e0591efba` answers the
 [initial review](w17-words-independent-review-001.md) as its [resolution](w17-words-review-resolution-001.md)
 records: it changes one or two lines in seven of the new lessons and nothing else. [Candidate output 002](w17-closure-candidate-002.json)
-is the inventory for those bytes, and this record describes them; the intake and candidate output 001 keep the
-hashes of the first revision.
+is the inventory for those bytes. The final learner revision `f7aa756804d02a7053b5fd8bfb4e3e43444f850c` then
+changes only the ダブル title and heading, after the [recheck](w17-words-independent-recheck-002.md), as
+[resolution 002](w17-words-review-resolution-002.md) records. [Candidate output 003](w17-closure-candidate-003.json) is
+the inventory for those bytes, and this record describes them; the intake and candidate output 001 keep the hashes
+of the first revision.
 
 | Decision | Files | What changed |
 |---|---:|---|
@@ -84,7 +87,9 @@ Words are runs of Cyrillic or Latin letters. Each new title is compared with eve
   a body line of an existing word card, and the pair is not already S, E or A.
 - **R** (reverse B): a whole «…» span on a body line of a new card equals a bare segment of an existing title,
   and the pair is not already S, E, A or B.
-- **O**: the titles share a word outside a stop list and neither set contains the other. Not adjudicated.
+- **O**: the titles share a word outside a stop list and neither set contains the other. Not adjudicated. The
+  stop list is и, а, в, на, с, о, об, по, к, у, из, за, для, от, до, не, или, что, как, то, же, ли, бы, т, п, д,
+  др, при, без, под, над, про, через, это, быть, его, ее and их.
 
 A flagged pair needs a direct guard when an unqualified segment of one label correctly translates a sense the
 other card teaches or its pinned dictionary entry lists. A broader, superordinate or manner-free label still
@@ -93,7 +98,7 @@ rests only on a shared English gloss. A pair passes when `quiz_exclusions` guard
 a curated distractor on either side is a conflict. New guards go on the new card only, as documented Russian-only
 exclusions. The scan is a search aid for shared Russian wording, not proof that every semantic overlap was found.
 
-The scan found 574 pairs, 81 guarded and 493 unguarded, and no conflict:
+On the final learner revision the scan found 575 pairs, 81 guarded and 494 unguarded, and no conflict:
 
 | Class | Guarded | Unguarded |
 |---|---:|---:|
@@ -103,7 +108,7 @@ The scan found 574 pairs, 81 guarded and 493 unguarded, and no conflict:
 | A | 8 | 5 |
 | B | 26 | 133 |
 | R | 18 | 52 |
-| O (not adjudicated) | 11 | 303 |
+| O (not adjudicated) | 11 | 304 |
 
 The 11 S pairs are 9 target exclusions (めでたい/単純, やむをえない/しょうがない, エチケット/礼儀, ダイヤグラム/図表,
 テーマ/題, 乱暴/荒い, 列島/諸島, 別々/各々, 結う/結ぶ) and two new guards (めでたい/有利, 保つ/支える). The five SA pairs
@@ -168,7 +173,8 @@ uncurated pools. Other comparisons did not need a new exclusion:
   16, 31 and 35 warn that «предмет» also means a school subject; 結う line 15 and 結わえる lines 22 and 26 give the
   conjugation class (годан, итидан) and transitivity; お気の毒に lines 16, 25 and 29 give the register («сочувствую»,
   «как жаль», «соболезную»), its 気の毒 base and the contrast with かわいそう, お見舞い and 残念.
-- **Observed, not adjudicated.** 303 unguarded class O pairs only share a word.
+- **Observed, not adjudicated.** 304 unguarded class O pairs only share a word. The 304th, ダブル/下宿, appeared
+  with the final ダブル title and shares only the pronoun «ней»; on the earlier revisions the count was 303.
 
 The cards these new lessons link to keep their earlier Russian-only declarations: exclusions on 保 (守, 防),
 換 (代), 毒 (害), 派 (党, 校, 流), 結 (接, 組), 詞 (言, 語, 辞) and 造 (作, 建), and the extra links 島 → kanji/岸,

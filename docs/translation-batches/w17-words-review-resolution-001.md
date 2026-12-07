@@ -19,7 +19,7 @@ summarised in the [review record](w17-words-independent-review-001.md).
 | F3: テーマ line 27 «катаканой пришло» | resolved | «Это слово катаканой пришло из немецкого *Thema*.» → «Это заимствование из немецкого *Thema*, записывается катаканой.» | The reviewer's suggestion; the rest of the line is unchanged. |
 | O1: めまい line 25 awkward | adopted | «Запоминайте чтение целиком, а не составляйте выдуманное регулярное онное сочетание.» → «Запоминайте чтение целиком и не придумывайте для него регулярное сочетание онных чтений.» | Target lines 27–28 "Learn the whole reading rather than inventing a regular on-reading combination"; the meaning is unchanged. |
 | O2: よこす line 16 repeats «сторон» | adopted | «в сторону говорящего или его стороны.» → «в сторону говорящего или его круга.» | Target "toward the speaker or the speaker's side"; «круг» keeps the group sense without the repetition. |
-| O3: シャッター line 16 «рольставня» narrower than "security shutter" | adopted | «и рольставня — защитная штора, закрывающая…» → «и защитная штора (часто рольставня), закрывающая витрину магазина, дверь или окно.» The title «затвор фотоаппарата; рольставня» is kept. | Target title "camera or security shutter" and line 16 "a shutter that closes a shopfront, door, or window"; body line 33 already says the shutter is often a rolling one. The title stays as the common Russian name of the shop shutter. |
+| O3: シャッター line 16 «рольставня» narrower than "security shutter" | adopted | «и рольставня — защитная штора, закрывающая…» → «и защитная штора (часто рольставня), закрывающая витрину магазина, дверь или окно.» The title «затвор фотоаппарата; рольставня» is kept. | Target title "camera or security shutter" and line 16 "a shutter that closes a shopfront, door, or window"; body line 33 already says the shutter is often a rolling one. The title stays as the common Russian name of the shop shutter. The adopted body wording is the reviewer's suggestion, verbatim. |
 | O4: ダブル title «номер» ambiguous; line 35 vague | partly adopted | Title and heading «двойной; двуспальная кровать или номер» → «…двуспальная кровать или номер в отеле». Line 35 unchanged. | A bare «номер» also reads as "number" (ナンバー «опознавательный номер; номерной знак», 番号 «номер (для обозначения)»). Target title "double; double bed or room". Line 35 follows the target (lines 46–47), which is equally general: "The rare identity-label sense is outside this article's practical teaching." |
 | O5: 代名詞 line 21 «синонимом» against line 35 | adopted | «Его имя стало синонимом успеха.» → «Его имя стало олицетворением успеха.» | Matches the title «местоимение; олицетворение (чего-либо)» and line 35's caution that the sense is not a literal synonym. |
 | O6: 結わえる title «перевязывать» | not adopted | none | «перевязывать» is the ordinary Russian for tying up a parcel or bundle, which fits JMdict 結わえる "to bind; to fasten; to tie up"; the Russian-only 包帯 exclusion already guards the wound-dressing reading. |
@@ -28,7 +28,8 @@ summarised in the [review record](w17-words-independent-review-001.md).
 
 ## Title overlap after O4
 
-The overlap scan declared in the [reconciliation](w17-words-reconciliation.md) (lines 64–88) was rerun on the
+The overlap scan declared in the [reconciliation](w17-words-reconciliation.md#russian-title-overlap-scan) (its section
+"Russian-title overlap scan") was rerun on the
 revised titles with the same rule. It gives the same 574 pairs and the same classes: S 11, SA 5, SE 2, A guarded 8,
 A unguarded 5, no conflict. Only the title text of the nine rows with ダブル changes; no pair enters or leaves a class.
 
@@ -38,9 +39,12 @@ A unguarded 5, no conflict. Only the title text of the nine rows with ダブル 
   (`6463507b…`) are byte-identical to the revision that mutation campaign 001 ran on, so that campaign still applies.
 - All 234 tests, including the 17 W17 closure tests: OK.
 - `tools/validate.py`: 0 errors. `tools/build_manifest.py` twice: identical output, content version
-  `544093d29f75ebd7`. `tools/check_content_budget.py`: 6,631 files, 6,640 entries, 19,601,098 retained bytes, within
+  `544093d29f75ebd7`. That regenerated manifest was committed in the records commit
+  `8afefeb1df952a473f535d4248631a471c8f1355`, not in `0966d09c`, which still carries the manifest of `8aed8823`
+  (content version `ac7be2dbde03ab8d`). `tools/check_content_budget.py`: 6,631 files, 6,640 entries, 19,601,098 retained bytes, within
   every limit.
 - The absence-marker scan over the 79 learner files, rerun on `0966d09c`: one marker line, `words/ストッキング.md` line 25,
   unchanged and not an absence claim; no added line contains a marker.
 
-The reviewer's recheck of this revision will be recorded separately.
+The reviewer's [recheck of this revision](w17-words-independent-recheck-002.md) and the author's
+[resolution 002](w17-words-review-resolution-002.md) follow.
