@@ -1,0 +1,304 @@
+{
+  "kind": "author-mechanical-validation-not-semantic-acceptance",
+  "date": "2026-12-07",
+  "base": "c53399a1f20d292737f01e397f47ac5fce537ac4",
+  "source": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "learnerRevision": "bd72827b8c7fb4ac7f2a8cd4c21650d1bcfe3d03",
+  "checkerAndTestsRevision": "50de4af3e1230ce3f05f78be1c315e1ee0dfd0ab",
+  "environment": "Windows, Python 3.13.14",
+  "results": {
+    "contentValidation": {
+      "command": "python -X utf8 -B tools/validate.py",
+      "exit": 0,
+      "output": "0 error(s)"
+    },
+    "unitTests": {
+      "command": "python -X utf8 -B -m unittest discover -s tools -p test_*.py",
+      "exit": 0,
+      "tests": 234,
+      "seconds": 111.094
+    },
+    "historicalFixtureTestsOnThisBranch": {
+      "w8": 4,
+      "w9": 7,
+      "w10": 9,
+      "w11": 6,
+      "w12": 8,
+      "w13": 9,
+      "w14": 12,
+      "w15": 16,
+      "w16": 19,
+      "exit": 0
+    },
+    "w17FixtureTests": {
+      "exit": 0,
+      "tests": 17,
+      "checkerSha256": "fef7f4d6cca4e31e080ec6ab8a4d90527ff90e8529b270afe84de10c0244ecfc",
+      "testsSha256": "6463507ba37ca1e3d18a74d3b19894e2ed2a1f57ba7c1b233264c593dbab8b7a"
+    },
+    "w17RealClosure": {
+      "command": "python -X utf8 -B docs/translation-batches/w17-closure-check.py --revision bd72827b8c7fb4ac7f2a8cd4c21650d1bcfe3d03",
+      "exit": 0,
+      "errors": 0,
+      "authoredLessons": 60,
+      "wrapperOnlyCards": 16,
+      "restorationCards": 3,
+      "inboundCardsWithWrappers": 19,
+      "inboundWrappers": 40,
+      "inboundDestinations": 18,
+      "exampleFragments": 124,
+      "restoredQuizReadingRecords": 3,
+      "restoredQuizReadingValues": 4,
+      "russianOnlyExclusions": 28,
+      "russianOnlyExclusionLessons": 9,
+      "statusRegisterEdits": 1,
+      "statusRegisterSha256": "a0559da13d527b61a70136aeec39387f5b400b56119b2991a3f6ad16d50ab1f0",
+      "output": "w17-closure-candidate-001.json",
+      "outputSha256": "dfbeaef69e413e378d1c7baa857f90ff898484675a3b3284d16b892f648b4ac3",
+      "rerunOutputByteIdentical": true,
+      "sameRecordsAtCheckerAndTestsRevision": true
+    },
+    "proposedOmissionChanges": {
+      "records": {
+        "before": 6562,
+        "after": 6622
+      },
+      "optionalLinks": {
+        "before": 623,
+        "beforeRecords": 428,
+        "removed": 20,
+        "added": 0,
+        "after": 603,
+        "afterRecords": 423
+      },
+      "quizExclusions": {
+        "beforeEntries": 19,
+        "beforeRecords": 12,
+        "removed": 0,
+        "added": 0,
+        "afterEntries": 19,
+        "afterRecords": 12
+      },
+      "quizReadings": {
+        "beforeRecords": 4,
+        "beforeValues": 5,
+        "removedRecords": 3,
+        "removedValues": 4,
+        "addedRecords": 0,
+        "addedValues": 0,
+        "afterRecords": 1,
+        "afterValues": 1
+      },
+      "actualLedgerChangedAtThisStage": false
+    },
+    "historicalReplay": {
+      "acceptedTrees": {
+        "w8": [
+          "c9042d017c509e9e34b09b75ab365998936f913a",
+          0
+        ],
+        "w9": [
+          "0d2a21d268687a5ecb7dc62acc0657e8adb1a287",
+          0
+        ],
+        "w10": [
+          "d9381479af052f59cfc39da44b4c87484baa3412",
+          0
+        ],
+        "w11": [
+          "8364ea0a24af1194fdae97db2fff7f0d808480eb",
+          0
+        ],
+        "w12": [
+          "1ea9a086ddee149ac23b7a4b034e702bd39d637f",
+          0
+        ],
+        "w13": [
+          "84f30c232864b979f6dd3ed8c51e6ff829963c9b",
+          0
+        ],
+        "w14": [
+          "88b00032bb52a06d598b63d04fef60570de1d2b6",
+          0
+        ],
+        "w15": [
+          "56344ff8bd78a56812118c99906233dbaec83056",
+          0
+        ],
+        "w16": [
+          "4e3af28c5b26a4c335597fda45fb1bd300f8d798",
+          0
+        ]
+      },
+      "liveErrorsOnLearnerRevision": {
+        "w8": 4,
+        "w9": 16,
+        "w10": 700,
+        "w11": 1,
+        "w12": 530,
+        "w13": 490,
+        "w14": 339,
+        "w15": 282,
+        "w16": 68
+      },
+      "note": "Each [revision, errors] pair exited 0 on its own accepted tree (W12-W16 also with --ledger). W8-W10 were replayed from their own checker bytes and raw kanji, words and strokes blobs; W11-W16 with --revision. Live results are informational; see w17-words-reconciliation.md."
+    },
+    "generatedManifest": {
+      "entriesBefore": 6557,
+      "entriesAfter": 6617,
+      "added": 60,
+      "modified": 19,
+      "deleted": 0,
+      "bytes": 594442,
+      "sha256": "dc34daf92628c4977e89146480034cf91057dab773a47c3d027a18fa4bba24a2",
+      "contentVersion": [
+        "3941c195d01f1e1a",
+        "ac7be2dbde03ab8d"
+      ],
+      "generatedTwiceByteIdentically": true
+    },
+    "archiveBudgetAfterGeneration": {
+      "exit": 0,
+      "files": 6631,
+      "entries": 6640,
+      "retainedBytes": 19601043,
+      "inflatedBytes": 19619207,
+      "localZipBytes": 9753150,
+      "listeningTaskMediaBytes": 0
+    },
+    "progressReport": {
+      "command": "python -X utf8 -B tools/translation_progress.py report --before docs/translation-batches/w1-en-6af98cb-inventory.json --after docs/translation-batches/w1-en-d63eadf-inventory.json --ledger docs/translation-tracking.json --russian-root . --output <file>",
+      "exit": 0,
+      "runs": 2,
+      "byteIdentical": true,
+      "russianContentVersion": "ac7be2dbde03ab8d",
+      "statuses": {
+        "reviewed-current": 5674,
+        "ru-changed": 19,
+        "unreviewed-ru": 60,
+        "source-changed": 869,
+        "pending": 4427,
+        "draft-reviewed-runtime-blocked": 2
+      }
+    }
+  },
+  "negativeControls": {
+    "method": "The unmodified checker passes the 17 fixture tests (run separately). Each mutant changed one site and was written in place to the then-uncommitted working copy of the checker, then the 17 tests were rerun; after each campaign the original bytes were restored and their SHA-256 verified. Kinds: replace an expect condition with True (25), drop an errors.append (10), or remove a named semantic guard (56), including the exit status and the pinned register hash. Counts are failing tests or subtests plus test errors; no committed file was mutated. The first campaign on the same checker bytes left two survivors; each now has its own test.",
+    "checkerSha256": "fef7f4d6cca4e31e080ec6ab8a4d90527ff90e8529b270afe84de10c0244ecfc",
+    "firstCampaign": {
+      "mutants": 91,
+      "survived": [
+        "semantic: cohort lesson at base audited as existing card",
+        "semantic: ledger sweep base default removed"
+      ]
+    },
+    "mutants": 91,
+    "survived": 0,
+    "withTestErrors": 9,
+    "killedOnlyByTestErrors": [
+      "semantic: missing cohort lesson falls through",
+      "semantic: front matter parsed for every group",
+      "semantic: missing inbound card falls through",
+      "semantic: ledger sweep base default removed",
+      "semantic: example fragment count not reported",
+      "semantic: report file never written"
+    ],
+    "killedByFailuresOnly": 82,
+    "failingTestsOrSubtestsPerMutant": [
+      3,
+      2,
+      5,
+      1,
+      2,
+      12,
+      2,
+      1,
+      52,
+      1,
+      1,
+      3,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      3,
+      6,
+      7,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      4,
+      6,
+      3,
+      1,
+      1,
+      1,
+      60,
+      60,
+      3,
+      2,
+      1,
+      1,
+      45,
+      45,
+      2,
+      1,
+      2,
+      1,
+      45,
+      1,
+      45,
+      46,
+      45,
+      2,
+      1,
+      45,
+      2,
+      1,
+      3,
+      45,
+      6,
+      4,
+      1,
+      7,
+      2,
+      60,
+      27,
+      2,
+      4,
+      3,
+      2,
+      46,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      27,
+      1,
+      3,
+      2,
+      1,
+      1,
+      1,
+      1
+    ],
+    "unmodifiedPasses": true,
+    "exhaustive": false
+  },
+  "limits": "These local checks describe the author's initial candidate. They do not establish semantic correctness, accept reviewed source, change the ledger, report GitHub CI or public archive bytes, or show device behavior. Historical W8-W16 checkers are replayed on their own accepted trees; their nonzero live results on this candidate are expected and described in w17-words-reconciliation.md."
+}
