@@ -44,4 +44,4 @@ The reconciliation now gives these figures.
   within every limit. That is 8 bytes fewer than on `8afefeb1`, from the shorter title on two lines.
 - The two changed lines contain no absence marker.
 
-The reviewer's recheck of this revision will be recorded separately.
+The reviewer's recheck of this revision is [recheck 003](w17-words-independent-recheck-003.md).
