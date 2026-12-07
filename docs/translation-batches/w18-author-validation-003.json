@@ -1,0 +1,224 @@
+{
+  "kind": "acceptance-mechanical-validation",
+  "date": "2026-12-07",
+  "follows": "w18-author-validation-002.json",
+  "followsNote": "Validation 002 measured the learner revision and stays unchanged as history. The learner bytes it measured are the ones accepted here, so this record adds the acceptance-revision checks rather than superseding it.",
+  "publishedBaseline": "964f534b7c58b40ba9887f8f2062d915f9234d55",
+  "englishTarget": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "learnerRevision": "b7a05e3f0ca4ebeb65a6bf561c577e4aff493507",
+  "learnerChangesSinceValidation002": "none: git diff b7a05e3f..74467840 over kanji, words, counters, articles, grammar, strokes, curriculum, scenes and images is empty.",
+  "generatedManifestRevision": "411a3f48801e79655eb6bc45157e6b55f8db1d15",
+  "acceptanceRevision": "744678402ac6485fa783a09d818222e263e5d9e9",
+  "environment": "Windows, Python 3.13.14",
+  "manifest": {
+    "sha256": "60d9fd70b74d43b48b103c6a19d2102c9815d84e3b1f27a0308ff697a701acff",
+    "bytes": 605002,
+    "entries": 6742,
+    "contentVersion": "601a5deda0dea3d4",
+    "generatedTwiceByteIdentically": true,
+    "note": "Regenerated twice on the acceptance revision; both outputs equal the manifest committed at 411a3f48 (blob e9f2a6cc), which validation 002 recorded, and git status reported manifest.json unchanged. entries counts the files map; build_manifest also reports 3 images and 2 scenes (6,747 in total)."
+  },
+  "contentValidator": {
+    "command": "python -X utf8 -B tools/validate.py",
+    "exit": 0,
+    "output": "0 error(s)"
+  },
+  "unitTests": {
+    "command": "python -X utf8 -B -m unittest discover -s tools -p test_*.py",
+    "exit": 0,
+    "tests": 256,
+    "seconds": 87.361
+  },
+  "closureSuites": {
+    "command": "python -X utf8 -B -m unittest discover -s tools -p test_w*_closure.py",
+    "exit": 0,
+    "tests": 129,
+    "seconds": 34.518,
+    "perWave": {
+      "w8": 4,
+      "w9": 7,
+      "w10": 9,
+      "w11": 6,
+      "w12": 8,
+      "w13": 9,
+      "w14": 12,
+      "w15": 16,
+      "w16": 19,
+      "w17": 17,
+      "w18": 22
+    }
+  },
+  "w18Closure": {
+    "checkerSha256": "96b1d569f39ad8de09f931286a559e80517c00ea2aa4b24421b868344862f8f1",
+    "testsSha256": "fdfb3eb6cdbfd139b4d16ca37cd27c2b8dbc3698d6731fe3ac8e3a63fd43645e",
+    "fixtureTests": 22,
+    "statusRegister": {
+      "path": "docs/translation-batches/w18-status-edits.json",
+      "edits": 13,
+      "sha256": "8b561e7199720c5755c07d43bd91fdcce452f930965fae16041010379a4a8530"
+    },
+    "russianOnlyGuards": {
+      "lessons": 33,
+      "values": 54,
+      "pairs": "委→任; 層→階; 府→庁, 局, 署; 材→木, 料; 林→森; 柱→支; 永→久, 長; 泊→宿; 濃→深; 照→光; 略→省, 減; 硬→固; 符→印, 札; 筒→管; 紅→赤; 練→習; 署→院, 庁, 局; 脂→油; 脳→頭; 腰→背; 著→書, 筆; 薄→細; 衣→服, 装; 被→受, 塗; 裏→側; 超→越, 過, 勝, 凌; 輪→円, 丸; 輸→運; 辺→周, 際, 岸; 逆→反; 郵→便; 鈍→遅; 預→蔵, 収, 保, 委, 任"
+    },
+    "mutants": {
+      "rerun": false,
+      "carriedFrom": "w18-author-validation-002.json negativeControls",
+      "checkerSha256": "96b1d569f39ad8de09f931286a559e80517c00ea2aa4b24421b868344862f8f1",
+      "fixtureTests": 22,
+      "mutants": 123,
+      "survived": 0,
+      "withTestErrors": 2,
+      "killedByFailuresOnly": 121,
+      "exhaustive": false,
+      "reason": "The checker, tools/test_w18_closure.py, the status register and candidate output 002 are byte-identical from 411a3f48 (where validation 002 ran the campaign) to the acceptance revision, so the campaign applies unchanged."
+    },
+    "learnerRevisionWithoutLedger": {
+      "command": "python -X utf8 -B docs/translation-batches/w18-closure-check.py --revision b7a05e3f0ca4ebeb65a6bf561c577e4aff493507",
+      "exit": 0,
+      "errors": [],
+      "verifiedLedger": false,
+      "decisions": {
+        "author": 60,
+        "copy-strokes": 60,
+        "wrap": 157,
+        "restore": 28,
+        "defer": 1
+      },
+      "output": "w18-closure-candidate-002.json",
+      "outputSha256": "502ee0c0ad355d546b056033c40a4a4236aa34d5837469c43d3acba222e7b104",
+      "note": "Carried from validation 002; recheck 002 regenerated it byte for byte."
+    },
+    "acceptanceRevisionWithLedger": {
+      "command": "python -X utf8 -B docs/translation-batches/w18-closure-check.py --revision 744678402ac6485fa783a09d818222e263e5d9e9 --ledger --output <file>",
+      "exit": 0,
+      "errors": [],
+      "verifiedLedger": true,
+      "records": 306,
+      "decisions": {
+        "author": 60,
+        "copy-strokes": 60,
+        "wrap": 157,
+        "restore": 28,
+        "defer": 1
+      },
+      "output": "w18-closure-final.json",
+      "outputSha256": "1aa397642faa9fad873f6aae882552112dc60f806804b339092b005dae0720f5",
+      "note": "A second run gave identical bytes. Apart from revision and verifiedLedger, its content equals candidate output 002."
+    },
+    "learnerRevisionWithLedgerNegativeControl": {
+      "revision": "b7a05e3f0ca4ebeb65a6bf561c577e4aff493507",
+      "command": "python -X utf8 -B docs/translation-batches/w18-closure-check.py --revision b7a05e3f0ca4ebeb65a6bf561c577e4aff493507 --ledger",
+      "exit": 1,
+      "errors": 1062,
+      "verifiedLedger": false,
+      "breakdown": {
+        "missing ledger record": 120,
+        "omittedOptionalLinks differs from expected": 70,
+        "ledger ruRawSha256 differs": 185,
+        "ledger ruSha256 differs": 185,
+        "ledger record lacks W18 evidence": 185,
+        "ledger record lacks a W18 adaptation note": 185,
+        "ledger sourceCommit differs": 132
+      },
+      "note": "At b7a05e3f the learner bytes equal those of the acceptance revision and the committed ledger is still the one published at 964f534b, so --ledger must fail. The 70 omission errors are the 70 omittedOptionalLinks changes; 120 + 4 x 185 + 132 + 70 = 1,062."
+    },
+    "russianProseNegativeControl": "Mechanical only for confinement: the fixture tests show that unregistered prose edits on existing cards fail as unlisted changes and that a wrapper whose visible label is not its destination's glyph fails, so existing-card prose may change only by wrappers, restored metadata and the 13 edits registered in w18-status-edits.json, whose SHA-256 the checker pins. The checker does not judge the meaning of that wording or of the new lessons' Russian; those rest on review 001 and rechecks 002 and 003."
+  },
+  "historicalReplay": {
+    "acceptedTrees": {
+      "w8": [
+        "c9042d017c509e9e34b09b75ab365998936f913a",
+        0
+      ],
+      "w9": [
+        "0d2a21d268687a5ecb7dc62acc0657e8adb1a287",
+        0
+      ],
+      "w10": [
+        "d9381479af052f59cfc39da44b4c87484baa3412",
+        0
+      ],
+      "w11": [
+        "8364ea0a24af1194fdae97db2fff7f0d808480eb",
+        0
+      ],
+      "w12": [
+        "1ea9a086ddee149ac23b7a4b034e702bd39d637f",
+        0
+      ],
+      "w13": [
+        "84f30c232864b979f6dd3ed8c51e6ff829963c9b",
+        0
+      ],
+      "w14": [
+        "88b00032bb52a06d598b63d04fef60570de1d2b6",
+        0
+      ],
+      "w15": [
+        "56344ff8bd78a56812118c99906233dbaec83056",
+        0
+      ],
+      "w16": [
+        "4e3af28c5b26a4c335597fda45fb1bd300f8d798",
+        0
+      ],
+      "w17": [
+        "8ce19763d6d6019fa3e8465cdbaa92b496684346",
+        0
+      ]
+    },
+    "rerun": false,
+    "acceptedTreesSource": "Carried from w18-author-validation-002.json; not rerun, because the accepted trees and their checkers are immutable Git objects.",
+    "checkerBytesUnchangedAtAcceptance": true,
+    "note": "git diff 964f534b..74467840 over the W8-W17 batch records, checkers and closure test modules is empty, and their fixture suites passed on the acceptance revision (closureSuites). The live counts on b7a05e3f in validation 002 are informational and were not re-measured."
+  },
+  "postManifestArchiveBudget": {
+    "command": "python -X utf8 -B tools/check_content_budget.py",
+    "exit": 0,
+    "files": 6751,
+    "entries": 6760,
+    "retainedBytes": 19969266,
+    "inflatedBytes": 19987430,
+    "localZipBytes": 9925495,
+    "listeningTaskMediaBytes": 0
+  },
+  "afterIndependentRecheck": {
+    "contentVersion": [
+      "05f8b67ed543dd8b",
+      "601a5deda0dea3d4"
+    ],
+    "progress": {
+      "reviewed-current": [
+        5753,
+        5873
+      ],
+      "source-changed": [
+        869,
+        869
+      ],
+      "pending": [
+        4427,
+        4307
+      ],
+      "draft-reviewed-runtime-blocked": [
+        2,
+        2
+      ]
+    },
+    "progressCommand": "python -X utf8 -B tools/translation_progress.py report --before docs/translation-batches/w1-en-6af98cb-inventory.json --after docs/translation-batches/w1-en-d63eadf-inventory.json --ledger docs/translation-tracking.json --russian-root . --output <file>",
+    "progressGeneratedTwiceSha256": "0095981997c4151b06fb5eed5d08626bcb79c236574f11a29ba943effe857822",
+    "trackingSha256": "66ca412d895b095c121f10edbc8bc1e63a0a56973c47e4ca2f00f52bee777e6c",
+    "reviewedSourceSha256": "70214908b063b92c049d6e8360bdc2ef9bf4f3fec1e3044831acb5520c380883",
+    "audit": "From the published baseline 964f534b to the acceptance revision 74467840, tracking grows from 6,622 to 6,742 records (120 added: 60 kanji lessons and 60 stroke files; none removed). 185 existing records change (149 words, 36 kanji: 157 wrap and 28 restore): raw and normalized Russian hashes, the W18 adaptation note and review evidence on all 185; sourceCommit 6af98cb7 to d63eadfa on 132 wrap records, whose English blobs are identical at both commits, so their source hashes do not change; omittedOptionalLinks on 53. omittedOptionalLinks go from 603 values on 423 records to 570 on 403 (57 removed on 50 records, 24 added on 20). omittedQuizExclusions stay at 19 pairs on 12 records; omittedQuizReadings stay at 1 value on 1 record (倣 ホウ). words/こぼす.md keeps its base record. All 305 W18 records are accepted and complete. checkpoint and checkpointAuthority stay null.",
+    "evidencePaths": "Each of the 305 W18 records cites the same 9 W18 evidence files (reconciliation, status register, closure-final, review 001, resolution 001, recheck 002, resolution 002, recheck 003, reviewed source); with w18-closure-final.json committed, every one exists. No path is doubled. The 7 other ledger evidence names that are not files predate W18 and are carried unchanged."
+  },
+  "disclosures": [
+    "sourceCommit moved to the target on 132 wrap records, as the checker's --ledger mode requires; the reconciliation records why.",
+    "translation_progress refuses to overwrite its output, so it was run twice into a temporary directory outside the repository and the identical output was copied to docs/translation-progress.json.",
+    "The ledger update cites w18-closure-final.json, which can only be generated from the accepted ledger, so the update ran with its evidence-existence check skipped; the file is committed with this record, and every cited path now exists.",
+    "f03ebf1d (the recheck-003 record and two links to it) and the acceptance commit 74467840 were not reviewed by the independent reviewer; they change no learner byte, checker, test or manifest."
+  ],
+  "limits": "These checks measure the learner bytes at b7a05e3f, the manifest generated at 411a3f48 and the ledger accepted at 74467840. They are not a semantic verdict, and they do not cover GitHub CI, a public archive or device behavior. The progress statuses are the generator's output for this ledger and tree, not a claim that a source unit is fully translated. The mutation campaign is not exhaustive and was not rerun, because the checker and its tests did not change. Review coverage: Full RU/EN reading of the 60 new kanji lessons at 1badd7b8, with readings, primary stroke counts and radicals checked against the target's pinned KANJIDIC2 extracts and senses against its pinned JMdict evidence only, with no live dictionary fetch; the 60 stroke files were checked for raw byte equality only. For the 28 restore cards, the full base-to-candidate diffs and the remaining prose and tables were read for statements invalidated by the restorations, including the 13 ruled edits. For the 157 link-only wrap cards, a scripted unwrap: they equal their base bytes after unwrapping, and their unchanged bodies were not re-reviewed; words/こぼす is byte-identical to base and deferred. Review 001 reran the checker, the W18 suite and the validator, reproduced the adapted positions, RU-only exclusions, the 945-title overlap scan, the restore-class and absence scans, the omission accounting and the manifest, but did not run the full test suite, the archive budget, the progress report, the historical replays or the mutation campaign. Recheck 002 covered only the 4056b2e1..411a3f48 delta (16 lessons, 16 guards, checker glyph rule, records) and reran the checker, the W18 suite, the validator, the manifest and the single glyph negative control, not the full mutation campaign. Recheck 003 covered only the records-only 411a3f48..e759a6f5 delta and reran nothing; the later commit that records recheck 003 (f03ebf1d) was not reviewed. Title overlap: a mechanical scan of all 945 titles under the rule recorded in the reconciliation, plus the reviewer's judgment-based fallback-pair review of the cohort; not an exhaustive semantic exclusion audit. No native-speaker or learning-effectiveness claim. No release, device, media or checkpoint authority."
+}
