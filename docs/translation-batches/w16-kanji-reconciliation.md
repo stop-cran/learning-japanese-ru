@@ -16,7 +16,7 @@ The English material was read from Git objects, not from a working English direc
 | Keep stroke bytes | 37 | Raw equality with the corresponding target blob, including line endings. Existing KanjiVG attribution applies. |
 | Reconcile the whole existing word | 23 | Source-changed cards that link a cohort kanji. 23 cohort links added; no prose change in the source delta. |
 | Restore links only | 96 | 88 words plus kanji 幹, 祭, 筆, 筋, 算, 管, 糸 and 脈: 97 added wrappers to 34 destinations; removing them reproduces the base bytes. |
-| Restore quiz fields | 22 | 13 exclusion pairs on 10 lessons and 13 distractor positions on 12 lessons. 20 of them also gained 26 wrappers to 21 destinations; 混 and 溶 gained none. Five comparison lines follow the coordinator's ruling (below). |
+| Restore quiz fields | 22 | 13 exclusion pairs on 10 lessons and 13 distractor positions on 12 lessons. 20 of them also gained 26 wrappers to 21 destinations; 混 and 溶 gained none. Nine comparison lines follow the coordinator's rulings (below). |
 | Defer | 2 | kanji/疲 and words/作る: bytes and ledger records stay at the base. |
 
 Together the wrap and restore cards make **118 reviewed-current cards with 123 inbound wrappers** to 36
@@ -99,6 +99,29 @@ and what stays true is kept. The register records the exact text and its SHA-256
 The links dropped from these lines (易, 秋, 意 and 則) point to existing lessons, so no link breaks. On 序, 掲, 握,
 農 and 鷹 the comparison prose stays true and gains wrappers only.
 
+Independent review 001 found that restoring an exclusion had made four further Russian-only sentences false: each
+listed exactly the base exclusions, so after the restoration it told the learner the restored kanji was not excluded.
+The coordinator approved the four edits as proposed and pre-ruled the class for this wave
+([7474455727](https://github.com/stop-cran/learning-japanese-ru/issues/7#issuecomment-7474455727)): a sentence, cell
+or bullet that W16's restoration makes false in the same way gets the minimal edit that makes it true for the card's
+quiz data and faithful to the target, with nothing else on the line changed. Each line now follows the target sentence:
+
+- 張 line 61 (target line 61). «伸, 引, 延 и 広 исключены…» becomes «Все пять исключены…»; the exclusions are now
+  伸, 引, 延, 広 and 述.
+- 括 line 49 (target line 45). «束, 包 и 囲 исключены…» becomes «結, 束, 包 и 囲 исключены…».
+- 製 line 51 (target line 50). «作, 産, 建, 構 и 工 исключены…» becomes «作, 造, 産, 築, 建, 構 и 工 исключены…».
+  創 stays plain text and unexcluded: its lesson is absent and 製→創 stays deferred.
+- 索 line 47 (target line 47). «[究](究.md) … исключён осторожно…; такое же пересечение есть у [査](査.md)» becomes
+  «[査](査.md) («проверять; расследовать») и [究](究.md) («основательно исследовать») исключены осторожно — из-за
+  пересечения с выяснением фактов.» The following 糸 sentence is unchanged.
+
+Class scan. All 22 restore cards (序 張 循 徳 括 挙 掲 揚 握 混 溶 激 稚 童 系 索 統 維 製 贈 農 鷹) were searched for
+lines with «исключ», «отвлека», «отсутств», «вместо», «пока нет» or «нет в этом» (44 lines), and every line naming a
+restored kanji was read against the head's quiz fields. Only the four lines above were in the class. 挙 lines 62 and
+64, 揚 lines 51–53, 稚 lines 52–53, 童 line 44 and 索 lines 45, 46 and 49 stay true; 贈 line 42 was already ruled
+(層 is still absent). A search of every Russian card for absence wording that names a cohort kanji found no stale
+line; its only hits (納 line 40, 不幸 line 19, 結論 line 21) do not claim a cohort kanji is absent.
+
 A new lesson keeps every available target distractor in position. 13 positions on 13 lessons use alternatives, each
 explained by shape in the lesson and linked from it (the checker lists these as the only extra links):
 
@@ -128,6 +151,8 @@ it on at least one side; a flagged pair that is a curated distractor is a confli
 (class O) and segments quoted in a body line (class B) are not adjudicated. The scan is a search aid, not proof
 that no other confusable pair exists.
 
+After review 001 (O3) the 章 title changed from «глава (текста); знак отличия» to «глава (текста); значок», as in
+words/章 and the target "badge": «знак отличия» leaned toward 賞, an award. The rerun on that tree gave the same result.
 It flagged 12 pairs and found no unguarded pair and no conflict. 造~製 (S, «изготовлять») is guarded by the restored
 target exclusion 製→造. The other 11 are guarded by Russian-only exclusions:
 
@@ -145,7 +170,7 @@ target exclusion 製→造. The other 11 are guarded by Russian-only exclusions:
 | 身~自 | S | «сам» |
 | 造~建 | S, A | «строить» |
 
-31 further Russian-only exclusions guard doubtful pairs noticed while authoring. Each rests on the two Russian titles
+33 further Russian-only exclusions guard doubtful pairs noticed while authoring. Each rests on the two Russian titles
 or a shared compound, not on an English gloss (titles as in the tree):
 
 | Lesson (title) | Guards (titles) |
@@ -163,20 +188,22 @@ or a shared compound, not on an English gloss (titles as in the tree):
 | 祝 «праздновать; поздравлять» | 祭 «праздник; обряд; поклонение» |
 | 細 «тонкий; мелкий; подробный» | 小 «маленький» |
 | 庁 «государственное ведомство» | 局 «управление; отделение»; words/庁 adds «управление» |
-| 掃 «подметать; сметать» | 除 «убирать; исключать»; 掃除 is cleaning |
+| 掃 «подметать; сметать» | 除 «убирать; исключать»; 掃除 is cleaning. 払 «платить; отряхивать» (review 001, O1): JMdict lists the spelling 掃う under 払う with the sense "to brush off; to wipe away; to clear away", so «сметать» can fit 払 |
+| 毒 «яд» | 害 «вред» (review 001, O2): JMdict 毒 sense 2 is "harm; evil influence"; the lesson already contrasts 害 |
 | 掘 «копать; рыть» | 採 «срывать; добывать; применять»; 採掘 is mining |
 | 損 «убыток; ущерб» | 害 «вред»; 失 «терять; потеря». The opposite 得 is not guarded |
 | 浴 «купаться; подвергаться воздействию» | 受 «получать; подвергаться»; 泳 «плавать» (cf. 海水浴) |
 | 移 «перемещаться; перемещать» | 動 «двигаться; движение» (cf. 移動); 運 «переносить; удача» |
 
-Together these make 42 Russian-only exclusions on 23 lessons, appended after the available target exclusions. Every
+Together these make 44 Russian-only exclusions on 24 lessons, appended after the available target exclusions. Every
 touched ledger record gains a W16 adaptation note; restore records name the restored values. A
 symmetric check across the whole tree finds no pair that is both an exclusion and a distractor. The test is
 **pairwise** ([format reference](../content-format-reference.md)); it neither generates transitive exclusions nor
 clears every semantic overlap in uncurated pools.
 
-Near-synonym and opposite clusters: 造/製 is explained in the 造 lesson, and 製→造 is restored; 造/作 is explained
-and guarded; 創 is absent and named in neither body, and 製→創 stays deferred. 結/括 and 結/維 are not discussed in the
+Near-synonym and opposite clusters: 造/製 is explained in the 製 lesson (line 51), and 製→造 is restored; the 造
+lesson names 製 only inside 製造. 造/作 is explained and guarded; 創 is absent, named only as plain text in 製 line 51,
+and 製→創 stays deferred. 結/括 and 結/維 are not discussed in the
 結 lesson; the restored 括→結 and 維→結 guard them, and those lessons explain the difference. Likewise 暴/激 is
 guarded by the restored 激→暴 and explained only in 激. 減/増 (増 is a distractor on 減), 損/得, 細/小, 換/替, 換/交,
 皮/革 and 移/動 are explained in the new lessons. 根/元 is guarded but, as in the target, not discussed. 浴/湯 is in
@@ -223,7 +250,7 @@ restorations above; 張, 括, 統 and 維 leave the list. The 19 still deferred 
 
 ## Byte proof and its limits
 
-The [status register](w16-status-edits.json) binds the five ruled lines to the base and target. The
+The [status register](w16-status-edits.json) binds the nine ruled lines to the base and target. The
 [checker](w16-closure-check.py) reads the pinned English and Russian commits from Git. For each cohort lesson it
 requires the target metadata apart from title and the quiz fields, every Japanese run of the target body (with the
 declared notation), each narrowed reading as a table row, every available target exclusion plus only the listed

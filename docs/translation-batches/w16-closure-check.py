@@ -14,7 +14,7 @@ W13 = runpy.run_path(str(HERE / "w13-closure-check.py"))
 BASE = "e050b0a70668a03d048521506613af7f7b25ed3f"
 SOURCE = W10["SOURCE"]
 # Raw status register reviewed with this checker; the audited revision cannot extend its own exceptions.
-STATUS_EDITS_SHA256 = "26458485e15f23545e5327176650e939407a2291545c3cac7b9559dd8cbf7052"
+STATUS_EDITS_SHA256 = "edac05d4ffab01500b3405720ef75e4cc3c94b6e8a692b22e0626a8ee4236f31"
 EVIDENCE = "docs/translation-batches/w16-kanji-reconciliation.md"
 COHORT = {f"kanji/{k}.md" for k in "誰身造結暴豊述査保派準築鋭震税根竹詞島換減祝細領干庁憎掃掘損植毒浴湯皮移章"}
 WHOLE = {f"words/{w}.md" for w in """
@@ -27,7 +27,7 @@ DEFERRED = {"kanji/疲.md", "words/作る.md"}
 RU_ONLY_EXCLUSIONS = {f"kanji/{k}.md": list(v) for k, v in {
     "身": "体自", "造": "作建", "結": "接組", "豊": "富", "述": "言話", "査": "調験", "保": "守防", "派": "党校流",
     "準": "規則", "築": "建造工構", "根": "元本幹", "詞": "言語辞", "換": "代", "祝": "祭", "細": "小", "干": "乾",
-    "庁": "局", "掃": "除", "掘": "採", "損": "害失", "浴": "受泳", "湯": "水", "移": "動運"}.items()}
+    "庁": "局", "掃": "除払", "掘": "採", "損": "害失", "浴": "受泳", "湯": "水", "移": "動運", "毒": "害"}.items()}
 # Curated distractors whose source kanji has no Russian lesson, replaced in the same position.
 REPLACED_DISTRACTORS = {f"kanji/{k}.md": dict([v]) for k, v in {
     "結": "緑給", "暴": "曇景", "派": "泊脈", "準": "清漢", "築": "筒箱", "税": "況鋭", "島": "岩岸", "祝": "況神",
