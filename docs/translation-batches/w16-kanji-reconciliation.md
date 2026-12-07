@@ -111,8 +111,8 @@ four edits as proposed and pre-ruled a class for this wave
 ([7474455727](https://github.com/stop-cran/learning-japanese-ru/issues/7#issuecomment-7474455727)): a sentence, cell
 or bullet that W16's restoration makes false gets the minimal edit that makes it true for the card's quiz data and
 faithful to the target, with nothing else on the line changed. The four lines are not in that class. They are kept as
-a separately approved synchronization with the target, which names every current exclusion. Each line now follows the
-target sentence:
+a separately approved synchronization with the target card, which names every current exclusion; on 索 the sentence
+names only 査 and 究, and the card links the others elsewhere. Each line now follows the target sentence:
 
 - 張 line 61 (target line 61). «伸, 引, 延 и 広 исключены…» becomes «Все пять исключены…»; the exclusions are now
   伸, 引, 延, 広 and 述.
