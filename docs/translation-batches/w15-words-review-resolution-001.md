@@ -1,0 +1,91 @@
+# W15 initial findings: author dispositions
+
+2026-12-06 · The reviewed snapshot is `8d862c17f78126a95221395c0262d58fca618692`; its learner bytes are those of `e4e4d2757889a992cfe647e7b75c4a2720d4c489`. The revised learner candidate is `2d1dd56e3fbe664d1a621aadb0f75a3667b3eef2`. Its two learner commits change only the `quiz_exclusions` line of new word cards: `e29e3b5cc9fb266cf8412d7e31dacc4b5e0f8afb` changes 12 cards, and `2d1dd56e…` adds 今 and 近く on まもなく, one of those 12. The matching checker, candidate output 003 and manifest are in `549231dbff6a3ff581a1d60aa60c8b88ad7b2748`. The tests are unchanged since `fc5590c93d2cdccfa60c81f490f4809f9b067481`, which held the earlier checker and candidate output 002. The following earlier records describe the earlier bytes:
+
+- [initial review](w15-words-independent-review-001.md);
+- [reconciliation](w15-words-reconciliation.md);
+- [intake](w15-words-intake.json);
+- [candidate output 001](w15-closure-candidate-001.json);
+- [author validation 001](w15-author-validation-001.json).
+
+They are left unchanged. Where they conflict with this record, the corrections below apply. The [status register](w15-status-edits.json) still describes the current bytes: none of its 14 edits is on a changed line, and the checker still pins its SHA-256, `245f97501fa532c4fa60cd1d2c201a3997797591c6c48673f7ba38a15f886ac6`.
+
+| Finding | Change in the revised candidate | Evidence |
+|---|---|---|
+| F1: まもなく vs もう «скоро» | `words/まもなく.md:9` adds もう after the target's list; 今 and 近く follow it from the author's scan (below). もう is unchanged. | Labels: まもなく «скоро; вскоре»; もう «уже; больше не». `words/もう.md:23–27` teaches もう meaning «скоро» without すぐ, and the short title does not limit a bare もう question. Progressive Japanese-English Dictionary on [Kotobank](https://kotobank.jp/jeword/%E3%82%82%E3%81%86), sense 2: 「〔間もなく，やがて〕soon」, 「もう母も来るでしょう」. Pinned JMdict 1215290 sense 1 supports まもなく. The [batch 069 review](069-time-intervals-and-sequencing-independent-review-001.json) judged the parallel pair もうすぐ–もう direct (Q58). |
+| F2: 凹む vs 塞ぐ, low spirits | `words/凹む.md:9` adds 塞ぐ. 塞ぐ is a new card too; the pair is declared once, on 凹む. | Labels: 凹む «вминаться; падать духом»; 塞ぐ «перекрывать; затыкать; унывать». Pinned JMdict 1179200 sense 3, "to be disheartened; to feel down; to feel depressed" (colloquial, intransitive; `docs/n2-vocabulary-batch-sources/batch-76.json`), and 1602590 sense 5, "to feel depressed; to be in low spirits; to mope" (intransitive; `batch-74.json`). Digital Daijisen [ふさぐ](https://www.weblio.jp/content/ふさぐ) sense 6: 「（「鬱ぐ」とも書く）気分がすぐれず、ゆううつな気持ちになる。」. On the [へこむ](https://www.weblio.jp/content/へこむ) page, Digital Daijisen sense 2 is 「やりこめられて困る。へこたれる。」, and the Wiktionary entry on the same page gives 「意気消沈する。気分が落ち込む。」. Both cards already excluded 沈む and しょんぼり; those pairs do not protect this one. The physical senses and the transitivity explanations are unchanged, and the verbs are not claimed to be interchangeable. |
+| F3: ばね vs 刺激 | `words/ばね.md:9` adds 刺激. The example still says «движущую силу». | Labels: ばね «пружина; движущая сила»; 刺激 «стимул; раздражитель». Digital Daijisen [ばね](https://www.weblio.jp/content/ばね) sense 3: 「（比喩的に）行動を起こすきっかけ。」; [刺激](https://www.weblio.jp/content/刺激) senses 1–2 include the cause that prompts a response or action. Pinned JMdict 1099490 sense 3 restricts the figurative sense to ばね and バネ. `words/刺激.md:15–23` teaches the prompting sense. Physical irritation stays distinct; no general synonymy is claimed. |
+| F4: ぶらさげる vs 運ぶ | `words/ぶらさげる.md:9` adds 運ぶ. 担ぐ «нести на плече; …» and 背負う «нести на спине; …» are not added: their labels name a different manner. | Labels: ぶらさげる «подвешивать; свешивать; нести в руке»; 運ぶ «нести; перевозить». Digital Daijisen [ぶら下げる](https://www.weblio.jp/content/ぶら下げる) sense 2: 「無造作に手にさげて持つ。「かごを―・げて買物に行く」」; [運ぶ](https://www.weblio.jp/content/運ぶ) sense 1. Pinned JMdict 1011250 includes "to carry". `words/運ぶ.md:52–54` says carrying is not limited to the hands. The guard protects the carrying use, not every stationary holding. |
+| F5: exit status not tested as a process | `tools/test_w15_closure.py:389–404` adds `test_script_entry_point_exits_with_audit_status`. It runs the checker as `__main__` through `runpy` with `--revision candidate`, patches `subprocess.check_output` to return the register `{"edits": []}`, and asserts exit code 1 with the single error "status edit register differs from the reviewed bytes". The entry point `raise SystemExit(main())` is now at `w15-closure-check.py:223`. | Campaign 007 (below), on the final checker, kills the reviewer's mutant, `raise SystemExit(main())` → `main()`, listed as "exit status propagated to the process". Campaigns 005 and 006 on earlier checker versions also killed it. The clean exit-0 process path still has no unit test; the real run on the revised candidate exits 0. |
+| Optional: "inboundWrappers" | [Author validation 002](w15-author-validation-002.json) keeps the field name, which mirrors the checker, and adds a note. | The 68 are new link occurrences: 65 wrappers around existing text and three links in inserted lines, as the reconciliation already says. |
+
+### Parallel guards from the author's scan
+
+F1–F4 showed that the initial comparison missed overlaps with broader existing labels. The author therefore compared the bare labels of the 55 new cards with the titles of the 4,762 Russian word cards in the candidate tree, by shared segments and words. The author also searched existing card bodies for each segment of a new label. Every hit was judged by one criterion: a direct guard goes on the new card when an unqualified segment of an existing label correctly translates a sense that the new card teaches or that its pinned dictionary entry lists. The same test applies in reverse, from the new label to the existing word. A broader, superordinate or manner-free label still counts. A segment whose qualifier excludes the sense does not count, and neither does a marked function or an overlap that rests only on a shared English gloss (W14 F9). The scan is a search aid for shared Russian wording. It is not proof that every semantic overlap was found.
+
+| Declaration | Evidence |
+|---|---|
+| `words/ひとまず.md:9`: かぎり | ひとまず «пока что; на первое время»; かぎり «предел; насколько; пока». Bare «пока» is also the adverb "for now": [ru.wiktionary «пока»](https://ru.wiktionary.org/wiki/пока), adverb sense 1, «на этот момент; до сих пор ◆ Пока мне нравится эта работа.» That is ひとまず's sense: pinned JMdict 1601990 sense 1, "for now; for the time being; for the present". |
+| `words/ひとりでに.md:9`: 身, 思わず | 身 «тело; сам; основная часть»: bare «сам» also means "by itself", as in the reconciliation's 自分 row ([ru.wiktionary «сам»](https://ru.wiktionary.org/wiki/сам) sense 6, «в знач. наречия: непроизвольно, невольно»). 思わず «невольно; сам того не желая»: «невольно» is that same gloss, and [ru.wiktionary «самопроизвольный»](https://ru.wiktionary.org/wiki/самопроизвольный) sense 1 is «возникающий или совершаемый сам собой, без видимых внешних причин или постороннего вмешательства». `words/思わず.md:16` calls 思わず «наречие для спонтанной, непроизвольной реакции». Digital Daijisen [ひとりでに](https://www.weblio.jp/content/ひとりでに): 「他からの力は加わっていないはずなのに、自然に。おのずから。「戸が―開いた」」; [思わず](https://www.weblio.jp/content/思わず) sense 1: 「そのつもりではないのに。考えもなく。無意識に。」. Each Russian label can therefore answer the other word's question, although the Japanese words differ. |
+| `words/取り入れる.md:9`: 拾う, 寄せる | 拾う «подбирать; собирать»; 寄せる «придвигать; собирать; присылать; прибавлять». Bare «собирать» translates pinned JMdict 1326880 sense 1 ("to take in; to gather in") and sense 3 ("to harvest; to reap; to gather in"); the card's own example at `words/取り入れる.md:20` translates 「秋に米を取り入れます。」 as «Осенью мы собираем урожай риса.». The target's list already has 採る and 集める. |
+| `words/凝固.md:8`: 縮小 | 凝固 «свёртывание; затвердевание»; 縮小 «уменьшение масштаба (размера, объёма); свёртывание (деятельности)». In reverse: bare «свёртывание» ([ru.wiktionary](https://ru.wiktionary.org/wiki/свёртывание) sense 1, the action of «свёртывать») also names curtailment, figurative senses 5–6 of [«свёртывать»](https://ru.wiktionary.org/wiki/свёртывать): «уменьшать, сокращать размеры, количество чего-либо» and «ограничивать или прекращать деятельность чего-либо; сворачивать». That is 縮小's own sense: pinned JMdict 1337630 sense 1, "reduction; curtailment; cut; cutback; scaling down; contraction; shrinkage" (`batch-14.json`, cited at `words/縮小.md:44`). |
+| `words/全般.md:9`: 大体, 皆, およそ | 大体 «в целом; приблизительно»: 全般 teaches «в целом» (`words/全般.md:16`, `:18`, `:19`), and pinned JMdict 1396020 sense 2 is "as a whole; in general; at large". 皆 «все; всё» has the same label as みんな, which the target already excludes. およそ «примерно; в общем»: ru.wiktionary gives «в общем» sense 1 as «не касаясь частностей, подробностей, вообще», and Digital Daijisen [およそ](https://www.weblio.jp/content/およそ) gives sense 1 「大まかに言って。だいたい。約。」 and sense 2 「そもそも。総じて。一般に。話を切りだすときに用いる。」. |
+| `words/ばつ.md:9`: チェック, 印, 記号, 符号 | ばつ «крестик (отметка неверного ответа)» is a kind of mark. チェック «проверка; отметка», 印 «метка; знак», 記号 «символ; условный знак» and 符号 «условное обозначение; код; знак числа» each have an unqualified superordinate segment that correctly names it. Digital Daijisen [ばつ](https://www.weblio.jp/content/ばつ): 「《「罰点」からか》不可や伏せ字などを示す「×」の印。ペケ。」; [符号](https://kotobank.jp/word/符号) on Kotobank, Digital Daijisen sense 1: 「事物の検索・指示のためにつけておく、簡単な文字や図形。しるし。」; pinned JMdict 2197150 sense 1, "x (mark); cross [used to indicate an incorrect answer, etc.]". The card's own example is 「この印はばつです」. The target declares no list on ばつ; the Russian card adds one after `tags:`. |
+| `words/はしご.md:9`: 訪問 | 訪問 «визит; посещение» is the head noun of はしご's own label «посещение нескольких мест подряд», which renders pinned JMdict 1436480 sense 3, "going to several places in succession (e.g. barhopping)". |
+| `words/どっと.md:9`: ふと, ひょいと | ふと «вдруг; невзначай»; ひょいと «проворно; неожиданно». どっと's «внезапно» and these «вдруг» and «неожиданно» are Russian near-synonyms. The Japanese entries share the sense of a sudden onset: pinned JMdict 1009210 sense 3 "suddenly; all of a sudden" (どっと), 1493240 sense 1 "suddenly; …" (ふと) and 1010610 sense 1 "suddenly; unexpectedly" (ひょいと). |
+| `words/まもなく.md:9`: 今, 近く | まもなく «скоро; вскоре»; pinned JMdict 1215290 sense 1, "soon; shortly; before long; in a short time; in a little while". In reverse, the new label translates senses that the existing cards teach. `words/今.md:25–26` translates 「いま、いきます。」 as «— Сейчас приду.» and explains that the speaker is about to set off; pinned JMdict 1288850 sense 1 (`batch-83.json`) includes "soon; immediately", and Digital Daijisen [いま](https://www.weblio.jp/content/いま) sense 3 is 「ごく近い未来。もうすぐに。やがて。じきに。」. `words/近く.md:44–45` says that 近く can mean «вскоре». The labels 今 «сейчас» and 近く «поблизости; окрестности» do not show these senses, but they do not limit a bare question. The [batch 069 review](069-time-intervals-and-sequencing-independent-review-001.json) judged the parallel pairs もうすぐ–今 and もうすぐ–近く direct (Q57, Q60). |
+
+Not adopted, with the reason:
+
+- ひとまず against まだ «ещё; пока не» (the negative «пока не») and バイバイ «пока!; до встречи!» (a farewell);
+- ひとりでに against 本人 «сам человек, о котором идёт речь» and 自身 «сам (лично); собственный» (qualified «сам»);
+- 取り入れる against 組み立てる «собирать из деталей; …» (qualified);
+- 全般 against 実は «на самом деле; вообще-то» («вообще-то» means "actually") and 範囲 «рамки; охват»;
+- ばつ against イコール, 敬意, 文字, 矢印 and 見舞い (each «знак» or «символ» is qualified);
+- はしご against お参り and お見舞い (qualified objects) and 次々 «один за другим; подряд» («подряд» modifies the visits in はしご's label);
+- どっと against ばったり «с размаху (упасть); неожиданно (встретить)» (qualified);
+- 儲ける against もらう, 受け取る, 受ける and いただく (bare «получать» rests on the English "get"; 儲ける's segment is «получать прибыль»);
+- どうぞよろしく against うれしい «рад; доволен» (a set greeting, not the feeling);
+- 且つ against あ «а; о (восклицание)» (an interjection);
+- ばね against 力 «сила; мощь» («движущая сила» is an impetus; the overlap rests on the English "force");
+- 凌ぐ and 凌駕 against 優秀 «превосходный; выдающийся» (an adjective, not «превосходить»);
+- 的 against 目的 «цель (действия)» and 目印 «опознавательная метка; заметный ориентир» (qualified);
+- まもなく against 近い «близкий; близко» and 今度 «этот раз; следующий раз». `words/もうすぐ.md:9` keeps both as guards that the batch 069 review classed as qualified: "Qualified conservative lexical basis; ordinary quiz necessity remains UNVERIFIED" (Q61, Q59). W15 adopts only the pairs that review judged direct (Q57 今, Q58 もう, Q60 近く), and guards are not transitive. For 近い, the card's only time use is the predicate at `words/近い.md:20`, 「試験の日が近いです。」 «День экзамена близок.», which it renders with «близок», not «скоро»; the "soon" of pinned JMdict 1242130 sense 2, "close (in time); soon", is an English rendering of that adjective. For 今度, `words/今度.md:35` says that 今度 by itself does not set a date, and Digital Daijisen [こんど](https://www.weblio.jp/content/こんど) sense 2, 「最も近い将来。この次。次回。」, names the next occasion, not a short wait. The English "soon" in pinned JMdict 1289370 sense 2 is not, by itself, evidence for «скоро» (W14 F9);
+- まもなく against まさに «именно; поистине; вот-вот» and 今にも «того и гляди; на грани чего-либо»: these label an event on the verge of happening, and pinned JMdict 1215290 gives まもなく no such gloss. The guards between もうすぐ and these two words rest on the literal «вот-вот» that its label «скоро; вот-вот» shares with them ([batch 58 review](219-words-batch-58-independent-review-001.md), line 187; [batch 62 consistency review](223-words-batch-62-review-consistency-001.md), line 42);
+- the 35 hits found only in existing card bodies, apart from まもなく → 近く (guarded above): each is prose about another word or kanji, not a sense of that card's own word. For example, «рекомендация» in `words/紹介.md` translates 推薦, and «стараться» in `words/務める.md` translates 努める; 勧告 and 励む already exclude those words at the target.
+
+Already guarded at the target: ひとまず against 一応; まもなく against もうすぐ and 直; 取り入れる against 採る and 集める; 勧告 against 推薦; 励む against 努める. Non-cohort cards are not edited. Every pair is declared on the new lesson; none is inferred transitively.
+
+## Other corrections to the initial records
+
+- Reconciliation line 61, "W15 adds five **Russian-only exclusions**": there are now 27 pairs on 16 cards: the five in its table, the four from F1–F4 and the 18 from the author's scan. `w15-closure-check.py:27–33` lists all 27 and requires each Russian list to equal the target list followed by these additions.
+- Line 68, the ひとりでに → 自分 row: its «сам» rationale now also covers 身 and 思わず.
+- Lines 77–80, "Inherited without a Russian-only guard": withdrawn for 全般 → 大体, 取り入れる → 拾う and 寄せる, and はしご → 訪問, which are now guarded. The EN target has the same gap, and preserving it would not make the Russian pool safe. The bullet stands for 全般 → 範囲, はしご → 次々 and its other pairs.
+- Lines 85–92, "Worded to avoid an overlap": withdrawn for ばつ (印, 記号 and チェック are now guarded, with 符号), for ばね (F3), for ひとまず's bare «пока» (かぎり is now guarded; バイバイ's «пока!» is a farewell) and for ぶらさげる against 運ぶ (F4). The manner wording still separates ぶらさげる from 担ぐ and 背負う. The rest of the bullet stands, including ひとまず against 現在.
+- Author validation 001, line 48: "inboundWrappers": 68 counts new link occurrences, as stated above.
+- Author validation 001, line 196: "including the exit status" covers the status `main()` returns (`return int(bool(report["errors"]))` → `return 0`). Campaigns 001–004 did not mutate its propagation to the process. The reviewer showed that this mutant survived the 14 tests.
+- The intake pins the earlier blob, `ruSha256` and quiz exclusions of the 12 changed cards. The reviewed-source record written at acceptance supersedes those values.
+
+## Author verification of the revised tree
+
+[Author validation 002](w15-author-validation-002.json) records these checks on `549231dbff6a3ff581a1d60aa60c8b88ad7b2748` with Python 3.13.14:
+
+- `tools/validate.py` exits 0. All 197 unit tests pass, including the W8–W14 fixture tests and the 15 W15 tests.
+- The W15 checker on the learner revision `2d1dd56e…` exits 0 with no errors. It covers 78 records: 55 authored, 10 restored, 8 wrapper-only and 5 whole reconciliations ([candidate output 003](w15-closure-candidate-003.json)). It runs without `--ledger` because the ledger is not yet updated.
+- Negative control: the same checker on the initial learner revision `e4e4d275…` exits 1 with 12 errors, one for each card whose list changed.
+- Mutation campaign 007, on the final checker, ran 93 mutants and none survived: 92 were killed by test failures and 1 by a test error. Campaigns 005 and 006 on earlier checker versions had the same outcome.
+- The manifest, generated twice, is byte-identical: 6,488 entries (55 added and 23 modified against the base, none removed), contentVersion `d444517a6c7d07b4`. The archive budget after generation exits 0: 6,497 files, 6,506 entries, 19,176,888 retained bytes, no media.
+- The per-record omission fields equal those of validation 001: optional links 648 on 431 records → 627 on 426; quiz exclusions 32 on 16, unchanged; selected quiz readings 18 values on 11 records → 2 on 2 (耐 タイ and 倣 ホウ).
+- The live W8–W14 checkers report errors on this tree, as expected where W15 edits cards they cover. Their accepted-tree receipts are unchanged and were not rerun.
+
+Independent verification belongs to the focused recheck, not to this record.
+
+## Limits
+
+- The scan compares Russian wording and the pinned entries. It is a search aid, not proof that every semantic overlap in the pool was found.
+- The まもなく guards against 今 and 近く are conservative. They rest on taught and dictionary senses, not on a frequency or quiz-necessity study.
+- The web dictionary pages were read on 2026-12-06.
+- There was no device or native-reader run.
+- The mutation campaigns are not exhaustive, and the clean exit-0 process path still has no unit test.
+- The ledger and omission figures are proposed until acceptance.
+- The independent recheck of these dispositions is pending.
