@@ -403,6 +403,15 @@ class W15ClosureTests(unittest.TestCase):
 
         self.assertEqual((1, ["status edit register differs from the reviewed bytes"]), run(b'{"edits": []}'))
 
+    def test_script_entry_point_exit_status_matches_main_result(self):
+        source = SCRIPT.read_text(encoding="utf8")
+        footer = compile(source[source.index('if __name__ == "__main__":'):], str(SCRIPT), "exec")
+        for result in (0, 1):
+            with self.subTest(result=result):
+                with self.assertRaises(SystemExit) as raised:
+                    exec(footer, {"__name__": "__main__", "main": lambda: result})
+                self.assertEqual(result, raised.exception.code)
+
 
 if __name__ == "__main__":
     unittest.main()
