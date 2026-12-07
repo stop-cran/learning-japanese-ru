@@ -1,0 +1,271 @@
+{
+ "kind": "author-mechanical-validation-not-semantic-acceptance",
+ "date": "2026-12-07",
+ "base": "0816548a1fdd8c7cda256a8afe8b308f16cd02ce",
+ "source": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "learnerRevision": "b6144b3c19d8cba7d2e151785da55ae975457462",
+ "checkerAndTestsRevision": "b037b974874d0f3f3c86925a2bac2d3168a2d244",
+ "environment": "Windows, Python 3.13.14",
+ "results": {
+  "contentValidation": {
+   "command": "python -X utf8 -B tools/validate.py",
+   "exit": 0,
+   "output": "0 error(s)"
+  },
+  "grammarValidation": {
+   "commands": [
+    "python -X utf8 -B tools/validate_grammar.py",
+    "python -X utf8 -B tools/validate_grammar_vocabulary.py"
+   ],
+   "exit": 0
+  },
+  "unitTests": {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p test_*.py",
+   "exit": 0,
+   "tests": 269,
+   "seconds": 91.9
+  },
+  "historicalFixtureTestsOnThisBranch": {
+   "w8": 4,
+   "w9": 7,
+   "w10": 9,
+   "w11": 6,
+   "w12": 8,
+   "w13": 9,
+   "w14": 12,
+   "w15": 16,
+   "w16": 19,
+   "w17": 17,
+   "w18": 22,
+   "exit": 0
+  },
+  "w19FixtureTests": {
+   "command": "python -X utf8 -B -m unittest tools.test_w19_closure",
+   "exit": 0,
+   "tests": 13,
+   "checkerSha256": "e71fb09efa1fee42116111ce3c462c6b0c5ad5797224960a1234eedcdee72d85",
+   "testsSha256": "b8586408c5ecb66937f8e1b69ad9229ff10f916b6d0a3dcbf84835e8daf64879"
+  },
+  "w19RealClosure": {
+   "command": "python -X utf8 -B docs/translation-batches/w19-closure-check.py --revision b037b974874d0f3f3c86925a2bac2d3168a2d244 --output <file>",
+   "exit": 0,
+   "errors": 0,
+   "decisions": {
+    "author": 4,
+    "whole": 1
+   },
+   "records": 5,
+   "output": "w19-closure-candidate-001.json",
+   "outputSha256": "0a71846c539e466717058caafe43977a3b1c0983d85fe3f46c8adf3b910c7c6b",
+   "rerunOutputByteIdentical": true,
+   "ledgerMode": "Not yet: with --ledger the checker fails as expected before acceptance, because the four new tracking records are absent and the listing record still carries its 6af98cb hashes and evidence."
+  },
+  "generatedManifest": {
+   "command": "python -X utf8 -B tools/build_manifest.py",
+   "entriesBefore": 6742,
+   "entriesAfter": 6746,
+   "added": 4,
+   "modified": 1,
+   "deleted": 0,
+   "bytes": 605446,
+   "sha256": "5adb03198498a77f5a39e5fe36c8491faee8c9106f67a2b37ae6253ad34e9209",
+   "contentVersion": [
+    "601a5deda0dea3d4",
+    "b68a301d0afe9f52"
+   ],
+   "generatedTwiceByteIdentically": true
+  },
+  "archiveBudgetAfterGeneration": {
+   "command": "python -X utf8 -B tools/check_content_budget.py",
+   "exit": 0,
+   "files": 6755,
+   "entries": 6764,
+   "retainedBytes": 20173263,
+   "inflatedBytes": 20191427,
+   "localZipBytes": 9952422,
+   "listeningTaskMediaBytes": 0
+  },
+  "vocabularyCoverage": {
+   "command": "python -X utf8 -B tools/grammar_vocabulary.py check --require-complete",
+   "exit": 1,
+   "problems": "only 'no coverage record' for each of the 63 new exercises (22 + 41); the four existing records stay reviewed",
+   "note": "Expected before the independent vocabulary review is applied. CI (.github/workflows/validate.yml) does not run this check, so it is a manual gate."
+  },
+  "historicalReplay": {
+   "acceptedTrees": {
+    "w8": [
+     "c9042d017c509e9e34b09b75ab365998936f913a",
+     0
+    ],
+    "w9": [
+     "0d2a21d268687a5ecb7dc62acc0657e8adb1a287",
+     0
+    ],
+    "w10": [
+     "d9381479af052f59cfc39da44b4c87484baa3412",
+     0
+    ],
+    "w11": [
+     "8364ea0a24af1194fdae97db2fff7f0d808480eb",
+     0
+    ],
+    "w12": [
+     "1ea9a086ddee149ac23b7a4b034e702bd39d637f",
+     0
+    ],
+    "w13": [
+     "84f30c232864b979f6dd3ed8c51e6ff829963c9b",
+     0
+    ],
+    "w14": [
+     "88b00032bb52a06d598b63d04fef60570de1d2b6",
+     0
+    ],
+    "w15": [
+     "56344ff8bd78a56812118c99906233dbaec83056",
+     0
+    ],
+    "w16": [
+     "4e3af28c5b26a4c335597fda45fb1bd300f8d798",
+     0
+    ],
+    "w17": [
+     "8ce19763d6d6019fa3e8465cdbaa92b496684346",
+     0
+    ],
+    "w18": [
+     "0816548a1fdd8c7cda256a8afe8b308f16cd02ce",
+     0
+    ]
+   },
+   "liveErrorsOnLearnerRevision": {
+    "w8": 8,
+    "w9": 17,
+    "w10": 965,
+    "w11": 1,
+    "w12": 808,
+    "w13": 775,
+    "w14": 632,
+    "w15": 573,
+    "w16": 387,
+    "w17": 310,
+    "w18": 5
+   },
+   "checkerBytesEqualOnBranch": true,
+   "note": "Each [revision, errors] pair exited 0 on its own accepted tree (W12-W18 also with --ledger). W8-W10 were replayed from their own checker bytes and raw kanji, words and strokes blobs (W9: kanji and words); W11-W18 with --revision. Live results exit 1 and are informational: W8-W11 equal the counts W18 recorded; W12-W17 each add exactly five, and W18 reports five, all 'unexpected runtime change' for the five W19 paths (two new articles, two new sets, the reconciled listing article). No historical checker or its signed record was edited."
+  },
+  "progressReport": {
+   "command": "python -X utf8 -B tools/translation_progress.py report --before docs/translation-batches/w1-en-6af98cb-inventory.json --after docs/translation-batches/w1-en-d63eadf-inventory.json --ledger docs/translation-tracking.json --russian-root . --output <file>",
+   "exit": 0,
+   "runs": 2,
+   "byteIdentical": true,
+   "russianContentVersion": "b68a301d0afe9f52",
+   "statuses": {
+    "draft-reviewed-runtime-blocked": 2,
+    "pending": 4303,
+    "reviewed-current": 5873,
+    "ru-changed": 1,
+    "source-changed": 868,
+    "unreviewed-ru": 4
+   },
+   "note": "Pre-acceptance: the four new files are unreviewed-ru and the listing article is ru-changed until the ledger records are accepted. docs/translation-progress.json is not changed at this stage."
+  }
+ },
+ "negativeControls": {
+  "method": "The unmodified checker passes the 13 fixture tests, both in the repository and in each campaign's temporary tree. Each mutant changed one site in a temporary copy of the checker, placed beside a temporary copy of the tests in a temporary tree, and the 13 tests were run there; no repository file was mutated. The first campaign left five survivors, each now killed by its own test case. The second campaign left none. Because the input hashes of the first two campaigns were not recorded, a third run on the committed checker and test bytes recorded here (b037b97) again killed all 65 mutants; the site list below is from that run.",
+  "checkerSha256": "e71fb09efa1fee42116111ce3c462c6b0c5ad5797224960a1234eedcdee72d85",
+  "testSha256": "b8586408c5ecb66937f8e1b69ad9229ff10f916b6d0a3dcbf84835e8daf64879",
+  "firstCampaign": {
+   "mutants": 65,
+   "survived": [
+    "support-prefix",
+    "keys-order",
+    "learner-key",
+    "adaptation-exact",
+    "covered-range"
+   ]
+  },
+  "secondCampaign": {
+   "mutants": 65,
+   "survived": [],
+   "siteErrors": []
+  },
+  "committedBytesRun": {
+   "mutants": 65,
+   "survived": [],
+   "siteErrors": []
+  },
+  "mutants": 65,
+  "survived": 0,
+  "sites": [
+   "scope-outside",
+   "support-prefix",
+   "missing-file",
+   "missing-target",
+   "lf-only",
+   "new-status",
+   "keys-order",
+   "list-length",
+   "learner-latin",
+   "learner-cyrillic",
+   "learner-key",
+   "set-japanese",
+   "adaptation-exact",
+   "adaptation-used",
+   "non-learner-type",
+   "non-learner",
+   "drop-target",
+   "drop-unavailable",
+   "drop-group-present",
+   "drop-apply",
+   "kept-available",
+   "exercise-count",
+   "register-path",
+   "replay-compare",
+   "replay-insert-form",
+   "replay-anchor",
+   "replay-order",
+   "replay-unknown-op",
+   "additions-equal",
+   "additions-replace-marker",
+   "additions-covered",
+   "covered-range",
+   "link-broken",
+   "link-anchor",
+   "link-label",
+   "link-not-in-target",
+   "link-omitted-available",
+   "link-relative",
+   "link-skip-mailto",
+   "link-skip-url",
+   "japanese-link-labels",
+   "article-japanese",
+   "article-structure",
+   "article-structure-marks",
+   "ledger-missing",
+   "ledger-commit",
+   "ledger-source-raw",
+   "ledger-source-lf",
+   "ledger-ru-raw-keys",
+   "ledger-ru-raw",
+   "ledger-ru-lf",
+   "ledger-accepted",
+   "ledger-complete",
+   "ledger-evidence",
+   "ledger-adaptation",
+   "ledger-omitted",
+   "ledger-base-status",
+   "ledger-prefix",
+   "ledger-outside",
+   "snapshot-register-pin",
+   "snapshot-changed",
+   "tree-prefix",
+   "tree-offset",
+   "main-exit",
+   "main-verified"
+  ],
+  "unmodifiedPasses": true,
+  "exhaustive": false
+ },
+ "limits": "These local checks describe the author's initial candidate. They do not establish semantic correctness or Russian naturalness, accept reviewed source, change the ledger or the vocabulary inventory, report GitHub CI or public archive bytes, or show device behavior. Paths outside the repository are written as [local temporary path]."
+}
