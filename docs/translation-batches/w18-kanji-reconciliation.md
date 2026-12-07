@@ -339,6 +339,11 @@ mode requires; their source hashes are unchanged, because those English blobs ar
 generated progress report moves reviewed-current from 5,753 to 5,873 and pending from 4,427 to 4,307; source-changed
 stays at 869 and draft-reviewed-runtime-blocked at 2. [Validation 003](w18-author-validation-003.json) records the audit.
 
+**Correction, 2026-12-07.** In validation 003, `manifest.entries` is 6,742. That is the total `tools/build_manifest.py`
+prints: 6,737 entries in the `files` map, 3 images and 2 scene catalogs. The record's note instead says that `entries`
+counts the `files` map and that the total is 6,747. Both statements are wrong. The signed record stays unchanged. Its
+manifest hash, its content version `601a5deda0dea3d4` and its byte-identical regeneration are unaffected.
+
 ## Byte proof and its limits
 
 The 13 ruled edits are recorded in the [status register](w18-status-edits.json) (raw SHA-256
