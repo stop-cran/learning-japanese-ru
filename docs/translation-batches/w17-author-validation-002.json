@@ -1,0 +1,309 @@
+{
+ "kind": "corrected-learner-mechanical-validation",
+ "date": "2026-12-07",
+ "supersedesForCurrentLearnerBytes": "w17-author-validation-001.json",
+ "publishedBaseline": "c53399a1f20d292737f01e397f47ac5fce537ac4",
+ "englishTarget": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "learnerRevision": "f7aa756804d02a7053b5fd8bfb4e3e43444f850c",
+ "learnerChangesSinceValidation001": {
+  "fromRevision": "bd72827b8c7fb4ac7f2a8cd4c21650d1bcfe3d03",
+  "commits": [
+   {
+    "commit": "0966d09c5d064f5a9d5a94e0627f518e0591efba",
+    "cards": [
+     {
+      "path": "words/めまい.md",
+      "lines": [
+       16,
+       25
+      ],
+      "basis": "review 001 F1 and O1"
+     },
+     {
+      "path": "words/列島.md",
+      "lines": [
+       18
+      ],
+      "basis": "review 001 F2"
+     },
+     {
+      "path": "words/テーマ.md",
+      "lines": [
+       27
+      ],
+      "basis": "review 001 F3"
+     },
+     {
+      "path": "words/よこす.md",
+      "lines": [
+       16
+      ],
+      "basis": "review 001 O2"
+     },
+     {
+      "path": "words/シャッター.md",
+      "lines": [
+       16
+      ],
+      "basis": "review 001 O3"
+     },
+     {
+      "path": "words/代名詞.md",
+      "lines": [
+       21
+      ],
+      "basis": "review 001 O5"
+     },
+     {
+      "path": "words/ダブル.md",
+      "lines": [
+       4,
+       12
+      ],
+      "basis": "review 001 O4, first wording"
+     }
+    ]
+   },
+   {
+    "commit": "f7aa756804d02a7053b5fd8bfb4e3e43444f850c",
+    "cards": [
+     {
+      "path": "words/ダブル.md",
+      "lines": [
+       4,
+       12
+      ],
+      "change": "title and heading become «двойной; двуспальная кровать или номер с ней»",
+      "basis": "recheck 002 optional point on O4"
+     }
+    ]
+   }
+  ],
+  "statusRegister": "w17-status-edits.json is unchanged (1 edit); the checker pins its SHA-256.",
+  "check": "git diff bd72827b..f7aa7568 over kanji, words, counters, articles, grammar, strokes, curriculum, scenes and images changes exactly these 7 files (9 insertions, 9 deletions); from f7aa7568 to the acceptance revision no learner file and no manifest.json changes."
+ },
+ "generatedManifestRevision": "f7aa756804d02a7053b5fd8bfb4e3e43444f850c",
+ "acceptanceRevision": "8ce19763d6d6019fa3e8465cdbaa92b496684346",
+ "environment": "Windows, Python 3.13.14",
+ "manifest": {
+  "sha256": "4937b6890100bcfa949e9b8e287fd1f77ac75d8d0826de9b5cb1f2110604c5b9",
+  "bytes": 594442,
+  "entries": 6617,
+  "contentVersion": "05f8b67ed543dd8b",
+  "generatedTwiceByteIdentically": true,
+  "note": "Regenerated twice on the acceptance revision; both outputs equal the manifest committed at f7aa7568 (blob d7e2c85d), and git status reported manifest.json unchanged. entries counts the files map; build_manifest also reports 3 images and 2 scenes (6,622 in total)."
+ },
+ "contentValidator": {
+  "command": "python -X utf8 -B tools/validate.py",
+  "exit": 0,
+  "output": "0 error(s)"
+ },
+ "unitTests": {
+  "command": "python -X utf8 -B -m unittest discover -s tools -p test_*.py",
+  "exit": 0,
+  "tests": 234,
+  "seconds": 74.905
+ },
+ "closureSuites": {
+  "command": "python -X utf8 -B -m unittest discover -s tools -p test_w*_closure.py",
+  "exit": 0,
+  "tests": 107,
+  "seconds": 36.739,
+  "perWave": {
+   "w8": 4,
+   "w9": 7,
+   "w10": 9,
+   "w11": 6,
+   "w12": 8,
+   "w13": 9,
+   "w14": 12,
+   "w15": 16,
+   "w16": 19,
+   "w17": 17
+  }
+ },
+ "w17Closure": {
+  "checkerSha256": "fef7f4d6cca4e31e080ec6ab8a4d90527ff90e8529b270afe84de10c0244ecfc",
+  "testsSha256": "6463507ba37ca1e3d18a74d3b19894e2ed2a1f57ba7c1b233264c593dbab8b7a",
+  "fixtureTests": 17,
+  "statusRegister": {
+   "path": "docs/translation-batches/w17-status-edits.json",
+   "edits": 1,
+   "sha256": "a0559da13d527b61a70136aeec39387f5b400b56119b2991a3f6ad16d50ab1f0"
+  },
+  "russianOnlyGuards": {
+   "cards": 9,
+   "values": 28,
+   "pairs": "めでたい→有利, 幸運; 保つ→支える, 賛成, 援助; ウーマン→女の人, おばあさん, お姉さん, 奥さん, 女の子, 娘, 子; スクール→学校, 小学校, 中学校, 中学, 高校, 高等学校, 校舎, 門; シーズン→梅雨; 派→流れ, 学校, スクール; 結う→繋げる; 結わえる→繋げる, 包帯; カロリー→活気"
+  },
+  "mutants": {
+   "rerun": false,
+   "carriedFrom": "w17-author-validation-001.json negativeControls",
+   "checkerSha256": "fef7f4d6cca4e31e080ec6ab8a4d90527ff90e8529b270afe84de10c0244ecfc",
+   "fixtureTests": 17,
+   "mutants": 91,
+   "survived": 0,
+   "withTestErrors": 9,
+   "killedByFailuresOnly": 82,
+   "exhaustive": false,
+   "reason": "The checker and tools/test_w17_closure.py are byte-identical from 50de4af3 (where validation 001 ran the campaign) to the acceptance revision, so the campaign applies unchanged."
+  },
+  "learnerRevisionWithoutLedger": {
+   "command": "python -X utf8 -B docs/translation-batches/w17-closure-check.py --revision f7aa756804d02a7053b5fd8bfb4e3e43444f850c",
+   "exit": 0,
+   "errors": [],
+   "verifiedLedger": false,
+   "decisions": {
+    "author": 60,
+    "wrap": 16,
+    "restore": 3
+   },
+   "output": "w17-closure-candidate-003.json",
+   "outputSha256": "614756bc27689819a293e2f553c7bfc569448a43446cd0f2b2a735ae8d49b7e2",
+   "note": "The committed candidate-003 is this run's output; recheck 003 reproduced it byte for byte."
+  },
+  "acceptanceRevisionWithLedger": {
+   "command": "python -X utf8 -B docs/translation-batches/w17-closure-check.py --revision 8ce19763d6d6019fa3e8465cdbaa92b496684346 --ledger",
+   "exit": 0,
+   "errors": [],
+   "verifiedLedger": true,
+   "decisions": {
+    "author": 60,
+    "wrap": 16,
+    "restore": 3
+   },
+   "output": "w17-closure-final.json",
+   "outputSha256": "fa22c3ba98c8fce7c8d5389d8f433f45413c9ce05403b0192508b1f2467e5a46",
+   "note": "A second run gave identical bytes. Apart from revision and verifiedLedger, its content equals candidate-003."
+  },
+  "learnerRevisionWithLedgerNegativeControl": {
+   "revision": "f7aa756804d02a7053b5fd8bfb4e3e43444f850c",
+   "command": "python -X utf8 -B docs/translation-batches/w17-closure-check.py --revision f7aa756804d02a7053b5fd8bfb4e3e43444f850c --ledger",
+   "exit": 1,
+   "errors": 158,
+   "breakdown": {
+    "missing ledger record": 60,
+    "ledger ruRawSha256 differs": 19,
+    "ledger ruSha256 differs": 19,
+    "ledger record lacks W17 evidence": 19,
+    "ledger record lacks a W17 adaptation note": 19,
+    "omittedOptionalLinks differs from expected": 15,
+    "ledger sourceCommit differs": 4,
+    "omittedQuizReadings differs from expected": 3
+   },
+   "note": "At f7aa7568 the learner bytes equal those of the acceptance revision and the committed ledger is still the one published at c53399a1, so --ledger must fail."
+  },
+  "russianProseNegativeControl": "Mechanical only for confinement: the fixture tests show that unregistered prose edits on existing cards fail as unlisted changes, so existing-card prose may change only by wrappers, restored metadata and the 1 edit registered in w17-status-edits.json, whose SHA-256 the checker pins. The checker does not judge the meaning of that wording or of the new lessons' Russian; those rest on review 001 and rechecks 002, 003 and 004."
+ },
+ "historicalReplay": {
+  "acceptedTrees": {
+   "w8": [
+    "c9042d017c509e9e34b09b75ab365998936f913a",
+    0
+   ],
+   "w9": [
+    "0d2a21d268687a5ecb7dc62acc0657e8adb1a287",
+    0
+   ],
+   "w10": [
+    "d9381479af052f59cfc39da44b4c87484baa3412",
+    0
+   ],
+   "w11": [
+    "8364ea0a24af1194fdae97db2fff7f0d808480eb",
+    0
+   ],
+   "w12": [
+    "1ea9a086ddee149ac23b7a4b034e702bd39d637f",
+    0
+   ],
+   "w13": [
+    "84f30c232864b979f6dd3ed8c51e6ff829963c9b",
+    0
+   ],
+   "w14": [
+    "88b00032bb52a06d598b63d04fef60570de1d2b6",
+    0
+   ],
+   "w15": [
+    "56344ff8bd78a56812118c99906233dbaec83056",
+    0
+   ],
+   "w16": [
+    "4e3af28c5b26a4c335597fda45fb1bd300f8d798",
+    0
+   ]
+  },
+  "rerun": false,
+  "acceptedTreesSource": "Carried from w17-author-validation-001.json; not rerun, because the accepted trees and their checkers are immutable Git objects. git cat-file confirms all nine trees exist as commit objects.",
+  "checkerBytesUnchangedAtAcceptance": true,
+  "liveErrorsOnRevision": {
+   "revision": "bd72827b8c7fb4ac7f2a8cd4c21650d1bcfe3d03",
+   "w8": 4,
+   "w9": 16,
+   "w10": 700,
+   "w11": 1,
+   "w12": 530,
+   "w13": 490,
+   "w14": 339,
+   "w15": 282,
+   "w16": 68
+  },
+  "note": "The W8-W16 checker and test files are byte-identical at c53399a1 and the acceptance revision, and their fixture suites passed on the acceptance revision (closureSuites). The live counts on bd72827b are informational and were not re-measured: those checkers are receipts bound to their own trees, and this wave edits cards they cover."
+ },
+ "postManifestArchiveBudget": {
+  "command": "python -X utf8 -B tools/check_content_budget.py",
+  "exit": 0,
+  "files": 6631,
+  "entries": 6640,
+  "retainedBytes": 19601090,
+  "inflatedBytes": 19619254,
+  "localZipBytes": 9753141,
+  "listeningTaskMediaBytes": 0
+ },
+ "afterIndependentRecheck": {
+  "contentVersion": [
+   "3941c195d01f1e1a",
+   "05f8b67ed543dd8b"
+  ],
+  "progress": {
+   "reviewed-current": [
+    5693,
+    5753
+   ],
+   "source-changed": [
+    869,
+    869
+   ],
+   "pending": [
+    4487,
+    4427
+   ],
+   "draft-reviewed-runtime-blocked": [
+    2,
+    2
+   ]
+  },
+  "progressGeneratedTwiceSha256": "24fcff559efa4084a1875984e6efa5e00cf254fc2c6fb37d0f75dd073cee91c5",
+  "trackingSha256": "7c43794cfbfdd04a1e0b116f1cd5655220932518c6dbb6e450407475a3dcd4ee",
+  "reviewedSourceSha256": "39a2968b420cbcda1a37717d1d9f11a0b984ddb7fc66b813597f9b884271bcec",
+  "audit": "From the published baseline c53399a1 to the acceptance revision 8ce19763, tracking grows from 6,562 to 6,622 records (60 added: word lessons; none removed). 19 existing records change (15 kanji, 4 words): hashes, adaptation notes and review evidence on all 19; sourceCommit 6af98cb7 to d63eadfa on 4 (kanji 乱 and 副, words 出入口 and 増大, whose English blobs are identical at both commits, so their source hashes do not change); omittedOptionalLinks on 15; omittedQuizReadings on 3. omittedOptionalLinks go from 623 values on 428 records to 603 on 423 (20 removed, none added). omittedQuizExclusions stay at 19 pairs on 12 records. omittedQuizReadings go from 5 values on 4 records to 1 on 1 (倣 quizOnyomi ホウ). checkpoint and checkpointAuthority stay null.",
+  "evidencePaths": "Each of the 79 W17 records cites the same 11 W17 evidence files (intake, reconciliation, status register, closure-final, review 001, resolution 001, recheck 002, resolution 002, recheck 003, recheck 004, reviewed source); with w17-closure-final.json committed, every one exists. No path is doubled. The 71 other ledger evidence names that are not files predate W17 and are carried unchanged."
+ },
+ "addedLinks": {
+  "inboundCards": 19,
+  "wrappers": 40,
+  "destinations": 18,
+  "exampleFragments": 124,
+  "restoredQuizReadings": {
+   "records": 3,
+   "values": 4
+  }
+ },
+ "disclosures": [
+  "sourceCommit moved to the target on 4 wrap records (乱, 副, 出入口, 増大), as the checker's --ledger mode requires; the reconciliation records why.",
+  "translation_progress refuses to overwrite its output, so docs/translation-progress.json was deleted and regenerated; two runs gave identical bytes.",
+  "Recheck 003 found that the recheck-002 record called a condensed rendering verbatim (R3); 88f9ebb8 replaced it with the received text, and 8b299384 later fenced both embedded reports without changing a byte inside the fences."
+ ],
+ "limits": "These checks measure the learner bytes at f7aa7568, the manifest generated at f7aa7568 and the ledger accepted at 8ce19763. They are not a semantic verdict, and they do not cover GitHub CI, a public archive or device behavior. The progress statuses are the generator's output for this ledger and tree, not a claim that a source unit is fully translated. The mutation campaign is not exhaustive and was not rerun, because the checker and its tests did not change. Review coverage: review 001 read all 60 new lessons in full against the English target (pinned JMdict evidence only, no live dictionary fetch) and the existing-card diffs, with a scripted unwrap for the 16 link-only cards, whose unchanged bodies were not re-reviewed. Recheck 002 covered only the 8aed8823..8afefeb1 delta, recheck 003 only the 8afefeb1..0ef014d2 delta, and recheck 004 only the records-only 0ef014d2..88f9ebb8 delta; the later fencing (8b299384) was checked by script, not by the reviewer. Title overlap: a mechanical scan of all titles under the rule recorded in the reconciliation plus judgment-based neighbour review of the 60 new titles; not an exhaustive semantic exclusion audit. The reviewer's B/R split (B 25/131, R 20/53) differs from the record's (B 26/133, R 18/52) with the same 229 rows. No native-speaker or learning-effectiveness claim. No release, device, media or checkpoint authority."
+}

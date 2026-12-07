@@ -280,7 +280,11 @@ Four links were already linked at both 6af98cb and the target but missing from t
 乱暴, 副 → 副詞, 出入口 → 出入り and 増大 → 増減. W17 closes them, as W12 and W15 closed theirs; the counts above
 compare the ledger fields, so they do not count these four.
 
-Acceptance and progress require separate evidence.
+Acceptance and progress require separate evidence. The acceptance revision
+`8ce19763d6d6019fa3e8465cdbaa92b496684346` records these counts. It also adds a W17 adaptation note to all 19 updated
+records, and on 乱, 副, 出入口 and 増大 it moves `sourceCommit` from `6af98cb7` to the target `d63eadfa`, as the
+checker's `--ledger` mode requires; their source hashes are unchanged, because those four English blobs are identical
+at both commits. [Validation 002](w17-author-validation-002.json) records the audit.
 
 ## Byte proof and its limits
 
