@@ -23,4 +23,6 @@ the [checker](w18-closure-check.py), the tests, [candidate output 002](w18-closu
 
 These records change no learner byte, so the checker result at `b7a05e3f` (exit 0, no errors) and candidate output 002
 still apply. On the records commit, `tools/build_manifest.py` leaves `manifest.json` byte-unchanged (content version
-`601a5deda0dea3d4`) and `tools/validate.py` reports 0 errors.
+`601a5deda0dea3d4`) and `tools/validate.py` reports 0 errors. The records-only
+[recheck 003](w18-kanji-independent-recheck-003.md) verified both corrections and the code spans and found no open
+finding.

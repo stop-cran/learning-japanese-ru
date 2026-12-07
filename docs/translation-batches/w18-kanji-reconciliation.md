@@ -8,7 +8,8 @@ strokes, wrappers, restorations and ruled edits), `1badd7b82bfa3814c726aed5bad81
 exclusion pairs on six lessons) and `b7a05e3f0ca4ebeb65a6bf561c577e4aff493507` (fixes for
 [independent review 001](w18-kanji-independent-review-001.md) on 16 new lessons; see the
 [resolution](w18-kanji-review-resolution-001.md); [recheck 002](w18-kanji-independent-recheck-002.md) found the
-learner fixes clean and two record defects, fixed as [resolution 002](w18-kanji-review-resolution-002.md) says). All 60 planned kanji were retained. As in W14, the
+learner fixes clean and two record defects, fixed as [resolution 002](w18-kanji-review-resolution-002.md) says;
+the records-only [recheck 003](w18-kanji-independent-recheck-003.md) found no open finding). All 60 planned kanji were retained. As in W14, the
 [candidate inventory](w18-closure-candidate-002.json) is the per-file intake at `b7a05e3f`; it supersedes
 [candidate 001](w18-closure-candidate-001.json) at `1badd7b8`, from which only the 16 fixed lessons differ. It
 identifies the 306 learner files (305 changed and the one unchanged deferred card) by path, decision and raw SHA-256,
