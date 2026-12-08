@@ -1,0 +1,258 @@
+{
+  "kind": "acceptance-mechanical-validation",
+  "date": "2026-12-08",
+  "follows": "w19-author-validation-001.json",
+  "followsNote": "Validation 001 measured the author's initial candidate (learner bytes of b6144b3c, checker and tests of df37a679, recorded at 3a3f4390) and stays unchanged as history. The learner bytes changed at 32525ae3 (review 001 point O1: one translation and one article sentence), so this record measures the accepted learner bytes, the generated manifest and the accepted ledger. Where the two records conflict, this one applies.",
+  "publishedBaseline": "0816548a1fdd8c7cda256a8afe8b308f16cd02ce",
+  "englishTarget": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "learnerRevision": "32525ae35cc76ce2c088f27b9aa63640ed10fa96",
+  "learnerChangesSinceRecheck002": "none: git diff 32525ae3..1bf9f9fe over kanji, words, counters, articles, grammar, strokes, curriculum, scenes, images, listening, listening-tasks, audio, task-audio and task-images is empty.",
+  "generatedManifestRevision": "1bf9f9fe66a887528f7d8c135581624527e5f535",
+  "acceptanceRevision": "1bf9f9fe66a887528f7d8c135581624527e5f535",
+  "environment": "Windows, Python 3.13.14",
+  "manifest": {
+    "command": "python -X utf8 -B tools/build_manifest.py",
+    "sha256": "0b0338ef7e5e891288cfc3a5a71618e8f39f6ea947e5f3b6437e03616556f53a",
+    "bytes": 605446,
+    "filesMapEntries": 6741,
+    "images": 3,
+    "scenes": 2,
+    "buildManifestTotal": 6746,
+    "contentVersion": "e5fec873dfecc6ed",
+    "generatedTwiceByteIdentically": true,
+    "note": "Regenerated twice on the acceptance revision; both outputs equal the manifest committed at 1bf9f9fe (blob 517e43e7), and git status stayed clean. The manifest committed with 32525ae3 (blob 30e98203, content version b68a301d0afe9f52) was stale: it predates the O1 edit, and only the entries for articles/japanese-adjective-foundations.md and grammar/n5-adjective-foundations.json differ. build_manifest reports 6,746 files: the 6,741-entry files map plus 3 images and 2 scenes. Observation on a signed record, left unchanged: w18-author-validation-003.json gives entries 6,742 and says it counts the files map, but the files map has 6,737 entries at 411a3f48 and at 0816548a; 6,742 equals that files map plus 3 images and 2 scenes (build_manifest was not rerun on those revisions). The baseline-to-acceptance files-map delta is 6,737 to 6,741."
+  },
+  "contentValidator": {
+    "command": "python -X utf8 -B tools/validate.py",
+    "exit": 0,
+    "output": "0 error(s)"
+  },
+  "grammarValidators": {
+    "commands": [
+      "python -X utf8 -B tools/validate_grammar.py",
+      "python -X utf8 -B tools/validate_grammar_vocabulary.py"
+    ],
+    "exit": [
+      0,
+      0
+    ]
+  },
+  "vocabularyCoverage": {
+    "command": "python -X utf8 -B tools/grammar_vocabulary.py check --require-complete",
+    "exit": 0,
+    "output": "Vocabulary coverage: 67/67 reviewed prompts; stage=pilot"
+  },
+  "unitTests": {
+    "command": "python -X utf8 -B -m unittest discover -s tools -p test_*.py",
+    "exit": 0,
+    "tests": 270,
+    "seconds": 93.575
+  },
+  "closureSuites": {
+    "command": "python -X utf8 -B -m unittest discover -s tools -p test_w*_closure.py",
+    "exit": 0,
+    "tests": 143,
+    "seconds": 39.421,
+    "perWave": {
+      "w8": 4,
+      "w9": 7,
+      "w10": 9,
+      "w11": 6,
+      "w12": 8,
+      "w13": 9,
+      "w14": 12,
+      "w15": 16,
+      "w16": 19,
+      "w17": 17,
+      "w18": 22,
+      "w19": 14
+    }
+  },
+  "w19Closure": {
+    "checkerSha256": "0c4f906c93a14e80da7a9d3312e076cf5c34700312167c7aa96edfb23c0f15ae",
+    "testsSha256": "0f40431eb618457713a4fdde01f8b12a7dc360731bce619ab442bd87e3c6b3f4",
+    "fixtureTests": 14,
+    "mutants": {
+      "rerun": false,
+      "carriedFrom": "w19-author-validation-001.json negativeControls",
+      "mutants": 66,
+      "survived": 0,
+      "exhaustive": false,
+      "reason": "git diff df37a679..1bf9f9fe over docs/translation-batches/w19-closure-check.py and tools/test_w19_closure.py is empty, and both hashes equal the fixedBytesRun hashes in validation 001."
+    },
+    "learnerRevisionWithoutLedger": {
+      "command": "python -X utf8 -B docs/translation-batches/w19-closure-check.py --revision 32525ae35cc76ce2c088f27b9aa63640ed10fa96 --output <file>",
+      "exit": 0,
+      "errors": [],
+      "verifiedLedger": false,
+      "decisions": {
+        "author": 4,
+        "whole": 1
+      },
+      "outputSha256": "54d67ecd4a8768a2dc99d8cc0435ea19240beaa4e43559b81dcdaf4b75a2420b",
+      "note": "Not committed. It equals the output the author generated for 32525ae3 before the recheck, and differs from candidate output 001 only in revision and in the ruRaw of the two O1 files."
+    },
+    "acceptanceRevisionWithLedger": {
+      "command": "python -X utf8 -B docs/translation-batches/w19-closure-check.py --revision 1bf9f9fe66a887528f7d8c135581624527e5f535 --ledger --output <file>",
+      "exit": 0,
+      "errors": [],
+      "verifiedLedger": true,
+      "records": 5,
+      "decisions": {
+        "author": 4,
+        "whole": 1
+      },
+      "output": "w19-closure-final.json",
+      "outputSha256": "9fa73f6bf284d9d04f1cd87b6601e9fb607c08be9ffec194ea46cffa7d619417",
+      "note": "A second run gave identical bytes. Apart from revision and verifiedLedger, its content equals the uncommitted learner-revision output above; w19-closure-final.json is a byte copy."
+    },
+    "learnerRevisionWithLedgerNegativeControl": {
+      "revision": "32525ae35cc76ce2c088f27b9aa63640ed10fa96",
+      "command": "python -X utf8 -B docs/translation-batches/w19-closure-check.py --revision 32525ae35cc76ce2c088f27b9aa63640ed10fa96 --ledger",
+      "exit": 1,
+      "errors": 13,
+      "verifiedLedger": false,
+      "breakdown": {
+        "ledger record missing": 4,
+        "ledger source commit differs": 1,
+        "ledger raw source hash differs": 1,
+        "ledger LF source hash differs": 1,
+        "ledger ruRawSha256 differs": 1,
+        "ledger ruGitRawSha256 differs": 1,
+        "ledger LF Russian hash differs": 1,
+        "W19 evidence missing": 1,
+        "W19 adaptation missing": 1,
+        "omittedOptionalLinks differ from the audited omissions": 1
+      },
+      "note": "At 32525ae3 the learner bytes equal those of the acceptance revision and the committed ledger is still the one published at 0816548a, so --ledger must fail: 4 new files without a record and 9 mismatches on the listing article; 4 + 9 = 13."
+    },
+    "scope": "The checker is mechanical: it proves the projection of the target, the support offsets, the dropped and kept next entries, the listing-article reconciliation edits and the ledger fields. Semantic correctness rests on independent review 001 and recheck 002."
+  },
+  "historicalReplay": {
+    "rerun": true,
+    "revision": "1bf9f9fe66a887528f7d8c135581624527e5f535",
+    "acceptedTrees": {
+      "w8": [
+        "c9042d017c509e9e34b09b75ab365998936f913a",
+        0
+      ],
+      "w9": [
+        "0d2a21d268687a5ecb7dc62acc0657e8adb1a287",
+        0
+      ],
+      "w10": [
+        "d9381479af052f59cfc39da44b4c87484baa3412",
+        0
+      ],
+      "w11": [
+        "8364ea0a24af1194fdae97db2fff7f0d808480eb",
+        0
+      ],
+      "w12": [
+        "1ea9a086ddee149ac23b7a4b034e702bd39d637f",
+        0
+      ],
+      "w13": [
+        "84f30c232864b979f6dd3ed8c51e6ff829963c9b",
+        0
+      ],
+      "w14": [
+        "88b00032bb52a06d598b63d04fef60570de1d2b6",
+        0
+      ],
+      "w15": [
+        "56344ff8bd78a56812118c99906233dbaec83056",
+        0
+      ],
+      "w16": [
+        "4e3af28c5b26a4c335597fda45fb1bd300f8d798",
+        0
+      ],
+      "w17": [
+        "8ce19763d6d6019fa3e8465cdbaa92b496684346",
+        0
+      ],
+      "w18": [
+        "0816548a1fdd8c7cda256a8afe8b308f16cd02ce",
+        0
+      ]
+    },
+    "ledgerMode": [
+      "w12",
+      "w13",
+      "w14",
+      "w15",
+      "w16",
+      "w17",
+      "w18"
+    ],
+    "liveErrorsOnAcceptanceRevision": {
+      "w8": 8,
+      "w9": 17,
+      "w10": 965,
+      "w11": 1,
+      "w12": 808,
+      "w13": 775,
+      "w14": 632,
+      "w15": 573,
+      "w16": 387,
+      "w17": 310,
+      "w18": 5
+    },
+    "checkerBytesEqualOnBranch": true,
+    "note": "Each [revision, exit] pair is a replay of that wave's own checker on its own accepted tree (W12-W18 also with --ledger). Live results on 1bf9f9fe exit 1 and are informational; they equal the counts in validation 001, and the five W18 errors are 'unexpected runtime change' for the five W19 paths. No historical checker or signed record was edited."
+  },
+  "postManifestArchiveBudget": {
+    "command": "python -X utf8 -B tools/check_content_budget.py",
+    "exit": 0,
+    "files": 6755,
+    "entries": 6764,
+    "retainedBytes": 20173255,
+    "inflatedBytes": 20191419,
+    "localZipBytes": 9952423,
+    "listeningTaskMediaBytes": 0,
+    "baselineAt0816548a": {
+      "files": 6751,
+      "entries": 6760,
+      "retainedBytes": 19969266
+    }
+  },
+  "afterIndependentRecheck": {
+    "contentVersion": [
+      "601a5deda0dea3d4",
+      "e5fec873dfecc6ed"
+    ],
+    "progress": {
+      "reviewed-current": [
+        5873,
+        5878
+      ],
+      "source-changed": [
+        869,
+        868
+      ],
+      "pending": [
+        4307,
+        4303
+      ],
+      "draft-reviewed-runtime-blocked": [
+        2,
+        2
+      ]
+    },
+    "progressCommand": "python -X utf8 -B tools/translation_progress.py report --before docs/translation-batches/w1-en-6af98cb-inventory.json --after docs/translation-batches/w1-en-d63eadf-inventory.json --ledger docs/translation-tracking.json --russian-root . --output <file>",
+    "progressGeneratedTwiceSha256": "af58c36ee048132058f4ab58a14ed3c53e18b741a58ff04c91eec2d53c4f3850",
+    "trackingSha256": "71db76e64c06276c277abe8801d65d87336324b078a60446042ad2880696f239",
+    "reviewedSourceSha256": "16d79fe74a38e5ec73ca4ea6de4ed703b8b2be5ac5bf8b4140b5745a5df4ede3",
+    "vocabularyReviewSha256": "37b3c902662f2dead8e38e28ce1dc92160c85448e302863c2f916ce32230935c",
+    "audit": "From the published baseline 0816548a to the acceptance revision 1bf9f9fe, tracking grows from 6,742 to 6,746 records (4 added: the two foundation articles and their two exercise sets; none removed). One existing record changes, articles/japanese-listing-and-examples.md: sourceCommit 6af98cb7 to d63eadfa, raw and normalized source hashes, raw and normalized Russian hashes, ruGitRawSha256 from null, two W19 adaptation notes, seven W19 evidence paths and omittedOptionalLinks from null to 6 values. omittedOptionalLinks go from 570 values on 403 records to 588 on 406 (adjective article 3, verb article 9, listing article 6; the exercise sets have none). omittedQuizExclusions stay at 19 and omittedQuizReadings at 1. All 5 W19 records are accepted and complete. checkpoint and checkpointAuthority stay null.",
+    "evidencePaths": "Each of the 5 W19 records cites the same 6 W19 evidence files (scope, closure-final, review 001, resolution 001, recheck 002, reviewed source); the listing article also cites the listing edit register, and the two exercise sets cite docs/grammar-vocabulary-review.json. With w19-closure-final.json committed, every cited path exists. No path is doubled within a record."
+  },
+  "disclosures": [
+    "translation_progress refuses to overwrite its output, so it was run twice into a temporary directory outside the repository and the identical output was copied to docs/translation-progress.json.",
+    "The ledger update cites w19-closure-final.json, which can only be generated after the ledger is accepted, so the update ran with its evidence-existence check skipped; the file is committed with this record, and every cited path now exists.",
+    "The acceptance commit 1bf9f9fe and the commit adding this record were not reviewed by the independent reviewer; they change no learner byte, checker or test.",
+    "The manifest committed with 32525ae3, the snapshot of recheck 002, was stale; the acceptance commit regenerated it."
+  ],
+  "limits": "These checks measure the learner bytes at 32525ae3 and the manifest and ledger accepted at 1bf9f9fe. They are not a semantic verdict, and they do not cover GitHub CI, a public archive, the reader or device behavior. The progress statuses are the generator's output for this ledger and tree, not a claim that a source unit is fully translated. The mutation campaign is not exhaustive and was not rerun, because the checker and its tests did not change. Review coverage is as recorded in w19-independent-review-001.md (full reading of the five files, the 63 exercises and 139 vocabulary spans against the immutable target) and w19-independent-recheck-002.md (the three O1 lines and the one changed vocabulary context); Japanese was checked by parity with the target and repository evidence, with no live dictionary fetch. No native-speaker or learning-effectiveness claim. No release, device, media or checkpoint authority. Paths outside the repository are written as [local temporary path]."
+}
