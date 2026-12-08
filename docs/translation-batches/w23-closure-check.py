@@ -37,18 +37,33 @@ JAPANESE_ADAPTATIONS = {CR: {
     # Feedback no longer prints the worked noun-modifier string of the paired item.
     "exercises/42/explanation": ["に対して", "の"],
     "exercises/44/explanation": ["に対して", "の"],
+    # Review 001 F1: the cue no longer lists the accepted fills before the answer.
+    "exercises/18/translation": ["について", "に関して", "のことを"],
+    "exercises/19/translation": ["について", "に関して", "のことを"],
+    # Review 001 F3: the cue no longer names the な-adjective or rules out the only foil (の).
+    "exercises/32/translation": ["な"],
+    "exercises/33/translation": ["な"],
+    "exercises/34/translation": ["の"],
+    "exercises/35/translation": ["の"],
+    # Review 001 F7: the copula and nominalizer are named apart (である, こと).
+    "exercises/38/evidence": ["であること"],
+    "exercises/38/options/0/rationale": ["であること"],
+    "exercises/40/evidence": ["であること"],
+    "exercises/40/options/0/rationale": ["であること"],
 }}
+# Reviewed corrections of non-learner span values of the target: path -> exercise -> span -> field -> (target, RU).
+SPAN_CORRECTIONS = {N5: {"n5-particles-study-window": {0: {"headword": ("勉強", "勉強する")}}}}
 # Vocabulary `word` links omitted because the Russian card example reveals the answer or models the tested
 # role, or, where the scope record marks the entry precaution only, as a conservative choice:
 # path -> exercise -> span index -> word.
 WORD_OMISSIONS = {CR: {
-    "compound-question-response": {1: "答える"},
+    "compound-question-response": {0: "質問", 1: "答える"},
     "compound-friend-treatment": {2: "話す"},
     "compound-personal-value": {2: "大切"},
     "compound-child-directed-form": {0: "親切", 1: "話す"},
     "compound-teacher-directed-form": {1: "話す"},
     "compound-sister-koto-object": {1: "話す"},
-    "compound-plan-koto-object": {1: "話す"},
+    "compound-plan-koto-object": {0: "計画", 1: "話す"},
     "compound-children-kindness": {1: "親切", 2: "話す"},
     "compound-teacher-politeness": {0: "先生", 2: "話す"},
     "compound-rain-noun-link": {0: "雨"},
@@ -246,6 +261,12 @@ def audit(base, source, current, paths, changed, scope, records=None, base_recor
                 for e in scope.get("wordOmissions", {}).get("entries", [])]
     expect(len(declared) == len(set(declared)), EVIDENCE, "duplicate word omission")
     expect({(CR, *d) for d in declared} == registered, EVIDENCE, "word omissions differ from the checker register")
+    corrections = {(p, e, s, f, o, n) for p, ex in SPAN_CORRECTIONS.items() for e, spans in ex.items()
+                   for s, fields in spans.items() for f, (o, n) in fields.items()}
+    declared_corrections = {(c.get("path"), c.get("exercise"), c.get("span"), c.get("field"), c.get("target"),
+                             c.get("russian")) for c in scope.get("spanCorrections", [])}
+    expect(declared_corrections == corrections and len(scope.get("spanCorrections", [])) == len(corrections),
+           EVIDENCE, "span corrections differ from the checker register")
     registered_drops = {p: sorted(fields) for p, fields in JAPANESE_ADAPTATIONS.items()}
     declared_drops = {p: sorted(scope.get("japaneseAdaptations", {}).get(p, {})) for p in sorted(PATHS)}
     expect(declared_drops == {p: registered_drops.get(p, []) for p in sorted(PATHS)}, EVIDENCE,
@@ -310,6 +331,13 @@ def audit(base, source, current, paths, changed, scope, records=None, base_recor
                 if expect(span and span[0].get("word") == word, p,
                           f"{exercise}/{index}: target span is not a {word} word link"):
                     del span[0]["word"]
+        for exercise, spans in sorted(SPAN_CORRECTIONS.get(p, {}).items()):
+            for index, fields in sorted(spans.items()):
+                span = by_id.get(exercise, {}).get("vocabulary", {}).get("spans", [])[index:index + 1]
+                for field, (old, new) in sorted(fields.items()):
+                    if expect(span and span[0].get(field) == old, p,
+                              f"{exercise}/{index}: target {field} is not {old}"):
+                        span[0][field] = new
         walk(projected, ru, ())
         for g in ru["introductionGroups"]:
             for n in g["next"]:

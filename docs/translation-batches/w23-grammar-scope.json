@@ -57,7 +57,7 @@
       ],
       "vocabularySpans": 124,
       "exercisesWithVocabulary": 46,
-      "wordLinks": 107,
+      "wordLinks": 105,
       "sourceWordLinks": 124
     },
     "grammar/n5-foundation-particles.json": {
@@ -435,9 +435,13 @@
       [
         "い-adjective / な-adjective",
         "い-прилагательное / な-прилагательное"
+      ],
+      [
+        "ます-series (forms)",
+        "формы на ます"
       ]
     ],
-    "note": "Other W19 pairs are not used in this unit; none is redefined."
+    "note": "Other W19 pairs are not used in this unit; none is redefined. Review 001 F9: «формы на ます» (n5-foundation-particles cues) was used but missing from this list until the review."
   },
   "glossaryReusedFromW21": {
     "source": "docs/translation-batches/w21-grammar-scope.json glossary",
@@ -566,8 +570,8 @@
     "base": "ce67f536b1c516fc95dd5fa5425e95dd1d67abbe",
     "auditedSpans": 124,
     "sourceWordLinks": 124,
-    "keptWordLinks": 107,
-    "omitted": 17,
+    "keptWordLinks": 105,
+    "omitted": 19,
     "entries": [
       {
         "exercise": "compound-question-response",
@@ -633,7 +637,8 @@
         ],
         "reveals": null,
         "basis": "Card example 近所の人に親切にしてもらいました shares only the surface Nに親切に; there に marks the giver of kindness. Omitted as a precaution; necessity not proven.",
-        "status": "UNVERIFIED, precaution only"
+        "status": "UNVERIFIED, precaution only",
+        "reviewNote": "Review 001 F5: the reviewer found that the 親切 example (に marks the giver with もらう) does not establish that this omission is necessary; it stays a conservative precaution (UNVERIFIED)."
       },
       {
         "exercise": "compound-teacher-directed-form",
@@ -697,7 +702,8 @@
         ],
         "reveals": "対象",
         "basis": "Card example 近所の人に親切にしてもらいました shares only the surface Nに親切に; omitted as a precaution; necessity not proven.",
-        "status": "UNVERIFIED, precaution only"
+        "status": "UNVERIFIED, precaution only",
+        "reviewNote": "Review 001 F5: the reviewer found that the 親切 example (に marks the giver with もらう) does not establish that this omission is necessary; it stays a conservative precaution (UNVERIFIED)."
       },
       {
         "exercise": "compound-teacher-politeness",
@@ -785,11 +791,37 @@
         "reveals": "状態",
         "basis": "Card example 私は学生です models being a student as a state; analogous to the 状態 reading of 学生であること.",
         "status": "analogous, precaution only"
+      },
+      {
+        "exercise": "compound-plan-koto-object",
+        "span": 0,
+        "text": "計画",
+        "word": "計画",
+        "cardEvidence": [
+          "words/計画.md:18",
+          "words/計画.md:20",
+          "words/計画.md:23"
+        ],
+        "reveals": null,
+        "basis": "Review 001 F5: the card names を for what is planned and models 計画を立てる, the same noun as a direct object, while the item asks for the one direct-object particle; this models the requested role and the whole one-character fill.",
+        "status": "reveal"
+      },
+      {
+        "exercise": "compound-question-response",
+        "span": 0,
+        "text": "質問",
+        "word": "質問",
+        "cardEvidence": [
+          "words/質問.md:39"
+        ],
+        "reveals": "対象",
+        "basis": "Review 001 F4: the card calls 答え the «соответствующий отклик» to a question, which with the gloss «отвечать» points to the label for a response directed at something. The card does not model に対して itself.",
+        "status": "analogous, precaution only"
       }
     ],
-    "note": "Each entry names the exercise, the span index in the target vocabulary array, the card evidence lines at the base, the answer it reveals (null for a formation task whose answer is the compound particle itself) and the basis. Status \"reveal\" (8): the card example gives the fill or directly models the requested role. Status \"analogous, precaution only\" (7) and \"UNVERIFIED, precaution only\" (2): the card example is analogous to, or only shares the surface of, the tested relation and does not demonstrate the answer; these links are kept off as a precaution, not because a reveal is proved. The n5 set has no word links in the target and none is added. Each omission is a deviation from the target projection.",
-    "direct": 8,
-    "analogousPrecaution": 7,
+    "note": "Each entry names the exercise, the span index in the target vocabulary array, the card evidence lines at the base, the answer it reveals (null for a formation task whose answer is the compound particle itself) and the basis. Status \"reveal\" (9): the card example gives the fill or directly models the requested role. Status \"analogous, precaution only\" (8) and \"UNVERIFIED, precaution only\" (2): the card example is analogous to, or only shares the surface of, the tested relation and does not demonstrate the answer; these links are kept off as a precaution, not because a reveal is proved. The n5 set has no word links in the target and none is added. Each omission is a deviation from the target projection.",
+    "direct": 9,
+    "analogousPrecaution": 8,
     "unverifiedPrecaution": 2
   },
   "deferrals": [
@@ -836,7 +868,7 @@
     ],
     "grammar/compound-relations.json": [
       "W23: Translate every learner string; Japanese prompts, answers, IDs, accepted forms, option labels and offsets are unchanged.",
-      "W23: 17 vocabulary word links are omitted (8 where a Russian card example gives the answer or directly models the requested role; 7 kept off as analogous precautions; 2 UNVERIFIED precautions); glosses are kept. See wordOmissions.",
+      "W23: 19 vocabulary word links are omitted (9 where a Russian card example gives the answer or directly models the requested role; 8 kept off as analogous precautions; 2 UNVERIFIED precautions); glosses are kept. See wordOmissions. 計画 (compound-plan-koto-object) and 質問 (compound-question-response) were added after review 001 (F5, F4).",
       "W23 disclosure (class 2): the 22 interpretation tasks (compound-trip-topic .. compound-personal-value, compound-family-matter-topic .. compound-children-benefit, compound-children-kindness, compound-teacher-politeness, compound-student-being .. compound-read-books-outer-relation) give an operation-only cue before the answer; the solved Russian sentence is in the explanation as «Перевод: …».",
       "W23 disclosure (class 2): compound-student-difficulty and compound-personal-value ask which role 学生 or 私 plays «в этом предложении» instead of the English 'evaluation' framing, which names the 立場 answer.",
       "W23 disclosure (class 2): compound-family-benefit and compound-children-benefit drop the English 'for X's sake' cue; compound-children-benefit's explanation does not print にとって, the fill of compound-student-view-transfer.",
@@ -846,31 +878,48 @@
       "W23: Russian «для» is marked as standpoint (立場) or intended benefit (利益) in each rendering where it appears; Japanese compound particles are not equated with Russian prepositions.",
       "W23: The construction, relationship and group labels are Russian; the facet labels of the exercises equal their construction labels, as in the target projection.",
       "W23: The English placeholder N in labels, cues, evidence and explanations is rendered in Russian («существительное + のこと», «быть кем-то или чем-то», «то, что связано с названным лицом или предметом»), so the set has no Latin letters in learner text, as in the W21 sets; the Japanese runs are unchanged. The article keeps **N**, defined at its first use, as the accepted articles/japanese-listing-and-examples.md does.",
-      "W23 fixed-order limitation: every compound-relations task has two or three options, so in a fixed-order reader each pair also works by elimination; compound-student-being/compound-student-matters and compound-teacher-being/compound-teacher-matters additionally contrast 学生であること/先生であること with 学生のこと/先生のこと in their shared explanation.",
+      "W23 fixed-order limitation: every compound-relations task has two or three base options, so in a fixed-order reader each pair also works by elimination; compound-teacher-shared-topic and compound-plan-shared-topic also author two additional correct options (に関して, のことを), and per EN docs/content-format.md l850-853 an eligible appearance appends one of them, showing four buttons with two correct (review 001 F9). compound-student-being/compound-student-matters and compound-teacher-being/compound-teacher-matters additionally contrast 学生であること/先生であること with 学生のこと/先生のこと in their shared explanation.",
       "W23 fixed-order limitation: the immutable prompts of compound-student-difficulty and compound-personal-value and the immutable option label 学生にとって of compound-student-view-form print 学生にとって and 私にとって before compound-student-view-transfer and compound-personal-view-transfer ask for にとって.",
       "W23 fixed-order limitation: compound-friend-treatment and the cues of compound-child-directed-form and compound-teacher-directed-form (which name に対して) model the 対象 answer of compound-children-kindness and compound-teacher-politeness.",
-      "W23 fixed-order limitation: the cues, explanations and additional correct option labels (に関して, のことを) of compound-teacher-shared-topic and compound-plan-shared-topic name のことを as one of three taught frames, before compound-sister-koto-object .. compound-trip-matter-topic ask for or interpret it; the target cue does the same.",
+      "W23 fixed-order limitation: the explanations and additional correct option labels (に関して, のことを) of compound-teacher-shared-topic and compound-plan-shared-topic name のことを as one of three taught frames, before compound-sister-koto-object .. compound-trip-matter-topic ask for or interpret it. After review 001 F1 the cues no longer list the forms; in choice mode the buttons still show them, which is the task.",
       "W23 fixed-order limitation: the immutable prompts of compound-family-matter-topic (家族のことを), compound-family-benefit (家族のために) and compound-children-benefit (子供のために) print the noun-linking の before compound-family-noun-link asks for the の in 家族____ために; the Russian cues quote those prompts, as the target cues do.",
       "W23 fixed-order limitation: the prompts and explanations of compound-work-japan-nominalize and compound-read-books-nominalize teach [clause + こと] + について, which compound-work-japan-outer-relation and compound-read-books-outer-relation then interpret; their immutable prompts print the completed ex36/37 strings. The prompts of compound-student-being .. compound-teacher-matters print であること and のことを after compound-sister-koto-object, compound-plan-koto-object and the nominalize tasks.",
       "W23 fixed-order limitation: compound-workplaces-nominalizer and compound-reading-choices-nominalizer repeat the immutable prompts of the preceding compare tasks.",
       "W23 fixed-order limitation: compound-work-japan-outer-relation and compound-read-books-outer-relation frame the discussion topic in their cue, as the target does.",
-      "W23 fixed-order limitation (class 1, drill-inherent): the formation tasks compound-trip-form .. compound-friend-view-form, compound-school-related-book, compound-history-related-book, compound-question-answer, compound-issue-answer, compound-sister-koto-object, compound-plan-koto-object, compound-necessary-case, compound-dangerous-case (which name 必要/危険 as a な-adjective), compound-late-case, compound-rest-case and the two nominalize tasks name the construction or family they drill; this is the drill, not a leak, and matches the target.",
-      "W23 fixed-order limitation (same-key pairs): compound-travel-book/compound-history-book, compound-question-answer/compound-issue-answer, compound-school-related-book/compound-history-related-book and compound-necessary-case/compound-dangerous-case share their key and option labels; the explanation of the first item prints its own completed form (旅行についての本; 質問に対する答え and 質問に対しての答え; 学校に関する本 and 学校に関しての本; 必要な場合), which models the second item on a new noun. Each pair works as a worked comparison, as in the target; neither explanation prints the second item's noun."
+      "W23 fixed-order limitation (class 1, drill-inherent): the formation tasks compound-trip-form .. compound-friend-view-form, compound-school-related-book, compound-history-related-book, compound-question-answer, compound-issue-answer, compound-sister-koto-object, compound-plan-koto-object, compound-necessary-case, compound-dangerous-case, compound-late-case, compound-rest-case and the two nominalize tasks name the construction or family they drill; this is the drill, not a leak. After review 001 F3, compound-necessary-case and compound-dangerous-case ask to use 必要/危険 «как прилагательное-определение» with a one-kana connector instead of naming a な-adjective, and compound-late-case and compound-rest-case no longer rule out の in the cue. One kana plus «not a nominal reading» still narrows the necessary/dangerous choice; these two remain worked attachment, not independent recall.",
+      "W23 fixed-order limitation (same-key pairs): compound-travel-book/compound-history-book, compound-question-answer/compound-issue-answer, compound-school-related-book/compound-history-related-book and compound-necessary-case/compound-dangerous-case share their key and option labels; the explanation of the first item prints its own completed form (旅行についての本; 質問に対する答え and 質問に対しての答え; 学校に関する本 and 学校に関しての本; 必要な場合), which models the second item on a new noun. Each pair works as a worked comparison, as in the target; neither explanation prints the second item's noun.",
+      "W23 disclosure (class 1, review 001 F1): compound-teacher-shared-topic and compound-plan-shared-topic no longer list について, に関して and のことを in the cue (each alone fills the blank and is accepted); the cue says to use one of the three taught topic-of-discussion constructions without は/も. The explanation lists the forms after the answer.",
+      "W23 disclosure (class 1, review 001 F3): compound-late-case and compound-rest-case drop «не добавляйте номинализатор или の» from the cue, which eliminated the only foil in choice mode; the explanation says it after the answer. compound-necessary-case and compound-dangerous-case say «как прилагательное-определение» instead of «как な-прилагательное».",
+      "W23 disclosure (class 2, review 001 F4): in every interpretation cue the label definitions are «話題 — тема, о которой идёт речь» (was «…которую обсуждают или исследуют», which echoed the gloss of 調べる in compound-history-topic) and «対象 — то, на что направлены действие или отношение» (was «…или ответная реакция», which echoed 答える/質問 in compound-question-response). The 歴史 and 調べる links stay; the verbs still make the intended reading plausible (UNVERIFIED whether that is a leak or the task).",
+      "W23 (review 001 F7): «сказуемое-связка» is replaced by «именное сказуемое со связкой» in compound-student-matters and compound-teacher-matters, and the being items say that こと nominalizes the noun predicate 学生である/先生である (copula である).",
+      "W23 (review 001 F10): the book cues of compound-school-related-book and compound-history-related-book ask to «составьте выражение «книга о …»» with the family 関する, instead of «постройте «книгу, касающуюся» напечатанного предмета».",
+      "W23 fixed-order limitation (review 001 F8): the quoted prompt 「旅行について話しました」 of compound-trip-topic prints the whole later fill of compound-trip-form; the correct rationale and evidence of compound-workplaces-nominalizer name の as the nominalizer and に対して as the comparison before compound-reading-choices-compare and compound-reading-choices-nominalizer ask for them; the feedback of compound-work-japan-outer-relation names について and こと before compound-read-books-outer-relation asks for the same split; the rationale of compound-travel-book (の after について) gives the key of compound-history-book. The correct feedback is kept; these pairs work as worked sequences, not independent attempts. Some of these pairs are also named in the same-key and drill limitations above."
     ],
     "grammar/n5-foundation-particles.json": [
       "W23: Translate every learner string; Japanese prompts, answers, IDs, accepted forms, option labels and offsets are unchanged. The 18 vocabulary spans have no word and none is added.",
-      "W23 disclosure (class 2): the four movement tasks (n5-particles-route-bridge, n5-particles-route-park, n5-particles-departure-house, n5-particles-departure-bus) give the verb and its meaning before the answer; the full Russian sentence is in the explanation as «Перевод: …». The verb meaning stays because the task tests reading the relation from the movement verb (the target evidence says so); the English cue gave the whole translated sentence.",
-      "W23: The English 'linking and location particles' becomes «с помощью соединительной частицы и частицы места» in the four space tasks."
+      "W23 disclosure (class 2, review 001 F2): the four movement tasks (n5-particles-route-bridge, n5-particles-route-park, n5-particles-departure-house, n5-particles-departure-bus) give only the Japanese verb and its reading before the answer; its meaning and the full Russian sentence are in the explanation as «Перевод: … (глагол — «значение»)». With the noun gloss, the verb meaning chose the route or departure label before the answer.",
+      "W23: The English 'linking and activity-location particles' in n5-particles-wait-school is «с помощью соединительной частицы и частицы места действия» (review 001 F9 restored «действия»); 'linking and location particles' in n5-particles-book-desk, n5-particles-dog-bank and n5-particles-study-window stays «…частицы места».",
+      "W23 (review 001 F6): the span 勉強します of n5-particles-study-window has headword 勉強する (target 勉強); see spanCorrections. The cues of the existence tasks say «сохраните указанную форму: утвердительную или отрицательную, в вежливом стиле»."
     ]
   },
   "japaneseAdaptations": {
     "grammar/compound-relations.json": {
       "exercises/12/explanation": "drops に関する, adds について",
       "exercises/13/explanation": "drops に関する, adds について",
-      "exercises/24/translation": "drops 家族 (moved to «Перевод» in the explanation)",
+      "exercises/18/translation": "drops について, に関して and のことを (review 001 F1)",
+      "exercises/19/translation": "drops について, に関して and のことを (review 001 F1)",
       "exercises/24/explanation": "drops 家族",
-      "exercises/25/translation": "drops 子供 (moved to «Перевод» in the explanation)",
+      "exercises/24/translation": "drops 家族 (moved to «Перевод» in the explanation)",
       "exercises/25/explanation": "drops 子供",
+      "exercises/25/translation": "drops 子供 (moved to «Перевод» in the explanation)",
+      "exercises/32/translation": "drops な (review 001 F3)",
+      "exercises/33/translation": "drops な (review 001 F3)",
+      "exercises/34/translation": "drops の (review 001 F3)",
+      "exercises/35/translation": "drops の (review 001 F3)",
+      "exercises/38/evidence": "drops であること; names である and こと apart (review 001 F7)",
+      "exercises/38/options/0/rationale": "drops であること; names である and こと apart (review 001 F7)",
+      "exercises/40/evidence": "drops であること; names である and こと apart (review 001 F7)",
+      "exercises/40/options/0/rationale": "drops であること; names である and こと apart (review 001 F7)",
       "exercises/42/explanation": "drops に対して and の",
       "exercises/44/explanation": "drops に対して and の"
     },
@@ -878,5 +927,16 @@
     "articles/about-targets-and-perspectives.md": {},
     "note": "Japanese runs of target learner strings that the Russian text drops or adds, by JSON path (zero-based exercise index). Each one follows a disclosure adaptation in plannedAdaptations. Prompts, answers, option labels and evidence are unchanged."
   },
-  "releaseSeparation": "Independent text authoring only; pilot refs, C6/C7, media and package authority, curriculum and ordinary Russian activation are unchanged. Source acceptance here is not checkpoint or release authority."
+  "releaseSeparation": "Independent text authoring only; pilot refs, C6/C7, media and package authority, curriculum and ordinary Russian activation are unchanged. Source acceptance here is not checkpoint or release authority.",
+  "spanCorrections": [
+    {
+      "path": "grammar/n5-foundation-particles.json",
+      "exercise": "n5-particles-study-window",
+      "span": 0,
+      "field": "headword",
+      "target": "勉強",
+      "russian": "勉強する",
+      "basis": "Review 001 F6: the span 勉強します is glossed as the verb, so its headword is the verb 勉強する, as RU .github/copilot-instructions.md l201-204 and EN docs/content-format.md l498-500 describe for 勉強します. The reading べんきょうします and the absent word link are unchanged. This is a deviation from the target projection."
+    }
+  ]
 }

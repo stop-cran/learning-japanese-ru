@@ -107,6 +107,7 @@ class W23ClosureTests(unittest.TestCase):
         self.scope = {
             "wordOmissions": {"entries": [{"exercise": "e1", "span": 1, "word": "本"}]},
             "japaneseAdaptations": {CR: {"exercises/1/explanation": ["家族"]}},
+            "spanCorrections": [],
             "plannedAdaptations": {ARTICLE: ["W23: authored"], CR: ["W23: authored", NOTE], N5: ["W23: authored"]},
             "closesDeferrals": [{"item": N5}],
             "inboundNextDeferred": [{"sourcePath": OTHER, "sourceLine": self.inbound_line, "targetGroup": "g1",
@@ -135,7 +136,7 @@ class W23ClosureTests(unittest.TestCase):
             "SETS": {CR: 3, N5: 1}, "ARTICLE_OMITTED": [TOPIC],
             "JAPANESE_ADAPTATIONS": {CR: {"exercises/1/explanation": ["家族"]}},
             "WORD_OMISSIONS": {CR: {"e1": {1: "本"}}}, "DISCLOSURE": {CR: {"e1"}, N5: set()},
-            "KEPT_SCAN_HITS": set()}
+            "KEPT_SCAN_HITS": set(), "SPAN_CORRECTIONS": {}}
 
     def audit(self, current=None, *, base=None, source=None, paths=None, changed=None, scope=None, records=None,
               base_records=None, ledger=False, **declared):
@@ -216,6 +217,31 @@ class W23ClosureTests(unittest.TestCase):
         self.assertError(f"{CR}: e1/1: kept word link card line 2 contains 旅行について", restored)
         self.assertError(f"{CR}: exercises/1/vocabulary/spans/0: keys differ",
                          self.errors(self.set_current(lambda s: s["exercises"][1]["vocabulary"]["spans"][0].pop("word"))))
+
+    def test_span_corrections(self):
+        fix = {N5: {"n-e1": {0: {"headword": ("学校", "学校する")}}}}
+        entry = {"path": N5, "exercise": "n-e1", "span": 0, "field": "headword", "target": "学校",
+                 "russian": "学校する"}
+        corrected = self.set_current(lambda s: s["exercises"][0]["vocabulary"]["spans"][0].update(headword="学校する"),
+                                     N5)
+        self.assertEqual([], self.errors(corrected, scope=self.scoped(spanCorrections=[entry]),
+                                         SPAN_CORRECTIONS=fix))
+        self.assertError(f"{N5}: exercises/0/vocabulary/spans/0/headword", self.errors(corrected))
+        self.assertEqual([f"{self.E}: span corrections differ from the checker register"],
+                         self.errors(corrected, SPAN_CORRECTIONS=fix))
+        self.assertEqual([f"{self.E}: span corrections differ from the checker register"], self.errors(
+            corrected, scope=self.scoped(spanCorrections=[entry, entry]), SPAN_CORRECTIONS=fix))
+        self.assertError(f"{N5}: exercises/0/vocabulary/spans/0/headword",
+                         self.errors(scope=self.scoped(spanCorrections=[entry]), SPAN_CORRECTIONS=fix))
+        second = {CR: {"e1": {1: {"gloss": ("book", "книжка")}}}}
+        second_entry = {"path": CR, "exercise": "e1", "span": 1, "field": "gloss", "target": "book",
+                        "russian": "книжка"}
+        renamed = self.set_current(lambda s: s["exercises"][0]["vocabulary"]["spans"][1].update(gloss="книжка"), CR)
+        self.assertEqual([], self.errors(renamed, scope=self.scoped(spanCorrections=[second_entry]),
+                                         SPAN_CORRECTIONS=second))
+        stale = {N5: {"n-e1": {0: {"headword": ("本", "学校する")}}}}
+        self.assertError(f"{N5}: n-e1/0: target headword is not 本", self.errors(
+            corrected, scope=self.scoped(spanCorrections=[{**entry, "target": "本"}]), SPAN_CORRECTIONS=stale))
 
     def test_japanese_adaptations(self):
         self.assertEqual([f"{self.E}: Japanese adaptations differ from the checker register"],
