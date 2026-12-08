@@ -1,0 +1,502 @@
+{
+ "kind": "acceptance-mechanical-validation",
+ "date": "2026-12-08",
+ "ticket": "https://github.com/stop-cran/learning-japanese-ru/issues/187",
+ "follows": "w23-author-validation-001.json",
+ "followsNote": "Validation 001 measured the author's initial candidate (learner bytes of a932a6e1, checker and tests of 726aaaa7) and stays unchanged as history. The learner bytes and the checker constants changed in fix rounds 001-002 (df46ea38, bd765e43), so this record measures the learner bytes checked by independent recheck 003, the generated manifest and the accepted ledger. Where the two records conflict, this one applies.",
+ "publishedBaseline": "ce67f536b1c516fc95dd5fa5425e95dd1d67abbe",
+ "englishTarget": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "learnerRevision": "bd765e437c3720e5f3619c51ddbacfbfef9f97f2",
+ "learnerChangesSinceRecheck003": "none: git diff bd765e43..ff7e82b5 over kanji, words, counters, articles, grammar, strokes, curriculum, scenes, images, listening, listening-tasks, audio, task-audio, task-images and manifest.json is empty.",
+ "generatedManifestRevision": "bd765e437c3720e5f3619c51ddbacfbfef9f97f2",
+ "acceptanceRevision": "ff7e82b5af34e57c093a2a465c0b4515bd1b7735",
+ "environment": "Windows, Python 3.13.14",
+ "manifest": {
+  "command": "python -X utf8 -B tools/build_manifest.py",
+  "sha256": "d84dc3f378abeb246ef477bf5ee256199204750c8d222267bc1ae146f90a59a2",
+  "bytes": 617009,
+  "filesMapEntries": 6866,
+  "contentVersion": "8031e265c6c3e345",
+  "generatedTwiceByteIdentically": true,
+  "note": "Regenerated twice on the acceptance revision; both outputs equal the committed manifest and git status stayed clean apart from the then-uncommitted w23-closure-final.json. The manifest committed with the recheck-003 snapshot bd765e43 was already current: the acceptance commit changes no manifest byte. The files map grows from 6,863 entries at the baseline to 6,866 (the new article and the two exercise sets)."
+ },
+ "contentValidator": {
+  "command": "python -X utf8 -B tools/validate.py",
+  "exit": 0,
+  "output": "0 error(s)"
+ },
+ "grammarValidators": {
+  "commands": [
+   "python -X utf8 -B tools/validate_grammar.py",
+   "python -X utf8 -B tools/validate_grammar_vocabulary.py"
+  ],
+  "exit": [
+   0,
+   0
+  ]
+ },
+ "vocabularyCoverage": {
+  "command": "python -X utf8 -B tools/grammar_vocabulary.py check --require-complete",
+  "exit": 0,
+  "output": "Vocabulary coverage: 191/191 reviewed prompts; stage=pilot",
+  "note": "The 60 W23 records come from the reviewer's proposal w23-review-proposal-003.json (SHA-256 34654a45324ef5d898449146b8938ba333daf8937a076f333ade6ffd3532abb2), applied with tools/grammar_vocabulary.py apply; both sets stayed byte-identical."
+ },
+ "unitTests": {
+  "command": "python -X utf8 -B -m unittest discover -v -s tools -p test_*.py",
+  "exit": 0,
+  "tests": 335,
+  "seconds": 75.076,
+  "perClosureSuite": {
+   "w8": 4,
+   "w9": 7,
+   "w10": 9,
+   "w11": 6,
+   "w12": 8,
+   "w13": 9,
+   "w14": 12,
+   "w15": 16,
+   "w16": 19,
+   "w17": 17,
+   "w18": 22,
+   "w19": 14,
+   "w20": 17,
+   "w21": 12,
+   "w22": 18,
+   "w23": 18
+  },
+  "note": "Per-suite counts are read from the verbose output of this one run; the closure suites were not run separately."
+ },
+ "w23Closure": {
+  "checkerSha256": "b5da3b53104b61a74f5653946e1725e66ef8e41137aa90e99b16e25f944741e7",
+  "testsSha256": "a813bafad79302c366058e3c7c530c6948d343ed0b242217a13b6bcfeff20956",
+  "fixtureTests": 18,
+  "mutants": {
+   "rerun": false,
+   "carriedFrom": "w23-mutation-sites-002.json",
+   "mutants": 121,
+   "survived": 1,
+   "equivalent": 1,
+   "kinds": {
+    "expect-true": 61,
+    "drop-append": 4,
+    "semantic": 56
+   },
+   "exhaustive": false,
+   "reason": "git diff df46ea38..ff7e82b5 over docs/translation-batches/w23-closure-check.py and tools/test_w23_closure.py is empty, and both hashes equal those recorded in w23-mutation-sites-002.json. Fix round 002 (bd765e43) changed six learner strings and no checker constant."
+  },
+  "learnerRevisionWithoutLedger": {
+   "command": "python -X utf8 -B docs/translation-batches/w23-closure-check.py --revision bd765e437c3720e5f3619c51ddbacfbfef9f97f2 --output <file>",
+   "exit": 0,
+   "errors": [],
+   "verifiedLedger": false,
+   "decisions": {
+    "author": 3
+   },
+   "outputSha256": "4c2e5da9aa7799dc232f5d883362955a5266b47b4e55b3912732c3e3879c6f05",
+   "note": "Not committed. It differs from the acceptance-revision output below only in revision and verifiedLedger."
+  },
+  "acceptanceRevisionWithLedger": {
+   "command": "python -X utf8 -B docs/translation-batches/w23-closure-check.py --revision ff7e82b5af34e57c093a2a465c0b4515bd1b7735 --ledger --output <file>",
+   "exit": 0,
+   "errors": [],
+   "verifiedLedger": true,
+   "records": 3,
+   "decisions": {
+    "author": 3
+   },
+   "output": "w23-closure-final.json",
+   "outputSha256": "db268afa31912722ca99988d6da1e2f70eeb773994aa216381fc145ae9a6d898",
+   "note": "A second run gave identical bytes; w23-closure-final.json is a byte copy."
+  },
+  "learnerRevisionWithLedgerNegativeControl": {
+   "revision": "bd765e437c3720e5f3619c51ddbacfbfef9f97f2",
+   "command": "python -X utf8 -B docs/translation-batches/w23-closure-check.py --revision bd765e437c3720e5f3619c51ddbacfbfef9f97f2 --ledger",
+   "exit": 1,
+   "errors": 3,
+   "verifiedLedger": false,
+   "breakdown": {
+    "ledger record missing": 3
+   },
+   "note": "At bd765e43 the learner bytes equal those of the acceptance revision and the committed ledger is still the one published at ce67f536, so --ledger must fail: the article and both exercise sets have no record. W23 changes no existing runtime file, so no inbound record can mismatch. This is the count validation 001 measured before acceptance."
+  },
+  "scope": "The checker is mechanical: it proves the projection of the target and its counts, the in-set and dropped next entries and the seven deferred inbound next edges, the prompt blanks and vocabulary offsets, the declared word omissions and the card scan of every kept word link, the span corrections, the registered Japanese-run adaptations, the planned adaptations including the moved Russian translations, the closed W21 deferral of n5-foundation-particles, the fixed-order limitations for cross-item hits, the article links and structure, and the ledger fields. Semantic correctness rests on independent review 001 and rechecks 002-003."
+ },
+ "historicalReplay": {
+  "rerun": true,
+  "revision": "ff7e82b5af34e57c093a2a465c0b4515bd1b7735",
+  "acceptedTrees": {
+   "w8": [
+    "c9042d017c509e9e34b09b75ab365998936f913a",
+    0
+   ],
+   "w9": [
+    "0d2a21d268687a5ecb7dc62acc0657e8adb1a287",
+    0
+   ],
+   "w10": [
+    "d9381479af052f59cfc39da44b4c87484baa3412",
+    0
+   ],
+   "w11": [
+    "8364ea0a24af1194fdae97db2fff7f0d808480eb",
+    0
+   ],
+   "w12": [
+    "1ea9a086ddee149ac23b7a4b034e702bd39d637f",
+    0
+   ],
+   "w13": [
+    "84f30c232864b979f6dd3ed8c51e6ff829963c9b",
+    0
+   ],
+   "w14": [
+    "88b00032bb52a06d598b63d04fef60570de1d2b6",
+    0
+   ],
+   "w15": [
+    "56344ff8bd78a56812118c99906233dbaec83056",
+    0
+   ],
+   "w16": [
+    "4e3af28c5b26a4c335597fda45fb1bd300f8d798",
+    0
+   ],
+   "w17": [
+    "8ce19763d6d6019fa3e8465cdbaa92b496684346",
+    0
+   ],
+   "w18": [
+    "0816548a1fdd8c7cda256a8afe8b308f16cd02ce",
+    0
+   ],
+   "w19": [
+    "1bf9f9fe66a887528f7d8c135581624527e5f535",
+    0
+   ],
+   "w20": [
+    "17c884907303383ae9514a2446ff9e82f369ceb1",
+    0
+   ],
+   "w21": [
+    "d0286c14b5afbff5b25ccc30ca93db899992a4b3",
+    0
+   ],
+   "w22": [
+    "df10e4b548d9b09a55f15833868fdc3219a86598",
+    0
+   ]
+  },
+  "acceptedTreesSource": "Carried from validation 001, not rerun: W8-W21 there were carried from w22-author-validation-002.json and W22 was replayed on df10e4b5. The accepted trees and their checkers are immutable Git objects, and git diff ce67f536..ff7e82b5 over every W8-W22 checker and test file is empty.",
+  "acceptedLedgerMode": {
+   "w22": 0
+  },
+  "liveErrorsOnAcceptanceRevision": {
+   "w8": 8,
+   "w9": 18,
+   "w10": 1086,
+   "w11": 1,
+   "w12": 929,
+   "w13": 902,
+   "w14": 759,
+   "w15": 700,
+   "w16": 514,
+   "w17": 437,
+   "w18": 132,
+   "w19": 190,
+   "w20": 68,
+   "w21": 92,
+   "w22": 3
+  },
+  "liveDeltaAgainstBase": {
+   "w12": {
+    "base": 929,
+    "head": 929,
+    "added": 0,
+    "removed": 0
+   },
+   "w13": {
+    "base": 899,
+    "head": 902,
+    "added": 3,
+    "removed": 0,
+    "paths": [
+     "articles/about-targets-and-perspectives.md",
+     "grammar/compound-relations.json",
+     "grammar/n5-foundation-particles.json"
+    ]
+   },
+   "w14": {
+    "base": 756,
+    "head": 759,
+    "added": 3,
+    "removed": 0,
+    "paths": [
+     "articles/about-targets-and-perspectives.md",
+     "grammar/compound-relations.json",
+     "grammar/n5-foundation-particles.json"
+    ]
+   },
+   "w15": {
+    "base": 697,
+    "head": 700,
+    "added": 3,
+    "removed": 0,
+    "paths": [
+     "articles/about-targets-and-perspectives.md",
+     "grammar/compound-relations.json",
+     "grammar/n5-foundation-particles.json"
+    ]
+   },
+   "w16": {
+    "base": 511,
+    "head": 514,
+    "added": 3,
+    "removed": 0,
+    "paths": [
+     "articles/about-targets-and-perspectives.md",
+     "grammar/compound-relations.json",
+     "grammar/n5-foundation-particles.json"
+    ]
+   },
+   "w17": {
+    "base": 434,
+    "head": 437,
+    "added": 3,
+    "removed": 0,
+    "paths": [
+     "articles/about-targets-and-perspectives.md",
+     "grammar/compound-relations.json",
+     "grammar/n5-foundation-particles.json"
+    ]
+   },
+   "w18": {
+    "base": 129,
+    "head": 132,
+    "added": 3,
+    "removed": 0,
+    "paths": [
+     "articles/about-targets-and-perspectives.md",
+     "grammar/compound-relations.json",
+     "grammar/n5-foundation-particles.json"
+    ]
+   },
+   "w19": {
+    "base": 174,
+    "head": 190,
+    "added": 16,
+    "removed": 0,
+    "paths": [
+     "articles/about-targets-and-perspectives.md",
+     "docs/translation-batches/w23-author-validation-001.json",
+     "docs/translation-batches/w23-closure-candidate-001.json",
+     "docs/translation-batches/w23-closure-check.py",
+     "docs/translation-batches/w23-grammar-reviewed-source.json",
+     "docs/translation-batches/w23-grammar-scope.json",
+     "docs/translation-batches/w23-independent-recheck-002.md",
+     "docs/translation-batches/w23-independent-recheck-003.md",
+     "docs/translation-batches/w23-independent-review-001.md",
+     "docs/translation-batches/w23-mutation-sites-001.json",
+     "docs/translation-batches/w23-mutation-sites-002.json",
+     "docs/translation-batches/w23-review-resolution-001.md",
+     "docs/translation-batches/w23-review-resolution-002.md",
+     "grammar/compound-relations.json",
+     "grammar/n5-foundation-particles.json",
+     "tools/test_w23_closure.py"
+    ]
+   },
+   "w20": {
+    "base": 65,
+    "head": 68,
+    "added": 3,
+    "removed": 0,
+    "paths": [
+     "articles/about-targets-and-perspectives.md",
+     "grammar/compound-relations.json",
+     "grammar/n5-foundation-particles.json"
+    ]
+   },
+   "w21": {
+    "base": 76,
+    "head": 92,
+    "added": 16,
+    "removed": 0,
+    "paths": [
+     "articles/about-targets-and-perspectives.md",
+     "docs/translation-batches/w23-author-validation-001.json",
+     "docs/translation-batches/w23-closure-candidate-001.json",
+     "docs/translation-batches/w23-closure-check.py",
+     "docs/translation-batches/w23-grammar-reviewed-source.json",
+     "docs/translation-batches/w23-grammar-scope.json",
+     "docs/translation-batches/w23-independent-recheck-002.md",
+     "docs/translation-batches/w23-independent-recheck-003.md",
+     "docs/translation-batches/w23-independent-review-001.md",
+     "docs/translation-batches/w23-mutation-sites-001.json",
+     "docs/translation-batches/w23-mutation-sites-002.json",
+     "docs/translation-batches/w23-review-resolution-001.md",
+     "docs/translation-batches/w23-review-resolution-002.md",
+     "grammar/compound-relations.json",
+     "grammar/n5-foundation-particles.json",
+     "tools/test_w23_closure.py"
+    ]
+   },
+   "w22": {
+    "base": 0,
+    "head": 3,
+    "added": 3,
+    "removed": 0,
+    "paths": [
+     "articles/about-targets-and-perspectives.md",
+     "grammar/compound-relations.json",
+     "grammar/n5-foundation-particles.json"
+    ]
+   }
+  },
+  "liveDeltaAgainstValidation001": {
+   "w8": {
+    "at001": 8,
+    "head": 8,
+    "added": []
+   },
+   "w9": {
+    "at001": 18,
+    "head": 18,
+    "added": []
+   },
+   "w10": {
+    "at001": 1086,
+    "head": 1086,
+    "added": []
+   },
+   "w12": {
+    "at001": 929,
+    "head": 929,
+    "added": []
+   },
+   "w13": {
+    "at001": 902,
+    "head": 902,
+    "added": []
+   },
+   "w14": {
+    "at001": 759,
+    "head": 759,
+    "added": []
+   },
+   "w15": {
+    "at001": 700,
+    "head": 700,
+    "added": []
+   },
+   "w16": {
+    "at001": 514,
+    "head": 514,
+    "added": []
+   },
+   "w17": {
+    "at001": 437,
+    "head": 437,
+    "added": []
+   },
+   "w18": {
+    "at001": 132,
+    "head": 132,
+    "added": []
+   },
+   "w19": {
+    "at001": 181,
+    "head": 190,
+    "added": [
+     "docs/translation-batches/w23-author-validation-001.json",
+     "docs/translation-batches/w23-closure-candidate-001.json",
+     "docs/translation-batches/w23-grammar-reviewed-source.json",
+     "docs/translation-batches/w23-independent-recheck-002.md",
+     "docs/translation-batches/w23-independent-recheck-003.md",
+     "docs/translation-batches/w23-independent-review-001.md",
+     "docs/translation-batches/w23-mutation-sites-002.json",
+     "docs/translation-batches/w23-review-resolution-001.md",
+     "docs/translation-batches/w23-review-resolution-002.md"
+    ]
+   },
+   "w20": {
+    "at001": 68,
+    "head": 68,
+    "added": []
+   },
+   "w21": {
+    "at001": 83,
+    "head": 92,
+    "added": [
+     "docs/translation-batches/w23-author-validation-001.json",
+     "docs/translation-batches/w23-closure-candidate-001.json",
+     "docs/translation-batches/w23-grammar-reviewed-source.json",
+     "docs/translation-batches/w23-independent-recheck-002.md",
+     "docs/translation-batches/w23-independent-recheck-003.md",
+     "docs/translation-batches/w23-independent-review-001.md",
+     "docs/translation-batches/w23-mutation-sites-002.json",
+     "docs/translation-batches/w23-review-resolution-001.md",
+     "docs/translation-batches/w23-review-resolution-002.md"
+    ]
+   },
+   "w22": {
+    "at001": 3,
+    "head": 3,
+    "added": []
+   }
+  },
+  "checkerBytesEqualOnBranch": true,
+  "method": "W8-W10 run live with --output only; they read the base, the source and the measured tree from Git objects through tree(revision), and W10 also reads the working tree through local_tree(). W11 with --revision, its report read from stdout; W12-W22 with --revision ff7e82b5 --output. Base outputs are those of the same checkers on ce67f536 recorded for validation 001.",
+  "note": "Each accepted-tree pair is [revision, errors] for that wave's own checker on its own accepted tree; each exited 0. Live results exit 1 and are informational: those checkers are receipts bound to their own trees. Against the same checker run on the base, every added live error names a W23 path and none was removed: W13-W18, W20 and W22 report the three new runtime files as unexpected runtime changes, and W19 and W21 report the 16 W23 paths outside their scope (the three runtime files, the closure tests and twelve W23 docs); W12 is unchanged. Against validation 001, W8-W10, W12-W18, W20 and W22 are unchanged, and W19 and W21 each add the nine W23 docs committed after it; W11 reports 1 error, as on the base, and has no file from validation 001 to compare. The ledger, progress and vocabulary-review files are shared paths inside the W19 and W21 scopes and are not reported. These counts were measured at ff7e82b5; the commit adding this record and w23-closure-final.json adds two more W23 docs that the W19 and W21 scope checks report the same way. The W8-W10 checkers have no base outputs, so their live counts are compared only with validation 001. No historical checker or signed record was edited."
+ },
+ "postManifestArchiveBudget": {
+  "command": "python -X utf8 -B tools/check_content_budget.py",
+  "exit": 0,
+  "files": 6880,
+  "entries": 6889,
+  "retainedBytes": 20996822,
+  "inflatedBytes": 21014986,
+  "localZipBytes": 10199562,
+  "listeningTaskMediaBytes": 0,
+  "baselineAtCe67f536": {
+   "files": 6877,
+   "entries": 6886,
+   "retainedBytes": 20766901
+  }
+ },
+ "afterIndependentRecheck": {
+  "contentVersion": [
+   "26651b37906610ab",
+   "8031e265c6c3e345"
+  ],
+  "progress": {
+   "reviewed-current": [
+    6000,
+    6003
+   ],
+   "source-changed": [
+    868,
+    868
+   ],
+   "pending": [
+    4181,
+    4178
+   ],
+   "draft-reviewed-runtime-blocked": [
+    2,
+    2
+   ]
+  },
+  "runtimeEntries": 11051,
+  "progressCommand": "python -X utf8 -B tools/translation_progress.py report --before docs/translation-batches/w1-en-6af98cb-inventory.json --after docs/translation-batches/w1-en-d63eadf-inventory.json --ledger docs/translation-tracking.json --russian-root . --output <file>",
+  "progressGeneratedTwiceSha256": "592190e9bbe55efbd6d909ea521ff2018f7303a01f49956d884dca56b48ae2fa",
+  "trackingSha256": "7a3dfb359b11184cb21ed15362b66eb48c05029f40c4928a8a014656bb56324e",
+  "reviewedSourceSha256": "e895aa17ba76e63f8d66b91aa78ccdc3466b8c310029e64f671e582a61e23485",
+  "vocabularyReviewSha256": "6dea84f7c99133b80b1f51114cfcf882e22d838303e788cffeb0b31f0625ae8b",
+  "audit": "From the published baseline ce67f536 to the acceptance revision ff7e82b5, tracking grows from 6,868 to 6,871 records (3 appended: articles/about-targets-and-perspectives.md, grammar/compound-relations.json and grammar/n5-foundation-particles.json; none removed), and the first 6,868 records are unchanged: W23 restores no inbound link. All three new records have reviewStatus accepted and coverage complete, with 10, 28 and 5 adaptations. The article records 7 deferred optional links; the exercise sets record none. omittedOptionalLinks go from 587 values on 404 records to 594 on 405. omittedQuizExclusions stay at 19 on 12 records and omittedQuizReadings at 1 on 1. Each new record cites the same 8 W23 evidence files (scope, closure-final, review 001, resolution 001, rechecks 002-003, resolution 002, reviewed source); the two exercise sets also cite docs/grammar-vocabulary-review.json. With w23-closure-final.json committed, every cited path exists. No path is doubled within a record."
+ },
+ "disclosures": [
+  "translation_progress refuses to overwrite its output, so it was run twice into a temporary directory outside the repository and the identical output was copied to docs/translation-progress.json.",
+  "The ledger update cites w23-closure-final.json, which can only be generated after the ledger is accepted; the private acceptance script wrote the citation without an existence check. The file is committed with this record, and every cited path now exists.",
+  "The acceptance commit ff7e82b5 and the commit adding this record were not reviewed by the independent reviewer; they change no learner byte, manifest, checker or test."
+ ],
+ "limits": "These checks measure the learner bytes at bd765e43 and the manifest and ledger accepted at ff7e82b5. They are not a semantic verdict, and they do not cover GitHub CI, a public archive, the reader or device behavior. The progress statuses are the generator's output for this ledger and tree, not a claim that a source unit is fully translated. The mutation campaign is not exhaustive and was not rerun, because the checker and its tests did not change after w23-mutation-sites-002. Review coverage is as recorded in w23-independent-review-001.md and rechecks 002-003; Japanese was checked by parity with the target and repository evidence. Android behavior is from code reading, not a device run. EN-inherited residuals recorded in the scope as fixed-order limitations stay UNVERIFIED. No native-speaker or learning-effectiveness claim. No release, device, media or checkpoint authority. Paths outside the repository are written as [local temporary path]."
+}
