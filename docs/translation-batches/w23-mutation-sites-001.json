@@ -1,0 +1,1890 @@
+{
+ "record": "w23-mutation-sites-001",
+ "date": "2026-12-08",
+ "ticket": "https://github.com/stop-cran/learning-japanese-ru/issues/187",
+ "why": "Ticket #187 and the W3-W22 lessons ask that every new W23 check be mutation-checked before the PR leaves draft and that the mutant site list and the tests that kill each mutant be recorded.",
+ "revision": null,
+ "revisionNote": "The campaigns ran on the uncommitted checker and tests while the W23 content was staged on top of ce67f536b1c516fc95dd5fa5425e95dd1d67abbe; that content was then committed unchanged as a932a6e1834dae551f7caf9176ccfab52014ec14 (W23 commit 1). This record is committed together with exactly the checker and test bytes hashed below; no commit contains a mutant.",
+ "checker": {
+  "path": "docs/translation-batches/w23-closure-check.py",
+  "sha256": "c4ad2e0e92820583531752429dbfbfeb9bd88ac04d52c1d9f3203ac5a3b1fef2",
+  "lines": 493
+ },
+ "tests": {
+  "path": "tools/test_w23_closure.py",
+  "sha256": "56e950e0649ffacf7b5840a8c2815333e80b3d161de3597e6bbd2b6e79956e54",
+  "testMethods": 17
+ },
+ "method": "A generator kept in the private run directory ([local temporary path]) built three kinds of mutant from the checker bytes: expect-true inserts `True or ` after each `expect(` call (one mutant per call; `def expect` itself excluded); drop-append replaces each `errors.append(...)` statement with `pass`; semantic replaces one named anchor with one replacement (anchor and replacement are listed per row; each anchor occurs exactly once). For each mutant it wrote the mutated bytes over the session worktree's checker, ran `python -X utf8 -B -m unittest -v tools.test_w23_closure` and read the FAIL and ERROR headers to name the killing tests; `killingTests` counts FAIL and ERROR headers together per test method, and `failures` and `errors` give the split per mutant. A mutant is killed when the test run exits non-zero. After the loop it restored the original checker bytes and asserted their SHA-256.",
+ "ranAt": "2026-12-08T17:46:22+00:00",
+ "campaign001": {
+  "ranAt": "2026-12-08T17:42:04+00:00",
+  "checkerSha256": "c4ad2e0e92820583531752429dbfbfeb9bd88ac04d52c1d9f3203ac5a3b1fef2",
+  "testsSha256": "87f131cfc47126cc2c960f19a3b4072b09d950790d5fc052951e724b15988cb2",
+  "mutants": 114,
+  "survived": [
+   "semantic: japanese counts link destinations",
+   "semantic: learner_strings: lists ignored",
+   "semantic: learner_strings: any key",
+   "semantic: groups only from W23 sets",
+   "semantic: learner Latin check dropped",
+   "semantic: non-learner type check dropped",
+   "semantic: span end ignored",
+   "semantic: next decision kind ignored",
+   "semantic: article source not LF-normalized",
+   "semantic: link label partly Japanese accepted",
+   "semantic: deferred range end ignored"
+  ],
+  "resolution": {
+   "semantic: japanese counts link destinations": "Not equivalent: no fixture link had Japanese in a destination that the Russian drops. Added to test_article_links_and_structure a deferred kanji link `[旅](../kanji/旅.md)` whose Russian keeps only the label 旅 as plain text; the mutant also counts the 旅 in the destination and reports Japanese dropped.",
+   "semantic: learner_strings: lists ignored": "Not equivalent: no fixture fragment sat inside a list. Added to test_cross_item_hits_need_a_fixed_order_limitation an e2 options[0].rationale holding についての, a fragment of the later e3; the real checker reports the cross-item hit and the missing fixed-order limitation, the mutant reports neither.",
+   "semantic: learner_strings: any key": "Not equivalent: no fixture fragment sat in a non-learner field. Added to test_cross_item_hits_need_a_fixed_order_limitation a target and Russian e2 prompt prefixed with 旅行についての (prompt hash and span offsets moved with it); the real checker reports no error, the mutant treats the prompt as feedback and reports a hit.",
+   "semantic: groups only from W23 sets": "Not equivalent: the fixture had no other Russian grammar set. Added to test_projection_counts_and_next_availability a set grammar/basic-connections.json with group x1 and a kept g2 -> x1 next entry; the real checker accepts it, the mutant reports that next x1 is not available.",
+   "semantic: learner Latin check dropped": "Not equivalent: the fixture explanation had no Cyrillic, so the Cyrillic check alone caught it. Added to test_projection_counts_and_next_availability an explanation mixing Cyrillic and English (`について names тему.`); only the Latin check reports it.",
+   "semantic: non-learner type check dropped": "Not equivalent: no fixture value differed only in type. Added to test_projection_counts_and_next_availability a next importance of True where the target has 1; Python compares them equal, so only the type check reports the difference.",
+   "semantic: span end ignored": "Not equivalent: the fixture moved only a span start. Added to test_prompt_blank_and_vocabulary_offsets end=3 on e3 span 0 in target and Russian; only the end check reports that the offsets do not select 旅行.",
+   "semantic: next decision kind ignored": "Not equivalent: the fixture had only kept decisions. Added to test_set_counts_and_next_decisions a `recorded` decision g2 -> x9 for a future unit; the real checker does not count it as a set edge, the mutant does and reports a mismatch.",
+   "semantic: article source not LF-normalized": "Equivalent; see equivalentMutants.",
+   "semantic: link label partly Japanese accepted": "Not equivalent: no fixture label mixed Japanese and Latin. Added to test_article_links_and_structure the label `助詞 particles`; the real checker reports it, the mutant accepts any label that contains Japanese.",
+   "semantic: deferred range end ignored": "Not equivalent: every fixture range was one line. Added to test_article_links_and_structure russianLines `4-5` for a deferral whose text is on line 5; the real checker reads both lines and accepts it, the mutant reads line 4 only and reports it."
+  },
+  "note": "Campaign 001 ran the same checker bytes against the earlier test file; only the assertions named above changed between the campaigns, inside existing test methods. Its output file is not committed; campaign 002 below is the full run on the committed bytes."
+ },
+ "summary": {
+  "mutants": 114,
+  "survived": 1,
+  "equivalent": 1,
+  "kinds": {
+   "drop-append": 4,
+   "expect-true": 59,
+   "semantic": 51
+  },
+  "withTestErrors": 9,
+  "withFailuresAndTestErrors": [
+   "expect-true: line 231",
+   "drop-append: line 225"
+  ],
+  "killedOnlyByTestErrors": [
+   "expect-true: line 231 call 2",
+   "expect-true: line 336",
+   "expect-true: line 350",
+   "expect-true: line 431",
+   "semantic: first-phase errors do not stop",
+   "semantic: walk continues after key mismatch",
+   "semantic: main report never written"
+  ],
+  "killedOnlyByTestErrorsNote": "Each of these is detected only through ERROR headers: an exception raised inside a test method, not an assertion FAIL. The exception messages were not recorded, so this record does not say which exception each mutant raised.",
+  "testMethodsKillingAtLeastOne": 17,
+  "testMethodsKillingNone": [],
+  "whyNone": "Each of the 17 test methods kills at least one main mutant; test_tree_reads_wanted_blobs kills 1."
+ },
+ "equivalentMutants": [
+  {
+   "id": "M101",
+   "mutant": "semantic: article source not LF-normalized",
+   "line": 383,
+   "anchor": "en, ru = lf(source[ARTICLE]).decode(\"utf-8\")",
+   "replacement": "en, ru = source[ARTICLE].decode(\"utf-8\")",
+   "argument": "Removing CRLF normalization of the target article leaves every article comparison unchanged for valid Markdown: the text is split on LF, link labels and destinations cannot contain CR or LF and a destination ends at `)` before the trailing CR, English link labels are not checked, japanese() counts only Japanese characters, and the line-prefix counts use startswith, which a trailing CR does not affect. The raw digests use the unnormalized bytes either way.",
+   "evidence": "The target blob d63eadfadc0f2615c8266870c5c8a3d61ddf273f:articles/about-targets-and-perspectives.md is 18,580 bytes with 311 CR bytes, each followed by LF. Run in memory on the staged W23 content over ce67f536b1c516fc95dd5fa5425e95dd1d67abbe (the bytes later committed as W23 commit 1), the original and the mutated audit() both return errors [] with decisions {\"author\": 3}, and the two full reports (base, errors, records, source) are identical; the checker file was not changed for this run.",
+   "keptBecause": "The normalization documents that the source comparison is line-ending independent and costs nothing; removing it would not change any result."
+  }
+ ],
+ "supplementary": {
+  "why": "Every test method should kill at least one mutant.",
+  "ranAt": null,
+  "mutants": 0,
+  "survived": 0,
+  "result": "Not needed: in campaign 002 each of the 17 test methods kills at least one main mutant.",
+  "results": []
+ },
+ "limits": [
+  "Not exhaustive: one mutation per expect call and errors.append site plus named semantic mutants. Sites outside them can still be unguarded.",
+  "The tests use synthetic fixtures; only the LF-normalization mutant was also run against the real W23 content.",
+  "Killing tests come from unittest -v FAIL and ERROR headers; a test method that fails on several assertions is counted once per header."
+ ],
+ "mutants": [
+  {
+   "id": "M001",
+   "mutant": "expect-true: line 229",
+   "kind": "expect-true",
+   "line": 229,
+   "returnCode": 1,
+   "failures": 2,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_changes_outside_scope_and_file_status": 1,
+    "test_revision_and_ledger_mode": 1
+   }
+  },
+  {
+   "id": "M002",
+   "mutant": "expect-true: line 231",
+   "kind": "expect-true",
+   "line": 231,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 1,
+   "killed": true,
+   "killingTests": {
+    "test_changes_outside_scope_and_file_status": 1,
+    "test_script_entry_point_exits_with_audit_status": 1
+   }
+  },
+  {
+   "id": "M003",
+   "mutant": "expect-true: line 231 call 2",
+   "kind": "expect-true",
+   "line": 231,
+   "returnCode": 1,
+   "failures": 0,
+   "errors": 1,
+   "killed": true,
+   "killingTests": {
+    "test_changes_outside_scope_and_file_status": 1
+   }
+  },
+  {
+   "id": "M004",
+   "mutant": "expect-true: line 233",
+   "kind": "expect-true",
+   "line": 233,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_changes_outside_scope_and_file_status": 1
+   }
+  },
+  {
+   "id": "M005",
+   "mutant": "expect-true: line 234",
+   "kind": "expect-true",
+   "line": 234,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_changes_outside_scope_and_file_status": 1
+   }
+  },
+  {
+   "id": "M006",
+   "mutant": "expect-true: line 247",
+   "kind": "expect-true",
+   "line": 247,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_word_omission_register_matches_scope_and_target": 1
+   }
+  },
+  {
+   "id": "M007",
+   "mutant": "expect-true: line 248",
+   "kind": "expect-true",
+   "line": 248,
+   "returnCode": 1,
+   "failures": 2,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_revision_and_ledger_mode": 1,
+    "test_word_omission_register_matches_scope_and_target": 1
+   }
+  },
+  {
+   "id": "M008",
+   "mutant": "expect-true: line 251",
+   "kind": "expect-true",
+   "line": 251,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_japanese_adaptations": 1
+   }
+  },
+  {
+   "id": "M009",
+   "mutant": "expect-true: line 253",
+   "kind": "expect-true",
+   "line": 253,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_planned_adaptations_and_w21_deferral": 1
+   }
+  },
+  {
+   "id": "M010",
+   "mutant": "expect-true: line 258",
+   "kind": "expect-true",
+   "line": 258,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_planned_adaptations_and_w21_deferral": 1
+   }
+  },
+  {
+   "id": "M011",
+   "mutant": "expect-true: line 260",
+   "kind": "expect-true",
+   "line": 260,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_planned_adaptations_and_w21_deferral": 1
+   }
+  },
+  {
+   "id": "M012",
+   "mutant": "expect-true: line 267",
+   "kind": "expect-true",
+   "line": 267,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_inbound_next_deferrals": 1
+   }
+  },
+  {
+   "id": "M013",
+   "mutant": "expect-true: line 270",
+   "kind": "expect-true",
+   "line": 270,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_inbound_next_deferrals": 1
+   }
+  },
+  {
+   "id": "M014",
+   "mutant": "expect-true: line 283",
+   "kind": "expect-true",
+   "line": 283,
+   "returnCode": 1,
+   "failures": 2,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_projection_counts_and_next_availability": 1,
+    "test_word_omission_register_matches_scope_and_target": 1
+   }
+  },
+  {
+   "id": "M015",
+   "mutant": "expect-true: line 288",
+   "kind": "expect-true",
+   "line": 288,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_projection_counts_and_next_availability": 1
+   }
+  },
+  {
+   "id": "M016",
+   "mutant": "expect-true: line 293",
+   "kind": "expect-true",
+   "line": 293,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_projection_counts_and_next_availability": 1
+   }
+  },
+  {
+   "id": "M017",
+   "mutant": "expect-true: line 300",
+   "kind": "expect-true",
+   "line": 300,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_japanese_adaptations": 1
+   }
+  },
+  {
+   "id": "M018",
+   "mutant": "expect-true: line 302",
+   "kind": "expect-true",
+   "line": 302,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_projection_counts_and_next_availability": 1
+   }
+  },
+  {
+   "id": "M019",
+   "mutant": "expect-true: line 310",
+   "kind": "expect-true",
+   "line": 310,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_word_omission_register_matches_scope_and_target": 1
+   }
+  },
+  {
+   "id": "M020",
+   "mutant": "expect-true: line 316",
+   "kind": "expect-true",
+   "line": 316,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_projection_counts_and_next_availability": 1
+   }
+  },
+  {
+   "id": "M021",
+   "mutant": "expect-true: line 317",
+   "kind": "expect-true",
+   "line": 317,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_projection_counts_and_next_availability": 1
+   }
+  },
+  {
+   "id": "M022",
+   "mutant": "expect-true: line 318",
+   "kind": "expect-true",
+   "line": 318,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_japanese_adaptations": 1
+   }
+  },
+  {
+   "id": "M023",
+   "mutant": "expect-true: line 321",
+   "kind": "expect-true",
+   "line": 321,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_prompt_blank_and_vocabulary_offsets": 1
+   }
+  },
+  {
+   "id": "M024",
+   "mutant": "expect-true: line 325",
+   "kind": "expect-true",
+   "line": 325,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_prompt_blank_and_vocabulary_offsets": 1
+   }
+  },
+  {
+   "id": "M025",
+   "mutant": "expect-true: line 328",
+   "kind": "expect-true",
+   "line": 328,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_prompt_blank_and_vocabulary_offsets": 1
+   }
+  },
+  {
+   "id": "M026",
+   "mutant": "expect-true: line 332",
+   "kind": "expect-true",
+   "line": 332,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_disclosure_register_and_moved_translation": 1
+   }
+  },
+  {
+   "id": "M027",
+   "mutant": "expect-true: line 336",
+   "kind": "expect-true",
+   "line": 336,
+   "returnCode": 1,
+   "failures": 0,
+   "errors": 1,
+   "killed": true,
+   "killingTests": {
+    "test_disclosure_register_and_moved_translation": 1
+   }
+  },
+  {
+   "id": "M028",
+   "mutant": "expect-true: line 337",
+   "kind": "expect-true",
+   "line": 337,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_disclosure_register_and_moved_translation": 1
+   }
+  },
+  {
+   "id": "M029",
+   "mutant": "expect-true: line 344",
+   "kind": "expect-true",
+   "line": 344,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_cross_item_hits_need_a_fixed_order_limitation": 1
+   }
+  },
+  {
+   "id": "M030",
+   "mutant": "expect-true: line 350",
+   "kind": "expect-true",
+   "line": 350,
+   "returnCode": 1,
+   "failures": 0,
+   "errors": 1,
+   "killed": true,
+   "killingTests": {
+    "test_kept_word_link_card_scan": 1
+   }
+  },
+  {
+   "id": "M031",
+   "mutant": "expect-true: line 358",
+   "kind": "expect-true",
+   "line": 358,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_kept_word_link_card_scan": 1
+   }
+  },
+  {
+   "id": "M032",
+   "mutant": "expect-true: line 367",
+   "kind": "expect-true",
+   "line": 367,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_set_counts_and_next_decisions": 1
+   }
+  },
+  {
+   "id": "M033",
+   "mutant": "expect-true: line 371",
+   "kind": "expect-true",
+   "line": 371,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_set_counts_and_next_decisions": 1
+   }
+  },
+  {
+   "id": "M034",
+   "mutant": "expect-true: line 379",
+   "kind": "expect-true",
+   "line": 379,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_set_counts_and_next_decisions": 1
+   }
+  },
+  {
+   "id": "M035",
+   "mutant": "expect-true: line 380",
+   "kind": "expect-true",
+   "line": 380,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_set_counts_and_next_decisions": 1
+   }
+  },
+  {
+   "id": "M036",
+   "mutant": "expect-true: line 386",
+   "kind": "expect-true",
+   "line": 386,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_article_links_and_structure": 1
+   }
+  },
+  {
+   "id": "M037",
+   "mutant": "expect-true: line 387",
+   "kind": "expect-true",
+   "line": 387,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_article_links_and_structure": 1
+   }
+  },
+  {
+   "id": "M038",
+   "mutant": "expect-true: line 388",
+   "kind": "expect-true",
+   "line": 388,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_article_links_and_structure": 1
+   }
+  },
+  {
+   "id": "M039",
+   "mutant": "expect-true: line 390",
+   "kind": "expect-true",
+   "line": 390,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_article_links_and_structure": 1
+   }
+  },
+  {
+   "id": "M040",
+   "mutant": "expect-true: line 392",
+   "kind": "expect-true",
+   "line": 392,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_article_links_and_structure": 1
+   }
+  },
+  {
+   "id": "M041",
+   "mutant": "expect-true: line 393",
+   "kind": "expect-true",
+   "line": 393,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_article_links_and_structure": 1
+   }
+  },
+  {
+   "id": "M042",
+   "mutant": "expect-true: line 396",
+   "kind": "expect-true",
+   "line": 396,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_article_links_and_structure": 1
+   }
+  },
+  {
+   "id": "M043",
+   "mutant": "expect-true: line 399",
+   "kind": "expect-true",
+   "line": 399,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_article_links_and_structure": 1
+   }
+  },
+  {
+   "id": "M044",
+   "mutant": "expect-true: line 406",
+   "kind": "expect-true",
+   "line": 406,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_article_links_and_structure": 1
+   }
+  },
+  {
+   "id": "M045",
+   "mutant": "expect-true: line 414",
+   "kind": "expect-true",
+   "line": 414,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_article_links_and_structure": 1
+   }
+  },
+  {
+   "id": "M046",
+   "mutant": "expect-true: line 416",
+   "kind": "expect-true",
+   "line": 416,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_article_links_and_structure": 1
+   }
+  },
+  {
+   "id": "M047",
+   "mutant": "expect-true: line 419",
+   "kind": "expect-true",
+   "line": 419,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_article_links_and_structure": 1
+   }
+  },
+  {
+   "id": "M048",
+   "mutant": "expect-true: line 422",
+   "kind": "expect-true",
+   "line": 422,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_article_links_and_structure": 1
+   }
+  },
+  {
+   "id": "M049",
+   "mutant": "expect-true: line 431",
+   "kind": "expect-true",
+   "line": 431,
+   "returnCode": 1,
+   "failures": 0,
+   "errors": 1,
+   "killed": true,
+   "killingTests": {
+    "test_ledger_rules": 1
+   }
+  },
+  {
+   "id": "M050",
+   "mutant": "expect-true: line 433",
+   "kind": "expect-true",
+   "line": 433,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_ledger_rules": 1
+   }
+  },
+  {
+   "id": "M051",
+   "mutant": "expect-true: line 436",
+   "kind": "expect-true",
+   "line": 436,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_ledger_rules": 1
+   }
+  },
+  {
+   "id": "M052",
+   "mutant": "expect-true: line 437",
+   "kind": "expect-true",
+   "line": 437,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_ledger_rules": 1
+   }
+  },
+  {
+   "id": "M053",
+   "mutant": "expect-true: line 438",
+   "kind": "expect-true",
+   "line": 438,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_ledger_rules": 1
+   }
+  },
+  {
+   "id": "M054",
+   "mutant": "expect-true: line 440",
+   "kind": "expect-true",
+   "line": 440,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_ledger_rules": 1
+   }
+  },
+  {
+   "id": "M055",
+   "mutant": "expect-true: line 442",
+   "kind": "expect-true",
+   "line": 442,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_ledger_rules": 1
+   }
+  },
+  {
+   "id": "M056",
+   "mutant": "expect-true: line 443",
+   "kind": "expect-true",
+   "line": 443,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_ledger_rules": 1
+   }
+  },
+  {
+   "id": "M057",
+   "mutant": "expect-true: line 444",
+   "kind": "expect-true",
+   "line": 444,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_ledger_rules": 1
+   }
+  },
+  {
+   "id": "M058",
+   "mutant": "expect-true: line 445",
+   "kind": "expect-true",
+   "line": 445,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_ledger_rules": 1
+   }
+  },
+  {
+   "id": "M059",
+   "mutant": "expect-true: line 446",
+   "kind": "expect-true",
+   "line": 446,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_ledger_rules": 1
+   }
+  },
+  {
+   "id": "M060",
+   "mutant": "drop-append: line 225",
+   "kind": "drop-append",
+   "line": 225,
+   "returnCode": 1,
+   "failures": 14,
+   "errors": 1,
+   "killed": true,
+   "killingTests": {
+    "test_article_links_and_structure": 1,
+    "test_changes_outside_scope_and_file_status": 1,
+    "test_cross_item_hits_need_a_fixed_order_limitation": 1,
+    "test_disclosure_register_and_moved_translation": 1,
+    "test_inbound_next_deferrals": 1,
+    "test_japanese_adaptations": 1,
+    "test_kept_word_link_card_scan": 1,
+    "test_ledger_rules": 1,
+    "test_planned_adaptations_and_w21_deferral": 1,
+    "test_projection_counts_and_next_availability": 1,
+    "test_prompt_blank_and_vocabulary_offsets": 1,
+    "test_revision_and_ledger_mode": 1,
+    "test_script_entry_point_exits_with_audit_status": 1,
+    "test_set_counts_and_next_decisions": 1,
+    "test_word_omission_register_matches_scope_and_target": 1
+   }
+  },
+  {
+   "id": "M061",
+   "mutant": "drop-append: line 341",
+   "kind": "drop-append",
+   "line": 341,
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_cross_item_hits_need_a_fixed_order_limitation": 1
+   }
+  },
+  {
+   "id": "M062",
+   "mutant": "drop-append: line 357",
+   "kind": "drop-append",
+   "line": 357,
+   "returnCode": 1,
+   "failures": 3,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_kept_word_link_card_scan": 1,
+    "test_revision_and_ledger_mode": 1,
+    "test_word_omission_register_matches_scope_and_target": 1
+   }
+  },
+  {
+   "id": "M063",
+   "mutant": "drop-append: line 450",
+   "kind": "drop-append",
+   "line": 450,
+   "returnCode": 1,
+   "failures": 2,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_ledger_rules": 1,
+    "test_revision_and_ledger_mode": 1
+   }
+  },
+  {
+   "id": "M064",
+   "mutant": "semantic: external links treated as relative",
+   "kind": "semantic",
+   "line": 130,
+   "anchor": "if \"://\" in m[2] or m[2].startswith(\"mailto:\"):",
+   "replacement": "if False:",
+   "returnCode": 1,
+   "failures": 15,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_article_links_and_structure": 1,
+    "test_changes_outside_scope_and_file_status": 1,
+    "test_cross_item_hits_need_a_fixed_order_limitation": 1,
+    "test_disclosure_register_and_moved_translation": 1,
+    "test_fixture_passes_with_and_without_ledger": 1,
+    "test_inbound_next_deferrals": 1,
+    "test_japanese_adaptations": 1,
+    "test_kept_word_link_card_scan": 1,
+    "test_ledger_rules": 1,
+    "test_planned_adaptations_and_w21_deferral": 1,
+    "test_projection_counts_and_next_availability": 1,
+    "test_prompt_blank_and_vocabulary_offsets": 1,
+    "test_revision_and_ledger_mode": 1,
+    "test_set_counts_and_next_decisions": 1,
+    "test_word_omission_register_matches_scope_and_target": 1
+   }
+  },
+  {
+   "id": "M065",
+   "mutant": "semantic: link fragment ignored",
+   "kind": "semantic",
+   "line": 132,
+   "anchor": "file, _, fragment = m[2].partition(\"#\")",
+   "replacement": "file, fragment = m[2], \"\"",
+   "returnCode": 1,
+   "failures": 15,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_article_links_and_structure": 1,
+    "test_changes_outside_scope_and_file_status": 1,
+    "test_cross_item_hits_need_a_fixed_order_limitation": 1,
+    "test_disclosure_register_and_moved_translation": 1,
+    "test_fixture_passes_with_and_without_ledger": 1,
+    "test_inbound_next_deferrals": 1,
+    "test_japanese_adaptations": 1,
+    "test_kept_word_link_card_scan": 1,
+    "test_ledger_rules": 1,
+    "test_planned_adaptations_and_w21_deferral": 1,
+    "test_projection_counts_and_next_availability": 1,
+    "test_prompt_blank_and_vocabulary_offsets": 1,
+    "test_revision_and_ledger_mode": 1,
+    "test_set_counts_and_next_decisions": 1,
+    "test_word_omission_register_matches_scope_and_target": 1
+   }
+  },
+  {
+   "id": "M066",
+   "mutant": "semantic: japanese counter empty",
+   "kind": "semantic",
+   "line": 143,
+   "anchor": "return Counter(JAPANESE.findall(LINK.sub(lambda m: m[1], text)))",
+   "replacement": "return Counter()",
+   "returnCode": 1,
+   "failures": 15,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_article_links_and_structure": 1,
+    "test_changes_outside_scope_and_file_status": 1,
+    "test_cross_item_hits_need_a_fixed_order_limitation": 1,
+    "test_disclosure_register_and_moved_translation": 1,
+    "test_fixture_passes_with_and_without_ledger": 1,
+    "test_inbound_next_deferrals": 1,
+    "test_japanese_adaptations": 1,
+    "test_kept_word_link_card_scan": 1,
+    "test_ledger_rules": 1,
+    "test_planned_adaptations_and_w21_deferral": 1,
+    "test_projection_counts_and_next_availability": 1,
+    "test_prompt_blank_and_vocabulary_offsets": 1,
+    "test_revision_and_ledger_mode": 1,
+    "test_set_counts_and_next_decisions": 1,
+    "test_word_omission_register_matches_scope_and_target": 1
+   }
+  },
+  {
+   "id": "M067",
+   "mutant": "semantic: japanese counts link destinations",
+   "kind": "semantic",
+   "line": 143,
+   "anchor": "LINK.sub(lambda m: m[1], text)",
+   "replacement": "text",
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_article_links_and_structure": 1
+   }
+  },
+  {
+   "id": "M068",
+   "mutant": "semantic: fragments: left context ignored",
+   "kind": "semantic",
+   "line": 155,
+   "anchor": "out.add(left[0][-k:] + answer)",
+   "replacement": "pass",
+   "returnCode": 1,
+   "failures": 5,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_cross_item_hits_need_a_fixed_order_limitation": 1,
+    "test_fixture_passes_with_and_without_ledger": 1,
+    "test_kept_word_link_card_scan": 1,
+    "test_revision_and_ledger_mode": 1,
+    "test_word_omission_register_matches_scope_and_target": 1
+   }
+  },
+  {
+   "id": "M069",
+   "mutant": "semantic: fragments: right context ignored",
+   "kind": "semantic",
+   "line": 157,
+   "anchor": "out.add(answer + right[0][:k])",
+   "replacement": "pass",
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_cross_item_hits_need_a_fixed_order_limitation": 1
+   }
+  },
+  {
+   "id": "M070",
+   "mutant": "semantic: fragments: one character only",
+   "kind": "semantic",
+   "line": 153,
+   "anchor": "for k in (1, 2):",
+   "replacement": "for k in (1,):",
+   "returnCode": 1,
+   "failures": 4,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_fixture_passes_with_and_without_ledger": 1,
+    "test_kept_word_link_card_scan": 1,
+    "test_revision_and_ledger_mode": 1,
+    "test_word_omission_register_matches_scope_and_target": 1
+   }
+  },
+  {
+   "id": "M071",
+   "mutant": "semantic: word_links: every span",
+   "kind": "semantic",
+   "line": 164,
+   "anchor": "for i, s in enumerate(e.get(\"vocabulary\", {}).get(\"spans\", [])) if \"word\" in s]",
+   "replacement": "for i, s in enumerate(e.get(\"vocabulary\", {}).get(\"spans\", [])) if s.get(\"word\")] + [(\"x\", 0, \"x\")]",
+   "returnCode": 1,
+   "failures": 15,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_article_links_and_structure": 1,
+    "test_changes_outside_scope_and_file_status": 1,
+    "test_cross_item_hits_need_a_fixed_order_limitation": 1,
+    "test_disclosure_register_and_moved_translation": 1,
+    "test_fixture_passes_with_and_without_ledger": 1,
+    "test_inbound_next_deferrals": 1,
+    "test_japanese_adaptations": 1,
+    "test_kept_word_link_card_scan": 1,
+    "test_ledger_rules": 1,
+    "test_planned_adaptations_and_w21_deferral": 1,
+    "test_projection_counts_and_next_availability": 1,
+    "test_prompt_blank_and_vocabulary_offsets": 1,
+    "test_revision_and_ledger_mode": 1,
+    "test_set_counts_and_next_decisions": 1,
+    "test_word_omission_register_matches_scope_and_target": 1
+   }
+  },
+  {
+   "id": "M072",
+   "mutant": "semantic: learner_strings: lists ignored",
+   "kind": "semantic",
+   "line": 172,
+   "anchor": "return [s for v in value for s in learner_strings(v, key)]",
+   "replacement": "return []",
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_cross_item_hits_need_a_fixed_order_limitation": 1
+   }
+  },
+  {
+   "id": "M073",
+   "mutant": "semantic: learner_strings: any key",
+   "kind": "semantic",
+   "line": 173,
+   "anchor": "return [value] if key in LEARNER and isinstance(value, str) else []",
+   "replacement": "return [value] if isinstance(value, str) else []",
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_cross_item_hits_need_a_fixed_order_limitation": 1
+   }
+  },
+  {
+   "id": "M074",
+   "mutant": "semantic: cross_hits: later items scanned",
+   "kind": "semantic",
+   "line": 182,
+   "anchor": "for earlier in items[:j]:",
+   "replacement": "for earlier in items[j + 1:]:",
+   "returnCode": 1,
+   "failures": 2,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_cross_item_hits_need_a_fixed_order_limitation": 1,
+    "test_fixture_passes_with_and_without_ledger": 1
+   }
+  },
+  {
+   "id": "M075",
+   "mutant": "semantic: limited: LIMIT prefix ignored",
+   "kind": "semantic",
+   "line": 193,
+   "anchor": "if not note.startswith(LIMIT):",
+   "replacement": "if False:",
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_cross_item_hits_need_a_fixed_order_limitation": 1
+   }
+  },
+  {
+   "id": "M076",
+   "mutant": "semantic: limited: ranges ignored",
+   "kind": "semantic",
+   "line": 198,
+   "anchor": "named |= set(ids[ids.index(a):ids.index(b) + 1])",
+   "replacement": "pass",
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_cross_item_hits_need_a_fixed_order_limitation": 1
+   }
+  },
+  {
+   "id": "M077",
+   "mutant": "semantic: limited: word boundary dropped",
+   "kind": "semantic",
+   "line": 195,
+   "anchor": "r\"(?<![\\w-])\" + re.escape(i) + r\"(?![\\w-])\"",
+   "replacement": "re.escape(i)",
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_cross_item_hits_need_a_fixed_order_limitation": 1
+   }
+  },
+  {
+   "id": "M078",
+   "mutant": "semantic: inbound_next: W23 sets scanned",
+   "kind": "semantic",
+   "line": 207,
+   "anchor": "if not (p.startswith(\"grammar/\") and p.endswith(\".json\")) or p in SETS:",
+   "replacement": "if not (p.startswith(\"grammar/\") and p.endswith(\".json\")):",
+   "returnCode": 1,
+   "failures": 15,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_article_links_and_structure": 1,
+    "test_changes_outside_scope_and_file_status": 1,
+    "test_cross_item_hits_need_a_fixed_order_limitation": 1,
+    "test_disclosure_register_and_moved_translation": 1,
+    "test_fixture_passes_with_and_without_ledger": 1,
+    "test_inbound_next_deferrals": 1,
+    "test_japanese_adaptations": 1,
+    "test_kept_word_link_card_scan": 1,
+    "test_ledger_rules": 1,
+    "test_planned_adaptations_and_w21_deferral": 1,
+    "test_projection_counts_and_next_availability": 1,
+    "test_prompt_blank_and_vocabulary_offsets": 1,
+    "test_revision_and_ledger_mode": 1,
+    "test_set_counts_and_next_decisions": 1,
+    "test_word_omission_register_matches_scope_and_target": 1
+   }
+  },
+  {
+   "id": "M079",
+   "mutant": "semantic: inbound_next: unparsed fallback dropped",
+   "kind": "semantic",
+   "line": 213,
+   "anchor": "out += found if len(found) == len(parsed) else [(p, 0, \"unparsed\")]",
+   "replacement": "out += found",
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_inbound_next_deferrals": 1
+   }
+  },
+  {
+   "id": "M080",
+   "mutant": "semantic: tree: wanted filter ignored",
+   "kind": "semantic",
+   "line": 112,
+   "anchor": "wanted is None or any(p == w or p.startswith(w) for w in wanted)",
+   "replacement": "True",
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_tree_reads_wanted_blobs": 1
+   }
+  },
+  {
+   "id": "M081",
+   "mutant": "semantic: first-phase errors do not stop",
+   "kind": "semantic",
+   "line": 235,
+   "anchor": "    if errors:\n        return {",
+   "replacement": "    if False:\n        return {",
+   "returnCode": 1,
+   "failures": 0,
+   "errors": 2,
+   "killed": true,
+   "killingTests": {
+    "test_changes_outside_scope_and_file_status": 1,
+    "test_script_entry_point_exits_with_audit_status": 1
+   }
+  },
+  {
+   "id": "M082",
+   "mutant": "semantic: groups only from W23 sets",
+   "kind": "semantic",
+   "line": 240,
+   "anchor": "if p.startswith(\"grammar/\") and p.endswith(\".json\"):\n            groups |=",
+   "replacement": "if p in SETS:\n            groups |=",
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_projection_counts_and_next_availability": 1
+   }
+  },
+  {
+   "id": "M083",
+   "mutant": "semantic: omission span index ignored",
+   "kind": "semantic",
+   "line": 309,
+   "anchor": ".get(\"spans\", [])[index:index + 1]",
+   "replacement": ".get(\"spans\", [])[0:1]",
+   "returnCode": 1,
+   "failures": 15,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_article_links_and_structure": 1,
+    "test_changes_outside_scope_and_file_status": 1,
+    "test_cross_item_hits_need_a_fixed_order_limitation": 1,
+    "test_disclosure_register_and_moved_translation": 1,
+    "test_fixture_passes_with_and_without_ledger": 1,
+    "test_inbound_next_deferrals": 1,
+    "test_japanese_adaptations": 1,
+    "test_kept_word_link_card_scan": 1,
+    "test_ledger_rules": 1,
+    "test_planned_adaptations_and_w21_deferral": 1,
+    "test_projection_counts_and_next_availability": 1,
+    "test_prompt_blank_and_vocabulary_offsets": 1,
+    "test_revision_and_ledger_mode": 1,
+    "test_set_counts_and_next_decisions": 1,
+    "test_word_omission_register_matches_scope_and_target": 1
+   }
+  },
+  {
+   "id": "M084",
+   "mutant": "semantic: omitted word kept in projection",
+   "kind": "semantic",
+   "line": 312,
+   "anchor": "del span[0][\"word\"]",
+   "replacement": "pass",
+   "returnCode": 1,
+   "failures": 15,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_article_links_and_structure": 1,
+    "test_changes_outside_scope_and_file_status": 1,
+    "test_cross_item_hits_need_a_fixed_order_limitation": 1,
+    "test_disclosure_register_and_moved_translation": 1,
+    "test_fixture_passes_with_and_without_ledger": 1,
+    "test_inbound_next_deferrals": 1,
+    "test_japanese_adaptations": 1,
+    "test_kept_word_link_card_scan": 1,
+    "test_ledger_rules": 1,
+    "test_planned_adaptations_and_w21_deferral": 1,
+    "test_projection_counts_and_next_availability": 1,
+    "test_prompt_blank_and_vocabulary_offsets": 1,
+    "test_revision_and_ledger_mode": 1,
+    "test_set_counts_and_next_decisions": 1,
+    "test_word_omission_register_matches_scope_and_target": 1
+   }
+  },
+  {
+   "id": "M085",
+   "mutant": "semantic: walk continues after key mismatch",
+   "kind": "semantic",
+   "line": 283,
+   "anchor": "\"{where}: keys differ\"):\n                    return",
+   "replacement": "\"{where}: keys differ\"):\n                    pass",
+   "returnCode": 1,
+   "failures": 0,
+   "errors": 1,
+   "killed": true,
+   "killingTests": {
+    "test_word_omission_register_matches_scope_and_target": 1
+   }
+  },
+  {
+   "id": "M086",
+   "mutant": "semantic: learner Latin check dropped",
+   "kind": "semantic",
+   "line": 293,
+   "anchor": "CYRILLIC.search(b) and not LATIN.search(b)",
+   "replacement": "CYRILLIC.search(b)",
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_projection_counts_and_next_availability": 1
+   }
+  },
+  {
+   "id": "M087",
+   "mutant": "semantic: learner text without Latin source checked",
+   "kind": "semantic",
+   "line": 291,
+   "anchor": "elif isinstance(a, str) and at and at[-1] in LEARNER and LATIN.search(a):",
+   "replacement": "elif isinstance(a, str) and at and at[-1] in LEARNER:",
+   "returnCode": 1,
+   "failures": 15,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_article_links_and_structure": 1,
+    "test_changes_outside_scope_and_file_status": 1,
+    "test_cross_item_hits_need_a_fixed_order_limitation": 1,
+    "test_disclosure_register_and_moved_translation": 1,
+    "test_fixture_passes_with_and_without_ledger": 1,
+    "test_inbound_next_deferrals": 1,
+    "test_japanese_adaptations": 1,
+    "test_kept_word_link_card_scan": 1,
+    "test_ledger_rules": 1,
+    "test_planned_adaptations_and_w21_deferral": 1,
+    "test_projection_counts_and_next_availability": 1,
+    "test_prompt_blank_and_vocabulary_offsets": 1,
+    "test_revision_and_ledger_mode": 1,
+    "test_set_counts_and_next_decisions": 1,
+    "test_word_omission_register_matches_scope_and_target": 1
+   }
+  },
+  {
+   "id": "M088",
+   "mutant": "semantic: Japanese drop allowance ignored",
+   "kind": "semantic",
+   "line": 299,
+   "anchor": "missing = dropped - allowed",
+   "replacement": "missing = dropped",
+   "returnCode": 1,
+   "failures": 15,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_article_links_and_structure": 1,
+    "test_changes_outside_scope_and_file_status": 1,
+    "test_cross_item_hits_need_a_fixed_order_limitation": 1,
+    "test_disclosure_register_and_moved_translation": 1,
+    "test_fixture_passes_with_and_without_ledger": 1,
+    "test_inbound_next_deferrals": 1,
+    "test_japanese_adaptations": 1,
+    "test_kept_word_link_card_scan": 1,
+    "test_ledger_rules": 1,
+    "test_planned_adaptations_and_w21_deferral": 1,
+    "test_projection_counts_and_next_availability": 1,
+    "test_prompt_blank_and_vocabulary_offsets": 1,
+    "test_revision_and_ledger_mode": 1,
+    "test_set_counts_and_next_decisions": 1,
+    "test_word_omission_register_matches_scope_and_target": 1
+   }
+  },
+  {
+   "id": "M089",
+   "mutant": "semantic: used adaptation never recorded",
+   "kind": "semantic",
+   "line": 298,
+   "anchor": "seen.add(where)",
+   "replacement": "pass",
+   "returnCode": 1,
+   "failures": 15,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_article_links_and_structure": 1,
+    "test_changes_outside_scope_and_file_status": 1,
+    "test_cross_item_hits_need_a_fixed_order_limitation": 1,
+    "test_disclosure_register_and_moved_translation": 1,
+    "test_fixture_passes_with_and_without_ledger": 1,
+    "test_inbound_next_deferrals": 1,
+    "test_japanese_adaptations": 1,
+    "test_kept_word_link_card_scan": 1,
+    "test_ledger_rules": 1,
+    "test_planned_adaptations_and_w21_deferral": 1,
+    "test_projection_counts_and_next_availability": 1,
+    "test_prompt_blank_and_vocabulary_offsets": 1,
+    "test_revision_and_ledger_mode": 1,
+    "test_set_counts_and_next_decisions": 1,
+    "test_word_omission_register_matches_scope_and_target": 1
+   }
+  },
+  {
+   "id": "M090",
+   "mutant": "semantic: non-learner type check dropped",
+   "kind": "semantic",
+   "line": 302,
+   "anchor": "expect(b == a and type(b) is type(a)",
+   "replacement": "expect(b == a",
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_projection_counts_and_next_availability": 1
+   }
+  },
+  {
+   "id": "M091",
+   "mutant": "semantic: several blanks accepted",
+   "kind": "semantic",
+   "line": 321,
+   "anchor": "exercise[\"prompt\"].count(BLANK) == 1",
+   "replacement": "exercise[\"prompt\"].count(BLANK) >= 1",
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_prompt_blank_and_vocabulary_offsets": 1
+   }
+  },
+  {
+   "id": "M092",
+   "mutant": "semantic: span end ignored",
+   "kind": "semantic",
+   "line": 328,
+   "anchor": "prompt[s[\"start\"]:s[\"end\"]] == s[\"text\"]",
+   "replacement": "prompt[s[\"start\"]:s[\"start\"] + len(s[\"text\"])] == s[\"text\"]",
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_prompt_blank_and_vocabulary_offsets": 1
+   }
+  },
+  {
+   "id": "M093",
+   "mutant": "semantic: moved translation not anchored",
+   "kind": "semantic",
+   "line": 335,
+   "anchor": "said = re.match(re.escape(MOVED)",
+   "replacement": "said = re.search(re.escape(MOVED)",
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_disclosure_register_and_moved_translation": 1
+   }
+  },
+  {
+   "id": "M094",
+   "mutant": "semantic: cross hits not diffed against target",
+   "kind": "semantic",
+   "line": 340,
+   "anchor": "for hit in sorted(ru_cross - en_cross):",
+   "replacement": "for hit in sorted(ru_cross):",
+   "returnCode": 1,
+   "failures": 15,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_article_links_and_structure": 1,
+    "test_changes_outside_scope_and_file_status": 1,
+    "test_cross_item_hits_need_a_fixed_order_limitation": 1,
+    "test_disclosure_register_and_moved_translation": 1,
+    "test_fixture_passes_with_and_without_ledger": 1,
+    "test_inbound_next_deferrals": 1,
+    "test_japanese_adaptations": 1,
+    "test_kept_word_link_card_scan": 1,
+    "test_ledger_rules": 1,
+    "test_planned_adaptations_and_w21_deferral": 1,
+    "test_projection_counts_and_next_availability": 1,
+    "test_prompt_blank_and_vocabulary_offsets": 1,
+    "test_revision_and_ledger_mode": 1,
+    "test_set_counts_and_next_decisions": 1,
+    "test_word_omission_register_matches_scope_and_target": 1
+   }
+  },
+  {
+   "id": "M095",
+   "mutant": "semantic: limitation needs one id only",
+   "kind": "semantic",
+   "line": 344,
+   "anchor": "any({a, b} <= n for n in notes)",
+   "replacement": "any(a in n or b in n for n in notes)",
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_cross_item_hits_need_a_fixed_order_limitation": 1
+   }
+  },
+  {
+   "id": "M096",
+   "mutant": "semantic: registered scan hits ignored",
+   "kind": "semantic",
+   "line": 355,
+   "anchor": "registered_hits = {h for h in KEPT_SCAN_HITS if h[0] in prompts}",
+   "replacement": "registered_hits = set()",
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_kept_word_link_card_scan": 1
+   }
+  },
+  {
+   "id": "M097",
+   "mutant": "semantic: source word links counted from Russian",
+   "kind": "semantic",
+   "line": 366,
+   "anchor": "\"wordLinks\": len(kept), \"sourceWordLinks\": len(word_links(en))}",
+   "replacement": "\"wordLinks\": len(kept), \"sourceWordLinks\": len(kept)}",
+   "returnCode": 1,
+   "failures": 15,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_article_links_and_structure": 1,
+    "test_changes_outside_scope_and_file_status": 1,
+    "test_cross_item_hits_need_a_fixed_order_limitation": 1,
+    "test_disclosure_register_and_moved_translation": 1,
+    "test_fixture_passes_with_and_without_ledger": 1,
+    "test_inbound_next_deferrals": 1,
+    "test_japanese_adaptations": 1,
+    "test_kept_word_link_card_scan": 1,
+    "test_ledger_rules": 1,
+    "test_planned_adaptations_and_w21_deferral": 1,
+    "test_projection_counts_and_next_availability": 1,
+    "test_prompt_blank_and_vocabulary_offsets": 1,
+    "test_revision_and_ledger_mode": 1,
+    "test_set_counts_and_next_decisions": 1,
+    "test_word_omission_register_matches_scope_and_target": 1
+   }
+  },
+  {
+   "id": "M098",
+   "mutant": "semantic: next decision kind ignored",
+   "kind": "semantic",
+   "line": 370,
+   "anchor": "if d.get(\"path\") == p and d.get(\"decision\") == \"kept\")",
+   "replacement": "if d.get(\"path\") == p)",
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_set_counts_and_next_decisions": 1
+   }
+  },
+  {
+   "id": "M099",
+   "mutant": "semantic: inbound deferral presence ignored",
+   "kind": "semantic",
+   "line": 270,
+   "anchor": "e.get(\"sourcePath\") not in paths and e.get(\"inRussianTree\") is False",
+   "replacement": "e.get(\"inRussianTree\") is False",
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_inbound_next_deferrals": 1
+   }
+  },
+  {
+   "id": "M100",
+   "mutant": "semantic: planned adaptation prefix ignored",
+   "kind": "semantic",
+   "line": 254,
+   "anchor": "a.startswith(\"W23\") for v in scope",
+   "replacement": "bool(a) for v in scope",
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_planned_adaptations_and_w21_deferral": 1
+   }
+  },
+  {
+   "id": "M101",
+   "mutant": "semantic: article source not LF-normalized",
+   "kind": "semantic",
+   "line": 383,
+   "anchor": "en, ru = lf(source[ARTICLE]).decode(\"utf-8\")",
+   "replacement": "en, ru = source[ARTICLE].decode(\"utf-8\")",
+   "returnCode": 0,
+   "failures": 0,
+   "errors": 0,
+   "killed": false,
+   "killingTests": {}
+  },
+  {
+   "id": "M102",
+   "mutant": "semantic: link label partly Japanese accepted",
+   "kind": "semantic",
+   "line": 388,
+   "anchor": "JAPANESE.fullmatch(label)",
+   "replacement": "JAPANESE.search(label)",
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_article_links_and_structure": 1
+   }
+  },
+  {
+   "id": "M103",
+   "mutant": "semantic: deferred line link check dropped",
+   "kind": "semantic",
+   "line": 406,
+   "anchor": "and lines and not any(\n            LINK.search(x) for x in lines if e.get(\"destination\") in x)",
+   "replacement": "and lines",
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_article_links_and_structure": 1
+   }
+  },
+  {
+   "id": "M104",
+   "mutant": "semantic: deferred range end ignored",
+   "kind": "semantic",
+   "line": 404,
+   "anchor": "int(last or first)",
+   "replacement": "int(first)",
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_article_links_and_structure": 1
+   }
+  },
+  {
+   "id": "M105",
+   "mutant": "semantic: table and quote marks unchecked",
+   "kind": "semantic",
+   "line": 420,
+   "anchor": "for mark in (\"#\", \"|\", \">\"):",
+   "replacement": "for mark in (\"#\",):",
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_article_links_and_structure": 1
+   }
+  },
+  {
+   "id": "M106",
+   "mutant": "semantic: ledger git raw hash unchecked",
+   "kind": "semantic",
+   "line": 435,
+   "anchor": "for key in RU_HASHES[:2]:",
+   "replacement": "for key in RU_HASHES[:1]:",
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_ledger_rules": 1
+   }
+  },
+  {
+   "id": "M107",
+   "mutant": "semantic: ledger removed base records ignored",
+   "kind": "semantic",
+   "line": 448,
+   "anchor": "for p in sorted(base_records.keys() | records.keys()):",
+   "replacement": "for p in sorted(records.keys()):",
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_ledger_rules": 1
+   }
+  },
+  {
+   "id": "M108",
+   "mutant": "semantic: ledger outside changes ignored",
+   "kind": "semantic",
+   "line": 449,
+   "anchor": "if p not in PATHS and records.get(p) != base_records.get(p):",
+   "replacement": "if False:",
+   "returnCode": 1,
+   "failures": 2,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_ledger_rules": 1,
+    "test_revision_and_ledger_mode": 1
+   }
+  },
+  {
+   "id": "M109",
+   "mutant": "semantic: snapshot changed set empty",
+   "kind": "semantic",
+   "line": 463,
+   "anchor": "changed = {p for p in base_oids.keys() | oids.keys() if base_oids.get(p) != oids.get(p)}",
+   "replacement": "changed = set()",
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_revision_and_ledger_mode": 1
+   }
+  },
+  {
+   "id": "M110",
+   "mutant": "semantic: snapshot cards not loaded",
+   "kind": "semantic",
+   "line": 462,
+   "anchor": "current.update(tree(revision, cards)[1])",
+   "replacement": "pass",
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_revision_and_ledger_mode": 1
+   }
+  },
+  {
+   "id": "M111",
+   "mutant": "semantic: snapshot ledger never loaded",
+   "kind": "semantic",
+   "line": 470,
+   "anchor": "records, base_records = load(revision), load(BASE)",
+   "replacement": "records, base_records = None, None",
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_revision_and_ledger_mode": 1
+   }
+  },
+  {
+   "id": "M112",
+   "mutant": "semantic: verifiedLedger ignores errors",
+   "kind": "semantic",
+   "line": 482,
+   "anchor": "report[\"verifiedLedger\"] = args.ledger and not report[\"errors\"]",
+   "replacement": "report[\"verifiedLedger\"] = args.ledger",
+   "returnCode": 1,
+   "failures": 1,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_revision_and_ledger_mode": 1
+   }
+  },
+  {
+   "id": "M113",
+   "mutant": "semantic: main report never written",
+   "kind": "semantic",
+   "line": 483,
+   "anchor": "    if args.output:\n",
+   "replacement": "    if False:\n",
+   "returnCode": 1,
+   "failures": 0,
+   "errors": 1,
+   "killed": true,
+   "killingTests": {
+    "test_revision_and_ledger_mode": 1
+   }
+  },
+  {
+   "id": "M114",
+   "mutant": "semantic: main exit always 0",
+   "kind": "semantic",
+   "line": 489,
+   "anchor": "return int(bool(report[\"errors\"]))",
+   "replacement": "return 0",
+   "returnCode": 1,
+   "failures": 2,
+   "errors": 0,
+   "killed": true,
+   "killingTests": {
+    "test_revision_and_ledger_mode": 1,
+    "test_script_entry_point_exits_with_audit_status": 1
+   }
+  }
+ ]
+}
