@@ -186,6 +186,23 @@ class W22ClosureTests(unittest.TestCase):
             with self.subTest(old=old, new=new):
                 self.assertEqual([fragment], self.errors(self.changed(NEW, old, new)))
 
+    def test_quoted_example_fragments_are_checked(self):
+        # Review 001 finding 1: a sentence closed by 。」 before its reading was not extracted.
+        fragment = f"{NEW}: example/reading fragments differ from source (text, separator or order)"
+        quoted = ("- 「何を買う」と書いてください。 (「なにをかう」とかいてください。)\n"
+                  "- 「何、もう一度。」 (「なに、もういちど。」)\n")
+        self.source[NEW] += quoted.replace("\n", "\r\n").encode()
+        self.current[NEW] += quoted.encode()
+        report = self.audit()
+        self.assertEqual([], report["errors"])
+        self.assertEqual(5, report["records"][NEW]["exampleFragments"])
+        first, second = quoted.splitlines()
+        cases = ((quoted, f"{second}\n{first}\n"),
+                 ("「何、もう一度。」 (", "「何、もう一度。」\t("))
+        for old, new in cases:
+            with self.subTest(old=old, new=new):
+                self.assertEqual([fragment], self.errors(self.changed(NEW, old, new)))
+
     def test_existing_cards_change_only_by_wrappers_registered_edits_and_restored_lines(self):
         cases = ((OLD, "[コ, ゴ]", "[ゴ]", UNLISTED), (OLD, "[コ, ゴ]", "[コ, ク, ゴ]", UNLISTED),
                  (OLD, "[コ, ゴ]", "[コ, ゴ, ム]", UNLISTED), (OLD, "[コ, ゴ]", "[ゴ, コ]", UNLISTED),

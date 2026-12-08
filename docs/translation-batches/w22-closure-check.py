@@ -24,11 +24,16 @@ COHORT = {f"words/{w}.md" for w in """
 WHOLE = set()
 # Russian-only quiz guards appended after the source list; evidence in EVIDENCE.
 RU_ONLY_EXCLUSIONS = {f"words/{k}.md": v for k, v in {
-    "先程": ["このあいだ", "近頃", "ばかり"], "分解": ["検査"], "問い合わせ": ["請求"], "増やす": ["寄せる"], "命ずる": ["言い付ける"],
+    "先程": ["このあいだ", "近頃", "ばかり"], "分解": ["検査"], "問い合わせ": ["請求"], "増やす": ["寄せる", "広める"], "命ずる": ["言い付ける"],
     "受験": ["参加"], "原始": ["開始"], "利害": ["興味", "関心"], "在学": ["教育"], "助かる": ["安心"]}.items()}
-JAPANESE, fragments, tree, body, reference_fields = (W13[k] for k in (
-    "JAPANESE", "fragments", "tree", "body", "reference_fields"))
+JAPANESE, tree, body, reference_fields = (W13[k] for k in ("JAPANESE", "tree", "body", "reference_fields"))
 LINK, links, meta, digest = (W10[k] for k in ("LINK", "links", "metadata", "digest"))
+# W13's fragment pattern, also accepting closing quotation marks after the terminator (何々: 「…。」 (「…。」)).
+FRAGMENT = re.compile(W13["FRAGMENT"].pattern.replace("[。？！?!])", "[。？！?!][」』]*)", 1))
+
+
+def fragments(data):
+    return [m.groups() for m in FRAGMENT.finditer(body(data).replace("\r\n", "\n"))]
 
 
 def lf(data):
