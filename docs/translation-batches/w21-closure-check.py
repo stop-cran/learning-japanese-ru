@@ -55,6 +55,18 @@ JAPANESE_ADAPTATIONS = {"grammar/basic-particles.json": {
     "exercises/21/explanation": ["電車で"],
     "exercises/24/explanation": ["バスに乗りません", "バスで行きます"],
     "exercises/25/explanation": ["電車に乗ります", "電車で行きます"],
+    # Time-type feedback names only the item's own expression and compares 五時/五時間, so it no longer
+    # classifies the following prompt (recheck 002 F3).
+    "exercises/50/evidence": ["九時"],
+    "exercises/50/options/0/rationale": ["九時"],
+    "exercises/50/explanation": ["三時", "三時間"],
+    "exercises/51/evidence": ["三時"],
+    "exercises/51/options/0/rationale": ["三時"],
+    "exercises/51/explanation": ["三時", "三時間"],
+    "exercises/52/evidence": ["二時間"],
+    "exercises/52/options/0/rationale": ["二時間"],
+    "exercises/53/evidence": ["三時間"],
+    "exercises/53/options/0/rationale": ["三時間"],
 }}
 # Vocabulary `word` links omitted because the Russian card example reveals the answer, or, where the scope
 # record marks the entry precaution only, as a conservative choice: path -> exercise -> span index -> word.
