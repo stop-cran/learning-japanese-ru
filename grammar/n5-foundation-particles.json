@@ -1,0 +1,726 @@
+{
+  "schemaVersion": 1,
+  "id": "n5-foundation-particles",
+  "title": "Основы существительных и частиц: существование, пространство и движение",
+  "article": "articles/japanese-nouns-and-basic-particles.md",
+  "constructions": [
+    {
+      "id": "animate",
+      "label": "Люди и животные: いる"
+    },
+    {
+      "id": "inanimate",
+      "label": "Предметы и растения: ある"
+    },
+    {
+      "id": "spatial-existence",
+      "label": "Пространственная именная группа + に"
+    },
+    {
+      "id": "spatial-activity",
+      "label": "Пространственная именная группа + で"
+    },
+    {
+      "id": "route",
+      "label": "Путь, по которому движутся"
+    },
+    {
+      "id": "departure",
+      "label": "Место, которое покидают"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "existence",
+      "label": "Существование: いる или ある, включая отрицание",
+      "constructions": [
+        "animate",
+        "inanimate"
+      ]
+    },
+    {
+      "id": "space",
+      "label": "Пространственные именные группы: место нахождения или место действия",
+      "constructions": [
+        "spatial-existence",
+        "spatial-activity"
+      ]
+    },
+    {
+      "id": "movement",
+      "label": "を при глаголах движения: путь или исходная точка",
+      "constructions": [
+        "route",
+        "departure"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "n5-particles-cat-present",
+      "jlpt": 5,
+      "target": "animate",
+      "relationship": "existence",
+      "prompt": "庭に猫が____。",
+      "translation": "В саду есть кошка. Впишите глагол существования в утвердительной форме на ます непрошедшего времени.",
+      "evidence": "Выберите обычный глагол существования для того, о ком или о чём идёт речь, и сохраните указанную форму: утвердительную или отрицательную, в вежливом стиле.",
+      "explanation": "Для обычного высказывания о том, что где-то есть животное, используйте いる／います.",
+      "answer": "animate",
+      "acceptedAnswers": [
+        "います",
+        "居ます"
+      ],
+      "options": [
+        {
+          "id": "animate",
+          "label": "います",
+          "rationale": "Для обычного высказывания о том, что где-то есть животное, используйте いる／います."
+        },
+        {
+          "id": "inanimate",
+          "label": "あります",
+          "rationale": "Это обычный глагол существования для другого класса предметов и существ, а не для этой сцены."
+        }
+      ],
+      "vocabulary": {
+        "schemaVersion": 1,
+        "promptSha256": "9b8b5cf11b296f4b76d8d8af57f39a762f8712d9ee005629e4863e766646dd91",
+        "spans": [
+          {
+            "start": 0,
+            "end": 1,
+            "text": "庭",
+            "reading": "にわ",
+            "headword": "庭",
+            "gloss": "сад"
+          },
+          {
+            "start": 2,
+            "end": 3,
+            "text": "猫",
+            "reading": "ねこ",
+            "headword": "猫",
+            "gloss": "кошка"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n5-particles-teacher-absent",
+      "jlpt": 5,
+      "target": "animate",
+      "relationship": "existence",
+      "prompt": "先生は教室に____。",
+      "translation": "Учителя нет в классе. Впишите глагол существования в отрицательной форме на ます непрошедшего времени.",
+      "evidence": "Выберите обычный глагол существования для того, о ком или о чём идёт речь, и сохраните указанную форму: утвердительную или отрицательную, в вежливом стиле.",
+      "explanation": "Отрицание от います — いません: отсутствует учитель, а не неодушевлённый предмет.",
+      "answer": "animate",
+      "acceptedAnswers": [
+        "いません",
+        "居ません"
+      ],
+      "options": [
+        {
+          "id": "animate",
+          "label": "いません",
+          "rationale": "Отрицание от います — いません: отсутствует учитель, а не неодушевлённый предмет."
+        },
+        {
+          "id": "inanimate",
+          "label": "ありません",
+          "rationale": "Это обычный глагол существования для другого класса предметов и существ, а не для этой сцены."
+        }
+      ],
+      "vocabulary": {
+        "schemaVersion": 1,
+        "promptSha256": "4d9dd7a99730d930761572900e16a2c95362913e58e728e6fc8c4e5155e5f1b7",
+        "spans": [
+          {
+            "start": 0,
+            "end": 2,
+            "text": "先生",
+            "reading": "せんせい",
+            "headword": "先生",
+            "gloss": "учитель"
+          },
+          {
+            "start": 3,
+            "end": 5,
+            "text": "教室",
+            "reading": "きょうしつ",
+            "headword": "教室",
+            "gloss": "класс, классная комната"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n5-particles-flowers-present",
+      "jlpt": 5,
+      "target": "inanimate",
+      "relationship": "existence",
+      "prompt": "庭に花が____。",
+      "translation": "В саду есть цветы. Впишите глагол существования в утвердительной форме на ます непрошедшего времени.",
+      "evidence": "Выберите обычный глагол существования для того, о ком или о чём идёт речь, и сохраните указанную форму: утвердительную или отрицательную, в вежливом стиле.",
+      "explanation": "С растениями здесь обычно употребляется ある, хотя биологически они живые.",
+      "answer": "inanimate",
+      "acceptedAnswers": [
+        "あります",
+        "有ります",
+        "在ります"
+      ],
+      "options": [
+        {
+          "id": "inanimate",
+          "label": "あります",
+          "rationale": "С растениями здесь обычно употребляется ある, хотя биологически они живые."
+        },
+        {
+          "id": "animate",
+          "label": "います",
+          "rationale": "Это обычный глагол существования для другого класса предметов и существ, а не для этой сцены."
+        }
+      ],
+      "vocabulary": {
+        "schemaVersion": 1,
+        "promptSha256": "7902ab81178df8c4e3771dc2e6e57947e82cb0edb3c8f9c0b62ebbe3a7a1a126",
+        "spans": [
+          {
+            "start": 0,
+            "end": 1,
+            "text": "庭",
+            "reading": "にわ",
+            "headword": "庭",
+            "gloss": "сад"
+          },
+          {
+            "start": 2,
+            "end": 3,
+            "text": "花",
+            "reading": "はな",
+            "headword": "花",
+            "gloss": "цветок"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n5-particles-desk-absent",
+      "jlpt": 5,
+      "target": "inanimate",
+      "relationship": "existence",
+      "prompt": "部屋に机は____。",
+      "translation": "В комнате нет стола. Впишите глагол существования в отрицательной форме на ます непрошедшего времени.",
+      "evidence": "Выберите обычный глагол существования для того, о ком или о чём идёт речь, и сохраните указанную форму: утвердительную или отрицательную, в вежливом стиле.",
+      "explanation": "Об отсутствии этого неодушевлённого предмета говорят ありません; простое ない — другой стиль, не тот, что требуется.",
+      "answer": "inanimate",
+      "acceptedAnswers": [
+        "ありません",
+        "有りません",
+        "在りません"
+      ],
+      "options": [
+        {
+          "id": "inanimate",
+          "label": "ありません",
+          "rationale": "Об отсутствии этого неодушевлённого предмета говорят ありません; простое ない — другой стиль, не тот, что требуется."
+        },
+        {
+          "id": "animate",
+          "label": "いません",
+          "rationale": "Это обычный глагол существования для другого класса предметов и существ, а не для этой сцены."
+        }
+      ],
+      "vocabulary": {
+        "schemaVersion": 1,
+        "promptSha256": "ad6610fc818e6a80fb6fc145d8a3837e19705d1dcf1bf07ebed73397024421fc",
+        "spans": [
+          {
+            "start": 0,
+            "end": 2,
+            "text": "部屋",
+            "reading": "へや",
+            "headword": "部屋",
+            "gloss": "комната"
+          },
+          {
+            "start": 3,
+            "end": 4,
+            "text": "机",
+            "reading": "つくえ",
+            "headword": "机",
+            "gloss": "стол"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n5-particles-book-desk",
+      "jlpt": 5,
+      "target": "spatial-existence",
+      "relationship": "space",
+      "prompt": "____本があります。",
+      "translation": "На столе лежит книга. Соберите из 机（つくえ）, «стол», и 上（うえ）, «верх», группу места с помощью соединительной частицы и частицы места; впишите всю группу места целиком.",
+      "evidence": "Постройте группу «опорное существительное + の + пространственное существительное», а затем подберите частицу места к данному сказуемому.",
+      "explanation": "の связывает опорный предмет с 上; に отмечает, где находится книга.",
+      "answer": "spatial-existence",
+      "acceptedAnswers": [
+        "机の上に",
+        "つくえの上に",
+        "机のうえに",
+        "つくえのうえに"
+      ],
+      "options": [
+        {
+          "id": "spatial-existence",
+          "label": "机の上に",
+          "rationale": "の связывает опорный предмет с 上; に отмечает, где находится книга."
+        },
+        {
+          "id": "spatial-activity",
+          "label": "机の上で",
+          "rationale": "Эта частица места подходит к другому типу сказуемого, а не к данному."
+        }
+      ],
+      "vocabulary": {
+        "schemaVersion": 1,
+        "promptSha256": "729dd4c02cb9ec0ef131f04867b4db942ae1e21bc07f1a9421d30a382d668bcd",
+        "spans": [
+          {
+            "start": 4,
+            "end": 5,
+            "text": "本",
+            "reading": "ほん",
+            "headword": "本",
+            "gloss": "книга"
+          },
+          {
+            "start": 6,
+            "end": 10,
+            "text": "あります",
+            "reading": "あります",
+            "headword": "ある",
+            "gloss": "есть, находится (о предметах)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n5-particles-dog-bank",
+      "jlpt": 5,
+      "target": "spatial-existence",
+      "relationship": "space",
+      "prompt": "____犬がいます。",
+      "translation": "За банком есть собака. Соберите 銀行（ぎんこう）, «банк», и 後ろ（うしろ）, «сзади, позади», с помощью соединительной частицы и частицы места.",
+      "evidence": "Постройте группу «опорное существительное + の + пространственное существительное», а затем подберите частицу места к данному сказуемому.",
+      "explanation": "銀行の後ろ — пространственная именная группа; に указывает, что собака находится там.",
+      "answer": "spatial-existence",
+      "acceptedAnswers": [
+        "銀行の後ろに",
+        "ぎんこうの後ろに",
+        "銀行のうしろに",
+        "ぎんこうのうしろに"
+      ],
+      "options": [
+        {
+          "id": "spatial-existence",
+          "label": "銀行の後ろに",
+          "rationale": "銀行の後ろ — пространственная именная группа; に указывает, что собака находится там."
+        },
+        {
+          "id": "spatial-activity",
+          "label": "銀行の後ろで",
+          "rationale": "Эта частица места подходит к другому типу сказуемого, а не к данному."
+        }
+      ],
+      "vocabulary": {
+        "schemaVersion": 1,
+        "promptSha256": "0ce75e16ec2cc9c173d10daa8eb9bc70a6e54c155861724a010e8c1f6f763edf",
+        "spans": [
+          {
+            "start": 4,
+            "end": 5,
+            "text": "犬",
+            "reading": "いぬ",
+            "headword": "犬",
+            "gloss": "собака"
+          },
+          {
+            "start": 6,
+            "end": 9,
+            "text": "います",
+            "reading": "います",
+            "headword": "いる",
+            "gloss": "есть, находится (о людях и животных)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n5-particles-study-window",
+      "jlpt": 5,
+      "target": "spatial-activity",
+      "relationship": "space",
+      "prompt": "____勉強します。",
+      "translation": "Я занимаюсь справа от окна. Соберите 窓（まど）, «окно», и 右（みぎ）, «правая сторона», с помощью соединительной частицы и частицы места.",
+      "evidence": "Постройте группу «опорное существительное + の + пространственное существительное», а затем подберите частицу места к данному сказуемому.",
+      "explanation": "の образует 窓の右, а で отмечает место, где идут занятия.",
+      "answer": "spatial-activity",
+      "acceptedAnswers": [
+        "窓の右で",
+        "まどの右で",
+        "窓のみぎで",
+        "まどのみぎで"
+      ],
+      "options": [
+        {
+          "id": "spatial-activity",
+          "label": "窓の右で",
+          "rationale": "の образует 窓の右, а で отмечает место, где идут занятия."
+        },
+        {
+          "id": "spatial-existence",
+          "label": "窓の右に",
+          "rationale": "Эта частица места подходит к другому типу сказуемого, а не к данному."
+        }
+      ],
+      "vocabulary": {
+        "schemaVersion": 1,
+        "promptSha256": "7eece0d7b9d7c8bf1f63e8206b285c33468bd9520e5b4954e57a0271876e38da",
+        "spans": [
+          {
+            "start": 4,
+            "end": 9,
+            "text": "勉強します",
+            "reading": "べんきょうします",
+            "headword": "勉強する",
+            "gloss": "заниматься, учиться"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n5-particles-wait-school",
+      "jlpt": 5,
+      "target": "spatial-activity",
+      "relationship": "space",
+      "prompt": "____待ちます。",
+      "translation": "Я жду снаружи, у школы. Соберите 学校（がっこう）, «школа», и 外（そと）, «снаружи», с помощью соединительной частицы и частицы места действия.",
+      "evidence": "Постройте группу «опорное существительное + の + пространственное существительное», а затем подберите частицу места к данному сказуемому.",
+      "explanation": "Требуемая группа места действия получает で после 学校の外; для に нужна другая рамка сказуемого, например いる.",
+      "answer": "spatial-activity",
+      "acceptedAnswers": [
+        "学校の外で",
+        "がっこうの外で",
+        "学校のそとで",
+        "がっこうのそとで"
+      ],
+      "options": [
+        {
+          "id": "spatial-activity",
+          "label": "学校の外で",
+          "rationale": "Требуемая группа места действия получает で после 学校の外; для に нужна другая рамка сказуемого, например いる."
+        },
+        {
+          "id": "spatial-existence",
+          "label": "学校の外に",
+          "rationale": "Эта частица места подходит к другому типу сказуемого, а не к данному."
+        }
+      ],
+      "vocabulary": {
+        "schemaVersion": 1,
+        "promptSha256": "032b198ab56b193c97d6df2a5bfc28308ae93de300f76a02bfdc0fa42343fe77",
+        "spans": [
+          {
+            "start": 4,
+            "end": 8,
+            "text": "待ちます",
+            "reading": "まちます",
+            "headword": "待つ",
+            "gloss": "ждать"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n5-particles-route-bridge",
+      "jlpt": 5,
+      "target": "route",
+      "relationship": "movement",
+      "prompt": "「橋を渡りました。」→____。",
+      "translation": "Глагол: 渡る（わたる）. Определите, что выражает группа с を: 通り道（とおりみち）, «путь, по которому движутся», или 出発点（しゅっぱつてん）, «место или транспорт, которые покидают».",
+      "evidence": "Отношение определяет глагол движения; を не всегда обычный показатель прямого дополнения.",
+      "explanation": "Перевод: «Я перешёл мост» (渡る — «переходить, пересекать»). Путь — то, по чему проходят; исходная точка — то, что покидают. Ни в том, ни в другом случае само место не обязательно физически затрагивается.",
+      "answer": "route",
+      "acceptedAnswers": [
+        "通り道",
+        "とおりみち"
+      ],
+      "options": [
+        {
+          "id": "route",
+          "label": "通り道",
+          "rationale": "Это соответствует отношению, которое задаёт глагол движения."
+        },
+        {
+          "id": "departure",
+          "label": "出発点",
+          "rationale": "Это не соответствует отношению, которое задаёт глагол движения."
+        }
+      ],
+      "vocabulary": {
+        "schemaVersion": 1,
+        "promptSha256": "e53e011ce350beaa60125ce0babf1d7b9a4a883fb75d958eed689a40b195d141",
+        "spans": [
+          {
+            "start": 1,
+            "end": 2,
+            "text": "橋",
+            "reading": "はし",
+            "headword": "橋",
+            "gloss": "мост"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n5-particles-route-park",
+      "jlpt": 5,
+      "target": "route",
+      "relationship": "movement",
+      "prompt": "「公園を歩きました。」→____。",
+      "translation": "Глагол: 歩く（あるく）. Определите, что выражает группа с を: 通り道（とおりみち）, «путь, по которому движутся», или 出発点（しゅっぱつてん）, «место или транспорт, которые покидают».",
+      "evidence": "Отношение определяет глагол движения; を не всегда обычный показатель прямого дополнения.",
+      "explanation": "Перевод: «Я прошёлся по парку» (歩く — «ходить пешком»). Путь — то, по чему проходят; исходная точка — то, что покидают. Ни в том, ни в другом случае само место не обязательно физически затрагивается.",
+      "answer": "route",
+      "acceptedAnswers": [
+        "通り道",
+        "とおりみち"
+      ],
+      "options": [
+        {
+          "id": "route",
+          "label": "通り道",
+          "rationale": "Это соответствует отношению, которое задаёт глагол движения."
+        },
+        {
+          "id": "departure",
+          "label": "出発点",
+          "rationale": "Это не соответствует отношению, которое задаёт глагол движения."
+        }
+      ],
+      "vocabulary": {
+        "schemaVersion": 1,
+        "promptSha256": "794632ba3103f3b3c533021b0d8911e1003a6bd84a2580b76dced993202ba88a",
+        "spans": [
+          {
+            "start": 1,
+            "end": 3,
+            "text": "公園",
+            "reading": "こうえん",
+            "headword": "公園",
+            "gloss": "парк"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n5-particles-departure-house",
+      "jlpt": 5,
+      "target": "departure",
+      "relationship": "movement",
+      "prompt": "「家を出ました。」→____。",
+      "translation": "Глагол: 出る（でる）. Определите, что выражает группа с を: 通り道（とおりみち）, «путь, по которому движутся», или 出発点（しゅっぱつてん）, «место или транспорт, которые покидают».",
+      "evidence": "Отношение определяет глагол движения; を не всегда обычный показатель прямого дополнения.",
+      "explanation": "Перевод: «Я вышел из дома» (出る — «выходить, уходить»). Путь — то, по чему проходят; исходная точка — то, что покидают. Ни в том, ни в другом случае само место не обязательно физически затрагивается.",
+      "answer": "departure",
+      "acceptedAnswers": [
+        "出発点",
+        "しゅっぱつてん"
+      ],
+      "options": [
+        {
+          "id": "route",
+          "label": "通り道",
+          "rationale": "Это не соответствует отношению, которое задаёт глагол движения."
+        },
+        {
+          "id": "departure",
+          "label": "出発点",
+          "rationale": "Это соответствует отношению, которое задаёт глагол движения."
+        }
+      ],
+      "vocabulary": {
+        "schemaVersion": 1,
+        "promptSha256": "48de7bf6bcd54fef503ef057bef526b55b4921f7bd3e61f1de9fea20f8fb90ce",
+        "spans": [
+          {
+            "start": 1,
+            "end": 2,
+            "text": "家",
+            "reading": "いえ",
+            "headword": "家",
+            "gloss": "дом"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n5-particles-departure-bus",
+      "jlpt": 5,
+      "target": "departure",
+      "relationship": "movement",
+      "prompt": "「バスを降りました。」→____。",
+      "translation": "Глагол: 降りる（おりる）. Определите, что выражает группа с を: 通り道（とおりみち）, «путь, по которому движутся», или 出発点（しゅっぱつてん）, «место или транспорт, которые покидают».",
+      "evidence": "Отношение определяет глагол движения; を не всегда обычный показатель прямого дополнения.",
+      "explanation": "Перевод: «Я вышел из автобуса» (降りる — «сходить, высаживаться»). Путь — то, по чему проходят; исходная точка — то, что покидают. Ни в том, ни в другом случае само место не обязательно физически затрагивается.",
+      "answer": "departure",
+      "acceptedAnswers": [
+        "出発点",
+        "しゅっぱつてん"
+      ],
+      "options": [
+        {
+          "id": "route",
+          "label": "通り道",
+          "rationale": "Это не соответствует отношению, которое задаёт глагол движения."
+        },
+        {
+          "id": "departure",
+          "label": "出発点",
+          "rationale": "Это соответствует отношению, которое задаёт глагол движения."
+        }
+      ],
+      "vocabulary": {
+        "schemaVersion": 1,
+        "promptSha256": "b91910e7f7ef317e22f889bb39acd399e7bb613efa018506b6992bb278f7e058",
+        "spans": [
+          {
+            "start": 1,
+            "end": 3,
+            "text": "バス",
+            "reading": "ばす",
+            "headword": "バス",
+            "gloss": "автобус"
+          }
+        ]
+      }
+    }
+  ],
+  "introductionGroups": [
+    {
+      "id": "n5-foundation-particles-existence",
+      "label": "Существование: いる или ある, включая отрицание",
+      "facets": [
+        {
+          "id": "animate",
+          "label": "Люди и животные: いる"
+        },
+        {
+          "id": "inanimate",
+          "label": "Предметы и растения: ある"
+        }
+      ],
+      "members": [
+        {
+          "exerciseId": "n5-particles-cat-present",
+          "facetId": "animate",
+          "exampleKey": "garden-cat"
+        },
+        {
+          "exerciseId": "n5-particles-teacher-absent",
+          "facetId": "animate",
+          "exampleKey": "absent-teacher"
+        },
+        {
+          "exerciseId": "n5-particles-flowers-present",
+          "facetId": "inanimate",
+          "exampleKey": "garden-flowers"
+        },
+        {
+          "exerciseId": "n5-particles-desk-absent",
+          "facetId": "inanimate",
+          "exampleKey": "no-desk"
+        }
+      ],
+      "next": [],
+      "requires": []
+    },
+    {
+      "id": "n5-foundation-particles-space",
+      "label": "Пространственные именные группы: место нахождения или место действия",
+      "facets": [
+        {
+          "id": "spatial-existence",
+          "label": "Пространственная именная группа + に"
+        },
+        {
+          "id": "spatial-activity",
+          "label": "Пространственная именная группа + で"
+        }
+      ],
+      "members": [
+        {
+          "exerciseId": "n5-particles-book-desk",
+          "facetId": "spatial-existence",
+          "exampleKey": "book-on-desk"
+        },
+        {
+          "exerciseId": "n5-particles-dog-bank",
+          "facetId": "spatial-existence",
+          "exampleKey": "dog-behind-bank"
+        },
+        {
+          "exerciseId": "n5-particles-study-window",
+          "facetId": "spatial-activity",
+          "exampleKey": "study-window-right"
+        },
+        {
+          "exerciseId": "n5-particles-wait-school",
+          "facetId": "spatial-activity",
+          "exampleKey": "wait-outside-school"
+        }
+      ],
+      "next": [],
+      "requires": []
+    },
+    {
+      "id": "n5-foundation-particles-movement",
+      "label": "を при глаголах движения: путь или исходная точка",
+      "facets": [
+        {
+          "id": "route",
+          "label": "Путь, по которому движутся"
+        },
+        {
+          "id": "departure",
+          "label": "Место, которое покидают"
+        }
+      ],
+      "members": [
+        {
+          "exerciseId": "n5-particles-route-bridge",
+          "facetId": "route",
+          "exampleKey": "crossing-bridge"
+        },
+        {
+          "exerciseId": "n5-particles-route-park",
+          "facetId": "route",
+          "exampleKey": "walking-through-park"
+        },
+        {
+          "exerciseId": "n5-particles-departure-house",
+          "facetId": "departure",
+          "exampleKey": "leaving-house"
+        },
+        {
+          "exerciseId": "n5-particles-departure-bus",
+          "facetId": "departure",
+          "exampleKey": "getting-off-bus"
+        }
+      ],
+      "next": [],
+      "requires": []
+    }
+  ]
+}
