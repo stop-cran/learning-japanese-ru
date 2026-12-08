@@ -185,8 +185,14 @@ no updated one.
 - **Omitted exclusions: unchanged at 19 pairs on 12 records**: 司 (監, 督), 奨 (督), 循 (応), 盆 (器, 盤), 系 (隊),
   堪 (抵), 徳 (義, 功, 援), 恩 (謝, 義), 激 (摩), 索 (偵), 耐 (忍, 抗, 抵) and 製 (創).
 
-No base gap was found: no target link to a cohort word was missing from the base records' omissions. Acceptance
-and progress require separate evidence.
+No base gap was found: no target link to a cohort word was missing from the base records' omissions.
+
+Acceptance and progress require separate evidence. The acceptance revision
+`df10e4b548d9b09a55f15833868fdc3219a86598` records these counts: 60 new records, each with `sourceCommit`
+`d63eadfa`, W22 evidence and a W22 adaptation note, and no change to any existing record. The checker's `--ledger`
+run on that revision reports no errors, and its output ([closure final](w22-closure-final.json)) equals candidate 002
+apart from `revision` and `verifiedLedger`. [Validation 002](w22-author-validation-002.json) records the audit and the
+negative control: the same `--ledger` run on `9ef73d70`, before acceptance, fails with 60 missing-record errors.
 
 ## Byte proof and its limits
 
@@ -258,7 +264,12 @@ scope.
 | W20 | 65 | the 60 new lessons, 4 articles and `grammar/basic-particles.json` (W21 runtime) |
 | W21 | 63 | the 60 new lessons and the W22 checker, register and test |
 
-All 15 closure test modules (W8–W22, 190 tests) pass on `9ef73d70`, within the full suite of 317 tests. No
+On the acceptance revision `df10e4b5` the live counts are the same except W19 (172) and W21 (74). Each gains exactly
+11 errors and loses none: one per W22 record file added after `bb48159`, each reported as a change outside that
+wave's scope. [Validation 002](w22-author-validation-002.json) lists the counts and the files.
+
+All 15 closure test modules (W8–W22, 190 tests) pass on `9ef73d70` and on `df10e4b5`, each time within the full suite
+of 317 tests. No
 historical checker or signed receipt was modified. None of these measurements demonstrates device behavior or
 release readiness.
 
@@ -275,6 +286,10 @@ release readiness.
   by the target exclusion. (The first version of this record called it class S; review 001 corrected it.)
 - The absence and inbound scans covered 5,858 base files, more than W20's 5,796, because W20 and W21 added files.
 - W11's checker has no `--output` option, so its replay was read from standard output.
+- The independent reviewer rechecked the records commit `22518035` in recheck 002. It did not recheck the records-only
+  commit `929ae50b` (the recheck record), the acceptance commit `df10e4b5` or the commit adding validation 002 and
+  this acceptance text; these are checked by script and, before merge, by the self-review, not by the independent
+  reviewer.
 - No English observation: no target inconsistency was found in this wave's scope.
 
 No ordinary Russian entry, release, media, device or checkpoint authority is claimed.

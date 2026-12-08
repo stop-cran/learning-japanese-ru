@@ -1,0 +1,326 @@
+{
+ "kind": "corrected-learner-mechanical-validation",
+ "date": "2026-12-08",
+ "supersedesForCurrentLearnerBytes": "w22-author-validation-001.json",
+ "publishedBaseline": "79aa4e57e4b8949d90ecd7089d60c59a847964b1",
+ "englishTarget": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "learnerRevision": "9ef73d707c165afa0074d697f224714c1a683bd7",
+ "learnerChangesSinceValidation001": {
+  "fromRevision": "7333fc43a3285b852c81651fe3cda5b1f3b118ba",
+  "commits": [
+   {
+    "commit": "aa770e14b8f6ce1a977a97bbc38f4bbc7aded0e5",
+    "cards": [
+     {
+      "path": "words/増やす.md",
+      "lines": [
+       9
+      ],
+      "basis": "review 001 F2"
+     },
+     {
+      "path": "words/偶数.md",
+      "lines": [
+       31
+      ],
+      "basis": "review 001 F3"
+     },
+     {
+      "path": "words/命ずる.md",
+      "lines": [
+       42,
+       43,
+       44
+      ],
+      "basis": "review 001 F3"
+     }
+    ]
+   },
+   {
+    "commit": "9ef73d707c165afa0074d697f224714c1a683bd7",
+    "cards": [
+     {
+      "path": "words/命ずる.md",
+      "lines": [
+       43,
+       44
+      ],
+      "basis": "author-found correction of the 望む contrast, recorded in w22-words-review-resolution-001.md"
+     }
+    ]
+   }
+  ],
+  "statusRegister": "w22-status-edits.json is unchanged (0 edits); the checker pins its SHA-256.",
+  "check": "git diff 7333fc43..9ef73d70 over kanji, words, counters, articles, grammar, strokes, curriculum, scenes and images changes exactly 3 files: words/増やす.md and words/偶数.md (1 insertion, 1 deletion each) and words/命ずる.md (aa770e14 replaces lines 42-45 with 42-44; 9ef73d70 replaces lines 43-44), 5 insertions and 6 deletions in all. 7333fc43 is records-only, so its learner bytes equal bb48159. manifest.json changes at the records commit 22518035. From 9ef73d70 to the acceptance revision no learner file changes, and from 22518035 to the acceptance revision manifest.json does not change."
+ },
+ "generatedManifestRevision": "22518035f97fe2d6be3d282497b64ab562fdbc18",
+ "acceptanceRevision": "df10e4b548d9b09a55f15833868fdc3219a86598",
+ "environment": "Windows, Python 3.13.14",
+ "manifest": {
+  "sha256": "43026cec304455dde8584493f25788871a4f413f032dacc8152451353c798bc3",
+  "bytes": 616678,
+  "entries": 6863,
+  "contentVersion": "26651b37906610ab",
+  "generatedTwiceByteIdentically": true,
+  "note": "Regenerated twice on the acceptance revision; both outputs equal the manifest committed at 22518035 (blob 1aa1c2c5), and git status reported manifest.json unchanged. entries counts the files map; build_manifest also reports 3 images and 2 scenes (6,868 in total). Validation 001 measured sha256 74a28656… and contentVersion 0f4d100aea2bd696 before review 001's learner fixes."
+ },
+ "contentValidator": {
+  "command": "python -X utf8 -B tools/validate.py",
+  "exit": 0,
+  "output": "0 error(s)"
+ },
+ "unitTests": {
+  "command": "python -X utf8 -B -m unittest discover -s tools -p test_*.py",
+  "exit": 0,
+  "tests": 317,
+  "seconds": 85.984
+ },
+ "closureSuites": {
+  "command": "python -X utf8 -B -m unittest discover -s tools -p test_w*_closure.py",
+  "exit": 0,
+  "tests": 190,
+  "seconds": 41.574,
+  "perWave": {
+   "w8": 4,
+   "w9": 7,
+   "w10": 9,
+   "w11": 6,
+   "w12": 8,
+   "w13": 9,
+   "w14": 12,
+   "w15": 16,
+   "w16": 19,
+   "w17": 17,
+   "w18": 22,
+   "w19": 14,
+   "w20": 17,
+   "w21": 12,
+   "w22": 18
+  }
+ },
+ "w22Closure": {
+  "checkerSha256": "3e3861fc72369aedcd4860aaaf2cd32ead023df0c56b3e0090dae66518de4211",
+  "testsSha256": "ade7abe38d0e30dc448a1f45a6110dc8515031d75119fca21741ebf5a382d3ee",
+  "fixtureTests": 18,
+  "statusRegister": {
+   "path": "docs/translation-batches/w22-status-edits.json",
+   "edits": 0,
+   "sha256": "0e2bdf018783c14d0f709ce2f4431f3af52bc7b4bffd6b8e088238a875efdeeb"
+  },
+  "russianOnlyGuards": {
+   "cards": 10,
+   "values": 14,
+   "sourceValues": 225,
+   "totalValues": 239,
+   "pairs": "先程→このあいだ, 近頃, ばかり; 分解→検査; 問い合わせ→請求; 増やす→寄せる, 広める; 命ずる→言い付ける; 受験→参加; 原始→開始; 利害→興味, 関心; 在学→教育; 助かる→安心",
+   "note": "Validation 001 recorded 13 values on 10 cards; review 001 F2 added 増やす→広める."
+  },
+  "exampleFragments": {
+   "count": 121,
+   "note": "Review 001 F1 replaced the inherited example-fragment pattern with a W22-local one that accepts closing quotation marks (w22-closure-check.py lines 31-36). Validation 001's 120 fragments were counted with the inherited pattern; source and Russian lessons each contain 121 matched fragments."
+  },
+  "mutants": {
+   "rerun": true,
+   "campaign": "002",
+   "checkerSha256": "3e3861fc72369aedcd4860aaaf2cd32ead023df0c56b3e0090dae66518de4211",
+   "ranAt": "2026-12-08T13:16:47+00:00",
+   "fixtureTests": 18,
+   "mutants": 93,
+   "survived": 0,
+   "kinds": {
+    "expect-true": 25,
+    "drop-append": 10,
+    "semantic": 58
+   },
+   "withTestErrors": 9,
+   "killedByFailuresOnly": 84,
+   "killedOnlyByTestErrors": [
+    "semantic: missing cohort lesson falls through",
+    "semantic: example fragment count not reported",
+    "semantic: front matter parsed for every group",
+    "semantic: missing inbound card falls through",
+    "semantic: ledger sweep base default removed",
+    "semantic: report file never written"
+   ],
+   "supplementary": {
+    "ranAt": "2026-12-08T13:19:34+00:00",
+    "mutants": 2,
+    "survived": 0
+   },
+   "exhaustive": false,
+   "reason": "The checker and tests changed at aa770e14 (review 001 F1 and F2), so campaign 001 was rerun on it as campaign 002 with its 91 mutants (sites at or after old line 32 moved 5 lines down) plus two semantic mutants for the new lines (M092 restores the inherited pattern, M093 drops the CRLF normalization of the card body), recorded in w22-mutation-sites-002.json. The checker and tools/test_w22_closure.py are byte-identical from aa770e14 to the acceptance revision, so campaign 002 applies unchanged."
+  },
+  "learnerRevisionWithoutLedger": {
+   "command": "python -X utf8 -B docs/translation-batches/w22-closure-check.py --revision 9ef73d707c165afa0074d697f224714c1a683bd7",
+   "exit": 0,
+   "errors": [],
+   "verifiedLedger": false,
+   "decisions": {
+    "author": 60
+   },
+   "output": "w22-closure-candidate-002.json",
+   "outputSha256": "c218235e75d75c1ba4c05df66e075123bab396853337549f7f448eece1d954cf",
+   "note": "The committed candidate-002 is this run's output; recheck 002 reproduced it."
+  },
+  "acceptanceRevisionWithLedger": {
+   "command": "python -X utf8 -B docs/translation-batches/w22-closure-check.py --revision df10e4b548d9b09a55f15833868fdc3219a86598 --ledger",
+   "exit": 0,
+   "errors": [],
+   "verifiedLedger": true,
+   "decisions": {
+    "author": 60
+   },
+   "output": "w22-closure-final.json",
+   "outputSha256": "1b52e21a7393b3bb382cdba9f2ff3dfbc5213a89202e1b6b34dc254895d365de",
+   "note": "A second run gave identical bytes. Apart from revision and verifiedLedger, its content equals candidate-002."
+  },
+  "learnerRevisionWithLedgerNegativeControl": {
+   "revision": "9ef73d707c165afa0074d697f224714c1a683bd7",
+   "command": "python -X utf8 -B docs/translation-batches/w22-closure-check.py --revision 9ef73d707c165afa0074d697f224714c1a683bd7 --ledger",
+   "exit": 1,
+   "errors": 60,
+   "breakdown": {
+    "missing ledger record": 60
+   },
+   "note": "At 9ef73d70 the learner bytes equal those of the acceptance revision and the committed ledger is still the published baseline 79aa4e57 one, so the --ledger mode fails exactly on the 60 missing records. W22 changes no existing record, so no other error is expected."
+  },
+  "russianProseNegativeControl": "Mechanical only for confinement: the fixture tests show that unregistered prose edits on existing cards fail as unlisted changes; W22 changes no existing card, w22-status-edits.json registers 0 edits, and the checker pins its SHA-256. The checker does not judge the meaning of the new lessons' Russian; that rests on review 001 and recheck 002."
+ },
+ "historicalReplay": {
+  "acceptedTrees": {
+   "w8": [
+    "c9042d017c509e9e34b09b75ab365998936f913a",
+    0
+   ],
+   "w9": [
+    "0d2a21d268687a5ecb7dc62acc0657e8adb1a287",
+    0
+   ],
+   "w10": [
+    "d9381479af052f59cfc39da44b4c87484baa3412",
+    0
+   ],
+   "w11": [
+    "8364ea0a24af1194fdae97db2fff7f0d808480eb",
+    0
+   ],
+   "w12": [
+    "1ea9a086ddee149ac23b7a4b034e702bd39d637f",
+    0
+   ],
+   "w13": [
+    "84f30c232864b979f6dd3ed8c51e6ff829963c9b",
+    0
+   ],
+   "w14": [
+    "88b00032bb52a06d598b63d04fef60570de1d2b6",
+    0
+   ],
+   "w15": [
+    "56344ff8bd78a56812118c99906233dbaec83056",
+    0
+   ],
+   "w16": [
+    "4e3af28c5b26a4c335597fda45fb1bd300f8d798",
+    0
+   ],
+   "w17": [
+    "8ce19763d6d6019fa3e8465cdbaa92b496684346",
+    0
+   ],
+   "w18": [
+    "0816548a1fdd8c7cda256a8afe8b308f16cd02ce",
+    0
+   ],
+   "w19": [
+    "1bf9f9fe66a887528f7d8c135581624527e5f535",
+    0
+   ],
+   "w20": [
+    "17c884907303383ae9514a2446ff9e82f369ceb1",
+    0
+   ],
+   "w21": [
+    "d0286c14b5afbff5b25ccc30ca93db899992a4b3",
+    0
+   ]
+  },
+  "rerun": false,
+  "acceptedTreesSource": "Carried from w22-author-validation-001.json; not rerun, because the accepted trees and their checkers are immutable Git objects.",
+  "checkerBytesUnchangedAtAcceptance": true,
+  "liveErrorsOnRevision": {
+   "revision": "df10e4b548d9b09a55f15833868fdc3219a86598",
+   "w8": 8,
+   "w9": 18,
+   "w10": 1086,
+   "w11": 1,
+   "w12": 929,
+   "w13": 899,
+   "w14": 756,
+   "w15": 697,
+   "w16": 511,
+   "w17": 434,
+   "w18": 129,
+   "w19": 172,
+   "w20": 65,
+   "w21": 74
+  },
+  "note": "The W8-W21 checker and test files are byte-identical at 79aa4e57 and the acceptance revision, and their fixture suites passed on the acceptance revision (closureSuites). Live counts are informational: those checkers are receipts bound to their own trees. Validation 001 recorded the same W8-W18 and W20 counts on bb48159, with W19 at 161 and W21 at 63. At the acceptance revision W19 and W21 each report 11 more errors and no earlier error disappears; the 11 added errors in each are exactly the 11 W22 record files added after bb48159 (author validation 001, candidates 001 and 002, mutation sites 001 and 002, intake, reconciliation, review 001, resolution 001, recheck 002 and reviewed source), each reported as a change outside that wave's scope."
+ },
+ "postManifestArchiveBudget": {
+  "command": "python -X utf8 -B tools/check_content_budget.py",
+  "exit": 0,
+  "files": 6877,
+  "entries": 6886,
+  "retainedBytes": 20766901,
+  "inflatedBytes": 20785065,
+  "localZipBytes": 10167167,
+  "listeningTaskMediaBytes": 0
+ },
+ "afterIndependentRecheck": {
+  "contentVersion": [
+   "566aec4cd4b05055",
+   "26651b37906610ab"
+  ],
+  "progress": {
+   "reviewed-current": [
+    5940,
+    6000
+   ],
+   "source-changed": [
+    868,
+    868
+   ],
+   "pending": [
+    4241,
+    4181
+   ],
+   "draft-reviewed-runtime-blocked": [
+    2,
+    2
+   ]
+  },
+  "progressGeneratedTwiceSha256": "042dd71f3b94da8635b72d395db2f2a08d1c468512cf452fad822e4be983d28c",
+  "trackingSha256": "894d05e5589bb139abdbd18a77cd156a4dd4b74a59e3d1763b10e8a7bf60006f",
+  "reviewedSourceSha256": "5c8507a63bc649ed3d936844dc196efaaf132455785d2315fe0d7cf0045122c8",
+  "audit": "From the published baseline 79aa4e57 to the acceptance revision df10e4b5, tracking grows from 6,808 to 6,868 records (60 added: word lessons, each with sourceCommit d63eadfa, coverage complete and status accepted; none removed; no existing record changes). omittedOptionalLinks stay at 587 values on 404 records. omittedQuizExclusions stay at 19 pairs on 12 records. omittedQuizReadings stay at 1 value on 1 record (倣 quizOnyomi ホウ). No top-level field changes; checkpoint and checkpointAuthority stay null.",
+  "evidencePaths": "Each of the 60 W22 records cites the same 8 W22 evidence files (intake, reconciliation, status register, closure-final, review 001, resolution 001, recheck 002, reviewed source); with w22-closure-final.json committed, every one exists. No path is doubled."
+ },
+ "addedLinks": {
+  "inboundCards": 0,
+  "wrappers": 0,
+  "destinations": 0,
+  "exampleFragments": 121,
+  "restoredQuizReadings": {
+   "records": 0,
+   "values": 0
+  }
+ },
+ "disclosures": [
+  "translation_progress refuses to overwrite its output, so docs/translation-progress.json was regenerated twice into a temporary directory and copied; the two outputs were identical.",
+  "The acceptance ledger was written by a session helper that does not check evidence presence, before w22-closure-final.json existed; the --ledger run above then verified the accepted ledger, and this commit adds the cited file. With that file present, a script confirmed that all 8 cited W22 evidence paths exist and none is doubled; docs/translation-tracking.json was not rewritten (SHA-256 894d05e5589bb139abdbd18a77cd156a4dd4b74a59e3d1763b10e8a7bf60006f).",
+  "The records-only commit 929ae50b (recheck record), the acceptance commit df10e4b5 and the commit adding this record are checked by script and, before merge, by the self-review; the independent reviewer did not recheck them.",
+  "Recheck 002's optional O3 (say that the embedded review 001 body is the message with one terminal LF added) is adopted by its note in w22-words-independent-recheck-002.md; the signed review 001 record is not rewritten."
+ ],
+ "limits": "These checks measure the learner bytes at 9ef73d70, the manifest generated at 22518035 and the ledger accepted at df10e4b5. They are not a semantic verdict, and they do not cover GitHub CI, a public archive or device behavior. The progress statuses are the generator's output for this ledger and tree, not a claim that a source unit is fully translated. The mutation campaign is not exhaustive. Review 001 (snapshot 7333fc43, learner revision bb481599): full RU/EN reading of the 60 new word lessons against their pinned English target cards, with the 60 cited dictionary entries' forms, readings and senses, all 60 blob, raw and LF hash pairs and entry pointers, the 13 Russian-only guards then present and 17 relevant baseline counterpart cards; it reproduced the 17 W22 tests, the closure check, the validator, the title-overlap scan and the inbound and absence scans. Recheck 002 (records head 22518035) covered the 11 paths changed from 7333fc43, including the revised 増やす, 偶数 and 命ずる lessons with the linked 望む and 順序 lessons; it reran the 18 W22 tests, the closure check, the validator, the manifest generation, the archive budget and the title scan, checked mutation sites 002 for consistency without rerunning the campaign, and did not rerun the full unit suite, the W8-W21 replays or a live dictionary sweep. Title overlap: a mechanical scan of all titles under the rule recorded in the reconciliation, plus judgment-based adjudication of the 60 new titles; class O's unguarded pairs are observed, not adjudicated; five conservative Russian-only guard rows whose necessity is not proven are marked UNVERIFIED in the reconciliation. No native-speaker or learning-effectiveness claim. No release, device, media or checkpoint authority."
+}
