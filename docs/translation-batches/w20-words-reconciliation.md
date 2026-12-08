@@ -240,9 +240,13 @@ The ledger is unchanged at this stage. On acceptance it would grow from 6,746 to
 
 No base gap was found: no target link to a cohort word was missing from the base records' omissions.
 
-Acceptance and progress require separate evidence. The three wrap records already have `sourceCommit` `d63eadfa`, so
-acceptance moves none; it adds a W20 adaptation note and W20 evidence, updates the Russian hashes and removes the
-closed omission.
+Acceptance and progress require separate evidence. The acceptance revision
+`5be94d681c86733a543052d292cac6e1b2c3d832` records these counts. The three wrap records already have `sourceCommit`
+`d63eadfa`, so acceptance moves none; it adds a W20 adaptation note and W20 evidence, updates the Russian hashes and
+removes the closed omission. The checker's `--ledger` run on that revision reports no errors, and its output
+([closure final](w20-closure-final.json)) equals candidate 002 apart from `revision` and `verifiedLedger`.
+[Validation 002](w20-author-validation-002.json) records the audit and the negative control: the same `--ledger` run on
+`d3344817`, before acceptance, fails with 75 errors.
 
 ## Byte proof and its limits
 
