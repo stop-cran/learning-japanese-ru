@@ -1,0 +1,2092 @@
+{
+ "record": "w20-mutation-sites-003",
+ "date": "2026-12-08",
+ "ticket": "https://github.com/stop-cran/learning-japanese-ru/issues/181",
+ "why": "Ticket #181 asks that the mutant site list and which mutants the tests kill be recorded. Author validation 001 and 002 record the kinds, the counts and the six mutants killed only by test errors, but not the sites; the operator's self-review test seat reported this gap.",
+ "revision": "f1178df816e731730daa2bb697183680607f0c09",
+ "checker": {
+  "path": "docs/translation-batches/w20-closure-check.py",
+  "sha256": "a60f3cf7c691025216c030c00b1b574a49d8eae4a1f3734ad084e3b41042bfeb",
+  "lines": 224
+ },
+ "tests": {
+  "path": "tools/test_w20_closure.py",
+  "sha256": "2ad767461102c2aebcfc7853b4a608fe741863c4d4b54f3b95a2d36aeeb46d82",
+  "testMethods": 17
+ },
+ "unchangedSince": "Both files have these hashes at d3344817680a89ad2650dcdcee0164f82ae8a813, bfea17af62703ff5f02ff8bf8b3adf1a68622c53, 35048cb2bda7838a13f67dcb4f54b130398d70b7, 5be94d681c86733a543052d292cac6e1b2c3d832 and f1178df816e731730daa2bb697183680607f0c09.",
+ "method": "Campaign 003 regenerated campaign 002's mutants from the same checker bytes with the same generator, in a temporary detached worktree of the revision ([local temporary path]). For each mutant it wrote the mutated bytes over that worktree's checker, ran `python -X utf8 -B -m unittest -v tools.test_w20_closure` and read the FAIL and ERROR headers to name the killing tests. It then restored the original bytes and verified their SHA-256; the worktree was clean and was removed. No commit contains a mutant. `line` is the 1-based line of the mutated site in the unmutated checker: the `expect` or `errors.append` call for the generated kinds, the first line of `anchor` for the semantic kind, whose first occurrence was replaced by `replacement`. `killingTests` counts FAIL and ERROR headers per test method, subtests included.",
+ "ranAt": "2026-12-08T05:21:12+00:00",
+ "comparisonWithCampaign002": "The 91 mutant names, their order, return codes and failure and error counts equal campaign 002's (ranAt 2026-12-08T04:11:26+00:00, summarized in validation 002), so this list also describes campaign 002's mutants. Campaign 002's output file was not committed. Campaign 001 ran the earlier checker (253d864582ea900b13f3a8e322eade988b492acda0346c694bbc4f2382a55f54) and is not rerun here.",
+ "summary": {
+  "mutants": 91,
+  "survived": 0,
+  "kinds": {
+   "expect-true": 25,
+   "drop-append": 10,
+   "semantic": 56
+  },
+  "withTestErrors": 9,
+  "withFailuresAndTestErrors": [
+   "semantic: source guard removed",
+   "semantic: restored fields not reported",
+   "semantic: base raw always reported"
+  ],
+  "killedOnlyByTestErrors": [
+   "semantic: missing cohort lesson falls through",
+   "semantic: front matter parsed for every group",
+   "semantic: missing inbound card falls through",
+   "semantic: ledger sweep base default removed",
+   "semantic: example fragment count not reported",
+   "semantic: report file never written"
+  ],
+  "testMethodsKillingAtLeastOne": 16,
+  "testMethodsKillingNone": [
+   "test_script_entry_point_exit_status_matches_main_result"
+  ],
+  "whyNone": "That test exercises the script footer `raise SystemExit(main())` (line 224), which none of the 91 mutants changes; the supplementary mutants below cover it."
+ },
+ "supplementary": {
+  "why": "The footer is part of the checker's exit status, which the ticket requires a test for.",
+  "ranAt": "2026-12-08T05:23:10+00:00",
+  "mutants": 2,
+  "survived": 0,
+  "result": "With them, each of the 17 test methods kills at least one mutant.",
+  "results": [
+   {
+    "id": "S1",
+    "mutant": "semantic: entry point discards main result",
+    "kind": "semantic",
+    "line": 224,
+    "anchor": "raise SystemExit(main())",
+    "replacement": "main()",
+    "summary": "FAILED (failures=3)",
+    "failures": 3,
+    "errors": 0,
+    "killingTests": {
+     "test_script_entry_point_exit_status_matches_main_result": {
+      "FAIL": 2
+     },
+     "test_script_entry_point_exits_with_audit_status": {
+      "FAIL": 1
+     }
+    }
+   },
+   {
+    "id": "S2",
+    "mutant": "semantic: entry point always exits 0",
+    "kind": "semantic",
+    "line": 224,
+    "anchor": "raise SystemExit(main())",
+    "replacement": "main()\n    raise SystemExit(0)",
+    "summary": "FAILED (failures=2)",
+    "failures": 2,
+    "errors": 0,
+    "killingTests": {
+     "test_script_entry_point_exit_status_matches_main_result": {
+      "FAIL": 1
+     },
+     "test_script_entry_point_exits_with_audit_status": {
+      "FAIL": 1
+     }
+    }
+   }
+  ]
+ },
+ "limits": [
+  "Not exhaustive: one mutation per site from three kinds plus named semantic guards. Sites outside them can still be unguarded; the self-review test seat named a W20 adaptation note without evidence and a doubly wrapped link as untested inputs, with no defect established.",
+  "A killing test fails with the mutant; that does not show it is the only test guarding that site.",
+  "The six mutants killed only by test errors fail closed through an exception, not through a specific assertion."
+ ],
+ "mutants": [
+  {
+   "id": "M01",
+   "mutant": "expect-true L91: quiz_exclusions differ from source list plus Russian-only guards",
+   "kind": "expect-true",
+   "line": 91,
+   "summary": "FAILED (failures=3)",
+   "failures": 3,
+   "errors": 0,
+   "killingTests": {
+    "test_cohort_lesson_guards": {
+     "FAIL": 3
+    }
+   }
+  },
+  {
+   "id": "M02",
+   "mutant": "expect-true L101: outgoing link destinations differ from source",
+   "kind": "expect-true",
+   "line": 101,
+   "summary": "FAILED (failures=2)",
+   "failures": 2,
+   "errors": 0,
+   "killingTests": {
+    "test_cohort_lesson_guards": {
+     "FAIL": 2
+    }
+   }
+  },
+  {
+   "id": "M03",
+   "mutant": "expect-true L105: example/reading fragments differ from source (text, separator or order)",
+   "kind": "expect-true",
+   "line": 105,
+   "summary": "FAILED (failures=5)",
+   "failures": 5,
+   "errors": 0,
+   "killingTests": {
+    "test_cohort_lesson_guards": {
+     "FAIL": 1
+    },
+    "test_example_fragments_must_match_text_separator_and_order": {
+     "FAIL": 4
+    }
+   }
+  },
+  {
+   "id": "M04",
+   "mutant": "expect-true L109: f'source Japanese text missing: {absent}'",
+   "kind": "expect-true",
+   "line": 109,
+   "summary": "FAILED (failures=1)",
+   "failures": 1,
+   "errors": 0,
+   "killingTests": {
+    "test_cohort_lesson_guards": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M05",
+   "mutant": "expect-true L144: cohort destination counts differ",
+   "kind": "expect-true",
+   "line": 144,
+   "summary": "FAILED (failures=2)",
+   "failures": 2,
+   "errors": 0,
+   "killingTests": {
+    "test_existing_cards_change_only_by_wrappers_registered_edits_and_restored_lines": {
+     "FAIL": 1
+    },
+    "test_whole_card_guards": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M06",
+   "mutant": "expect-true L161: unlisted byte change after removing wrappers",
+   "kind": "expect-true",
+   "line": 161,
+   "summary": "FAILED (failures=12)",
+   "failures": 12,
+   "errors": 0,
+   "killingTests": {
+    "test_existing_cards_change_only_by_wrappers_registered_edits_and_restored_lines": {
+     "FAIL": 11
+    },
+    "test_exit_status_follows_actual_audit": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M07",
+   "mutant": "expect-true L163: broken outgoing link",
+   "kind": "expect-true",
+   "line": 163,
+   "summary": "FAILED (failures=2)",
+   "failures": 2,
+   "errors": 0,
+   "killingTests": {
+    "test_existing_cards_change_only_by_wrappers_registered_edits_and_restored_lines": {
+     "FAIL": 1
+    },
+    "test_whole_card_guards": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M08",
+   "mutant": "drop-append L172: f'{p}: whole reconciliation card not audited'",
+   "kind": "drop-append",
+   "line": 172,
+   "summary": "FAILED (failures=1)",
+   "failures": 1,
+   "errors": 0,
+   "killingTests": {
+    "test_whole_card_without_cohort_link_is_still_audited": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M09",
+   "mutant": "drop-append L47: f'{path}: {message}'",
+   "kind": "drop-append",
+   "line": 47,
+   "summary": "FAILED (failures=52)",
+   "failures": 52,
+   "errors": 0,
+   "killingTests": {
+    "test_cohort_lesson_guards": {
+     "FAIL": 11
+    },
+    "test_example_fragments_must_match_text_separator_and_order": {
+     "FAIL": 4
+    },
+    "test_existing_cards_change_only_by_wrappers_registered_edits_and_restored_lines": {
+     "FAIL": 12
+    },
+    "test_exit_status_follows_actual_audit": {
+     "FAIL": 1
+    },
+    "test_ledger_fields_hashes_and_untouched_records": {
+     "FAIL": 18
+    },
+    "test_restored_reading_needs_exactly_one_quiz_line": {
+     "FAIL": 1
+    },
+    "test_revision_and_ledger_mode_use_committed_register_and_base_ledger": {
+     "FAIL": 1
+    },
+    "test_russian_only_guard_must_be_new_and_unique": {
+     "FAIL": 2
+    },
+    "test_status_register_anchor_and_scope": {
+     "FAIL": 1
+    },
+    "test_whole_card_guards": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M10",
+   "mutant": "expect-true L64: missing ledger record",
+   "kind": "expect-true",
+   "line": 64,
+   "summary": "FAILED (failures=1)",
+   "failures": 1,
+   "errors": 0,
+   "killingTests": {
+    "test_ledger_fields_hashes_and_untouched_records": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M11",
+   "mutant": "drop-append L84: f'{p}: missing cohort lesson'",
+   "kind": "drop-append",
+   "line": 84,
+   "summary": "FAILED (failures=1)",
+   "failures": 1,
+   "errors": 0,
+   "killingTests": {
+    "test_cohort_lesson_guards": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M12",
+   "mutant": "expect-true L89: f'metadata changed: {key}'",
+   "kind": "expect-true",
+   "line": 89,
+   "summary": "FAILED (failures=3)",
+   "failures": 3,
+   "errors": 0,
+   "killingTests": {
+    "test_cohort_lesson_guards": {
+     "FAIL": 3
+    }
+   }
+  },
+  {
+   "id": "M13",
+   "mutant": "expect-true L94: f'Russian-only exclusion target absent: {k}'",
+   "kind": "expect-true",
+   "line": 94,
+   "summary": "FAILED (failures=1)",
+   "failures": 1,
+   "errors": 0,
+   "killingTests": {
+    "test_cohort_lesson_guards": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M14",
+   "mutant": "expect-true L95: f'Russian-only exclusion repeats a listed value: {k}'",
+   "kind": "expect-true",
+   "line": 95,
+   "summary": "FAILED (failures=2)",
+   "failures": 2,
+   "errors": 0,
+   "killingTests": {
+    "test_russian_only_guard_must_be_new_and_unique": {
+     "FAIL": 2
+    }
+   }
+  },
+  {
+   "id": "M15",
+   "mutant": "drop-append L100: f'{p}: required source destination absent: {missing}'",
+   "kind": "drop-append",
+   "line": 100,
+   "summary": "FAILED (failures=1)",
+   "failures": 1,
+   "errors": 0,
+   "killingTests": {
+    "test_cohort_lesson_guards": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M16",
+   "mutant": "drop-append L113: f'{p}: cohort lesson already present at base'",
+   "kind": "drop-append",
+   "line": 113,
+   "summary": "FAILED (failures=1)",
+   "failures": 1,
+   "errors": 0,
+   "killingTests": {
+    "test_cohort_lesson_guards": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M17",
+   "mutant": "drop-append L140: f'{p}: missing inbound/restoration card'",
+   "kind": "drop-append",
+   "line": 140,
+   "summary": "FAILED (failures=1)",
+   "failures": 1,
+   "errors": 0,
+   "killingTests": {
+    "test_existing_cards_change_only_by_wrappers_registered_edits_and_restored_lines": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M18",
+   "mutant": "expect-true L148: registered edit anchor not unique in base",
+   "kind": "expect-true",
+   "line": 148,
+   "summary": "FAILED (failures=1)",
+   "failures": 1,
+   "errors": 0,
+   "killingTests": {
+    "test_status_register_anchor_and_scope": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M19",
+   "mutant": "expect-true L152: f'restored {key} needs exactly one base line'",
+   "kind": "expect-true",
+   "line": 152,
+   "summary": "FAILED (failures=1)",
+   "failures": 1,
+   "errors": 0,
+   "killingTests": {
+    "test_restored_reading_needs_exactly_one_quiz_line": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M20",
+   "mutant": "expect-true L165: missing available source destination",
+   "kind": "expect-true",
+   "line": 165,
+   "summary": "FAILED (failures=1)",
+   "failures": 1,
+   "errors": 0,
+   "killingTests": {
+    "test_whole_card_guards": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M21",
+   "mutant": "expect-true L169: source example/reading pairs missing",
+   "kind": "expect-true",
+   "line": 169,
+   "summary": "FAILED (failures=1)",
+   "failures": 1,
+   "errors": 0,
+   "killingTests": {
+    "test_whole_card_guards": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M22",
+   "mutant": "drop-append L175: f\"{e['path']}: registered edit outside whole or restored cards\"",
+   "kind": "drop-append",
+   "line": 175,
+   "summary": "FAILED (failures=3)",
+   "failures": 3,
+   "errors": 0,
+   "killingTests": {
+    "test_status_register_anchor_and_scope": {
+     "FAIL": 3
+    }
+   }
+  },
+  {
+   "id": "M23",
+   "mutant": "drop-append L178: f'{p}: unexpected runtime change'",
+   "kind": "drop-append",
+   "line": 178,
+   "summary": "FAILED (failures=6)",
+   "failures": 6,
+   "errors": 0,
+   "killingTests": {
+    "test_existing_cards_change_only_by_wrappers_registered_edits_and_restored_lines": {
+     "FAIL": 5
+    },
+    "test_file_absent_from_source_is_compared_only_as_bytes": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M24",
+   "mutant": "expect-true L61: f'{key} differs from expected {expected}'",
+   "kind": "expect-true",
+   "line": 61,
+   "summary": "FAILED (failures=7)",
+   "failures": 7,
+   "errors": 0,
+   "killingTests": {
+    "test_ledger_fields_hashes_and_untouched_records": {
+     "FAIL": 7
+    }
+   }
+  },
+  {
+   "id": "M25",
+   "mutant": "expect-true L66: ledger ruRawSha256 differs",
+   "kind": "expect-true",
+   "line": 66,
+   "summary": "FAILED (failures=1)",
+   "failures": 1,
+   "errors": 0,
+   "killingTests": {
+    "test_ledger_fields_hashes_and_untouched_records": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M26",
+   "mutant": "expect-true L67: ledger ruSha256 differs",
+   "kind": "expect-true",
+   "line": 67,
+   "summary": "FAILED (failures=1)",
+   "failures": 1,
+   "errors": 0,
+   "killingTests": {
+    "test_ledger_fields_hashes_and_untouched_records": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M27",
+   "mutant": "expect-true L68: ledger sourceRawSha256 differs",
+   "kind": "expect-true",
+   "line": 68,
+   "summary": "FAILED (failures=1)",
+   "failures": 1,
+   "errors": 0,
+   "killingTests": {
+    "test_ledger_fields_hashes_and_untouched_records": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M28",
+   "mutant": "expect-true L69: ledger sourceSha256 differs",
+   "kind": "expect-true",
+   "line": 69,
+   "summary": "FAILED (failures=1)",
+   "failures": 1,
+   "errors": 0,
+   "killingTests": {
+    "test_ledger_fields_hashes_and_untouched_records": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M29",
+   "mutant": "expect-true L70: ledger sourceCommit differs",
+   "kind": "expect-true",
+   "line": 70,
+   "summary": "FAILED (failures=1)",
+   "failures": 1,
+   "errors": 0,
+   "killingTests": {
+    "test_ledger_fields_hashes_and_untouched_records": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M30",
+   "mutant": "expect-true L71: ledger record is not accepted and complete",
+   "kind": "expect-true",
+   "line": 71,
+   "summary": "FAILED (failures=2)",
+   "failures": 2,
+   "errors": 0,
+   "killingTests": {
+    "test_ledger_fields_hashes_and_untouched_records": {
+     "FAIL": 2
+    }
+   }
+  },
+  {
+   "id": "M31",
+   "mutant": "expect-true L73: ledger record lacks W20 evidence",
+   "kind": "expect-true",
+   "line": 73,
+   "summary": "FAILED (failures=1)",
+   "failures": 1,
+   "errors": 0,
+   "killingTests": {
+    "test_ledger_fields_hashes_and_untouched_records": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M32",
+   "mutant": "expect-true L74: ledger record lacks a W20 adaptation note",
+   "kind": "expect-true",
+   "line": 74,
+   "summary": "FAILED (failures=2)",
+   "failures": 2,
+   "errors": 0,
+   "killingTests": {
+    "test_ledger_fields_hashes_and_untouched_records": {
+     "FAIL": 2
+    }
+   }
+  },
+  {
+   "id": "M33",
+   "mutant": "drop-append L183: f'{p}: ledger record outside W20 changed'",
+   "kind": "drop-append",
+   "line": 183,
+   "summary": "FAILED (failures=4)",
+   "failures": 4,
+   "errors": 0,
+   "killingTests": {
+    "test_ledger_fields_hashes_and_untouched_records": {
+     "FAIL": 3
+    },
+    "test_revision_and_ledger_mode_use_committed_register_and_base_ledger": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M34",
+   "mutant": "expect-true L78: base record missing or source changed; wrapper-only closure needs whole reconciliation",
+   "kind": "expect-true",
+   "line": 78,
+   "summary": "FAILED (failures=6)",
+   "failures": 6,
+   "errors": 0,
+   "killingTests": {
+    "test_ledger_fields_hashes_and_untouched_records": {
+     "FAIL": 5
+    },
+    "test_revision_and_ledger_mode_use_committed_register_and_base_ledger": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M35",
+   "mutant": "drop-append L127: f'{p}: unhandled {key} restoration for {k}'",
+   "kind": "drop-append",
+   "line": 127,
+   "summary": "FAILED (failures=3)",
+   "failures": 3,
+   "errors": 0,
+   "killingTests": {
+    "test_target_quiz_guard_naming_a_cohort_word_must_be_restored": {
+     "FAIL": 3
+    }
+   }
+  },
+  {
+   "id": "M36",
+   "mutant": "semantic: cohort lesson at base not reported",
+   "kind": "semantic",
+   "line": 112,
+   "anchor": "        if p in cohort:\n            errors.append(f\"{p}: cohort lesson already present at base\")\n            continue\n",
+   "replacement": "",
+   "summary": "FAILED (failures=1)",
+   "failures": 1,
+   "errors": 0,
+   "killingTests": {
+    "test_cohort_lesson_guards": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M37",
+   "mutant": "semantic: cohort lesson at base audited as existing card",
+   "kind": "semantic",
+   "line": 113,
+   "anchor": "errors.append(f\"{p}: cohort lesson already present at base\")\n            continue\n",
+   "replacement": "errors.append(f\"{p}: cohort lesson already present at base\")\n",
+   "summary": "FAILED (failures=1)",
+   "failures": 1,
+   "errors": 0,
+   "killingTests": {
+    "test_cohort_lesson_guards": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M38",
+   "mutant": "semantic: missing cohort lesson falls through",
+   "kind": "semantic",
+   "line": 84,
+   "anchor": "errors.append(f\"{p}: missing cohort lesson\")\n            continue\n",
+   "replacement": "errors.append(f\"{p}: missing cohort lesson\")\n",
+   "summary": "FAILED (errors=1)",
+   "failures": 0,
+   "errors": 1,
+   "killingTests": {
+    "test_cohort_lesson_guards": {
+     "ERROR": 1
+    }
+   }
+  },
+  {
+   "id": "M39",
+   "mutant": "semantic: source guard removed",
+   "kind": "semantic",
+   "line": 115,
+   "anchor": "        if p not in source:\n            continue\n",
+   "replacement": "",
+   "summary": "FAILED (failures=1, errors=59)",
+   "failures": 1,
+   "errors": 59,
+   "killingTests": {
+    "test_cohort_lesson_guards": {
+     "ERROR": 11
+    },
+    "test_example_fragments_must_match_text_separator_and_order": {
+     "ERROR": 4
+    },
+    "test_existing_cards_change_only_by_wrappers_registered_edits_and_restored_lines": {
+     "ERROR": 12
+    },
+    "test_exit_status_follows_actual_audit": {
+     "ERROR": 1
+    },
+    "test_file_absent_from_source_is_compared_only_as_bytes": {
+     "FAIL": 1
+    },
+    "test_kunyomi_and_whole_card_restorations": {
+     "ERROR": 1
+    },
+    "test_ledger_fields_hashes_and_untouched_records": {
+     "ERROR": 18
+    },
+    "test_restored_reading_needs_exactly_one_quiz_line": {
+     "ERROR": 1
+    },
+    "test_revision_and_ledger_mode_use_committed_register_and_base_ledger": {
+     "ERROR": 1
+    },
+    "test_russian_only_guard_must_be_new_and_unique": {
+     "ERROR": 2
+    },
+    "test_status_register_anchor_and_scope": {
+     "ERROR": 1
+    },
+    "test_target_quiz_guard_naming_a_cohort_word_must_be_restored": {
+     "ERROR": 4
+    },
+    "test_valid_fixture_rows": {
+     "ERROR": 1
+    },
+    "test_whole_card_guards": {
+     "ERROR": 1
+    },
+    "test_whole_card_without_cohort_link_is_still_audited": {
+     "ERROR": 1
+    }
+   }
+  },
+  {
+   "id": "M40",
+   "mutant": "semantic: front matter parsed for every group",
+   "kind": "semantic",
+   "line": 123,
+   "anchor": " if group in (\"words\", \"kanji\") else ({}, {})",
+   "replacement": "",
+   "summary": "FAILED (errors=60)",
+   "failures": 0,
+   "errors": 60,
+   "killingTests": {
+    "test_cohort_lesson_guards": {
+     "ERROR": 11
+    },
+    "test_example_fragments_must_match_text_separator_and_order": {
+     "ERROR": 4
+    },
+    "test_existing_cards_change_only_by_wrappers_registered_edits_and_restored_lines": {
+     "ERROR": 12
+    },
+    "test_exit_status_follows_actual_audit": {
+     "ERROR": 1
+    },
+    "test_file_absent_from_source_is_compared_only_as_bytes": {
+     "ERROR": 1
+    },
+    "test_kunyomi_and_whole_card_restorations": {
+     "ERROR": 1
+    },
+    "test_ledger_fields_hashes_and_untouched_records": {
+     "ERROR": 18
+    },
+    "test_restored_reading_needs_exactly_one_quiz_line": {
+     "ERROR": 1
+    },
+    "test_revision_and_ledger_mode_use_committed_register_and_base_ledger": {
+     "ERROR": 1
+    },
+    "test_russian_only_guard_must_be_new_and_unique": {
+     "ERROR": 2
+    },
+    "test_status_register_anchor_and_scope": {
+     "ERROR": 1
+    },
+    "test_target_quiz_guard_naming_a_cohort_word_must_be_restored": {
+     "ERROR": 4
+    },
+    "test_valid_fixture_rows": {
+     "ERROR": 1
+    },
+    "test_whole_card_guards": {
+     "ERROR": 1
+    },
+    "test_whole_card_without_cohort_link_is_still_audited": {
+     "ERROR": 1
+    }
+   }
+  },
+  {
+   "id": "M41",
+   "mutant": "semantic: unhandled ignores base membership",
+   "kind": "semantic",
+   "line": 126,
+   "anchor": "in cohort and k not in before.get(key, [])",
+   "replacement": "in cohort",
+   "summary": "FAILED (failures=3)",
+   "failures": 3,
+   "errors": 0,
+   "killingTests": {
+    "test_target_quiz_guard_naming_a_cohort_word_must_be_restored": {
+     "FAIL": 3
+    }
+   }
+  },
+  {
+   "id": "M42",
+   "mutant": "semantic: unhandled checks only quiz_exclusions",
+   "kind": "semantic",
+   "line": 124,
+   "anchor": "for key in (\"quiz_exclusions\", \"quiz_distractors\", \"distractors\"):",
+   "replacement": "for key in (\"quiz_exclusions\",):",
+   "summary": "FAILED (failures=2)",
+   "failures": 2,
+   "errors": 0,
+   "killingTests": {
+    "test_target_quiz_guard_naming_a_cohort_word_must_be_restored": {
+     "FAIL": 2
+    }
+   }
+  },
+  {
+   "id": "M43",
+   "mutant": "semantic: unhandled ignores group",
+   "kind": "semantic",
+   "line": 126,
+   "anchor": "if f\"{group}/{k}.md\" in cohort",
+   "replacement": "if f\"words/{k}.md\" in cohort",
+   "summary": "FAILED (failures=1)",
+   "failures": 1,
+   "errors": 0,
+   "killingTests": {
+    "test_target_quiz_guard_naming_a_cohort_word_must_be_restored": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M44",
+   "mutant": "semantic: kunyomi never restored",
+   "kind": "semantic",
+   "line": 129,
+   "anchor": "for key in (\"quizOnyomi\", \"quizKunyomi\"):",
+   "replacement": "for key in (\"quizOnyomi\",):",
+   "summary": "FAILED (failures=1)",
+   "failures": 1,
+   "errors": 0,
+   "killingTests": {
+    "test_kunyomi_and_whole_card_restorations": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M45",
+   "mutant": "semantic: restoration drops base values",
+   "kind": "semantic",
+   "line": 132,
+   "anchor": "if r in old or any(",
+   "replacement": "if any(",
+   "summary": "FAILED (failures=45)",
+   "failures": 45,
+   "errors": 0,
+   "killingTests": {
+    "test_cohort_lesson_guards": {
+     "FAIL": 1
+    },
+    "test_example_fragments_must_match_text_separator_and_order": {
+     "FAIL": 4
+    },
+    "test_existing_cards_change_only_by_wrappers_registered_edits_and_restored_lines": {
+     "FAIL": 1
+    },
+    "test_exit_status_follows_actual_audit": {
+     "FAIL": 1
+    },
+    "test_file_absent_from_source_is_compared_only_as_bytes": {
+     "FAIL": 1
+    },
+    "test_kunyomi_and_whole_card_restorations": {
+     "FAIL": 1
+    },
+    "test_ledger_fields_hashes_and_untouched_records": {
+     "FAIL": 24
+    },
+    "test_restored_reading_needs_exactly_one_quiz_line": {
+     "FAIL": 1
+    },
+    "test_revision_and_ledger_mode_use_committed_register_and_base_ledger": {
+     "FAIL": 1
+    },
+    "test_russian_only_guard_must_be_new_and_unique": {
+     "FAIL": 2
+    },
+    "test_status_register_anchor_and_scope": {
+     "FAIL": 1
+    },
+    "test_target_quiz_guard_naming_a_cohort_word_must_be_restored": {
+     "FAIL": 4
+    },
+    "test_valid_fixture_rows": {
+     "FAIL": 1
+    },
+    "test_whole_card_guards": {
+     "FAIL": 1
+    },
+    "test_whole_card_without_cohort_link_is_still_audited": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M46",
+   "mutant": "semantic: restoration ignores cohort",
+   "kind": "semantic",
+   "line": 133,
+   "anchor": "x in cohort for x in W10",
+   "replacement": "True for x in W10",
+   "summary": "FAILED (failures=45)",
+   "failures": 45,
+   "errors": 0,
+   "killingTests": {
+    "test_cohort_lesson_guards": {
+     "FAIL": 1
+    },
+    "test_example_fragments_must_match_text_separator_and_order": {
+     "FAIL": 4
+    },
+    "test_existing_cards_change_only_by_wrappers_registered_edits_and_restored_lines": {
+     "FAIL": 1
+    },
+    "test_exit_status_follows_actual_audit": {
+     "FAIL": 1
+    },
+    "test_file_absent_from_source_is_compared_only_as_bytes": {
+     "FAIL": 1
+    },
+    "test_kunyomi_and_whole_card_restorations": {
+     "FAIL": 1
+    },
+    "test_ledger_fields_hashes_and_untouched_records": {
+     "FAIL": 24
+    },
+    "test_restored_reading_needs_exactly_one_quiz_line": {
+     "FAIL": 1
+    },
+    "test_revision_and_ledger_mode_use_committed_register_and_base_ledger": {
+     "FAIL": 1
+    },
+    "test_russian_only_guard_must_be_new_and_unique": {
+     "FAIL": 2
+    },
+    "test_status_register_anchor_and_scope": {
+     "FAIL": 1
+    },
+    "test_target_quiz_guard_naming_a_cohort_word_must_be_restored": {
+     "FAIL": 4
+    },
+    "test_valid_fixture_rows": {
+     "FAIL": 1
+    },
+    "test_whole_card_guards": {
+     "FAIL": 1
+    },
+    "test_whole_card_without_cohort_link_is_still_audited": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M47",
+   "mutant": "semantic: restoration always recorded",
+   "kind": "semantic",
+   "line": 134,
+   "anchor": "if [r for r in new if r not in old]:",
+   "replacement": "if new:",
+   "summary": "FAILED (failures=2)",
+   "failures": 2,
+   "errors": 0,
+   "killingTests": {
+    "test_existing_cards_change_only_by_wrappers_registered_edits_and_restored_lines": {
+     "FAIL": 1
+    },
+    "test_valid_fixture_rows": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M48",
+   "mutant": "semantic: whole skip removed",
+   "kind": "semantic",
+   "line": 137,
+   "anchor": "if not required and p not in whole:",
+   "replacement": "if not required:",
+   "summary": "FAILED (failures=1)",
+   "failures": 1,
+   "errors": 0,
+   "killingTests": {
+    "test_whole_card_without_cohort_link_is_still_audited": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M49",
+   "mutant": "semantic: missing inbound card falls through",
+   "kind": "semantic",
+   "line": 140,
+   "anchor": "errors.append(f\"{p}: missing inbound/restoration card\")\n            continue\n",
+   "replacement": "errors.append(f\"{p}: missing inbound/restoration card\")\n",
+   "summary": "FAILED (errors=2)",
+   "failures": 0,
+   "errors": 2,
+   "killingTests": {
+    "test_cohort_lesson_guards": {
+     "ERROR": 1
+    },
+    "test_existing_cards_change_only_by_wrappers_registered_edits_and_restored_lines": {
+     "ERROR": 1
+    }
+   }
+  },
+  {
+   "id": "M50",
+   "mutant": "semantic: decision precedence inverted",
+   "kind": "semantic",
+   "line": 142,
+   "anchor": "\"whole\" if p in whole else \"restore\" if restores else \"wrap\"",
+   "replacement": "\"restore\" if restores else \"whole\" if p in whole else \"wrap\"",
+   "summary": "FAILED (failures=1)",
+   "failures": 1,
+   "errors": 0,
+   "killingTests": {
+    "test_kunyomi_and_whole_card_restorations": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M51",
+   "mutant": "semantic: restore decision mislabelled",
+   "kind": "semantic",
+   "line": 142,
+   "anchor": "\"restore\" if restores else \"wrap\"",
+   "replacement": "\"wrap\"",
+   "summary": "FAILED (failures=45)",
+   "failures": 45,
+   "errors": 0,
+   "killingTests": {
+    "test_cohort_lesson_guards": {
+     "FAIL": 1
+    },
+    "test_example_fragments_must_match_text_separator_and_order": {
+     "FAIL": 4
+    },
+    "test_existing_cards_change_only_by_wrappers_registered_edits_and_restored_lines": {
+     "FAIL": 1
+    },
+    "test_exit_status_follows_actual_audit": {
+     "FAIL": 1
+    },
+    "test_file_absent_from_source_is_compared_only_as_bytes": {
+     "FAIL": 1
+    },
+    "test_kunyomi_and_whole_card_restorations": {
+     "FAIL": 1
+    },
+    "test_ledger_fields_hashes_and_untouched_records": {
+     "FAIL": 24
+    },
+    "test_restored_reading_needs_exactly_one_quiz_line": {
+     "FAIL": 1
+    },
+    "test_revision_and_ledger_mode_use_committed_register_and_base_ledger": {
+     "FAIL": 1
+    },
+    "test_russian_only_guard_must_be_new_and_unique": {
+     "FAIL": 2
+    },
+    "test_status_register_anchor_and_scope": {
+     "FAIL": 1
+    },
+    "test_target_quiz_guard_naming_a_cohort_word_must_be_restored": {
+     "FAIL": 4
+    },
+    "test_valid_fixture_rows": {
+     "FAIL": 1
+    },
+    "test_whole_card_guards": {
+     "FAIL": 1
+    },
+    "test_whole_card_without_cohort_link_is_still_audited": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M52",
+   "mutant": "semantic: added links ignore base",
+   "kind": "semantic",
+   "line": 143,
+   "anchor": "dict(required - counts(original))",
+   "replacement": "dict(required)",
+   "summary": "FAILED (failures=1)",
+   "failures": 1,
+   "errors": 0,
+   "killingTests": {
+    "test_valid_fixture_rows": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M53",
+   "mutant": "semantic: edits applied to every card",
+   "kind": "semantic",
+   "line": 146,
+   "anchor": "for edit in (e for e in edits if e[\"path\"] == p):",
+   "replacement": "for edit in edits:",
+   "summary": "FAILED (failures=45)",
+   "failures": 45,
+   "errors": 0,
+   "killingTests": {
+    "test_cohort_lesson_guards": {
+     "FAIL": 1
+    },
+    "test_example_fragments_must_match_text_separator_and_order": {
+     "FAIL": 4
+    },
+    "test_existing_cards_change_only_by_wrappers_registered_edits_and_restored_lines": {
+     "FAIL": 1
+    },
+    "test_exit_status_follows_actual_audit": {
+     "FAIL": 1
+    },
+    "test_file_absent_from_source_is_compared_only_as_bytes": {
+     "FAIL": 1
+    },
+    "test_kunyomi_and_whole_card_restorations": {
+     "FAIL": 1
+    },
+    "test_ledger_fields_hashes_and_untouched_records": {
+     "FAIL": 24
+    },
+    "test_restored_reading_needs_exactly_one_quiz_line": {
+     "FAIL": 1
+    },
+    "test_revision_and_ledger_mode_use_committed_register_and_base_ledger": {
+     "FAIL": 1
+    },
+    "test_russian_only_guard_must_be_new_and_unique": {
+     "FAIL": 2
+    },
+    "test_status_register_anchor_and_scope": {
+     "FAIL": 1
+    },
+    "test_target_quiz_guard_naming_a_cohort_word_must_be_restored": {
+     "FAIL": 4
+    },
+    "test_valid_fixture_rows": {
+     "FAIL": 1
+    },
+    "test_whole_card_guards": {
+     "FAIL": 1
+    },
+    "test_whole_card_without_cohort_link_is_still_audited": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M54",
+   "mutant": "semantic: restored field lines ignored",
+   "kind": "semantic",
+   "line": 150,
+   "anchor": "for key, values in restores.items():",
+   "replacement": "for key, values in {}.items():",
+   "summary": "FAILED (failures=46)",
+   "failures": 46,
+   "errors": 0,
+   "killingTests": {
+    "test_cohort_lesson_guards": {
+     "FAIL": 1
+    },
+    "test_example_fragments_must_match_text_separator_and_order": {
+     "FAIL": 4
+    },
+    "test_existing_cards_change_only_by_wrappers_registered_edits_and_restored_lines": {
+     "FAIL": 2
+    },
+    "test_exit_status_follows_actual_audit": {
+     "FAIL": 1
+    },
+    "test_file_absent_from_source_is_compared_only_as_bytes": {
+     "FAIL": 1
+    },
+    "test_kunyomi_and_whole_card_restorations": {
+     "FAIL": 1
+    },
+    "test_ledger_fields_hashes_and_untouched_records": {
+     "FAIL": 24
+    },
+    "test_restored_reading_needs_exactly_one_quiz_line": {
+     "FAIL": 1
+    },
+    "test_revision_and_ledger_mode_use_committed_register_and_base_ledger": {
+     "FAIL": 1
+    },
+    "test_russian_only_guard_must_be_new_and_unique": {
+     "FAIL": 2
+    },
+    "test_status_register_anchor_and_scope": {
+     "FAIL": 1
+    },
+    "test_target_quiz_guard_naming_a_cohort_word_must_be_restored": {
+     "FAIL": 4
+    },
+    "test_valid_fixture_rows": {
+     "FAIL": 1
+    },
+    "test_whole_card_guards": {
+     "FAIL": 1
+    },
+    "test_whole_card_without_cohort_link_is_still_audited": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M55",
+   "mutant": "semantic: restored line separator changed",
+   "kind": "semantic",
+   "line": 153,
+   "anchor": "{', '.join(values)}",
+   "replacement": "{','.join(values)}",
+   "summary": "FAILED (failures=45)",
+   "failures": 45,
+   "errors": 0,
+   "killingTests": {
+    "test_cohort_lesson_guards": {
+     "FAIL": 1
+    },
+    "test_example_fragments_must_match_text_separator_and_order": {
+     "FAIL": 4
+    },
+    "test_existing_cards_change_only_by_wrappers_registered_edits_and_restored_lines": {
+     "FAIL": 1
+    },
+    "test_exit_status_follows_actual_audit": {
+     "FAIL": 1
+    },
+    "test_file_absent_from_source_is_compared_only_as_bytes": {
+     "FAIL": 1
+    },
+    "test_kunyomi_and_whole_card_restorations": {
+     "FAIL": 1
+    },
+    "test_ledger_fields_hashes_and_untouched_records": {
+     "FAIL": 24
+    },
+    "test_restored_reading_needs_exactly_one_quiz_line": {
+     "FAIL": 1
+    },
+    "test_revision_and_ledger_mode_use_committed_register_and_base_ledger": {
+     "FAIL": 1
+    },
+    "test_russian_only_guard_must_be_new_and_unique": {
+     "FAIL": 2
+    },
+    "test_status_register_anchor_and_scope": {
+     "FAIL": 1
+    },
+    "test_target_quiz_guard_naming_a_cohort_word_must_be_restored": {
+     "FAIL": 4
+    },
+    "test_valid_fixture_rows": {
+     "FAIL": 1
+    },
+    "test_whole_card_guards": {
+     "FAIL": 1
+    },
+    "test_whole_card_without_cohort_link_is_still_audited": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M56",
+   "mutant": "semantic: restored fields not reported",
+   "kind": "semantic",
+   "line": 154,
+   "anchor": "        if restores:\n            row[\"restoredFields\"] = restores\n",
+   "replacement": "",
+   "summary": "FAILED (failures=1, errors=1)",
+   "failures": 1,
+   "errors": 1,
+   "killingTests": {
+    "test_kunyomi_and_whole_card_restorations": {
+     "FAIL": 1
+    },
+    "test_valid_fixture_rows": {
+     "ERROR": 1
+    }
+   }
+  },
+  {
+   "id": "M57",
+   "mutant": "semantic: unwrap any wrapper",
+   "kind": "semantic",
+   "line": 158,
+   "anchor": "return m[1] if W10[\"target\"](p, m[2].decode()) in cohort else m[0]",
+   "replacement": "return m[1]",
+   "summary": "FAILED (failures=1)",
+   "failures": 1,
+   "errors": 0,
+   "killingTests": {
+    "test_existing_cards_change_only_by_wrappers_registered_edits_and_restored_lines": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M58",
+   "mutant": "semantic: single-sided unwrap",
+   "kind": "semantic",
+   "line": 161,
+   "anchor": "== LINK.sub(unwrap, expected), p,",
+   "replacement": "== expected, p,",
+   "summary": "FAILED (failures=45)",
+   "failures": 45,
+   "errors": 0,
+   "killingTests": {
+    "test_cohort_lesson_guards": {
+     "FAIL": 1
+    },
+    "test_example_fragments_must_match_text_separator_and_order": {
+     "FAIL": 4
+    },
+    "test_existing_cards_change_only_by_wrappers_registered_edits_and_restored_lines": {
+     "FAIL": 1
+    },
+    "test_exit_status_follows_actual_audit": {
+     "FAIL": 1
+    },
+    "test_file_absent_from_source_is_compared_only_as_bytes": {
+     "FAIL": 1
+    },
+    "test_kunyomi_and_whole_card_restorations": {
+     "FAIL": 1
+    },
+    "test_ledger_fields_hashes_and_untouched_records": {
+     "FAIL": 24
+    },
+    "test_restored_reading_needs_exactly_one_quiz_line": {
+     "FAIL": 1
+    },
+    "test_revision_and_ledger_mode_use_committed_register_and_base_ledger": {
+     "FAIL": 1
+    },
+    "test_russian_only_guard_must_be_new_and_unique": {
+     "FAIL": 2
+    },
+    "test_status_register_anchor_and_scope": {
+     "FAIL": 1
+    },
+    "test_target_quiz_guard_naming_a_cohort_word_must_be_restored": {
+     "FAIL": 4
+    },
+    "test_valid_fixture_rows": {
+     "FAIL": 1
+    },
+    "test_whole_card_guards": {
+     "FAIL": 1
+    },
+    "test_whole_card_without_cohort_link_is_still_audited": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M59",
+   "mutant": "semantic: whole source example check skipped",
+   "kind": "semantic",
+   "line": 167,
+   "anchor": "count, missing = W10[\"examples\"](source[p], current[p])",
+   "replacement": "count, missing = 0, []",
+   "summary": "FAILED (failures=2)",
+   "failures": 2,
+   "errors": 0,
+   "killingTests": {
+    "test_valid_fixture_rows": {
+     "FAIL": 1
+    },
+    "test_whole_card_guards": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M60",
+   "mutant": "semantic: whole audit skipped",
+   "kind": "semantic",
+   "line": 171,
+   "anchor": "for p in sorted(whole - rows.keys()):",
+   "replacement": "for p in []:",
+   "summary": "FAILED (failures=1)",
+   "failures": 1,
+   "errors": 0,
+   "killingTests": {
+    "test_whole_card_without_cohort_link_is_still_audited": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M61",
+   "mutant": "semantic: edits outside whole or restore allowed",
+   "kind": "semantic",
+   "line": 174,
+   "anchor": "if rows.get(e[\"path\"], {}).get(\"decision\") not in (\"whole\", \"restore\"):",
+   "replacement": "if False:",
+   "summary": "FAILED (failures=3)",
+   "failures": 3,
+   "errors": 0,
+   "killingTests": {
+    "test_status_register_anchor_and_scope": {
+     "FAIL": 3
+    }
+   }
+  },
+  {
+   "id": "M62",
+   "mutant": "semantic: edits on restore rows refused",
+   "kind": "semantic",
+   "line": 174,
+   "anchor": "not in (\"whole\", \"restore\"):",
+   "replacement": "not in (\"whole\",):",
+   "summary": "FAILED (failures=45)",
+   "failures": 45,
+   "errors": 0,
+   "killingTests": {
+    "test_cohort_lesson_guards": {
+     "FAIL": 1
+    },
+    "test_example_fragments_must_match_text_separator_and_order": {
+     "FAIL": 4
+    },
+    "test_existing_cards_change_only_by_wrappers_registered_edits_and_restored_lines": {
+     "FAIL": 1
+    },
+    "test_exit_status_follows_actual_audit": {
+     "FAIL": 1
+    },
+    "test_file_absent_from_source_is_compared_only_as_bytes": {
+     "FAIL": 1
+    },
+    "test_kunyomi_and_whole_card_restorations": {
+     "FAIL": 1
+    },
+    "test_ledger_fields_hashes_and_untouched_records": {
+     "FAIL": 24
+    },
+    "test_restored_reading_needs_exactly_one_quiz_line": {
+     "FAIL": 1
+    },
+    "test_revision_and_ledger_mode_use_committed_register_and_base_ledger": {
+     "FAIL": 1
+    },
+    "test_russian_only_guard_must_be_new_and_unique": {
+     "FAIL": 2
+    },
+    "test_status_register_anchor_and_scope": {
+     "FAIL": 1
+    },
+    "test_target_quiz_guard_naming_a_cohort_word_must_be_restored": {
+     "FAIL": 4
+    },
+    "test_valid_fixture_rows": {
+     "FAIL": 1
+    },
+    "test_whole_card_guards": {
+     "FAIL": 1
+    },
+    "test_whole_card_without_cohort_link_is_still_audited": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M63",
+   "mutant": "semantic: runtime sweep removed",
+   "kind": "semantic",
+   "line": 177,
+   "anchor": "if p not in rows and current.get(p) != base.get(p):",
+   "replacement": "if False:",
+   "summary": "FAILED (failures=6)",
+   "failures": 6,
+   "errors": 0,
+   "killingTests": {
+    "test_existing_cards_change_only_by_wrappers_registered_edits_and_restored_lines": {
+     "FAIL": 5
+    },
+    "test_file_absent_from_source_is_compared_only_as_bytes": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M64",
+   "mutant": "semantic: ledger sweep removed",
+   "kind": "semantic",
+   "line": 182,
+   "anchor": "if p not in rows and records.get(p) != base_records.get(p):",
+   "replacement": "if False:",
+   "summary": "FAILED (failures=4)",
+   "failures": 4,
+   "errors": 0,
+   "killingTests": {
+    "test_ledger_fields_hashes_and_untouched_records": {
+     "FAIL": 3
+    },
+    "test_revision_and_ledger_mode_use_committed_register_and_base_ledger": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M65",
+   "mutant": "semantic: ledger sweep base default removed",
+   "kind": "semantic",
+   "line": 180,
+   "anchor": "        base_records = base_records or {}\n",
+   "replacement": "",
+   "summary": "FAILED (errors=1)",
+   "failures": 0,
+   "errors": 1,
+   "killingTests": {
+    "test_ledger_fields_hashes_and_untouched_records": {
+     "ERROR": 1
+    }
+   }
+  },
+  {
+   "id": "M66",
+   "mutant": "semantic: ledger fields not compared",
+   "kind": "semantic",
+   "line": 60,
+   "anchor": "value = records.get(path, {}).get(key, type(expected)())",
+   "replacement": "value = expected",
+   "summary": "FAILED (failures=7)",
+   "failures": 7,
+   "errors": 0,
+   "killingTests": {
+    "test_ledger_fields_hashes_and_untouched_records": {
+     "FAIL": 7
+    }
+   }
+  },
+  {
+   "id": "M67",
+   "mutant": "semantic: omission fields not reported",
+   "kind": "semantic",
+   "line": 57,
+   "anchor": "if expected:\n                row[key] = expected",
+   "replacement": "if False:\n                row[key] = expected",
+   "summary": "FAILED (failures=2)",
+   "failures": 2,
+   "errors": 0,
+   "killingTests": {
+    "test_target_quiz_guard_naming_a_cohort_word_must_be_restored": {
+     "FAIL": 1
+    },
+    "test_valid_fixture_rows": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M68",
+   "mutant": "semantic: base raw always reported",
+   "kind": "semantic",
+   "line": 52,
+   "anchor": "if path in base:\n            row[\"baseRaw\"]",
+   "replacement": "if True:\n            row[\"baseRaw\"]",
+   "summary": "FAILED (failures=1, errors=59)",
+   "failures": 1,
+   "errors": 59,
+   "killingTests": {
+    "test_cohort_lesson_guards": {
+     "ERROR": 11
+    },
+    "test_example_fragments_must_match_text_separator_and_order": {
+     "ERROR": 4
+    },
+    "test_existing_cards_change_only_by_wrappers_registered_edits_and_restored_lines": {
+     "ERROR": 12
+    },
+    "test_exit_status_follows_actual_audit": {
+     "ERROR": 1
+    },
+    "test_file_absent_from_source_is_compared_only_as_bytes": {
+     "FAIL": 1
+    },
+    "test_kunyomi_and_whole_card_restorations": {
+     "ERROR": 1
+    },
+    "test_ledger_fields_hashes_and_untouched_records": {
+     "ERROR": 18
+    },
+    "test_restored_reading_needs_exactly_one_quiz_line": {
+     "ERROR": 1
+    },
+    "test_revision_and_ledger_mode_use_committed_register_and_base_ledger": {
+     "ERROR": 1
+    },
+    "test_russian_only_guard_must_be_new_and_unique": {
+     "ERROR": 2
+    },
+    "test_status_register_anchor_and_scope": {
+     "ERROR": 1
+    },
+    "test_target_quiz_guard_naming_a_cohort_word_must_be_restored": {
+     "ERROR": 4
+    },
+    "test_valid_fixture_rows": {
+     "ERROR": 1
+    },
+    "test_whole_card_guards": {
+     "ERROR": 1
+    },
+    "test_whole_card_without_cohort_link_is_still_audited": {
+     "ERROR": 1
+    }
+   }
+  },
+  {
+   "id": "M69",
+   "mutant": "semantic: base-record guard extended to whole",
+   "kind": "semantic",
+   "line": 76,
+   "anchor": "if decision in (\"wrap\", \"restore\"):",
+   "replacement": "if decision in (\"wrap\", \"restore\", \"whole\"):",
+   "summary": "FAILED (failures=27)",
+   "failures": 27,
+   "errors": 0,
+   "killingTests": {
+    "test_kunyomi_and_whole_card_restorations": {
+     "FAIL": 1
+    },
+    "test_ledger_fields_hashes_and_untouched_records": {
+     "FAIL": 24
+    },
+    "test_revision_and_ledger_mode_use_committed_register_and_base_ledger": {
+     "FAIL": 1
+    },
+    "test_valid_fixture_rows": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M70",
+   "mutant": "semantic: base-record guard ignores restore",
+   "kind": "semantic",
+   "line": 76,
+   "anchor": "if decision in (\"wrap\", \"restore\"):",
+   "replacement": "if decision in (\"wrap\",):",
+   "summary": "FAILED (failures=2)",
+   "failures": 2,
+   "errors": 0,
+   "killingTests": {
+    "test_ledger_fields_hashes_and_untouched_records": {
+     "FAIL": 2
+    }
+   }
+  },
+  {
+   "id": "M71",
+   "mutant": "semantic: missing base record passes",
+   "kind": "semantic",
+   "line": 77,
+   "anchor": "old = (base_records or {}).get(path) or {}",
+   "replacement": "old = (base_records or {}).get(path) or {\"sourceSha256\": digest(lf(source[path]))}",
+   "summary": "FAILED (failures=4)",
+   "failures": 4,
+   "errors": 0,
+   "killingTests": {
+    "test_ledger_fields_hashes_and_untouched_records": {
+     "FAIL": 3
+    },
+    "test_revision_and_ledger_mode_use_committed_register_and_base_ledger": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M72",
+   "mutant": "semantic: metadata compare skipped",
+   "kind": "semantic",
+   "line": 88,
+   "anchor": "for key in (set(en) | set(ru)) - {\"title\", \"quiz_exclusions\"}:",
+   "replacement": "for key in set():",
+   "summary": "FAILED (failures=3)",
+   "failures": 3,
+   "errors": 0,
+   "killingTests": {
+    "test_cohort_lesson_guards": {
+     "FAIL": 3
+    }
+   }
+  },
+  {
+   "id": "M73",
+   "mutant": "semantic: metadata compare ignores jlpt",
+   "kind": "semantic",
+   "line": 88,
+   "anchor": "- {\"title\", \"quiz_exclusions\"}:",
+   "replacement": "- {\"title\", \"quiz_exclusions\", \"jlpt\"}:",
+   "summary": "FAILED (failures=2)",
+   "failures": 2,
+   "errors": 0,
+   "killingTests": {
+    "test_cohort_lesson_guards": {
+     "FAIL": 2
+    }
+   }
+  },
+  {
+   "id": "M74",
+   "mutant": "semantic: RU-only exclusions ignored",
+   "kind": "semantic",
+   "line": 90,
+   "anchor": "extra = RU_ONLY_EXCLUSIONS.get(p, [])",
+   "replacement": "extra = []",
+   "summary": "FAILED (failures=46)",
+   "failures": 46,
+   "errors": 0,
+   "killingTests": {
+    "test_cohort_lesson_guards": {
+     "FAIL": 2
+    },
+    "test_example_fragments_must_match_text_separator_and_order": {
+     "FAIL": 4
+    },
+    "test_existing_cards_change_only_by_wrappers_registered_edits_and_restored_lines": {
+     "FAIL": 1
+    },
+    "test_exit_status_follows_actual_audit": {
+     "FAIL": 1
+    },
+    "test_file_absent_from_source_is_compared_only_as_bytes": {
+     "FAIL": 1
+    },
+    "test_kunyomi_and_whole_card_restorations": {
+     "FAIL": 1
+    },
+    "test_ledger_fields_hashes_and_untouched_records": {
+     "FAIL": 24
+    },
+    "test_restored_reading_needs_exactly_one_quiz_line": {
+     "FAIL": 1
+    },
+    "test_revision_and_ledger_mode_use_committed_register_and_base_ledger": {
+     "FAIL": 1
+    },
+    "test_russian_only_guard_must_be_new_and_unique": {
+     "FAIL": 2
+    },
+    "test_status_register_anchor_and_scope": {
+     "FAIL": 1
+    },
+    "test_target_quiz_guard_naming_a_cohort_word_must_be_restored": {
+     "FAIL": 4
+    },
+    "test_valid_fixture_rows": {
+     "FAIL": 1
+    },
+    "test_whole_card_guards": {
+     "FAIL": 1
+    },
+    "test_whole_card_without_cohort_link_is_still_audited": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M75",
+   "mutant": "semantic: exclusion order ignored",
+   "kind": "semantic",
+   "line": 91,
+   "anchor": "expect(ru.get(\"quiz_exclusions\", []) == en.get(\"quiz_exclusions\", []) + extra, p,",
+   "replacement": "expect(sorted(ru.get(\"quiz_exclusions\", [])) == sorted(en.get(\"quiz_exclusions\", []) + extra), p,",
+   "summary": "FAILED (failures=1)",
+   "failures": 1,
+   "errors": 0,
+   "killingTests": {
+    "test_cohort_lesson_guards": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M76",
+   "mutant": "semantic: repeat check ignores source list",
+   "kind": "semantic",
+   "line": 95,
+   "anchor": "k not in en.get(\"quiz_exclusions\", []) and extra.count(k) == 1",
+   "replacement": "extra.count(k) == 1",
+   "summary": "FAILED (failures=1)",
+   "failures": 1,
+   "errors": 0,
+   "killingTests": {
+    "test_russian_only_guard_must_be_new_and_unique": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M77",
+   "mutant": "semantic: repeat check ignores duplicates",
+   "kind": "semantic",
+   "line": 95,
+   "anchor": "k not in en.get(\"quiz_exclusions\", []) and extra.count(k) == 1",
+   "replacement": "k not in en.get(\"quiz_exclusions\", [])",
+   "summary": "FAILED (failures=1)",
+   "failures": 1,
+   "errors": 0,
+   "killingTests": {
+    "test_russian_only_guard_must_be_new_and_unique": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M78",
+   "mutant": "semantic: RU-only target check accepts any group",
+   "kind": "semantic",
+   "line": 94,
+   "anchor": "expect(f\"words/{k}.md\" in current, p,",
+   "replacement": "expect(f\"words/{k}.md\" in current or True, p,",
+   "summary": "FAILED (failures=1)",
+   "failures": 1,
+   "errors": 0,
+   "killingTests": {
+    "test_cohort_lesson_guards": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M79",
+   "mutant": "semantic: RU-only exclusions not reported",
+   "kind": "semantic",
+   "line": 97,
+   "anchor": "        if extra:\n            row[\"ruOnlyExclusions\"] = extra\n",
+   "replacement": "",
+   "summary": "FAILED (failures=1)",
+   "failures": 1,
+   "errors": 0,
+   "killingTests": {
+    "test_valid_fixture_rows": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M80",
+   "mutant": "semantic: required destinations unchecked",
+   "kind": "semantic",
+   "line": 99,
+   "anchor": "for missing in sorted(set(links(p, source[p])) - current.keys()):",
+   "replacement": "for missing in []:",
+   "summary": "FAILED (failures=1)",
+   "failures": 1,
+   "errors": 0,
+   "killingTests": {
+    "test_cohort_lesson_guards": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M81",
+   "mutant": "semantic: example fragments unordered",
+   "kind": "semantic",
+   "line": 105,
+   "anchor": "expect(fragments(current[p]) == wanted, p,",
+   "replacement": "expect(sorted(fragments(current[p])) == sorted(wanted), p,",
+   "summary": "FAILED (failures=1)",
+   "failures": 1,
+   "errors": 0,
+   "killingTests": {
+    "test_example_fragments_must_match_text_separator_and_order": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M82",
+   "mutant": "semantic: example fragment count not reported",
+   "kind": "semantic",
+   "line": 104,
+   "anchor": "row[\"exampleFragments\"] = len(wanted)",
+   "replacement": "pass",
+   "summary": "FAILED (errors=1)",
+   "failures": 0,
+   "errors": 1,
+   "killingTests": {
+    "test_valid_fixture_rows": {
+     "ERROR": 1
+    }
+   }
+  },
+  {
+   "id": "M83",
+   "mutant": "semantic: Japanese text check skipped",
+   "kind": "semantic",
+   "line": 108,
+   "anchor": "absent = sorted({t for t in JAPANESE.findall(body(source[p])) if t not in text})",
+   "replacement": "absent = []",
+   "summary": "FAILED (failures=1)",
+   "failures": 1,
+   "errors": 0,
+   "killingTests": {
+    "test_cohort_lesson_guards": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M84",
+   "mutant": "semantic: lf ignored",
+   "kind": "semantic",
+   "line": 38,
+   "anchor": "def lf(data):\n    return data.replace(b\"\\r\\n\", b\"\\n\")",
+   "replacement": "def lf(data):\n    return data",
+   "summary": "FAILED (failures=27)",
+   "failures": 27,
+   "errors": 0,
+   "killingTests": {
+    "test_kunyomi_and_whole_card_restorations": {
+     "FAIL": 1
+    },
+    "test_ledger_fields_hashes_and_untouched_records": {
+     "FAIL": 24
+    },
+    "test_revision_and_ledger_mode_use_committed_register_and_base_ledger": {
+     "FAIL": 1
+    },
+    "test_valid_fixture_rows": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M85",
+   "mutant": "semantic: verifiedLedger ignores --ledger",
+   "kind": "semantic",
+   "line": 213,
+   "anchor": "args.ledger and not report[\"errors\"]",
+   "replacement": "not report[\"errors\"]",
+   "summary": "FAILED (failures=1)",
+   "failures": 1,
+   "errors": 0,
+   "killingTests": {
+    "test_revision_and_ledger_mode_use_committed_register_and_base_ledger": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M86",
+   "mutant": "semantic: exit status always 0",
+   "kind": "semantic",
+   "line": 220,
+   "anchor": "return int(bool(report[\"errors\"]))",
+   "replacement": "return 0",
+   "summary": "FAILED (failures=3)",
+   "failures": 3,
+   "errors": 0,
+   "killingTests": {
+    "test_exit_status_follows_actual_audit": {
+     "FAIL": 1
+    },
+    "test_revision_and_ledger_mode_use_committed_register_and_base_ledger": {
+     "FAIL": 1
+    },
+    "test_script_entry_point_exits_with_audit_status": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M87",
+   "mutant": "semantic: register sha check removed",
+   "kind": "semantic",
+   "line": 191,
+   "anchor": "if digest(register) != STATUS_EDITS_SHA256:",
+   "replacement": "if False:",
+   "summary": "FAILED (failures=2)",
+   "failures": 2,
+   "errors": 0,
+   "killingTests": {
+    "test_revision_and_ledger_mode_use_committed_register_and_base_ledger": {
+     "FAIL": 1
+    },
+    "test_script_entry_point_exits_with_audit_status": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M88",
+   "mutant": "semantic: base ledger from candidate",
+   "kind": "semantic",
+   "line": 200,
+   "anchor": "load(revision), load(BASE)",
+   "replacement": "load(revision), load(revision)",
+   "summary": "FAILED (failures=1)",
+   "failures": 1,
+   "errors": 0,
+   "killingTests": {
+    "test_revision_and_ledger_mode_use_committed_register_and_base_ledger": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M89",
+   "mutant": "semantic: ledger never loaded",
+   "kind": "semantic",
+   "line": 196,
+   "anchor": "    if ledger:\n",
+   "replacement": "    if False:\n",
+   "summary": "FAILED (failures=1)",
+   "failures": 1,
+   "errors": 0,
+   "killingTests": {
+    "test_revision_and_ledger_mode_use_committed_register_and_base_ledger": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M90",
+   "mutant": "semantic: snapshot drops whole set",
+   "kind": "semantic",
+   "line": 201,
+   "anchor": "COHORT, WHOLE, edits,",
+   "replacement": "COHORT, set(), edits,",
+   "summary": "FAILED (failures=1)",
+   "failures": 1,
+   "errors": 0,
+   "killingTests": {
+    "test_revision_and_ledger_mode_use_committed_register_and_base_ledger": {
+     "FAIL": 1
+    }
+   }
+  },
+  {
+   "id": "M91",
+   "mutant": "semantic: report file never written",
+   "kind": "semantic",
+   "line": 214,
+   "anchor": "    if args.output:\n",
+   "replacement": "    if False:\n",
+   "summary": "FAILED (errors=1)",
+   "failures": 0,
+   "errors": 1,
+   "killingTests": {
+    "test_revision_and_ledger_mode_use_committed_register_and_base_ledger": {
+     "ERROR": 1
+    }
+   }
+  }
+ ]
+}

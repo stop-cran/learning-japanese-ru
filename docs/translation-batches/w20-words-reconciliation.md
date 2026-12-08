@@ -284,6 +284,26 @@ ledger sweep's empty base default, the unreported fragment count and the unwritt
 exhaustive. The CLI tests call `main` with an injected loader and with patched Git object reads; only the invocation
 above exercises real Git.
 
+Dated note, 2026-12-08 (operator self-review; the records above and the signed validation 002 and reviewed-source
+records are not rewritten):
+
+- Mutant sites. [`w20-mutation-sites-003.json`](w20-mutation-sites-003.json) (SHA-256 `90082e964491759595c300a3648fcdd929e798c8697e7250651f93c1bb07ceb7`)
+  lists each of the 91 mutants with its checker line, the mutation and the test methods it fails. Campaign 003 ran
+  them at `f1178df816e731730daa2bb697183680607f0c09` and matched the second campaign's names, return codes and failure
+  and error counts. Sixteen of the 17 test methods kill at least one mutant. The footer test kills none because no
+  mutant touches line 224, `raise SystemExit(main())`; two supplementary footer mutants are each killed by it and by the
+  audit-status entry-point test.
+- Error counts. Validation 002's `withTestErrors` of 9 counts every mutant with a test error. Three of them (source guard
+  removed, restored fields not reported, base raw always reported) also fail assertions, which leaves the six listed
+  above as killed only by test errors.
+- Unchanged bytes. The checker (SHA-256 `a60f3cf7c691025216c030c00b1b574a49d8eae4a1f3734ad084e3b41042bfeb`) and
+  `tools/test_w20_closure.py` (`2ad767461102c2aebcfc7853b4a608fe741863c4d4b54f3b95a2d36aeeb46d82`) are byte-identical
+  at `d3344817`, `bfea17af`, `35048cb2`, `5be94d68` and `f1178df8`, so the second campaign measured the accepted bytes.
+- Review coverage. The independent reviewer rechecked the records-only commit `bfea17af` in recheck 002. It did not
+  recheck `35048cb2`, the acceptance commits `5be94d68` and `f1178df8`, or the commit adding this note; these were
+  checked by script and by the operator's self-review specialists, not by the independent reviewer. Validation 002
+  and the reviewed-source record name only `35048cb2` in that sentence; this note extends it.
+
 The W8–W19 checkers are historical receipts, not forward-compatible W20 gates. Each returned exit 0 with zero
 errors on its own accepted tree, and W12–W19 also with `--ledger`: W8 `c9042d017c509e9e34b09b75ab365998936f913a`,
 W9 `0d2a21d268687a5ecb7dc62acc0657e8adb1a287`, W10 `d9381479af052f59cfc39da44b4c87484baa3412`, W11
