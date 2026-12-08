@@ -1,0 +1,340 @@
+{
+  "kind": "author-mechanical-validation-not-semantic-acceptance",
+  "date": "2026-12-08",
+  "ticket": "https://github.com/stop-cran/learning-japanese-ru/issues/187",
+  "base": "ce67f536b1c516fc95dd5fa5425e95dd1d67abbe",
+  "source": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "learnerRevision": "a932a6e1834dae551f7caf9176ccfab52014ec14",
+  "checkerAndTestsRevision": "726aaaa78e6e9a9d3dd01cceef04c737bd3cfc42",
+  "measuredRevision": "726aaaa78e6e9a9d3dd01cceef04c737bd3cfc42",
+  "measuredRevisionNote": "Every result below was measured on a clean working tree at the measured revision. The commit that adds this record adds only it and w23-closure-candidate-001.json under docs/translation-batches, which is outside the runtime manifest.",
+  "environment": "Windows, Python 3.13.14",
+  "results": {
+    "contentValidation": {
+      "command": "python -X utf8 -B tools/validate.py",
+      "exit": 0,
+      "output": "0 error(s)"
+    },
+    "grammarValidation": {
+      "command": "python -X utf8 -B tools/validate_grammar.py",
+      "exit": 0,
+      "output": ""
+    },
+    "grammarVocabularyValidation": {
+      "command": "python -X utf8 -B tools/validate_grammar_vocabulary.py",
+      "exit": 0,
+      "output": ""
+    },
+    "unitTests": {
+      "command": "python -X utf8 -B -m unittest discover -v -s tools -p test_*.py",
+      "exit": 0,
+      "tests": 334,
+      "seconds": 85.956,
+      "baseTests": 317
+    },
+    "historicalFixtureTestsOnThisBranch": {
+      "w8": 4,
+      "w9": 7,
+      "w10": 9,
+      "w11": 6,
+      "w12": 8,
+      "w13": 9,
+      "w14": 12,
+      "w15": 16,
+      "w16": 19,
+      "w17": 17,
+      "w18": 22,
+      "w19": 14,
+      "w20": 17,
+      "w21": 12,
+      "w22": 18,
+      "exit": 0
+    },
+    "w23FixtureTests": {
+      "exit": 0,
+      "tests": 17,
+      "checkerSha256": "c4ad2e0e92820583531752429dbfbfeb9bd88ac04d52c1d9f3203ac5a3b1fef2",
+      "testsSha256": "56e950e0649ffacf7b5840a8c2815333e80b3d161de3597e6bbd2b6e79956e54"
+    },
+    "w23RealClosure": {
+      "command": "python -X utf8 -B docs/translation-batches/w23-closure-check.py --revision HEAD --output <file>",
+      "exit": 0,
+      "errors": 0,
+      "decisions": {
+        "author": 3
+      },
+      "records": 3,
+      "output": "w23-closure-candidate-001.json",
+      "outputSha256": "9e2d90b754d2894cffa051cdd0ea3de6b236fb1518855ddfac973cd40ba82663",
+      "rerunOutputByteIdentical": true,
+      "ledgerMode": "Not yet: with --ledger the checker exits 1 as expected before acceptance, with exactly 3 errors, \"ledger record missing\" for the article and each of the two sets; verifiedLedger is false."
+    },
+    "generatedManifest": {
+      "command": "python -X utf8 -B tools/build_manifest.py",
+      "runs": 2,
+      "exitCodes": [
+        0,
+        0
+      ],
+      "unchangedFromCommittedBytes": true,
+      "entriesBefore": 6863,
+      "entriesAfter": 6866,
+      "added": 3,
+      "modified": 0,
+      "deleted": 0,
+      "bytes": 617009,
+      "sha256": "e87496ddd36f251297b455dbf70c725f42d5a9297aefafc66903f3f15fb7c739",
+      "contentVersion": [
+        "26651b37906610ab",
+        "beffea434f01c908"
+      ]
+    },
+    "archiveBudgetAfterGeneration": {
+      "command": "python -X utf8 -B tools/check_content_budget.py",
+      "exit": 0,
+      "files": 6880,
+      "entries": 6889,
+      "retainedBytes": 20996705,
+      "inflatedBytes": 21014869,
+      "localZipBytes": 10199455,
+      "listeningTaskMediaBytes": 0,
+      "baseFiles": 6877,
+      "baseEntries": 6886,
+      "baseRetainedBytes": 20766901
+    },
+    "vocabularyCoverage": {
+      "command": "python -X utf8 -B tools/grammar_vocabulary.py check --require-complete",
+      "exit": 1,
+      "noCoverageRecord": 60,
+      "summary": "Vocabulary coverage: 131/131 reviewed prompts; stage=pilot",
+      "note": "Expected before review: the 60 new exercises have no inventory record yet. A dry run in a temporary copy, with author-built segments that tile each prompt exactly (spans from the RU sets, exclusion classes reused from the English inventory at the source revision, reviewer and notes left empty), applied 60 records (191/191, check exit 0) and left grammar/compound-relations.json and grammar/n5-foundation-particles.json byte-identical, so the independent reviewer's proposal can be applied without reformatting either set. The dry-run inventory is not an inventory record and was discarded."
+    },
+    "historicalReplay": {
+      "acceptedTrees": {
+        "w8": [
+          "c9042d017c509e9e34b09b75ab365998936f913a",
+          0
+        ],
+        "w9": [
+          "0d2a21d268687a5ecb7dc62acc0657e8adb1a287",
+          0
+        ],
+        "w10": [
+          "d9381479af052f59cfc39da44b4c87484baa3412",
+          0
+        ],
+        "w11": [
+          "8364ea0a24af1194fdae97db2fff7f0d808480eb",
+          0
+        ],
+        "w12": [
+          "1ea9a086ddee149ac23b7a4b034e702bd39d637f",
+          0
+        ],
+        "w13": [
+          "84f30c232864b979f6dd3ed8c51e6ff829963c9b",
+          0
+        ],
+        "w14": [
+          "88b00032bb52a06d598b63d04fef60570de1d2b6",
+          0
+        ],
+        "w15": [
+          "56344ff8bd78a56812118c99906233dbaec83056",
+          0
+        ],
+        "w16": [
+          "4e3af28c5b26a4c335597fda45fb1bd300f8d798",
+          0
+        ],
+        "w17": [
+          "8ce19763d6d6019fa3e8465cdbaa92b496684346",
+          0
+        ],
+        "w18": [
+          "0816548a1fdd8c7cda256a8afe8b308f16cd02ce",
+          0
+        ],
+        "w19": [
+          "1bf9f9fe66a887528f7d8c135581624527e5f535",
+          0
+        ],
+        "w20": [
+          "17c884907303383ae9514a2446ff9e82f369ceb1",
+          0
+        ],
+        "w21": [
+          "d0286c14b5afbff5b25ccc30ca93db899992a4b3",
+          0
+        ],
+        "w22": [
+          "df10e4b548d9b09a55f15833868fdc3219a86598",
+          0
+        ]
+      },
+      "acceptedTreesSource": "W8-W21 carried from w22-author-validation-002.json, not rerun, because the accepted trees and their checkers are immutable Git objects; W22 replayed here on its accepted tree.",
+      "acceptedLedgerMode": {
+        "w22": 0
+      },
+      "liveErrorsOnMeasuredRevision": {
+        "w8": 8,
+        "w9": 18,
+        "w10": 1086,
+        "w11": 1,
+        "w12": 929,
+        "w13": 902,
+        "w14": 759,
+        "w15": 700,
+        "w16": 514,
+        "w17": 437,
+        "w18": 132,
+        "w19": 181,
+        "w20": 68,
+        "w21": 83,
+        "w22": 3
+      },
+      "liveErrorsOnBase": {
+        "w11": 1,
+        "w12": 929,
+        "w13": 899,
+        "w14": 756,
+        "w15": 697,
+        "w16": 511,
+        "w17": 434,
+        "w18": 129,
+        "w19": 174,
+        "w20": 65,
+        "w21": 76,
+        "w22": 0
+      },
+      "liveDeltaAgainstBase": {
+        "w13": {
+          "added": 3,
+          "removed": 0,
+          "paths": [
+            "articles/about-targets-and-perspectives.md",
+            "grammar/compound-relations.json",
+            "grammar/n5-foundation-particles.json"
+          ]
+        },
+        "w14": {
+          "added": 3,
+          "removed": 0,
+          "paths": [
+            "articles/about-targets-and-perspectives.md",
+            "grammar/compound-relations.json",
+            "grammar/n5-foundation-particles.json"
+          ]
+        },
+        "w15": {
+          "added": 3,
+          "removed": 0,
+          "paths": [
+            "articles/about-targets-and-perspectives.md",
+            "grammar/compound-relations.json",
+            "grammar/n5-foundation-particles.json"
+          ]
+        },
+        "w16": {
+          "added": 3,
+          "removed": 0,
+          "paths": [
+            "articles/about-targets-and-perspectives.md",
+            "grammar/compound-relations.json",
+            "grammar/n5-foundation-particles.json"
+          ]
+        },
+        "w17": {
+          "added": 3,
+          "removed": 0,
+          "paths": [
+            "articles/about-targets-and-perspectives.md",
+            "grammar/compound-relations.json",
+            "grammar/n5-foundation-particles.json"
+          ]
+        },
+        "w18": {
+          "added": 3,
+          "removed": 0,
+          "paths": [
+            "articles/about-targets-and-perspectives.md",
+            "grammar/compound-relations.json",
+            "grammar/n5-foundation-particles.json"
+          ]
+        },
+        "w19": {
+          "added": 7,
+          "removed": 0,
+          "paths": [
+            "articles/about-targets-and-perspectives.md",
+            "docs/translation-batches/w23-closure-check.py",
+            "docs/translation-batches/w23-grammar-scope.json",
+            "docs/translation-batches/w23-mutation-sites-001.json",
+            "grammar/compound-relations.json",
+            "grammar/n5-foundation-particles.json",
+            "tools/test_w23_closure.py"
+          ]
+        },
+        "w20": {
+          "added": 3,
+          "removed": 0,
+          "paths": [
+            "articles/about-targets-and-perspectives.md",
+            "grammar/compound-relations.json",
+            "grammar/n5-foundation-particles.json"
+          ]
+        },
+        "w21": {
+          "added": 7,
+          "removed": 0,
+          "paths": [
+            "articles/about-targets-and-perspectives.md",
+            "docs/translation-batches/w23-closure-check.py",
+            "docs/translation-batches/w23-grammar-scope.json",
+            "docs/translation-batches/w23-mutation-sites-001.json",
+            "grammar/compound-relations.json",
+            "grammar/n5-foundation-particles.json",
+            "tools/test_w23_closure.py"
+          ]
+        },
+        "w22": {
+          "added": 3,
+          "removed": 0,
+          "paths": [
+            "articles/about-targets-and-perspectives.md",
+            "grammar/compound-relations.json",
+            "grammar/n5-foundation-particles.json"
+          ]
+        }
+      },
+      "note": "W22 exited 0 with 0 errors and verifiedLedger true on df10e4b5 with --ledger; its checker and test bytes there equal those on this branch, and no W8-W22 checker or test file changes between the base and the measured revision. Live results are informational: those checkers are receipts bound to their own trees. Against the same checker run on the base, every added live error names a W23 path: W13-W18, W20 and W22 report the three new runtime files as unexpected runtime changes, and W19 and W21 report the seven W23 paths (three runtime files plus the scope, checker, tests and mutation record) as changes outside their scope; W12 is unchanged and no live error was removed. The commit that adds this record and the candidate will add two more such paths to the W19 and W21 live counts. The W8-W10 checkers were not run live on the base, so their live counts have no base comparison."
+    },
+    "progressReport": {
+      "command": "python -X utf8 -B tools/translation_progress.py report --before docs/translation-batches/w1-en-6af98cb-inventory.json --after docs/translation-batches/w1-en-d63eadf-inventory.json --ledger docs/translation-tracking.json --russian-root . --output <file>",
+      "exit": 0,
+      "runs": 2,
+      "byteIdentical": true,
+      "russianContentVersion": "beffea434f01c908",
+      "statuses": {
+        "draft-reviewed-runtime-blocked": 2,
+        "pending": 4178,
+        "reviewed-current": 6000,
+        "source-changed": 868,
+        "unreviewed-ru": 3
+      },
+      "runtimeEntries": 11051,
+      "note": "Pre-acceptance: the article and the two sets are unreviewed-ru (pending falls from 4,181 to 4,178) until their ledger records are accepted. docs/translation-progress.json is not changed at this revision."
+    },
+    "workingTreeAfter": "clean (git status --porcelain empty)"
+  },
+  "negativeControls": {
+    "record": "w23-mutation-sites-001.json",
+    "mutants": 114,
+    "survived": 1,
+    "equivalent": 1,
+    "supplementaryMutants": 0,
+    "supplementarySurvived": 0,
+    "note": "See the committed mutation record for the site list, the killing tests per mutant and the proof that the one survivor (M101, LF normalization of the article) is equivalent on the real tree."
+  },
+  "limits": "These local checks describe the author's initial candidate. They do not establish semantic correctness or Russian naturalness, accept reviewed source, change the ledger or the vocabulary inventory, report GitHub CI or public archive bytes, or show device behavior. Paths outside the repository are written as [local temporary path]."
+}
