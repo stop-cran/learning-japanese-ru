@@ -13,9 +13,16 @@ The [candidate output](w20-closure-candidate-001.json) is the checker's per-file
 revision: decision, raw hashes, added links and the omissions that remain. The English material was read from Git
 objects, not from a working English directory.
 
+The revised learner revision `d3344817680a89ad2650dcdcee0164f82ae8a813` answers the
+[initial review](w20-words-independent-review-001.md) as its [resolution](w20-words-review-resolution-001.md)
+records: it removes one Russian-only exclusion from line 9 of the ベテラン lesson and the matching entry from the
+checker, and changes nothing else. [Candidate output 002](w20-closure-candidate-002.json) is the inventory for those
+bytes, and this record describes them; the intake, candidate output 001 and the
+[author validation](w20-author-validation-001.json) keep the hashes of the first revision.
+
 | Decision | Files | What changed |
 |---|---:|---|
-| Author the whole word lesson | 60 | Russian titles, prose, glosses and labels. Japanese metadata, examples, source URLs and links retained; 33 Russian-only exclusions on 19 cards (below). |
+| Author the whole word lesson | 60 | Russian titles, prose, glosses and labels. Japanese metadata, examples, source URLs and links retained; 32 Russian-only exclusions on 18 cards (below). |
 | Restore links only | 3 | Kanji 周, 省 and 辺: 6 wrappers; removing them reproduces the base bytes. |
 
 Together the wrap cards make **3 reviewed-current cards with 6 inbound links**, all of them wrappers around text
@@ -84,8 +91,9 @@ rests only on a shared English gloss. A pair passes when `quiz_exclusions` guard
 a curated distractor on either side is a conflict. New guards go on the new card only, as documented Russian-only
 exclusions. The scan is a search aid for shared Russian wording, not proof that every semantic overlap was found.
 
-On the first learner revision the scan found 351 pairs, 118 guarded and 233 unguarded, and no conflict. Every
-guard sits on the new card: 89 rows rest on target exclusions and 29 on Russian-only ones.
+On the revised learner revision the scan found 351 pairs, 117 guarded and 234 unguarded, and no conflict. Every
+guard sits on the new card: 89 rows rest on target exclusions and 28 on Russian-only ones. On the first revision
+the R pair ベテラン/プロ was also guarded (118 and 233); that is the only row that changed.
 
 | Class | Guarded (target + Russian-only) | Unguarded |
 |---|---:|---:|
@@ -94,7 +102,7 @@ guard sits on the new card: 89 rows rest on target exclusions and 29 on Russian-
 | S and E | 2 (2 + 0) | 0 |
 | A | 1 (1 + 0) | 2 |
 | B | 34 (21 + 13) | 63 |
-| R | 27 (19 + 8) | 42 |
+| R | 26 (19 + 7) | 43 |
 | O (not adjudicated) | 23 (16 + 7) | 126 |
 
 All class S pairs are guarded. 24 are target exclusions: ハンドル/柄; フリー/暇 and 無料; プラットホーム/ホーム and
@@ -104,19 +112,18 @@ and 昼食; レベル/位 and 基準; 下る/下りる and 降りる; and 周辺
 リボン/テープ, レベル/水準 and 両側/両方), the two S-and-E pairs (マンション/アパート and モーター/エンジン) and the
 guarded A pair ビルディング/建物 are target exclusions.
 
-W20 adds 33 **Russian-only exclusions** on 19 new cards. On 中世, ペンチ and マラソン, whose target cards declare no
-`quiz_exclusions`, they form a new line after `tags:`; on the other 16 they are appended after the target list.
+W20 adds 32 **Russian-only exclusions** on 18 new cards. On 中世, ペンチ and マラソン, whose target cards declare no
+`quiz_exclusions`, they form a new line after `tags:`; on the other 15 they are appended after the target list.
 The client treats an exclusion as symmetric for the pair; it is not transitive
-([format reference](../content-format-reference.md)). Line numbers below are those of the first learner revision
-for new cards and of the base for existing ones.
+([format reference](../content-format-reference.md)). Line numbers below are those of the learner revisions, which
+number the lines of every new card alike, for new cards and of the base for existing ones.
 
 | Card | Exclusion | Evidence |
 |---|---|---|
 | バランス | 平均 (B) | 平均 line 24 teaches a separate sense, «равновесие, баланс», used again on lines 25–26 (平均台); line 46 cites JMdict 1583870, senses 1–2. |
 | バンド | 団体, 集団, 組 (O) | Each title begins «группа». バンド line 29 says the target-excluded グループ is a group in general, not necessarily a musical one, and the base card グループ already excludes all three. Doubtful; conservative. |
 | パンツ | ジーンズ (B) | ジーンズ line 34 calls ズボン the broader category «брюки», the second segment of the パンツ title, and ジーンズ excludes ズボン. |
-| フリー | ぶかぶか, 緩い (B); ノー, 無し (R) | «свободный» describes loose clothing in the title of ぶかぶか and on 緩い lines 16 and 41, and 緩い excludes ぶかぶか. フリー line 16 glosses the free sense as «без ограничений»; ノー and 無し both have the segment «без». Doubtful; conservative. |
-| ベテラン | プロ (R) | ベテラン line 27 contrasts プロ «профессионал»; an experienced specialist is often one. Doubtful; conservative. |
+| フリー | ぶかぶか, 緩い (B); ノー, 無し (R) | «свободный» describes loose clothing in the title of ぶかぶか and on 緩い lines 16 and 41, and 緩い excludes ぶかぶか. フリー line 33 (target lines 45–46, citing Digital Daijisen at line 54) teaches the suffix sense «без» some substance, as in カフェインフリー «без кофеина». 無し has «без» unqualified; ノー's segment «без (в составе слов)» is bound to compounds as that sense is (ノー lines 16 and 19, ノーネクタイ), so its qualifier does not exclude it. Doubtful; conservative. |
 | ペンチ | 道具 (no scan row) | ペンチ line 27 calls 道具 the broader word for a tool; the base cards ピアノ and ラケット exclude 道具 for the same reason. |
 | ボーナス | 賞 (S), 賞金 (no scan row) | Shared «премия» with 賞 «премия; награда». ボーナス line 25 names 賞金 «денежный приз», and 賞金 excludes 賞. The second is conservative. |
 | マイナス | 穴, 過失 (B) | 穴 line 32 says the sense «недостаток» of 欠点 overlaps with figurative 穴 (doubtful); 過失 line 18 gives the broader sense «изъян, недостаток», and 過失 excludes 欠点 (conservative). |
@@ -153,10 +160,11 @@ pools. Other comparisons did not need a new exclusion:
   and 好景気; 中古 line 26 denies a fixed «средний возраст», and 祖母 line 33 glosses おばさん as a woman «средних
   лет»; すまない line 24 describes a speaker «испытывающий раскаяние»; 吐く line 43 names the homophone はく «надевать
   (обувь, брюки)».
-- The 42 unguarded R rows quote a contrasting or explanatory label on the new card. Ten concern wearing the item:
+- The 43 unguarded R rows quote a contrasting or explanatory label on the new card. Ten concern wearing the item:
   «надевать» (着る, 被せる) on ネックレス, レインコート and ワンピース, «снимать» (下ろす, 外す) and «дождь» on
   レインコート, and «кольцо» (輪) on ネックレス. Ten gloss kanji parts: 中世 and 中年 «середина» (中, 中央, 半ば), 万歳
-  «десять тысяч», 三日月 «три» and «день», and 下水 «вода». The other 22 set another word apart, for example 反省
+  «десять тысяч», 三日月 «три» and «день», and 下水 «вода». The other 23 set another word apart, for example ベテラン
+  line 27 (プロ «профессионал» names professional status; a professional may still be new to a particular job), 反省
   line 33 (謝る «извиняться»; one can reflect without apologizing), 反映 line 29 (the gloss «влияние» does not make
   反映 a substitute for 影響; 左右 has «влияние» as its second sense), 下町 line 25 («центр города», 都心), ミリ line 24
   (センチ «сантиметр»), 不運
@@ -247,19 +255,23 @@ would be restored in target order. W20 has neither. Any other changed runtime pa
 
 ```text
 python -X utf8 -B docs/translation-batches/w20-closure-check.py --revision ac228a637334c081d26efc2ba976aa049a3050ab
+python -X utf8 -B docs/translation-batches/w20-closure-check.py --revision d3344817680a89ad2650dcdcee0164f82ae8a813
 python -X utf8 -B -m unittest discover -s tools -p test_w20_closure.py
 ```
 
 Default mode verifies the candidate bytes, **not** the ledger. `--ledger` additionally compares each touched
 record's omission fields and hashes with the source and the present destinations, including empty fields, requires
 an accepted complete record with W20 evidence and a W20 adaptation note, requires that a wrap record's source was
-unchanged at the base, and rejects a change to any other record. The candidate output has no errors (exit 0): 60
-author and 3 wrap, with 6 added links and 121 fragments. Counts and byte equality do not establish that a gloss is
+unchanged at the base, and rejects a change to any other record. Each candidate output has no errors (exit 0): 60
+author and 3 wrap, with 6 added links and 121 fragments. Between them only the ベテラン entry differs: its
+Russian-only exclusion and raw hashes. Counts and byte equality do not establish that a gloss is
 correct.
 
 The 17 fixture tests pass with the unmodified checker. One campaign of 91 single-site mutants replaced each
 `expect` condition with `True` (25), dropped each `errors.append` (10) or removed a named semantic guard (56),
-including the exit status and the pinned register hash. None survived. Six were killed only by a test error, so
+including the exit status and the pinned register hash. None survived. The campaign was rerun on the revised
+checker (blob `da088ef537c6aa9c4cc1a64cd4a4a1542bb39cb1`), whose only change is the removed ベテラン entry, with the
+same 91 mutants and the same result. In both runs six were killed only by a test error, so
 those paths fail closed: a missing cohort lesson, front matter parsed for every group, a missing inbound card, the
 ledger sweep's empty base default, the unreported fragment count and the unwritten report file. The campaign is not
 exhaustive. The CLI tests call `main` with an injected loader and with patched Git object reads; only the invocation
@@ -274,8 +286,11 @@ W9 `0d2a21d268687a5ecb7dc62acc0657e8adb1a287`, W10 `d9381479af052f59cfc39da44b4c
 `8ce19763d6d6019fa3e8465cdbaa92b496684346`, W18 `0816548a1fdd8c7cda256a8afe8b308f16cd02ce` and W19
 `1bf9f9fe66a887528f7d8c135581624527e5f535` (the signed head whose tree the W19 merge `c1844a2a` keeps). For W8–W10
 the replay materialized the historical checker's own bytes and raw `kanji`, `words` and `strokes` blobs from Git;
-W11–W19 accept `--revision`, and their checkers are unchanged at the candidate. On the first learner revision the
-live results are informational, because W20 changed cards they covered or added files outside their scope:
+W11–W19 accept `--revision`, and their checkers are unchanged at the candidate. Their live results are
+informational, because W20 changed cards they covered or added files outside their scope. The table gives them on
+the first learner revision. On the revised learner revision every count is the same except W19's, which is 70: it
+also reports the four W20 records committed after the first revision (the intake, candidate output 001, this record
+and the author validation) as changes outside its scope.
 
 | Checker | Errors | Kinds |
 |---|---:|---|
@@ -308,9 +323,9 @@ modified. None of these measurements demonstrates device behavior or release rea
 - Four guards (ペンチ → 道具, ボーナス → 賞金, マラソン → 競争, モーター → 機械) rest on direct evidence with no scan row,
   and ハンドル/扱う and 触る were considered without one.
 - Working notes contained slips, corrected before this record: an early count of 37 Russian-only exclusions (the
-  cards carry 33), a scan tally that skipped the first row and another that counted the S-and-A pairs twice, a note
-  of "4 mentions, 2 linked" on the wrap cards, and new-card line numbers off by one in the guard evidence. The
-  figures above are recounted from the bytes.
+  first learner revision carries 33; the review resolution reduced them to 32), a scan tally that skipped the first
+  row and another that counted the S-and-A pairs twice, a note of "4 mentions, 2 linked" on the wrap cards, and
+  new-card line numbers off by one in the guard evidence. The figures above are recounted from the bytes.
 - No English observation: no target inconsistency was found in this wave's scope.
 
 No ordinary Russian entry, release, media, device or checkpoint authority is claimed.
