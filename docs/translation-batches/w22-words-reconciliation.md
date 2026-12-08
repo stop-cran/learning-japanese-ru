@@ -4,17 +4,21 @@
 
 **Author candidate, not source acceptance.** English `d63eadfadc0f2615c8266870c5c8a3d61ddf273f`;
 Russian base `79aa4e57e4b8949d90ecd7089d60c59a847964b1`; first learner revision
-`bb48159982d4123ac92ed8462e20c8f10823f5b2`. All 60 planned words were retained; none was dropped. The
+`bb48159982d4123ac92ed8462e20c8f10823f5b2`, revised after [review 001](w22-words-independent-review-001.md) as
+`aa770e14b8f6ce1a977a97bbc38f4bbc7aded0e5` and `9ef73d707c165afa0074d697f224714c1a683bd7`
+([resolution](w22-words-review-resolution-001.md)). This record
+describes the revised bytes. All 60 planned words were retained; none was dropped. The
 [intake](w22-words-intake.json) covers the 60 learner files. For each it records the decision and review scope,
 the Russian and English titles, an adaptation note, the Git blob and raw and LF SHA-256 of the reviewed and
 source bytes, the internal links of both sides, the quiz exclusions (the Russian-only ones also listed
-separately) and the three omission fields. The [candidate output](w22-closure-candidate-001.json) is the
-checker's per-file inventory on the first learner revision: decision, raw hashes and the omissions that remain.
+separately) and the three omission fields, as of the first learner revision. The candidate outputs
+[001](w22-closure-candidate-001.json) and [002](w22-closure-candidate-002.json) are the checker's per-file
+inventories on the first and revised learner revisions: decision, raw hashes and the omissions that remain.
 The English material was read from Git objects, not from a working English directory.
 
 | Decision | Files | What changed |
 |---|---:|---|
-| Author the whole word lesson | 60 | Russian titles, prose, glosses and labels. Japanese metadata, examples, source URLs and links retained; 13 Russian-only exclusions on 10 cards (below). |
+| Author the whole word lesson | 60 | Russian titles, prose, glosses and labels. Japanese metadata, examples, source URLs and links retained; 14 Russian-only exclusions on 10 cards (below). |
 
 No existing card is changed. No existing Russian file links a cohort word at the target, so W22 has no inbound
 closure and no wrap card; no `source-changed` card was edited.
@@ -27,7 +31,7 @@ words, in its order: 中途 乗車 亡くす 人差し指 人文科学 人通り
 受験 口実 可決 合理 同格 名物 吹雪 命ずる 和服 和英 咥える 商社 問い合わせ 回り道 国王 在学 地下水 地名 地質
 増やす 夕日. No existing Russian file links any of them, so none has a further dependency.
 
-The lessons keep the target's 120 ordered Japanese example/reading fragments, its 39 distinct source URLs and all
+The lessons keep the target's 121 ordered Japanese example/reading fragments, its 39 distinct source URLs and all
 225 target `quiz_exclusions` occurrences. Every target exclusion and outbound link destination of the cohort
 exists in the candidate: 311 outbound link occurrences to 281 distinct destinations, none broken. No new card
 declares curated distractors, image metadata or media, and none carries an omission. The kanji 箋, 俄, 剃, 匂, 可
@@ -45,8 +49,9 @@ new visit to each external page.
 The adapted explanations were checked against the ticket's clusters: voice and transitivity (増やす, 助かる,
 亡くす, 分かれる), order and direction (南北, 和英, 偶数, 可決, 内科), register and near pairs (便所, 先程, 命ずる, 公正,
 公表, 判事, 判子, 匂う, 友好, 和服), two-sense words (何々, 俄, 全身, 同格, 和英, 利害, 分解) and false friends (商社,
-写生, 名物, 原始). No comparison that rests only on a shared English gloss is carried into Russian; by the
-coordinator's ruling 分かれる is not guarded against 枝 on the English "branch".
+写生, 名物, 原始). Review 001 found two comparisons that rested only on English polysemy, in 命ずる (order as
+sequence, and a view) and 偶数 (even as flat, equal or calm); both were removed. No other such comparison is carried
+into Russian; by the coordinator's ruling 分かれる is not guarded against 枝 on the English "branch".
 
 ### Title collisions
 
@@ -81,8 +86,9 @@ excludes the sense, a marked function or a shared English gloss alone does not c
 guards go on the new card only, as documented Russian-only exclusions. The scan is a search aid for shared Russian
 wording, not proof that every semantic overlap was found.
 
-On the first learner revision the scan found 468 pairs, 103 guarded and 365 unguarded, and no conflict. Every
-guard sits on the new card: 90 rows rest on target exclusions and 13 on Russian-only ones.
+On the revised learner revision the scan finds 464 pairs, 104 guarded and 360 unguarded, and no conflict. Every
+guard sits on the new card: 90 rows rest on target exclusions and 14 on Russian-only ones. (On the first learner
+revision it found 468 pairs, 103 guarded and 365 unguarded; the resolution lists the changes.)
 
 | Class | Guarded (target + Russian-only) | Unguarded |
 |---|---:|---:|
@@ -90,8 +96,8 @@ guard sits on the new card: 90 rows rest on target exclusions and 13 on Russian-
 | S and A | 6 (6 + 0) | 0 |
 | S and E | 2 (2 + 0) | 0 |
 | A | 11 (10 + 1) | 8 |
-| B | 16 (14 + 2) | 46 |
-| R | 32 (28 + 4) | 75 |
+| B | 17 (14 + 3) | 45 |
+| R | 32 (28 + 4) | 71 |
 | O (not adjudicated) | 18 (16 + 2) | 236 |
 
 All class S pairs are guarded. 14 are target exclusions: 付近/周り, 周辺, 辺 and 辺り; 俄/急 and 突然; 元々/本来;
@@ -101,10 +107,10 @@ guards: 先程/このあいだ, 分解/検査, 問い合わせ/請求 and 増や
 exclusions. Ten guarded A pairs are target exclusions (何々/何, 例える/比べる, 便箋/紙, 全身/体, 公害/害, 和服/服, 和英/
 字引, 辞典 and 辞書, and 夕日/太陽); the eleventh, 受験/参加, is Russian-only.
 
-W22 adds 13 **Russian-only exclusions** on 10 new cards. All ten target cards already declare
+W22 adds 14 **Russian-only exclusions** on 10 new cards. All ten target cards already declare
 `quiz_exclusions`, and each guard is appended after the target list. The client treats an exclusion as symmetric
 for the pair; it is not transitive ([format reference](../content-format-reference.md)). Line numbers are those
-of the learner revision for new cards and of the base for existing ones.
+of the revised learner revision for new cards and of the base for existing ones.
 
 | Card | Exclusion | Status | Evidence |
 |---|---|---|---|
@@ -114,9 +120,10 @@ of the learner revision for new cards and of the base for existing ones.
 | 分解 | 検査 (S) | required | Both titles contain the bare segment «анализ». |
 | 問い合わせ | 請求 (S) | required | Both titles contain the bare segment «запрос». |
 | 増やす | 寄せる (S) | required | Both titles contain the bare segment «прибавлять»; 寄せる's is a correct gloss of one of its senses. |
+| 増やす | 広める (B) | required | 広める lines 16–18 teach «расширять, увеличивать охват», and the target's evidence (`docs/n2-vocabulary-batch-sources/batch-72.json`, `entryFamilies.1278460`, sense 2) lists broaden, extend, widen and enlarge; 増やす's bare segment «увеличивать» translates that sense. Added after review 001. |
 | 命ずる | 言い付ける (B) | required | 言い付ける line 16 teaches «велеть или приказать», and 命ずる line 16 glosses it «приказать, велеть кому-то что-то сделать»; 命ずる's title segment «приказывать» therefore translates a sense 言い付ける teaches. |
 | 受験 | 参加 (A) | conservative, UNVERIFIED | 参加 «участие» is contained in 受験's «участие в экзамене» (受験 line 16); taking an exam is a kind of participation, but a learner may not read the bare label that way. |
-| 原始 | 開始 (R) | conservative | 原始 lines 16 and 25 teach «начало» for 始; 開始 «начало; запуск» names the start of an activity, not an original state. |
+| 原始 | 開始 (R) | conservative | 原始 line 16 glosses the whole word's first sense as the beginning or origin of things (JMdict 1261500 sense 1), and line 25 explains its component 始 as «начало»; 開始 «начало; запуск» names the start of an activity, not an original state. |
 | 利害 | 興味, 関心 (R) | conservative, UNVERIFIED | 利害 line 31 explains its «интересы» as gains and losses; 興味 and 関心 both have «интерес» as their titles. Russian «интерес» covers both senses. |
 | 在学 | 教育 (O) | conservative, UNVERIFIED | 在学 «обучение в учебном заведении» and 教育 «образование; обучение» share «обучение»; 在学 names a student's status, not the teaching. |
 | 助かる | 安心 (O) | conservative, UNVERIFIED | 助かる line 35 glosses the relief of being helped; 安心 «спокойствие; облегчение» shares «облегчение». |
@@ -128,21 +135,21 @@ pools. Other comparisons did not need a new exclusion:
   pairs are among the target exclusions, including the O pair 便所/トイレ.
 - **Spurious A pairs.** The eight unguarded A pairs share a word only inside a fuller label: 先程/何, 全身/みんな and
   皆, 分数/数学, 南北/北 and 南, 原始/状態, and 同格/文法. None teaches the other's sense.
-- **Kept apart by meaning.** The 46 unguarded B pairs find a new label inside a narrower phrase, a contrast or a
-  kanji gloss on an existing card. By card: 先程 7, 増やす 7, 付近 6, 可決 4, 分かれる 3; 2 each for 中途, 便所, 公正,
+- **Kept apart by meaning.** The 45 unguarded B pairs find a new label inside a narrower phrase, a contrast or a
+  kanji gloss on an existing card. By card: 先程 7, 付近 6, 増やす 6, 可決 4, 分かれる 3; 2 each for 中途, 便所, 公正,
   口実, 命ずる and 国王; and 1 each for 人文科学, 元々, 分解, 判事, 南北, 同格 and 和英. For example, 回り line 37 is
   about 周り, and 付近's other B pairs (中心, 円周, 近い, 遠く, 隣) use «поблизости» or «окрестности» as contrasts; the
   先程 rows このごろ, 昔, 昨日 and 近代 mention 最近, 先月 has «на днях» only in an example and 途端 denies «только что»;
   the 増やす rows プラス, 合計, 差し引き and 引き算 mention 足す, 加速 is a kanji gloss and 減らす an antonym; the 可決 rows
   反対, 応援 and 投票 mention 賛成, and 需要 names the homophone 受容. 判事 is qualified apart from 審判, 南北 from 東西,
   和英 from 英和 and 国王 from 王女 and 王子 by direction or role.
-- **Contrasts on the new card.** The 75 unguarded R rows quote a contrasting or explanatory label on the new card:
+- **Contrasts on the new card.** The 71 unguarded R rows quote a contrasting or explanatory label on the new card:
   kanji or component glosses, antonyms, homophones (伝記/電気), and generic verbs or place words. By card: 入社 6,
-  例外 5, 剃る 5, 偶数 4, 分解 4; 3 each for 人差し指, 便所, 内科, 南米, 名物, 命ずる and 咥える; 2 each for 乗車, 人通り, 付近,
-  伝記, 全集, 可決, 吹雪, 商社 and 夕日; and 1 each for ten other cards.
+  例外 5, 剃る 5, 分解 4; 3 each for 人差し指, 便所, 内科, 南米, 名物, 命ずる and 咥える; 2 each for 乗車, 人通り, 付近,
+  伝記, 全集, 可決, 吹雪, 商社 and 夕日; and 1 each for twelve other cards.
 - **Considered without a guard.** 便所/御手洗 (B): 御手洗 «место омовения (в святилище)» names a shrine basin, and
   the target already guards 便所 against トイレ, お手洗い and 手洗い. 咥える/加える are homophones. 全集 «полное собрание
-  сочинений; собрание в серии» shares «собрание» with 会合, 集会 and 議会 only through Russian polysemy. 判子 «личная печать» is qualified apart from プリント and 印刷. 言付ける
+  сочинений; собрание в серии» shares «собрание» with 会合, 集会 and 議会 only through Russian polysemy. 判子 «личная печать; штамп» is qualified apart from プリント and 印刷. 言付ける
   is not guarded for 命ずる because its title is about passing on a message. 分かれる/枝 stays unguarded by the
   coordinator's ruling.
 - **Observed, not adjudicated.** 236 unguarded class O pairs only share a word.
@@ -191,19 +198,21 @@ fragments in text, separator and order, and every Japanese run of the target bod
 at the base is an error, and so is any other changed runtime path.
 
 ```text
-python -X utf8 -B docs/translation-batches/w22-closure-check.py --revision bb48159982d4123ac92ed8462e20c8f10823f5b2
+python -X utf8 -B docs/translation-batches/w22-closure-check.py --revision 9ef73d707c165afa0074d697f224714c1a683bd7
 python -X utf8 -B -m unittest discover -s tools -p test_w22_closure.py
 ```
 
 Default mode verifies the candidate bytes, **not** the ledger. `--ledger` additionally compares each new record's
 omission fields and hashes with the source and the present destinations, including empty fields, requires an
-accepted complete record with W22 evidence and a W22 adaptation note, and rejects a change to any other record. The
-candidate output has no errors (exit 0): 60 author, 120 fragments. Counts and byte equality do not establish that
+accepted complete record with W22 evidence and a W22 adaptation note, and rejects a change to any other record. Both
+candidate outputs have no errors (exit 0): 60 author; candidate 001 counted 120 fragments with the inherited
+pattern, and candidate 002 counts 121 with the W22 pattern that also accepts closing quotation marks. Counts and byte equality do not establish that
 a gloss is correct.
 
-The 17 fixture tests pass with the unmodified checker (SHA-256
-`03eaf0f8c2137f58fe5e9c39d2ae00e3323345abdc41f79f93ba6dd65c7c755c`). Campaign 003 ran 91 single-site mutants at
-`bb48159`: each `expect` condition replaced with `True` (25), each `errors.append` dropped (10), and each named
+The 18 fixture tests pass with the unmodified checker (SHA-256
+`3e3861fc72369aedcd4860aaaf2cd32ead023df0c56b3e0090dae66518de4211` at `aa770e14` and `9ef73d70`). On the first revision, with 17
+tests and checker SHA-256 `03eaf0f8c2137f58fe5e9c39d2ae00e3323345abdc41f79f93ba6dd65c7c755c`, campaign 003 ran 91
+single-site mutants at `bb48159`: each `expect` condition replaced with `True` (25), each `errors.append` dropped (10), and each named
 semantic guard removed (56), including the exit status and the pinned register hash. None survived.
 [`w22-mutation-sites-001.json`](w22-mutation-sites-001.json) lists each mutant with its checker line, the mutation
 and the test methods it fails. Nine mutants raised a test error; six of them were killed only by test errors, so
@@ -211,6 +220,12 @@ those paths fail closed. Sixteen of the 17 test methods kill at least one mutant
 no mutant touches the last line, `raise SystemExit(main())`. Two supplementary footer mutants were each killed. The
 campaign is not exhaustive. The CLI tests call `main` with an injected loader and with patched Git object reads;
 only the invocation above exercises real Git.
+
+After review 001, campaign 002 on `aa770e14`, whose checker and tests `9ef73d70` keeps byte-identical, reran the same 91 mutants with sites moved to the revised lines, plus
+two semantic mutants for the new fragment lines: the inherited pattern without closing quotation marks, and the card
+body without CRLF normalization. None of the 93 survived, and the two footer mutants were again killed, so each of
+the 18 test methods kills at least one mutant.
+[`w22-mutation-sites-002.json`](w22-mutation-sites-002.json) records it.
 
 The W8–W21 checkers are historical receipts, not forward-compatible W22 gates. Each returned exit 0 with zero
 errors on its own accepted tree, and W12–W21 also with `--ledger`: W8 `c9042d017c509e9e34b09b75ab365998936f913a`,
@@ -223,7 +238,7 @@ W9 `0d2a21d268687a5ecb7dc62acc0657e8adb1a287`, W10 `d9381479af052f59cfc39da44b4c
 `d0286c14b5afbff5b25ccc30ca93db899992a4b3`. For W8–W10 the replay checked out each accepted tree with
 `core.autocrlf=false` and, for the live run, wrote the historical checker's own blob into a learner-revision
 checkout. W11 accepts only `--revision` and prints its report to standard output. Their live results on the first
-learner revision are informational, because later waves changed cards they covered or added files outside their
+learner revision `bb48159` are informational and were not rerun on the revised revisions, because later waves changed cards they covered or added files outside their
 scope.
 
 | Checker | Errors | Kinds |
@@ -243,7 +258,7 @@ scope.
 | W20 | 65 | the 60 new lessons, 4 articles and `grammar/basic-particles.json` (W21 runtime) |
 | W21 | 63 | the 60 new lessons and the W22 checker, register and test |
 
-All 15 closure test modules (W8–W22, 189 tests) pass on this branch, within the full suite of 316 tests. No
+All 15 closure test modules (W8–W22, 190 tests) pass on `9ef73d70`, within the full suite of 317 tests. No
 historical checker or signed receipt was modified. None of these measurements demonstrates device behavior or
 release readiness.
 
@@ -256,8 +271,8 @@ release readiness.
   and R rows added ばかり and 近頃 to 先程 and reached the 13 recorded here, recounted from the card bytes.
 - The overlap rule above was written down only in this record, after the scan had run, not declared before it as
   the coordinator asked. It restates W20's rule unchanged.
-- The target's exact English collision 便所/トイレ is not an exact Russian collision; it is a class S pair guarded
-  by the target exclusion.
+- The target's exact English collision 便所/トイレ is not an exact Russian collision; it is a class O pair guarded
+  by the target exclusion. (The first version of this record called it class S; review 001 corrected it.)
 - The absence and inbound scans covered 5,858 base files, more than W20's 5,796, because W20 and W21 added files.
 - W11's checker has no `--output` option, so its replay was read from standard output.
 - No English observation: no target inconsistency was found in this wave's scope.
