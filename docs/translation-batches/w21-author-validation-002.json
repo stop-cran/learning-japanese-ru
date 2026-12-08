@@ -1,0 +1,378 @@
+{
+ "kind": "acceptance-mechanical-validation",
+ "date": "2026-12-08",
+ "ticket": "https://github.com/stop-cran/learning-japanese-ru/issues/183",
+ "follows": "w21-author-validation-001.json",
+ "followsNote": "Validation 001 measured the author's initial candidate (learner bytes of 9107d80b, checker and tests of 9306f28f) and stays unchanged as history. The learner bytes and the checker constants changed in fix rounds 002-004 (fce1390d, 327699bf, 43a1d11e), so this record measures the learner bytes checked by independent recheck 004, the generated manifest and the accepted ledger. Where the two records conflict, this one applies.",
+ "publishedBaseline": "5e043d0bb79ddc01fb85cff6660abe284e3167b2",
+ "englishTarget": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "learnerRevision": "43a1d11e11482f2dc34ea98f89285c8f8039f6cd",
+ "learnerChangesSinceRecheck004": "none: git diff 43a1d11e..501ad136 over kanji, words, counters, articles, grammar, strokes, curriculum, scenes, images, listening, listening-tasks, audio, task-audio, task-images and manifest.json is empty.",
+ "generatedManifestRevision": "43a1d11e11482f2dc34ea98f89285c8f8039f6cd",
+ "acceptanceRevision": "501ad136919141238163c3a2733084875dacf533",
+ "environment": "Windows, Python 3.13.14",
+ "manifest": {
+  "command": "python -X utf8 -B tools/build_manifest.py",
+  "sha256": "1a8c183187e8168eeab0f14cb6ba05545b4ed00156ccc0e3aee17e54932a1e05",
+  "bytes": 611287,
+  "filesMapEntries": 6803,
+  "contentVersion": "566aec4cd4b05055",
+  "generatedTwiceByteIdentically": true,
+  "note": "Regenerated twice on the acceptance revision; both outputs equal the committed manifest and git status stayed clean. The manifest committed with the recheck-004 snapshot 43a1d11e was already current: the acceptance commit changes no manifest byte. The files map grows from 6,801 entries at the baseline to 6,803 (the new article and exercise set)."
+ },
+ "contentValidator": {
+  "command": "python -X utf8 -B tools/validate.py",
+  "exit": 0,
+  "output": "0 error(s)"
+ },
+ "grammarValidators": {
+  "commands": [
+   "python -X utf8 -B tools/validate_grammar.py",
+   "python -X utf8 -B tools/validate_grammar_vocabulary.py"
+  ],
+  "exit": [
+   0,
+   0
+  ]
+ },
+ "vocabularyCoverage": {
+  "command": "python -X utf8 -B tools/grammar_vocabulary.py check --require-complete",
+  "exit": 0,
+  "output": "Vocabulary coverage: 131/131 reviewed prompts; stage=pilot",
+  "note": "The 64 W21 records come from the reviewer's proposal w21-review-proposal-004.json (SHA-256 8352be4dca4cd6c9b3cd9f23b24247b83432dcf17eaa007de625cb0f215ebc34), applied with tools/grammar_vocabulary.py apply; the set stayed byte-identical."
+ },
+ "unitTests": {
+  "command": "python -X utf8 -B -m unittest discover -v -s tools -p test_*.py",
+  "exit": 0,
+  "tests": 299,
+  "seconds": 192.667,
+  "perClosureSuite": {
+   "w8": 4,
+   "w9": 7,
+   "w10": 9,
+   "w11": 6,
+   "w12": 8,
+   "w13": 9,
+   "w14": 12,
+   "w15": 16,
+   "w16": 19,
+   "w17": 17,
+   "w18": 22,
+   "w19": 14,
+   "w20": 17,
+   "w21": 12
+  },
+  "note": "Per-suite counts are read from the verbose output of this one run; the closure suites were not run separately."
+ },
+ "w21Closure": {
+  "checkerSha256": "7a4222d96f8841b6397e106517662cb77373c988cdc8d4f8cda94128888fd394",
+  "testsSha256": "14ca609a817b024f2852ee85be8ca342eeaf05b673890c9d6642f5d6f4e19ba1",
+  "fixtureTests": 12,
+  "mutants": {
+   "rerun": false,
+   "carriedFrom": "w21-mutation-sites-003.json",
+   "mutants": 105,
+   "survived": 1,
+   "equivalent": 1,
+   "exhaustive": false,
+   "reason": "git diff 327699bf..501ad136 over docs/translation-batches/w21-closure-check.py and tools/test_w21_closure.py is empty, and both hashes equal those recorded in w21-mutation-sites-003.json. Fix round 004 changed two learner strings and no checker constant."
+  },
+  "learnerRevisionWithoutLedger": {
+   "command": "python -X utf8 -B docs/translation-batches/w21-closure-check.py --revision 43a1d11e11482f2dc34ea98f89285c8f8039f6cd --output <file>",
+   "exit": 0,
+   "errors": [],
+   "verifiedLedger": false,
+   "decisions": {
+    "inbound-link": 3,
+    "author": 2
+   },
+   "outputSha256": "9f4ebdc744bec1dd4b5d156f3f1e723e0e52cc400bfca0f71302586a74430790",
+   "note": "Not committed. It differs from the acceptance-revision output below only in revision and verifiedLedger."
+  },
+  "acceptanceRevisionWithLedger": {
+   "command": "python -X utf8 -B docs/translation-batches/w21-closure-check.py --revision 501ad136919141238163c3a2733084875dacf533 --ledger --output <file>",
+   "exit": 0,
+   "errors": [],
+   "verifiedLedger": true,
+   "records": 5,
+   "decisions": {
+    "inbound-link": 3,
+    "author": 2
+   },
+   "output": "w21-closure-final.json",
+   "outputSha256": "3d20a991c7fa46f6d2a081ce5b393c62de65b2c41abe62b3bbd910f2e2833ee0",
+   "note": "A second run gave identical bytes; w21-closure-final.json is a byte copy."
+  },
+  "learnerRevisionWithLedgerNegativeControl": {
+   "revision": "43a1d11e11482f2dc34ea98f89285c8f8039f6cd",
+   "command": "python -X utf8 -B docs/translation-batches/w21-closure-check.py --revision 43a1d11e11482f2dc34ea98f89285c8f8039f6cd --ledger",
+   "exit": 1,
+   "errors": 19,
+   "verifiedLedger": false,
+   "breakdown": {
+    "ledger ruRawSha256 differs": 3,
+    "ledger ruGitRawSha256 differs": 3,
+    "ledger LF Russian hash differs": 3,
+    "W21 evidence missing": 3,
+    "one W21 adaptation expected": 2,
+    "omittedOptionalLinks is not the base list without the restored article": 2,
+    "ledger record missing": 2,
+    "adaptation is not the batch-168 wording": 1
+   },
+   "note": "At 43a1d11e the learner bytes equal those of the acceptance revision and the committed ledger is still the one published at 5e043d0b, so --ledger must fail: 2 new files without a record; 3 hash mismatches and missing W21 evidence on each of the 3 inbound articles; a missing or non-matching W21 adaptation on each of them; and the restored article still listed in omittedOptionalLinks of the adjective and verb articles. 2 + 9 + 3 + 3 + 2 = 19, as validation 001 predicted."
+  },
+  "scope": "The checker is mechanical: it proves the projection of the target, the support offsets, the 51 declared word omissions, the 26 registered Japanese-run adaptations, the dropped and kept next entries, the three inbound restorations and the ledger fields. Semantic correctness rests on independent review 001 and rechecks 002-004."
+ },
+ "historicalReplay": {
+  "rerun": true,
+  "revision": "501ad136919141238163c3a2733084875dacf533",
+  "acceptedTrees": {
+   "w8": [
+    "c9042d017c509e9e34b09b75ab365998936f913a",
+    0
+   ],
+   "w9": [
+    "0d2a21d268687a5ecb7dc62acc0657e8adb1a287",
+    0
+   ],
+   "w10": [
+    "d9381479af052f59cfc39da44b4c87484baa3412",
+    0
+   ],
+   "w11": [
+    "8364ea0a24af1194fdae97db2fff7f0d808480eb",
+    0
+   ],
+   "w12": [
+    "1ea9a086ddee149ac23b7a4b034e702bd39d637f",
+    0
+   ],
+   "w13": [
+    "84f30c232864b979f6dd3ed8c51e6ff829963c9b",
+    0
+   ],
+   "w14": [
+    "88b00032bb52a06d598b63d04fef60570de1d2b6",
+    0
+   ],
+   "w15": [
+    "56344ff8bd78a56812118c99906233dbaec83056",
+    0
+   ],
+   "w16": [
+    "4e3af28c5b26a4c335597fda45fb1bd300f8d798",
+    0
+   ],
+   "w17": [
+    "8ce19763d6d6019fa3e8465cdbaa92b496684346",
+    0
+   ],
+   "w18": [
+    "0816548a1fdd8c7cda256a8afe8b308f16cd02ce",
+    0
+   ],
+   "w19": [
+    "1bf9f9fe66a887528f7d8c135581624527e5f535",
+    0
+   ],
+   "w20": [
+    "5e043d0bb79ddc01fb85cff6660abe284e3167b2",
+    0
+   ]
+  },
+  "acceptedLedgerMode": {
+   "w12": 0,
+   "w13": 0,
+   "w14": 0,
+   "w15": 0,
+   "w16": 0,
+   "w17": 0,
+   "w18": 0,
+   "w19": 0,
+   "w20": 0
+  },
+  "liveErrorsOnAcceptanceRevision": {
+   "w8": 8,
+   "w9": 18,
+   "w10": 1026,
+   "w11": 1,
+   "w12": 869,
+   "w13": 839,
+   "w14": 696,
+   "w15": 637,
+   "w16": 451,
+   "w17": 374,
+   "w18": 69,
+   "w19": 96,
+   "w20": 5
+  },
+  "liveDeltaAgainstBase": {
+   "w12": {
+    "base": 869,
+    "head": 869,
+    "added": 0,
+    "removed": 0
+   },
+   "w13": {
+    "base": 836,
+    "head": 839,
+    "added": 3,
+    "removed": 0,
+    "paths": [
+     "articles/japanese-nouns-and-basic-particles.md",
+     "articles/numbers-and-counters.md",
+     "grammar/basic-particles.json"
+    ]
+   },
+   "w14": {
+    "base": 693,
+    "head": 696,
+    "added": 3,
+    "removed": 0,
+    "paths": [
+     "articles/japanese-nouns-and-basic-particles.md",
+     "articles/numbers-and-counters.md",
+     "grammar/basic-particles.json"
+    ]
+   },
+   "w15": {
+    "base": 634,
+    "head": 637,
+    "added": 3,
+    "removed": 0,
+    "paths": [
+     "articles/japanese-nouns-and-basic-particles.md",
+     "articles/numbers-and-counters.md",
+     "grammar/basic-particles.json"
+    ]
+   },
+   "w16": {
+    "base": 448,
+    "head": 451,
+    "added": 3,
+    "removed": 0,
+    "paths": [
+     "articles/japanese-nouns-and-basic-particles.md",
+     "articles/numbers-and-counters.md",
+     "grammar/basic-particles.json"
+    ]
+   },
+   "w17": {
+    "base": 371,
+    "head": 374,
+    "added": 3,
+    "removed": 0,
+    "paths": [
+     "articles/japanese-nouns-and-basic-particles.md",
+     "articles/numbers-and-counters.md",
+     "grammar/basic-particles.json"
+    ]
+   },
+   "w18": {
+    "base": 66,
+    "head": 69,
+    "added": 3,
+    "removed": 0,
+    "paths": [
+     "articles/japanese-nouns-and-basic-particles.md",
+     "articles/numbers-and-counters.md",
+     "grammar/basic-particles.json"
+    ]
+   },
+   "w19": {
+    "base": 78,
+    "head": 96,
+    "added": 18,
+    "removed": 0,
+    "paths": [
+     "articles/japanese-nouns-and-basic-particles.md",
+     "articles/numbers-and-counters.md",
+     "docs/translation-batches/w21-author-validation-001.json",
+     "docs/translation-batches/w21-closure-candidate-001.json",
+     "docs/translation-batches/w21-closure-check.py",
+     "docs/translation-batches/w21-grammar-reviewed-source.json",
+     "docs/translation-batches/w21-grammar-scope.json",
+     "docs/translation-batches/w21-independent-recheck-002.md",
+     "docs/translation-batches/w21-independent-recheck-003.md",
+     "docs/translation-batches/w21-independent-recheck-004.md",
+     "docs/translation-batches/w21-independent-review-001.md",
+     "docs/translation-batches/w21-mutation-sites-001.json",
+     "docs/translation-batches/w21-mutation-sites-002.json",
+     "docs/translation-batches/w21-mutation-sites-003.json",
+     "docs/translation-batches/w21-review-resolution-001.md",
+     "docs/translation-batches/w21-review-resolution-002.md",
+     "grammar/basic-particles.json",
+     "tools/test_w21_closure.py"
+    ]
+   },
+   "w20": {
+    "base": 0,
+    "head": 5,
+    "added": 5,
+    "removed": 0,
+    "paths": [
+     "articles/japanese-adjective-foundations.md",
+     "articles/japanese-nouns-and-basic-particles.md",
+     "articles/japanese-verb-foundations.md",
+     "articles/numbers-and-counters.md",
+     "grammar/basic-particles.json"
+    ]
+   }
+  },
+  "checkerBytesEqualOnBranch": true,
+  "method": "W8-W10 replayed from their own checker bytes with their accepted kanji, words, strokes, articles and docs/translation-batches blobs materialized from Git objects (git archive omits docs because of export-ignore); W11 with --revision, its report read from stdout; W12-W20 with --revision. This is the method validation 001 used.",
+  "note": "Each accepted-tree pair is [revision, errors] for that wave's own checker on its own accepted tree; each exited 0 (W12-W20 also with --ledger). Live results exit 1 and are informational. Against the same checker run on the base, every added live error names a W21 path and none was removed: W13-W18 report the new article, the new set and numbers-and-counters as unexpected runtime changes, W19 reports the W21 paths outside its own scope, and W20 reports all five W21 runtime paths; W12 is unchanged. W12-W18 and W20 match validation 001. W19 rises from 7 to 18 added errors because its scope check also reports the W21 docs added after validation 001 (validation 001 itself, closure candidate 001, mutation records 002-003, the review, rechecks, resolutions and reviewed source). Those counts were measured at 501ad136; the commit adding this record and w21-closure-final.json adds two more W21 docs that the W19 scope check reports the same way. The W8-W11 checkers were not run live on the base, so their live counts have no base comparison. No historical checker or signed record was edited."
+ },
+ "postManifestArchiveBudget": {
+  "command": "python -X utf8 -B tools/check_content_budget.py",
+  "exit": 0,
+  "files": 6817,
+  "entries": 6826,
+  "retainedBytes": 20585421,
+  "inflatedBytes": 20603585,
+  "localZipBytes": 10076355,
+  "listeningTaskMediaBytes": 0,
+  "baselineAt5e043d0b": {
+   "files": 6815,
+   "entries": 6824,
+   "retainedBytes": 20346882
+  }
+ },
+ "afterIndependentRecheck": {
+  "contentVersion": [
+   "ca68470d2b28d55b",
+   "566aec4cd4b05055"
+  ],
+  "progress": {
+   "reviewed-current": [
+    5938,
+    5940
+   ],
+   "source-changed": [
+    868,
+    868
+   ],
+   "pending": [
+    4243,
+    4241
+   ],
+   "draft-reviewed-runtime-blocked": [
+    2,
+    2
+   ]
+  },
+  "progressCommand": "python -X utf8 -B tools/translation_progress.py report --before docs/translation-batches/w1-en-6af98cb-inventory.json --after docs/translation-batches/w1-en-d63eadf-inventory.json --ledger docs/translation-tracking.json --russian-root . --output <file>",
+  "progressGeneratedTwiceSha256": "a1604f2fdf6350814f6d66bf0bcbe2ec53aa169f1ecb49fb6a2081dadd8bd8e6",
+  "trackingSha256": "ea624f9252558961efb650575db948e1f2c55ec73f5022822ad1b3cc45980e17",
+  "reviewedSourceSha256": "b63907b2b822a330a5ce332e3b292ccbb4967566640efff99dd174ba7e5c596a",
+  "vocabularyReviewSha256": "99fac491c1c9cc2fce05db757b41606bf293b725fca70f88c535bbed3f4cf2b8",
+  "audit": "From the published baseline 5e043d0b to the acceptance revision 501ad136, tracking grows from 6,806 to 6,808 records (2 added: articles/japanese-nouns-and-basic-particles.md and grammar/basic-particles.json; none removed). Three existing records change, the inbound articles: raw, Git-raw and normalized Russian hashes, one W21 adaptation each (16 to 17 on numbers-and-counters, 3 to 4 on the adjective and verb articles) and nine W21 evidence paths appended after the unchanged earlier evidence; the adjective and verb records also drop the restored article from omittedOptionalLinks (3 to 2 and 9 to 8). The new article records 4 deferred optional links; the exercise set records none. omittedOptionalLinks go from 585 values on 403 records to 587 on 404. omittedQuizExclusions stay at 19 and omittedQuizReadings at 1. Both new records are accepted and complete. checkpoint and checkpointAuthority stay null.",
+  "evidencePaths": "Each of the 5 W21 records cites the same 9 W21 evidence files (scope, closure-final, review 001, resolution 001, rechecks 002-004, resolution 002, reviewed source); the exercise set also cites docs/grammar-vocabulary-review.json. With w21-closure-final.json committed, every cited path exists. No path is doubled within a record."
+ },
+ "disclosures": [
+  "translation_progress refuses to overwrite its output, so it was run twice into a temporary directory outside the repository and the identical output was copied to docs/translation-progress.json.",
+  "The ledger update cites w21-closure-final.json, which can only be generated after the ledger is accepted; the private acceptance script wrote the citation without an existence check. The file is committed with this record, and every cited path now exists.",
+  "The acceptance commit 501ad136 and the commit adding this record were not reviewed by the independent reviewer; they change no learner byte, checker or test."
+ ],
+ "limits": "These checks measure the learner bytes at 43a1d11e and the manifest and ledger accepted at 501ad136. They are not a semantic verdict, and they do not cover GitHub CI, a public archive, the reader or device behavior. The progress statuses are the generator's output for this ledger and tree, not a claim that a source unit is fully translated. The mutation campaign is not exhaustive and was not rerun, because the checker and its tests did not change after w21-mutation-sites-003. Review coverage is as recorded in w21-independent-review-001.md and rechecks 002-004; Japanese was checked by parity with the target and repository evidence. No native-speaker or learning-effectiveness claim. No release, device, media or checkpoint authority. Paths outside the repository are written as [local temporary path]."
+}

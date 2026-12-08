@@ -1,0 +1,314 @@
+{
+ "kind": "author-mechanical-validation-not-semantic-acceptance",
+ "date": "2026-12-08",
+ "ticket": "https://github.com/stop-cran/learning-japanese-ru/issues/183",
+ "base": "5e043d0bb79ddc01fb85cff6660abe284e3167b2",
+ "source": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "learnerRevision": "9107d80bea1f0324ba477527f12610dc59515d01",
+ "checkerAndTestsRevision": "9306f28fca631de1051d264fae513dfd5f861125",
+ "measuredRevision": "9306f28fca631de1051d264fae513dfd5f861125",
+ "measuredRevisionNote": "Every result below was measured on a clean working tree at the measured revision. The commit that adds this record adds only it and w21-closure-candidate-001.json under docs/translation-batches, which is outside the runtime manifest.",
+ "environment": "Windows, Python 3.13.14",
+ "results": {
+  "contentValidation": {
+   "command": "python -X utf8 -B tools/validate.py",
+   "exit": 0,
+   "output": "0 error(s)"
+  },
+  "grammarValidation": {
+   "command": "python -X utf8 -B tools/validate_grammar.py",
+   "exit": 0,
+   "output": ""
+  },
+  "grammarVocabularyValidation": {
+   "command": "python -X utf8 -B tools/validate_grammar_vocabulary.py",
+   "exit": 0,
+   "output": ""
+  },
+  "unitTests": {
+   "command": "python -X utf8 -B -m unittest discover -v -s tools -p test_*.py",
+   "exit": 0,
+   "tests": 299,
+   "seconds": 218.66,
+   "baseTests": 287
+  },
+  "historicalFixtureTestsOnThisBranch": {
+   "w8": 4,
+   "w9": 7,
+   "w10": 9,
+   "w11": 6,
+   "w12": 8,
+   "w13": 9,
+   "w14": 12,
+   "w15": 16,
+   "w16": 19,
+   "w17": 17,
+   "w18": 22,
+   "w19": 14,
+   "w20": 17,
+   "exit": 0
+  },
+  "w21FixtureTests": {
+   "exit": 0,
+   "tests": 12,
+   "checkerSha256": "590f66ae44782760d2a77244c745fb1fd301d3b7947dd5a289fe8c53f041ced1",
+   "testsSha256": "14ca609a817b024f2852ee85be8ca342eeaf05b673890c9d6642f5d6f4e19ba1"
+  },
+  "w21RealClosure": {
+   "command": "python -X utf8 -B docs/translation-batches/w21-closure-check.py --revision HEAD --output <file>",
+   "exit": 0,
+   "errors": 0,
+   "decisions": {
+    "author": 2,
+    "inbound-link": 3
+   },
+   "records": 5,
+   "output": "w21-closure-candidate-001.json",
+   "outputSha256": "cb8fd622d62db8f32b672efc85cdc1b89673ed28aaddc0b69d14f1cca2ccab95",
+   "rerunOutputByteIdentical": true,
+   "ledgerMode": "Not yet: with --ledger the checker exits 1 as expected before acceptance, with 19 errors: the two new tracking records are absent; the three inbound records still carry their base hashes, lack W21 evidence and adaptation, and the adjective and verb records still list the restored article in omittedOptionalLinks."
+  },
+  "generatedManifest": {
+   "command": "python -X utf8 -B tools/build_manifest.py",
+   "runs": 2,
+   "exitCodes": [
+    0,
+    0
+   ],
+   "unchangedFromCommittedBytes": true,
+   "entriesBefore": 6801,
+   "entriesAfter": 6803,
+   "added": 2,
+   "modified": 3,
+   "deleted": 0,
+   "bytes": 611287,
+   "sha256": "ecce07353c5e05a1694a157ef5cc9f7fe101792b25dd931cede36e802043887a",
+   "contentVersion": [
+    "ca68470d2b28d55b",
+    "cb5ea79eb48d3dc2"
+   ]
+  },
+  "archiveBudgetAfterGeneration": {
+   "command": "python -X utf8 -B tools/check_content_budget.py",
+   "exit": 0,
+   "files": 6817,
+   "entries": 6826,
+   "retainedBytes": 20585319,
+   "inflatedBytes": 20603483,
+   "localZipBytes": 10076284,
+   "listeningTaskMediaBytes": 0,
+   "baseFiles": 6815,
+   "baseEntries": 6824,
+   "baseRetainedBytes": 20346882
+  },
+  "vocabularyCoverage": {
+   "command": "python -X utf8 -B tools/grammar_vocabulary.py check --require-complete",
+   "exit": 1,
+   "noCoverageRecord": 64,
+   "summary": "Vocabulary coverage: 67/67 reviewed prompts; stage=pilot",
+   "note": "Expected before review: the 64 new exercises have no inventory record yet. A dry run in a temporary copy, with author-built segments that reproduce each prompt (the blank as grammar-target), applied 64 records (131/131, check exit 0) and left grammar/basic-particles.json byte-identical, so the independent reviewer's proposal can be applied without reformatting the set. The dry-run inventory is not an inventory record and was discarded."
+  },
+  "historicalReplay": {
+   "acceptedTrees": {
+    "w8": [
+     "c9042d017c509e9e34b09b75ab365998936f913a",
+     0
+    ],
+    "w9": [
+     "0d2a21d268687a5ecb7dc62acc0657e8adb1a287",
+     0
+    ],
+    "w10": [
+     "d9381479af052f59cfc39da44b4c87484baa3412",
+     0
+    ],
+    "w11": [
+     "8364ea0a24af1194fdae97db2fff7f0d808480eb",
+     0
+    ],
+    "w12": [
+     "1ea9a086ddee149ac23b7a4b034e702bd39d637f",
+     0
+    ],
+    "w13": [
+     "84f30c232864b979f6dd3ed8c51e6ff829963c9b",
+     0
+    ],
+    "w14": [
+     "88b00032bb52a06d598b63d04fef60570de1d2b6",
+     0
+    ],
+    "w15": [
+     "56344ff8bd78a56812118c99906233dbaec83056",
+     0
+    ],
+    "w16": [
+     "4e3af28c5b26a4c335597fda45fb1bd300f8d798",
+     0
+    ],
+    "w17": [
+     "8ce19763d6d6019fa3e8465cdbaa92b496684346",
+     0
+    ],
+    "w18": [
+     "0816548a1fdd8c7cda256a8afe8b308f16cd02ce",
+     0
+    ],
+    "w19": [
+     "1bf9f9fe66a887528f7d8c135581624527e5f535",
+     0
+    ],
+    "w20": [
+     "5e043d0bb79ddc01fb85cff6660abe284e3167b2",
+     0
+    ]
+   },
+   "acceptedLedgerMode": {
+    "w12": 0,
+    "w13": 0,
+    "w14": 0,
+    "w15": 0,
+    "w16": 0,
+    "w17": 0,
+    "w18": 0,
+    "w19": 0,
+    "w20": 0
+   },
+   "liveErrorsOnMeasuredRevision": {
+    "w8": 8,
+    "w9": 18,
+    "w10": 1026,
+    "w11": 1,
+    "w12": 869,
+    "w13": 839,
+    "w14": 696,
+    "w15": 637,
+    "w16": 451,
+    "w17": 374,
+    "w18": 69,
+    "w19": 85,
+    "w20": 5
+   },
+   "liveErrorsOnBase": {
+    "w12": 869,
+    "w13": 836,
+    "w14": 693,
+    "w15": 634,
+    "w16": 448,
+    "w17": 371,
+    "w18": 66,
+    "w19": 78,
+    "w20": 0
+   },
+   "liveDeltaAgainstBase": {
+    "w13": {
+     "added": 3,
+     "removed": 0,
+     "paths": [
+      "articles/japanese-nouns-and-basic-particles.md",
+      "articles/numbers-and-counters.md",
+      "grammar/basic-particles.json"
+     ]
+    },
+    "w14": {
+     "added": 3,
+     "removed": 0,
+     "paths": [
+      "articles/japanese-nouns-and-basic-particles.md",
+      "articles/numbers-and-counters.md",
+      "grammar/basic-particles.json"
+     ]
+    },
+    "w15": {
+     "added": 3,
+     "removed": 0,
+     "paths": [
+      "articles/japanese-nouns-and-basic-particles.md",
+      "articles/numbers-and-counters.md",
+      "grammar/basic-particles.json"
+     ]
+    },
+    "w16": {
+     "added": 3,
+     "removed": 0,
+     "paths": [
+      "articles/japanese-nouns-and-basic-particles.md",
+      "articles/numbers-and-counters.md",
+      "grammar/basic-particles.json"
+     ]
+    },
+    "w17": {
+     "added": 3,
+     "removed": 0,
+     "paths": [
+      "articles/japanese-nouns-and-basic-particles.md",
+      "articles/numbers-and-counters.md",
+      "grammar/basic-particles.json"
+     ]
+    },
+    "w18": {
+     "added": 3,
+     "removed": 0,
+     "paths": [
+      "articles/japanese-nouns-and-basic-particles.md",
+      "articles/numbers-and-counters.md",
+      "grammar/basic-particles.json"
+     ]
+    },
+    "w19": {
+     "added": 7,
+     "removed": 0,
+     "paths": [
+      "articles/japanese-nouns-and-basic-particles.md",
+      "articles/numbers-and-counters.md",
+      "docs/translation-batches/w21-closure-check.py",
+      "docs/translation-batches/w21-grammar-scope.json",
+      "docs/translation-batches/w21-mutation-sites-001.json",
+      "grammar/basic-particles.json",
+      "tools/test_w21_closure.py"
+     ]
+    },
+    "w20": {
+     "added": 5,
+     "removed": 0,
+     "paths": [
+      "articles/japanese-adjective-foundations.md",
+      "articles/japanese-nouns-and-basic-particles.md",
+      "articles/japanese-verb-foundations.md",
+      "articles/numbers-and-counters.md",
+      "grammar/basic-particles.json"
+     ]
+    }
+   },
+   "note": "Each accepted-tree pair exited 0 with 0 errors on its own accepted tree (W12-W20 also with --ledger). W8-W10 were replayed from their own checker bytes with their accepted kanji, words, strokes, articles and docs/translation-batches blobs materialized from Git objects (git archive omits docs because of export-ignore); W11 with --revision, its report read from stdout; W12-W20 with --revision. Every checker's bytes on this branch equal those on its accepted tree. Live results are informational. Against the same checker run on the base, every added live error names a W21 path: W13-W18 report the new article, the new set and numbers-and-counters as unexpected runtime changes, W19 reports the W21 paths outside its own scope, and W20 reports all five W21 runtime paths; W12 is unchanged. No W12-W20 live error was removed. The W8-W11 checkers were not run live on the base, so their live counts here have no base comparison."
+  },
+  "progressReport": {
+   "command": "python -X utf8 -B tools/translation_progress.py report --before docs/translation-batches/w1-en-6af98cb-inventory.json --after docs/translation-batches/w1-en-d63eadf-inventory.json --ledger docs/translation-tracking.json --russian-root . --output <file>",
+   "exit": 0,
+   "runs": 2,
+   "byteIdentical": true,
+   "russianContentVersion": "cb5ea79eb48d3dc2",
+   "statuses": {
+    "draft-reviewed-runtime-blocked": 2,
+    "pending": 4241,
+    "reviewed-current": 5936,
+    "ru-changed": 3,
+    "source-changed": 867,
+    "unreviewed-ru": 2
+   },
+   "runtimeEntries": 11051,
+   "note": "Pre-acceptance: the two new files are unreviewed-ru and the three inbound articles are ru-changed until the ledger records are accepted. docs/translation-progress.json is not changed at this revision."
+  },
+  "workingTreeAfter": "clean (git status --porcelain empty)"
+ },
+ "negativeControls": {
+  "record": "w21-mutation-sites-001.json",
+  "mutants": 105,
+  "survived": 1,
+  "equivalent": 1,
+  "supplementaryMutants": 5,
+  "supplementarySurvived": 0,
+  "note": "See the committed mutation record for the site list, the killing tests per mutant and the proof that the one survivor is equivalent on the real tree."
+ },
+ "limits": "These local checks describe the author's initial candidate. They do not establish semantic correctness or Russian naturalness, accept reviewed source, change the ledger or the vocabulary inventory, report GitHub CI or public archive bytes, or show device behavior. Paths outside the repository are written as [local temporary path]."
+}
