@@ -18,7 +18,8 @@ The revised learner revision `d3344817680a89ad2650dcdcee0164f82ae8a813` answers 
 records: it removes one Russian-only exclusion from line 9 of the ベテラン lesson and the matching entry from the
 checker, and changes nothing else. [Candidate output 002](w20-closure-candidate-002.json) is the inventory for those
 bytes, and this record describes them; the intake, candidate output 001 and the
-[author validation](w20-author-validation-001.json) keep the hashes of the first revision.
+[author validation](w20-author-validation-001.json) keep the hashes of the first revision. The
+[recheck 002](w20-words-independent-recheck-002.md) found the revised bytes and the review records clean.
 
 | Decision | Files | What changed |
 |---|---:|---|
@@ -87,9 +88,11 @@ compared with every other word title:
 A flagged pair needs a direct guard when an unqualified segment of one label correctly translates a sense the
 other card teaches or its pinned dictionary entry lists. A broader, superordinate or manner-free label still
 counts. A segment whose qualifier excludes the sense does not count, nor a marked function, nor an overlap that
-rests only on a shared English gloss. A pair passes when `quiz_exclusions` guards it on either side; a pair that is
-a curated distractor on either side is a conflict. New guards go on the new card only, as documented Russian-only
-exclusions. The scan is a search aid for shared Russian wording, not proof that every semantic overlap was found.
+rests only on a shared English gloss. A segment whose qualifier is compatible with the sense does not require a
+guard but permits a documented conservative one, as on フリー/ノー. A pair passes when `quiz_exclusions` guards it
+on either side; a pair that is a curated distractor on either side is a conflict. New guards go on the new card
+only, as documented Russian-only exclusions. The scan is a search aid for shared Russian wording, not proof that
+every semantic overlap was found.
 
 On the revised learner revision the scan found 351 pairs, 117 guarded and 234 unguarded, and no conflict. Every
 guard sits on the new card: 89 rows rest on target exclusions and 28 on Russian-only ones. On the first revision
@@ -263,9 +266,9 @@ Default mode verifies the candidate bytes, **not** the ledger. `--ledger` additi
 record's omission fields and hashes with the source and the present destinations, including empty fields, requires
 an accepted complete record with W20 evidence and a W20 adaptation note, requires that a wrap record's source was
 unchanged at the base, and rejects a change to any other record. Each candidate output has no errors (exit 0): 60
-author and 3 wrap, with 6 added links and 121 fragments. Between them only the ベテラン entry differs: its
-Russian-only exclusion and raw hashes. Counts and byte equality do not establish that a gloss is
-correct.
+author and 3 wrap, with 6 added links and 121 fragments. Between them only the ベテラン entry differs, in two
+fields: `ruOnlyExclusions`, `[プロ]` in output 001 and absent in output 002, and the `ruRaw` hash. Counts and byte
+equality do not establish that a gloss is correct.
 
 The 17 fixture tests pass with the unmodified checker. One campaign of 91 single-site mutants replaced each
 `expect` condition with `True` (25), dropped each `errors.append` (10) or removed a named semantic guard (56),
