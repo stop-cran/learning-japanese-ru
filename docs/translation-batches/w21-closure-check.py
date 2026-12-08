@@ -35,9 +35,29 @@ ARTICLE_OMITTED = ["comparison-and-role-relations.md", "koto-wake-and-formal-nou
 # Optional `next` edges whose destination set has no Russian translation yet: group -> dropped destination.
 DROPPED_NEXT = {"grammar/basic-particles.json": {"basic-bridge": "topic-architecture"}}
 # Reviewed adaptations that drop a Japanese run of the target text: path -> field -> dropped runs.
-JAPANESE_ADAPTATIONS = {}
-# Vocabulary `word` links omitted because the Russian card example reveals the answer, or, where marked
-# UNVERIFIED in the scope record, as a conservative choice: path -> exercise -> span index -> word.
+JAPANESE_ADAPTATIONS = {"grammar/basic-particles.json": {
+    # Formation cues no longer print the answer family or its assembly recipe (review 001 F1).
+    "exercises/0/translation": ["だ", "です"],
+    "exercises/1/translation": ["だ", "です"],
+    "exercises/2/translation": ["ありません", "ないです", "では", "では", "じゃ", "じゃ"],
+    "exercises/3/translation": ["だ", "です"],
+    "exercises/4/translation": ["だ", "です"],
+    "exercises/5/translation": ["ない", "ない", "では", "では", "じゃ", "じゃ"],
+    "exercises/44/translation": ["から", "まで"],
+    "exercises/45/translation": ["から", "まで"],
+    "exercises/56/translation": ["は", "も"],
+    "exercises/57/translation": ["は", "も"],
+    # The modifier tasks ask which expression specifies the head, not its position before の (F2).
+    "exercises/42/translation": ["の"],
+    "exercises/43/translation": ["の"],
+    # Feedback no longer prints the following transport item's worked string (F3).
+    "exercises/20/explanation": ["バスで"],
+    "exercises/21/explanation": ["電車で"],
+    "exercises/24/explanation": ["バスに乗りません", "バスで行きます"],
+    "exercises/25/explanation": ["電車に乗ります", "電車で行きます"],
+}}
+# Vocabulary `word` links omitted because the Russian card example reveals the answer, or, where the scope
+# record marks the entry precaution only, as a conservative choice: path -> exercise -> span index -> word.
 WORD_OMISSIONS = {"grammar/basic-particles.json": {
     "basic-self-student-nonpast": {0: "私", 1: "学生"},
     "basic-book-object": {1: "本", 2: "読む"},
@@ -64,9 +84,16 @@ WORD_OMISSIONS = {"grammar/basic-particles.json": {
     "basic-siblings-come-list": {0: "兄"},
     "basic-siblings-group-case": {2: "来る"},
     "basic-books-group-case": {1: "ノート", 2: "買う"},
+    "basic-my-book-scope": {0: "私"},
+    "basic-school-teacher-scope": {0: "学校"},
+    "basic-my-book-head": {0: "私"},
+    "basic-school-teacher-head": {0: "学校"},
     "basic-school-teacher-modifier": {0: "学校", 1: "先生"},
     "basic-wood-desk-modifier": {0: "木"},
+    "basic-wood-modifier-part": {0: "木"},
     "basic-walk-end": {2: "歩く"},
+    "basic-two-hours": {0: "働く"},
+    "basic-topic-book-object": {1: "本", 2: "読む"},
 }}
 # Card lines a kept `word` link's answer fragment matches, each adjudicated as not revealing the answer:
 # (exercise, span index, card line, fragment).

@@ -540,7 +540,7 @@
       "sourceReason": "Extend whole-phrase scope to coordinated nouns.",
       "targetGroupInRussianTree": true,
       "decision": "kept",
-      "russianReason": "Распространите охват всей именной группы на сочинённые существительные."
+      "russianReason": "Примените охват всей именной группы к существительным, соединённым в одну группу."
     },
     {
       "path": "grammar/basic-particles.json",
@@ -732,7 +732,7 @@
     ],
     [
       "noun list / coordinated nouns",
-      "перечень / сочинённые существительные"
+      "существительные, соединённые в одну группу"
     ],
     [
       "location of existence",
@@ -782,17 +782,16 @@
     "Schematic N1 の N2 is written «А の Б» with Cyrillic placeholders, defined in the article as nouns or noun expressions.",
     "First-person past sentences use the masculine form («прочитал»), as in W19.",
     "Absent topics are named «в теме «…»» with the Russian rendering of the target article title; learner prose never says that a card, article or question is absent.",
-    "аспект, not вид, for Japanese aspect, kept from W19; «вид» in this set means only «kind of thing» (basic-my-book-head, basic-school-teacher-head)."
+    "аспект, not вид, for Japanese aspect, kept from W19; «вид» in this set means only «kind of thing» (basic-my-book-head, basic-school-teacher-head).",
+    "Review 001 (F6): nouns joined by と are «существительные, соединённые в одну группу»; «связка» stays reserved for the copula (article l79), and «перечень» is used only for the や/とか listing topic of the listing article."
   ],
   "wordOmissions": {
     "policy": "English docs/content-format.md l502-506 and RU .github/copilot-instructions.md l205-214: where a Russian card example gives the missing answer, keep the gloss and omit word for that occurrence. No card is changed.",
     "base": "5e043d0bb79ddc01fb85cff6660abe284e3167b2",
     "auditedSpans": 150,
     "sourceWordLinks": 150,
-    "keptWordLinks": 107,
-    "omitted": 43,
-    "revealing": 39,
-    "unverifiedConservative": 4,
+    "keptWordLinks": 99,
+    "omitted": 51,
     "entries": [
       {
         "exercise": "basic-self-student-nonpast",
@@ -857,6 +856,31 @@
         "status": "reveal"
       },
       {
+        "exercise": "basic-my-book-scope",
+        "span": 0,
+        "text": "私",
+        "word": "私",
+        "cardEvidence": [
+          "words/私.md:19",
+          "words/私.md:24"
+        ],
+        "reveals": "私の本 (the grouping asked for)",
+        "basis": "the card parses 私の as possession and prints これは私の本です: it gives the full noun phrase requested",
+        "status": "reveal"
+      },
+      {
+        "exercise": "basic-school-teacher-scope",
+        "span": 0,
+        "text": "学校",
+        "word": "学校",
+        "cardEvidence": [
+          "words/学校.md:18"
+        ],
+        "reveals": "学校の先生 (the grouping asked for)",
+        "basis": "学校の先生 — «школьный учитель» as a standalone expression: it gives the full noun phrase requested",
+        "status": "reveal"
+      },
+      {
         "exercise": "basic-garden-cat-location",
         "span": 0,
         "text": "庭",
@@ -866,8 +890,8 @@
           "words/庭.md:21"
         ],
         "reveals": "に",
-        "basis": "庭に花を植えました plus the note contrasting で (play) and に (where flowers are); placement goal, not existence: surface match, conservative",
-        "status": "UNVERIFIED conservative"
+        "basis": "庭に花を植えました plus the note contrasting で (play) and に (where flowers are): placement, not the location of a cat's existence; does not demonstrate the answer, kept off as a precaution",
+        "status": "UNVERIFIED, precaution only"
       },
       {
         "exercise": "basic-garden-cat-location",
@@ -955,8 +979,8 @@
           "words/図書館.md:20"
         ],
         "reveals": "で",
-        "basis": "図書館で本を読みます and the note «で обозначает место, где читают…»: same noun, place where something happens",
-        "status": "reveal"
+        "basis": "図書館で本を読みます and the note «で обозначает место, где читают…»: an activity location, not an event with ある; analogous, kept off as a precaution",
+        "status": "analogous, precaution only"
       },
       {
         "exercise": "basic-library-meeting",
@@ -967,8 +991,8 @@
           "words/会議.md:19"
         ],
         "reveals": "で",
-        "basis": "オンラインで会議をします: で directly before 会議 as means, not location: surface match, conservative",
-        "status": "UNVERIFIED conservative"
+        "basis": "オンラインで会議をします: で before 会議 as medium/manner, not a physical venue; does not demonstrate the answer, kept off as a precaution",
+        "status": "UNVERIFIED, precaution only"
       },
       {
         "exercise": "basic-pen-letter",
@@ -992,7 +1016,7 @@
           "words/鋏.md:22"
         ],
         "reveals": "で",
-        "basis": "exact sentence 鋏で紙を切りました",
+        "basis": "鋏で紙を切りました: the same frame as the prompt, in kanji and past tense; tool role with で",
         "status": "reveal"
       },
       {
@@ -1028,8 +1052,8 @@
           "words/日本語.md:15"
         ],
         "reveals": "を (accepted)",
-        "basis": "日本語を勉強する: same noun with the accepted object particle を",
-        "status": "reveal"
+        "basis": "日本語を勉強する: the same noun with を, but it does not establish the valency of 話す (the separate 話す card does); analogous, kept off as a precaution",
+        "status": "analogous, precaution only"
       },
       {
         "exercise": "basic-speak-japanese",
@@ -1151,7 +1175,7 @@
           "words/授業.md:19"
         ],
         "reveals": "に",
-        "basis": "exact sentence 九時に授業が始まります",
+        "basis": "九時に授業が始まります: the same frame with 九時 for the lesson's 三時; clock time marked に",
         "status": "reveal"
       },
       {
@@ -1187,8 +1211,8 @@
           "words/友達.md:15"
         ],
         "reveals": "に",
-        "basis": "友達になる: same noun followed by に in a result role, not recipient: surface match, conservative",
-        "status": "UNVERIFIED conservative"
+        "basis": "友達になる: に after the same noun as a result, not a borrower; does not demonstrate the answer, kept off as a precaution",
+        "status": "UNVERIFIED, precaution only"
       },
       {
         "exercise": "basic-friend-pen-loan",
@@ -1235,8 +1259,8 @@
           "words/兄.md:19"
         ],
         "reveals": "と",
-        "basis": "兄と映画を見ました: same noun followed by と as companion, not listing: surface match, conservative",
-        "status": "UNVERIFIED conservative"
+        "basis": "兄と映画を見ました: と after the same noun as accompaniment, not noun coordination; does not demonstrate the answer, kept off as a precaution",
+        "status": "UNVERIFIED, precaution only"
       },
       {
         "exercise": "basic-siblings-group-case",
@@ -1259,8 +1283,8 @@
           "words/ノート.md:20"
         ],
         "reveals": "を",
-        "basis": "ノートを取ります: same noun directly before the blank, object role",
-        "status": "reveal"
+        "basis": "ノートを取ります: note-taking with を, not buying coordinated objects; analogous, kept off as a precaution",
+        "status": "analogous, precaution only"
       },
       {
         "exercise": "basic-books-group-case",
@@ -1311,6 +1335,43 @@
         "status": "reveal"
       },
       {
+        "exercise": "basic-my-book-head",
+        "span": 0,
+        "text": "私",
+        "word": "私",
+        "cardEvidence": [
+          "words/私.md:19",
+          "words/私.md:24"
+        ],
+        "reveals": "本 (head)",
+        "basis": "私の as possession before 本 in これは私の本です identifies the modifier and the head by meaning",
+        "status": "reveal"
+      },
+      {
+        "exercise": "basic-school-teacher-head",
+        "span": 0,
+        "text": "学校",
+        "word": "学校",
+        "cardEvidence": [
+          "words/学校.md:18"
+        ],
+        "reveals": "先生 (head)",
+        "basis": "学校の先生 — «школьный учитель» identifies the modifier and the head by meaning",
+        "status": "reveal"
+      },
+      {
+        "exercise": "basic-wood-modifier-part",
+        "span": 0,
+        "text": "木",
+        "word": "木",
+        "cardEvidence": [
+          "words/木.md:32"
+        ],
+        "reveals": "木 (modifier)",
+        "basis": "木の椅子 with the note that の links the material noun to the object: it explains the material-modifier relation and identifies 木 as the modifying noun",
+        "status": "reveal"
+      },
+      {
         "exercise": "basic-walk-end",
         "span": 2,
         "text": "歩きます",
@@ -1319,11 +1380,50 @@
           "words/歩く.md:18"
         ],
         "reveals": "まで",
-        "basis": "exact sentence 駅まで歩きます",
+        "basis": "駅まで歩きます: matches the prompt tail 駅____歩きます; endpoint marked まで",
+        "status": "reveal"
+      },
+      {
+        "exercise": "basic-two-hours",
+        "span": 0,
+        "text": "働きます",
+        "word": "働く",
+        "cardEvidence": [
+          "words/働く.md:20"
+        ],
+        "reveals": "長さ",
+        "basis": "八時間働きました — «работал восемь часов»: directly models a duration with the same verb",
+        "status": "reveal"
+      },
+      {
+        "exercise": "basic-topic-book-object",
+        "span": 1,
+        "text": "本",
+        "word": "本",
+        "cardEvidence": [
+          "words/本.md:15"
+        ],
+        "reveals": "対象",
+        "basis": "本を読む — «читать книгу»: the book is what is read",
+        "status": "reveal"
+      },
+      {
+        "exercise": "basic-topic-book-object",
+        "span": 2,
+        "text": "読みました",
+        "word": "読む",
+        "cardEvidence": [
+          "words/読む.md:15"
+        ],
+        "reveals": "対象",
+        "basis": "本を読む — «читать книгу»: the book is what is read",
         "status": "reveal"
       }
     ],
-    "note": "Each entry names the exercise, the span index in the target vocabulary array, the card evidence line at the base, the answer it reveals and the basis. The four UNVERIFIED entries are conservative: the card example is close to the protected relation but not proved to give the answer. Two links whose cards were read and judged safe are kept (basic-school-class ある, basic-wood-modifier-part 木). Each omission is a deviation from the target projection."
+    "note": "Each entry names the exercise, the span index in the target vocabulary array, the card evidence line at the base, the answer it reveals and the basis. Status \"reveal\" (44): the card example gives the fill or directly models the requested role or grouping. Status \"analogous, precaution only\" (3) and \"UNVERIFIED, precaution only\" (4): the card example is analogous to, or only shares the surface of, the tested relation and does not demonstrate the answer; these links are kept off as a precaution, not because a reveal is proved (review 001, F5). Eight entries were added after review 001 (F4): 私 and 学校 on the scope and head tasks, 木 on basic-wood-modifier-part, 働く on basic-two-hours, 本 and 読む on basic-topic-book-object. Among the kept links, basic-school-class ある was read and judged safe: words/ある.md:40-41 shows an exam occurring with no venue and no event-location で. Each omission is a deviation from the target projection.",
+    "direct": 44,
+    "analogousPrecaution": 3,
+    "unverifiedPrecaution": 4
   },
   "deferrals": [
     {
@@ -1344,7 +1444,7 @@
       "reason": "Destinations absent; flattened to Russian topic labels and recorded in omittedOptionalLinks."
     }
   ],
-  "sourceChangedNote": "words/学校.md is source-changed against the target. The answer-reveal audit read the Russian card at the base, which is what the client shows; both 学校 word links were omitted (see wordOmissions). The card is not changed.",
+  "sourceChangedNote": "words/学校.md is source-changed against the target. The answer-reveal audit read the Russian card at the base, which is what the client shows. Four of the nine 学校 word links are omitted (basic-school-destination, basic-school-teacher-modifier, basic-school-teacher-scope, basic-school-teacher-head; see wordOmissions) and five are kept. The scope record before review 001 said «both 学校 word links were omitted»; that count was wrong (two of nine at that time). The card is not changed.",
   "mandatoryDependencyClosure": {
     "quizExclusions": [],
     "quizDistractors": [],
@@ -1371,10 +1471,16 @@
     ],
     "grammar/basic-particles.json": [
       "W21: Translate every learner string; Japanese prompts, answers, IDs, accepted forms and offsets are unchanged.",
-      "W21: 43 vocabulary word links are omitted where a Russian card example gives (39) or may give (4, UNVERIFIED) the answer; glosses are kept.",
+      "W21: 51 vocabulary word links are omitted (44 where a Russian card example gives the answer or directly models the requested role or grouping; 7 kept off as a precaution only: 3 analogous, 4 UNVERIFIED); glosses are kept.",
       "W21: The basic-bridge -> topic-architecture next entry is dropped; the group keeps \"next\": [].",
       "W21: The から start-point task says «а не книжную альтернативу вроде より, обозначающую источник» for the formal source-marker alternative.",
-      "W21: Schematic N1 の N2 becomes «А の Б» in four explanations."
+      "W21: Schematic N1 の N2 becomes «А の Б» in four explanations.",
+      "W21 review 001 (F1): formation instructions keep the requested style, time, polarity, exclusions and role without printing the answer family or its assembly recipe. The negative copula tasks no longer name ありません/ないです/ない after では/じゃ, the starting-point tasks no longer print から/まで, the affirmative copula tasks no longer print だ/です, and the topic-on-place tasks no longer print は/も. The worked forms stay in the explanations. basic-self-student-past and basic-brother-teacher-past (ex1, ex4) were reworded for consistency with the nonpast items.",
+      "W21 review 001 (F2): in the four time-type tasks and the two role tasks, the solved Russian sentence moved from the pre-answer translation to the explanation («Перевод: …»); the role tasks keep a neutral context («Контекст — разговор о книгах/об обеде»). The two modifier tasks (basic-wood-modifier-part, basic-train-time-modifier) ask for the expression that specifies the head, not «everything before の».",
+      "W21 review 001 (F3): the transport explanations (ex20, ex21, ex24, ex25) no longer print the following item's worked string.",
+      "W21 review 001 (F6): nouns joined by と are «существительные, соединённые в одну группу»; «связка» and «перечень» no longer name this relation.",
+      "W21 review 001 (F7, O1): 駅まで is «до какого места идут пешком»; grader-like phrasing was reworded.",
+      "W21 fixed-order limitation (review 001, F3): the immutable Japanese prompts of adjacent pairs print each other's missing piece. 兄____妹が来ます shows the が missing in the following 兄と妹____来ます; 家____駅まで歩きます and 家から駅____歩きます print each other's boundary; 九時____五時まで and 九時から五時____ likewise. In a fixed-order reader these pairs work as worked comparisons, not independent retrieval. Keys, IDs and prompts are unchanged; no claim is made about the actual device order."
     ],
     "articles/japanese-adjective-foundations.md": [
       "W21: Restored the link to japanese-nouns-and-basic-particles.md on the existing Russian topic label at l86, without the source anchor."
