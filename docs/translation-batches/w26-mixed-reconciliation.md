@@ -11,6 +11,14 @@ learner files by path, decision and raw SHA-256. For each file it lists the adde
 exclusions, replaced distractors, extra links, Russian-only exclusions and restored fields. All 60 cohort lessons were
 retained; no member was dropped. The English material was read from Git objects, not from a working English directory.
 
+**After review 001 (2026-12-09).** The [independent review](w26-independent-review-001.md) of `eb2f14a9` found one
+minor defect (F1, 磨 l46) and made optional notes. The revised learner candidate is
+`a6ed69b6d6df1cf54ac27bce0c45c185b39d20e1`: it changes one line on each of eight cohort lessons, as the
+[resolution](w26-review-resolution-001.md) lists. The checker's output on it is
+[candidate inventory 002](w26-closure-candidate-002.json); against inventory 001 only the revision and the `ruRaw`
+hashes of the eight lessons differ. The intake and inventory 001 are kept unchanged as records of `39fde235`. Below,
+statements about `39fde235` stay as written, and the figures for `a6ed69b6` are added beside them.
+
 ## Cohort
 
 The ticket fixes the cohort and its order: "At the base, exactly 20 absent N2 words are dependency-closed and declare
@@ -129,16 +137,16 @@ None. No cohort lesson has a quiz-reading field, and no restored lesson's quiz r
 ### Adapted distractors on cohort lessons
 
 The 40 kanji lessons carry 120 target distractor positions: 112 are kept and 8 are replaced on 7 lessons. Each
-replaced target kanji has no Russian lesson at the base or in this cohort. Each replacement is explained in the
-lesson.
+replaced target kanji has no Russian lesson at the base or in this cohort. Each replacement is compared by shape in the
+lesson; no lesson describes the substitution itself.
 
 | Lesson | Target | Russian | Line | Note |
 |---|---|---|---:|---|
 | 軽 | 怪 | 径 | 47 | Same right-hand form; 怪 is still compared as plain text. |
 | 燃 | 械 | 灯 | 44 | Same 火 on the left; 械 is compared as plain text. |
-| 爆 | 替 | 暮 | 41 | 日 under a dense top, as in 替. |
-| 磨 | 歴 | 原 | 46 | Same 厂 canopy; l45 compares 歴, 庫 and [床]. |
-| 磨 | 庫 | 座 | 46 | Same 广 canopy as 磨 and 床. |
+| 爆 | 替 | 暮 | 41 | 日 and a dense mass of strokes, as in 暴, the right part of 爆: 日 is on top in 暴 and below 莫 in 暮. Before review 001, l41 compared 暮 with 替. |
+| 磨 | 歴 | 原 | 46 | Same 厂 canopy as 歴; l45 compares 歴, 庫 and [床]. Before review 001, l46 described the substitution (F1). |
+| 磨 | 庫 | 座 | 46 | Same 广 canopy as 磨 and 床; l46 ends «Это разные кандзи.» |
 | 肌 | 机 | 処 | 46 | Same 几 on the right; l45 mentions 机 as plain text. |
 | 革 | 軍 | 草 | 45 | The target body does not mention 軍. |
 | 沈 | 机 | 決 | 47 | Same 氵 and stroke count; the target body does not mention 机. |
@@ -351,9 +359,16 @@ phrases as lower-cased substrings.
 
 - **Base `fb4d5721`:** 5,982 files; 405 lines in 351 files (articles 1, counters 1, grammar 4, kanji 69, words 330).
 - **Learner revision `39fde235`:** 6,042 files; 404 lines in 350 files.
-- **Removed:** kanji/催 l45 only, by its pre-ruling. **Added:** none; no cohort lesson has a hit.
+- **Removed:** kanji/催 l45 only, by its pre-ruling. **Added:** none of the 13 phrases; no cohort lesson has a hit.
 - The five false positives the ticket lists keep their text. words/氷 l24, 泥 l24, 跡 l31 and 革 l24 gain only a
   wrapper, and stripping it gives the base line; 外出 l15 is byte-identical.
+- **Revised candidate `a6ed69b6`:** 6,042 files; 404 lines in 350 files, the same lines as at `39fde235`.
+
+The phrase scan cannot see substitution prose that has no absence word. Review 001 found such a line, kanji/磨 l46
+(F1), and it was rewritten as a neutral shape comparison. A separate scan of the same directories for «заменён»,
+«заменен», «вместо него», «вместо нее» and «вместо неё» finds 12 lines at `fb4d5721` and at `eb2f14a9`, and 11 at
+`a6ed69b6`: 催 l45 was removed by its pre-ruling and 磨 l46 by F1; nothing was added. Both scans cover only these
+phrase lists; the cohort lessons were also read whole by the reviewer.
 
 ## Proposed accounting, not yet acceptance
 
@@ -411,7 +426,9 @@ to 6,194 and pending from 4,087 to 3,987.
 
 The runtime `contentVersion` goes from `0d85472827549502` to `82039e0dbcb269b1`. The budget check at `39fde235`
 reports 7,071 files, 7,080 entries, 21,822,224 retained and 21,840,388 inflated bytes, a 10,527,701-byte local
-archive and no listening media.
+archive and no listening media. At `a6ed69b6` the `contentVersion` is `c06c51bf33187796`, and the budget check reports
+7,071 files, 7,080 entries, 21,822,384 retained and 21,840,548 inflated bytes, a 10,527,734-byte local archive and no
+listening media.
 
 ## Byte proof
 
@@ -438,8 +455,9 @@ python -X utf8 -B -m unittest tools.test_w26_closure
 
 Default mode verifies the candidate bytes, **not** the ledger. `--ledger` also compares every record's omission
 fields, hashes, status and evidence with the ledger; it runs at acceptance. On `39fde235` the default mode reports
-`errors: []` for 191 records, as the [candidate inventory](w26-closure-candidate-001.json) shows. Counts and byte
-equality do not establish that a gloss is correct.
+`errors: []` for 191 records, as the [candidate inventory](w26-closure-candidate-001.json) shows; on `a6ed69b6` it
+also reports `errors: []` for 191 records ([inventory 002](w26-closure-candidate-002.json)). Counts and byte equality
+do not establish that a gloss is correct.
 
 The author's separate mechanical script, which is not committed, compared `fb4d5721` with `39fde235` and found no
 problem. The diff has 103 added files (the 100 cohort files, the checker, the register and the tests) and 91 modified
@@ -449,6 +467,9 @@ learner files, plus `manifest.json`. On all 91 modified cards, the script confir
 - stripping the added wrappers reproduces the base bytes of the 66 closure-only cards;
 - on the other 25 cards, every other changed base line is a `distractors:` or `quiz_exclusions:` line or a registered
   line.
+
+Rerun from `fb4d5721` to `a6ed69b6`, the script again found no problem: 91 modified learner files (66 wrapper-only
+and 25 restore cards) and 80 cohort wrappers.
 
 Only the checker compares the list contents with the target and each pre-ruled line with its recorded text.
 `tools/validate.py` reports 0 errors; the full test suite runs 408 tests, all passing.
@@ -481,6 +502,13 @@ injected loader and with patched Git object reads; only the invocation above exe
 - **臣 pun.** The English pun on *subject* is not carried.
 - **History.** Commit 2 was amended from `1b4edeba` before any push. Campaigns 001 and 002 are superseded.
 - **Intake order.** The intake lists the cohort in code-point order, not rank order.
+- **Reviewer kickoff.** The nested reviewer session was created at 2026-12-09T16:47:15Z with the placeholder text
+  "PLACEHOLDER" as its kickoff prompt, by the author's mistake. About a minute later an interrupt delivered the real
+  kickoff, and PR comment 7558822216 disclosed it. The [review record](w26-independent-review-001.md) gives both
+  hashes.
+- **Absence prose outside the wave, for the coordinator only.** Four unchanged cards outside W26 carry set-absence
+  prose at `fb4d5721` and at `a6ed69b6`: kanji/仮 l57 (板), 授 l51 (樹, «вместо него … [接]»), 施 l48 (旋, 旗) and 献
+  l60 (独). W26 leaves them unchanged, because they are neither new nor changed lines.
 - **English observation, for the coordinator only.** The target leaves 大して/なにも unguarded although JMdict 1188490
   sense 3 gives 大して a negative-polarity sense that overlaps なにも (words/大して.md and words/なにも.md at `d63eadf`).
 
