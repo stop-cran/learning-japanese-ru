@@ -367,16 +367,21 @@ phrases as lower-cased substrings.
 The phrase scan cannot see substitution prose that has no absence word. Review 001 found such a line, kanji/磨 l46
 (F1), and it was rewritten as a neutral shape comparison. A separate scan of the same directories for «заменён»,
 «заменен», «вместо него», «вместо нее» and «вместо неё» finds 12 lines at `fb4d5721` and at `eb2f14a9`, and 11 at
-`a6ed69b6`: 催 l45 was removed by its pre-ruling and 磨 l46 by F1; nothing was added. Both scans cover only these
+`a6ed69b6`: from the base to `eb2f14a9`, 催 l45 went out and 磨 l46 came in; from `eb2f14a9` to `a6ed69b6`,
+磨 l46 went out. Thus the net base-to-corrected-candidate change removes 催 and adds nothing. Both scans cover only these
 phrase lists; the cohort lessons were also read whole by the reviewer.
 
-## Proposed accounting, not yet acceptance
+## Accepted qualified accounting
 
-The ledger is unchanged at this stage. On acceptance it would grow from 6,962 to 7,062 records: 100 new (60 lessons
+[Recheck 002](w26-independent-recheck-002.md) confirms the corrected learner bytes at `a6ed69b6` and the records at
+`fc7112a0`. The [precision adjudication](w26-review-resolution-002.md) retains the remaining optional notes.
+The acceptance update grows the tracking ledger from 6,962 to 7,062 records: 100 new (60 lessons
 and 40 stroke files) and 91 updated (66 wrap and 25 restore cards; 57 were pinned to `6af98cb7` and 34 to
-`d63eadfa`). Every new and updated record would carry `sourceCommit` `d63eadfa`, `reviewStatus` `accepted`, `coverage`
-`complete`, this file as evidence and a W26 adaptation note. Against the target, reviewed-current would go from 6,094
-to 6,194 and pending from 4,087 to 3,987.
+`d63eadfa`). Every new and updated record carries `sourceCommit` `d63eadfa`, `reviewStatus` `accepted`, `coverage`
+`complete`, this file as evidence and a W26 adaptation note. The [reviewed-source receipt](w26-reviewed-source.json)
+binds all 191 records and the 32 records whose omission lists change. Against the target, reviewed-current goes
+from 6,094 to 6,194 and pending from 4,087 to 3,987; source-changed remains 868 and draft-reviewed-runtime-blocked
+remains 2. This is qualified source-progress acceptance, not release or activation approval.
 
 - **Omitted optional links:** 658 values on 420 records become 631 on 407. 33 values leave 27 records: 29 closures to
   cohort lessons and 4 stale omissions. 6 values join 5 records: the 5 deferred links on 4 cohort lessons and 清書's
