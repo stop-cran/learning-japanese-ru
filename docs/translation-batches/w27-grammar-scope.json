@@ -1,0 +1,687 @@
+{
+  "schemaVersion": "1",
+  "batch": "w27-comparison-and-role-relations",
+  "state": "scope-recorded-at-authoring",
+  "stateNote": "The coordinator computed this scope at ce67f536 and rechecked it at fb4d5721 and de74ae97 before dispatch (issue 195); the author recounted every figure from the target and base Git objects during authoring and found differences, listed in deviations. It was not frozen before authoring.",
+  "deviations": [
+    "Ticket l133 names Android app/ paths for the link resolver; at 0f1ddcd3 the resolver is core/src/main/kotlin/io/github/stopcran/kanji/core/markdown/Markdown.kt (see anchorDecision).",
+    "Ticket l136 counts the English README among the inbound links; README.md at d63eadf has no link to comparison-and-role-relations.md (see inboundRestorationsNote).",
+    "The two restored inbound links change the live results of the W21 and W23 closure checkers (expected; their receipts stay bound to their own accepted trees and are not edited).",
+    "Every explanation now begins with «Перевод: «…»» (38 of 38): the target explanation starts with the sentence translation, and the Russian marks it as a translation, as W21 and W23 did for moved sentences.",
+    "The about-targets article term «связующее выражение» (l166) renders 'connective' in the new article (l151, l206) instead of a new term; «связка» stays the W21 copula term.",
+    "The rationale of option 2 (との) in school-events-deno describes 学校 in plain words, «место, где произошли события», not «место событий», which is close to the W21 term «место события» (event location); it says why との does not fit without naming the answer.",
+    "The article defines **N** at first use (l8), as W23 did; the set has no Latin letters in learner text.",
+    "Group labels 0 and 1 name their Japanese frames, as target labels 2 and 3 do, instead of rendering the English glosses (see cue decision).",
+    "The set and article use one rendering, «примерно равная степень» / «равная степень», for と同じくらい.",
+    "Both inbound source fragments are dropped (no-anchor), not mapped to Russian slugs (see inboundRestorations and anchorDecision).",
+    "Exercise reading-progress-kurabete uses «эталоном сравнения» in its explanation for the target's 'standard'.",
+    "Japanese runs are added in 16 set strings and 3 article lines and dropped in 2 set rationales; all are listed in japaneseAdaptations.",
+    "The ticket's glossary rule names W19, W21 and W23; the dispatch also names W25. No W25 term occurs in this unit."
+  ],
+  "ticket": "https://github.com/stop-cran/learning-japanese-ru/issues/195",
+  "program": "https://github.com/stop-cran/learning-japanese-ru/issues/7",
+  "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "russianBaselineCommit": "de74ae97c04c8da5024225f7ba634a7b479ba984",
+  "paths": [
+    "articles/comparison-and-role-relations.md",
+    "grammar/comparison-role-relations.json",
+    "articles/japanese-nouns-and-basic-particles.md",
+    "articles/about-targets-and-perspectives.md"
+  ],
+  "newRuntimeObjects": 2,
+  "learnerTexts": 4,
+  "source": {
+    "articles/comparison-and-role-relations.md": {
+      "gitBlob": "9e2e89011c3d331d306cf7fb1775fadfe357d493",
+      "rawSha256": "a4b38316ad53caffa1bf46967e12b35a74f384e2add6b7d74828cb1d455a9d59",
+      "lfSha256": "a4b38316ad53caffa1bf46967e12b35a74f384e2add6b7d74828cb1d455a9d59",
+      "rawBytes": 12520,
+      "lines": 217,
+      "lineEndings": "LF"
+    },
+    "grammar/comparison-role-relations.json": {
+      "gitBlob": "0df9a037170123234678e6e1da02f318f56a830e",
+      "rawSha256": "159c75345b52924c6e0703b7ab8ac08c0809fde39b98cf674770023b56b0ece5",
+      "lfSha256": "159c75345b52924c6e0703b7ab8ac08c0809fde39b98cf674770023b56b0ece5",
+      "rawBytes": 147825,
+      "lines": 4570,
+      "lineEndings": "LF"
+    }
+  },
+  "sets": {
+    "grammar/comparison-role-relations.json": {
+      "exercises": 38,
+      "constructions": 12,
+      "relationships": 6,
+      "introductionGroups": [
+        "comparison-role-relations-degree",
+        "comparison-role-relations-like-unlike",
+        "comparison-role-relations-roles",
+        "comparison-role-relations-particle-no"
+      ],
+      "vocabularySpans": 335,
+      "exercisesWithVocabulary": 38,
+      "wordLinks": 0,
+      "sourceWordLinks": 0
+    }
+  },
+  "priorRussian": {
+    "articles/japanese-nouns-and-basic-particles.md": {
+      "gitBlob": "343be04ed95042c6bce611302628136e17271ab4",
+      "rawSha256": "f5f20de9fa1285d7c6e6b0bb8f0056683933bbf6cff6cb5305edd9ff4a37faa9",
+      "lfSha256": "f5f20de9fa1285d7c6e6b0bb8f0056683933bbf6cff6cb5305edd9ff4a37faa9",
+      "rawBytes": 38876,
+      "lines": 458,
+      "lineEndings": "LF",
+      "record": {
+        "adaptations": [
+          "W21: Translate the complete pinned article; Japanese runs, tables, examples and quotations are unchanged.",
+          "W21: The English 'with' contrast becomes Russian «с другом» and «ручкой», both instrumental, which still take と and で (l3-4, l292).",
+          "W21: English 'at'/'in' remarks become remarks about Russian «в» (l152, l189).",
+          "W21: Particle pronunciation is written «ва», «э», «о» (l62).",
+          "W21: 好き: the Russian accusative in «люблю кошек» replaces the English object in 'like cats' (l126-127).",
+          "W21: 三時 and 三時間 are disambiguated as clock time and duration (l247); «каждого обозначения времени» drops 'every English expression of time' (l245).",
+          "W21: Middle-は translation «Что касается этой книги — её я прочитал.» (l393).",
+          "W21: Case particle defined at first use as not a Russian case (l404-405); the copula table uses «Студент / Не студент / Был студентом» (l86-88) and l94 names «быть», «есть», «являться».",
+          "W21: 'a separate English-style word meaning my' becomes «отдельного слова со значением «мой»» (l30); 呼ぶ «звать, подзывать» (l112); 授業 «урок, учебное занятие» (l197).",
+          "W21: Schematic N1 の N2 becomes «А の Б» (l302).",
+          "W21: Seven links to four absent topics are flattened to Russian topic labels; the verb and adjective links are kept without anchors; the listing link and ten card links are kept."
+        ],
+        "coverage": "complete",
+        "omittedOptionalLinks": [
+          "comparison-and-role-relations.md",
+          "koto-wake-and-formal-nouns.md",
+          "passive-and-affected-participants.md",
+          "wa-ga-mo-topic-and-inclusion.md"
+        ],
+        "path": "articles/japanese-nouns-and-basic-particles.md",
+        "reviewEvidence": [
+          "docs/translation-batches/w21-grammar-scope.json",
+          "docs/translation-batches/w21-closure-final.json",
+          "docs/translation-batches/w21-independent-review-001.md",
+          "docs/translation-batches/w21-review-resolution-001.md",
+          "docs/translation-batches/w21-independent-recheck-002.md",
+          "docs/translation-batches/w21-independent-recheck-003.md",
+          "docs/translation-batches/w21-independent-recheck-004.md",
+          "docs/translation-batches/w21-review-resolution-002.md",
+          "docs/translation-batches/w21-grammar-reviewed-source.json"
+        ],
+        "reviewStatus": "accepted",
+        "ruGitRawSha256": "f5f20de9fa1285d7c6e6b0bb8f0056683933bbf6cff6cb5305edd9ff4a37faa9",
+        "ruRawSha256": "f5f20de9fa1285d7c6e6b0bb8f0056683933bbf6cff6cb5305edd9ff4a37faa9",
+        "ruSha256": "f5f20de9fa1285d7c6e6b0bb8f0056683933bbf6cff6cb5305edd9ff4a37faa9",
+        "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+        "sourceRawSha256": "79c31f5c274f9516e6e8802da2ec2a3ae58612628461597fe63fe1a7cf2b2fd6",
+        "sourceSha256": "3f0354512bedfc5a1c7c782f2e273dc1173d73fd52d8a45ffed0f7bc2d8e2463"
+      },
+      "policy": "One line changes: the existing Russian topic label «Сравнение, роли и отношения частиц» is wrapped in a relative link to the new article, without an anchor; every other byte is unchanged. The record stays bound to its accepted source revision d63eadf (W21); at acceptance comparison-and-role-relations.md leaves its omittedOptionalLinks."
+    },
+    "articles/about-targets-and-perspectives.md": {
+      "gitBlob": "f3e15d51d3df289915fffcbc2730b47cb5469e61",
+      "rawSha256": "77677ad7933cdfa4c2fd50a28a0fa2bba5edf85ef192de21aee3d9f40cd2d0d4",
+      "lfSha256": "77677ad7933cdfa4c2fd50a28a0fa2bba5edf85ef192de21aee3d9f40cd2d0d4",
+      "rawBytes": 29864,
+      "lines": 317,
+      "lineEndings": "LF",
+      "record": {
+        "adaptations": [
+          "W23: Translate the complete pinned article; Japanese runs, tables, examples and quotations are unchanged.",
+          "W23: The lead lists Russian «о», «с», «к» или «для» for the English 'about', 'to' or 'for'; «с» is added because the directed-relation example is rendered with «с» (l4).",
+          "W23: 'English renderings of the first rows' becomes «русскими переводами первых строк» (l47); 'every English \"in my opinion\"' becomes «каждое русское «по-моему»» (l136); 'one English noun' becomes «одно русское существительное» (l165).",
+          "W23: One sentence is added after the standpoint and benefit examples: «В русском переводе первых двух предложений стоит одно и то же «для», но японские конструкции в них разные.» (l214). The target uses the same English 'for' in both without such a sentence.",
+          "W23: 'the genitive の' becomes «то の, связывающее существительные» (l276), the W21 term.",
+          "W23: Where English says 'the about-phrase' or 'this relation', the Russian names the particle (について l57 and l63, にとって l125, に関して l156) or the words it links (先生 and 話す, l182). No Japanese run of the target is dropped.",
+          "W23: The placeholder **N** is kept and defined at first use (l33), as in articles/japanese-listing-and-examples.md.",
+          "W23: 'I investigated the school's history' (調べました) is «Я навёл справки об истории школы» (l61); first-person past forms are masculine, as in W19 and W21.",
+          "W23: 'This is part four of the noun and particle series' is kept (l25). The sources heading is «Источники и дополнительное чтение» (l302); the last bullet drops 'Existing', names the absent topics by Russian title and keeps the basic-particles link (l314-316).",
+          "W23: Eleven links to seven absent topics are kept as plain text with Russian topic titles and recorded in omittedOptionalLinks; five fragments are dropped with them. The two basic-particles links and five word links are kept without anchors; the eight external links are kept (l304-311)."
+        ],
+        "coverage": "complete",
+        "omittedOptionalLinks": [
+          "basis-field-and-viewpoint.md",
+          "comparison-and-role-relations.md",
+          "japanese-conditionals.md",
+          "koto-wake-and-formal-nouns.md",
+          "noni-and-concessive-contrasts.md",
+          "only-and-unexpected-inclusion.md",
+          "wa-ga-mo-topic-and-inclusion.md"
+        ],
+        "path": "articles/about-targets-and-perspectives.md",
+        "reviewEvidence": [
+          "docs/translation-batches/w23-grammar-scope.json",
+          "docs/translation-batches/w23-closure-final.json",
+          "docs/translation-batches/w23-independent-review-001.md",
+          "docs/translation-batches/w23-review-resolution-001.md",
+          "docs/translation-batches/w23-independent-recheck-002.md",
+          "docs/translation-batches/w23-review-resolution-002.md",
+          "docs/translation-batches/w23-independent-recheck-003.md",
+          "docs/translation-batches/w23-grammar-reviewed-source.json"
+        ],
+        "reviewStatus": "accepted",
+        "ruGitRawSha256": "77677ad7933cdfa4c2fd50a28a0fa2bba5edf85ef192de21aee3d9f40cd2d0d4",
+        "ruRawSha256": "77677ad7933cdfa4c2fd50a28a0fa2bba5edf85ef192de21aee3d9f40cd2d0d4",
+        "ruSha256": "77677ad7933cdfa4c2fd50a28a0fa2bba5edf85ef192de21aee3d9f40cd2d0d4",
+        "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+        "sourceRawSha256": "c80292b91e4113450095b323618e9c714eff88cd827eb8bb50329eb8afdf7615",
+        "sourceSha256": "7ecb75937668738dffcf2de8d2707e6c2557e67fad18cb2fe7107dd81c7abd17"
+      },
+      "policy": "One line changes: the existing Russian topic label «Сравнение, роли и отношения частиц» is wrapped in a relative link to the new article, without an anchor; every other byte is unchanged. The record stays bound to its accepted source revision d63eadf (W23); at acceptance comparison-and-role-relations.md leaves its omittedOptionalLinks."
+    }
+  },
+  "inboundRestorations": [
+    {
+      "operation": "restored",
+      "path": "articles/japanese-nouns-and-basic-particles.md",
+      "sourceLine": 336,
+      "russianLine": 337,
+      "label": "Сравнение, роли и отношения частиц",
+      "destination": "comparison-and-role-relations.md",
+      "sourceFragment": "7-particle--の-before-a-noun",
+      "fragmentDecision": "dropped",
+      "russianSlugThatWouldExist": "7-частица--の-перед-существительным",
+      "fragmentReason": "Neither RU tools/validate.py nor the Android client resolves a heading anchor (see anchorDecision); W21 and W23 restored and kept article links without an anchor. The Russian heading slug that would exist is recorded but not used."
+    },
+    {
+      "operation": "restored",
+      "path": "articles/about-targets-and-perspectives.md",
+      "sourceLine": 291,
+      "russianLine": 295,
+      "label": "Сравнение, роли и отношения частиц",
+      "destination": "comparison-and-role-relations.md",
+      "sourceFragment": "6-として-and-に代わって-as-or-in-place-of",
+      "fragmentDecision": "dropped",
+      "russianSlugThatWouldExist": "6-として-и-に代わって-роль-или-замена",
+      "fragmentReason": "Neither RU tools/validate.py nor the Android client resolves a heading anchor (see anchorDecision); W21 and W23 restored and kept article links without an anchor. The Russian heading slug that would exist is recorded but not used. W23 recorded the deferred label at russianLines \"294-295\"; the link text is on l295."
+    }
+  ],
+  "inboundRestorationsNote": "Both Russian inbound labels deferred by W21 (articles/japanese-nouns-and-basic-particles.md, target l336) and W23 (articles/about-targets-and-perspectives.md, target l291) are restored as links to the new article; neither W21 nor W23 record is edited. Source scan of every non-docs .md at d63eadf: six inbound links to the article, from these two articles and from articles/basis-field-and-viewpoint.md:218, comparisons-change-and-degree.md:61 (fragment #1-に比べて-a-stated-difference), correction-and-contrast-connectives.md:218 and kaeru-change-replace-and-return.md:89 (with a fragment); those four articles are absent from the Russian tree at the base and their links are restored with their units. README.md at d63eadf has no link to the article. No other grammar set names the four new groups at d63eadf or at the base (only curriculum/grammar.json in the target, 4 hits). Outside docs/, only tools/test_w23_closure.py:19 references the set path.",
+  "optionalNavigation": [
+    {
+      "path": "articles/comparison-and-role-relations.md",
+      "sourceLine": 194,
+      "sourceLabel": "Comparisons, changes and degree",
+      "destination": "comparisons-change-and-degree.md",
+      "sourceFragment": null,
+      "existsInCurrentRussianTree": false,
+      "russianLines": "198-199",
+      "russianText": "Тема «Сравнения, изменения и степень»",
+      "operation": "deferred-plain-text",
+      "policy": "Destination absent from the Russian tree: the full teaching text and a Russian topic label are kept without a Markdown link; recorded in omittedOptionalLinks for a later restoration."
+    },
+    {
+      "path": "articles/comparison-and-role-relations.md",
+      "sourceLine": 196,
+      "sourceLabel": "About, towards, and from someone's perspective",
+      "destination": "about-targets-and-perspectives.md",
+      "sourceFragment": null,
+      "existsInCurrentRussianTree": true,
+      "russianLines": "200",
+      "russianText": "[Составные частицы: тема, направленность и точка зрения](about-targets-and-perspectives.md)",
+      "operation": "kept-link",
+      "policy": "Destination present; linked as in the target (the target link has no fragment)."
+    },
+    {
+      "path": "articles/comparison-and-role-relations.md",
+      "sourceLine": 198,
+      "sourceLabel": "Japanese nouns and basic particles",
+      "destination": "japanese-nouns-and-basic-particles.md",
+      "sourceFragment": null,
+      "existsInCurrentRussianTree": true,
+      "russianLines": "202",
+      "russianText": "[Японские существительные и базовые частицы](japanese-nouns-and-basic-particles.md)",
+      "operation": "kept-link",
+      "policy": "Destination present; linked as in the target (the target link has no fragment)."
+    },
+    {
+      "path": "articles/comparison-and-role-relations.md",
+      "sourceLine": 200,
+      "sourceLabel": "Kaeru: change, replace, exchange, and return",
+      "destination": "kaeru-change-replace-and-return.md",
+      "sourceFragment": null,
+      "existsInCurrentRussianTree": false,
+      "russianLines": "204",
+      "russianText": "Тема «かえる: изменить, заменить, обменять и вернуть»",
+      "operation": "deferred-plain-text",
+      "policy": "Destination absent from the Russian tree: the full teaching text and a Russian topic label are kept without a Markdown link; recorded in omittedOptionalLinks for a later restoration."
+    },
+    {
+      "path": "articles/comparison-and-role-relations.md",
+      "sourceLine": 202,
+      "sourceLabel": "Basis, field and viewpoint",
+      "destination": "basis-field-and-viewpoint.md",
+      "sourceFragment": null,
+      "existsInCurrentRussianTree": false,
+      "russianLines": "205",
+      "russianText": "Тема «Основание, сфера и точка зрения»",
+      "operation": "deferred-plain-text",
+      "policy": "Destination absent from the Russian tree: the full teaching text and a Russian topic label are kept without a Markdown link; recorded in omittedOptionalLinks for a later restoration."
+    },
+    {
+      "path": "articles/comparison-and-role-relations.md",
+      "sourceLine": 203,
+      "sourceLabel": "Correction and contrast connectives",
+      "destination": "correction-and-contrast-connectives.md",
+      "sourceFragment": null,
+      "existsInCurrentRussianTree": false,
+      "russianLines": "206",
+      "russianText": "Тема «Связующие выражения поправки и противопоставления»",
+      "operation": "deferred-plain-text",
+      "policy": "Destination absent from the Russian tree: the full teaching text and a Russian topic label are kept without a Markdown link; recorded in omittedOptionalLinks for a later restoration."
+    },
+    {
+      "path": "articles/japanese-nouns-and-basic-particles.md",
+      "sourceLine": 336,
+      "sourceLabel": "Comparison, role and particle relations",
+      "destination": "comparison-and-role-relations.md",
+      "sourceFragment": "7-particle--の-before-a-noun",
+      "existsInCurrentRussianTree": true,
+      "russianLines": "337",
+      "russianText": "«[Сравнение, роли и отношения частиц](comparison-and-role-relations.md)»",
+      "operation": "restored-link-without-anchor",
+      "policy": "Inbound link restored now that the destination exists in this batch's tree; the visible wording is unchanged and no anchor is used (see anchorDecision).",
+      "priorOperation": "deferred-plain-text (W21)"
+    },
+    {
+      "path": "articles/about-targets-and-perspectives.md",
+      "sourceLine": 291,
+      "sourceLabel": "Comparison, role and particle relations",
+      "destination": "comparison-and-role-relations.md",
+      "sourceFragment": "6-として-and-に代わって-as-or-in-place-of",
+      "existsInCurrentRussianTree": true,
+      "russianLines": "295",
+      "russianText": "«[Сравнение, роли и отношения частиц](comparison-and-role-relations.md)»",
+      "operation": "restored-link-without-anchor",
+      "policy": "Inbound link restored now that the destination exists in this batch's tree; the visible wording is unchanged and no anchor is used (see anchorDecision).",
+      "priorOperation": "deferred-plain-text (W23)"
+    }
+  ],
+  "wordLinks": [],
+  "wordLinksNote": "The article has no card links in the target and none is added; the set has no word spans in the target (0 of 335) and none is added. The eight external Bunpro links (target l208-215) are kept at RU l211-218; RU l210 is their Russian lead line.",
+  "omittedOptionalLinks": {
+    "articles/comparison-and-role-relations.md": [
+      "basis-field-and-viewpoint.md",
+      "comparisons-change-and-degree.md",
+      "correction-and-contrast-connectives.md",
+      "kaeru-change-replace-and-return.md"
+    ]
+  },
+  "omittedOptionalLinksNote": "Paths relative to articles/ without fragments, following the ledger convention; the source fragments are listed in optionalNavigation. The set has no article links. The new article records its four absent destinations; the nouns and about-targets records drop comparison-and-role-relations.md, which this batch restores, and keep their other entries. Expected ledger total at acceptance: 633 entries on 408 records (base 631 on 407).",
+  "nextDecisions": [
+    {
+      "path": "grammar/comparison-role-relations.json",
+      "ownerGroup": "comparison-role-relations-degree",
+      "targetGroup": "comparison-role-relations-like-unlike",
+      "importance": 2,
+      "sourceLine": 4324,
+      "sourceReason": "Continue with similarity and difference: と同じで, と違って and と並んで.",
+      "targetGroupInRussianTree": true,
+      "decision": "kept",
+      "russianReason": "Перейдите к сходству и несходству: と同じで, と違って и と並んで."
+    },
+    {
+      "path": "grammar/comparison-role-relations.json",
+      "ownerGroup": "comparison-role-relations-degree",
+      "targetGroup": "n5-comparisons-change-comparison-direction",
+      "importance": 1,
+      "sourceLine": 4329,
+      "sourceReason": "Revisit より and ほうが for the direction of a comparison.",
+      "targetGroupInRussianTree": false,
+      "decision": "dropped-deferred-restoration",
+      "shape": "the entry is removed; the group keeps its other next entries in target order",
+      "restoreWith": "the n5-comparisons-change unit (grammar/n5-comparisons-change.json, group n5-comparisons-change-comparison-direction at target l2393; curriculum l213)"
+    },
+    {
+      "path": "grammar/comparison-role-relations.json",
+      "ownerGroup": "comparison-role-relations-like-unlike",
+      "targetGroup": "comparison-role-relations-degree",
+      "importance": 1,
+      "sourceLine": 4411,
+      "sourceReason": "Compare と同じくらい (equal degree) with と同じで (shared feature).",
+      "targetGroupInRussianTree": true,
+      "decision": "kept",
+      "russianReason": "Сравните と同じくらい (равная степень) и と同じで (общий признак)."
+    },
+    {
+      "path": "grammar/comparison-role-relations.json",
+      "ownerGroup": "comparison-role-relations-like-unlike",
+      "targetGroup": "comparison-role-relations-roles",
+      "importance": 1,
+      "sourceLine": 4416,
+      "sourceReason": "Continue with として and に代わって.",
+      "targetGroupInRussianTree": true,
+      "decision": "kept",
+      "russianReason": "Перейдите к として и に代わって."
+    },
+    {
+      "path": "grammar/comparison-role-relations.json",
+      "ownerGroup": "comparison-role-relations-roles",
+      "targetGroup": "comparison-role-relations-particle-no",
+      "importance": 1,
+      "sourceLine": 4480,
+      "sourceReason": "Continue with particle + の before nouns.",
+      "targetGroupInRussianTree": true,
+      "decision": "kept",
+      "russianReason": "Перейдите к сочетаниям «частица + の» перед существительным."
+    },
+    {
+      "path": "grammar/comparison-role-relations.json",
+      "ownerGroup": "comparison-role-relations-roles",
+      "targetGroup": "compound-roles",
+      "importance": 1,
+      "sourceLine": 4485,
+      "sourceReason": "Compare as-a-role として with the standpoint にとって and directed に対して.",
+      "targetGroupInRussianTree": true,
+      "decision": "kept",
+      "russianReason": "Сравните として (роль) с にとって (точка зрения) и に対して (направленное отношение)."
+    },
+    {
+      "path": "grammar/comparison-role-relations.json",
+      "ownerGroup": "comparison-role-relations-particle-no",
+      "targetGroup": "compound-noun-modifiers",
+      "importance": 2,
+      "sourceLine": 4557,
+      "sourceReason": "Other relation phrases before a noun: についての, に対する, に関する.",
+      "targetGroupInRussianTree": true,
+      "decision": "kept",
+      "russianReason": "Изучите другие отношения перед существительным: についての, に対する и に関する."
+    },
+    {
+      "path": "grammar/comparison-role-relations.json",
+      "ownerGroup": "comparison-role-relations-particle-no",
+      "targetGroup": "basic-modifiers",
+      "importance": 1,
+      "sourceLine": 4562,
+      "sourceReason": "Revisit the basic noun + の + noun link.",
+      "targetGroupInRussianTree": true,
+      "decision": "kept",
+      "russianReason": "Повторите базовую связь «существительное + の + существительное»."
+    }
+  ],
+  "nextShapeNote": "All five in-set entries and the three entries into compound-roles, compound-noun-modifiers and basic-modifiers are kept with Russian reasons in target order; the three cross-set entries close the W21 and W23 deferrals listed in closesDeferrals. The degree entry into n5-comparisons-change-comparison-direction is removed because its group is absent from the Russian tree; the degree group keeps its other entry.",
+  "inboundNextDeferred": [],
+  "anchorDecision": {
+    "decision": "no-anchor",
+    "sourceFragments": [
+      "7-particle--の-before-a-noun",
+      "6-として-and-に代わって-as-or-in-place-of",
+      "1-に比べて-a-stated-difference"
+    ],
+    "evidence": [
+      "RU tools/validate.py:324-345 check_links splits the fragment off and checks only that the file exists.",
+      "Android stop-cran/kanji-cards-android main 0f1ddcd3d932e485c597e5da98aca938e920aa5e core/src/main/kotlin/io/github/stopcran/kanji/core/markdown/Markdown.kt:24-41: line 27 returns null for a link that starts with '#', and line 28 resolves a relative link with substringBefore('#') to a document target; no anchor scrolling was found."
+    ],
+    "deviation": "The ticket names an app/ path; the resolver is under core/ at 0f1ddcd3. Neither the validators nor the client resolve a heading anchor, so both inbound restorations point to the article without an anchor; the Russian slugs that would exist are recorded in inboundRestorations but not used. The comparisons fragment belongs to a link from an absent article. The new article's kept links have no fragment in the target. Android source read at that commit through gh api (repository contents, read-only); nothing was built, run or changed, and no Android checkout was touched."
+  },
+  "curriculum": {
+    "curriculumGrammarJson": "absent and stays absent (it needs every group)",
+    "newGroupsPlacement": "The four new groups have no curriculum placement yet (target curriculum/grammar.json lists them at comparison-role-relations-roles l80, comparison-role-relations-particle-no l81, comparison-role-relations-degree l219, comparison-role-relations-like-unlike l220).",
+    "clientPresentation": "Android 0f1ddcd3 core/src/main/kotlin/io/github/stopcran/kanji/core/content/GrammarCurriculum.kt:42 reads curriculum/grammar.json and l53 yields Absent when it is missing; app/src/main/java/io/github/stopcran/kanji/ui/GrammarRoadmapScreen.kt:110 keeps the group and set browser (GrammarMapBrowser) and l124 shows grammar_no_chapters, app/src/main/res/values-ru/strings.xml:125 «Каталог глав недоступен. Выберите группу или набор.». Read from source only, not run on a device.",
+    "missingNextTarget": "tools/validate_grammar.py:343-345 reports a next target absent from the tree; W27 drops the only such entry (see nextDecisions)."
+  },
+  "glossaryReusedFromW19": {
+    "source": "docs/translation-batches/w19-grammar-scope.json glossary",
+    "pairsUsedHere": [
+      [
+        "nonpast / past",
+        "непрошедшее время / прошедшее время"
+      ],
+      [
+        "affirmative / negative",
+        "утверждение / отрицание"
+      ],
+      [
+        "て-form",
+        "て-форма"
+      ],
+      [
+        "modifier (before a noun)",
+        "определение"
+      ]
+    ],
+    "note": "Only «прошедшее время» and «отрицание» occur, in glosses («здесь — прошедшее время»). «определение» occurs once, in a rationale. Other W19 pairs, including «модель» for pattern, are not used as terms; none is redefined."
+  },
+  "glossaryReusedFromW21": {
+    "source": "docs/translation-batches/w21-grammar-scope.json glossary",
+    "pairsUsedHere": [
+      [
+        "noun phrase",
+        "именная группа"
+      ],
+      [
+        "contrast",
+        "противопоставление"
+      ],
+      [
+        "starting point",
+        "начальная точка / начальное место"
+      ],
+      [
+        "endpoint, limit (まで)",
+        "конечная точка; предел"
+      ],
+      [
+        "destination",
+        "пункт назначения"
+      ],
+      [
+        "recipient",
+        "получатель"
+      ],
+      [
+        "companion",
+        "участник совместного действия"
+      ],
+      [
+        "location of action",
+        "место действия"
+      ],
+      [
+        "subject",
+        "подлежащее"
+      ]
+    ],
+    "note": "The particle + の table and the particle-no exercises reuse the W21 role terms for what each particle marks before の. «подлежащее» occurs only in the article. «предел» in some set strings is the verb «определять», not the W21 term."
+  },
+  "glossaryReusedFromW23": {
+    "source": "docs/translation-batches/w23-grammar-scope.json glossary",
+    "pairsUsedHere": [
+      [
+        "compound particle",
+        "составная частица"
+      ],
+      [
+        "standpoint (にとって)",
+        "точка зрения"
+      ],
+      [
+        "directed relation (に対して)",
+        "направленное отношение"
+      ],
+      [
+        "clause",
+        "придаточное"
+      ],
+      [
+        "evaluation",
+        "оценка"
+      ]
+    ],
+    "note": "«связующее выражение» for a connective comes from the RU about-targets article (l166), not from the W23 glossary; it is kept apart from «связующий элемент» (W23) and «связка» (W21 copula). «оценка» occurs once, as the JLPT-level note (an editorial assessment), as in W23."
+  },
+  "glossary": [
+    [
+      "standard of comparison",
+      "эталон сравнения"
+    ],
+    [
+      "stated difference (に比べて)",
+      "названное различие"
+    ],
+    [
+      "equal degree (と同じくらい)",
+      "(примерно) равная степень"
+    ],
+    [
+      "correspondence (に当たる)",
+      "соответствие"
+    ],
+    [
+      "likeness / unlikeness (と同じで / と違って)",
+      "сходство / несходство"
+    ],
+    [
+      "ranking alongside (と並んで)",
+      "место в одном ряду"
+    ],
+    [
+      "role (として)",
+      "роль"
+    ],
+    [
+      "substitution (に代わって)",
+      "замена"
+    ],
+    [
+      "particle + の before a noun",
+      "частица + の"
+    ]
+  ],
+  "glossaryNotes": [
+    "No Japanese frame is equated with a Russian preposition or case: «по сравнению с», «как», «в отличие от», «наряду с», «в качестве» and «вместо» are context renderings, and each explanation names the Japanese relation (stated difference, equal degree, correspondence, likeness or unlikeness, ranking alongside, role or substitution).",
+    "Absent topics are named «Тема «…»» with the Russian rendering of the target article title; learner prose never says that an article, card or question is absent (issue 7 comment 7461897763).",
+    "The article keeps the target placeholder **N**, defined at first use (l8); the set replaces it with Russian wording and has no Latin letters in learner text.",
+    "«связующее выражение» (connective) is kept apart from «связка» (copula, W21) and «связующий элемент» (W23).",
+    "Headings use the short forms «равная степень» and «в одном ряду»; the set and table use «примерно равная степень» and «место в одном ряду» for the same concepts.",
+    "First-person past sentences use the masculine form, as in W19, W21 and W23.",
+    "«вежливое обращение» (さん), «источник», «книжный стиль» and «вариант» are ordinary wording, not glossary terms.",
+    "No W25 glossary term occurs in this unit."
+  ],
+  "wordOmissions": {
+    "policy": "English docs/content-format.md l502-506 and RU .github/copilot-instructions.md l205-214: where a Russian card example gives the missing answer or models the requested role, keep the gloss and omit word for that occurrence. No card is changed.",
+    "base": "de74ae97c04c8da5024225f7ba634a7b479ba984",
+    "auditedSpans": 335,
+    "sourceWordLinks": 0,
+    "keptWordLinks": 0,
+    "omitted": 0,
+    "note": "The target set has no word field on any of its 335 vocabulary spans, so no card link is audited, kept or omitted; none is added.",
+    "direct": 0,
+    "analogousPrecaution": 0,
+    "unverifiedPrecaution": 0,
+    "entries": []
+  },
+  "deferrals": [
+    {
+      "item": "comparison-role-relations-degree -> n5-comparisons-change-comparison-direction next entry (target l4329)",
+      "reason": "Target group absent from the Russian tree; restore with the n5-comparisons-change unit."
+    },
+    {
+      "item": "article links to basis-field-and-viewpoint.md, comparisons-change-and-degree.md, correction-and-contrast-connectives.md, kaeru-change-replace-and-return.md",
+      "reason": "Destinations absent; kept as plain text with Russian topic labels and recorded in omittedOptionalLinks."
+    },
+    {
+      "item": "inbound article links to comparison-and-role-relations.md from basis-field-and-viewpoint.md, comparisons-change-and-degree.md, correction-and-contrast-connectives.md and kaeru-change-replace-and-return.md",
+      "reason": "Their articles are absent; restore with those units."
+    }
+  ],
+  "closesDeferrals": [
+    {
+      "item": "grammar/comparison-role-relations.json l4562 comparison-role-relations-particle-no -> basic-modifiers",
+      "deferredBy": "docs/translation-batches/w21-grammar-scope.json inboundNextDeferred[0] and deferrals[2]",
+      "closure": "W27 adds the set and keeps the entry; deferrals[2] also names time-linking, which stays open. The W21 record is not edited."
+    },
+    {
+      "item": "articles/japanese-nouns-and-basic-particles.md target l336 link to comparison-and-role-relations.md",
+      "deferredBy": "docs/translation-batches/w21-grammar-scope.json optionalNavigation[7] and deferrals[3]",
+      "closure": "W27 restores the link at RU l337 without an anchor; deferrals[3] also names three other articles, which stay open. The W21 record is not edited."
+    },
+    {
+      "item": "grammar/comparison-role-relations.json l4485 comparison-role-relations-roles -> compound-roles",
+      "deferredBy": "docs/translation-batches/w23-grammar-scope.json inboundNextDeferred[4] and deferrals[0]",
+      "closure": "W27 adds the set and keeps the entry; deferrals[0] also names other sets, which stay open. The W23 record is not edited."
+    },
+    {
+      "item": "grammar/comparison-role-relations.json l4557 comparison-role-relations-particle-no -> compound-noun-modifiers",
+      "deferredBy": "docs/translation-batches/w23-grammar-scope.json inboundNextDeferred[5] and deferrals[0]",
+      "closure": "W27 adds the set and keeps the entry. The W23 record is not edited."
+    },
+    {
+      "item": "articles/about-targets-and-perspectives.md target l291 link to comparison-and-role-relations.md",
+      "deferredBy": "docs/translation-batches/w23-grammar-scope.json optionalNavigation[8] and deferrals[1]",
+      "closure": "W27 restores the link at RU l295 without an anchor; deferrals[1] also names six other articles, which stay open. The W23 record is not edited."
+    }
+  ],
+  "sourceChangedNote": "W27 reads no source-changed card: the set has no word spans and the article no card links.",
+  "mandatoryDependencyClosure": {
+    "quizExclusions": [],
+    "quizDistractors": [],
+    "kanjiDistractors": [],
+    "newMedia": [],
+    "newGrammarOrVocabularyContexts": [
+      "grammar/comparison-role-relations.json"
+    ],
+    "notes": "No front matter, word cards, kanji, media or curriculum file is added. The comparison-role-relations article field names the new W27 article. Optional next targets and article links to absent topics are deferred, not mandatory. The 38 exercises need reviewed vocabulary records in docs/grammar-vocabulary-review.json through tools/grammar_vocabulary.py apply."
+  },
+  "plannedAdaptations": {
+    "articles/comparison-and-role-relations.md": [
+      "W27: Translate the complete pinned article; Japanese runs, tables, examples and quotations are unchanged, except the three Japanese additions listed in japaneseAdaptations.",
+      "W27: **N** is defined at first use (l8): «Здесь **N** — существительное или правильно построенная именная группа».",
+      "W27: 'connective' is rendered with the about-targets term «связующее выражение» (l151, l206).",
+      "W27: と同じくらい is rendered «равная степень» in headings and «примерно равная степень» in prose and tables; one concept, one term.",
+      "W27: Four related-article links to absent topics (comparisons-change-and-degree, kaeru-change-replace-and-return, basis-field-and-viewpoint, correction-and-contrast-connectives) keep their teaching text with a Russian topic label and no Markdown link; recorded in omittedOptionalLinks.",
+      "W27: The two related-article links to present articles (about-targets-and-perspectives, japanese-nouns-and-basic-particles) are kept as in the target; the eight external Bunpro links are kept.",
+      "W27 fixed-order limitation: the article prints completed example sentences for 20 exercises (comparison-role-relations-snow-kurabete, -snow-onaji, -reading-progress-kurabete, -dog-size-onaji, -bilingual-onaji, -cousin-ataru, -itadakimasu-ataru, -breakfast-chigatte, -forecast-chigatte, -school-year-onajide, -hot-spring-narande, -sports-narande, -sports-kurabete, -father-greeting-kawatte, -doctor-toshite, -souvenir-tea-toshite, -cashless-kawatte, -letter-karano, -school-events-deno, -neighbours-tono), as the target does; a learner who reads the article first meets their answers. The article is a lesson, not a pre-answer surface of the set."
+    ],
+    "grammar/comparison-role-relations.json": [
+      "W27: Translate every learner string; Japanese prompts, answers, IDs, accepted forms, option labels, evidence Japanese and offsets are unchanged. The 335 vocabulary spans have no word and none is added.",
+      "W27 cue kept for answer determinacy: comparison-role-relations-snow-kurabete .. comparison-role-relations-neighbours-tono (all 38). Each translation cue names exactly the option set (30) or a superset (8, particle-no), is byte-identical inside its relationship across items with different keys, and is not the W21 class-1 disclosure; see the cue decision. No cue's candidate list is narrowed or widened.",
+      "W27: Every explanation begins with «Перевод: «…»», the full sentence translation that the target gives in its explanation (38 of 38); it is shown only after the answer.",
+      "W27 disclosure (class 3): comparison-role-relations-snow-kurabete option 1 rationale gives the general meaning of と同じくらい without the target run と同じくらい多い, the answer of the next item comparison-role-relations-snow-onaji.",
+      "W27 disclosure (class 3): comparison-role-relations-team-talk-toshite option 1 rationale gives the general meaning of に代わって and the context fact «капитан — сам Танака» without the target run キャプテンに代わって, the situation of the next item comparison-role-relations-team-talk-kawatte.",
+      "W27 fixed-order limitation: comparison-role-relations-snow-kurabete and comparison-role-relations-snow-onaji share one context with alternating keys; the explanation of the first states the context of the second.",
+      "W27 fixed-order limitation: comparison-role-relations-breakfast-onajide and comparison-role-relations-breakfast-chigatte share one context with alternating keys; the explanation of the first states the context of the second.",
+      "W27 fixed-order limitation: comparison-role-relations-hot-spring-narande and comparison-role-relations-hot-spring-kurabete share one context with alternating keys; the explanation of the first states the context of the second.",
+      "W27 fixed-order limitation: comparison-role-relations-sports-narande and comparison-role-relations-sports-kurabete share one context with alternating keys; the explanation of the first states the context of the second.",
+      "W27 fixed-order limitation: comparison-role-relations-team-talk-toshite and comparison-role-relations-team-talk-kawatte share one context with alternating keys; the explanation of the first states the context of the second.",
+      "W27 fixed-order limitation: the prompt of comparison-role-relations-cashless-kawatte contains スマホでの, the での label, before comparison-role-relations-life-deno and comparison-role-relations-school-events-deno; the prompt is target Japanese and unchanged.",
+      "W27: Seven glosses that signal a relation are kept because the target gives them and they do not choose between the options: ずっと (comparison-role-relations-station-users-kurabete), もっと (comparison-role-relations-bilingual-onaji), 同じ (comparison-role-relations-bag-weight-onaji), ほか (comparison-role-relations-sunday-shop-chigatte), ほう (comparison-role-relations-sports-kurabete), 友だち (comparison-role-relations-promise-tono and comparison-role-relations-wedding-heno). No gloss contains «как», «вместо» or «в отличие».",
+      "W27: The option-2 (との) rationale of comparison-role-relations-school-events-deno describes 学校 as «место, где произошли события», not «место событий», which is close to the W21 term «место события».",
+      "W27: Group labels 0 and 1 name their Japanese frames («Сравнение и соответствие: に比べて, と同じくらい и に当たる»; «Сходство, несходство и место в одном ряду: と同じで, と違って и と並んで»), as target labels 2 and 3 do, instead of rendering English glosses.",
+      "W27: The particle-no cues say «частица + の» for the target 'particle + の'.",
+      "W27: The set has no Latin letters in learner text; the placeholder N of target strings is rendered in Russian.",
+      "W27: The explanation of comparison-role-relations-reading-progress-kurabete renders 'standard' as «эталоном сравнения» (glossary)."
+    ],
+    "articles/japanese-nouns-and-basic-particles.md": [
+      "W27: Restored the link to comparison-and-role-relations.md on the existing Russian topic label at l337, without the source anchor."
+    ],
+    "articles/about-targets-and-perspectives.md": [
+      "W27: Restored the link to comparison-and-role-relations.md on the existing Russian topic label at l295, without the source anchor."
+    ]
+  },
+  "japaneseAdaptations": {
+    "note": "Japanese runs of target learner strings that the Russian text drops or adds, by JSON path (zero-based exercise index) for the set and by Russian line for the article. Drops follow a class-3 disclosure adaptation in plannedAdaptations. Additions quote Japanese already in the prompt or answer («Перевод: …» and rationales), name the frames in the cue and group labels, or gloss a form. Prompts, answers, option labels and evidence are unchanged.",
+    "grammar/comparison-role-relations.json": {
+      "exercises/0/options/1/rationale": "drops と同じくらい多い, adds と同じくらい (class 3: the answer of comparison-role-relations-snow-onaji)",
+      "exercises/26/options/1/rationale": "drops キャプテンに代わって, adds に代わって (class 3: the situation of comparison-role-relations-team-talk-kawatte)",
+      "exercises/9/explanation": "adds いただきます (quotes the prompt word)",
+      "exercises/22/explanation": "adds に代わって (names the answer after the answer)",
+      "exercises/30/translation": "adds の («частица + の»)",
+      "exercises/31/translation": "adds の («частица + の»)",
+      "exercises/32/translation": "adds の («частица + の»)",
+      "exercises/33/translation": "adds の («частица + の»)",
+      "exercises/34/translation": "adds の («частица + の»)",
+      "exercises/35/translation": "adds の («частица + の»)",
+      "exercises/36/translation": "adds の («частица + の»)",
+      "exercises/37/translation": "adds の («частица + の»)",
+      "exercises/32/vocabulary/spans/1/gloss": "adds て («здесь — て-форма»)",
+      "introductionGroups/0/label": "adds に比べて, と同じくらい and に当たる (frames named, as target labels 2 and 3)",
+      "introductionGroups/1/label": "adds と同じで, と違って and と並んで (frames named, as target labels 2 and 3)"
+    },
+    "articles/comparison-and-role-relations.md": {
+      "l19": "adds に代わって (table row names the frame)",
+      "l78": "adds いただきます (quotes the example word)",
+      "l204": "adds かえる (Russian topic label of the deferred kaeru article)"
+    }
+  },
+  "releaseSeparation": "Independent text authoring only; pilot refs, C6/C7, media and package authority, curriculum and ordinary Russian activation are unchanged. Source acceptance here is not checkpoint or release authority.",
+  "spanCorrections": []
+}
