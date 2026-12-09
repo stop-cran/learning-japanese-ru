@@ -503,6 +503,16 @@ informational live-checker differences. The acceptance audit confirms all RU and
 changes, the absence of unrelated ledger edits, and the existence of the referenced evidence files. It does not
 convert conservative guards into proved necessities or extend the independent review's scope.
 
+The same reviewer completed [acceptance recheck 003](w26-independent-recheck-003.md) on `6e04153f`.
+It found no defect in the acceptance accounting and reproduced the full suite, deterministic generation,
+closure and negative control. Its detailed limits remain in the report. The later transcript-and-reference-only
+commit is not independently rereviewed; learner, manifest, tracking, progress and source-receipt bytes are unchanged.
+
+The source receipt's `baseReviewedRawSha256` preserves the old ledger field: null for the 100 new records,
+and a CRLF working-copy hash rather than a base-blob hash for 曇る, 磨く, 緑, 足跡, 軽い and 雑誌.
+Current RU/source bindings use Git blobs. The intermediate `4a6834aa` evidence points forward to the final closure
+receipt; every such path resolves in `6e04153f` and the final tree.
+
 ## Deviations and English observations
 
 - **Absence count.** The base scan finds 405 lines; the ticket said 400.
