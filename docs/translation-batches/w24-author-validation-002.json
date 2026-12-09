@@ -1,0 +1,382 @@
+{
+  "kind": "corrected-learner-mechanical-validation",
+  "date": "2026-12-09",
+  "supersedesForCurrentLearnerBytes": "w24-author-validation-001.json",
+  "publishedBaseline": "3a3d151eadcd1e59e06877a29e774dbd1b3a6c6a",
+  "englishTarget": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "learnerRevision": "af8b53d7e8f6a987fe9ce57e58093203bf644378",
+  "learnerChangesSinceValidation001": {
+    "fromRevision": "ad0e15f70ae8b1922eeb65165a11a2d0ccfdb091",
+    "commits": [
+      {
+        "commit": "af8b53d7e8f6a987fe9ce57e58093203bf644378",
+        "cards": [
+          {
+            "path": "kanji/稿.md",
+            "lines": [
+              23,
+              34,
+              48
+            ],
+            "basis": "review 002 F2 (l48) and F3 (l34); O3 quotation marks (l23)"
+          },
+          {
+            "path": "kanji/垣.md",
+            "lines": [
+              23
+            ],
+            "basis": "O3 quotation marks"
+          },
+          {
+            "path": "kanji/塊.md",
+            "lines": [
+              23
+            ],
+            "basis": "O3 quotation marks"
+          },
+          {
+            "path": "kanji/墨.md",
+            "lines": [
+              23
+            ],
+            "basis": "O3 quotation marks"
+          },
+          {
+            "path": "kanji/卑.md",
+            "lines": [
+              23,
+              48
+            ],
+            "basis": "O3 quotation marks"
+          },
+          {
+            "path": "kanji/荘.md",
+            "lines": [
+              49,
+              50,
+              52,
+              54
+            ],
+            "basis": "O3 quotation marks"
+          },
+          {
+            "path": "words/原稿.md",
+            "lines": [
+              27,
+              31
+            ],
+            "basis": "O2 (l27) and F1 (l31)"
+          }
+        ]
+      }
+    ],
+    "statusRegister": "w24-status-edits.json is unchanged (1 edit); the checker pins its SHA-256.",
+    "check": "git diff ad0e15f7..af8b53d7 over kanji, words and strokes changes exactly the 7 files above, line for line: 14 insertions and 14 deletions, front matter and link-target multisets unchanged. The commit af8b53d7 changes only those 7 files; its other differences from ad0e15f7 are the records commits 7dbbda2b and b0c2c902. manifest.json changes at the records commit 9afdbe9e. From af8b53d7 to the acceptance revision no learner file changes, and from 9afdbe9e to the acceptance revision manifest.json does not change. The checker, tools/test_w24_closure.py and the status register are byte-identical from ad0e15f7 to the acceptance revision."
+  },
+  "generatedManifestRevision": "9afdbe9e946eb00e2e68ecd3c4b524d96f435dca",
+  "acceptanceRevision": "60807e548c3cefd895e8330d19d4e2bbaa7b98ac",
+  "environment": "Windows, Python 3.13.14",
+  "manifest": {
+    "sha256": "723f9549248852cb4ca9896030bd30d3b3d7ec1dd60249a583c25c80c071d446",
+    "bytes": 624959,
+    "entries": 6956,
+    "contentVersion": "b43f61455d96f216",
+    "generatedTwiceByteIdentically": true,
+    "note": "Regenerated twice on the acceptance revision; both outputs equal the manifest committed at 9afdbe9e, and git status reported manifest.json unchanged. entries counts the files map; the manifest also lists 3 images and 2 scenes. Validation 001 measured sha256 72ad6b96fb18ac7a541cc8d6b86a4e30a27edb9fcc055f06d49ad03da1025f86 and contentVersion 422b35f49a585be0 before the review's learner fixes."
+  },
+  "contentValidator": {
+    "command": "python -X utf8 -B tools/validate.py",
+    "exit": 0,
+    "output": "0 error(s)"
+  },
+  "unitTests": {
+    "command": "python -X utf8 -B -m unittest discover -s tools -p test_*.py",
+    "exit": 0,
+    "tests": 360,
+    "seconds": 80.626
+  },
+  "closureSuites": {
+    "command": "python -X utf8 -B -m unittest discover -s tools -p test_w*_closure.py",
+    "exit": 0,
+    "tests": 233,
+    "seconds": 39.241,
+    "perWave": {
+      "w8": 4,
+      "w9": 7,
+      "w10": 9,
+      "w11": 6,
+      "w12": 8,
+      "w13": 9,
+      "w14": 12,
+      "w15": 16,
+      "w16": 19,
+      "w17": 17,
+      "w18": 22,
+      "w19": 14,
+      "w20": 17,
+      "w21": 12,
+      "w22": 18,
+      "w23": 18,
+      "w24": 25
+    }
+  },
+  "w24Closure": {
+    "checkerSha256": "ab9173a920e0ed825f2f06bab7aa722d168dab7413ce7ebf9e94eecdb9662447",
+    "testsSha256": "5f3a4956e58f26e0ffc2ad9847e76146cae9cbf9adc666fea9a2076607467e27",
+    "fixtureTests": 25,
+    "statusRegister": {
+      "path": "docs/translation-batches/w24-status-edits.json",
+      "edits": 1,
+      "sha256": "386e9cae2764cab59aca7f113aee7fc4b79ee374c9edce785856f9dc74a3ff50"
+    },
+    "russianOnlyGuards": {
+      "cards": 6,
+      "values": 6,
+      "pairs": "河→川; 辛→鋭; 皇子→息子; 冠→国王; 上旬→開始; 初旬→開始",
+      "note": "Unchanged since validation 001. The four word guards (皇子→息子, 冠→国王, 上旬→開始, 初旬→開始) are conservative and their necessity is UNVERIFIED in the reconciliation. On 稿 the target exclusions 写 and 献 are kept as a precaution after review 002 F2; whether a Russian learner would confuse them is also UNVERIFIED."
+    },
+    "exampleFragments": {
+      "count": 61,
+      "note": "Counted by the W24 checker; unchanged by the learner fixes, which touch no example or reading."
+    },
+    "mutants": {
+      "rerun": false,
+      "campaign": "002",
+      "checkerSha256": "ab9173a920e0ed825f2f06bab7aa722d168dab7413ce7ebf9e94eecdb9662447",
+      "ranAt": "2026-12-08T23:49:27+00:00",
+      "fixtureTests": 25,
+      "mutants": 137,
+      "survived": 0,
+      "kinds": {
+        "expect-true": 40,
+        "drop-append": 12,
+        "semantic": 85
+      },
+      "withTestErrors": 11,
+      "killedByFailuresOnly": 126,
+      "killedOnlyByTestErrors": [
+        "semantic: stroke rows parsed for references",
+        "semantic: missing cohort lesson falls through",
+        "semantic: Russian-only guards not reported",
+        "semantic: replaced distractors not reported",
+        "semantic: extra links not reported",
+        "semantic: front matter parsed for every group",
+        "semantic: kept adaptation position bound ignored",
+        "semantic: missing inbound card falls through",
+        "semantic: ledger sweep base default removed",
+        "semantic: report file never written"
+      ],
+      "supplementary": {
+        "ranAt": "2026-12-08T23:51:25+00:00",
+        "mutants": 2,
+        "survived": 0
+      },
+      "exhaustive": false,
+      "reason": "Carried from w24-author-validation-001.json and w24-mutation-sites-001.json. The checker and tools/test_w24_closure.py are byte-identical from ad0e15f7 to the acceptance revision, and the learner fixes change no checker input other than seven lessons' prose, so campaign 002 applies unchanged."
+    },
+    "learnerRevisionWithoutLedger": {
+      "command": "python -X utf8 -B docs/translation-batches/w24-closure-check.py --revision af8b53d7e8f6a987fe9ce57e58093203bf644378",
+      "exit": 0,
+      "errors": [],
+      "verifiedLedger": false,
+      "decisions": {
+        "defer": 6,
+        "author": 60,
+        "wrap": 28,
+        "restore": 3,
+        "copy-strokes": 30
+      },
+      "output": "w24-closure-candidate-002.json",
+      "outputSha256": "2926d5afc0e0f985f19cc650cf1485c4e0f9d28c7b1f1fd80270e690dc05a8b8",
+      "note": "The committed candidate-002 is this run's output; recheck 003 reproduced it on af8b53d7 and, apart from revision, on 9afdbe9e."
+    },
+    "acceptanceRevisionWithLedger": {
+      "command": "python -X utf8 -B docs/translation-batches/w24-closure-check.py --revision 60807e548c3cefd895e8330d19d4e2bbaa7b98ac --ledger",
+      "exit": 0,
+      "errors": [],
+      "verifiedLedger": true,
+      "decisions": {
+        "defer": 6,
+        "author": 60,
+        "wrap": 28,
+        "restore": 3,
+        "copy-strokes": 30
+      },
+      "output": "w24-closure-final.json",
+      "outputSha256": "4a50493c22537d5ec3d63fdcfce546a4c2337cc19dbd1a5f594844308141d7ac",
+      "note": "A second run gave identical bytes. Apart from revision and verifiedLedger, its content equals candidate-002."
+    },
+    "learnerRevisionWithLedgerNegativeControl": {
+      "revision": "98e4b5de5020d029f38f0aa4e70ec068537184af",
+      "command": "python -X utf8 -B docs/translation-batches/w24-closure-check.py --revision 98e4b5de5020d029f38f0aa4e70ec068537184af --ledger",
+      "exit": 1,
+      "errors": 285,
+      "breakdown": {
+        "missing ledger record": 90,
+        "omittedOptionalLinks differs from expected": 38,
+        "ledger ruRawSha256 differs": 31,
+        "ledger ruSha256 differs": 31,
+        "ledger record lacks W24 evidence": 31,
+        "ledger record lacks a W24 adaptation note": 31,
+        "ledger sourceCommit differs": 18,
+        "omittedQuizExclusions differs from expected": 14,
+        "omittedQuizReadings differs from expected": 1
+      },
+      "outputSha256": "273af376b4cb6688b207d121600d3f5f535151a970e92518a5f51613affdcfe6",
+      "note": "At 98e4b5de the learner bytes equal those of the acceptance revision and the committed ledger is still the base 3a3d151e one, so the --ledger mode fails on every ledger change the wave needs: the 90 missing new records; on the 31 updated records, their Russian hashes, W24 evidence and adaptation note; the 18 records whose sourceCommit moves to d63eadfa (17 from 6af98cb7 and words/河.md from 3196c3a2); omittedOptionalLinks on 38 records; omittedQuizExclusions on 14 records; and 皇's omittedQuizReadings. The output file is not committed."
+    },
+    "russianProseNegativeControl": "Mechanical only for confinement: the fixture tests show that unregistered prose edits on existing cards fail as unlisted changes; W24 changes existing cards only by wrapper-only link closure and the restorations, w24-status-edits.json registers the one ruled line edit (製 l51), and the checker pins its SHA-256. The checker does not judge the meaning of the new lessons' Russian; that rests on reviews 001 and 002 and recheck 003."
+  },
+  "historicalReplay": {
+    "acceptedTrees": {
+      "w8": [
+        "c9042d017c509e9e34b09b75ab365998936f913a",
+        0
+      ],
+      "w9": [
+        "0d2a21d268687a5ecb7dc62acc0657e8adb1a287",
+        0
+      ],
+      "w10": [
+        "d9381479af052f59cfc39da44b4c87484baa3412",
+        0
+      ],
+      "w11": [
+        "8364ea0a24af1194fdae97db2fff7f0d808480eb",
+        0
+      ],
+      "w12": [
+        "1ea9a086ddee149ac23b7a4b034e702bd39d637f",
+        0
+      ],
+      "w13": [
+        "84f30c232864b979f6dd3ed8c51e6ff829963c9b",
+        0
+      ],
+      "w14": [
+        "88b00032bb52a06d598b63d04fef60570de1d2b6",
+        0
+      ],
+      "w15": [
+        "56344ff8bd78a56812118c99906233dbaec83056",
+        0
+      ],
+      "w16": [
+        "4e3af28c5b26a4c335597fda45fb1bd300f8d798",
+        0
+      ],
+      "w17": [
+        "8ce19763d6d6019fa3e8465cdbaa92b496684346",
+        0
+      ],
+      "w18": [
+        "0816548a1fdd8c7cda256a8afe8b308f16cd02ce",
+        0
+      ],
+      "w19": [
+        "1bf9f9fe66a887528f7d8c135581624527e5f535",
+        0
+      ],
+      "w20": [
+        "17c884907303383ae9514a2446ff9e82f369ceb1",
+        0
+      ],
+      "w21": [
+        "d0286c14b5afbff5b25ccc30ca93db899992a4b3",
+        0
+      ],
+      "w22": [
+        "df10e4b548d9b09a55f15833868fdc3219a86598",
+        0
+      ],
+      "w23": [
+        "ff7e82b5af34e57c093a2a465c0b4515bd1b7735",
+        0
+      ]
+    },
+    "rerun": false,
+    "acceptedTreesSource": "Carried from w24-author-validation-001.json; not rerun, because the accepted trees and their checkers are immutable Git objects.",
+    "checkerBytesUnchangedAtAcceptance": true,
+    "liveErrorsOnRevision": {
+      "revision": "60807e548c3cefd895e8330d19d4e2bbaa7b98ac",
+      "w8": 8,
+      "w9": 18,
+      "w10": 1198,
+      "w11": 1,
+      "w12": 1041,
+      "w13": 1015,
+      "w14": 873,
+      "w15": 815,
+      "w16": 630,
+      "w17": 554,
+      "w18": 253,
+      "w19": 327,
+      "w20": 189,
+      "w21": 229,
+      "w22": 124,
+      "w23": 135,
+      "w24": 0
+    },
+    "note": "The W8-W23 checker and test files are byte-identical at 3a3d151e and the acceptance revision, and their fixture suites passed on the acceptance revision (closureSuites). Live counts ran without the ledger and are informational: those checkers are receipts bound to their own trees. Validation 001 recorded the same counts on ad0e15f7 except W19 (316), W21 (218) and W23 (124). At the acceptance revision those three each report 11 more errors and no earlier error disappears; the 11 added errors in each are exactly the 11 W24 record files added after ad0e15f7 (author validation 001, candidates 001 and 002, mutation sites 001, intake, reconciliation, reviews 001 and 002, resolution 001, recheck 003 and reviewed source), each reported as a change outside that wave's scope. Those three checkers count every changed path; the others count only runtime cards. The W24 checker reports 0 errors without the ledger at the acceptance revision."
+  },
+  "postManifestArchiveBudget": {
+    "command": "python -X utf8 -B tools/check_content_budget.py",
+    "exit": 0,
+    "files": 6970,
+    "entries": 6979,
+    "retainedBytes": 21354592,
+    "inflatedBytes": 21372756,
+    "localZipBytes": 10360536,
+    "listeningTaskMediaBytes": 0
+  },
+  "afterIndependentRecheck": {
+    "contentVersion": [
+      "8031e265c6c3e345",
+      "b43f61455d96f216"
+    ],
+    "progress": {
+      "reviewed-current": [
+        6003,
+        6093
+      ],
+      "source-changed": [
+        868,
+        868
+      ],
+      "pending": [
+        4178,
+        4088
+      ],
+      "draft-reviewed-runtime-blocked": [
+        2,
+        2
+      ]
+    },
+    "progressGeneratedTwiceSha256": "da0c427d0f37060522598733f7c2d7c64171be5febb3f8e62395ad1caaae219d",
+    "trackingSha256": "9ff479499e42d8cdbcfdc65384e35525e703a26c08d511b93970aed38aaa1dfd",
+    "reviewedSourceSha256": "00abed657eba1a2b68db4654d79524e68d96d5f68113f485e76f828505d4ef6e",
+    "audit": "From the published baseline 3a3d151e to the acceptance revision 60807e54, tracking grows from 6,871 to 6,961 records: 90 added (60 lessons and 30 stroke files, each with sourceCommit d63eadfa, coverage complete and status accepted) and 31 updated (the 28 wrap and 3 restore cards, each with new Russian hashes, sourceCommit d63eadfa, W24 evidence and a W24 adaptation note); none removed; the 6 deferred records are unchanged. omittedOptionalLinks go from 594 values on 405 records to 658 on 420. omittedQuizExclusions go from 19 values on 12 records to 65 on 24 (製 leaves; 47 values on 13 new lessons join). omittedQuizReadings go from 1 value on 1 record to 2 on 2 (皇 quizOnyomi コウ joins 倣 ホウ). No top-level field changes; checkpoint and checkpointAuthority stay null. Validation 001's candidate progress (reviewed-current 5,972, ru-changed 31, unreviewed-ru 90) measured the learner tree before the ledger was accepted.",
+    "evidencePaths": "Each of the 121 new or updated W24 records cites the same 9 W24 evidence files (intake, reconciliation, status register, closure-final, reviews 001 and 002, resolution 001, recheck 003, reviewed source); with w24-closure-final.json committed, every one exists. No path is doubled. The only cited evidence on these records that is not a repository path is the pre-existing issue #3 comment URL, which 51 ledger records cite at both 3a3d151e and the acceptance revision; among the W24 records only words/河.md cites it, and keeps it."
+  },
+  "addedLinks": {
+    "inboundCards": 31,
+    "wrappers": 35,
+    "deferredSourceChangedCards": 6,
+    "exampleFragments": 61,
+    "restoredQuizReadings": {
+      "records": 0,
+      "values": 0
+    },
+    "narrowedQuizReadings": {
+      "records": 1,
+      "values": 1
+    }
+  },
+  "disclosures": [
+    "translation_progress refuses to overwrite its output, so docs/translation-progress.json was regenerated twice into a temporary directory and copied; the two outputs were identical.",
+    "The acceptance ledger was written by a session helper that does not check evidence presence, before w24-closure-final.json existed; the --ledger run above then verified the accepted ledger, and this commit adds the cited file. With that file present, a script confirmed that all 9 cited W24 evidence paths exist and none is doubled; docs/translation-tracking.json was not rewritten (SHA-256 9ff479499e42d8cdbcfdc65384e35525e703a26c08d511b93970aed38aaa1dfd).",
+    "The independent reviewer rechecked the records commit 9afdbe9e in recheck 003. The records-only commits 98e4b5de (recheck record and the F4/O1 resolution fixes) and 6049bbf3 (the superseding recheck message), the acceptance commit 60807e54 and the commit adding this record are checked by script and, before merge, by the self-review; the independent reviewer did not recheck them.",
+    "Recheck 003's optional polish of words/原稿.md l27 was not applied; the line stays as reviewed at af8b53d7."
+  ],
+  "limits": "These checks measure the learner bytes at af8b53d7, the manifest generated at 9afdbe9e and the ledger accepted at 60807e54. They are not a semantic verdict, and they do not cover GitHub CI, a public archive or device behavior. The progress statuses are the generator's output for this ledger and tree, not a claim that a source unit is fully translated. The mutation campaign is not exhaustive. Review 001 and its superseding review 002 (snapshot b0c2c902, learner revision ad0e15f7): full RU/EN reading of the 30 new kanji lessons and 30 new word lessons against their pinned English target cards, the closure changes on all 31 existing cards, the 18 replacement distractors, the six Russian-only guards, the omitted links and exclusions, the 皇 reading narrowing and the six unchanged deferred cards; substantive reading of the 30 pinned character-metadata rows, the 27 N2 primary lexical families, the three N1 companion families and the cited complete dictionary entries, with selected current Daijisen, Kanjipedia and Gramota lookups. It verified raw equality of the 30 stroke blobs, the 240 payload hashes and the 60 nested evidence hashes, independently reproduced the title scan over 975 kanji and 4,972 word titles, and reran the 25 W24 tests, the closure check and the validator. Recheck 003 (records head 9afdbe9e, learner revision af8b53d7) covered the seven revised lessons (稿, 原稿, 垣, 塊, 墨, 卑, 荘), the resolution, the reconciliation changes, both review records and their three verbatim report bodies, candidate outputs 001 and 002 and the manifest; it reran the 25 W24 tests, the closure check, the validator, the manifest generation and, in its superseding message, the archive budget. Neither the review nor the recheck reran the full unit suite, the mutation campaign or the W8-W23 replays; those remain author measurements. Title overlap: a mechanical scan of all titles under the rule recorded in the reconciliation plus judgment-based adjudication of the 60 new titles; not an exhaustive semantic exclusion audit. Four conservative Russian-only guards whose necessity is not proven (皇子/息子, 冠/国王, 上旬/開始, 初旬/開始) and the 写/献 caution on 稿 are marked UNVERIFIED. No native-speaker or learning-effectiveness claim. No release, device, media or checkpoint authority."
+}

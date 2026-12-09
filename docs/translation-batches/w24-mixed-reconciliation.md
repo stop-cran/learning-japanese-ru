@@ -331,7 +331,13 @@ base. Every new and updated record would carry `sourceCommit` `d63eadfa`, `revie
 
 The other 18 quiz-exclusion deferrals on 11 records and 倣's `omittedQuizReadings` stay as they are.
 
-Acceptance and progress require separate evidence, recorded in a later commit.
+Acceptance and progress require separate evidence. The acceptance revision
+`60807e548c3cefd895e8330d19d4e2bbaa7b98ac` records these counts: 90 new and 31 updated records, each with
+`sourceCommit` `d63eadfa`, W24 evidence and a W24 adaptation note; the six deferred records are unchanged. The
+checker's `--ledger` run on that revision reports no errors, and its output ([closure final](w24-closure-final.json))
+equals candidate 002 apart from `revision` and `verifiedLedger`. [Validation 002](w24-author-validation-002.json)
+records the audit and the negative control: the same `--ledger` run on `98e4b5de`, before acceptance, fails with 285
+errors, among them 90 missing records. Progress moves from 6,003 reviewed-current and 4,178 pending to 6,093 and 4,088.
 
 ## Byte proof and its limits
 
@@ -425,7 +431,13 @@ W24 closure and restoration edits on cards those waves authored: the added wrapp
 count (溶岩, 鑑賞, 固, 張, 製, 血液), and 骨's restored 胃 replaces the adaptation W18 recorded while 胃 was absent.
 W8, W9 and W11 check only their own cards and gain nothing.
 
-All 17 closure test modules (W8–W24, 233 tests) pass on `ad0e15f7`.
+On the acceptance revision `60807e54` the live counts are the same except W19 (327), W21 (229) and W23 (135). Each
+gains exactly 11 errors and loses none: one per W24 record file added after `ad0e15f7`, each reported as a change
+outside that wave's scope. The W24 checker reports none. [Validation 002](w24-author-validation-002.json) lists the
+counts and the files.
+
+All 17 closure test modules (W8–W24, 233 tests) pass on `ad0e15f7` and on `60807e54`, the second time within the full
+suite of 360 tests.
 
 ## Deviations and English observations
 
@@ -437,6 +449,13 @@ All 17 closure test modules (W8–W24, 233 tests) pass on `ad0e15f7`.
 - `words/河.md` was recorded at `3196c3a2` at the base, not `6af98cb7`; its bytes equal the target's.
 - The title rule was declared before the scan, as the coordinator asked, but after the titles were written.
 - Mutation campaign 001 ran on the uncommitted tree; campaign 002 on `ad0e15f7` is the one recorded.
+- The acceptance ledger was written by a helper before `w24-closure-final.json` existed; the `--ledger` run then
+  verified it, and the commit adding validation 002 adds that file, after which every cited evidence path exists.
+- Recheck 003's optional polish of `words/原稿.md` l27 was not applied.
+- The independent reviewer rechecked the records commit `9afdbe9e` in recheck 003. It did not recheck the records-only
+  commits `98e4b5de` (the recheck record and the F4/O1 fixes) and `6049bbf3` (the superseding recheck message), the
+  acceptance commit `60807e54` or the commit adding validation 002 and this acceptance text; these are checked by
+  script and, before merge, by the self-review, not by the independent reviewer.
 - No English observation: no target inconsistency was found in this wave's scope.
 
 No ordinary Russian entry, release, media, device or checkpoint authority is claimed.
