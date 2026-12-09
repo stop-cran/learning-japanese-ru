@@ -230,14 +230,21 @@ def audit(base, source, current, cohort, edits, records=None, base_records=None,
         expect(counts(current[p]) == required, p, "cohort destination counts differ")
         expected = original
         for edit in (e for e in edits if e["path"] == p):
+            # Both operations act on one whole line, which must be unique and sit at the line the register records.
+            before, line = edit["before"].encode(), int(edit["line"])
+            expect(line >= 1 and original.split(b"\n")[line - 1:line] == [before], p,
+                   "registered edit not at its recorded line")
             if edit["operation"] == "delete-line":
-                # A deleted line goes with its newline; the anchor keeps the preceding newline to stay whole.
-                old, new = b"\n" + edit["before"].encode() + b"\n", b"\n"
+                replacement = []
             else:
                 expect(edit["operation"] == "replace-line", p, f"unknown edit operation {edit['operation']}")
-                old, new = edit["before"].encode(), edit["after"].encode()
-            expect(expected.count(old) == 1, p, "registered edit anchor not unique in base")
-            expected = expected.replace(old, new, 1)
+                replacement = [edit["after"].encode()]
+                expect(b"\n" not in replacement[0], p, "registered replacement spans lines")
+            lines = expected.split(b"\n")
+            expect(lines.count(before) == 1, p, "registered edit anchor not unique in base")
+            if before in lines:
+                i = lines.index(before)
+                expected = b"\n".join(lines[:i] + replacement + lines[i + 1:])
         for key, values in restores.items():
             line = rb"(?m)^" + key.encode() + rb": [^\r\n]+"
             expect(len(re.findall(line, expected)) == 1, p, f"restored {key} needs exactly one base line")

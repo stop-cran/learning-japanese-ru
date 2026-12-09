@@ -19,6 +19,7 @@ KEPT, END, OLD_STROKE = "kanji/旧.md", "kanji/末.md", "strokes/古.json"
 WORD, GUARD, DEFER, DEFER_KANJI = "words/例.md", "words/古い.md", "words/延.md", "kanji/延.md"
 COHORT = {NEW, WNEW}
 ROWS = (NEW, STROKE, WNEW, OLD, FOIL, HELD, WORD)
+NOT_AT_LINE = "registered edit not at its recorded line"
 UNLISTED = "unlisted byte change after removing wrappers"
 LABELS = "wrapper labels differ from the source's labels for cohort destinations"
 FRAGMENT = f"{WNEW}: example/reading fragments differ from source (text, separator or order)"
@@ -86,7 +87,7 @@ class W26ClosureTests(unittest.TestCase):
             HELD: raw("---\nquiz_exclusions: [新]\n---\n[新](新.md) сейчас.\n"),
             WORD: raw("---\ntitle: пример\n---\n[新](../kanji/新.md) и [新しい](新しい.md) старое.\n")}
         # The pre-ruled replacement on a restored card carries its own cohort wrapper, as on 催 l45.
-        self.edits = [{"path": OLD, "operation": "replace-line", "before": "Нет 新.", "after": "Есть [新](新.md)."}]
+        self.edits = [{"path": OLD, "line": "5", "operation": "replace-line", "before": "Нет 新.", "after": "Есть [新](新.md)."}]
         self.deferred = {DEFER}
         self.base_records = {p: {"path": p, "sourceSha256": h(lf(self.source[p]))} for p in (OLD, FOIL, HELD, WORD)}
         self.base_records.update({DEFER: {"path": DEFER, "sourceSha256": "older defer source"},
@@ -330,7 +331,7 @@ class W26ClosureTests(unittest.TestCase):
         self.setUp()
         for path in (WORD, HELD, KEPT, NEW, WNEW, DEFER):
             with self.subTest(edit=path):
-                self.edits[1:] = [{"path": path, "operation": "replace-line", "before": "x", "after": "x"}]
+                self.edits[1:] = [{"path": path, "line": "1", "operation": "replace-line", "before": "x", "after": "x"}]
                 self.assertIn(f"{path}: registered edit outside restored cards", self.errors())
 
     def test_restoration_applies_only_where_target_names_a_cohort_lesson_missing_at_base(self):
@@ -367,6 +368,7 @@ class W26ClosureTests(unittest.TestCase):
         self.setUp()
         self.base[OLD] = self.base[OLD].replace("quiz_exclusions: [末]\n".encode(), b"")
         self.current[OLD] = self.current[OLD].replace("quiz_exclusions: [新, 末]\n".encode(), b"")
+        self.edits[0]["line"] = "4"
         self.assertOnly(f"{OLD}: restored quiz_exclusions needs exactly one base line", self.errors())
         self.setUp()
         # A base value kept by the target stays in target order before the restored kanji; base-only guards follow.
@@ -430,8 +432,9 @@ class W26ClosureTests(unittest.TestCase):
         line = "- Вариант [旧](旧.md) тоже помогает."
         for side in (self.base, self.current):
             side[FOIL] += f"{line}\nКонец.\n".encode()
+        number = str(self.base[FOIL].split(b"\n").index(line.encode()) + 1)
         # As on 島 l42: a delete-line edit names the whole line without its newline and records no after text.
-        self.edits.append({"path": FOIL, "operation": "delete-line", "before": line, "after": None})
+        self.edits.append({"path": FOIL, "line": number, "operation": "delete-line", "before": line, "after": None})
         self.assertOnly(f"{FOIL}: {UNLISTED}", self.errors())
         current = self.changed(FOIL, f"{line}\n", "")
         self.assertEqual([], self.errors(current))
@@ -442,15 +445,40 @@ class W26ClosureTests(unittest.TestCase):
         # The anchor is a whole line: a fragment of it, or a line absent from the base, matches nothing.
         for before in ("Вариант [旧](旧.md) тоже помогает.", line + " Ещё.", "- Вариант [旧](旧.md)"):
             with self.subTest(before=before):
-                self.edits[-1] = {"path": FOIL, "operation": "delete-line", "before": before, "after": None}
-                self.assertEqual([f"{FOIL}: registered edit anchor not unique in base", f"{FOIL}: {UNLISTED}"],
-                                 self.errors(current))
+                self.edits[-1] = {"path": FOIL, "line": number, "operation": "delete-line", "before": before, "after": None}
+                self.assertEqual([f"{FOIL}: {NOT_AT_LINE}", f"{FOIL}: registered edit anchor not unique in base",
+                                  f"{FOIL}: {UNLISTED}"], self.errors(current))
         # A repeated base line is ambiguous even though both copies are whole lines.
-        self.edits[-1] = {"path": FOIL, "operation": "delete-line", "before": line, "after": None}
+        self.edits[-1] = {"path": FOIL, "line": number, "operation": "delete-line", "before": line, "after": None}
         for side in (self.base, self.current):
             side[FOIL] += f"{line}\n".encode()
         self.assertIn(f"{FOIL}: registered edit anchor not unique in base",
                       self.errors(self.changed(FOIL, f"{line}\nКонец.", "Конец.")))
+
+    def test_registered_edit_sits_whole_at_its_recorded_line(self):
+        # The register names the base line; the same text at another line number is not the reviewed edit.
+        for number in ("4", "6", "0", "-1"):
+            with self.subTest(line=number):
+                self.edits[0] = {**self.edits[0], "line": number}
+                self.assertOnly(f"{OLD}: {NOT_AT_LINE}", self.errors())
+        self.setUp()
+        # Recorded lines are base lines: an earlier deletion on the same card does not renumber a later edit.
+        self.base[OLD] = self.base[OLD].replace("---\n新 и".encode(), "---\nЛишнее.\n新 и".encode())
+        self.edits = [{"path": OLD, "line": "4", "operation": "delete-line", "before": "Лишнее.", "after": None},
+                      {**self.edits[0], "line": "6"}]
+        self.assertEqual([], self.errors())
+        self.edits.reverse()
+        self.assertEqual([], self.errors())
+        self.setUp()
+        # A replace-line anchor is a whole line: a fragment fails even where it would substitute cleanly.
+        self.edits[0] = {"path": OLD, "line": "5", "operation": "replace-line", "before": "Нет", "after": "Есть [新](新.md)."}
+        self.assertEqual([f"{OLD}: {NOT_AT_LINE}", f"{OLD}: registered edit anchor not unique in base",
+                          f"{OLD}: {UNLISTED}"], self.errors(self.changed(OLD, "Есть [新](新.md).", "Есть [新](新.md). 新.")))
+        # A replacement stays one line: after text that adds a line is refused even when the card matches it.
+        self.edits[0] = {"path": OLD, "line": "5", "operation": "replace-line", "before": "Нет 新.",
+                         "after": "Есть [新](新.md).\nЕщё."}
+        self.assertOnly(f"{OLD}: registered replacement spans lines",
+                        self.errors(self.changed(OLD, "Есть [新](新.md).", "Есть [新](新.md).\nЕщё.")))
 
     def test_registered_edit_operation_must_be_known(self):
         for operation in ("insert-line", "replace", ""):
