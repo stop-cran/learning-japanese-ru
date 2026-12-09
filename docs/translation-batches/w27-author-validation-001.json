@@ -1,0 +1,588 @@
+{
+ "kind": "author-mechanical-validation-not-semantic-acceptance",
+ "date": "2026-12-09",
+ "ticket": "https://github.com/stop-cran/learning-japanese-ru/issues/195",
+ "base": "de74ae97c04c8da5024225f7ba634a7b479ba984",
+ "source": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "learnerRevision": "17dc8e68757e96d232110de1ef8730c15cd4246d",
+ "checkerAndTestsRevision": "6f2ec0c3f6cc617eef5ae0b045a6e6a27af003fa",
+ "measuredRevision": "6f2ec0c3f6cc617eef5ae0b045a6e6a27af003fa",
+ "measuredRevisionNote": "Every result below was measured on a clean working tree at the measured revision, which differs from the learner revision only by the W27 checker, its tests and the mutation record (none in the runtime manifest). The commit that adds this record adds only it and w27-closure-candidate-001.json under docs/translation-batches, which is outside the runtime manifest.",
+ "environment": "Windows, Python 3.13.14",
+ "results": {
+  "contentValidation": {
+   "command": "python -X utf8 -B tools/validate.py",
+   "exit": 0,
+   "output": "0 error(s)",
+   "seconds": 118.291
+  },
+  "grammarValidation": {
+   "command": "python -X utf8 -B tools/validate_grammar.py",
+   "exit": 0,
+   "output": ""
+  },
+  "grammarVocabularyValidation": {
+   "command": "python -X utf8 -B tools/validate_grammar_vocabulary.py",
+   "exit": 0,
+   "output": ""
+  },
+  "unitTests": {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p test_*.py",
+   "exit": 0,
+   "tests": 435,
+   "seconds": 89.796,
+   "baseTests": 408,
+   "note": "408 is the count W26 recorded on the tree of de74ae97 (main CI on that merge reported the same); 435 = 408 + the 27 W27 tests."
+  },
+  "historicalFixtureTestsOnThisBranch": {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p test_w*_closure.py",
+   "w8": 4,
+   "w9": 7,
+   "w10": 9,
+   "w11": 6,
+   "w12": 8,
+   "w13": 9,
+   "w14": 12,
+   "w15": 16,
+   "w16": 19,
+   "w17": 17,
+   "w18": 22,
+   "w19": 14,
+   "w20": 17,
+   "w21": 12,
+   "w22": 18,
+   "w23": 18,
+   "w24": 25,
+   "w25": 21,
+   "w26": 27,
+   "w27": 27,
+   "tests": 308,
+   "seconds": 41.763,
+   "exit": 0,
+   "note": "Per-file counts are test methods counted from the source; the run reports 308 = the 281 W8-W26 fixture tests plus the 27 W27 tests. `git diff --stat de74ae97 HEAD` changes no W8-W26 checker or test file."
+  },
+  "w27FixtureTests": {
+   "command": "python -X utf8 -B -m unittest tools.test_w27_closure",
+   "exit": 0,
+   "tests": 27,
+   "checkerSha256": "7be0786a7398d6dcab19555448ebcf36d1396fb524c7fee37f314a3fd244de71",
+   "testsSha256": "5bfa58e4b064934449c195e34fd196d52bff779b0743b396814cffd903034dd0"
+  },
+  "w27RealClosure": {
+   "command": "python -X utf8 -B docs/translation-batches/w27-closure-check.py --revision HEAD --output <file>",
+   "exit": 0,
+   "errors": 0,
+   "decisions": {
+    "restore-link": 2,
+    "author": 2
+   },
+   "records": 4,
+   "output": "w27-closure-candidate-001.json",
+   "outputSha256": "aa12218433a2abdb8374de6b4cf895814b1b6c5cf20d83ba426ea3f9ce0c6717",
+   "rerunOutputByteIdentical": true,
+   "ledgerMode": "Not yet: with --ledger the checker exits 1 as expected before acceptance, with exactly 16 errors and verifiedLedger false: \"ledger record missing\" for articles/comparison-and-role-relations.md and grammar/comparison-role-relations.json, and for each of articles/about-targets-and-perspectives.md and articles/japanese-nouns-and-basic-particles.md the existing record's Russian raw, Git raw and LF hashes, the missing W27 evidence, the missing W27 adaptation, the W27 evidence not being the one added review evidence, and omittedOptionalLinks still listing comparison-and-role-relations.md."
+  },
+  "generatedManifest": {
+   "command": "python -X utf8 -B tools/build_manifest.py",
+   "runs": 2,
+   "exitCodes": [
+    0,
+    0
+   ],
+   "unchangedFromCommittedBytes": true,
+   "output": "manifest.json: 7064 files incl. 3 images, 2 scene catalogs, 0 listening passages, 0 curriculum catalogs, 0 listening tasks, version 29187707768d8183",
+   "filesBefore": 7057,
+   "filesAfter": 7059,
+   "added": 2,
+   "modified": 2,
+   "deleted": 0,
+   "addedPaths": [
+    "articles/comparison-and-role-relations.md",
+    "grammar/comparison-role-relations.json"
+   ],
+   "modifiedPaths": [
+    "articles/about-targets-and-perspectives.md",
+    "articles/japanese-nouns-and-basic-particles.md"
+   ],
+   "bytes": 634125,
+   "sha256": "8a39a7bf3ebcde3c1b3d3df2da16e8d576fb68829d7e3874a5353830d1a70820",
+   "contentVersion": [
+    "c06c51bf33187796",
+    "29187707768d8183"
+   ],
+   "note": "filesBefore and filesAfter count the manifest's files map; the build_manifest line counts 7,064 files including images and scene catalogs. The base manifest is 633,898 bytes."
+  },
+  "archiveBudgetAfterGeneration": {
+   "command": "python -X utf8 -B tools/check_content_budget.py",
+   "exit": 0,
+   "files": 7073,
+   "entries": 7082,
+   "retainedBytes": 22020740,
+   "inflatedBytes": 22038904,
+   "localZipBytes": 10558639,
+   "listeningTaskMediaBytes": 0,
+   "baseFiles": 7071,
+   "baseEntries": 7080,
+   "baseRetainedBytes": 21822384
+  },
+  "vocabularyCoverage": {
+   "command": "python -X utf8 -B tools/grammar_vocabulary.py check --require-complete",
+   "exit": 1,
+   "noCoverageRecord": 38,
+   "summary": "Vocabulary coverage: 227/227 reviewed prompts; stage=pilot",
+   "note": "Expected before review: the 38 new exercises have no inventory record yet, and each of the 38 'no coverage record' lines names an exercise of comparison-role-relations.json. A dry run in a temporary copy of the measured revision, with author-built segments that tile each prompt exactly (the 335 spans from the RU set, and the 383 exclusions reused from the English inventory at the source revision: grammar-target 38, function 206, punctuation 139; reviewer and notes set to placeholders), applied 38 records (265/265, check exit 0) and left grammar/comparison-role-relations.json and every other grammar set byte-identical, so the independent reviewer's proposal can be applied without reformatting a set. The English inventory has 38 records for the set, all reviewed. The temporary copy also needed empty placeholder files at the 4992 words/ paths, because other sets' word references are resolved against words/. The dry-run inventory is not an inventory record and was discarded. The target set has 0 word spans, and the RU set adds none."
+  },
+  "progressReport": {
+   "command": "python -X utf8 -B tools/translation_progress.py report --before docs/translation-batches/w1-en-6af98cb-inventory.json --after docs/translation-batches/w1-en-d63eadf-inventory.json --ledger docs/translation-tracking.json --russian-root . --output <file>",
+   "exit": 0,
+   "runs": 2,
+   "byteIdentical": true,
+   "russianContentVersion": "29187707768d8183",
+   "statuses": {
+    "draft-reviewed-runtime-blocked": 2,
+    "pending": 3985,
+    "reviewed-current": 6192,
+    "ru-changed": 2,
+    "source-changed": 868,
+    "unreviewed-ru": 2
+   },
+   "runtimeEntries": 11051,
+   "note": "Pre-acceptance: articles/comparison-and-role-relations.md and grammar/comparison-role-relations.json are unreviewed-ru (pending falls from 3,987 to 3,985), and articles/about-targets-and-perspectives.md and articles/japanese-nouns-and-basic-particles.md are ru-changed (reviewed-current falls from 6,194 to 6,192) until their ledger records are accepted. docs/translation-progress.json is not changed at this revision."
+  },
+  "historicalReplay": {
+   "rerun": true,
+   "acceptedTrees": {
+    "w8": {
+     "revision": "c9042d017c509e9e34b09b75ab365998936f913a",
+     "exit": 0,
+     "errors": 0,
+     "seconds": 9.4
+    },
+    "w9": {
+     "revision": "0d2a21d268687a5ecb7dc62acc0657e8adb1a287",
+     "exit": 0,
+     "errors": 0,
+     "seconds": 4.9
+    },
+    "w10": {
+     "revision": "d9381479af052f59cfc39da44b4c87484baa3412",
+     "exit": 0,
+     "errors": 0,
+     "seconds": 120.1
+    },
+    "w11": {
+     "revision": "8364ea0a24af1194fdae97db2fff7f0d808480eb",
+     "exit": 0,
+     "errors": 0,
+     "seconds": 2.7
+    },
+    "w12": {
+     "revision": "1ea9a086ddee149ac23b7a4b034e702bd39d637f",
+     "exit": 0,
+     "errors": 0,
+     "seconds": 4.0,
+     "verifiedLedger": true
+    },
+    "w13": {
+     "revision": "84f30c232864b979f6dd3ed8c51e6ff829963c9b",
+     "exit": 0,
+     "errors": 0,
+     "seconds": 10.1,
+     "verifiedLedger": true
+    },
+    "w14": {
+     "revision": "88b00032bb52a06d598b63d04fef60570de1d2b6",
+     "exit": 0,
+     "errors": 0,
+     "seconds": 10.5,
+     "verifiedLedger": true
+    },
+    "w15": {
+     "revision": "56344ff8bd78a56812118c99906233dbaec83056",
+     "exit": 0,
+     "errors": 0,
+     "seconds": 10.9,
+     "verifiedLedger": true
+    },
+    "w16": {
+     "revision": "4e3af28c5b26a4c335597fda45fb1bd300f8d798",
+     "exit": 0,
+     "errors": 0,
+     "seconds": 10.8,
+     "verifiedLedger": true
+    },
+    "w17": {
+     "revision": "8ce19763d6d6019fa3e8465cdbaa92b496684346",
+     "exit": 0,
+     "errors": 0,
+     "seconds": 11.9,
+     "verifiedLedger": true
+    },
+    "w18": {
+     "revision": "0816548a1fdd8c7cda256a8afe8b308f16cd02ce",
+     "exit": 0,
+     "errors": 0,
+     "seconds": 11.1,
+     "verifiedLedger": true
+    },
+    "w19": {
+     "revision": "1bf9f9fe66a887528f7d8c135581624527e5f535",
+     "exit": 0,
+     "errors": 0,
+     "seconds": 1.7,
+     "verifiedLedger": true
+    },
+    "w20": {
+     "revision": "17c884907303383ae9514a2446ff9e82f369ceb1",
+     "exit": 0,
+     "errors": 0,
+     "seconds": 11.0,
+     "verifiedLedger": true
+    },
+    "w21": {
+     "revision": "d0286c14b5afbff5b25ccc30ca93db899992a4b3",
+     "exit": 0,
+     "errors": 0,
+     "seconds": 1.5,
+     "verifiedLedger": true
+    },
+    "w22": {
+     "revision": "df10e4b548d9b09a55f15833868fdc3219a86598",
+     "exit": 0,
+     "errors": 0,
+     "seconds": 12.0,
+     "verifiedLedger": true
+    },
+    "w23": {
+     "revision": "ff7e82b5af34e57c093a2a465c0b4515bd1b7735",
+     "exit": 0,
+     "errors": 0,
+     "seconds": 1.7,
+     "verifiedLedger": true
+    },
+    "w24": {
+     "revision": "60807e548c3cefd895e8330d19d4e2bbaa7b98ac",
+     "exit": 0,
+     "errors": 0,
+     "seconds": 12.8,
+     "verifiedLedger": true
+    },
+    "w25": {
+     "revision": "fb4d57217edb1d4230da142f326e36dc75efa01f",
+     "exit": 0,
+     "errors": 0,
+     "seconds": 2.1,
+     "verifiedLedger": true
+    },
+    "w26": {
+     "revision": "de74ae97c04c8da5024225f7ba634a7b479ba984",
+     "exit": 0,
+     "errors": 0,
+     "seconds": 14.1,
+     "verifiedLedger": true
+    }
+   },
+   "method": "Each accepted tree was materialized at [local temporary path] through a separate temporary Git index using read-tree and checkout-index (core.autocrlf=false, core.longpaths=true), then its own checker ran there with GIT_DIR set to this worktree's Git directory. git archive was not usable because export-ignore omits docs and tools. No worktree was added. --ledger was used for W12-W26; W8-W10 read the tree and W11+ received --revision. W26's head 95d0738a has the same tree as its merge de74ae97, so the merge was replayed once.",
+   "liveErrorsOnMeasuredRevision": {
+    "w8": 8,
+    "w9": 19,
+    "w10": 1358,
+    "w11": 1,
+    "w12": 1202,
+    "w13": 1180,
+    "w14": 1050,
+    "w15": 983,
+    "w16": 816,
+    "w17": 733,
+    "w18": 446,
+    "w19": 549,
+    "w20": 375,
+    "w21": 451,
+    "w22": 311,
+    "w23": 358,
+    "w24": 194,
+    "w25": 215,
+    "w26": 4,
+    "w27": 0
+   },
+   "liveErrorsOnBase": {
+    "w8": 8,
+    "w9": 19,
+    "w10": 1358,
+    "w11": 1,
+    "w12": 1202,
+    "w13": 1178,
+    "w14": 1048,
+    "w15": 981,
+    "w16": 814,
+    "w17": 731,
+    "w18": 444,
+    "w19": 543,
+    "w20": 373,
+    "w21": 445,
+    "w22": 308,
+    "w23": 351,
+    "w24": 190,
+    "w25": 207,
+    "w26": 0
+   },
+   "liveDeltaAgainstBase": {
+    "base": "de74ae97c04c8da5024225f7ba634a7b479ba984",
+    "head": "6f2ec0c3f6cc617eef5ae0b045a6e6a27af003fa",
+    "changedPaths": 9,
+    "changedByStatus": {
+     "M": 3,
+     "A": 6
+    },
+    "checkers": {
+     "w13": {
+      "added": 2,
+      "removed": 0,
+      "messages": [
+       "unexpected runtime change"
+      ],
+      "paths": [
+       "articles/comparison-and-role-relations.md",
+       "grammar/comparison-role-relations.json"
+      ],
+      "addedNamingAddedPath": 2,
+      "addedNamingModifiedPathOnly": 0,
+      "unattributedAddedCount": 0,
+      "unattributedRemovedCount": 0
+     },
+     "w14": {
+      "added": 2,
+      "removed": 0,
+      "messages": [
+       "unexpected runtime change"
+      ],
+      "paths": [
+       "articles/comparison-and-role-relations.md",
+       "grammar/comparison-role-relations.json"
+      ],
+      "addedNamingAddedPath": 2,
+      "addedNamingModifiedPathOnly": 0,
+      "unattributedAddedCount": 0,
+      "unattributedRemovedCount": 0
+     },
+     "w15": {
+      "added": 2,
+      "removed": 0,
+      "messages": [
+       "unexpected runtime change"
+      ],
+      "paths": [
+       "articles/comparison-and-role-relations.md",
+       "grammar/comparison-role-relations.json"
+      ],
+      "addedNamingAddedPath": 2,
+      "addedNamingModifiedPathOnly": 0,
+      "unattributedAddedCount": 0,
+      "unattributedRemovedCount": 0
+     },
+     "w16": {
+      "added": 2,
+      "removed": 0,
+      "messages": [
+       "unexpected runtime change"
+      ],
+      "paths": [
+       "articles/comparison-and-role-relations.md",
+       "grammar/comparison-role-relations.json"
+      ],
+      "addedNamingAddedPath": 2,
+      "addedNamingModifiedPathOnly": 0,
+      "unattributedAddedCount": 0,
+      "unattributedRemovedCount": 0
+     },
+     "w17": {
+      "added": 2,
+      "removed": 0,
+      "messages": [
+       "unexpected runtime change"
+      ],
+      "paths": [
+       "articles/comparison-and-role-relations.md",
+       "grammar/comparison-role-relations.json"
+      ],
+      "addedNamingAddedPath": 2,
+      "addedNamingModifiedPathOnly": 0,
+      "unattributedAddedCount": 0,
+      "unattributedRemovedCount": 0
+     },
+     "w18": {
+      "added": 2,
+      "removed": 0,
+      "messages": [
+       "unexpected runtime change"
+      ],
+      "paths": [
+       "articles/comparison-and-role-relations.md",
+       "grammar/comparison-role-relations.json"
+      ],
+      "addedNamingAddedPath": 2,
+      "addedNamingModifiedPathOnly": 0,
+      "unattributedAddedCount": 0,
+      "unattributedRemovedCount": 0
+     },
+     "w19": {
+      "added": 6,
+      "removed": 0,
+      "messages": [
+       "change outside the W19 scope"
+      ],
+      "paths": [
+       "articles/comparison-and-role-relations.md",
+       "docs/translation-batches/w27-closure-check.py",
+       "docs/translation-batches/w27-grammar-scope.json",
+       "docs/translation-batches/w27-mutation-sites-001.json",
+       "grammar/comparison-role-relations.json",
+       "tools/test_w27_closure.py"
+      ],
+      "addedNamingAddedPath": 6,
+      "addedNamingModifiedPathOnly": 0,
+      "unattributedAddedCount": 0,
+      "unattributedRemovedCount": 0
+     },
+     "w20": {
+      "added": 2,
+      "removed": 0,
+      "messages": [
+       "unexpected runtime change"
+      ],
+      "paths": [
+       "articles/comparison-and-role-relations.md",
+       "grammar/comparison-role-relations.json"
+      ],
+      "addedNamingAddedPath": 2,
+      "addedNamingModifiedPathOnly": 0,
+      "unattributedAddedCount": 0,
+      "unattributedRemovedCount": 0
+     },
+     "w21": {
+      "added": 6,
+      "removed": 0,
+      "messages": [
+       "change outside the W21 scope"
+      ],
+      "paths": [
+       "articles/comparison-and-role-relations.md",
+       "docs/translation-batches/w27-closure-check.py",
+       "docs/translation-batches/w27-grammar-scope.json",
+       "docs/translation-batches/w27-mutation-sites-001.json",
+       "grammar/comparison-role-relations.json",
+       "tools/test_w27_closure.py"
+      ],
+      "addedNamingAddedPath": 6,
+      "addedNamingModifiedPathOnly": 0,
+      "unattributedAddedCount": 0,
+      "unattributedRemovedCount": 0
+     },
+     "w22": {
+      "added": 3,
+      "removed": 0,
+      "messages": [
+       "unexpected runtime change"
+      ],
+      "paths": [
+       "articles/comparison-and-role-relations.md",
+       "articles/japanese-nouns-and-basic-particles.md",
+       "grammar/comparison-role-relations.json"
+      ],
+      "addedNamingAddedPath": 2,
+      "addedNamingModifiedPathOnly": 1,
+      "unattributedAddedCount": 0,
+      "unattributedRemovedCount": 0
+     },
+     "w23": {
+      "added": 7,
+      "removed": 0,
+      "messages": [
+       "change outside the W23 scope"
+      ],
+      "paths": [
+       "articles/comparison-and-role-relations.md",
+       "articles/japanese-nouns-and-basic-particles.md",
+       "docs/translation-batches/w27-closure-check.py",
+       "docs/translation-batches/w27-grammar-scope.json",
+       "docs/translation-batches/w27-mutation-sites-001.json",
+       "grammar/comparison-role-relations.json",
+       "tools/test_w27_closure.py"
+      ],
+      "addedNamingAddedPath": 6,
+      "addedNamingModifiedPathOnly": 1,
+      "unattributedAddedCount": 0,
+      "unattributedRemovedCount": 0
+     },
+     "w24": {
+      "added": 4,
+      "removed": 0,
+      "messages": [
+       "unexpected runtime change"
+      ],
+      "paths": [
+       "articles/about-targets-and-perspectives.md",
+       "articles/comparison-and-role-relations.md",
+       "articles/japanese-nouns-and-basic-particles.md",
+       "grammar/comparison-role-relations.json"
+      ],
+      "addedNamingAddedPath": 2,
+      "addedNamingModifiedPathOnly": 2,
+      "unattributedAddedCount": 0,
+      "unattributedRemovedCount": 0
+     },
+     "w25": {
+      "added": 8,
+      "removed": 0,
+      "messages": [
+       "change outside the W25 scope"
+      ],
+      "paths": [
+       "articles/about-targets-and-perspectives.md",
+       "articles/comparison-and-role-relations.md",
+       "articles/japanese-nouns-and-basic-particles.md",
+       "docs/translation-batches/w27-closure-check.py",
+       "docs/translation-batches/w27-grammar-scope.json",
+       "docs/translation-batches/w27-mutation-sites-001.json",
+       "grammar/comparison-role-relations.json",
+       "tools/test_w27_closure.py"
+      ],
+      "addedNamingAddedPath": 6,
+      "addedNamingModifiedPathOnly": 2,
+      "unattributedAddedCount": 0,
+      "unattributedRemovedCount": 0
+     },
+     "w26": {
+      "added": 4,
+      "removed": 0,
+      "messages": [
+       "unexpected runtime change"
+      ],
+      "paths": [
+       "articles/about-targets-and-perspectives.md",
+       "articles/comparison-and-role-relations.md",
+       "articles/japanese-nouns-and-basic-particles.md",
+       "grammar/comparison-role-relations.json"
+      ],
+      "addedNamingAddedPath": 2,
+      "addedNamingModifiedPathOnly": 2,
+      "unattributedAddedCount": 0,
+      "unattributedRemovedCount": 0
+     }
+    }
+   },
+   "note": "Live results ran every checker on the materialized measured revision and on the base without the ledger and are informational: those checkers are receipts bound to their own trees. Against the same checker run on the base, every added live error names a path W27 changed, no live error was removed, and no added or removed error is unattributed. W8-W12 are unchanged. W13-W18 and W20 report the two new runtime files as unexpected runtime changes; W22 also reports articles/japanese-nouns-and-basic-particles.md, and W24 and W26 report both restored inbound articles. W19, W21, W23 and W25 report the six W27 paths (the two new runtime files, the scope record, checker, tests and mutation record) as changes outside their scope; W23 also reports articles/japanese-nouns-and-basic-particles.md, and W25 both restored inbound articles. The ticket expected the restored links to change the W21 and W23 live results: they do change, but only by these path-scope errors; neither checker reports an error about the restored link text or the removed omittedOptionalLinks entries in this mode. The W27 checker reports 0 live errors on the measured revision and has no checker on the base. The commit that adds this record and the candidate will add two more paths to the W19, W21, W23 and W25 live counts."
+  },
+  "workingTreeAfter": "clean (git status --porcelain empty)"
+ },
+ "negativeControls": {
+  "record": "w27-mutation-sites-001.json",
+  "mutants": 180,
+  "survived": 1,
+  "equivalent": 1,
+  "supplementaryMutants": 0,
+  "supplementarySurvived": 0,
+  "note": "See the committed mutation record for the site list, the killing tests per mutant and the proof that the one survivor (M152, LF normalization of the article source) is equivalent on the real tree."
+ },
+ "limits": "These local checks describe the author's initial candidate. They do not establish semantic correctness or Russian naturalness, accept reviewed source, change the ledger or the vocabulary inventory, report GitHub CI or public archive bytes, or show device behavior. Paths outside the repository are written as [local temporary path]."
+}
