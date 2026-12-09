@@ -11,6 +11,11 @@ for each the added links, deferred destinations, exclusions, replaced distractor
 exclusions and restored fields. All 60 cohort lessons were retained; no member was dropped. The English material was
 read from Git objects, not from a working English directory.
 
+After the independent review, the revised learner revision `af8b53d7e8f6a987fe9ce57e58093203bf644378` changes seven
+of these lessons (kanji 稿 垣 塊 墨 荘 卑 and the word 原稿); [candidate output 002](w24-closure-candidate-002.json) is
+the checker's output on it. The [review resolution](w24-review-resolution-001.md) lists the changes; this record's
+counts and decisions are unchanged by them.
+
 The cohort, in the ticket's rank order, is 22 blocker kanji (威 旬 皇 兼 冠 噴 鼓 創 娯 径 籍 辛 鑑 但 侵 卑 唇 垣 塊
 墨 稿 荘; 籍 and 辛 are N2, the rest N1), 8 N2 fill kanji (胃 棒 欧 河 沸 液 涼 湖) and 30 words: the 25 N2 words the
 blockers unblock, the three reading companions 皇子, 兼任 and 王冠 (no target `jlpt`), and the two extra N2 words 口紅
@@ -242,8 +247,12 @@ As in W22, the four word guards are recorded here and in the checker's `RU_ONLY_
 ## Explanations adapted for Russian
 
 Every adapted explanation was checked for voice, transitivity, subject and object, and the direction of each
-comparison. Comparisons that rested only on a shared English gloss were not carried over unless the Japanese meanings
-support them. Line numbers are on `ad0e15f7`.
+comparison. Comparisons that rested only on a shared English gloss were meant not to be carried over unless the Japanese
+meanings support them. The reviewer's superseding report ([review record 002](w24-independent-review-002.md), F2) found
+one that was: 稿 l48 tied 写 to 稿 and 原稿 through a Russian
+«копия» that stood only for the English gloss "copy". The revised learner revision bounds it (the 稿 row below; see
+[review resolution 001](w24-review-resolution-001.md)). Line numbers are on `ad0e15f7` and stay the same in the revised
+bytes.
 
 | Card | Line | Target wording | Russian adaptation |
 |---|---|---|---|
@@ -256,7 +265,8 @@ support them. Line numbers are on `ad0e15f7`.
 | words/インキ | l32 | Printing terminology | **New Russian claim**: printing インキ is usually called «краска» in Russian. |
 | words/別荘 | l30 | English "villa" / "cottage" | Russian «дача» fits only sometimes: it carries plot and seasonal-work associations that 別荘 does not. |
 | words/創作 | l12, l16, l19, l29, l33 | English "work" is ambiguous | Russian «произведение» names the creative result, not any manufactured item; 制作, 作品, 作る and 発明 contrasted. |
-| words/原稿 | l16, l23, l27, l31 | English "copy" and "contribution" | Russian «копия» is a duplicate, not a manuscript; «вклад» as a donation is not 原稿. |
+| words/原稿 | l16, l23, l27, l31 | English "copy" and "contribution" | Russian «копия» is a duplicate, not a manuscript: l27 bounds コピー to its «копия; копировать» sense. After the review (F1), l31 calls the contributed text one sent or commissioned for publication, without the «вклад» contrast. |
+| kanji/稿 | l34, l48 | JMdict's kana label for 藁; 写 and 献 among the kanji sharing "copy" and "contribution" | After the review (F3, F2): l34 keeps the label «обычно пишется только каной» apart from the dictionary's kanji spelling 藁. l48 says 写 and 献 meet 原稿 only through the English glosses "copy" and "contribution", which mean typeset text and material for publication there, and keeps both exclusions as conservative only. |
 | words/噴水 | l16, l23, l27, l31 | English "fountain" covers drinking fountains | 泉 is a spring; 水飲み場 for a drinking fountain; the word does not imply drinkable water. |
 | words/兼ねる | l16, l22 | Suffix -かねる | Attaches to the stem before ます (同意しかねる, 答えかねる), not to the dictionary or て form. |
 | words/天皇 | l29 | 皇帝 as the general title | Kept; 国王 and 王 are king or monarch and do not replace the national title. |
