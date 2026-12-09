@@ -13,7 +13,8 @@ the [reconciliation](w24-mixed-reconciliation.md) changes, both review records w
 candidate outputs 001 and [002](w24-closure-candidate-002.json), the unchanged historical records and the manifest.
 The rest of the prior 60-card and 31-card-closure review carries forward; it was not read again. Correctness,
 coverage and Russian comprehensibility are CLEAN; records needed one fix (F4). F2, F3 and the records finding of
-review 002 are resolved; F1, O2 and O3 were applied, and O1, O4 and O5 keep their dispositions.
+review 002 are resolved; F1, O2 and O3 were applied, and O1, O4 and O5 keep their dispositions. A [superseding message](#superseding-message)
+from the same reviewer keeps these verdicts and adds its reproduction evidence.
 
 ## Author disposition
 
@@ -97,4 +98,125 @@ Optional: For precision, the O1 evidence in resolution line 33 should retain the
 Limits: The prior review's source, device, reader, native-speaker and learning-effectiveness limits remain. The four RU-only conservative guards' necessity remains UNVERIFIED; neither this recheck nor the unchanged quiz projection upgrades it. I did not rerun the full 360-test suite, mutation campaign, historical replay or archive budget. Markdown-table behavior was reproduced locally, not in the GitHub UI. Ledger acceptance and closure-final records have not yet been supplied or checked. No tracked edits, commits, pushes, branch switches, GitHub posts or new reviewers; the reviewer worktree remains clean at the program base.
 
 Model: Auto mode, with dynamic selection; no underlying-model attribution made.
+````
+
+## Superseding message
+
+The same reviewer later sent a second message that supersedes the first one (received at about 02:05Z, after the
+commit that added this record). It keeps every verdict and disposition above, calls the table defect R1 instead of F4,
+and adds the reviewer's own reproduction on trees built from the Git objects: the W24 tests (25, OK), the validator
+(0 errors), the checker without `--ledger` on `af8b53d7` and `9afdbe9e` (no errors; output on `af8b53d7` identical to
+candidate 002), the manifest (byte-identical, content version b43f61455d96f216) and the archive budget (6,979 entries,
+21,354,592 retained bytes). It also checks the seven candidate 002 hash changes one by one.
+
+**R1 (= F4):** already fixed in the resolution, as recorded above.
+
+**Optional O1 evidence:** already applied, as recorded above.
+
+**New optional polish, not applied:** at [原稿](../../words/原稿.md) line 27, the reviewer suggests «в значении
+«копия» — это дубликат…» instead of «в значении «копия; копировать» — это дубликат…», because the definition fits the
+noun sense rather than the verb sense. The reviewer marks it optional, and the current line names both dictionary
+senses of コピー and is understandable as it stands. Applying it would change learner bytes after this recheck and
+reopen candidate 002, the ledger records and the reviewed-source record for a wording preference, so it stays a noted
+option.
+
+The text below is as received in this session, in a fenced text block whose fence lines are not part of the text. It
+contains no local filesystem path other than the reviewer's `[local temporary path]` placeholder. The text is
+8,421 UTF-8 bytes with LF line ends, including one final LF, SHA-256 `c3ab7476ad63d09ae43e91e96c8941a15b021f16b2a6605383be875ac01ae1a8`. This hash covers the text as
+transcribed here, not the transport wrapper or network bytes.
+
+````text
+W24 recheck at 9afdbe9e. This message supersedes my earlier recheck message (7,521 B, sent 01:55:45). Its conclusions stand; this version adds the reproduction evidence below.
+
+Snapshot: RU 9afdbe9e946eb00e2e68ecd3c4b524d96f435dca. Learner fixes are in af8b53d7e8f6a987fe9ce57e58093203bf644378; 9afdbe9e changes records only. Previously reviewed: b0c2c902. Base: 3a3d151e. EN target: d63eadfa. No uncommitted inputs.
+
+Scope:
+- Learner changes:
+  - `git diff b0c2c902 af8b53d7` and `--word-diff`: 7 files, +14/-14 (kanji/卑 垣 塊 墨 稿 荘, words/原稿).
+  - I read 稿 and 原稿 in full, and every changed line with its context.
+  - A programmatic check found front matter byte-equal and link-target multisets equal on all 7 files. Every file is LF with a terminal LF.
+- Records: the 9afdbe9e diff of the reconciliation (l14-17, the "Explanations adapted for Russian" section with its 稿/原稿 rows), review-resolution-001 in full, review-001 and -002, and the manifest.
+- Candidate 001 vs 002: a recursive JSON diff.
+- Embedded report texts: compared with the send_session_message payloads in this session's execution log, not with saved drafts.
+- Reproduced in temporary trees made from the Git objects (file counts equal the tracked counts) — the results follow.
+- Unchanged parts of the b0c2c902 review carry forward; I did not reread the whole cohort.
+
+Reproduction:
+- `python -X utf8 -B -m unittest tools.test_w24_closure` on 9afdbe9e: Ran 25 tests, OK, exit 0.
+- `python -X utf8 -B tools\validate.py`: `0 error(s)`, exit 0.
+- `python -X utf8 -B docs\translation-batches\w24-closure-check.py --revision <sha> --output [local temporary path]`:
+  - on af8b53d7 and on 9afdbe9e: exit 0, errors [], decisions defer 6 / author 60 / wrap 28 / restore 3 / copy-strokes 30, verifiedLedger false;
+  - the af8b53d7 output is identical to committed candidate 002.
+- `python -X utf8 -B tools\build_manifest.py`: version b43f61455d96f216. The regenerated manifest is byte-identical to the committed one (SHA-256 723f9549…c071d446).
+- `python -X utf8 -B tools\check_content_budget.py`: exit 0; 6,979 entries, 21,354,592 retained bytes.
+- The checker and tools/test_w24_closure.py have the same blobs as at b0c2c902.
+
+Verdicts: correctness CLEAN (within the revised scope; F2/F3 resolved); coverage CLEAN; Russian comprehensibility CLEAN; records NEEDS FIX (low, layout only: R1).
+
+Dispositions, with my check of each item:
+1. F2 is resolved. kanji/稿.md:48 no longer gives 稿/原稿 the sense «копия».
+   - The overlap list names 案 文 書 筆 著 記: «черновик», «текст», «текст для набора», «материал для публикации», «версия».
+   - 写/献 are now tied only to the English "copy"/"contribution" in the JMdict gloss (typeset text; material submitted for publication), «а не копию или вклад». They are kept only as a precaution.
+   - quiz_exclusions is unchanged: [案 写 文 書 筆 著 記 献].
+   - Necessity of the two cautionary members remains UNVERIFIED (not upgraded).
+2. F3 is resolved. 稿:34 now keeps the kana-only label separate from the kanji spelling 藁 (JMdict 1562710, previously read). The source-only わら disposition and «здесь не подтверждено» remain; there is no claim that the word cannot exist.
+3. Quote-only edits are confirmed: 稿:23, 垣:23, 塊:23, 墨:23, 卑:23/48 and 荘:49/50/52/54.
+   - Only ASCII double quotes were added around the English glosses. Removing them reproduces the b0c2c902 lines exactly, and the Russian renderings are unchanged. No semantic change.
+   - "Marked as the dictionary's gloss" in the request means quotation marks only; that is accurate.
+4. words/原稿.md:
+   - l31 (F1) now reads «присланный или заказанный для публикации текст». No regression.
+   - l27 (O2) limits コピー to «в значении «копия; копировать»». See the optional polish.
+5. Reconciliation:
+   - l14-17 accurately describes af8b53d7, candidate 002 and the resolution, with counts unchanged.
+   - The adapted section now says such comparisons were meant not to be carried over, and names review 002 F2 as the one exception.
+   - "Line numbers stay the same" holds: the edits are line-for-line.
+   - No stale hash of the 7 cards appears in the reconciliation or the resolution.
+6. review-resolution-001 dispositions:
+   - F1-F3, O2, O3, O4 (王冠:15 already explains the bottle cap) and O5 (謙虚な stays unlinked, as in the target) are accurate.
+   - O1 "no change needed" is the right disposition; see the optional item on its evidence wording.
+7. Candidate 002 vs 001: exactly 8 JSON pointers differ.
+   - /revision: ad0e15f7… → af8b53d7…
+   - /records/<path>/ruRaw:
+     - kanji/卑 e4fcf58e→90db3f4a
+     - 垣 f6cfcea0→9acc7a40
+     - 塊 638f1e6f→1bfcfe26
+     - 墨 efeefb34→195bb0b3
+     - 稿 d1b90b07→61971840
+     - 荘 b48c3dc3→d06e51a7
+     - words/原稿 a5a22438→83091e90
+   - The new values equal the SHA-256 of the af8b53d7 bytes; the old values equal ad0e15f7.
+   - Candidate 001 is byte-unchanged since b0c2c902.
+   - Note: candidate 001's revision field is ad0e15f7 (the learner commit), not b0c2c902; this is consistent with 002 naming af8b53d7.
+   - The manifest diff is contentVersion 422b35f49a585be0 → b43f61455d96f216 plus the 7 file hashes, which equal the af8b53d7 bytes.
+8. Embedded verbatim texts: I compared them after LF normalization with one terminal LF. All three match the payloads I actually sent:
+   - Report 1 (sent 00:59:58): 8,351 B, b1f6bd0717c07d449b838d1c5e6839213bad6b677b1e3c6295f5af49c4233fa7. The sent body includes the cover line "W24 independent review of b0c2c902. Reply in this session and I will recheck fixes." and the embedded block reproduces it. An earlier local draft without the cover line differs; the committed text correctly follows the send.
+   - Correction (sent 01:02:15): 366 B, 61143e9ee813195531f3905b6f3fce06c37a9896963b30569488a4609401f130.
+   - Report 2 (sent 01:27:47): 10,650 B, db1b8841c47f19a3a211ae9e9ed7971e183b4f948313f4417ef3498d9b2b7b67.
+   - These are hashes of the normalized message bodies, not of the Markdown files, the transport wrapper or the network bytes. Decoding &amp; changed nothing.
+
+Findings:
+- R1; low; records/rendering; docs/translation-batches/w24-review-resolution-001.md:28-29.
+  - Defect: the "Records" table row is broken by a physical newline after "links this". GFM renders row 3 with an empty Evidence cell. Line 29 ("record. A new 稿 row records… | Reconciliation, section … |") renders as an extra, malformed row, and its evidence citation lands in the Status column.
+  - Fix: join l28 and l29 into one physical line, or use <br> inside the cell.
+  - Evidence: the raw bytes at 9afdbe9e. Rendering was reasoned from the GFM table rules and reproduced locally, not in the GitHub UI.
+  - Confidence: high.
+  - It is not a learner-content defect and needs no semantic re-review.
+
+Optional:
+- words/原稿.md:27: «копия; копировать» — «это дубликат» attaches a noun definition to a verb sense. «в значении «копия» — это дубликат…» would be tighter.
+- resolution l33 (O1 evidence): "The reviewer found no title to match" overgeneralizes. Report 1 gave three grounds:
+  - abbreviations: 侵 l50 低 «низкий» vs its title «низкий; низко расположенный»;
+  - a radical gloss vs a separate word: 創 l56 刀;
+  - name kanji with no RU card: 墓 旧 寮 鏡 豆 琴.
+  低 does have a title. The disposition itself is unaffected.
+
+Limits:
+- The four UNVERIFIED RU-only guards and the 写/献 caution keep their status.
+- I did not rerun the full 360-test suite, the mutation campaign, a historical replay or an independent title scan. That is acceptable here: titles and front matter are unchanged.
+- The Markdown rendering is not checked in the GitHub UI.
+- No device, reader, archive-download, native-speaker, proficiency or learning-effectiveness claims.
+- The ledger acceptance and closure-final records are not yet supplied or checked.
+- Read-only throughout: no tracked edits, commits, pushes, branch switches or GitHub posts. The reviewer worktree is clean at 3a3d151e.
+
+Model: Auto mode selects the model dynamically; I cannot establish the underlying model.
 ````
