@@ -27,7 +27,7 @@ DEFERRED = frozenset()
 # Russian-only direct guards appended after the available source exclusions; evidence in EVIDENCE.
 RU_ONLY_EXCLUSIONS = {f"kanji/{k}.md": list(v) for k, v in {
     "軽": "易楽", "焼": "燃揚", "磨": "研", "祈": "願", "肌": "皮", "販": "売", "貿": "商換", "踊": "舞",
-    "録": "記誌籍", "革": "皮肌改", "旧": "古元", "氷": "凍", "県": "府", "緑": "青", "胸": "乳感情", "誌": "記",
+    "録": "記誌籍", "革": "皮肌改", "旧": "古元", "氷": "凍", "県": "府", "緑": "青", "胸": "乳感情心", "誌": "記",
     "陸": "六", "巨": "大", "枝": "支"}.items()} | {"words/大して.md": ["なにも"]}
 # Curated distractors whose source kanji has no Russian lesson, replaced in the same position.
 REPLACED_DISTRACTORS = {f"kanji/{k}.md": v for k, v in {
@@ -36,7 +36,7 @@ REPLACED_DISTRACTORS = {f"kanji/{k}.md": v for k, v in {
 # Links added by the Russian explanations; every other link follows the available source destinations.
 EXTRA_LINKS = {f"kanji/{k}.md": {f"kanji/{d}.md" for d in v} for k, v in {
     "軽": "径易楽", "焼": "燃揚", "燃": "灯", "爆": "暮", "磨": "原座研", "祈": "願", "肌": "処皮", "販": "売",
-    "貿": "商換", "踊": "舞", "録": "記誌籍", "革": "草肌改", "旧": "古元", "氷": "凍", "沈": "決", "胸": "乳感情",
+    "貿": "商換", "踊": "舞", "録": "記誌籍", "革": "草肌改", "旧": "古元", "氷": "凍", "沈": "決", "胸": "乳感情心",
     "誌": "記", "枝": "支"}.items()}
 # Source tokens written in the Russian inline-reading notation instead of the source's glued kanji+kana form.
 NOTATION = {"kanji/麦.md": {"麦むぎ": "麦（むぎ）", "小麦こむぎ": "小麦（こむぎ）", "大麦おおむぎ": "大麦（おおむぎ）",
