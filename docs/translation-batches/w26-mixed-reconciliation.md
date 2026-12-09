@@ -459,7 +459,7 @@ python -X utf8 -B -m unittest tools.test_w26_closure
 ```
 
 Default mode verifies the candidate bytes, **not** the ledger. `--ledger` also compares every record's omission
-fields, hashes, status and evidence with the ledger; it runs at acceptance. On `39fde235` the default mode reports
+fields, hashes, status and evidence with the ledger. On `39fde235` the default mode reports
 `errors: []` for 191 records, as the [candidate inventory](w26-closure-candidate-001.json) shows; on `a6ed69b6` it
 also reports `errors: []` for 191 records ([inventory 002](w26-closure-candidate-002.json)). Counts and byte equality
 do not establish that a gloss is correct.
@@ -488,6 +488,20 @@ mutants S1 and S2 change that line, and both are killed. The [mutation sites](w2
 mutant, its site and the tests that kill it. Campaigns 001 (`75d996ec`) and 002 (`f64aaa66`) gave identical results
 on earlier checker bytes and are superseded. The campaigns are not exhaustive. The CLI tests call `main` with an
 injected loader and with patched Git object reads; only the invocation above exercises real Git.
+
+## Acceptance verification, 2026-12-09
+
+The acceptance commit is `4a6834aa5fd5756e30285487e73eb4842d46900d`. It changes developer records only;
+all learner files and the manifest equal the independently rechecked `a6ed69b6` bytes. The
+[final closure receipt](w26-closure-final.json) reports 0 errors for 191 records with `verifiedLedger: true`,
+and its second generation is byte-identical. As a negative control, the same learner bytes with the old ledger
+at `fc7112a0` produce 557 errors and exit 1.
+
+The [author validation](w26-author-validation-001.json) records the fresh full suite (408 tests), validator,
+post-manifest budget, deterministic manifest and progress generations, accepted-tree historical replays and
+informational live-checker differences. The acceptance audit confirms all RU and source hashes, all 32 omission-list
+changes, the absence of unrelated ledger edits, and the existence of the referenced evidence files. It does not
+convert conservative guards into proved necessities or extend the independent review's scope.
 
 ## Deviations and English observations
 

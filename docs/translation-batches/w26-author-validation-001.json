@@ -1,0 +1,595 @@
+{
+ "kind": "corrected-learner-and-qualified-acceptance-mechanical-validation",
+ "date": "2026-12-09",
+ "ticket": "https://github.com/stop-cran/learning-japanese-ru/issues/193",
+ "publishedBaseline": "fb4d57217edb1d4230da142f326e36dc75efa01f",
+ "englishTarget": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "learnerRevision": "a6ed69b6d6df1cf54ac27bce0c45c185b39d20e1",
+ "acceptanceRevision": "4a6834aa5fd5756e30285487e73eb4842d46900d",
+ "measurementStartedAt": "2026-12-09T18:31:02.127719+00:00",
+ "measurementFinishedAt": "2026-12-09T18:33:39.270935+00:00",
+ "measurementScope": "Measurements ran on the fc7112a0 working tree with the acceptance tracking, reviewed-source and recheck records present. Those bytes are committed in acceptanceRevision. Only developer records change after a6ed69b6; all learner files and manifest.json are byte-identical to the independently rechecked snapshot.",
+ "environment": "Windows, Python 3.13.14",
+ "manifest": {
+  "bytes": 633898,
+  "sha256": "9ce03d7ea242fbee5d6e8651524feaf6ac87c39f1f4e6d7aef494279370db837",
+  "entries": 7057,
+  "contentVersion": "c06c51bf33187796",
+  "generatedTwiceByteIdentically": true,
+  "unchanged": true
+ },
+ "manifestOutput": "manifest.json: 7062 files incl. 3 images, 2 scene catalogs, 0 listening passages, 0 curriculum catalogs, 0 listening tasks, version c06c51bf33187796",
+ "contentValidator": {
+  "command": "python -X utf8 -B tools\\validate.py",
+  "exit": 0,
+  "seconds": 27.913,
+  "output": "0 error(s)"
+ },
+ "unitTests": {
+  "command": "python -X utf8 -B -m unittest discover -s tools -p test_*.py",
+  "exit": 0,
+  "seconds": 81.485,
+  "output": "........................................................................................................................................................................................................................................................................................................................................................................................................................\r\n----------------------------------------------------------------------\r\nRan 408 tests in 80.801s\r\n\r\nOK",
+  "tests": 408,
+  "runnerSeconds": 80.801
+ },
+ "closureSuites": {
+  "includedInFullSuite": true,
+  "perWave": {
+   "w10": 9,
+   "w11": 6,
+   "w12": 8,
+   "w13": 9,
+   "w14": 12,
+   "w15": 16,
+   "w16": 19,
+   "w17": 17,
+   "w18": 22,
+   "w19": 14,
+   "w20": 17,
+   "w21": 12,
+   "w22": 18,
+   "w23": 18,
+   "w24": 25,
+   "w25": 21,
+   "w26": 27,
+   "w8": 4,
+   "w9": 7
+  },
+  "tests": 281,
+  "historicalDedicatedRun": {
+   "revision": "eb2f14a9bf50c83d72583f251db4a2dcefe50617",
+   "tests": 254,
+   "exit": 0,
+   "scope": "W8-W25"
+  },
+  "note": "The fresh full suite includes all 281 W8-W26 closure tests. Historical checker and test files remain unchanged."
+ },
+ "w26Closure": {
+  "checkerSha256": "cdfc702c2d256e844d17fc6d819286a212f80561ce129ca9092f30e5ab04bcbe",
+  "testsSha256": "df82abab8b60ba0216a93757adc288ab909d4f2f1537be21e84d9fe9021c5a85",
+  "fixtureTests": 27,
+  "acceptanceRevisionWithLedger": {
+   "revision": "4a6834aa5fd5756e30285487e73eb4842d46900d",
+   "command": "python -X utf8 -B docs\\translation-batches\\w26-closure-check.py --revision 4a6834aa5fd5756e30285487e73eb4842d46900d --ledger",
+   "exit": 0,
+   "errors": [],
+   "verifiedLedger": true,
+   "records": 191,
+   "decisions": {
+    "restore": 25,
+    "author": 60,
+    "wrap": 66,
+    "copy-strokes": 40
+   },
+   "output": "w26-closure-final.json",
+   "outputSha256": "5e9e681d1ac86e2da8acd42a807a3b163622bf1ab1c6a8818c4c7280fc563c86",
+   "generatedTwiceByteIdentically": true
+  },
+  "negativeControl": {
+   "revision": "fc7112a0252e769f57ef37154e8ebf4fe2afe446",
+   "exit": 1,
+   "errors": 557,
+   "outputSha256": "c814801eed675a74a4004eebfb1406bf1b6229301df5a72001beeb8883820dfe",
+   "categories": {
+    "missing ledger record": 100,
+    "omittedOptionalLinks": 32,
+    "ledger ruRawSha256 differs": 91,
+    "ledger ruSha256 differs": 91,
+    "ledger record lacks W26 evidence": 91,
+    "ledger record lacks a W26 adaptation note": 91,
+    "omittedQuizExclusions": 4,
+    "ledger sourceCommit differs": 57
+   },
+   "note": "Same learner bytes, but the pre-acceptance ledger: missing 100 new records and stale existing-record hashes, evidence, source pins and omission lists. This failed as required before the accepted ledger passed."
+  },
+  "mutants": {
+   "campaign": "003",
+   "mutants": 148,
+   "survived": 0,
+   "supplementaryFooterMutants": 2,
+   "supplementarySurvived": 0,
+   "rerunAtAcceptance": false,
+   "exhaustive": false,
+   "evidence": "w26-mutation-sites-001.json",
+   "basis": "Checker and tests remain byte-identical to campaign 003; recheck 002 changed only learner wording. Reviewer 001 reproduced 8 of 148 mutants, not the entire campaign."
+  }
+ },
+ "historicalReplay": {
+  "rerun": true,
+  "acceptedTrees": {
+   "w8": {
+    "revision": "c9042d017c509e9e34b09b75ab365998936f913a",
+    "exit": 0,
+    "errors": 0,
+    "seconds": 12.2
+   },
+   "w9": {
+    "revision": "0d2a21d268687a5ecb7dc62acc0657e8adb1a287",
+    "exit": 0,
+    "errors": 0,
+    "seconds": 10.6
+   },
+   "w10": {
+    "revision": "d9381479af052f59cfc39da44b4c87484baa3412",
+    "exit": 0,
+    "errors": 0,
+    "seconds": 143.0
+   },
+   "w11": {
+    "revision": "8364ea0a24af1194fdae97db2fff7f0d808480eb",
+    "exit": 0,
+    "errors": 0,
+    "seconds": 2.8
+   },
+   "w12": {
+    "revision": "1ea9a086ddee149ac23b7a4b034e702bd39d637f",
+    "exit": 0,
+    "errors": 0,
+    "seconds": 4.6,
+    "verifiedLedger": true
+   },
+   "w13": {
+    "revision": "84f30c232864b979f6dd3ed8c51e6ff829963c9b",
+    "exit": 0,
+    "errors": 0,
+    "seconds": 11.5,
+    "verifiedLedger": true
+   },
+   "w14": {
+    "revision": "88b00032bb52a06d598b63d04fef60570de1d2b6",
+    "exit": 0,
+    "errors": 0,
+    "seconds": 11.1,
+    "verifiedLedger": true
+   },
+   "w15": {
+    "revision": "56344ff8bd78a56812118c99906233dbaec83056",
+    "exit": 0,
+    "errors": 0,
+    "seconds": 11.1,
+    "verifiedLedger": true
+   },
+   "w16": {
+    "revision": "4e3af28c5b26a4c335597fda45fb1bd300f8d798",
+    "exit": 0,
+    "errors": 0,
+    "seconds": 12.3,
+    "verifiedLedger": true
+   },
+   "w17": {
+    "revision": "8ce19763d6d6019fa3e8465cdbaa92b496684346",
+    "exit": 0,
+    "errors": 0,
+    "seconds": 11.6,
+    "verifiedLedger": true
+   },
+   "w18": {
+    "revision": "0816548a1fdd8c7cda256a8afe8b308f16cd02ce",
+    "exit": 0,
+    "errors": 0,
+    "seconds": 12.8,
+    "verifiedLedger": true
+   },
+   "w19": {
+    "revision": "1bf9f9fe66a887528f7d8c135581624527e5f535",
+    "exit": 0,
+    "errors": 0,
+    "seconds": 1.8,
+    "verifiedLedger": true
+   },
+   "w20": {
+    "revision": "17c884907303383ae9514a2446ff9e82f369ceb1",
+    "exit": 0,
+    "errors": 0,
+    "seconds": 12.8,
+    "verifiedLedger": true
+   },
+   "w21": {
+    "revision": "d0286c14b5afbff5b25ccc30ca93db899992a4b3",
+    "exit": 0,
+    "errors": 0,
+    "seconds": 1.6,
+    "verifiedLedger": true
+   },
+   "w22": {
+    "revision": "df10e4b548d9b09a55f15833868fdc3219a86598",
+    "exit": 0,
+    "errors": 0,
+    "seconds": 12.0,
+    "verifiedLedger": true
+   },
+   "w23": {
+    "revision": "ff7e82b5af34e57c093a2a465c0b4515bd1b7735",
+    "exit": 0,
+    "errors": 0,
+    "seconds": 1.9,
+    "verifiedLedger": true
+   },
+   "w24": {
+    "revision": "60807e548c3cefd895e8330d19d4e2bbaa7b98ac",
+    "exit": 0,
+    "errors": 0,
+    "seconds": 12.2,
+    "verifiedLedger": true
+   },
+   "w25": {
+    "revision": "fb4d57217edb1d4230da142f326e36dc75efa01f",
+    "exit": 0,
+    "errors": 0,
+    "seconds": 2.3,
+    "verifiedLedger": true
+   }
+  },
+  "additionalW24MergeReplay": {
+   "revision": "d7fd49e2ea52c40aa5226d7ad041789a4ef10450",
+   "exit": 0,
+   "errors": 0,
+   "errorList": [],
+   "seconds": 12.5,
+   "verifiedLedger": true
+  },
+  "method": "Each accepted tree was materialized at [local temporary path] through a separate temporary Git index using read-tree and checkout-index, then its own checker ran there. git archive was not usable because export-ignore omits docs and tools. No worktree was added. --ledger was used for W12-W25.",
+  "liveErrorsOnRevision": {
+   "revision": "4a6834aa5fd5756e30285487e73eb4842d46900d",
+   "w8": 8,
+   "w9": 19,
+   "w10": 1358,
+   "w11": 1,
+   "w12": 1202,
+   "w13": 1178,
+   "w14": 1048,
+   "w15": 981,
+   "w16": 814,
+   "w17": 731,
+   "w18": 444,
+   "w19": 540,
+   "w20": 373,
+   "w21": 442,
+   "w22": 308,
+   "w23": 348,
+   "w24": 190,
+   "w25": 204,
+   "w26": 0
+  },
+  "liveDeltaAgainstBase": {
+   "base": "fb4d57217edb1d4230da142f326e36dc75efa01f",
+   "head": "4a6834aa5fd5756e30285487e73eb4842d46900d",
+   "changedPaths": 207,
+   "changedByStatus": {
+    "A": 113,
+    "M": 94
+   },
+   "checkers": {
+    "w8": {
+     "base": 8,
+     "head": 8,
+     "added": 0,
+     "removed": 0,
+     "addedNamingAddedPath": 0,
+     "addedNamingModifiedPathOnly": 0,
+     "unattributedAdded": [],
+     "unattributedAddedCount": 0,
+     "removedList": [],
+     "unattributedRemovedCount": 0
+    },
+    "w9": {
+     "base": 18,
+     "head": 19,
+     "added": 1,
+     "removed": 0,
+     "addedNamingAddedPath": 0,
+     "addedNamingModifiedPathOnly": 1,
+     "unattributedAdded": [],
+     "unattributedAddedCount": 0,
+     "removedList": [],
+     "unattributedRemovedCount": 0
+    },
+    "w10": {
+     "base": 1198,
+     "head": 1358,
+     "added": 160,
+     "removed": 0,
+     "addedNamingAddedPath": 100,
+     "addedNamingModifiedPathOnly": 60,
+     "unattributedAdded": [],
+     "unattributedAddedCount": 0,
+     "removedList": [],
+     "unattributedRemovedCount": 0
+    },
+    "w11": {
+     "base": 1,
+     "head": 1,
+     "added": 0,
+     "removed": 0,
+     "addedNamingAddedPath": 0,
+     "addedNamingModifiedPathOnly": 0,
+     "unattributedAdded": [],
+     "unattributedAddedCount": 0,
+     "removedList": [],
+     "unattributedRemovedCount": 0
+    },
+    "w12": {
+     "base": 1041,
+     "head": 1202,
+     "added": 161,
+     "removed": 0,
+     "addedNamingAddedPath": 100,
+     "addedNamingModifiedPathOnly": 61,
+     "unattributedAdded": [],
+     "unattributedAddedCount": 0,
+     "removedList": [],
+     "unattributedRemovedCount": 0
+    },
+    "w13": {
+     "base": 1017,
+     "head": 1178,
+     "added": 161,
+     "removed": 0,
+     "addedNamingAddedPath": 100,
+     "addedNamingModifiedPathOnly": 61,
+     "unattributedAdded": [],
+     "unattributedAddedCount": 0,
+     "removedList": [],
+     "unattributedRemovedCount": 0
+    },
+    "w14": {
+     "base": 875,
+     "head": 1048,
+     "added": 173,
+     "removed": 0,
+     "addedNamingAddedPath": 100,
+     "addedNamingModifiedPathOnly": 73,
+     "unattributedAdded": [],
+     "unattributedAddedCount": 0,
+     "removedList": [],
+     "unattributedRemovedCount": 0
+    },
+    "w15": {
+     "base": 817,
+     "head": 981,
+     "added": 164,
+     "removed": 0,
+     "addedNamingAddedPath": 100,
+     "addedNamingModifiedPathOnly": 64,
+     "unattributedAdded": [],
+     "unattributedAddedCount": 0,
+     "removedList": [],
+     "unattributedRemovedCount": 0
+    },
+    "w16": {
+     "base": 632,
+     "head": 814,
+     "added": 182,
+     "removed": 0,
+     "addedNamingAddedPath": 100,
+     "addedNamingModifiedPathOnly": 82,
+     "unattributedAdded": [],
+     "unattributedAddedCount": 0,
+     "removedList": [],
+     "unattributedRemovedCount": 0
+    },
+    "w17": {
+     "base": 556,
+     "head": 731,
+     "added": 175,
+     "removed": 0,
+     "addedNamingAddedPath": 100,
+     "addedNamingModifiedPathOnly": 75,
+     "unattributedAdded": [],
+     "unattributedAddedCount": 0,
+     "removedList": [],
+     "unattributedRemovedCount": 0
+    },
+    "w18": {
+     "base": 255,
+     "head": 444,
+     "added": 189,
+     "removed": 0,
+     "addedNamingAddedPath": 100,
+     "addedNamingModifiedPathOnly": 89,
+     "unattributedAdded": [],
+     "unattributedAddedCount": 0,
+     "removedList": [],
+     "unattributedRemovedCount": 0
+    },
+    "w19": {
+     "base": 345,
+     "head": 540,
+     "added": 195,
+     "removed": 0,
+     "addedNamingAddedPath": 113,
+     "addedNamingModifiedPathOnly": 82,
+     "unattributedAdded": [],
+     "unattributedAddedCount": 0,
+     "removedList": [],
+     "unattributedRemovedCount": 0
+    },
+    "w20": {
+     "base": 191,
+     "head": 373,
+     "added": 182,
+     "removed": 0,
+     "addedNamingAddedPath": 100,
+     "addedNamingModifiedPathOnly": 82,
+     "unattributedAdded": [],
+     "unattributedAddedCount": 0,
+     "removedList": [],
+     "unattributedRemovedCount": 0
+    },
+    "w21": {
+     "base": 247,
+     "head": 442,
+     "added": 195,
+     "removed": 0,
+     "addedNamingAddedPath": 113,
+     "addedNamingModifiedPathOnly": 82,
+     "unattributedAdded": [],
+     "unattributedAddedCount": 0,
+     "removedList": [],
+     "unattributedRemovedCount": 0
+    },
+    "w22": {
+     "base": 126,
+     "head": 308,
+     "added": 182,
+     "removed": 0,
+     "addedNamingAddedPath": 100,
+     "addedNamingModifiedPathOnly": 82,
+     "unattributedAdded": [],
+     "unattributedAddedCount": 0,
+     "removedList": [],
+     "unattributedRemovedCount": 0
+    },
+    "w23": {
+     "base": 153,
+     "head": 348,
+     "added": 195,
+     "removed": 0,
+     "addedNamingAddedPath": 113,
+     "addedNamingModifiedPathOnly": 82,
+     "unattributedAdded": [],
+     "unattributedAddedCount": 0,
+     "removedList": [],
+     "unattributedRemovedCount": 0
+    },
+    "w24": {
+     "base": 2,
+     "head": 190,
+     "added": 188,
+     "removed": 0,
+     "addedNamingAddedPath": 100,
+     "addedNamingModifiedPathOnly": 88,
+     "unattributedAdded": [],
+     "unattributedAddedCount": 0,
+     "removedList": [],
+     "unattributedRemovedCount": 0
+    },
+    "w25": {
+     "base": 0,
+     "head": 204,
+     "added": 204,
+     "removed": 0,
+     "addedNamingAddedPath": 113,
+     "addedNamingModifiedPathOnly": 91,
+     "unattributedAdded": [],
+     "unattributedAddedCount": 0,
+     "removedList": [],
+     "unattributedRemovedCount": 0
+    },
+    "w26": {
+     "base": 0,
+     "head": 0,
+     "added": 0,
+     "removed": 0,
+     "addedNamingAddedPath": 0,
+     "addedNamingModifiedPathOnly": 0,
+     "unattributedAdded": [],
+     "unattributedAddedCount": 0,
+     "removedList": [],
+     "unattributedRemovedCount": 0
+    }
+   }
+  },
+  "note": "Live runs omit --ledger and are informational, not release gates: historical checkers are bound to their own accepted trees. No error disappears and every added error names a W26-changed path. W26 passes. Later developer-only record additions can increase the whole-tree counts for W19/W21/W23/W25 without changing learner bytes."
+ },
+ "postManifestArchiveBudget": {
+  "command": "python -X utf8 -B tools\\check_content_budget.py",
+  "exit": 0,
+  "seconds": 5.661,
+  "output": "{'files': 7071, 'entries': 7080, 'retainedBytes': 21822384, 'inflatedBytes': 21840548, 'localZipBytes': 10527734, 'listeningTaskMediaBytes': 0}"
+ },
+ "afterIndependentRecheck": {
+  "contentVersion": [
+   "0d85472827549502",
+   "c06c51bf33187796"
+  ],
+  "progress": {
+   "draft-reviewed-runtime-blocked": [
+    2,
+    2
+   ],
+   "pending": [
+    4087,
+    3987
+   ],
+   "reviewed-current": [
+    6094,
+    6194
+   ],
+   "source-changed": [
+    868,
+    868
+   ]
+  },
+  "progressGeneratedTwiceSha256": "470293b59efe689b63631e3aff9a88e6a0ad125cdf31d95f183df946ce917a33",
+  "trackingSha256": "7e49158b9a4cbadefd1a3919f9f83781edd3914d4b6c3e33ff06d251e9d37dd3",
+  "reviewedSourceSha256": "eb61806f86eccd5471ac3c3f0ee2eb088bc590f4822d13a940604a275099d038",
+  "records": [
+   6962,
+   7062
+  ],
+  "acceptedRows": 191,
+  "omissionChangeRecords": 32,
+  "omittedOptionalLinks": [
+   [
+    658,
+    420
+   ],
+   [
+    631,
+    407
+   ]
+  ],
+  "omittedQuizExclusions": [
+   [
+    65,
+    24
+   ],
+   [
+    60,
+    23
+   ]
+  ],
+  "omittedQuizReadings": [
+   [
+    2,
+    2
+   ],
+   [
+    2,
+    2
+   ]
+  ],
+  "audit": "All 191 tracking and reviewed-source hashes equal current RU bytes and immutable EN objects. Every RU file equals the rechecked learner snapshot. No unrelated ledger record changes. Every referenced evidence path exists, including the final closure receipt. Every affected progress entry is reviewed-current."
+ },
+ "disclosures": [
+  "Progress was generated twice to separate [local temporary path] files because translation_progress refuses overwriting; byte-identical output was copied to the repository.",
+  "The ledger builder does not itself enforce evidence-path existence. A separate exact hash/omission/out-of-scope audit verified all referenced files after generating the final receipt.",
+  "Independent recheck 002 covered fc7112a0, not this acceptance receipt. The later acceptance-record review is recorded separately as recheck 003.",
+  "The reviewer's two deliveries of recheck 002 differ only by punctuation in one Scope bullet; both are preserved as LF transcripts, not transport hashes.",
+  "A placeholder reviewer kickoff was corrected before the review; review 001 records its limits. A detached HEAD was found after eb2f14a9 and the signed successor commits were restored to the app-managed feature branch without changing their bytes.",
+  "No historical checker, historical signed receipt or pre-program record was rewritten."
+ ],
+ "limits": "W26 accepts one dependency-closed cohort of 60 cards (40 kanji and 20 words), 40 byte-identical stroke assets, and the scoped closure/restoration edits on 91 existing cards against EN d63eadfadc0f2615c8266870c5c8a3d61ddf273f. It does not accept a later English source or change source-changed cards. Independent review 001 read all 60 cards and the existing-card patch; recheck 002 covers the revised eight-card patch and its records, not a second full corpus review. The 14 conservative Russian-only guards remain UNVERIFIED as to necessity; all 31 guard values remain separately adjudicated. The word title-overlap scan and 133 O-pair adjudications are author evidence, not independently rerun. No native-speaker, learning-effectiveness, app, device, media, ordinary Russian entry, pilot-ref movement, release or checkpoint approval is claimed. Deferred source links and adapted distractors are recorded explicitly; complete means the declared object scope with those qualified adaptations, not exact source parity."
+}
