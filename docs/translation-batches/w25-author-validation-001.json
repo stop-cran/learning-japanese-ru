@@ -1,0 +1,398 @@
+{
+ "kind": "author-mechanical-validation-not-semantic-acceptance",
+ "date": "2026-12-09",
+ "ticket": "https://github.com/stop-cran/learning-japanese-ru/issues/191",
+ "base": "d7fd49e2ea52c40aa5226d7ad041789a4ef10450",
+ "source": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "learnerRevision": "bf8374ba4a7ab6a6e54c8ef747356aeafbf4a1b2",
+ "checkerAndTestsRevision": "fa84cb4f7bc0675f8677cb6856cbcd66efe219c0",
+ "measuredRevision": "fa84cb4f7bc0675f8677cb6856cbcd66efe219c0",
+ "measuredRevisionNote": "Every result below was measured on a clean working tree at the measured revision. The commit that adds this record adds only it and w25-closure-candidate-001.json under docs/translation-batches, which is outside the runtime manifest.",
+ "environment": "Windows, Python 3.13.14",
+ "results": {
+  "contentValidation": {
+   "command": "python -X utf8 -B tools/validate.py",
+   "exit": 0,
+   "output": "0 error(s)"
+  },
+  "grammarValidation": {
+   "command": "python -X utf8 -B tools/validate_grammar.py",
+   "exit": 0,
+   "output": ""
+  },
+  "grammarVocabularyValidation": {
+   "command": "python -X utf8 -B tools/validate_grammar_vocabulary.py",
+   "exit": 0,
+   "output": ""
+  },
+  "unitTests": {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p test_*.py",
+   "exit": 0,
+   "tests": 381,
+   "seconds": 85.178,
+   "baseTests": 360
+  },
+  "historicalFixtureTestsOnThisBranch": {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p test_w*_closure.py",
+   "w8": 4,
+   "w9": 7,
+   "w10": 9,
+   "w11": 6,
+   "w12": 8,
+   "w13": 9,
+   "w14": 12,
+   "w15": 16,
+   "w16": 19,
+   "w17": 17,
+   "w18": 22,
+   "w19": 14,
+   "w20": 17,
+   "w21": 12,
+   "w22": 18,
+   "w23": 18,
+   "w24": 25,
+   "tests": 254,
+   "seconds": 41.046,
+   "exit": 0,
+   "note": "254 = the 233 W8-W24 fixture tests recorded by W24 plus the 21 W25 tests; no W8-W24 checker or test file differs between the base and the measured revision."
+  },
+  "w25FixtureTests": {
+   "command": "python -X utf8 -B -m unittest tools.test_w25_closure",
+   "exit": 0,
+   "tests": 21,
+   "checkerSha256": "213caeca656a1a61463119fa5856936a17558a676c4958571fa6147eee767319",
+   "testsSha256": "0d221c0aa27a797e2e8a94e9641b88f1f67150d1960e51a31f9a2d0e43ed0adc"
+  },
+  "w25RealClosure": {
+   "command": "python -X utf8 -B docs/translation-batches/w25-closure-check.py --revision HEAD --output <file>",
+   "exit": 0,
+   "errors": 0,
+   "decisions": {
+    "unchanged": 1,
+    "author": 1,
+    "restore-next": 1
+   },
+   "records": 3,
+   "output": "w25-closure-candidate-001.json",
+   "outputSha256": "34267d145e6fee07c1d62362a610c6f6ce3325dd057b51a73d576be233d55932",
+   "rerunOutputByteIdentical": true,
+   "ledgerMode": "Not yet: with --ledger the checker exits 1 as expected before acceptance, with exactly 8 errors and verifiedLedger false: \"ledger record missing\" for grammar/listing-and-examples.json, and for grammar/n5-foundation-connections.json the existing W22-era record's Russian raw, Git raw and LF hashes, its source commit, the missing W25 evidence and the missing W25 adaptation. The article reports no ledger error: it is unchanged."
+  },
+  "generatedManifest": {
+   "command": "python -X utf8 -B tools/build_manifest.py",
+   "runs": 2,
+   "exitCodes": [
+    0,
+    0
+   ],
+   "unchangedFromCommittedBytes": true,
+   "output": "manifest.json: 6962 files incl. 3 images, 2 scene catalogs, 0 listening passages, 0 curriculum catalogs, 0 listening tasks, version 032c1f4a60f16741",
+   "filesBefore": 6956,
+   "filesAfter": 6957,
+   "added": 1,
+   "modified": 1,
+   "deleted": 0,
+   "addedPaths": [
+    "grammar/listing-and-examples.json"
+   ],
+   "modifiedPaths": [
+    "grammar/n5-foundation-connections.json"
+   ],
+   "bytes": 625066,
+   "sha256": "562cd51f243a99ad834da7cdc7b853a6a45a3748899c1f7eb386c40131a662ab",
+   "contentVersion": [
+    "b43f61455d96f216",
+    "032c1f4a60f16741"
+   ],
+   "note": "filesBefore and filesAfter count the manifest's files map; the build_manifest line counts 6,962 files including images and scene catalogs."
+  },
+  "archiveBudgetAfterGeneration": {
+   "command": "python -X utf8 -B tools/check_content_budget.py",
+   "exit": 0,
+   "files": 6971,
+   "entries": 6980,
+   "retainedBytes": 21514014,
+   "inflatedBytes": 21532178,
+   "localZipBytes": 10380888,
+   "listeningTaskMediaBytes": 0,
+   "baseFiles": 6970,
+   "baseEntries": 6979,
+   "baseRetainedBytes": 21354592
+  },
+  "vocabularyCoverage": {
+   "command": "python -X utf8 -B tools/grammar_vocabulary.py check --require-complete",
+   "exit": 1,
+   "noCoverageRecord": 36,
+   "summary": "Vocabulary coverage: 191/191 reviewed prompts; stage=pilot",
+   "note": "Expected before review: the 36 new exercises have no inventory record yet. A dry run in a temporary copy of the measured revision, with author-built segments that tile each prompt exactly (the 157 spans from the RU set, and the 280 exclusions reused from the English inventory at the source revision: grammar-target 63, function 108, punctuation 109; reviewer and notes set to placeholders), applied 36 records (227/227, check exit 0) and left grammar/listing-and-examples.json and grammar/n5-foundation-connections.json byte-identical, so the independent reviewer's proposal can be applied without reformatting either set. The dry-run inventory is not an inventory record and was discarded."
+  },
+  "historicalReplay": {
+   "acceptedTrees": {
+    "w8": [
+     "c9042d017c509e9e34b09b75ab365998936f913a",
+     0
+    ],
+    "w9": [
+     "0d2a21d268687a5ecb7dc62acc0657e8adb1a287",
+     0
+    ],
+    "w10": [
+     "d9381479af052f59cfc39da44b4c87484baa3412",
+     0
+    ],
+    "w11": [
+     "8364ea0a24af1194fdae97db2fff7f0d808480eb",
+     0
+    ],
+    "w12": [
+     "1ea9a086ddee149ac23b7a4b034e702bd39d637f",
+     0
+    ],
+    "w13": [
+     "84f30c232864b979f6dd3ed8c51e6ff829963c9b",
+     0
+    ],
+    "w14": [
+     "88b00032bb52a06d598b63d04fef60570de1d2b6",
+     0
+    ],
+    "w15": [
+     "56344ff8bd78a56812118c99906233dbaec83056",
+     0
+    ],
+    "w16": [
+     "4e3af28c5b26a4c335597fda45fb1bd300f8d798",
+     0
+    ],
+    "w17": [
+     "8ce19763d6d6019fa3e8465cdbaa92b496684346",
+     0
+    ],
+    "w18": [
+     "0816548a1fdd8c7cda256a8afe8b308f16cd02ce",
+     0
+    ],
+    "w19": [
+     "1bf9f9fe66a887528f7d8c135581624527e5f535",
+     0
+    ],
+    "w20": [
+     "17c884907303383ae9514a2446ff9e82f369ceb1",
+     0
+    ],
+    "w21": [
+     "d0286c14b5afbff5b25ccc30ca93db899992a4b3",
+     0
+    ],
+    "w22": [
+     "df10e4b548d9b09a55f15833868fdc3219a86598",
+     0
+    ],
+    "w23": [
+     "ff7e82b5af34e57c093a2a465c0b4515bd1b7735",
+     0
+    ],
+    "w24": [
+     "60807e548c3cefd895e8330d19d4e2bbaa7b98ac",
+     0
+    ]
+   },
+   "acceptedTreesSource": "W8-W23 carried from w24-author-validation-002.json, not rerun, because the accepted trees and their checkers are immutable Git objects; W24 replayed here on its acceptance revision.",
+   "acceptedLedgerMode": {
+    "w24": 0
+   },
+   "liveErrorsOnMeasuredRevision": {
+    "w8": 8,
+    "w9": 18,
+    "w10": 1198,
+    "w11": 1,
+    "w12": 1041,
+    "w13": 1017,
+    "w14": 875,
+    "w15": 817,
+    "w16": 632,
+    "w17": 556,
+    "w18": 255,
+    "w19": 335,
+    "w20": 191,
+    "w21": 237,
+    "w22": 126,
+    "w23": 143,
+    "w24": 2
+   },
+   "liveErrorsOnBase": {
+    "w11": 1,
+    "w12": 1041,
+    "w13": 1015,
+    "w14": 873,
+    "w15": 815,
+    "w16": 630,
+    "w17": 554,
+    "w18": 253,
+    "w19": 329,
+    "w20": 189,
+    "w21": 231,
+    "w22": 124,
+    "w23": 137,
+    "w24": 0
+   },
+   "liveDeltaAgainstBase": {
+    "w13": {
+     "added": 2,
+     "removed": 0,
+     "message": "unexpected runtime change",
+     "paths": [
+      "grammar/listing-and-examples.json",
+      "grammar/n5-foundation-connections.json"
+     ]
+    },
+    "w14": {
+     "added": 2,
+     "removed": 0,
+     "message": "unexpected runtime change",
+     "paths": [
+      "grammar/listing-and-examples.json",
+      "grammar/n5-foundation-connections.json"
+     ]
+    },
+    "w15": {
+     "added": 2,
+     "removed": 0,
+     "message": "unexpected runtime change",
+     "paths": [
+      "grammar/listing-and-examples.json",
+      "grammar/n5-foundation-connections.json"
+     ]
+    },
+    "w16": {
+     "added": 2,
+     "removed": 0,
+     "message": "unexpected runtime change",
+     "paths": [
+      "grammar/listing-and-examples.json",
+      "grammar/n5-foundation-connections.json"
+     ]
+    },
+    "w17": {
+     "added": 2,
+     "removed": 0,
+     "message": "unexpected runtime change",
+     "paths": [
+      "grammar/listing-and-examples.json",
+      "grammar/n5-foundation-connections.json"
+     ]
+    },
+    "w18": {
+     "added": 2,
+     "removed": 0,
+     "message": "unexpected runtime change",
+     "paths": [
+      "grammar/listing-and-examples.json",
+      "grammar/n5-foundation-connections.json"
+     ]
+    },
+    "w20": {
+     "added": 2,
+     "removed": 0,
+     "message": "unexpected runtime change",
+     "paths": [
+      "grammar/listing-and-examples.json",
+      "grammar/n5-foundation-connections.json"
+     ]
+    },
+    "w22": {
+     "added": 2,
+     "removed": 0,
+     "message": "unexpected runtime change",
+     "paths": [
+      "grammar/listing-and-examples.json",
+      "grammar/n5-foundation-connections.json"
+     ]
+    },
+    "w24": {
+     "added": 2,
+     "removed": 0,
+     "message": "unexpected runtime change",
+     "paths": [
+      "grammar/listing-and-examples.json",
+      "grammar/n5-foundation-connections.json"
+     ]
+    },
+    "w19": {
+     "added": 6,
+     "removed": 0,
+     "message": "change outside the W19 scope",
+     "paths": [
+      "docs/translation-batches/w25-closure-check.py",
+      "docs/translation-batches/w25-grammar-scope.json",
+      "docs/translation-batches/w25-mutation-sites-001.json",
+      "grammar/listing-and-examples.json",
+      "grammar/n5-foundation-connections.json",
+      "tools/test_w25_closure.py"
+     ]
+    },
+    "w21": {
+     "added": 6,
+     "removed": 0,
+     "message": "change outside the W21 scope",
+     "paths": [
+      "docs/translation-batches/w25-closure-check.py",
+      "docs/translation-batches/w25-grammar-scope.json",
+      "docs/translation-batches/w25-mutation-sites-001.json",
+      "grammar/listing-and-examples.json",
+      "grammar/n5-foundation-connections.json",
+      "tools/test_w25_closure.py"
+     ]
+    },
+    "w23": {
+     "added": 6,
+     "removed": 0,
+     "message": "change outside the W23 scope",
+     "paths": [
+      "docs/translation-batches/w25-closure-check.py",
+      "docs/translation-batches/w25-grammar-scope.json",
+      "docs/translation-batches/w25-mutation-sites-001.json",
+      "grammar/listing-and-examples.json",
+      "grammar/n5-foundation-connections.json",
+      "tools/test_w25_closure.py"
+     ]
+    }
+   },
+   "w25OnBase": {
+    "exit": 1,
+    "errors": [
+     "grammar/listing-and-examples.json: missing W25 file"
+    ]
+   },
+   "note": "W24 exited 0 with 0 errors and verifiedLedger true on 60807e54 with --ledger; no W8-W24 checker or test file changes between 60807e54, the base and the measured revision. Live results ran without the ledger and are informational: those checkers are receipts bound to their own trees. Against the same checker run on the base, every added live error names a W25 path and no live error was removed: W13-W18, W20, W22 and W24 report the two runtime files as unexpected runtime changes, the W12 count is unchanged, and W19, W21 and W23 report the six W25 paths (the two runtime files plus the scope, checker, tests and mutation record) as changes outside their scope. Those checkers pin grammar/n5-foundation-connections.json, so its restored next entry changes their live result as expected. The base counts for W19, W21 and W23 are each 2 above W24's acceptance counts because the base adds W24's closure-final and author validation 002. The commit that adds this record and the candidate will add two more paths to the W19, W21 and W23 live counts. The W8-W10 checkers read only the working tree, were not run on the base, and report the same counts as at W24's acceptance."
+  },
+  "progressReport": {
+   "command": "python -X utf8 -B tools/translation_progress.py report --before docs/translation-batches/w1-en-6af98cb-inventory.json --after docs/translation-batches/w1-en-d63eadf-inventory.json --ledger docs/translation-tracking.json --russian-root . --output <file>",
+   "exit": 0,
+   "runs": 2,
+   "byteIdentical": true,
+   "russianContentVersion": "032c1f4a60f16741",
+   "statuses": {
+    "draft-reviewed-runtime-blocked": 2,
+    "pending": 4087,
+    "reviewed-current": 6092,
+    "ru-changed": 1,
+    "source-changed": 868,
+    "unreviewed-ru": 1
+   },
+   "runtimeEntries": 11051,
+   "note": "Pre-acceptance: grammar/listing-and-examples.json is unreviewed-ru (pending falls from 4,088 to 4,087) and grammar/n5-foundation-connections.json is ru-changed (reviewed-current falls from 6,093 to 6,092) until their ledger records are accepted. docs/translation-progress.json is not changed at this revision."
+  },
+  "workingTreeAfter": "clean (git status --porcelain empty)"
+ },
+ "negativeControls": {
+  "record": "w25-mutation-sites-001.json",
+  "mutants": 136,
+  "survived": 1,
+  "equivalent": 1,
+  "supplementaryMutants": 0,
+  "supplementarySurvived": 0,
+  "note": "See the committed mutation record for the site list, the killing tests per mutant and the proof that the one survivor (M124, LF normalization of the article source) is equivalent on the real tree."
+ },
+ "limits": "These local checks describe the author's initial candidate. They do not establish semantic correctness or Russian naturalness, accept reviewed source, change the ledger or the vocabulary inventory, report GitHub CI or public archive bytes, or show device behavior. Paths outside the repository are written as [local temporary path]."
+}
