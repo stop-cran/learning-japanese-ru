@@ -1335,18 +1335,21 @@
   },
   {
    "adaptations": [
-    "Retain the separately reviewed Pilot B scope and intentional omissions"
+    "Retain the separately reviewed Pilot B scope and intentional omissions",
+    "W25: restore introductionGroups[0].next[0] → listing-tari (importance 1) with the Russian reason «Перейдите от обычного соединения к характерным примерам действий.»; every other byte equals the base blob bd81f244."
    ],
    "coverage": "complete",
    "path": "grammar/n5-foundation-connections.json",
    "reviewEvidence": [
     "docs/pilot-b-review.json",
-    "docs/PILOT-B.md"
+    "docs/PILOT-B.md",
+    "docs/translation-batches/w25-grammar-scope.json"
    ],
    "reviewStatus": "accepted",
-   "ruRawSha256": "c4a9597cfc656ec192f6989d07df3b573ce8b6b1e995e5b46d78fdd3da540802",
-   "ruSha256": "c4a9597cfc656ec192f6989d07df3b573ce8b6b1e995e5b46d78fdd3da540802",
-   "sourceCommit": "5f460b85b391404e7da01be0a0cded78243b7538",
+   "ruGitRawSha256": "707af9d2f2e67dd3a62cee00d6aae7a3903668f426a4416f637e204f6c8d07f1",
+   "ruRawSha256": "707af9d2f2e67dd3a62cee00d6aae7a3903668f426a4416f637e204f6c8d07f1",
+   "ruSha256": "707af9d2f2e67dd3a62cee00d6aae7a3903668f426a4416f637e204f6c8d07f1",
+   "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
    "sourceRawSha256": "594d65c96d24698e7e10ff246c9fe85ed2b83cfe80e56bc1bc40338769e97490",
    "sourceSha256": "594d65c96d24698e7e10ff246c9fe85ed2b83cfe80e56bc1bc40338769e97490"
   },
@@ -190757,6 +190760,56 @@
    "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
    "sourceRawSha256": "607d89012a2efdd35b9c5615b8bc4dce40978bdc5eef37157a108b2b363fb756",
    "sourceSha256": "607d89012a2efdd35b9c5615b8bc4dce40978bdc5eef37157a108b2b363fb756"
+  },
+  {
+   "adaptations": [
+    "W25 class 1 (cue names a foil): listing-keys-example .. listing-dictionary-shelf drop the target's \"not an exclusive item or an alternative to a second named noun\", which named the と and か options; the cue keeps «Подайте один названный предмет как пример.» and the sentence renders the example with «такие …, как …».",
+    "W25 class 1 (cue prints the answer): listing-shi-quiet-cafe .. listing-shi-negative-plan drop the target's parenthesis \"(し or だし)\", which printed the accepted answers; the cue keeps «соедините через простую форму с し, без вежливого или расширенного окончания со связкой».",
+    "W25 class 1 (cue names the foils): listing-te-cheap-shop .. listing-te-quiet-bright drop the target's \"not a し or たり connection\", which named both foils; the cue keeps «основной утвердительной формой с て/で».",
+    "W25 class 1 (cue prints the answer): listing-both-neither-food renders \"Use the balanced AもBも pattern\" as «Используйте парную конструкцию, которая подчёркивает включение каждого элемента.», without printing も or Latin letters; the options/1 rationale «Не завершает требуемую парную конструкцию с も.» keeps one も after the answer.",
+    "W25 class 1 (cue prints the answer): listing-both-destinations renders \"Use parallel inclusion with も, retaining destination に for both places\" as «Используйте параллельную конструкцию включения и сохраните частицу направления に у обоих мест.», without printing も.",
+    "W25 class 1 (cue names a foil): listing-or-breakfast and listing-or-island-route drop the target's \"plain 'or' connector, not an example list\" (\"not an illustrative list\" in listing-or-island-route), which named the など option; the cue keeps «Представьте два продукта как варианты выбора.» and «Представьте их как варианты выбора.».",
+    "W25 class 1 (cue names a foil): listing-suggest-coffee and listing-suggest-walk drop the target's \"not as an extra item meaning 'too'\", which named the も option; the cue keeps «Предложите названное как один возможный вариант.» and the sentence renders the offer with «скажем».",
+    "W25 class 2 (solved sentence before the answer): listing-meaning-single-photo .. listing-meaning-work-manga-denial and listing-meaning-tastes-added .. listing-meaning-heater-contrast move the solved Russian sentence from the translation to the start of the explanation as «Перевод: «…»», as W21 and W23 did; the translation keeps the question, the three labels with readings and their Russian definitions, and the kana note.",
+    "W25 cue kept for answer determinacy: listing-bread-milk .. listing-novels-manga keep «Назовите оба предмета: подходят и простое соединение, и подача их как примеров. Полный перечень не требуется.», as in the target; it rules out か and admits と, や and とか, which the set accepts.",
+    "W25 cue kept for answer determinacy: listing-tari-swim .. listing-tari-negative-breakfast name the たり form and the word to inflect, listing-shi-quiet-cafe .. listing-shi-negative-plan name the し form, and listing-te-cheap-shop .. listing-te-quiet-bright name the て/で connection, as the target's form drills do; these items test building the named form, not choosing it.",
+    "W25 cue kept for answer determinacy: listing-tari-single-visit keeps «Названо только одно занятие-пример.», listing-tari-negative-breakfast keeps «Второй элемент сделайте отрицательным; конечное します не отрицайте.», listing-shi-day-off keeps «Подайте выходной как одно из соображений.» and listing-te-quiet-bright keeps «Впишите только то, что идёт после напечатанного 静か.», as in the target.",
+    "W25 cue kept for answer determinacy: listing-both-neither-food keeps the paired-inclusion cue, without which と would also fit; listing-both-destinations keeps に for both places, without which a bare も would also fit; listing-or-breakfast and listing-or-island-route keep «одно из двух … а не то и другое» and «одним из двух способов, а не обоими», without which と would also fit.",
+    "W25 fixed-order limitation: the immutable option labels of listing-tari-hot-weather .. listing-tari-negative-breakfast (暑いし, にぎやかだし, にぎやかで, 休みだし, 食べないし) print し- and で-forms before listing-shi-quiet-cafe .. listing-te-quiet-bright ask for them, as in the target; 休みだし is the accepted fill of listing-shi-day-off. Labels and order are unchanged.",
+    "W25 fixed-order limitation: listing-shi-day-off and listing-shi-negative-plan render the し clause as a reason («так что», «поэтому»), as the target's \"so\" does, before listing-meaning-rain-reason .. listing-meaning-hunger-reason ask which relation し expresses in other sentences.",
+    "W25 fixed-order limitation: listing-meaning-single-photo .. listing-meaning-work-manga-denial and listing-meaning-tastes-added .. listing-meaning-heater-contrast print all three labels with kana readings and definitions before every answer, as the target does; the labels are the options, so the definitions teach the choice rather than reveal one item's answer.",
+    "W25 fixed-order limitation: listing-tari-lively-room, listing-shi-quiet-cafe and listing-te-quiet-bright share 静か; listing-bread-milk, listing-both-neither-food and listing-or-breakfast share パン; listing-novels-manga, listing-tari-day-off and listing-shi-day-off share 休み. The Japanese prompts are unchanged; a shared noun is not a new context.",
+    "W25 fixed-order limitation: each item shows the target's three options; additionalCorrectOptions of listing-bread-milk .. listing-dictionary-shelf and listing-suggest-coffee .. listing-suggest-walk stay as in the target.",
+    "W25: learner text has no Latin letters. Russian conjunctions in the solved translations render each sentence in context; explanations state the Japanese function, and no Japanese connector is equated with a Russian conjunction or case.",
+    "W25: listing-meaning-piano-denial renders \"Identify the final polarity, not merely the presence of たり\" as «Смотрите, утвердительно или отрицательно заканчивается сказуемое, а не только есть ли в предложении たり.», spelling out \"final polarity\".",
+    "W25: the target's \"basic て/で attachment\" (listing-connections group label) and \"Basic affirmative て/で connections\" (connected-te construction) are both rendered with one term, «соединение через て/で»: «Перечисление: простое し и основное соединение через て/で» and «Основное утвердительное соединение через て/で».",
+    "W25: the 157 vocabulary spans keep the target segmentation and offsets; glosses are Russian, past forms add «; здесь — прошедшее время», and two glosses name the set phrase (人気がある, お腹がすく; see japaneseAdaptations).",
+    "W25 review 001 (O2, adopted): listing-keys-example .. listing-dictionary-shelf and listing-suggest-coffee .. listing-suggest-walk render the target's \"bare か\" in the explanation as «само по себе か» instead of «одно か», which could read as «один か».",
+    "W25 review 001 (O1, adopted): listing-te-good-view renders \"いい uses the よい stem here\" in the explanation as «Здесь て-форма いい строится от よい: よくて …», using the article's «て-форма» (l499).",
+    "W25 review 001 (O4, adopted): listing-meaning-hunger-reason glosses すいた as «пустеть; здесь — прошедшее время; お腹がすく: проголодаться»; it names the dictionary-form set phrase instead of quoting お腹がすいた with が against the prompt's お腹もすいたし, and adds the past-form note the other past forms carry.",
+    "W25 cue kept for answer determinacy (review 001, O3 not adopted): listing-shi-quiet-cafe .. listing-shi-negative-plan keep «без вежливого или расширенного окончания со связкой» for the target's \"not a polite or expanded copular ending\". Naming the excluded endings by example (for instance ですし) would model the accepted だし, and which fuller copular endings the target means is UNVERIFIED.",
+    "W25: All 36 vocabulary contexts reviewed in docs/grammar-vocabulary-review.json."
+   ],
+   "coverage": "complete",
+   "path": "grammar/listing-and-examples.json",
+   "reviewEvidence": [
+    "docs/translation-batches/w25-grammar-scope.json",
+    "docs/translation-batches/w25-closure-final.json",
+    "docs/translation-batches/w25-independent-review-001.md",
+    "docs/translation-batches/w25-review-resolution-001.md",
+    "docs/translation-batches/w25-independent-recheck-002.md",
+    "docs/translation-batches/w25-review-resolution-002.md",
+    "docs/translation-batches/w25-independent-recheck-003.md",
+    "docs/translation-batches/w25-grammar-reviewed-source.json",
+    "docs/grammar-vocabulary-review.json"
+   ],
+   "reviewStatus": "accepted",
+   "ruGitRawSha256": "557a63e778d0804673f9a9f77f113e48488255f1d0b81657843e44dccb95a57f",
+   "ruRawSha256": "557a63e778d0804673f9a9f77f113e48488255f1d0b81657843e44dccb95a57f",
+   "ruSha256": "557a63e778d0804673f9a9f77f113e48488255f1d0b81657843e44dccb95a57f",
+   "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+   "sourceRawSha256": "c644ed3f64af0ebed3246c7a77148ba9e830e89d9e36990d33c27dcd9cb2a7f7",
+   "sourceSha256": "c644ed3f64af0ebed3246c7a77148ba9e830e89d9e36990d33c27dcd9cb2a7f7"
   }
  ],
  "schemaVersion": 1,
