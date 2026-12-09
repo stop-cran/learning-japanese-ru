@@ -1,0 +1,332 @@
+{
+  "kind": "corrected-learner-mechanical-validation",
+  "date": "2026-12-09",
+  "ticket": "https://github.com/stop-cran/learning-japanese-ru/issues/191",
+  "supersedesForCurrentLearnerBytes": "w25-author-validation-001.json",
+  "publishedBaseline": "d7fd49e2ea52c40aa5226d7ad041789a4ef10450",
+  "englishTarget": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "learnerRevision": "1641ce5747dc38a9d4843bca105c87a23919e431",
+  "learnerChangesSinceValidation001": {
+    "fromRevision": "fa84cb4f7bc0675f8677cb6856cbcd66efe219c0",
+    "fromRevisionNote": "Validation 001 measured fa84cb4f. The next commit, ffc0e30c, adds only validation 001 and closure candidate 001, so its learner bytes equal those of fa84cb4f.",
+    "commits": [
+      {
+        "commit": "1641ce5747dc38a9d4843bca105c87a23919e431",
+        "files": [
+          {
+            "path": "grammar/listing-and-examples.json",
+            "lines": [
+              689,
+              761,
+              832,
+              1590,
+              2543,
+              2630,
+              3053
+            ],
+            "basis": "review 001 O2 (l689, l761, l832, l2543, l2630); O1 (l1590); O4 vocabulary gloss (l3053)"
+          },
+          {
+            "path": "manifest.json",
+            "basis": "regenerated with tools/build_manifest.py"
+          }
+        ]
+      }
+    ],
+    "check": "git diff fa84cb4f..1641ce57 changes grammar/listing-and-examples.json by 7 insertions and 7 deletions, one per line above (six explanation strings and one vocabulary gloss), and manifest.json by 2 insertions and 2 deletions; its other changes are the records w25-grammar-scope.json, w25-independent-review-001.md and w25-review-resolution-001.md and the two files ffc0e30c added. No article, word, kanji or other grammar path changes. From 1641ce57 to the acceptance revision only six developer files change (vocabulary inventory, tracking, progress, reviewed source, recheck 002 and resolution 002); no learner path and not manifest.json. The W25 checker and tools/test_w25_closure.py are byte-identical from fa84cb4f to the acceptance revision."
+  },
+  "generatedManifestRevision": "1641ce5747dc38a9d4843bca105c87a23919e431",
+  "acceptanceRevision": "0cffb26ef2d2a4417ec3f174f5b4088a90213c64",
+  "environment": "Windows, Python 3.13.14",
+  "manifest": {
+    "sha256": "482f50d067530aa5e2958a69423d701baefbab78378f2d7c463a5671de6350ff",
+    "bytes": 625066,
+    "entries": 6957,
+    "contentVersion": "0d85472827549502",
+    "generatedTwiceByteIdentically": true,
+    "output": "manifest.json: 6962 files incl. 3 images, 2 scene catalogs, 0 listening passages, 0 curriculum catalogs, 0 listening tasks, version 0d85472827549502",
+    "note": "tools/build_manifest.py ran twice on the working tree of the acceptance revision with this commit's record files present; both runs exited 0 and left manifest.json byte-identical to the bytes committed at 1641ce57, and git status reported it unchanged. entries counts the files map; the build line counts 6,962 files including 3 images and 2 scene catalogs. Validation 001 measured sha256 562cd51f243a99ad834da7cdc7b853a6a45a3748899c1f7eb386c40131a662ab and contentVersion 032c1f4a60f16741 before the review's learner fixes."
+  },
+  "contentValidator": {
+    "command": "python -X utf8 -B tools/validate.py",
+    "exit": 0,
+    "output": "0 error(s)"
+  },
+  "grammarValidators": [
+    {
+      "command": "python -X utf8 -B tools/validate_grammar.py",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "command": "python -X utf8 -B tools/validate_grammar_vocabulary.py",
+      "exit": 0,
+      "output": ""
+    }
+  ],
+  "vocabularyCoverage": {
+    "command": "python -X utf8 -B tools/grammar_vocabulary.py check --require-complete",
+    "exit": 0,
+    "summary": "Vocabulary coverage: 227/227 reviewed prompts; stage=pilot",
+    "appliedProposal": {
+      "file": "w25-review-proposal-002.json",
+      "entries": 36,
+      "bytes": 61499,
+      "sha256": "59a61f45a1867b8cfe7bf5e44d0994208de8010213a5758c75251a5e60d258a9",
+      "reviewer": "Copilot session 7617a471-e400-43d9-9455-f342518a8daf (independent W25 learner-content review)"
+    },
+    "note": "Proposal 002 records the 1641ce57 learner snapshot; its application with tools/grammar_vocabulary.py apply is committed in 0cffb26e and left the grammar bytes unchanged. Validation 001 recorded exit 1 with 36 exercises lacking a record, as expected before review. The proposal itself stayed in the reviewer's worktree and is not committed."
+  },
+  "unitTests": {
+    "command": "python -X utf8 -B -m unittest discover -s tools -p test_*.py",
+    "exit": 0,
+    "tests": 381,
+    "seconds": 87.14,
+    "baseTests": 360,
+    "note": "Ran on the working tree of the acceptance revision with this commit's two other record files present but untracked. Validation 001 recorded 381 tests in 85.178 s at fa84cb4f."
+  },
+  "closureSuites": {
+    "command": "python -X utf8 -B -m unittest discover -s tools -p test_w*_closure.py",
+    "exit": 0,
+    "tests": 254,
+    "seconds": 42.786,
+    "perWave": {
+      "w8": 4,
+      "w9": 7,
+      "w10": 9,
+      "w11": 6,
+      "w12": 8,
+      "w13": 9,
+      "w14": 12,
+      "w15": 16,
+      "w16": 19,
+      "w17": 17,
+      "w18": 22,
+      "w19": 14,
+      "w20": 17,
+      "w21": 12,
+      "w22": 18,
+      "w23": 18,
+      "w24": 25,
+      "w25": 21
+    },
+    "note": "Ran on the acceptance revision. No W8-W24 checker or test file differs between the published baseline and the acceptance revision."
+  },
+  "w25Closure": {
+    "checkerSha256": "213caeca656a1a61463119fa5856936a17558a676c4958571fa6147eee767319",
+    "testsSha256": "0d221c0aa27a797e2e8a94e9641b88f1f67150d1960e51a31f9a2d0e43ed0adc",
+    "fixtureTests": 21,
+    "mutants": {
+      "rerun": false,
+      "campaign": "002",
+      "ranAt": "2026-12-09T06:20:51+00:00",
+      "mutants": 136,
+      "kinds": {
+        "expect-true": 71,
+        "drop-append": 4,
+        "semantic": 61
+      },
+      "withTestErrors": 11,
+      "survived": 1,
+      "equivalent": [
+        {
+          "id": "M124",
+          "mutant": "semantic: article source not LF-normalized",
+          "line": 434
+        }
+      ],
+      "exhaustive": false,
+      "reason": "Carried from w25-mutation-sites-001.json, which records the one survivor's equivalence argument. The checker and tools/test_w25_closure.py are byte-identical from fa84cb4f to the acceptance revision, and the learner fixes change only six explanation strings and one vocabulary gloss, so campaign 002 applies unchanged."
+    },
+    "learnerRevisionWithoutLedger": {
+      "command": "python -X utf8 -B docs/translation-batches/w25-closure-check.py --revision 1641ce5747dc38a9d4843bca105c87a23919e431",
+      "exit": 0,
+      "errors": [],
+      "verifiedLedger": false,
+      "decisions": {
+        "unchanged": 1,
+        "author": 1,
+        "restore-next": 1
+      },
+      "outputSha256": "e5153ffafb93fec9d8fbc5dc9a1926df0c23370f3e91b7e84a0d8ba45d532220",
+      "outputBytes": 1740,
+      "note": "Run twice with identical bytes; the output is not committed. Apart from revision and verifiedLedger its content equals w25-closure-final.json. Closure candidate 001 measured fa84cb4f, before the review's learner fixes."
+    },
+    "acceptanceRevisionWithLedger": {
+      "command": "python -X utf8 -B docs/translation-batches/w25-closure-check.py --revision 0cffb26ef2d2a4417ec3f174f5b4088a90213c64 --ledger",
+      "exit": 0,
+      "errors": [],
+      "verifiedLedger": true,
+      "decisions": {
+        "unchanged": 1,
+        "author": 1,
+        "restore-next": 1
+      },
+      "output": "w25-closure-final.json",
+      "outputSha256": "f784c78b6fdf77f7f804fd5be52d85ca0a7cf039ceb6c86442d2f6575e22b5a7",
+      "note": "A second run gave identical bytes. The article is unchanged; the listing set is authored with 428 translated strings and all 152 word links kept; n5-foundation-connections restores the listing-tari next entry at lines 312-318."
+    },
+    "learnerRevisionWithLedgerNegativeControl": {
+      "revision": "1641ce5747dc38a9d4843bca105c87a23919e431",
+      "command": "python -X utf8 -B docs/translation-batches/w25-closure-check.py --revision 1641ce5747dc38a9d4843bca105c87a23919e431 --ledger",
+      "exit": 1,
+      "errors": 8,
+      "breakdown": [
+        "grammar/listing-and-examples.json: ledger record missing",
+        "grammar/n5-foundation-connections.json: ledger ruRawSha256 differs",
+        "grammar/n5-foundation-connections.json: ledger ruGitRawSha256 differs",
+        "grammar/n5-foundation-connections.json: ledger LF Russian hash differs",
+        "grammar/n5-foundation-connections.json: W25 evidence missing",
+        "grammar/n5-foundation-connections.json: ledger source commit differs",
+        "grammar/n5-foundation-connections.json: one W25 adaptation expected",
+        "grammar/n5-foundation-connections.json: W25 evidence is not the one added review evidence"
+      ],
+      "outputSha256": "37021deb0512d774b29f40ec3672ca30b5cfd2e0bc426c5acadda0938e6e3ee3",
+      "note": "Run twice with identical bytes; the output is not committed. At 1641ce57 the learner bytes equal those of the acceptance revision, while docs/translation-tracking.json, docs/translation-progress.json and docs/grammar-vocabulary-review.json are still the published baseline's, so --ledger fails on exactly the two ledger changes the wave needs: the missing listing record and the n5-foundation-connections update."
+    }
+  },
+  "historicalReplay": {
+    "rerun": false,
+    "acceptedTrees": {
+      "w8": [
+        "c9042d017c509e9e34b09b75ab365998936f913a",
+        0
+      ],
+      "w9": [
+        "0d2a21d268687a5ecb7dc62acc0657e8adb1a287",
+        0
+      ],
+      "w10": [
+        "d9381479af052f59cfc39da44b4c87484baa3412",
+        0
+      ],
+      "w11": [
+        "8364ea0a24af1194fdae97db2fff7f0d808480eb",
+        0
+      ],
+      "w12": [
+        "1ea9a086ddee149ac23b7a4b034e702bd39d637f",
+        0
+      ],
+      "w13": [
+        "84f30c232864b979f6dd3ed8c51e6ff829963c9b",
+        0
+      ],
+      "w14": [
+        "88b00032bb52a06d598b63d04fef60570de1d2b6",
+        0
+      ],
+      "w15": [
+        "56344ff8bd78a56812118c99906233dbaec83056",
+        0
+      ],
+      "w16": [
+        "4e3af28c5b26a4c335597fda45fb1bd300f8d798",
+        0
+      ],
+      "w17": [
+        "8ce19763d6d6019fa3e8465cdbaa92b496684346",
+        0
+      ],
+      "w18": [
+        "0816548a1fdd8c7cda256a8afe8b308f16cd02ce",
+        0
+      ],
+      "w19": [
+        "1bf9f9fe66a887528f7d8c135581624527e5f535",
+        0
+      ],
+      "w20": [
+        "17c884907303383ae9514a2446ff9e82f369ceb1",
+        0
+      ],
+      "w21": [
+        "d0286c14b5afbff5b25ccc30ca93db899992a4b3",
+        0
+      ],
+      "w22": [
+        "df10e4b548d9b09a55f15833868fdc3219a86598",
+        0
+      ],
+      "w23": [
+        "ff7e82b5af34e57c093a2a465c0b4515bd1b7735",
+        0
+      ],
+      "w24": [
+        "60807e548c3cefd895e8330d19d4e2bbaa7b98ac",
+        0
+      ]
+    },
+    "acceptedTreesSource": "Carried from w25-author-validation-001.json. W8-W23 were not rerun because the accepted trees and their checkers are immutable Git objects. W24 was replayed with --ledger on its acceptance revision during this validation: exit 0, 0 errors, verifiedLedger true, 24.5 s.",
+    "liveErrorsOnRevision": {
+      "revision": "0cffb26ef2d2a4417ec3f174f5b4088a90213c64",
+      "w8": 8,
+      "w9": 18,
+      "w10": 1198,
+      "w11": 1,
+      "w12": 1041,
+      "w13": 1017,
+      "w14": 875,
+      "w15": 817,
+      "w16": 632,
+      "w17": 556,
+      "w18": 255,
+      "w19": 342,
+      "w20": 191,
+      "w21": 244,
+      "w22": 126,
+      "w23": 150,
+      "w24": 2,
+      "w25": 0
+    },
+    "note": "Live counts ran without the ledger and are informational: those checkers are receipts bound to their own trees. Against validation 001 (fa84cb4f) only W19 (335 to 342), W21 (237 to 244) and W23 (143 to 150) change; each adds 7 errors and none disappears. The 7 added errors in each are exactly the 7 W25 record files added after fa84cb4f (author validation 001, closure candidate 001, review 001, resolution 001, recheck 002, resolution 002 and reviewed source), each reported as a change outside that wave's scope. Those three checkers count every changed path except the shared ledger, progress and vocabulary-review files; the others count only runtime files. The three files this commit adds will be reported the same way by those three checkers. Validation 001's liveDeltaAgainstBase still holds: 2 runtime errors in each of W13-W18, W20, W22 and W24, and 6 W25 files in each of W19, W21 and W23. The W25 checker reports 0 errors without the ledger at the acceptance revision and 1 (the missing W25 file) on the published baseline. No historical checker was edited."
+  },
+  "postManifestArchiveBudget": {
+    "command": "python -X utf8 -B tools/check_content_budget.py",
+    "exit": 0,
+    "files": 6971,
+    "entries": 6980,
+    "retainedBytes": 21514110,
+    "inflatedBytes": 21532274,
+    "localZipBytes": 10380914,
+    "listeningTaskMediaBytes": 0,
+    "note": "The published baseline measures 6,970 files, 6,979 entries and 21,354,592 retained bytes; validation 001 measured 21,514,014 retained, 21,532,178 inflated and 10,380,888 local ZIP bytes before the review's learner fixes."
+  },
+  "afterIndependentRecheck": {
+    "contentVersion": [
+      "b43f61455d96f216",
+      "0d85472827549502"
+    ],
+    "progress": {
+      "reviewed-current": [
+        6093,
+        6094
+      ],
+      "source-changed": [
+        868,
+        868
+      ],
+      "pending": [
+        4088,
+        4087
+      ],
+      "draft-reviewed-runtime-blocked": [
+        2,
+        2
+      ]
+    },
+    "progressGeneratedTwiceSha256": "8d259b7a24f5fbbea88b2c9988bde45e51799dda64103defec93b09d309fcf1b",
+    "trackingSha256": "bc8d2fb6c0af8ac0fb3ca6a4b86c89ae8d30c9212c1846f3b8399df9ee4162b2",
+    "reviewedSourceSha256": "29b8d7160736ee7ebc827378d6b719d5e12ecdea2747949193e510ae186a8406",
+    "vocabularyReviewSha256": "2fd1d6f29635f62655f64a20064d9b72dcab38788d96769447273d540b627833",
+    "audit": "From the published baseline d7fd49e2 to the acceptance revision, tracking grows from 6,961 to 6,962 records: grammar/listing-and-examples.json is added and grammar/n5-foundation-connections.json is updated (one W25 adaptation note, W25 review evidence, Russian hashes for its restored bytes 707af9d2f2e67dd3a62cee00d6aae7a3903668f426a4416f637e204f6c8d07f1, and sourceCommit d63eadfa); none is removed. The n5-foundation-connections source bytes at Pilot B's 5f460b85 equal those at d63eadfa (SHA-256 594d65c96d24698e7e10ff246c9fe85ed2b83cfe80e56bc1bc40338769e97490), so moving its sourceCommit rests on that byte check. omittedOptionalLinks (658 values on 420 records), omittedQuizExclusions (65 on 24) and omittedQuizReadings (2 on 2) are unchanged. No top-level field changes; checkpoint stays null.",
+    "evidencePaths": "The two W25 tracking records cite 9 and 3 evidence paths, the progress entries cite the same 9 and 3, and the reviewed-source record cites 5: 29 citations of 11 distinct paths. With w25-closure-final.json and w25-independent-recheck-003.md committed here, a script confirmed that all 11 exist and that no record cites a path twice."
+  },
+  "disclosures": [
+    "translation_progress refuses to overwrite its output, so docs/translation-progress.json was regenerated twice into a temporary directory and copied; the two outputs were identical.",
+    "The acceptance ledger was written by a session helper that does not check evidence presence, before w25-closure-final.json and w25-independent-recheck-003.md existed; recheck 003 reported this as incomplete evidence closure at the acceptance revision. The --ledger run above verified the accepted ledger, and this commit adds both cited files; with them present, a script confirmed all 29 citations (11 distinct paths) exist and none is doubled. docs/translation-tracking.json was not rewritten (SHA-256 bc8d2fb6c0af8ac0fb3ca6a4b86c89ae8d30c9212c1846f3b8399df9ee4162b2).",
+    "The independent reviewer rechecked the acceptance revision 0cffb26e in recheck 003. The commit adding this record, the closure-final output and the recheck 003 record is checked by script and, before merge, by the self-review; the independent reviewer did not recheck it.",
+    "Review 001's optional O3 (the intended range of the expanded copular ending in three instructions) was not adopted; that range remains UNVERIFIED."
+  ],
+  "limits": "These checks measure the learner bytes at 1641ce57, the manifest generated at 1641ce57 and the ledger accepted at 0cffb26e. They are not a semantic verdict, and they do not cover GitHub CI, a public archive or device behavior. The progress statuses are the generator's output for this ledger and tree, not a claim that a source unit is fully translated. The mutation campaign is not exhaustive. Review 001 (snapshot ffc0e30c, learner bytes of bf8374ba) read all 36 exercises of the set against the English target, the restored next entry, the article checks and the linked word cards. Recheck 002 (1641ce57) reread the seven changed exercises and applied and checked vocabulary proposal 002 in a disposable copy. Recheck 003 (0cffb26e) checked the records, the applied inventory, tracking, the progress reproduction and the --ledger closure run. The reviewers did not rerun the 381-test suite, the mutation campaign or the historical replays. The inherited disclosure limitations recorded in review 001 (among them #29 explaining でも, など and とか before #30) and O3's scope remain as recorded. There is no native-speaker claim and no release, device, media or checkpoint authority. Local paths are written as [local temporary path]."
+}
