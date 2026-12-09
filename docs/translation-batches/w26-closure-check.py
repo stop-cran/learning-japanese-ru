@@ -28,7 +28,7 @@ DEFERRED = frozenset()
 RU_ONLY_EXCLUSIONS = {f"kanji/{k}.md": list(v) for k, v in {
     "軽": "易楽", "焼": "燃揚", "磨": "研", "祈": "願", "肌": "皮", "販": "売", "貿": "商換", "踊": "舞",
     "録": "記誌籍", "革": "皮肌改", "旧": "古元", "氷": "凍", "県": "府", "緑": "青", "胸": "乳感情", "誌": "記",
-    "陸": "六", "巨": "大", "枝": "支"}.items()}
+    "陸": "六", "巨": "大", "枝": "支"}.items()} | {"words/大して.md": ["なにも"]}
 # Curated distractors whose source kanji has no Russian lesson, replaced in the same position.
 REPLACED_DISTRACTORS = {f"kanji/{k}.md": v for k, v in {
     "軽": {"怪": "径"}, "燃": {"械": "灯"}, "爆": {"替": "暮"}, "磨": {"歴": "原", "庫": "座"}, "肌": {"机": "処"},
