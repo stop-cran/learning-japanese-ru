@@ -1,0 +1,130 @@
+"""Exercise the wave proof with real Markdown and deliberately bad candidates."""
+
+import copy
+import hashlib
+import json
+from pathlib import Path
+import runpy
+import unittest
+
+
+SCRIPT = Path(__file__).resolve().parents[1] / "docs/translation-batches/w28-closure-check.py"
+K, W, S = "kanji/帝.md", "words/皇帝.md", "strokes/帝.json"
+OLD, DEFER, OTHER = "kanji/皇.md", "kanji/国.md", "words/他.md"
+COHORT = {K, W}
+
+
+def md(front, body):
+    return f"---\n{front}\n---\n{body}\n".encode()
+
+
+def raw(text):
+    return text.encode()
+
+
+class W28Proof(unittest.TestCase):
+    def setUp(self):
+        self.assertTrue(SCRIPT.is_file(), "W28 proof is not implemented")
+        self.proof = runpy.run_path(str(SCRIPT))
+        p = "quizOnyomi: [オウ]\nquiz_exclusions: [国]\ndistractors: [国]"
+        q = "quizOnyomi: [コウ, オウ]\nquiz_exclusions: [帝, 国]\ndistractors: [帝]"
+        self.base = {OLD: md(p, "帝\nПрежняя практика.\n\nПример."), DEFER: md("title: страна", "帝"),
+                     OTHER: md("title: другое", "другое")}
+        self.en = {K: md("title: emperor\ndistractors: [無]", "[無](無.md)"),
+                   S: b"stroke\r\n", W: md("title: emperor\nkanji: [皇, 帝]", "[帝](../kanji/帝.md) [皇](../kanji/皇.md)\n- 皇帝です。 (こうていです。)"),
+                   OLD: md(q, "[帝](帝.md)\n| コウ | on | [皇帝](../words/皇帝.md) |"), DEFER: md("title: country", "[帝](帝.md)"),
+                   OTHER: md("title: other", "other")}
+        self.ru = {**self.base, K: md("title: император\ndistractors: [国]\nquiz_exclusions: [皇]", "無"),
+                   W: md("title: император\nkanji: [皇, 帝]", "[帝](../kanji/帝.md) и [皇](../kanji/皇.md)\n- 皇帝です。 (こうていです。) — Это император."),
+                   S: b"stroke\r\n", OLD: md(q, "[帝](帝.md)\n[皇帝](../words/皇帝.md).")}
+        self.register = {OLD: {str(n): {"before": a, "after": b} for n,a,b in (
+            (2, "quizOnyomi: [オウ]", "quizOnyomi: [コウ, オウ]"), (3, "quiz_exclusions: [国]", "quiz_exclusions: [帝, 国]"),
+            (4, "distractors: [国]", "distractors: [帝]"), (6, "帝", "[帝](帝.md)"),
+            (7, "Прежняя практика.", None), (8, "", None), (9, "Пример.", "[皇帝](../words/皇帝.md)."))}}
+        self.guards, self.subs = {K: ["皇"]}, {K: {"無": "国"}}
+
+    def audit(self, **kw):
+        return self.proof["audit"](self.base, self.en, self.ru, COHORT, self.register,
+                                   self.guards, self.subs, {DEFER}, **kw)["errors"]
+
+    def test_exact_candidate_and_blank_line_deletion(self):
+        self.assertEqual([], self.audit())
+        self.register[OLD]["8"]["before"] = "Прежняя практика."
+        self.assertTrue(any("anchor" in e for e in self.audit()))
+
+    def test_unregistered_bytes_and_wrapper_count(self):
+        self.ru[OLD] += b"\n"
+        self.assertTrue(any("registered bytes" in e for e in self.audit()))
+        self.ru[OLD] = self.ru[OLD].replace(raw("[帝](帝.md)"), raw("帝"))
+        self.assertTrue(any("inbound" in e for e in self.audit()))
+
+    def test_register_cannot_authorize_wrong_restored_lists(self):
+        for key, n, wrong in (("quizOnyomi", "2", "quizOnyomi: [オウ, コウ]"),
+                              ("quiz_exclusions", "3", "quiz_exclusions: [国, 帝]"),
+                              ("distractors", "4", "distractors: [国]")):
+            with self.subTest(key=key):
+                row=self.register[OLD][n]; before=row["after"]; data=self.ru[OLD]
+                self.ru[OLD]=data.replace(raw(before),raw(wrong)); row["after"]=wrong
+                self.assertTrue(any(key in e for e in self.audit()))
+                self.ru[OLD]=data;row["after"]=before
+
+    def test_scope_and_raw_stroke_bytes(self):
+        self.ru[S]=b"stroke\n"
+        self.ru.pop(W)
+        self.ru[DEFER]+=b"!"
+        self.ru[OTHER]+=b"!"
+        errors=self.audit()
+        for p in (S,W,DEFER,OTHER):
+            with self.subTest(path=p):
+                self.assertTrue(any(e.startswith(p+":") for e in errors))
+
+    def test_new_card_contract_and_word_examples(self):
+        self.ru[K]=self.ru[K].replace(raw("distractors: [国]"),raw("distractors: [皇]")).replace(raw("[皇]"+'\n---'),raw("[]"+'\n---'))
+        self.ru[W]=self.ru[W].replace(raw("kanji: [皇, 帝]"),raw("kanji: [皇]")).replace(raw(" (こうていです。)"),raw("（こうていです。）")).replace(raw("[帝](../kanji/帝.md)"),raw("帝"))
+        errors=self.audit()
+        for term in ("distractors","quiz_exclusions","metadata","example","outbound"):
+            with self.subTest(guard=term):
+                self.assertTrue(any(term in e for e in errors),errors)
+
+    def test_register_does_not_authorize_prose_on_a_wrapper_only_card(self):
+        self.en[OTHER]=md("title: other","[帝](../kanji/帝.md)")
+        self.base[OTHER]=md("title: другое","帝 и далее.")
+        self.ru[OTHER]=md("title: другое","[帝](../kanji/帝.md) и далее.")
+        self.register[OTHER]={"4":{"before":"帝 и далее.","after":"[帝](../kanji/帝.md) и далее."}}
+        self.assertEqual([],self.audit())
+        self.register[OTHER]["4"]["after"]="[帝](../kanji/帝.md) и ещё."
+        self.ru[OTHER]=md("title: другое","[帝](../kanji/帝.md) и ещё.")
+        self.assertTrue(any("unwrapping" in e for e in self.audit()))
+
+    def test_other_runtime_namespaces_cannot_escape_the_revision_proof(self):
+        self.assertIn("outside_runtime", self.proof, "out-of-scope runtime changes must be rejected")
+        self.assertEqual([],self.proof["outside_runtime"](["manifest.json","docs/note.md","kanji/帝.md"]))
+        self.assertEqual(["images/extra.webp","content-language.json"],
+                         self.proof["outside_runtime"](["images/extra.webp","content-language.json"]))
+
+    def test_ledger_binds_bytes_and_accounts_for_omissions_both_ways(self):
+        def rec(p,ru):
+            h=lambda b:hashlib.sha256(b).hexdigest()
+            return dict(path=p,reviewStatus="accepted",coverage="complete",sourceCommit=self.proof["SOURCE"],
+                        sourceRawSha256=h(self.en[p]),sourceSha256=h(self.en[p].replace(b"\r\n",b"\n")),
+                        ruGitRawSha256=h(ru),ruRawSha256=h(ru),ruSha256=h(ru.replace(b"\r\n",b"\n")),
+                        reviewEvidence=[self.proof["EVIDENCE"]],adaptations=["W28: fixture"])
+        baseline={p:rec(p,b) for p,b in self.base.items()}
+        baseline[OLD].update(omittedOptionalLinks=["帝.md","../words/皇帝.md"],omittedQuizReadings={"quizOnyomi":["コウ"]},omittedQuizExclusions=["帝"])
+        baseline[DEFER]["sourceSha256"]="older"
+        records={**copy.deepcopy(baseline),**{p:rec(p,self.ru[p]) for p in (K,W,OLD,S)}}
+        records[K]["omittedOptionalLinks"]=["無.md"]
+        self.assertEqual([],self.audit(records=records,base_records=baseline))
+        del records[K]["omittedOptionalLinks"]
+        records[OLD]["omittedQuizReadings"]={"quizOnyomi":["コウ"]}
+        records[S]["ruRawSha256"]="wrong"
+        records[OTHER]["coverage"]="partial"
+        baseline[OLD]["originalClaim"]="preserve"
+        errors=self.audit(records=records,base_records=baseline)
+        for token in ("omittedOptionalLinks","omittedQuizReadings","ruRawSha256","other ledger fields",OTHER):
+            self.assertTrue(any(token in e for e in errors),errors)
+
+    def test_audited_revision_cannot_extend_edit_register(self):
+        register=json.dumps(self.register,ensure_ascii=False).encode()
+        with self.assertRaisesRegex(ValueError,"register"):
+            self.proof["read_register"](register,hashlib.sha256(register+b"\n").hexdigest())
