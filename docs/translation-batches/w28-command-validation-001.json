@@ -1,0 +1,31 @@
+{
+ "scope": "Author command-level test addendum; no checker, learner, manifest or ledger bytes changed. This does not accept a translation.",
+ "checkedHead": "99587030b2d09d1e8eff5311ab448250706e6d6f",
+ "finding": "The prior suite did not call the W28 command or execute its entry point. Eight independent command-specific mutants survived all 16 tests, including always returning exit 0. The earlier guard inventories are receipts for their named sites only.",
+ "liveCommand": [
+  {"mode": "candidate only", "exit": 0, "verifiedLedger": false, "errors": 0},
+  {"mode": "--ledger on unaccepted draft", "exit": 1, "verifiedLedger": false, "errors": 563}
+ ],
+ "newTests": {
+  "test_command_distinguishes_candidate_from_verified_tracking": {
+   "inputs": "Git adapter fixtures and actual audit: unverified good candidate; verified complete candidate; changed protected path; incomplete ledger.",
+   "kills": ["other-runtime", "missing-ledger-path", "always-succeed", "always-fail", "always-verified", "verified-with-errors", "verified-without-ledger", "omit-ledger-check", "omit-protected-diff"]
+  },
+  "test_script_propagates_failure_on_an_empty_revision": {
+   "inputs": "Actual __main__ block, real pinned register, empty Git tree and captured SystemExit and diagnostic output.",
+   "kills": ["missing-card", "always-succeed", "discard-exit"]
+  }
+ },
+ "additionalMutantSites": {
+  "always-succeed": "Line 230: return zero unconditionally.",
+  "always-fail": "Line 230: return one unconditionally.",
+  "discard-exit": "Line 234: call main without propagating its result to the interpreter.",
+  "always-verified": "Line 225: report every result as ledger-verified.",
+  "verified-with-errors": "Line 225: report ledger verification whenever requested, including on failure.",
+  "verified-without-ledger": "Line 225: report ledger verification from an empty error list alone.",
+  "omit-ledger-check": "Line 222: supply no candidate ledger even when requested.",
+  "omit-protected-diff": "Line 224: ignore protected runtime changes from the revision diff."
+ },
+ "replay": "With the two new tests, each of the 43 isolated mutations (the preceding 35 plus these eight) caused at least one assertion failure, not a harness error; every one of the 18 focused methods killed at least one mutant.",
+ "earlierReceipts": ["docs/translation-batches/w28-author-validation-001.json", "docs/translation-batches/w28-mutation-sites-002.json", "docs/translation-batches/w28-source-locator-adjudication.json"]
+}

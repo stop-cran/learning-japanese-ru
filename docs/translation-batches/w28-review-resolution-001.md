@@ -1,0 +1,23 @@
+# W28 — response to the first independent review, 2026-12-10
+
+The [review](w28-independent-review-001.md) covers the candidate `973692ff1047faa835837b26682e7502fc8bc3cb` against RU `5cac72e7089fd550ba98fbe7776ebdec03fff156` and EN `d63eadfadc0f2615c8266870c5c8a3d61ddf273f`. One native read-only reviewer (`e7a9c42e-8da8-455f-9ebd-3870847d46d1`) started at 03:08:32.775 UTC and delivered the report at 03:33:36.951 UTC. The stored LF transcript, with one final newline, is 9,597 bytes, SHA-256 `d5f2082f663c842431eb5c4fa04d8ad87d06e034ce56cd12f6c9d11de6bfa993`; this is not a hash of the transport. No model family is asserted. The verdict applies to the learner bytes and evidence explicitly listed in the report, not release readiness.
+
+| Finding | Author disposition on the successor (independent recheck pending) |
+|---|---|
+| F1: 簡–札, 簡–単 | Fixed on 簡 only. 札/簡（ふだ）includes the ticket/tag sense without a spelling restriction (JMdict 1298970); 簡 and 単 both support simplicity (the two lessons and 簡単, 1214330). Added the two direct guards; the text still distinguishes the さつ reading and banknote sense. |
+| F2: 齢–年, 齢–歯 | Fixed on 齢 only. JMdict 1468060 includes age for 年/歳（とし）; 1557940 records 齢/歯（よわい）in the age sense. The RU option «возраст; прожитые годы» can answer the other bare forms. This is not a claim that «зуб» answers 齢. Added 年 and 歯 after 歳. 歯 was also first in the source curated list: explicitly removed it from the curated choices rather than retaining a contradictory exclusion or inventing a substitute. 冷 and 令 remain in source order; both exist, and two is the validator minimum. The visual comparison with 歯 remains in the lesson. |
+| F3: 樹–立 | Fixed on 樹 only. Its title «дерево; основывать» and 立's «стоять; устанавливать» intersect in establishing something; the two lessons explicitly describe this. Added 立 after 木 and 設. The comparison remains available to the learner. |
+| F4: 渡航 | Fixed in 航: «поездка за границу (самолётом или судном)». The [Digital Daijisen entry](https://www.weblio.jp/content/渡航) specifies overseas travel by air or water. The source `kanji/航.md:34` and JMdict 1444700 give broader glosses. Neither the Japanese spelling nor the reading changed. The EN wording and the 齢/歯 curated comparison were reported to the program coordinator, not filed as English issues. |
+
+Five direct Russian-only values bring the count from 31 on 21 incoming lessons to **36 on 22**. No title changed. These are semantic guards, not additional lexical title hits, a transitive group, a claim of frequent ambiguity or an observed device failure. There are still **eight absent-destination substitutions** on five lessons; removing the **one present but semantically guarded source foil** on 齢 is a separate adaptation. The 19 restorative positions on existing cards do not change. No existing card was revised in response to this review.
+
+| Learner file | Original candidate raw SHA-256 | Corrected raw SHA-256 |
+|---|---|---|
+| `kanji/簡.md` | `c5713b705755f20747166cbdb75875cd4d174bbdb670fe9ef5cf4aea07a6339d` | `4a3be944badd1fcb965c06ff59b27e5193c88b862e3be5f47d3e7b9630cb8d01` |
+| `kanji/齢.md` | `a624a15b97fbc7b9b4783387aa2c0b4041e72c8501e577c3c21c5b85fa65b840` | `80a6b6d47c50bb3db27a58458a9e3c623249c0d68e1428b8e5b82b501d18b363` |
+| `kanji/樹.md` | `0bc52398470959275e83ee709eb10e946fe6c04ae134c8849a5b8e7c84429b8b` | `16acf2a0cdb81dd31a5ddd4da8aebfa7e20848fb7cf7a19d27ae70f8740d7147` |
+| `kanji/航.md` | `981bc227156baaaa5d6fc401a437eeded1b4a3b22cabc0eb95d74e434c459680` | `bf0f6f27cb59b3ce5526f61d29937e7d9a8bae705f4983f5f2ca9814a2275aef` |
+
+The [original intake](w28-intake.json) and [original title decisions](w28-mixed-reconciliation.md) stay bound to the initial candidate. The reviewer compared every assigned learner line to EN, consulted entries for 225 of the 275 referenced JMdict IDs, and listed the 50 not independently reread. No claim of exhaustive dictionary review, device execution, source acceptance or checkpoint is made here.
+
+Author checks on these corrected bytes: W15 screen 80,143 pairs / 38 hits / no equal full titles; the three unguarded lexical hits are unchanged. The validator reported zero errors; 455 unit tests passed. The [updated mutation matrix](w28-mutation-sites-003.json) binds all 45 isolated sites to failing assertions from 19 focused methods. Deterministic manifest `0e5bfe5fc7994cea` (four file-map hashes changed from the initial candidate); post-manifest budget: 7,184 files, 7,193 entries, 22,381,020 retained bytes, 22,399,184 inflated bytes, local ZIP 10,727,350 bytes. The ledger remains unchanged and generated progress still records the candidate as unaccepted.

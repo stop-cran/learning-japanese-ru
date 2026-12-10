@@ -1,0 +1,24 @@
+{
+ "scope": "W28 author self-review F2; checker and tests only. No lesson or ledger entry is accepted by this receipt.",
+ "reviewedCandidate": "973692ff1047faa835837b26682e7502fc8bc3cb",
+ "previousProof": "ca6ad151155c3bad76db974844f171263701bef9",
+ "base": "5cac72e7089fd550ba98fbe7776ebdec03fff156",
+ "target": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "observation": "35 existing registered word rows cite 6af98cb717755690a9ca793e5454a96ebd7a8f9f. For each, the blob bytes at that revision and at the pinned target were compared directly: they are identical and match both the base ledger's raw and LF-normalized SHA-256. The SHA-256 of their sorted UTF-8 paths, each followed by LF, is 122b54b01749f372f91489df0a2cd9bae7866dc3226a1d75153aed445a66dda2.",
+ "finding": "The original candidate requires sourceCommit to equal the reviewed target and also treats the field as immutable on an existing row. Neither the old nor the correct target locator can satisfy both requirements.",
+ "resolution": "Permit the sourceCommit field alone to be rebound to the pinned target. Keep the existing raw and normalized source-hash equality, prior metadata, review history, evidence, and omission checks. Source-changed and out-of-scope rows stay immutable.",
+ "redBeforeFix": "The correctly rebound fixture failed with 'other ledger fields changed'.",
+ "mutationReplay": {
+  "priorSites": "docs/translation-batches/w28-mutation-sites-002.json",
+  "independentlyMutatedSites": 35,
+  "focusedMethods": 16,
+  "allMutantsKilledByAssertions": true,
+  "allMethodsKilledAMutant": true,
+  "newMethod": "test_unchanged_source_bytes_can_be_rebound_only_to_the_reviewed_target",
+  "newMethodKills": [
+   "rebound-locator: make sourceCommit immutable again; rejects the correctly rebound row",
+   "must-use-target-locator: remove the pinned locator equality check; accepts retaining the wrong locator",
+   "ledger-hashes: remove the shared accepted-field equality check; accepts retaining the wrong locator"
+  ]
+ }
+}
