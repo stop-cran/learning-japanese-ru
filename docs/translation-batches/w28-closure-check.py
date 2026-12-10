@@ -33,6 +33,14 @@ def read_register(data, expected):
     return json.loads(data)
 
 
+def tracking_records(data):
+    rows = json.loads(data)["records"]
+    records = {r["path"]: r for r in rows}
+    if len(records) != len(rows):
+        raise ValueError("duplicate tracking path")
+    return records
+
+
 def outside_runtime(paths):
     protected = ("images/", "scenes/", "listening/", "audio/", "listening-tasks/",
                  "task-images/", "task-audio/", "reading-images/")
@@ -209,11 +217,7 @@ def main():
     rev = git("rev-parse","--verify",args.revision+"^{commit}").decode().strip()
     edits = read_register(git("cat-file","blob",rev+":"+REGISTER),REGISTER_HASH)
     def tracking(ref):
-        data=json.loads(git("cat-file","blob",ref+":docs/translation-tracking.json"))
-        records={r["path"]:r for r in data["records"]}
-        if len(records)!=len(data["records"]):
-            raise ValueError("duplicate tracking path")
-        return records
+        return tracking_records(git("cat-file","blob",ref+":docs/translation-tracking.json"))
     report = audit(tree(BASE),tree(SOURCE),tree(rev),COHORT,edits,GUARDS,SUBSTITUTES,DEFERRED,
                    tracking(rev) if args.ledger else None,tracking(BASE) if args.ledger else None)
     paths = git("diff","--name-only","--no-renames","-z",BASE,rev).decode().split("\0")

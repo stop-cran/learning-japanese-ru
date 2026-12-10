@@ -1,0 +1,338 @@
+{
+ "kind": "W28 author supplemental mutation evidence; no learner bytes changed and no source acceptance is inferred",
+ "dateUtc": "2026-12-10T03:15:04.320962+00:00",
+ "priorCandidate": "973692ff1047faa835837b26682e7502fc8bc3cb",
+ "priorReceipt": "docs/translation-batches/w28-author-validation-001.json",
+ "initialFinding": "Nine additional independent guard removals survived the initial nine tests. They were outside the initial list of 20 tested mutation sites. The initial result still stands for that list.",
+ "previouslySurvivingMutants": {
+  "available-reading-example": {
+   "line": 105,
+   "tests": 9,
+   "failures": [],
+   "errors": []
+  },
+  "unlisted-inbound": {
+   "line": 120,
+   "tests": 9,
+   "failures": [],
+   "errors": []
+  },
+  "unlisted-runtime-path": {
+   "line": 116,
+   "tests": 9,
+   "failures": [],
+   "errors": []
+  },
+  "register-extra-path": {
+   "line": 155,
+   "tests": 9,
+   "failures": [],
+   "errors": []
+  },
+  "existing-ledger-source": {
+   "line": 167,
+   "tests": 9,
+   "failures": [],
+   "errors": []
+  },
+  "new-ledger-row": {
+   "line": 169,
+   "tests": 9,
+   "failures": [],
+   "errors": []
+  },
+  "review-evidence": {
+   "line": 175,
+   "tests": 9,
+   "failures": [],
+   "errors": []
+  },
+  "review-adaptation": {
+   "line": 175,
+   "tests": 9,
+   "failures": [],
+   "errors": []
+  },
+  "prior-review-and-adaptations": {
+   "line": 185,
+   "tests": 9,
+   "failures": [],
+   "errors": []
+  }
+ },
+ "procedure": "Each site was weakened separately in an isolated copy. The unmodified checker passes all 15 focused tests, including the duplicate-path parser test. Every listed mutant produced an assertion failure, not a harness error; subtests count once toward their test method.",
+ "hashes": {
+  "docs/translation-batches/w28-closure-check.py": "9c609b6348b4cdff726be0978ff07f61a4343153240ae4721beadd3193c5b62b",
+  "tools/test_w28_closure.py": "cf8f853543f154fcdfd8d55bca7760ca93c24e2fbe5f03f38c6f88147cf8318c"
+ },
+ "mutants": {
+  "register-hash": {
+   "line": 31,
+   "failures": [
+    "test_w28_closure.W28Proof.test_audited_revision_cannot_extend_edit_register"
+   ],
+   "errors": [],
+   "tests": 15
+  },
+  "line-before": {
+   "line": 55,
+   "failures": [
+    "test_w28_closure.W28Proof.test_exact_candidate_and_blank_line_deletion"
+   ],
+   "errors": [],
+   "tests": 15
+  },
+  "registered-bytes": {
+   "line": 138,
+   "failures": [
+    "test_w28_closure.W28Proof.test_unregistered_bytes_and_wrapper_count"
+   ],
+   "errors": [],
+   "tests": 15
+  },
+  "inbound": {
+   "line": 139,
+   "failures": [
+    "test_w28_closure.W28Proof.test_unregistered_bytes_and_wrapper_count"
+   ],
+   "errors": [],
+   "tests": 15
+  },
+  "field-order": {
+   "line": 155,
+   "failures": [
+    "test_w28_closure.W28Proof.test_register_cannot_authorize_wrong_restored_lists (key='quizOnyomi')",
+    "test_w28_closure.W28Proof.test_register_cannot_authorize_wrong_restored_lists (key='quiz_exclusions')",
+    "test_w28_closure.W28Proof.test_register_cannot_authorize_wrong_restored_lists (key='distractors')"
+   ],
+   "errors": [],
+   "tests": 15
+  },
+  "scope": {
+   "line": 129,
+   "failures": [
+    "test_w28_closure.W28Proof.test_scope_and_raw_stroke_bytes (path='words/他.md')"
+   ],
+   "errors": [],
+   "tests": 15
+  },
+  "deferred": {
+   "line": 120,
+   "failures": [
+    "test_w28_closure.W28Proof.test_scope_and_raw_stroke_bytes (path='kanji/国.md')"
+   ],
+   "errors": [],
+   "tests": 15
+  },
+  "raw-stroke": {
+   "line": 88,
+   "failures": [
+    "test_w28_closure.W28Proof.test_scope_and_raw_stroke_bytes (path='strokes/帝.json')"
+   ],
+   "errors": [],
+   "tests": 15
+  },
+  "missing-card": {
+   "line": 91,
+   "failures": [
+    "test_w28_closure.W28Proof.test_scope_and_raw_stroke_bytes (path='words/皇帝.md')"
+   ],
+   "errors": [],
+   "tests": 15
+  },
+  "example": {
+   "line": 109,
+   "failures": [
+    "test_w28_closure.W28Proof.test_new_card_contract_and_word_examples (guard='example')"
+   ],
+   "errors": [],
+   "tests": 15
+  },
+  "word-outbound": {
+   "line": 110,
+   "failures": [
+    "test_w28_closure.W28Proof.test_new_card_contract_and_word_examples (guard='outbound')"
+   ],
+   "errors": [],
+   "tests": 15
+  },
+  "new-quiz": {
+   "line": 99,
+   "failures": [
+    "test_w28_closure.W28Proof.test_new_card_contract_and_word_examples (guard='quiz_exclusions')"
+   ],
+   "errors": [],
+   "tests": 15
+  },
+  "substitutions": {
+   "line": 104,
+   "failures": [
+    "test_w28_closure.W28Proof.test_new_card_contract_and_word_examples (guard='distractors')"
+   ],
+   "errors": [],
+   "tests": 15
+  },
+  "metadata": {
+   "line": 95,
+   "failures": [
+    "test_w28_closure.W28Proof.test_new_card_contract_and_word_examples (guard='metadata')"
+   ],
+   "errors": [],
+   "tests": 15
+  },
+  "wrapper-inverse": {
+   "line": 159,
+   "failures": [
+    "test_w28_closure.W28Proof.test_register_does_not_authorize_prose_on_a_wrapper_only_card"
+   ],
+   "errors": [],
+   "tests": 15
+  },
+  "ledger-omissions": {
+   "line": 206,
+   "failures": [
+    "test_w28_closure.W28Proof.test_ledger_binds_bytes_and_accounts_for_omissions_both_ways"
+   ],
+   "errors": [],
+   "tests": 15
+  },
+  "ledger-hashes": {
+   "line": 182,
+   "failures": [
+    "test_w28_closure.W28Proof.test_ledger_binds_bytes_and_accounts_for_omissions_both_ways"
+   ],
+   "errors": [],
+   "tests": 15
+  },
+  "ledger-outside": {
+   "line": 170,
+   "failures": [
+    "test_w28_closure.W28Proof.test_ledger_binds_bytes_and_accounts_for_omissions_both_ways"
+   ],
+   "errors": [],
+   "tests": 15
+  },
+  "ledger-prior-fields": {
+   "line": 190,
+   "failures": [
+    "test_w28_closure.W28Proof.test_ledger_binds_bytes_and_accounts_for_omissions_both_ways"
+   ],
+   "errors": [],
+   "tests": 15
+  },
+  "other-runtime": {
+   "line": 47,
+   "failures": [
+    "test_w28_closure.W28Proof.test_other_runtime_namespaces_cannot_escape_the_revision_proof"
+   ],
+   "errors": [],
+   "tests": 15
+  },
+  "available-reading-example": {
+   "line": 113,
+   "tests": 15,
+   "failures": [
+    "test_w28_closure.W28Proof.test_selected_reading_needs_an_available_example"
+   ],
+   "errors": []
+  },
+  "unlisted-inbound": {
+   "line": 128,
+   "tests": 15,
+   "failures": [
+    "test_w28_closure.W28Proof.test_unregistered_inbound_and_out_of_scope_addition"
+   ],
+   "errors": []
+  },
+  "unlisted-runtime-path": {
+   "line": 124,
+   "tests": 15,
+   "failures": [
+    "test_w28_closure.W28Proof.test_unregistered_inbound_and_out_of_scope_addition"
+   ],
+   "errors": []
+  },
+  "register-extra-path": {
+   "line": 163,
+   "tests": 15,
+   "failures": [
+    "test_w28_closure.W28Proof.test_unregistered_inbound_and_out_of_scope_addition"
+   ],
+   "errors": []
+  },
+  "existing-ledger-source": {
+   "line": 175,
+   "tests": 15,
+   "failures": [
+    "test_w28_closure.W28Proof.test_ledger_distinguishes_new_from_previously_reviewed_paths"
+   ],
+   "errors": []
+  },
+  "new-ledger-row": {
+   "line": 177,
+   "tests": 15,
+   "failures": [
+    "test_w28_closure.W28Proof.test_ledger_distinguishes_new_from_previously_reviewed_paths"
+   ],
+   "errors": []
+  },
+  "review-evidence": {
+   "line": 183,
+   "tests": 15,
+   "failures": [
+    "test_w28_closure.W28Proof.test_ledger_requires_new_evidence_without_erasing_prior_history"
+   ],
+   "errors": []
+  },
+  "review-adaptation": {
+   "line": 183,
+   "tests": 15,
+   "failures": [
+    "test_w28_closure.W28Proof.test_ledger_requires_new_evidence_without_erasing_prior_history"
+   ],
+   "errors": []
+  },
+  "prior-review-and-adaptations": {
+   "line": 193,
+   "tests": 15,
+   "failures": [
+    "test_w28_closure.W28Proof.test_ledger_requires_new_evidence_without_erasing_prior_history"
+   ],
+   "errors": []
+  },
+  "nonpositive-edit-line": {
+   "line": 55,
+   "tests": 15,
+   "failures": [
+    "test_w28_closure.W28Proof.test_exact_candidate_and_blank_line_deletion"
+   ],
+   "errors": []
+  },
+  "vanished-registered-card": {
+   "line": 131,
+   "tests": 15,
+   "failures": [
+    "test_w28_closure.W28Proof.test_registered_card_cannot_disappear"
+   ],
+   "errors": []
+  },
+  "missing-ledger-path": {
+   "line": 172,
+   "tests": 15,
+   "failures": [
+    "test_w28_closure.W28Proof.test_ledger_distinguishes_new_from_previously_reviewed_paths"
+   ],
+   "errors": []
+  },
+  "duplicate-review-path": {
+   "line": 39,
+   "tests": 15,
+   "failures": [
+    "test_w28_closure.W28Proof.test_duplicate_ledger_paths_do_not_silently_replace_a_review"
+   ],
+   "errors": []
+  }
+ },
+ "killedMutants": 33,
+ "distinctTestsWithFailure": 15
+}

@@ -51,6 +51,8 @@ class W28Proof(unittest.TestCase):
         self.assertEqual([], self.audit())
         self.register[OLD]["8"]["before"] = "Прежняя практика."
         self.assertTrue(any("anchor" in e for e in self.audit()))
+        with self.assertRaisesRegex(ValueError, "anchor"):
+            self.proof["registered_bytes"](self.base[OLD], {"0": {"before": "Пример.", "after": "другое"}})
 
     def test_unregistered_bytes_and_wrapper_count(self):
         self.ru[OLD] += b"\n"
@@ -86,6 +88,27 @@ class W28Proof(unittest.TestCase):
             with self.subTest(guard=term):
                 self.assertTrue(any(term in e for e in errors),errors)
 
+    def test_selected_reading_needs_an_available_example(self):
+        source_row = "| テイ | on | [帝位](../words/帝位.md) |"
+        self.en[K] = md("title: emperor\ndistractors: [無]\nquizOnyomi: [テイ]",
+                        "[無](無.md)\n" + source_row)
+        self.ru[K] = md("title: император\ndistractors: [国]\nquiz_exclusions: [皇]\nquizOnyomi: [テイ]",
+                        "無\n| テイ | онное | 帝位 |")
+        self.assertIn(f"{K}: new reading lacks an available example", self.audit())
+
+    def test_unregistered_inbound_and_out_of_scope_addition(self):
+        self.en[OTHER] = md("title: other", "[帝](../kanji/帝.md)")
+        self.ru["words/余計.md"] = md("title: лишний", "вне партии")
+        self.register["words/不明.md"] = {}
+        errors = self.audit()
+        self.assertIn(f"{OTHER}: inbound link missing from register", errors)
+        self.assertIn("words/余計.md: unexpected runtime change", errors)
+        self.assertIn(f"{self.proof['REGISTER']}: registered paths missing", errors)
+
+    def test_registered_card_cannot_disappear(self):
+        del self.ru[OLD]
+        self.assertIn(f"{OLD}: registered card missing", self.audit())
+
     def test_register_does_not_authorize_prose_on_a_wrapper_only_card(self):
         self.en[OTHER]=md("title: other","[帝](../kanji/帝.md)")
         self.base[OTHER]=md("title: другое","帝 и далее.")
@@ -102,7 +125,7 @@ class W28Proof(unittest.TestCase):
         self.assertEqual(["images/extra.webp","content-language.json"],
                          self.proof["outside_runtime"](["images/extra.webp","content-language.json"]))
 
-    def test_ledger_binds_bytes_and_accounts_for_omissions_both_ways(self):
+    def ledgers(self):
         def rec(p,ru):
             h=lambda b:hashlib.sha256(b).hexdigest()
             return dict(path=p,reviewStatus="accepted",coverage="complete",sourceCommit=self.proof["SOURCE"],
@@ -114,6 +137,10 @@ class W28Proof(unittest.TestCase):
         baseline[DEFER]["sourceSha256"]="older"
         records={**copy.deepcopy(baseline),**{p:rec(p,self.ru[p]) for p in (K,W,OLD,S)}}
         records[K]["omittedOptionalLinks"]=["無.md"]
+        return baseline, records
+
+    def test_ledger_binds_bytes_and_accounts_for_omissions_both_ways(self):
+        baseline, records = self.ledgers()
         self.assertEqual([],self.audit(records=records,base_records=baseline))
         del records[K]["omittedOptionalLinks"]
         records[OLD]["omittedQuizReadings"]={"quizOnyomi":["コウ"]}
@@ -123,6 +150,36 @@ class W28Proof(unittest.TestCase):
         errors=self.audit(records=records,base_records=baseline)
         for token in ("omittedOptionalLinks","omittedQuizReadings","ruRawSha256","other ledger fields",OTHER):
             self.assertTrue(any(token in e for e in errors),errors)
+
+    def test_ledger_distinguishes_new_from_previously_reviewed_paths(self):
+        baseline, records = self.ledgers()
+        baseline[S] = copy.deepcopy(records[S])
+        baseline[OLD]["sourceSha256"] = "previous-source"
+        del records[W]
+        errors = self.audit(records=records, base_records=baseline)
+        self.assertIn(f"{S}: unexpected base ledger record", errors)
+        self.assertIn(f"{OLD}: base not reviewed-current", errors)
+        self.assertIn(f"{W}: missing ledger record", errors)
+
+    def test_ledger_requires_new_evidence_without_erasing_prior_history(self):
+        baseline, records = self.ledgers()
+        records[S]["reviewEvidence"] = ["other-receipt"]
+        records[K]["adaptations"] = ["older adaptation"]
+        baseline[OLD]["reviewEvidence"].insert(0, "earlier-receipt")
+        baseline[OLD]["adaptations"].insert(0, "earlier adaptation")
+        errors = self.audit(records=records, base_records=baseline)
+        self.assertIn(f"{S}: W28 review evidence or adaptation missing", errors)
+        self.assertIn(f"{K}: W28 review evidence or adaptation missing", errors)
+        self.assertIn(f"{OLD}: lost prior reviewEvidence", errors)
+        self.assertIn(f"{OLD}: lost prior adaptations", errors)
+
+    def test_duplicate_ledger_paths_do_not_silently_replace_a_review(self):
+        first = {"path": K, "reviewStatus": "pending"}
+        last = {"path": K, "reviewStatus": "accepted"}
+        data = json.dumps({"records": [first, last]}).encode()
+        with self.assertRaisesRegex(ValueError, "duplicate tracking path"):
+            self.proof["tracking_records"](data)
+        self.assertEqual({K: last}, self.proof["tracking_records"](json.dumps({"records": [last]}).encode()))
 
     def test_audited_revision_cannot_extend_edit_register(self):
         register=json.dumps(self.register,ensure_ascii=False).encode()
