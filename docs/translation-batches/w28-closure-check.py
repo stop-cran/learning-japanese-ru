@@ -184,7 +184,7 @@ def audit(base, source, current, cohort, register, guards, subs, deferred, recor
                  p,"W28 review evidence or adaptation missing")
             if p in base:
                 prior = old or {}
-                editable = {"adaptations", "reviewEvidence", "ruGitRawSha256", "ruRawSha256", "ruSha256",
+                editable = {"sourceCommit", "adaptations", "reviewEvidence", "ruGitRawSha256", "ruRawSha256", "ruSha256",
                             "omittedOptionalLinks", "omittedQuizReadings", "omittedQuizExclusions"}
                 need({k:v for k,v in prior.items() if k not in editable} ==
                      {k:v for k,v in rec.items() if k not in editable},p,"other ledger fields changed")

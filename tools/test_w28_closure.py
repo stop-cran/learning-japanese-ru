@@ -161,6 +161,13 @@ class W28Proof(unittest.TestCase):
         self.assertIn(f"{OLD}: base not reviewed-current", errors)
         self.assertIn(f"{W}: missing ledger record", errors)
 
+    def test_unchanged_source_bytes_can_be_rebound_only_to_the_reviewed_target(self):
+        baseline, records = self.ledgers()
+        baseline[OLD]["sourceCommit"] = "6af98cb717755690a9ca793e5454a96ebd7a8f9f"
+        self.assertEqual([], self.audit(records=records, base_records=baseline))
+        records[OLD]["sourceCommit"] = baseline[OLD]["sourceCommit"]
+        self.assertIn(f"{OLD}: ledger sourceCommit differs", self.audit(records=records, base_records=baseline))
+
     def test_ledger_requires_new_evidence_without_erasing_prior_history(self):
         baseline, records = self.ledgers()
         records[S]["reviewEvidence"] = ["other-receipt"]
