@@ -1,0 +1,313 @@
+{
+ "kind": "W27 final author mechanical validation, not device, release or learning-effectiveness evidence",
+ "ticket": "https://github.com/stop-cran/learning-japanese-ru/issues/195",
+ "measuredRevision": "68d4b5d691788aaf07e452fb3f25b1c93c3e6484",
+ "source": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "base": "de74ae97c04c8da5024225f7ba634a7b479ba984",
+ "runtimeDelta": {
+  "contentVersion": [
+   "c06c51bf33187796",
+   "27502cb684a4fe10"
+  ],
+  "added": [
+   "articles/comparison-and-role-relations.md",
+   "grammar/comparison-role-relations.json"
+  ],
+  "modified": [
+   "articles/about-targets-and-perspectives.md",
+   "articles/japanese-nouns-and-basic-particles.md"
+  ],
+  "deleted": [],
+  "manifestFilesMap": [
+   7057,
+   7059
+  ]
+ },
+ "results": {
+  "commandsOnAcceptedBytesBeforeCommit": {
+   "python -X utf8 -B tools/build_manifest.py": {
+    "runs": 2,
+    "exit": 0,
+    "sha256Both": "8a2de23bad6d8551784b8d87b7113dbb1ed46129804887b76a38385b876add71",
+    "manifestItemsIncludingAuxiliaryCatalogs": 7064
+   },
+   "python -X utf8 -B tools/validate.py": {
+    "exit": 0,
+    "errors": 0
+   },
+   "python -X utf8 -B tools/validate_grammar.py": {
+    "exit": 0
+   },
+   "python -X utf8 -B tools/validate_grammar_vocabulary.py": {
+    "exit": 0
+   },
+   "python -X utf8 -B -m unittest discover -s tools -p test_*.py": {
+    "exit": 0,
+    "tests": 436,
+    "seconds": 103.399,
+    "w27Tests": 28
+   }
+  },
+  "commandsOnSignedRevision": {
+   "python -X utf8 -B docs/translation-batches/w27-closure-check.py --revision HEAD --ledger --output <file>": {
+    "runs": 2,
+    "exit": 0,
+    "errors": [],
+    "decisions": {
+     "restore-link": 2,
+     "author": 2
+    },
+    "verifiedLedger": true,
+    "receipt": "docs/translation-batches/w27-closure-final-001.json",
+    "sha256Both": "943a8f4092e156b4954c50fdffdf9e45fa7ba89aefedefd5553beed5edaccfcf"
+   },
+   "python -X utf8 -B tools/grammar_vocabulary.py check --require-complete": {
+    "exit": 0,
+    "output": "Vocabulary coverage: 265/265 reviewed prompts; stage=pilot",
+    "newReviewedExercises": 38,
+    "newSetSpans": 333,
+    "newSetWordLinks": 0
+   },
+   "python -X utf8 -B tools/check_content_budget.py": {
+    "exit": 0,
+    "files": 7073,
+    "entries": 7082,
+    "retainedBytes": 22025124,
+    "inflatedBytes": 22043288,
+    "localZipBytes": 10558919,
+    "listeningTaskMediaBytes": 0,
+    "retainedBytesDelta": 202740
+   }
+  },
+  "progress": {
+   "generator": "tools/translation_progress.py report",
+   "before": "w1-en-6af98cb-inventory.json",
+   "after": "w1-en-d63eadf-inventory.json",
+   "ledger": "docs/translation-tracking.json",
+   "russianRoot": ".",
+   "equalIndependentOutputs": 2,
+   "sha256": "b127d0faa22f8d32910148c9a97a54892298168465c8c685000ad2460b8e90e0",
+   "adoptedEntries": 7064,
+   "statuses": {
+    "draft-reviewed-runtime-blocked": 2,
+    "pending": 3985,
+    "reviewed-current": 6196,
+    "source-changed": 868
+   },
+   "russianContentVersion": "27502cb684a4fe10",
+   "checkpointReady": false,
+   "checkpointAuthority": null
+  },
+  "tracking": {
+   "newRecords": 2,
+   "inboundUpdated": 2,
+   "unrelatedChanges": 0,
+   "omittedOptionalLinks": {
+    "values": [
+     631,
+     633
+    ],
+    "records": [
+     407,
+     408
+    ],
+    "added": 4,
+    "restored": 2
+   },
+   "omittedQuizExclusions": [
+    60,
+    23
+   ],
+   "omittedQuizReadings": [
+    2,
+    2
+   ]
+  },
+  "mutations": {
+   "receipt": "docs/translation-batches/w27-mutation-sites-002.json",
+   "tested": 188,
+   "killed": 187,
+   "equivalent": 1
+  },
+  "historicalAcceptedTrees": {
+   "carriedFrom": "w27-author-validation-001.json#results.historicalReplay.acceptedTrees",
+   "waves": "W8–W26",
+   "freshlyRepeatedAtThisStep": false,
+   "reason": "The accepted Git trees are immutable. No original checker, test or receipt changed. W8–W26 tests were also exercised in the 436-test suite."
+  },
+  "historicalLiveInformational": {
+   "w8": {
+    "exit": 1,
+    "errors": 8,
+    "baselineErrors": 8,
+    "addedErrors": 0,
+    "removedErrors": 0,
+    "addedNotNamingW27Path": 0,
+    "removedNotNamingW27Path": 0
+   },
+   "w9": {
+    "exit": 1,
+    "errors": 19,
+    "baselineErrors": 19,
+    "addedErrors": 0,
+    "removedErrors": 0,
+    "addedNotNamingW27Path": 0,
+    "removedNotNamingW27Path": 0
+   },
+   "w10": {
+    "exit": 1,
+    "errors": 1358,
+    "baselineErrors": 1358,
+    "addedErrors": 0,
+    "removedErrors": 0,
+    "addedNotNamingW27Path": 0,
+    "removedNotNamingW27Path": 0
+   },
+   "w11": {
+    "exit": 1,
+    "errors": 1,
+    "baselineErrors": 1,
+    "addedErrors": 0,
+    "removedErrors": 0,
+    "addedNotNamingW27Path": 0,
+    "removedNotNamingW27Path": 0
+   },
+   "w12": {
+    "exit": 1,
+    "errors": 1202,
+    "baselineErrors": 1202,
+    "addedErrors": 0,
+    "removedErrors": 0,
+    "addedNotNamingW27Path": 0,
+    "removedNotNamingW27Path": 0
+   },
+   "w13": {
+    "exit": 1,
+    "errors": 1180,
+    "baselineErrors": 1178,
+    "addedErrors": 2,
+    "removedErrors": 0,
+    "addedNotNamingW27Path": 0,
+    "removedNotNamingW27Path": 0
+   },
+   "w14": {
+    "exit": 1,
+    "errors": 1050,
+    "baselineErrors": 1048,
+    "addedErrors": 2,
+    "removedErrors": 0,
+    "addedNotNamingW27Path": 0,
+    "removedNotNamingW27Path": 0
+   },
+   "w15": {
+    "exit": 1,
+    "errors": 983,
+    "baselineErrors": 981,
+    "addedErrors": 2,
+    "removedErrors": 0,
+    "addedNotNamingW27Path": 0,
+    "removedNotNamingW27Path": 0
+   },
+   "w16": {
+    "exit": 1,
+    "errors": 816,
+    "baselineErrors": 814,
+    "addedErrors": 2,
+    "removedErrors": 0,
+    "addedNotNamingW27Path": 0,
+    "removedNotNamingW27Path": 0
+   },
+   "w17": {
+    "exit": 1,
+    "errors": 733,
+    "baselineErrors": 731,
+    "addedErrors": 2,
+    "removedErrors": 0,
+    "addedNotNamingW27Path": 0,
+    "removedNotNamingW27Path": 0
+   },
+   "w18": {
+    "exit": 1,
+    "errors": 446,
+    "baselineErrors": 444,
+    "addedErrors": 2,
+    "removedErrors": 0,
+    "addedNotNamingW27Path": 0,
+    "removedNotNamingW27Path": 0
+   },
+   "w19": {
+    "exit": 1,
+    "errors": 558,
+    "baselineErrors": 543,
+    "addedErrors": 15,
+    "removedErrors": 0,
+    "addedNotNamingW27Path": 0,
+    "removedNotNamingW27Path": 0
+   },
+   "w20": {
+    "exit": 1,
+    "errors": 375,
+    "baselineErrors": 373,
+    "addedErrors": 2,
+    "removedErrors": 0,
+    "addedNotNamingW27Path": 0,
+    "removedNotNamingW27Path": 0
+   },
+   "w21": {
+    "exit": 1,
+    "errors": 460,
+    "baselineErrors": 445,
+    "addedErrors": 15,
+    "removedErrors": 0,
+    "addedNotNamingW27Path": 0,
+    "removedNotNamingW27Path": 0
+   },
+   "w22": {
+    "exit": 1,
+    "errors": 311,
+    "baselineErrors": 308,
+    "addedErrors": 3,
+    "removedErrors": 0,
+    "addedNotNamingW27Path": 0,
+    "removedNotNamingW27Path": 0
+   },
+   "w23": {
+    "exit": 1,
+    "errors": 367,
+    "baselineErrors": 351,
+    "addedErrors": 16,
+    "removedErrors": 0,
+    "addedNotNamingW27Path": 0,
+    "removedNotNamingW27Path": 0
+   },
+   "w24": {
+    "exit": 1,
+    "errors": 194,
+    "baselineErrors": 190,
+    "addedErrors": 4,
+    "removedErrors": 0,
+    "addedNotNamingW27Path": 0,
+    "removedNotNamingW27Path": 0
+   },
+   "w25": {
+    "exit": 1,
+    "errors": 224,
+    "baselineErrors": 207,
+    "addedErrors": 17,
+    "removedErrors": 0,
+    "addedNotNamingW27Path": 0,
+    "removedNotNamingW27Path": 0
+   },
+   "w26": {
+    "exit": 1,
+    "errors": 4,
+    "baselineErrors": 0,
+    "addedErrors": 4,
+    "removedErrors": 0,
+    "addedNotNamingW27Path": 0,
+    "removedNotNamingW27Path": 0
+   }
+  }
+ },
+ "limits": "Review and binding are recorded separately. No ordinary Russian entry, pilot ref, media, app/device or release change. Local archive measurements are not public archive or device bytes. Historical checker failures on this live tree are observations, not acceptance gates."
+}
