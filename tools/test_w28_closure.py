@@ -1,11 +1,14 @@
 """Exercise the wave proof with real Markdown and deliberately bad candidates."""
 
 import copy
+from contextlib import redirect_stdout
 import hashlib
+import io
 import json
 from pathlib import Path
 import runpy
 import unittest
+from unittest.mock import patch
 
 
 SCRIPT = Path(__file__).resolve().parents[1] / "docs/translation-batches/w28-closure-check.py"
@@ -192,3 +195,55 @@ class W28Proof(unittest.TestCase):
         register=json.dumps(self.register,ensure_ascii=False).encode()
         with self.assertRaisesRegex(ValueError,"register"):
             self.proof["read_register"](register,hashlib.sha256(register+b"\n").hexdigest())
+
+    def test_command_distinguishes_candidate_from_verified_tracking(self):
+        baseline, records = self.ledgers()
+        register = json.dumps(self.register).encode()
+        main = self.proof["main"]
+        refs = {self.proof["BASE"]: self.base, self.proof["SOURCE"]: self.en, "resolved": self.ru}
+        objects = {"resolved:" + self.proof["REGISTER"]: register}
+
+        def run(*options, diff=b""):
+            def git(*args):
+                if args == ("rev-parse", "--verify", "candidate^{commit}"):
+                    return b"resolved\n"
+                if args[:2] == ("cat-file", "blob"):
+                    return objects[args[2]]
+                self.assertEqual(("diff", "--name-only", "--no-renames", "-z", self.proof["BASE"], "resolved"), args)
+                return diff
+
+            with patch.dict(main.__globals__, COHORT=COHORT, GUARDS=self.guards, SUBSTITUTES=self.subs,
+                            DEFERRED={DEFER}, REGISTER_HASH=hashlib.sha256(register).hexdigest()), \
+                 patch.dict(self.proof["W10"], git=git), patch.dict(self.proof["W13"], tree=refs.__getitem__), \
+                 patch("sys.argv", [str(SCRIPT), "--revision", "candidate", *options]), redirect_stdout(io.StringIO()) as out:
+                status = main()
+            result = json.loads(out.getvalue())
+            self.assertEqual("resolved", result["revision"])
+            return status, result["verifiedLedger"], result["errors"]
+
+        self.assertEqual((0, False, []), run())
+        tracking = ":docs/translation-tracking.json"
+        objects[self.proof["BASE"] + tracking] = json.dumps({"records": list(baseline.values())}).encode()
+        objects["resolved" + tracking] = json.dumps({"records": list(records.values())}).encode()
+        self.assertEqual((0, True, []), run("--ledger"))
+        self.assertEqual((1, False, ["content-language.json: unexpected runtime change"]),
+                         run("--ledger", diff=b"content-language.json\0"))
+        del records[S]
+        objects["resolved" + tracking] = json.dumps({"records": list(records.values())}).encode()
+        self.assertEqual((1, False, [f"{S}: missing ledger record"]), run("--ledger"))
+
+    def test_script_propagates_failure_on_an_empty_revision(self):
+        def git(command, **_):
+            if command[1:3] == ["rev-parse", "--verify"]:
+                return b"resolved\n"
+            if command[1:3] == ["cat-file", "blob"]:
+                self.assertEqual("resolved:" + self.proof["REGISTER"], command[3])
+                return SCRIPT.with_name("w28-existing-edits.json").read_bytes()
+            self.assertIn(command[1:3], (["ls-tree", "-r"], ["cat-file", "--batch"], ["diff", "--name-only"]))
+            return b""
+
+        with patch("subprocess.check_output", git), patch("sys.argv", [str(SCRIPT)]), \
+             redirect_stdout(io.StringIO()) as out, self.assertRaises(SystemExit) as caught:
+            runpy.run_path(str(SCRIPT), run_name="__main__")
+        self.assertEqual(1, caught.exception.code)
+        self.assertIn(f"{W}: missing or pre-existing cohort card", json.loads(out.getvalue())["errors"])
