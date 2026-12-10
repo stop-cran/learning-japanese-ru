@@ -237,7 +237,7 @@ class W27ClosureTest(unittest.TestCase):
                for p in (NOUNS, TARGETS)}}
         self.declared = {
             "SETS": {SET: 4}, "PREFIX": "x-", "RELATIONSHIPS": {"r1": 2, "r2": 2}, "SHARED": [("x-a1", "x-a2")],
-            "DROPS": {SET: {RATIONALE: ["に比べて暖かい"]}},
+            "SPAN_CORRECTIONS": [], "DROPS": {SET: {RATIONALE: ["に比べて暖かい"]}},
             "ADDITIONS": {SET: {RATIONALE: ["に比べて"], EXPLANATION: ["いただきます"]}},
             "ARTICLE_ADDITIONS": {9: "かえる"}, "ARTICLE_OMITTED": ["absent.md"],
             "RESTORED": {NOUNS: (2, 2, "1-degree", "1-степень"), TARGETS: (3, 4, "2-roles", "2-роли")},
@@ -522,8 +522,8 @@ class W27ClosureTest(unittest.TestCase):
         audit = f"{EVIDENCE}: word omissions are not an empty audit of every span"
         self.assertEqual([audit], self.errors(scope=self.scoped(wordOmissions={"entries": [], "auditedSpans": 5})))
         self.assertEqual([audit], self.errors(scope=self.scoped(wordOmissions={"entries": [{}], "auditedSpans": 6})))
-        self.assertEqual([f"{EVIDENCE}: span corrections recorded"], self.errors(scope=self.scoped(spanCorrections=[1])))
-        self.assertEqual([f"{EVIDENCE}: span corrections recorded"],
+        self.assertEqual([f"{EVIDENCE}: span corrections differ from the register"], self.errors(scope=self.scoped(spanCorrections=[1])))
+        self.assertEqual([f"{EVIDENCE}: span corrections differ from the register"],
                          self.errors(scope=self.with_scope(lambda s: s.pop("spanCorrections"))))
         kept = f"{EVIDENCE}: {SET}: kept next decisions differ from the set"
         dropped = f"{EVIDENCE}: {SET}: dropped next decision differs from the register"
@@ -838,6 +838,38 @@ class W27ClosureTest(unittest.TestCase):
             return self.errors({**self.current, ARTICLE: split}, scope=self.with_scope(update), ARTICLE_ADDITIONS={10: "かえる"})
         self.assertEqual([], nav("5-6"))
         self.assertEqual([f"{EVIDENCE}: navigation text not at Russian lines 5"], nav("5"))
+
+
+    def test_only_reviewed_vocabulary_changes_pass_projection(self):
+        edits = [
+            dict(exercise="x-a1", index=0, start=0, text="昨日", reading="きのう", headword="昨日",
+                 sourceGloss="yesterday", russianGloss=None),
+            dict(exercise="x-b1", index=0, start=0, text="田中", reading="たなか", headword="田中",
+                 sourceGloss=None, russianGloss="Танака"),
+            dict(exercise="x-b2", index=1, start=14, text="話した", reading="はなした", headword="話した",
+                 sourceGloss="spoke", russianGloss="говорить (прошедшее время)"),
+        ]
+        def corrected(v):
+            spans = [e["vocabulary"]["spans"] for e in v["exercises"]]
+            del spans[0][0]
+            spans[2].insert(0, {"start": 0, "end": 2, "text": "田中", "reading": "たなか",
+                                "headword": "田中", "gloss": "Танака"})
+            spans[3][1]["gloss"] = "говорить (прошедшее время)"
+
+        current = self.set_current(corrected)
+        scope = self.scoped(spanCorrections=edits)
+        self.assertEqual([], self.errors(current=current, scope=scope, SPAN_CORRECTIONS=edits))
+        bad = json.loads(current[SET])
+        bad["exercises"][3]["vocabulary"]["spans"][1]["gloss"] = "говорил с ним"
+        self.assertError("gloss: non-learner value differs", self.errors(
+            current={**current, SET: text(bad)}, scope=scope, SPAN_CORRECTIONS=edits))
+        self.assertError("span corrections differ", self.errors(current=current, SPAN_CORRECTIONS=edits))
+        for which, change in ((0, {"sourceGloss": "last week"}), (1, {"exercise": "absent"}),
+                              (1, {"index": 200}), (1, {"index": -1})):
+            changed = deepcopy(edits)
+            changed[which].update(change)
+            self.assertError("source span differs", self.errors(
+                current=current, scope=self.scoped(spanCorrections=changed), SPAN_CORRECTIONS=changed))
 
 
 if __name__ == "__main__":

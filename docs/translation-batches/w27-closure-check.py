@@ -72,6 +72,19 @@ SHARED = [("comparison-role-relations-snow-kurabete", "comparison-role-relations
           ("comparison-role-relations-sports-narande", "comparison-role-relations-sports-kurabete"),
           ("comparison-role-relations-team-talk-toshite", "comparison-role-relations-team-talk-kawatte")]
 PREFIX = "comparison-role-relations-"
+# Review 001 F1/F2: one exact lexical edit in each named exercise. None means no tappable hint.
+SPAN_CORRECTIONS = [
+    dict(exercise=PREFIX + name, index=index, start=start, text=text, reading=reading,
+         headword=headword, sourceGloss=before, russianGloss=after)
+    for name, index, start, text, reading, headword, before, after in (
+        ("station-users-kurabete", 13, 47, "ずっと", "ずっと", "ずっと", "much (more/less)", None),
+        ("reading-progress-kurabete", 8, 37, "ずいぶん", "ずいぶん", "ずいぶん", "a great deal", "весьма; в значительной степени"),
+        ("dog-size-onaji", 0, 0, "うち", "うち", "うち", None, "свой дом; своя семья"),
+        ("bag-weight-onaji", 8, 29, "同じ", "おなじ", "同じ", "same", None),
+        ("sports-kurabete", 5, 21, "ほう", "ほう", "ほう", "side (of a comparison)", None),
+        ("letter-karano", 4, 10, "送ってくれた", "おくってくれた", "送る", "send (for me; past)", "отправлять; здесь — прошедшее время"),
+    )
+]
 MOVED = "Перевод: «"
 LIMIT = "W27 fixed-order limitation"
 SUPPORT = {"manifest.json", "docs/translation-tracking.json", "docs/translation-progress.json",
@@ -347,6 +360,17 @@ def audit(base, source, current, paths, changed, scope, records=None, base_recor
                 expect(b == a and type(b) is type(a), p, f"{where}: non-learner value differs")
 
         projected = json.loads(source[p])
+        target_spans = {e["id"]: e["vocabulary"]["spans"] for e in projected["exercises"] if "vocabulary" in e}
+        for edit in SPAN_CORRECTIONS:
+            ident, index = edit["exercise"], edit["index"]
+            spans = target_spans.get(ident)
+            form = {"start": edit["start"], "end": edit["start"] + len(edit["text"]),
+                    "text": edit["text"], "reading": edit["reading"], "headword": edit["headword"]}
+            before = [{**form, "gloss": edit["sourceGloss"]}] if edit["sourceGloss"] is not None else []
+            after = [{**form, "gloss": edit["russianGloss"]}] if edit["russianGloss"] is not None else []
+            if expect(spans is not None and 0 <= index <= len(spans) and spans[index:index + len(before)] == before,
+                      p, f"{ident}/{index}: source span differs from the reviewed correction"):
+                spans[index:index + len(before)] = after
         owner, target, line = DROPPED_NEXT
         lines = next_lines(source[p].decode("utf-8"))
         expect(lines.get((owner, target)) == line, p, f"target next {owner}->{target} is not at line {line}")
@@ -423,7 +447,7 @@ def audit(base, source, current, paths, changed, scope, records=None, base_recor
         omissions = scope.get("wordOmissions", {})
         expect(omissions.get("entries") == [] and omissions.get("auditedSpans") == len(spans), EVIDENCE,
                "word omissions are not an empty audit of every span")
-        expect(scope.get("spanCorrections") == [], EVIDENCE, "span corrections recorded")
+        expect(scope.get("spanCorrections") == SPAN_CORRECTIONS, EVIDENCE, "span corrections differ from the register")
         next_edges = sorted((g["id"], n["groupId"]) for g in ru["introductionGroups"] for n in g["next"])
         decisions = [d for d in scope.get("nextDecisions", []) if d.get("path") == p]
         declared_next = sorted((d.get("ownerGroup"), d.get("targetGroup")) for d in decisions

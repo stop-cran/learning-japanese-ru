@@ -19,7 +19,11 @@
     "Both inbound source fragments are dropped (no-anchor), not mapped to Russian slugs (see inboundRestorations and anchorDecision).",
     "Exercise reading-progress-kurabete uses «эталоном сравнения» in its explanation for the target's 'standard'.",
     "Japanese runs are added in 13 set strings (two of them, the class-3 rationales, also drop target runs) and in 4 article lines; all are listed in japaneseAdaptations. Dated correction 2026-12-10 (W27 review 001 F10): the record written at authoring said 16 set strings; the authored state had 15, as the reviewer counted, including the two group labels that the review fixes removed.",
-    "The ticket's glossary rule names W19, W21 and W23; the dispatch also names W25. No new W25-specific concept occurs; the shared W19 and W25 term «て-форма» occurs once, in the gloss of exercises/32 span 1."
+    "The ticket's glossary rule names W19, W21 and W23; the dispatch also names W25. No new W25-specific concept occurs; the shared W19 and W25 term «て-форма» occurs once, in the gloss of exercises/32 span 1.",
+    "Span membership — comparison-role-relations-station-users-kurabete: remove ずっと at [47,50); the magnitude gloss excludes equality before the answer (review 001 F1).",
+    "Span membership — comparison-role-relations-bag-weight-onaji: remove 同じ at [29,31); its gloss and reading supply the equality criterion and the distinctive word in one candidate (review 001 F1).",
+    "Span membership — comparison-role-relations-sports-kurabete: remove ほう at [21,23); the pre-answer explanation identifies the comparative clue used to reject joint ranking (review 001 F1; precaution, necessity UNVERIFIED).",
+    "Span membership — comparison-role-relations-dog-size-onaji: add unlinked うち at [0,2), reading and headword うち, gloss «свой дом; своя семья»: lexical household in うちの犬 was omitted as function material (review 001 F2)."
   ],
   "ticket": "https://github.com/stop-cran/learning-japanese-ru/issues/195",
   "program": "https://github.com/stop-cran/learning-japanese-ru/issues/7",
@@ -62,7 +66,7 @@
         "comparison-role-relations-roles",
         "comparison-role-relations-particle-no"
       ],
-      "vocabularySpans": 335,
+      "vocabularySpans": 333,
       "exercisesWithVocabulary": 38,
       "wordLinks": 0,
       "sourceWordLinks": 0
@@ -589,7 +593,7 @@
   "wordOmissions": {
     "policy": "English docs/content-format.md l502-506 and RU .github/copilot-instructions.md l205-214: where a Russian card example gives the missing answer or models the requested role, keep the gloss and omit word for that occurrence. No card is changed.",
     "base": "de74ae97c04c8da5024225f7ba634a7b479ba984",
-    "auditedSpans": 335,
+    "auditedSpans": 333,
     "sourceWordLinks": 0,
     "keptWordLinks": 0,
     "omitted": 0,
@@ -665,7 +669,7 @@
       "W27 article-first priming: besides those 20 completed sentences, the article works out further items, as the target does (W27 review 001 F8). Exact phrases: l80 一割に当たる人数 (comparison-role-relations-festival-share-ataru), l84 窓と同じくらい高い (comparison-role-relations-tree-height-onaji), l161-163 先生へのプレゼント, 日本での生活 and 友だちとの約束 (comparison-role-relations-gift-heno, comparison-role-relations-life-deno, comparison-role-relations-promise-tono). A completed sentence: l105 父と同じで朝ご飯を食べない (comparison-role-relations-breakfast-onajide). Semantic demonstrations without the item's sentence: l148-150 the captain who speaks himself and the one who speaks for an absent captain (comparison-role-relations-team-talk-toshite, comparison-role-relations-team-talk-kawatte), and l121-122 'known less' and 'watched more' (comparison-role-relations-hot-spring-kurabete, comparison-role-relations-sports-kurabete). The source examples stay; this is a lesson-design limit."
     ],
     "grammar/comparison-role-relations.json": [
-      "W27: Translate every learner string; Japanese prompts, answers, IDs, accepted forms, option labels, evidence Japanese and offsets are unchanged. The 335 vocabulary spans have no word and none is added.",
+      "W27: Translate every learner string; Japanese prompts, answers, IDs, accepted forms, option labels and the Japanese in evidence are unchanged. The source has 335 lexical spans; RU has 333 after the six reviewed occurrence edits in spanCorrections. All surviving source-span offsets are unchanged. Neither tree has a word link.",
       "W27 cue kept for answer determinacy: comparison-role-relations-snow-kurabete .. comparison-role-relations-neighbours-tono (all 38). Each translation cue names exactly the option set (30) or a superset (8, particle-no), is byte-identical inside its relationship across items with different keys, and is not the W21 class-1 disclosure; see cueDecision. Each variant note names spellings or forms of its own frame and says the variant is accepted only if that frame fits (W27 review 001 F3). No cue's candidate list is narrowed or widened.",
       "W27: Every explanation begins with «Перевод: «…»», the full sentence translation that the target gives in its explanation (38 of 38); it is shown only after the answer.",
       "W27 disclosure (class 3): comparison-role-relations-snow-kurabete option 1 rationale gives the general meaning of と同じくらい without the target run と同じくらい多い, the answer of the next item comparison-role-relations-snow-onaji.",
@@ -676,7 +680,8 @@
       "W27 fixed-order limitation: comparison-role-relations-sports-narande and comparison-role-relations-sports-kurabete share one context with alternating keys; the explanation of the first teaches the alternatives in an adjacent scenario and does not state the second context (W27 review 001 F8).",
       "W27 fixed-order limitation: comparison-role-relations-team-talk-toshite and comparison-role-relations-team-talk-kawatte share one context with alternating keys; the explanation of the first teaches the alternatives in an adjacent scenario and does not state the second context (W27 review 001 F8).",
       "W27 fixed-order limitation: the prompt of comparison-role-relations-cashless-kawatte contains スマホでの, the での label, before comparison-role-relations-life-deno and comparison-role-relations-school-events-deno; the prompt is target Japanese and unchanged.",
-      "W27 vocabulary hints (W27 review 001 F1, F2), planned for acceptance through the independent reviewer's successor vocabulary proposal (until then the set keeps the 335 authored spans): the hints on ずっと (comparison-role-relations-station-users-kurabete), 同じ (comparison-role-relations-bag-weight-onaji) and ほう (comparison-role-relations-sports-kurabete) are removed, so these words are not explained before the answer, because each hint performs part of the tested judgment; the gloss of 送ってくれた in comparison-role-relations-letter-karano no longer names the recipient («отправлять; здесь — прошедшее время»); ずいぶん in comparison-role-relations-reading-progress-kurabete is glossed by degree only («весьма; в значительной степени»); うち in comparison-role-relations-dog-size-onaji gets a local hint «свой дом; своя семья» without a card link. The hints on もっと (comparison-role-relations-bilingual-onaji), ほか (comparison-role-relations-sunday-shop-chigatte) and 友だち (comparison-role-relations-promise-tono, comparison-role-relations-wedding-heno) stay: they ask which is better, identify other shops, or identify a person, and do not perform the judgment. No gloss contains «как», «вместо» or «в отличие».",
+      "W27 vocabulary hints (review 001 F1/F2; proposal 003 applied): protect ずっと in station-users-kurabete, 同じ in bag-weight-onaji and ほう in sports-kurabete; the first two indicate a magnitude contrast and equality respectively, and the last explains a grammatical comparison clue. Protection of ほう is conservative; its necessity is UNVERIFIED. Neutralize 送ってくれた in letter-karano and ずいぶん in reading-progress-kurabete; add a local unlinked うち hint in dog-size-onaji. The exact occurrences and glosses are in spanCorrections. Keep もっと (bilingual-onaji), ほか (sunday-shop-chigatte) and 友だち (promise-tono/wedding-heno): these ask which is better, identify other shops, or identify a person without establishing the tested relation.",
+      "W27 feedback (recheck 002 F11): the tourists-karano との rationale describes the relation expressed (origin), not whether tourists have relationships with countries.",
       "W27: The option-2 (との) rationale of comparison-role-relations-school-events-deno describes 学校 as «место, где произошли события», not «место событий», which is close to the W21 term «место события».",
       "W27: Group labels 0 and 1 are conceptual, as in the target, and name no Japanese frame: «Названное различие, равная степень и соответствие»; «Сходство и несходство, место в одном ряду и названное различие». Group 1 names the stated difference because its fourth facet and two members test に比べて (W27 review 001 F9).",
       "W27: The snow pair's explanations and rationales speak of how often it snowed («снег выпадал чаще», «примерно так же часто»), because counts of snowfalls establish frequency, not amount (W27 review 001 F4).",
@@ -718,5 +723,67 @@
     }
   },
   "releaseSeparation": "Independent text authoring only; pilot refs, C6/C7, media and package authority, curriculum and ordinary Russian activation are unchanged. Source acceptance here is not checkpoint or release authority.",
-  "spanCorrections": []
+  "spanCorrections": [
+    {
+      "exercise": "comparison-role-relations-station-users-kurabete",
+      "index": 13,
+      "start": 47,
+      "text": "ずっと",
+      "reading": "ずっと",
+      "headword": "ずっと",
+      "sourceGloss": "much (more/less)",
+      "russianGloss": null
+    },
+    {
+      "exercise": "comparison-role-relations-reading-progress-kurabete",
+      "index": 8,
+      "start": 37,
+      "text": "ずいぶん",
+      "reading": "ずいぶん",
+      "headword": "ずいぶん",
+      "sourceGloss": "a great deal",
+      "russianGloss": "весьма; в значительной степени"
+    },
+    {
+      "exercise": "comparison-role-relations-dog-size-onaji",
+      "index": 0,
+      "start": 0,
+      "text": "うち",
+      "reading": "うち",
+      "headword": "うち",
+      "sourceGloss": null,
+      "russianGloss": "свой дом; своя семья"
+    },
+    {
+      "exercise": "comparison-role-relations-bag-weight-onaji",
+      "index": 8,
+      "start": 29,
+      "text": "同じ",
+      "reading": "おなじ",
+      "headword": "同じ",
+      "sourceGloss": "same",
+      "russianGloss": null
+    },
+    {
+      "exercise": "comparison-role-relations-sports-kurabete",
+      "index": 5,
+      "start": 21,
+      "text": "ほう",
+      "reading": "ほう",
+      "headword": "ほう",
+      "sourceGloss": "side (of a comparison)",
+      "russianGloss": null
+    },
+    {
+      "exercise": "comparison-role-relations-letter-karano",
+      "index": 4,
+      "start": 10,
+      "text": "送ってくれた",
+      "reading": "おくってくれた",
+      "headword": "送る",
+      "sourceGloss": "send (for me; past)",
+      "russianGloss": "отправлять; здесь — прошедшее время"
+    }
+  ],
+  "spanMembershipRuling": "https://github.com/stop-cran/learning-japanese-ru/issues/195#issuecomment-7570718913"
 }
