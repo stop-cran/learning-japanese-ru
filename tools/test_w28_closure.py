@@ -99,6 +99,12 @@ class W28Proof(unittest.TestCase):
                         "無\n| テイ | онное | 帝位 |")
         self.assertIn(f"{K}: new reading lacks an available example", self.audit())
 
+    def test_only_the_semantically_guarded_source_foil_is_removed(self):
+        self.en[K] = self.en[K].replace(raw("distractors: [無]"), raw("distractors: [皇, 無]"))
+        self.assertEqual([], self.audit())
+        self.ru[K] = self.ru[K].replace(raw("distractors: [国]"), raw("distractors: []"))
+        self.assertTrue(any("distractors" in error for error in self.audit()))
+
     def test_unregistered_inbound_and_out_of_scope_addition(self):
         self.en[OTHER] = md("title: other", "[帝](../kanji/帝.md)")
         self.ru["words/余計.md"] = md("title: лишний", "вне партии")

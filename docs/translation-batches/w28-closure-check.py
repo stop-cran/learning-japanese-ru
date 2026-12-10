@@ -19,9 +19,9 @@ KANJI = "歴机枯殿湾濯燥珍療秒簡粉粒紹羽翌肯腕膚舟荷菜軒�
 COHORT = {f"kanji/{k}.md" for k in KANJI} | {f"words/{w}.md" for w in "おかず 助教授 准教授 帝国 皇帝".split()}
 DEFERRED = {"kanji/国.md", "kanji/教.md", "words/また.md", "words/または.md"}
 GUARDS = {f"kanji/{key}.md": list(values) for key, values in {
-    "械":"機","樹":"木設","歴":"史","況":"情","濯":"洗漱","珍":"希","畔":"岸","療":"治","翌":"次",
+    "械":"機","樹":"木設立","簡":"札単","歴":"史","況":"情","濯":"洗漱","珍":"希","畔":"岸","療":"治","翌":"次",
     "肯":"張承","腕":"手技","膚":"皮肌","舟":"船","航":"飛泳","荷":"貨","軒":"宇","軟":"優温",
-    "隅":"角","齢":"歳","枯":"燥乾干","燥":"乾干"}.items()}
+    "隅":"角","齢":"歳年歯","枯":"燥乾干","燥":"乾干"}.items()}
 SUBSTITUTES = {"kanji/准.md": {"冴":"集","冶":"進","隼":"難"}, "kanji/畔.md":{"畜":"町"},
                "kanji/寮.md":{"寧":"字"}, "kanji/環.md":{"琴":"球"}, "kanji/貢.md":{"罰":"員","奪":"買"}}
 digest, links, meta = (W10[k] for k in ("digest", "links", "metadata"))
@@ -100,11 +100,11 @@ def audit(base, source, current, cohort, register, guards, subs, deferred, recor
              and all(f"{group}/{v}.md" in current for v in must), p, "quiz_exclusions differ")
         if group == "kanji":
             replace = subs.get(p, {})
-            foils = [replace.get(v,v) for v in en.get("distractors", [])]
+            foils = [replace.get(v,v) for v in en.get("distractors", []) if v not in guards.get(p, [])]
             need(ru.get("distractors", []) == foils and len(foils) == len(set(foils))
                  and all(f"kanji/{v}.md" in current and v not in must and v != name[:-3] for v in foils)
                  and all(v in en.get("distractors", []) and f"kanji/{v}.md" not in current for v in replace),
-                 p, "distractors differ from the eight declared substitutions or do not resolve")
+                 p, "distractors differ from the declared adaptations or do not resolve")
         else:
             need(W13["fragments"](current[p]) == W13["fragments"](source[p]), p, "word example or reading differs")
         need(Counter(links(p,current[p])) == Counter(q for q in links(p,source[p]) if q in current),
