@@ -1,0 +1,639 @@
+{
+  "kind": "author-mechanical-validation-not-semantic-acceptance",
+  "date": "2026-12-10",
+  "ticket": "https://github.com/stop-cran/learning-japanese-ru/issues/199",
+  "base": "63caf275a5ce997fd32c69c4aa3b9cb54c17488a",
+  "source": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "learnerRevision": "575c093a547c66ef0d818976b694c67cc83f5b30",
+  "checkerAndTestsRevision": "3e1d83503a5a0d96820f1b286bf90b1d35f60ce8",
+  "measuredRevision": "3e1d83503a5a0d96820f1b286bf90b1d35f60ce8",
+  "measuredRevisionNote": "Every result below was measured on a clean working tree at the measured revision, which differs from the learner revision only by the W29 checker, its tests and the mutation record (none in the runtime manifest). The commit that adds this record adds only it and w29-closure-candidate-001.json under docs/translation-batches, which is outside the runtime manifest.",
+  "environment": "Windows, Python 3.13.14",
+  "results": {
+    "contentValidation": {
+      "command": "python -X utf8 -B tools/validate.py",
+      "exit": 0,
+      "seconds": 160.015,
+      "output": "0 error(s)"
+    },
+    "grammarValidation": {
+      "command": "python -X utf8 -B tools/validate_grammar.py",
+      "exit": 0,
+      "seconds": 0.13,
+      "output": ""
+    },
+    "grammarVocabularyValidation": {
+      "command": "python -X utf8 -B tools/validate_grammar_vocabulary.py",
+      "exit": 0,
+      "seconds": 0.088,
+      "output": ""
+    },
+    "unitTests": {
+      "command": "python -X utf8 -B -m unittest discover -s tools -p test_*.py",
+      "exit": 0,
+      "tests": 488,
+      "seconds": 76.005,
+      "baseTests": 455,
+      "note": "455 is the count W28 recorded on the tree of 63caf275 (main CI on that merge reported the same); 488 = 455 + the 33 W29 tests."
+    },
+    "historicalFixtureTestsOnThisBranch": {
+      "command": "python -X utf8 -B -m unittest discover -s tools -p test_w*_closure.py",
+      "w8": 4,
+      "w9": 7,
+      "w10": 9,
+      "w11": 6,
+      "w12": 8,
+      "w13": 9,
+      "w14": 12,
+      "w15": 16,
+      "w16": 19,
+      "w17": 17,
+      "w18": 22,
+      "w19": 14,
+      "w20": 17,
+      "w21": 12,
+      "w22": 18,
+      "w23": 18,
+      "w24": 25,
+      "w25": 21,
+      "w26": 27,
+      "w27": 28,
+      "w28": 19,
+      "w29": 33,
+      "tests": 361,
+      "seconds": 44.273,
+      "exit": 0,
+      "note": "Per-file counts are test methods counted from the source; the run reports 361 = the 328 W8-W28 fixture tests plus the 33 W29 tests. `git diff --name-only 63caf275 HEAD` changes no W8-W28 checker or test file."
+    },
+    "w29FixtureTests": {
+      "command": "python -X utf8 -B -m unittest tools.test_w29_closure",
+      "exit": 0,
+      "tests": 33,
+      "seconds": 1.322,
+      "checkerSha256": "d4b5a30ce7207fd432f7dd546c3876217aeac1b5a82f01fcdc1be7bbcd63764a",
+      "testsSha256": "e839099c4ba412469177a00975ad475d0c4d7ad320f7ea88dac7300adafa914b"
+    },
+    "w29RealClosure": {
+      "command": "python -X utf8 -B docs/translation-batches/w29-closure-check.py --revision HEAD --output <file>",
+      "exit": 0,
+      "errors": 0,
+      "decisions": {
+        "author": 2,
+        "restore-link": 2
+      },
+      "records": 4,
+      "output": "w29-closure-candidate-001.json",
+      "outputSha256": "eca2cf3bf7c8bbf385bf37215d09ec91728d76750f04b0ed54b18549551e793d",
+      "rerunOutputByteIdentical": true,
+      "ledgerMode": "Not yet: with --ledger the checker exits 1 as expected before acceptance, with exactly 16 errors and verifiedLedger false: \"ledger record missing\" for articles/basis-field-and-viewpoint.md and grammar/basis-field-viewpoint.json, and for each of articles/about-targets-and-perspectives.md and articles/comparison-and-role-relations.md the existing record's Russian raw, Git raw and LF hashes, the missing W29 evidence, the missing W29 adaptation, the W29 evidence not being the one added review evidence, and omittedOptionalLinks still listing basis-field-and-viewpoint.md."
+    },
+    "generatedManifest": {
+      "command": "python -X utf8 -B tools/build_manifest.py",
+      "runs": 2,
+      "exitCodes": [
+        0,
+        0
+      ],
+      "unchangedFromCommittedBytes": true,
+      "output": "manifest.json: 7177 files incl. 3 images, 2 scene catalogs, 0 listening passages, 0 curriculum catalogs, 0 listening tasks, version 2c6745f8bb238303",
+      "filesBefore": 7170,
+      "filesAfter": 7172,
+      "added": 2,
+      "modified": 2,
+      "deleted": 0,
+      "addedPaths": [
+        "articles/basis-field-and-viewpoint.md",
+        "grammar/basis-field-viewpoint.json"
+      ],
+      "modifiedPaths": [
+        "articles/about-targets-and-perspectives.md",
+        "articles/comparison-and-role-relations.md"
+      ],
+      "bytes": 644126,
+      "sha256": "55a923844ef09acdc759d11c016aada7028afe9ef1cd694f6c13c7c9849cf8b9",
+      "contentVersion": [
+        "0e5bfe5fc7994cea",
+        "2c6745f8bb238303"
+      ],
+      "note": "filesBefore and filesAfter count the manifest's files map; the build_manifest line counts files including images and scene catalogs. The base manifest is 643,907 bytes. The manifest blob at the measured revision equals the one committed at the learner revision 575c093a."
+    },
+    "archiveBudgetAfterGeneration": {
+      "command": "python -X utf8 -B tools/check_content_budget.py",
+      "exit": 0,
+      "files": 7186,
+      "entries": 7195,
+      "retainedBytes": 22648300,
+      "inflatedBytes": 22666464,
+      "localZipBytes": 10768844,
+      "listeningTaskMediaBytes": 0,
+      "baseFiles": 7184,
+      "baseEntries": 7193,
+      "baseRetainedBytes": 22381020,
+      "note": "Base figures are those the coordinator recorded at 63caf275 in the dispatch; +2 files and +2 entries are the two new runtime files."
+    },
+    "vocabularyCoverage": {
+      "command": "python -X utf8 -B tools/grammar_vocabulary.py check --require-complete",
+      "exit": 1,
+      "noCoverageRecord": 74,
+      "summary": "Vocabulary coverage: 265/265 reviewed prompts; stage=pilot",
+      "note": "Expected before review: the 74 new exercises have no inventory record yet, and each of the 74 'no coverage record' lines names an exercise of basis-field-viewpoint.json. A dry run in a temporary copy of the measured revision, with author-built segments that tile each prompt exactly (the 359 spans from the RU set, the 577 exclusions reused from the English inventory at the source revision: grammar-target 78, function 294, punctuation 205; and the 4 spans the RU set removes as answer-bearing, entered as grammar-target exclusions as W27 recorded its removed span; reviewer and notes set to placeholders), applied 74 records (339/339 reviewed records, 0 coverage problems) and left grammar/basis-field-viewpoint.json and every other grammar set byte-identical, so the independent reviewer's proposal can be applied without reformatting a set. The English inventory has 74 records for the set, all reviewed. The temporary copy also needed empty placeholder files at the 4997 words/ paths, because other sets' word references are resolved against words/. The dry-run inventory is not an inventory record and was discarded. The target set has 0 word spans, and the RU set adds none."
+    },
+    "progressReport": {
+      "command": "python -X utf8 -B tools/translation_progress.py report --before docs/translation-batches/w1-en-6af98cb-inventory.json --after docs/translation-batches/w1-en-d63eadf-inventory.json --ledger docs/translation-tracking.json --russian-root . --output <file>",
+      "exit": 0,
+      "runs": 2,
+      "byteIdentical": true,
+      "russianContentVersion": "2c6745f8bb238303",
+      "statuses": {
+        "draft-reviewed-runtime-blocked": 2,
+        "pending": 3872,
+        "reviewed-current": 6305,
+        "ru-changed": 2,
+        "source-changed": 868,
+        "unreviewed-ru": 2
+      },
+      "runtimeEntries": 11051,
+      "note": "Pre-acceptance: articles/basis-field-and-viewpoint.md and grammar/basis-field-viewpoint.json are unreviewed-ru (pending falls from 3,874 to 3,872), and articles/about-targets-and-perspectives.md and articles/comparison-and-role-relations.md are ru-changed (reviewed-current falls from 6,307 to 6,305) until their ledger records are accepted. docs/translation-progress.json is not changed at this revision."
+    },
+    "historicalReplay": {
+      "rerun": true,
+      "acceptedTrees": {
+        "w8": {
+          "revision": "c9042d017c509e9e34b09b75ab365998936f913a",
+          "exit": 0,
+          "errors": 0,
+          "seconds": 11.3
+        },
+        "w9": {
+          "revision": "0d2a21d268687a5ecb7dc62acc0657e8adb1a287",
+          "exit": 0,
+          "errors": 0,
+          "seconds": 6.6
+        },
+        "w10": {
+          "revision": "d9381479af052f59cfc39da44b4c87484baa3412",
+          "exit": 0,
+          "errors": 0,
+          "seconds": 166.4
+        },
+        "w11": {
+          "revision": "8364ea0a24af1194fdae97db2fff7f0d808480eb",
+          "exit": 0,
+          "errors": 0,
+          "seconds": 2.7
+        },
+        "w12": {
+          "revision": "1ea9a086ddee149ac23b7a4b034e702bd39d637f",
+          "exit": 0,
+          "errors": 0,
+          "seconds": 4.4,
+          "verifiedLedger": true
+        },
+        "w13": {
+          "revision": "84f30c232864b979f6dd3ed8c51e6ff829963c9b",
+          "exit": 0,
+          "errors": 0,
+          "seconds": 10.7,
+          "verifiedLedger": true
+        },
+        "w14": {
+          "revision": "88b00032bb52a06d598b63d04fef60570de1d2b6",
+          "exit": 0,
+          "errors": 0,
+          "seconds": 10.7,
+          "verifiedLedger": true
+        },
+        "w15": {
+          "revision": "56344ff8bd78a56812118c99906233dbaec83056",
+          "exit": 0,
+          "errors": 0,
+          "seconds": 11.0,
+          "verifiedLedger": true
+        },
+        "w16": {
+          "revision": "4e3af28c5b26a4c335597fda45fb1bd300f8d798",
+          "exit": 0,
+          "errors": 0,
+          "seconds": 12.5,
+          "verifiedLedger": true
+        },
+        "w17": {
+          "revision": "8ce19763d6d6019fa3e8465cdbaa92b496684346",
+          "exit": 0,
+          "errors": 0,
+          "seconds": 10.5,
+          "verifiedLedger": true
+        },
+        "w18": {
+          "revision": "0816548a1fdd8c7cda256a8afe8b308f16cd02ce",
+          "exit": 0,
+          "errors": 0,
+          "seconds": 11.6,
+          "verifiedLedger": true
+        },
+        "w19": {
+          "revision": "1bf9f9fe66a887528f7d8c135581624527e5f535",
+          "exit": 0,
+          "errors": 0,
+          "seconds": 1.6,
+          "verifiedLedger": true
+        },
+        "w20": {
+          "revision": "17c884907303383ae9514a2446ff9e82f369ceb1",
+          "exit": 0,
+          "errors": 0,
+          "seconds": 11.0,
+          "verifiedLedger": true
+        },
+        "w21": {
+          "revision": "d0286c14b5afbff5b25ccc30ca93db899992a4b3",
+          "exit": 0,
+          "errors": 0,
+          "seconds": 1.9,
+          "verifiedLedger": true
+        },
+        "w22": {
+          "revision": "df10e4b548d9b09a55f15833868fdc3219a86598",
+          "exit": 0,
+          "errors": 0,
+          "seconds": 11.3,
+          "verifiedLedger": true
+        },
+        "w23": {
+          "revision": "ff7e82b5af34e57c093a2a465c0b4515bd1b7735",
+          "exit": 0,
+          "errors": 0,
+          "seconds": 1.8,
+          "verifiedLedger": true
+        },
+        "w24": {
+          "revision": "60807e548c3cefd895e8330d19d4e2bbaa7b98ac",
+          "exit": 0,
+          "errors": 0,
+          "seconds": 12.8,
+          "verifiedLedger": true
+        },
+        "w25": {
+          "revision": "fb4d57217edb1d4230da142f326e36dc75efa01f",
+          "exit": 0,
+          "errors": 0,
+          "seconds": 2.0,
+          "verifiedLedger": true
+        },
+        "w26": {
+          "revision": "de74ae97c04c8da5024225f7ba634a7b479ba984",
+          "exit": 0,
+          "errors": 0,
+          "seconds": 11.5,
+          "verifiedLedger": true
+        },
+        "w27": {
+          "revision": "5cac72e7089fd550ba98fbe7776ebdec03fff156",
+          "exit": 0,
+          "errors": 0,
+          "seconds": 1.8,
+          "verifiedLedger": true
+        },
+        "w28": {
+          "revision": "63caf275a5ce997fd32c69c4aa3b9cb54c17488a",
+          "exit": 0,
+          "errors": 0,
+          "seconds": 3.6,
+          "verifiedLedger": true
+        }
+      },
+      "method": "Each accepted tree was materialized at [local temporary path] through a separate temporary Git index using read-tree and checkout-index (core.autocrlf=false, core.longpaths=true), then its own checker ran there with GIT_DIR set to this worktree's Git directory. git archive was not usable because export-ignore omits docs and tools. No worktree was added. --ledger was used for W12-W28; W8-W10 read the tree and W11+ received --revision. Each accepted merge's tree equals its signed head's tree, so each was replayed once; W27 ran on its merge 5cac72e7 and W28 on its merge 63caf275, the base of this wave.",
+      "liveErrorsOnMeasuredRevision": {
+        "w8": 8,
+        "w9": 20,
+        "w10": 1521,
+        "w11": 1,
+        "w12": 1368,
+        "w13": 1349,
+        "w14": 1232,
+        "w15": 1158,
+        "w16": 1002,
+        "w17": 915,
+        "w18": 637,
+        "w19": 771,
+        "w20": 563,
+        "w21": 673,
+        "w22": 499,
+        "w23": 580,
+        "w24": 386,
+        "w25": 445,
+        "w26": 217,
+        "w27": 226,
+        "w28": 4,
+        "w29": 0
+      },
+      "liveErrorsOnBase": {
+        "w8": 8,
+        "w9": 20,
+        "w10": 1521,
+        "w11": 1,
+        "w12": 1368,
+        "w13": 1347,
+        "w14": 1230,
+        "w15": 1156,
+        "w16": 1000,
+        "w17": 913,
+        "w18": 635,
+        "w19": 765,
+        "w20": 561,
+        "w21": 667,
+        "w22": 497,
+        "w23": 574,
+        "w24": 384,
+        "w25": 439,
+        "w26": 215,
+        "w27": 220,
+        "w28": 0
+      },
+      "liveDeltaAgainstBase": {
+        "base": "63caf275a5ce997fd32c69c4aa3b9cb54c17488a",
+        "head": "3e1d83503a5a0d96820f1b286bf90b1d35f60ce8",
+        "changedPaths": 9,
+        "changedByStatus": {
+          "M": 3,
+          "A": 6
+        },
+        "checkers": {
+          "w13": {
+            "added": 2,
+            "removed": 0,
+            "messages": [
+              "unexpected runtime change"
+            ],
+            "paths": [
+              "articles/basis-field-and-viewpoint.md",
+              "grammar/basis-field-viewpoint.json"
+            ],
+            "addedNamingAddedPath": 2,
+            "addedNamingModifiedPathOnly": 0,
+            "unattributedAddedCount": 0,
+            "unattributedRemovedCount": 0
+          },
+          "w14": {
+            "added": 2,
+            "removed": 0,
+            "messages": [
+              "unexpected runtime change"
+            ],
+            "paths": [
+              "articles/basis-field-and-viewpoint.md",
+              "grammar/basis-field-viewpoint.json"
+            ],
+            "addedNamingAddedPath": 2,
+            "addedNamingModifiedPathOnly": 0,
+            "unattributedAddedCount": 0,
+            "unattributedRemovedCount": 0
+          },
+          "w15": {
+            "added": 2,
+            "removed": 0,
+            "messages": [
+              "unexpected runtime change"
+            ],
+            "paths": [
+              "articles/basis-field-and-viewpoint.md",
+              "grammar/basis-field-viewpoint.json"
+            ],
+            "addedNamingAddedPath": 2,
+            "addedNamingModifiedPathOnly": 0,
+            "unattributedAddedCount": 0,
+            "unattributedRemovedCount": 0
+          },
+          "w16": {
+            "added": 2,
+            "removed": 0,
+            "messages": [
+              "unexpected runtime change"
+            ],
+            "paths": [
+              "articles/basis-field-and-viewpoint.md",
+              "grammar/basis-field-viewpoint.json"
+            ],
+            "addedNamingAddedPath": 2,
+            "addedNamingModifiedPathOnly": 0,
+            "unattributedAddedCount": 0,
+            "unattributedRemovedCount": 0
+          },
+          "w17": {
+            "added": 2,
+            "removed": 0,
+            "messages": [
+              "unexpected runtime change"
+            ],
+            "paths": [
+              "articles/basis-field-and-viewpoint.md",
+              "grammar/basis-field-viewpoint.json"
+            ],
+            "addedNamingAddedPath": 2,
+            "addedNamingModifiedPathOnly": 0,
+            "unattributedAddedCount": 0,
+            "unattributedRemovedCount": 0
+          },
+          "w18": {
+            "added": 2,
+            "removed": 0,
+            "messages": [
+              "unexpected runtime change"
+            ],
+            "paths": [
+              "articles/basis-field-and-viewpoint.md",
+              "grammar/basis-field-viewpoint.json"
+            ],
+            "addedNamingAddedPath": 2,
+            "addedNamingModifiedPathOnly": 0,
+            "unattributedAddedCount": 0,
+            "unattributedRemovedCount": 0
+          },
+          "w19": {
+            "added": 6,
+            "removed": 0,
+            "messages": [
+              "change outside the W19 scope"
+            ],
+            "paths": [
+              "articles/basis-field-and-viewpoint.md",
+              "docs/translation-batches/w29-closure-check.py",
+              "docs/translation-batches/w29-grammar-scope.json",
+              "docs/translation-batches/w29-mutation-sites-001.json",
+              "grammar/basis-field-viewpoint.json",
+              "tools/test_w29_closure.py"
+            ],
+            "addedNamingAddedPath": 6,
+            "addedNamingModifiedPathOnly": 0,
+            "unattributedAddedCount": 0,
+            "unattributedRemovedCount": 0
+          },
+          "w20": {
+            "added": 2,
+            "removed": 0,
+            "messages": [
+              "unexpected runtime change"
+            ],
+            "paths": [
+              "articles/basis-field-and-viewpoint.md",
+              "grammar/basis-field-viewpoint.json"
+            ],
+            "addedNamingAddedPath": 2,
+            "addedNamingModifiedPathOnly": 0,
+            "unattributedAddedCount": 0,
+            "unattributedRemovedCount": 0
+          },
+          "w21": {
+            "added": 6,
+            "removed": 0,
+            "messages": [
+              "change outside the W21 scope"
+            ],
+            "paths": [
+              "articles/basis-field-and-viewpoint.md",
+              "docs/translation-batches/w29-closure-check.py",
+              "docs/translation-batches/w29-grammar-scope.json",
+              "docs/translation-batches/w29-mutation-sites-001.json",
+              "grammar/basis-field-viewpoint.json",
+              "tools/test_w29_closure.py"
+            ],
+            "addedNamingAddedPath": 6,
+            "addedNamingModifiedPathOnly": 0,
+            "unattributedAddedCount": 0,
+            "unattributedRemovedCount": 0
+          },
+          "w22": {
+            "added": 2,
+            "removed": 0,
+            "messages": [
+              "unexpected runtime change"
+            ],
+            "paths": [
+              "articles/basis-field-and-viewpoint.md",
+              "grammar/basis-field-viewpoint.json"
+            ],
+            "addedNamingAddedPath": 2,
+            "addedNamingModifiedPathOnly": 0,
+            "unattributedAddedCount": 0,
+            "unattributedRemovedCount": 0
+          },
+          "w23": {
+            "added": 6,
+            "removed": 0,
+            "messages": [
+              "change outside the W23 scope"
+            ],
+            "paths": [
+              "articles/basis-field-and-viewpoint.md",
+              "docs/translation-batches/w29-closure-check.py",
+              "docs/translation-batches/w29-grammar-scope.json",
+              "docs/translation-batches/w29-mutation-sites-001.json",
+              "grammar/basis-field-viewpoint.json",
+              "tools/test_w29_closure.py"
+            ],
+            "addedNamingAddedPath": 6,
+            "addedNamingModifiedPathOnly": 0,
+            "unattributedAddedCount": 0,
+            "unattributedRemovedCount": 0
+          },
+          "w24": {
+            "added": 2,
+            "removed": 0,
+            "messages": [
+              "unexpected runtime change"
+            ],
+            "paths": [
+              "articles/basis-field-and-viewpoint.md",
+              "grammar/basis-field-viewpoint.json"
+            ],
+            "addedNamingAddedPath": 2,
+            "addedNamingModifiedPathOnly": 0,
+            "unattributedAddedCount": 0,
+            "unattributedRemovedCount": 0
+          },
+          "w25": {
+            "added": 6,
+            "removed": 0,
+            "messages": [
+              "change outside the W25 scope"
+            ],
+            "paths": [
+              "articles/basis-field-and-viewpoint.md",
+              "docs/translation-batches/w29-closure-check.py",
+              "docs/translation-batches/w29-grammar-scope.json",
+              "docs/translation-batches/w29-mutation-sites-001.json",
+              "grammar/basis-field-viewpoint.json",
+              "tools/test_w29_closure.py"
+            ],
+            "addedNamingAddedPath": 6,
+            "addedNamingModifiedPathOnly": 0,
+            "unattributedAddedCount": 0,
+            "unattributedRemovedCount": 0
+          },
+          "w26": {
+            "added": 2,
+            "removed": 0,
+            "messages": [
+              "unexpected runtime change"
+            ],
+            "paths": [
+              "articles/basis-field-and-viewpoint.md",
+              "grammar/basis-field-viewpoint.json"
+            ],
+            "addedNamingAddedPath": 2,
+            "addedNamingModifiedPathOnly": 0,
+            "unattributedAddedCount": 0,
+            "unattributedRemovedCount": 0
+          },
+          "w27": {
+            "added": 6,
+            "removed": 0,
+            "messages": [
+              "change outside the W27 scope"
+            ],
+            "paths": [
+              "articles/basis-field-and-viewpoint.md",
+              "docs/translation-batches/w29-closure-check.py",
+              "docs/translation-batches/w29-grammar-scope.json",
+              "docs/translation-batches/w29-mutation-sites-001.json",
+              "grammar/basis-field-viewpoint.json",
+              "tools/test_w29_closure.py"
+            ],
+            "addedNamingAddedPath": 6,
+            "addedNamingModifiedPathOnly": 0,
+            "unattributedAddedCount": 0,
+            "unattributedRemovedCount": 0
+          },
+          "w28": {
+            "added": 4,
+            "removed": 0,
+            "messages": [
+              "unexpected runtime change"
+            ],
+            "paths": [
+              "articles/about-targets-and-perspectives.md",
+              "articles/basis-field-and-viewpoint.md",
+              "articles/comparison-and-role-relations.md",
+              "grammar/basis-field-viewpoint.json"
+            ],
+            "addedNamingAddedPath": 2,
+            "addedNamingModifiedPathOnly": 2,
+            "unattributedAddedCount": 0,
+            "unattributedRemovedCount": 0
+          }
+        }
+      },
+      "note": "Live results ran every checker on the materialized measured revision and on the base without the ledger and are informational: those checkers are receipts bound to their own trees. Against the same checker run on the base, every added live error names a path W29 changed, no live error was removed, and no added or removed error is unattributed. W8-W12 are unchanged. W13-W18, W20, W22, W24 and W26 report the two new runtime files as unexpected runtime changes. W19, W21, W23, W25 and W27 report the six W29 paths (the two new runtime files, the scope record, checker, tests and mutation record) as changes outside their scope. W28 reports the two new runtime files and both restored inbound articles as unexpected runtime changes. The dispatch expected the restored links to change the W23 and W27 live results: they do change, but only by these path-scope errors; neither checker reports an error about the restored link text or the removed omittedOptionalLinks entries in this mode, and the omittedOptionalLinks entries are still in the ledger at this revision. The W29 checker reports 0 live errors on the measured revision and has no checker on the base. The commit that adds this record and the candidate will add two more paths to the W19, W21, W23, W25 and W27 live counts."
+    }
+  },
+  "negativeControls": {
+    "record": "w29-mutation-sites-001.json",
+    "mutants": 208,
+    "survived": 1,
+    "equivalent": 1,
+    "supplementaryMutants": 0,
+    "supplementarySurvived": 0,
+    "note": "See the committed mutation record for the site list, the killing tests per mutant and the argument and evidence that the one survivor (M167, LF normalization of the article sources) is equivalent on the real tree."
+  },
+  "limits": "These local checks describe the author's initial candidate. They do not establish semantic correctness or Russian naturalness, accept reviewed source, change the ledger or the vocabulary inventory, report GitHub CI or public archive bytes, or show device behavior. Paths outside the repository are written as [local temporary path]."
+}
