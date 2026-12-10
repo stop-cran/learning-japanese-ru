@@ -59,11 +59,9 @@ ADDITIONS = {SET: {
     "exercises/22/explanation": ["に代わって"],
     **{f"exercises/{i}/translation": ["の"] for i in range(30, 38)},
     "exercises/32/vocabulary/spans/1/gloss": ["て"],
-    "introductionGroups/0/label": ["に比べて", "と同じくらい", "に当たる"],
-    "introductionGroups/1/label": ["と同じで", "と違って", "と並んで"],
 }}
 # Japanese runs the Russian article adds: Russian line -> run.
-ARTICLE_ADDITIONS = {19: "に代わって", 78: "いただきます", 204: "かえる"}
+ARTICLE_ADDITIONS = {151: "に代わって", 157: "での", 78: "いただきます", 204: "かえる"}
 # Shared cue per relationship (W27 cue decision): relationship -> exercise count.
 RELATIONSHIPS = {"degree-compare": 8, "correspond": 4, "like-unlike": 6, "alongside": 4,
                  "role-or-substitute": 8, "particle-plus-no": 8}
