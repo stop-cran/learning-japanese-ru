@@ -1,0 +1,1218 @@
+{
+  "kind": "W30 isolated author mutation evidence; no mutants committed and no source acceptance inferred",
+  "checkerRawSha256": "4b4f529e03e86ba25274c9dca02768ddbde3a7e14dfec518f9b3f93b6fcca779",
+  "testsRawSha256": "139e8ec20f81357d7b48ffcd4009e262f3444df89c3640a3348bea9a9444fb16",
+  "command": "python -X utf8 -B -m unittest tools.test_w30_closure, once per mutant; the checker is restored and its hash re-verified after the run",
+  "distinctSites": 109,
+  "focusedMethods": 23,
+  "result": {
+    "killed": 109,
+    "survived": 0,
+    "invalid": 0,
+    "error": 0
+  },
+  "firstRun": {
+    "result": {
+      "killed": 106,
+      "survived": 3,
+      "invalid": 0,
+      "error": 0
+    },
+    "survivors": {
+      "quiz-wanted-present": "No fixture target quiz exclusion was absent from the Russian tree. Added: an absent target value 無 on the cohort kanji must stay omitted, not required.",
+      "stroke-absent-at-base": "The stroke test failed only on raw bytes. Added: a raw-identical stroke already present at the base is rejected.",
+      "non-md-branch": "No fixture non-Markdown runtime file carried a cohort link. Added: an unchanged JSON file at the base whose target adds a cohort link is accepted unchanged, and a registered change to it is still reported as an unexpected runtime change."
+    },
+    "note": "The checker was not changed between the runs; only the three subtests were added to the tests file."
+  },
+  "priorChecker": {
+    "checkerRawSha256": "a08d39df809766b427b6a63caa7cabbbafb8b3abddc227a5e5898c5eb38ca5e9",
+    "result": {
+      "killed": 109,
+      "survived": 0,
+      "invalid": 0,
+      "error": 0
+    },
+    "note": "Second run, on the checker before the Russian-only guard お代わり→皿 was added to its words GUARDS table. The checker changed only by that one guard value; the tests file was unchanged. The rerun on the current checker kept every site, mutant and killedBy set identical."
+  },
+  "sites": {
+    "allowed-dropped": {
+      "line": 135,
+      "original": " | set(dropped)\n",
+      "mutant": "\n",
+      "status": "killed",
+      "killedBy": [
+        "test_cohort_guards_distractors_and_metadata",
+        "test_cohort_presence_and_raw_stroke_bytes",
+        "test_command_distinguishes_candidate_from_verified_tracking",
+        "test_deferred_and_out_of_scope_cards_stay_unchanged",
+        "test_exact_candidate_and_its_decisions",
+        "test_ledger_binds_bytes_and_accounts_for_omissions_both_ways",
+        "test_narrowed_reading_must_match_the_declaration",
+        "test_only_reconciled_records_may_rebind_source_hashes",
+        "test_quiz_exclusion_restoration_keeps_russian_extras",
+        "test_reading_restoration_on_an_existing_card",
+        "test_reconciled_readings_keep_the_accepted_layout_but_not_other_kana"
+      ]
+    },
+    "baseline-required": {
+      "line": 239,
+      "original": "if base_records is None:",
+      "mutant": "if False:",
+      "status": "killed",
+      "killedBy": [
+        "test_ledger_keeps_scope_deferral_and_prior_history"
+      ]
+    },
+    "bound-fields": {
+      "line": 265,
+      "original": "need(rec.get(key)==val,p,f\"ledger {key} differs\")",
+      "mutant": "need(True,p,f\"ledger {key} differs\")",
+      "status": "killed",
+      "killedBy": [
+        "test_each_bound_ledger_field_is_checked",
+        "test_ledger_binds_bytes_and_accounts_for_omissions_both_ways"
+      ]
+    },
+    "closure-empty": {
+      "line": 287,
+      "original": "if kept: missing[key]=kept",
+      "mutant": "missing[key]=kept",
+      "status": "killed",
+      "killedBy": [
+        "test_command_distinguishes_candidate_from_verified_tracking",
+        "test_ledger_binds_bytes_and_accounts_for_omissions_both_ways",
+        "test_only_reconciled_records_may_rebind_source_hashes",
+        "test_reading_restoration_on_an_existing_card"
+      ]
+    },
+    "closure-filter": {
+      "line": 286,
+      "original": "else f\"{group}/{v}.md\") not in cohort]",
+      "mutant": "else f\"{group}/{v}.md\") is not None]",
+      "status": "killed",
+      "killedBy": [
+        "test_command_distinguishes_candidate_from_verified_tracking",
+        "test_ledger_binds_bytes_and_accounts_for_omissions_both_ways",
+        "test_only_reconciled_records_may_rebind_source_hashes",
+        "test_reading_restoration_on_an_existing_card"
+      ]
+    },
+    "cohort-absent-at-base": {
+      "line": 129,
+      "original": "need(p not in base and p in source",
+      "mutant": "need(p in source",
+      "status": "killed",
+      "killedBy": [
+        "test_cohort_presence_and_raw_stroke_bytes"
+      ]
+    },
+    "cohort-japanese": {
+      "line": 151,
+      "original": "need(not lost, p, f\"source Japanese text missing: {lost}\")\n        need(Counter",
+      "mutant": "need(True, p, f\"source Japanese text missing: {lost}\")\n        need(Counter",
+      "status": "killed",
+      "killedBy": [
+        "test_spaced_reading_notation_is_declared_and_cannot_hide_loss"
+      ]
+    },
+    "cohort-links": {
+      "line": 152,
+      "original": "need(Counter(links(p,current[p])) == Counter(q for q in links(p,source[p]) if q in current),\n             p, \"outbound",
+      "mutant": "need(True,\n             p, \"outbound",
+      "status": "killed",
+      "killedBy": [
+        "test_cohort_guards_distractors_and_metadata"
+      ]
+    },
+    "cohort-metadata": {
+      "line": 138,
+      "original": "need({k:v for k,v in en.items() if k not in allowed} ==",
+      "mutant": "need(True or {k:v for k,v in en.items() if k not in allowed} ==",
+      "status": "killed",
+      "killedBy": [
+        "test_cohort_guards_distractors_and_metadata"
+      ]
+    },
+    "deferred-branch": {
+      "line": 159,
+      "original": "if p in deferred:",
+      "mutant": "if False:",
+      "status": "killed",
+      "killedBy": [
+        "test_cohort_guards_distractors_and_metadata",
+        "test_cohort_presence_and_raw_stroke_bytes",
+        "test_command_distinguishes_candidate_from_verified_tracking",
+        "test_deferred_and_out_of_scope_cards_stay_unchanged",
+        "test_exact_candidate_and_its_decisions",
+        "test_ledger_binds_bytes_and_accounts_for_omissions_both_ways",
+        "test_narrowed_reading_must_match_the_declaration",
+        "test_only_reconciled_records_may_rebind_source_hashes",
+        "test_quiz_exclusion_restoration_keeps_russian_extras",
+        "test_reading_restoration_on_an_existing_card",
+        "test_reconciled_readings_keep_the_accepted_layout_but_not_other_kana"
+      ]
+    },
+    "deferred-exclusion-omission": {
+      "line": 247,
+      "original": "\n                         and not any(f\"{group}/{v}.md\" in cohort for v in rec.get(\"omittedQuizExclusions\",[]))",
+      "mutant": "",
+      "status": "killed",
+      "killedBy": [
+        "test_ledger_keeps_scope_deferral_and_prior_history"
+      ]
+    },
+    "deferred-link-omission": {
+      "line": 247,
+      "original": "not any(W10[\"target\"](p,v) in cohort for v in rec.get(\"omittedOptionalLinks\",[]))",
+      "mutant": "True",
+      "status": "killed",
+      "killedBy": [
+        "test_ledger_keeps_scope_deferral_and_prior_history"
+      ]
+    },
+    "deferred-unchanged": {
+      "line": 160,
+      "original": "base[p] == current.get(p), p, \"deferred card changed\"",
+      "mutant": "True, p, \"deferred card changed\"",
+      "status": "killed",
+      "killedBy": [
+        "test_deferred_and_out_of_scope_cards_stay_unchanged"
+      ]
+    },
+    "distractor-fallback": {
+      "line": 223,
+      "original": "wanted = [v if f\"kanji/{v}.md\" in current else before[i] for i,v in enumerate(new)]",
+      "mutant": "wanted = list(new)",
+      "status": "killed",
+      "killedBy": [
+        "test_cohort_guards_distractors_and_metadata",
+        "test_cohort_presence_and_raw_stroke_bytes",
+        "test_command_distinguishes_candidate_from_verified_tracking",
+        "test_deferred_and_out_of_scope_cards_stay_unchanged",
+        "test_exact_candidate_and_its_decisions",
+        "test_ledger_binds_bytes_and_accounts_for_omissions_both_ways",
+        "test_narrowed_reading_must_match_the_declaration",
+        "test_only_reconciled_records_may_rebind_source_hashes",
+        "test_quiz_exclusion_restoration_keeps_russian_extras",
+        "test_reading_restoration_on_an_existing_card",
+        "test_reconciled_readings_keep_the_accepted_layout_but_not_other_kana"
+      ]
+    },
+    "distractor-length": {
+      "line": 220,
+      "original": "if not need(len(before) == len(new), p,",
+      "mutant": "if not need(True, p,",
+      "status": "killed",
+      "killedBy": [
+        "test_restorations_follow_target_order_with_positional_fallback"
+      ]
+    },
+    "example-readings-bracket-strip": {
+      "line": 46,
+      "original": "reading[1:-1]) for sentence",
+      "mutant": "reading) for sentence",
+      "status": "killed",
+      "killedBy": [
+        "test_cohort_guards_distractors_and_metadata",
+        "test_cohort_presence_and_raw_stroke_bytes",
+        "test_command_distinguishes_candidate_from_verified_tracking",
+        "test_deferred_and_out_of_scope_cards_stay_unchanged",
+        "test_exact_candidate_and_its_decisions",
+        "test_ledger_binds_bytes_and_accounts_for_omissions_both_ways",
+        "test_narrowed_reading_must_match_the_declaration",
+        "test_only_reconciled_records_may_rebind_source_hashes",
+        "test_quiz_exclusion_restoration_keeps_russian_extras",
+        "test_reading_restoration_on_an_existing_card",
+        "test_reconciled_readings_keep_the_accepted_layout_but_not_other_kana"
+      ]
+    },
+    "exclusion-extras": {
+      "line": 226,
+      "original": "wanted += [v for v in before if v not in new]",
+      "mutant": "pass",
+      "status": "killed",
+      "killedBy": [
+        "test_quiz_exclusion_restoration_keeps_russian_extras"
+      ]
+    },
+    "exclusion-present": {
+      "line": 225,
+      "original": "wanted = [v for v in new if f\"{group}/{v}.md\" in current]",
+      "mutant": "wanted = list(new)",
+      "status": "killed",
+      "killedBy": [
+        "test_cohort_guards_distractors_and_metadata",
+        "test_cohort_presence_and_raw_stroke_bytes",
+        "test_command_distinguishes_candidate_from_verified_tracking",
+        "test_deferred_and_out_of_scope_cards_stay_unchanged",
+        "test_exact_candidate_and_its_decisions",
+        "test_ledger_binds_bytes_and_accounts_for_omissions_both_ways",
+        "test_narrowed_reading_must_match_the_declaration",
+        "test_only_reconciled_records_may_rebind_source_hashes",
+        "test_quiz_exclusion_restoration_keeps_russian_extras",
+        "test_reading_restoration_on_an_existing_card",
+        "test_reconciled_readings_keep_the_accepted_layout_but_not_other_kana",
+        "test_restorations_follow_target_order_with_positional_fallback"
+      ]
+    },
+    "field-coverage": {
+      "line": 264,
+      "original": ",coverage=\"complete\").items()",
+      "mutant": ").items()",
+      "status": "killed",
+      "killedBy": [
+        "test_each_bound_ledger_field_is_checked",
+        "test_ledger_binds_bytes_and_accounts_for_omissions_both_ways"
+      ]
+    },
+    "field-reviewStatus": {
+      "line": 264,
+      "original": "reviewStatus=\"accepted\",",
+      "mutant": "",
+      "status": "killed",
+      "killedBy": [
+        "test_each_bound_ledger_field_is_checked"
+      ]
+    },
+    "field-ruGitRawSha256": {
+      "line": 261,
+      "original": "ruGitRawSha256=digest(current[p]),\n",
+      "mutant": "\n",
+      "status": "killed",
+      "killedBy": [
+        "test_each_bound_ledger_field_is_checked"
+      ]
+    },
+    "field-ruRawSha256": {
+      "line": 261,
+      "original": "dict(ruRawSha256=digest(current[p]),",
+      "mutant": "dict(",
+      "status": "killed",
+      "killedBy": [
+        "test_each_bound_ledger_field_is_checked",
+        "test_ledger_binds_bytes_and_accounts_for_omissions_both_ways"
+      ]
+    },
+    "field-ruSha256": {
+      "line": 262,
+      "original": "ruSha256=digest(lf(current[p])),sourceRawSha256",
+      "mutant": "sourceRawSha256",
+      "status": "killed",
+      "killedBy": [
+        "test_each_bound_ledger_field_is_checked"
+      ]
+    },
+    "field-sourceCommit": {
+      "line": 263,
+      "original": "sourceCommit=SOURCE,\n",
+      "mutant": "\n",
+      "status": "killed",
+      "killedBy": [
+        "test_each_bound_ledger_field_is_checked"
+      ]
+    },
+    "field-sourceRawSha256": {
+      "line": 262,
+      "original": "sourceRawSha256=digest(source[p]),\n",
+      "mutant": "\n",
+      "status": "killed",
+      "killedBy": [
+        "test_each_bound_ledger_field_is_checked"
+      ]
+    },
+    "field-sourceSha256": {
+      "line": 263,
+      "original": "sourceSha256=digest(lf(source[p])),sourceCommit=SOURCE,",
+      "mutant": "sourceCommit=SOURCE,",
+      "status": "killed",
+      "killedBy": [
+        "test_each_bound_ledger_field_is_checked"
+      ]
+    },
+    "foils-equal": {
+      "line": 145,
+      "original": "need(ru.get(\"distractors\", []) == foils and ",
+      "mutant": "need(",
+      "status": "killed",
+      "killedBy": [
+        "test_cohort_guards_distractors_and_metadata"
+      ]
+    },
+    "foils-guards": {
+      "line": 144,
+      "original": "if v not in guards.get(p, [])]",
+      "mutant": "]",
+      "status": "killed",
+      "killedBy": [
+        "test_cohort_guards_distractors_and_metadata",
+        "test_cohort_presence_and_raw_stroke_bytes",
+        "test_command_distinguishes_candidate_from_verified_tracking",
+        "test_deferred_and_out_of_scope_cards_stay_unchanged",
+        "test_exact_candidate_and_its_decisions",
+        "test_ledger_binds_bytes_and_accounts_for_omissions_both_ways",
+        "test_narrowed_reading_must_match_the_declaration",
+        "test_only_reconciled_records_may_rebind_source_hashes",
+        "test_quiz_exclusion_restoration_keeps_russian_extras",
+        "test_reading_restoration_on_an_existing_card",
+        "test_reconciled_readings_keep_the_accepted_layout_but_not_other_kana"
+      ]
+    },
+    "foils-not-quiz": {
+      "line": 146,
+      "original": " and v not in must and v != name",
+      "mutant": " and v != name",
+      "status": "killed",
+      "killedBy": [
+        "test_cohort_guards_distractors_and_metadata"
+      ]
+    },
+    "foils-not-self": {
+      "line": 146,
+      "original": " and v != name[:-3] for v in foils",
+      "mutant": " for v in foils",
+      "status": "killed",
+      "killedBy": [
+        "test_cohort_guards_distractors_and_metadata"
+      ]
+    },
+    "foils-resolve": {
+      "line": 146,
+      "original": "all(f\"kanji/{v}.md\" in current and v not in must",
+      "mutant": "all(v not in must",
+      "status": "killed",
+      "killedBy": [
+        "test_cohort_guards_distractors_and_metadata"
+      ]
+    },
+    "foils-unique": {
+      "line": 145,
+      "original": " and len(foils) == len(set(foils))",
+      "mutant": "",
+      "status": "killed",
+      "killedBy": [
+        "test_cohort_guards_distractors_and_metadata"
+      ]
+    },
+    "inbound-registered": {
+      "line": 170,
+      "original": "need(not directed, p,",
+      "mutant": "need(True, p,",
+      "status": "killed",
+      "killedBy": [
+        "test_deferred_and_out_of_scope_cards_stay_unchanged"
+      ]
+    },
+    "labelled-cohort": {
+      "line": 101,
+      "original": "if W10[\"target\"](p, m[2].decode()) in cohort)\n",
+      "mutant": "if True)\n",
+      "status": "killed",
+      "killedBy": [
+        "test_cohort_guards_distractors_and_metadata",
+        "test_cohort_presence_and_raw_stroke_bytes",
+        "test_command_distinguishes_candidate_from_verified_tracking",
+        "test_deferred_and_out_of_scope_cards_stay_unchanged",
+        "test_exact_candidate_and_its_decisions",
+        "test_ledger_binds_bytes_and_accounts_for_omissions_both_ways",
+        "test_narrowed_reading_must_match_the_declaration",
+        "test_only_reconciled_records_may_rebind_source_hashes",
+        "test_quiz_exclusion_restoration_keeps_russian_extras",
+        "test_reading_restoration_on_an_existing_card",
+        "test_reconciled_readings_keep_the_accepted_layout_but_not_other_kana"
+      ]
+    },
+    "ledger-omissions": {
+      "line": 293,
+      "original": "need(rec.get(key) == missing.get(key),p,f\"ledger {key} differs\")",
+      "mutant": "need(True,p,f\"ledger {key} differs\")",
+      "status": "killed",
+      "killedBy": [
+        "test_ledger_binds_bytes_and_accounts_for_omissions_both_ways",
+        "test_reading_restoration_on_an_existing_card"
+      ]
+    },
+    "ledger-outside-scope": {
+      "line": 244,
+      "original": "need(old == rec,p,\"ledger outside scope changed\")",
+      "mutant": "need(True,p,\"ledger outside scope changed\")",
+      "status": "killed",
+      "killedBy": [
+        "test_ledger_keeps_scope_deferral_and_prior_history"
+      ]
+    },
+    "ledger-record-present": {
+      "line": 251,
+      "original": "if not need(rec is not None, p, \"missing ledger record\"):",
+      "mutant": "if not need(True, p, \"missing ledger record\"):",
+      "status": "killed",
+      "killedBy": [
+        "test_command_distinguishes_candidate_from_verified_tracking",
+        "test_ledger_checks_each_base_status"
+      ]
+    },
+    "line-class": {
+      "line": 187,
+      "original": "need(wrapper != (int(key) in marked), p,",
+      "mutant": "need(True, p,",
+      "status": "killed",
+      "killedBy": [
+        "test_line_classes_and_unwrapping"
+      ]
+    },
+    "list-gain-cohort": {
+      "line": 217,
+      "original": "if v not in before and f\"{group}/{v}.md\" in cohort]",
+      "mutant": "if v not in before]",
+      "status": "killed",
+      "killedBy": [
+        "test_exact_candidate_and_its_decisions",
+        "test_quiz_exclusion_restoration_keeps_russian_extras"
+      ]
+    },
+    "main-exit": {
+      "line": 317,
+      "original": "return int(bool(report[\"errors\"]))",
+      "mutant": "return 0",
+      "status": "killed",
+      "killedBy": [
+        "test_command_distinguishes_candidate_from_verified_tracking",
+        "test_script_propagates_failure_on_an_empty_revision"
+      ]
+    },
+    "main-ledger": {
+      "line": 309,
+      "original": "tracking(rev) if args.ledger else None",
+      "mutant": "None",
+      "status": "killed",
+      "killedBy": [
+        "test_command_distinguishes_candidate_from_verified_tracking"
+      ]
+    },
+    "main-outside": {
+      "line": 311,
+      "original": "report[\"errors\"].extend(f\"{p}: unexpected runtime change\" for p in outside_runtime(paths))",
+      "mutant": "pass",
+      "status": "killed",
+      "killedBy": [
+        "test_command_distinguishes_candidate_from_verified_tracking"
+      ]
+    },
+    "main-verified": {
+      "line": 312,
+      "original": "verifiedLedger=args.ledger and not report[\"errors\"]",
+      "mutant": "verifiedLedger=args.ledger",
+      "status": "killed",
+      "killedBy": [
+        "test_command_distinguishes_candidate_from_verified_tracking"
+      ]
+    },
+    "marked-registered": {
+      "line": 189,
+      "original": "need(marked <= {int(k) for k in register[p]}, p,",
+      "mutant": "need(True, p,",
+      "status": "killed",
+      "killedBy": [
+        "test_line_classes_and_unwrapping"
+      ]
+    },
+    "missing-japanese-any": {
+      "line": 53,
+      "original": "if t not in text and notation",
+      "mutant": "if False and notation",
+      "status": "killed",
+      "killedBy": [
+        "test_spaced_reading_notation_is_declared_and_cannot_hide_loss"
+      ]
+    },
+    "missing-japanese-notation": {
+      "line": 53,
+      "original": " and notation.get(t, \"\\0\") not in text})",
+      "mutant": "})",
+      "status": "killed",
+      "killedBy": [
+        "test_cohort_guards_distractors_and_metadata",
+        "test_cohort_presence_and_raw_stroke_bytes",
+        "test_command_distinguishes_candidate_from_verified_tracking",
+        "test_deferred_and_out_of_scope_cards_stay_unchanged",
+        "test_exact_candidate_and_its_decisions",
+        "test_ledger_binds_bytes_and_accounts_for_omissions_both_ways",
+        "test_narrowed_reading_must_match_the_declaration",
+        "test_only_reconciled_records_may_rebind_source_hashes",
+        "test_quiz_exclusion_restoration_keeps_russian_extras",
+        "test_reading_restoration_on_an_existing_card",
+        "test_reconciled_readings_keep_the_accepted_layout_but_not_other_kana"
+      ]
+    },
+    "narrowed-declaration": {
+      "line": 134,
+      "original": "need(dropped == narrowed.get(p, {}), p,",
+      "mutant": "need(True, p,",
+      "status": "killed",
+      "killedBy": [
+        "test_narrowed_reading_must_match_the_declaration"
+      ]
+    },
+    "narrowed-list": {
+      "line": 141,
+      "original": "need(ru.get(key) == [v for v in en.get(key, []) if v not in values]",
+      "mutant": "need(True",
+      "status": "killed",
+      "killedBy": [
+        "test_narrowed_reading_must_match_the_declaration"
+      ]
+    },
+    "need-core": {
+      "line": 95,
+      "original": "if not condition:",
+      "mutant": "if False:",
+      "status": "killed",
+      "killedBy": [
+        "test_cohort_guards_distractors_and_metadata",
+        "test_cohort_presence_and_raw_stroke_bytes",
+        "test_command_distinguishes_candidate_from_verified_tracking",
+        "test_deferred_and_out_of_scope_cards_stay_unchanged",
+        "test_each_bound_ledger_field_is_checked",
+        "test_ledger_binds_bytes_and_accounts_for_omissions_both_ways",
+        "test_ledger_checks_each_base_status",
+        "test_ledger_keeps_scope_deferral_and_prior_history",
+        "test_line_classes_and_unwrapping",
+        "test_narrowed_reading_must_match_the_declaration",
+        "test_only_reconciled_records_may_rebind_source_hashes",
+        "test_quiz_exclusion_restoration_keeps_russian_extras",
+        "test_reading_restoration_on_an_existing_card",
+        "test_reconciled_readings_keep_the_accepted_layout_but_not_other_kana",
+        "test_reconciled_word_keeps_russian_decisions_and_target_links",
+        "test_registered_bytes_insert_delete_and_anchor",
+        "test_restorations_follow_target_order_with_positional_fallback",
+        "test_script_propagates_failure_on_an_empty_revision",
+        "test_spaced_reading_notation_is_declared_and_cannot_hide_loss"
+      ]
+    },
+    "new-file-unchanged": {
+      "line": 166,
+      "original": "need(base.get(p) == current.get(p), p, \"unexpected runtime change\")",
+      "mutant": "need(True, p, \"unexpected runtime change\")",
+      "status": "killed",
+      "killedBy": [
+        "test_deferred_and_out_of_scope_cards_stay_unchanged"
+      ]
+    },
+    "new-record-unbased": {
+      "line": 255,
+      "original": "need(old is None,p,\"unexpected base ledger record\")",
+      "mutant": "need(True,p,\"unexpected base ledger record\")",
+      "status": "killed",
+      "killedBy": [
+        "test_ledger_checks_each_base_status"
+      ]
+    },
+    "non-md-branch": {
+      "line": 165,
+      "original": " or not p.endswith(\".md\"):",
+      "mutant": ":",
+      "status": "killed",
+      "killedBy": [
+        "test_deferred_and_out_of_scope_cards_stay_unchanged"
+      ]
+    },
+    "other-fields": {
+      "line": 275,
+      "original": "{k:v for k,v in rec.items() if k not in editable},p,\"other ledger fields changed\")",
+      "mutant": "{k:v for k,v in prior.items() if k not in editable},p,\"other ledger fields changed\")",
+      "status": "killed",
+      "killedBy": [
+        "test_only_reconciled_records_may_rebind_source_hashes"
+      ]
+    },
+    "outside-content-language": {
+      "line": 73,
+      "original": "p == \"content-language.json\" or ",
+      "mutant": "False or ",
+      "status": "killed",
+      "killedBy": [
+        "test_command_distinguishes_candidate_from_verified_tracking",
+        "test_other_runtime_namespaces_cannot_escape_the_revision_proof"
+      ]
+    },
+    "outside-images-prefix": {
+      "line": 71,
+      "original": "protected = (\"images/\", ",
+      "mutant": "protected = (",
+      "status": "killed",
+      "killedBy": [
+        "test_other_runtime_namespaces_cannot_escape_the_revision_proof"
+      ]
+    },
+    "outside-reading-images": {
+      "line": 72,
+      "original": ", \"reading-images/\")",
+      "mutant": ")",
+      "status": "killed",
+      "killedBy": [
+        "test_other_runtime_namespaces_cannot_escape_the_revision_proof"
+      ]
+    },
+    "prior-prefix": {
+      "line": 278,
+      "original": "need(rec.get(key, [])[:len(prior_list)] == prior_list,p,",
+      "mutant": "need(True,p,",
+      "status": "killed",
+      "killedBy": [
+        "test_ledger_keeps_scope_deferral_and_prior_history"
+      ]
+    },
+    "quiz-guards": {
+      "line": 117,
+      "original": "must = wanted + guards.get(p, [])",
+      "mutant": "must = wanted",
+      "status": "killed",
+      "killedBy": [
+        "test_cohort_guards_distractors_and_metadata",
+        "test_cohort_presence_and_raw_stroke_bytes",
+        "test_command_distinguishes_candidate_from_verified_tracking",
+        "test_deferred_and_out_of_scope_cards_stay_unchanged",
+        "test_exact_candidate_and_its_decisions",
+        "test_ledger_binds_bytes_and_accounts_for_omissions_both_ways",
+        "test_narrowed_reading_must_match_the_declaration",
+        "test_only_reconciled_records_may_rebind_source_hashes",
+        "test_quiz_exclusion_restoration_keeps_russian_extras",
+        "test_reading_restoration_on_an_existing_card",
+        "test_reconciled_readings_keep_the_accepted_layout_but_not_other_kana"
+      ]
+    },
+    "quiz-resolve": {
+      "line": 118,
+      "original": "\n             and all(f\"{group}/{v}.md\" in current for v in must)",
+      "mutant": "",
+      "status": "killed",
+      "killedBy": [
+        "test_cohort_guards_distractors_and_metadata"
+      ]
+    },
+    "quiz-unique": {
+      "line": 118,
+      "original": " and len(must) == len(set(must))",
+      "mutant": "",
+      "status": "killed",
+      "killedBy": [
+        "test_cohort_guards_distractors_and_metadata"
+      ]
+    },
+    "quiz-wanted-present": {
+      "line": 116,
+      "original": "if f\"{group}/{v}.md\" in current]\n        must",
+      "mutant": "]\n        must",
+      "status": "killed",
+      "killedBy": [
+        "test_cohort_guards_distractors_and_metadata"
+      ]
+    },
+    "reading-empty": {
+      "line": 290,
+      "original": "if any(readings.values()):",
+      "mutant": "if True:",
+      "status": "killed",
+      "killedBy": [
+        "test_command_distinguishes_candidate_from_verified_tracking",
+        "test_ledger_binds_bytes_and_accounts_for_omissions_both_ways",
+        "test_only_reconciled_records_may_rebind_source_hashes",
+        "test_reading_restoration_on_an_existing_card"
+      ]
+    },
+    "reading-gain-cohort": {
+      "line": 215,
+      "original": "if v not in before and set(W10[\"reading_links\"](p,source[p],v)) & cohort]",
+      "mutant": "if v not in before]",
+      "status": "killed",
+      "killedBy": [
+        "test_reading_restoration_on_an_existing_card"
+      ]
+    },
+    "reading-order": {
+      "line": 228,
+      "original": "                    wanted = new\n",
+      "mutant": "                    wanted = now.get(key)\n",
+      "status": "killed",
+      "killedBy": [
+        "test_reading_restoration_on_an_existing_card"
+      ]
+    },
+    "reading-restored-subtract": {
+      "line": 288,
+      "original": "if v not in rows[p][\"restored\"].get(k,[])]",
+      "mutant": "]",
+      "status": "killed",
+      "killedBy": [
+        "test_reading_restoration_on_an_existing_card"
+      ]
+    },
+    "rebind-only-reconcile": {
+      "line": 272,
+      "original": "if decision == \"reconcile\":\n                    editable",
+      "mutant": "if True:\n                    editable",
+      "status": "killed",
+      "killedBy": [
+        "test_only_reconciled_records_may_rebind_source_hashes"
+      ]
+    },
+    "reconcile-base-commit": {
+      "line": 257,
+      "original": "old.get(\"sourceCommit\") != SOURCE",
+      "mutant": "True",
+      "status": "killed",
+      "killedBy": [
+        "test_ledger_checks_each_base_status"
+      ]
+    },
+    "reconcile-base-hash": {
+      "line": 257,
+      "original": "\n                     and old.get(\"sourceSha256\") != digest(lf(source[p]))",
+      "mutant": "",
+      "status": "killed",
+      "killedBy": [
+        "test_ledger_checks_each_base_status"
+      ]
+    },
+    "reconcile-omissions": {
+      "line": 279,
+      "original": "if p not in base or decision == \"reconcile\":",
+      "mutant": "if p not in base:",
+      "status": "killed",
+      "killedBy": [
+        "test_command_distinguishes_candidate_from_verified_tracking",
+        "test_ledger_binds_bytes_and_accounts_for_omissions_both_ways",
+        "test_only_reconciled_records_may_rebind_source_hashes",
+        "test_reading_restoration_on_an_existing_card"
+      ]
+    },
+    "reconcile-rebind": {
+      "line": 273,
+      "original": "editable |= {\"sourceRawSha256\", \"sourceSha256\"}",
+      "mutant": "pass",
+      "status": "killed",
+      "killedBy": [
+        "test_command_distinguishes_candidate_from_verified_tracking",
+        "test_ledger_binds_bytes_and_accounts_for_omissions_both_ways",
+        "test_only_reconciled_records_may_rebind_source_hashes",
+        "test_reading_restoration_on_an_existing_card"
+      ]
+    },
+    "reconciled-complete": {
+      "line": 237,
+      "original": "need(reconciled <= rows.keys(), EVIDENCE,",
+      "mutant": "need(True, EVIDENCE,",
+      "status": "killed",
+      "killedBy": [
+        "test_reconciled_word_keeps_russian_decisions_and_target_links"
+      ]
+    },
+    "reconciled-in-register": {
+      "line": 163,
+      "original": "need(p in register, p, \"reconciled card missing from register\")",
+      "mutant": "need(True, p, \"reconciled card missing from register\")",
+      "status": "killed",
+      "killedBy": [
+        "test_reconciled_word_keeps_russian_decisions_and_target_links"
+      ]
+    },
+    "reconciled-japanese": {
+      "line": 204,
+      "original": "need(not lost, p, f\"source Japanese text missing: {lost}\")\n            need(Counter",
+      "mutant": "need(True, p, f\"source Japanese text missing: {lost}\")\n            need(Counter",
+      "status": "killed",
+      "killedBy": [
+        "test_spaced_reading_notation_is_declared_and_cannot_hide_loss"
+      ]
+    },
+    "reconciled-links": {
+      "line": 205,
+      "original": "need(Counter(links(p,current[p])) == Counter(q for q in links(p,source[p]) if q in current),\n                 p, \"reconciled",
+      "mutant": "need(True,\n                 p, \"reconciled",
+      "status": "killed",
+      "killedBy": [
+        "test_reconciled_word_keeps_russian_decisions_and_target_links"
+      ]
+    },
+    "reconciled-metadata": {
+      "line": 196,
+      "original": "need({k:v for k,v in en.items() if k not in fixed} == {k:v for k,v in now.items() if k not in fixed},",
+      "mutant": "need(True,",
+      "status": "killed",
+      "killedBy": [
+        "test_reconciled_word_keeps_russian_decisions_and_target_links"
+      ]
+    },
+    "reconciled-quiz-decision": {
+      "line": 198,
+      "original": " and now.get(\"quiz_exclusions\") == old.get(\"quiz_exclusions\"),",
+      "mutant": ",",
+      "status": "killed",
+      "killedBy": [
+        "test_reconciled_word_keeps_russian_decisions_and_target_links"
+      ]
+    },
+    "reconciled-quiz-lists": {
+      "line": 200,
+      "original": "            quiz_lists(p, group, en, now)\n",
+      "mutant": "            pass\n",
+      "status": "killed",
+      "killedBy": [
+        "test_reconciled_word_keeps_russian_decisions_and_target_links"
+      ]
+    },
+    "reconciled-readings": {
+      "line": 201,
+      "original": "need(example_readings(current[p]) == example_readings(source[p]) and ",
+      "mutant": "need(",
+      "status": "killed",
+      "killedBy": [
+        "test_reconciled_readings_keep_the_accepted_layout_but_not_other_kana"
+      ]
+    },
+    "reconciled-readings-present": {
+      "line": 201,
+      "original": " and example_readings(source[p]), p,",
+      "mutant": ", p,",
+      "status": "killed",
+      "killedBy": [
+        "test_reconciled_readings_keep_the_accepted_layout_but_not_other_kana"
+      ]
+    },
+    "reconciled-title": {
+      "line": 198,
+      "original": "need(now.get(\"title\") == old.get(\"title\") and now",
+      "mutant": "need(now",
+      "status": "killed",
+      "killedBy": [
+        "test_reconciled_word_keeps_russian_decisions_and_target_links"
+      ]
+    },
+    "register-anchor": {
+      "line": 81,
+      "original": " or lines[i].rstrip(b\"\\r\\n\") != entry[\"before\"].encode():",
+      "mutant": ":",
+      "status": "killed",
+      "killedBy": [
+        "test_registered_bytes_insert_delete_and_anchor"
+      ]
+    },
+    "register-anchor-range": {
+      "line": 81,
+      "original": "if not 0 <= i < len(lines) or",
+      "mutant": "if False or",
+      "status": "killed",
+      "killedBy": [
+        "test_registered_bytes_insert_delete_and_anchor"
+      ]
+    },
+    "register-complete": {
+      "line": 236,
+      "original": "need(set(register) <= rows.keys(), REGISTER,",
+      "mutant": "need(True, REGISTER,",
+      "status": "killed",
+      "killedBy": [
+        "test_deferred_and_out_of_scope_cards_stay_unchanged"
+      ]
+    },
+    "register-delete": {
+      "line": 86,
+      "original": "(b\"\" if after is None else",
+      "mutant": "(ending if after is None else",
+      "status": "killed",
+      "killedBy": [
+        "test_cohort_guards_distractors_and_metadata",
+        "test_cohort_presence_and_raw_stroke_bytes",
+        "test_command_distinguishes_candidate_from_verified_tracking",
+        "test_deferred_and_out_of_scope_cards_stay_unchanged",
+        "test_exact_candidate_and_its_decisions",
+        "test_ledger_binds_bytes_and_accounts_for_omissions_both_ways",
+        "test_narrowed_reading_must_match_the_declaration",
+        "test_only_reconciled_records_may_rebind_source_hashes",
+        "test_quiz_exclusion_restoration_keeps_russian_extras",
+        "test_reading_restoration_on_an_existing_card",
+        "test_reconciled_readings_keep_the_accepted_layout_but_not_other_kana",
+        "test_registered_bytes_insert_delete_and_anchor"
+      ]
+    },
+    "register-ending": {
+      "line": 84,
+      "original": "ending = old[len(old.rstrip(b\"\\r\\n\")):]",
+      "mutant": "ending = b\"\\n\"",
+      "status": "killed",
+      "killedBy": [
+        "test_registered_bytes_insert_delete_and_anchor"
+      ]
+    },
+    "register-hash": {
+      "line": 57,
+      "original": "if digest(data) != expected:",
+      "mutant": "if False:",
+      "status": "killed",
+      "killedBy": [
+        "test_audited_revision_cannot_extend_edit_register"
+      ]
+    },
+    "register-insert": {
+      "line": 87,
+      "original": "for extra in entry.get(\"insertAfter\", []))",
+      "mutant": "for extra in [])",
+      "status": "killed",
+      "killedBy": [
+        "test_cohort_guards_distractors_and_metadata",
+        "test_cohort_presence_and_raw_stroke_bytes",
+        "test_command_distinguishes_candidate_from_verified_tracking",
+        "test_deferred_and_out_of_scope_cards_stay_unchanged",
+        "test_exact_candidate_and_its_decisions",
+        "test_ledger_binds_bytes_and_accounts_for_omissions_both_ways",
+        "test_narrowed_reading_must_match_the_declaration",
+        "test_only_reconciled_records_may_rebind_source_hashes",
+        "test_reading_restoration_on_an_existing_card",
+        "test_reconciled_readings_keep_the_accepted_layout_but_not_other_kana",
+        "test_registered_bytes_insert_delete_and_anchor"
+      ]
+    },
+    "registered-bytes": {
+      "line": 180,
+      "original": "need(expected == current[p], p,",
+      "mutant": "need(True, p,",
+      "status": "killed",
+      "killedBy": [
+        "test_registered_bytes_insert_delete_and_anchor"
+      ]
+    },
+    "registered-present": {
+      "line": 173,
+      "original": "if not need(p in current, p, \"registered card missing\")",
+      "mutant": "if not need(True, p, \"registered card missing\")",
+      "status": "killed",
+      "killedBy": [
+        "test_deferred_and_out_of_scope_cards_stay_unchanged"
+      ]
+    },
+    "restoration-metadata": {
+      "line": 231,
+      "original": "need({k:v for k,v in old.items() if k not in restored} ==",
+      "mutant": "need(True or {k:v for k,v in old.items() if k not in restored} ==",
+      "status": "killed",
+      "killedBy": [
+        "test_reading_restoration_on_an_existing_card",
+        "test_restorations_follow_target_order_with_positional_fallback"
+      ]
+    },
+    "restore-base-current": {
+      "line": 260,
+      "original": "need(old is not None and old.get(\"sourceSha256\") == digest(lf(source[p])),p,\"base not reviewed-current\")",
+      "mutant": "need(True,p,\"base not reviewed-current\")",
+      "status": "killed",
+      "killedBy": [
+        "test_ledger_checks_each_base_status"
+      ]
+    },
+    "restore-decision": {
+      "line": 233,
+      "original": "\"restore\" if restored else \"wrap\"",
+      "mutant": "\"wrap\"",
+      "status": "killed",
+      "killedBy": [
+        "test_exact_candidate_and_its_decisions",
+        "test_reading_restoration_on_an_existing_card"
+      ]
+    },
+    "restored-order": {
+      "line": 229,
+      "original": "need(now.get(key) == wanted, p,",
+      "mutant": "need(True, p,",
+      "status": "killed",
+      "killedBy": [
+        "test_quiz_exclusion_restoration_keeps_russian_extras",
+        "test_reading_restoration_on_an_existing_card",
+        "test_restorations_follow_target_order_with_positional_fallback"
+      ]
+    },
+    "stroke-absent-at-base": {
+      "line": 126,
+      "original": "need(s not in base and ",
+      "mutant": "need(",
+      "status": "killed",
+      "killedBy": [
+        "test_cohort_presence_and_raw_stroke_bytes"
+      ]
+    },
+    "stroke-raw-equal": {
+      "line": 126,
+      "original": " and source[s] == current[s], s,",
+      "mutant": ", s,",
+      "status": "killed",
+      "killedBy": [
+        "test_cohort_presence_and_raw_stroke_bytes"
+      ]
+    },
+    "tracking-duplicate": {
+      "line": 65,
+      "original": "if len(records) != len(rows):",
+      "mutant": "if False:",
+      "status": "killed",
+      "killedBy": [
+        "test_duplicate_ledger_paths_do_not_silently_replace_a_review"
+      ]
+    },
+    "unregistered-unchanged": {
+      "line": 171,
+      "original": "need(base[p] == current.get(p), p, \"unexpected runtime change\")",
+      "mutant": "need(True, p, \"unexpected runtime change\")",
+      "status": "killed",
+      "killedBy": [
+        "test_deferred_and_out_of_scope_cards_stay_unchanged"
+      ]
+    },
+    "unwrap-base": {
+      "line": 191,
+      "original": "need(unwrap(p, current[p]) == base[p], p,",
+      "mutant": "need(True, p,",
+      "status": "killed",
+      "killedBy": [
+        "test_line_classes_and_unwrapping"
+      ]
+    },
+    "unwrap-cohort": {
+      "line": 104,
+      "original": "m[1] if W10[\"target\"](p, m[2].decode()) in cohort else m[0]",
+      "mutant": "m[0]",
+      "status": "killed",
+      "killedBy": [
+        "test_cohort_guards_distractors_and_metadata",
+        "test_cohort_presence_and_raw_stroke_bytes",
+        "test_command_distinguishes_candidate_from_verified_tracking",
+        "test_deferred_and_out_of_scope_cards_stay_unchanged",
+        "test_exact_candidate_and_its_decisions",
+        "test_ledger_binds_bytes_and_accounts_for_omissions_both_ways",
+        "test_line_classes_and_unwrapping",
+        "test_narrowed_reading_must_match_the_declaration",
+        "test_only_reconciled_records_may_rebind_source_hashes",
+        "test_quiz_exclusion_restoration_keeps_russian_extras",
+        "test_reading_restoration_on_an_existing_card",
+        "test_reconciled_readings_keep_the_accepted_layout_but_not_other_kana"
+      ]
+    },
+    "unwrap-when-unmarked": {
+      "line": 190,
+      "original": "if not marked:",
+      "mutant": "if False:",
+      "status": "killed",
+      "killedBy": [
+        "test_line_classes_and_unwrapping"
+      ]
+    },
+    "w30-adaptation": {
+      "line": 266,
+      "original": " and any(a.startswith(\"W30\") for a in rec.get(\"adaptations\",[])),",
+      "mutant": ",",
+      "status": "killed",
+      "killedBy": [
+        "test_ledger_keeps_scope_deferral_and_prior_history"
+      ]
+    },
+    "w30-evidence": {
+      "line": 266,
+      "original": "need(EVIDENCE in rec.get(\"reviewEvidence\",[]) and ",
+      "mutant": "need(",
+      "status": "killed",
+      "killedBy": [
+        "test_ledger_keeps_scope_deferral_and_prior_history"
+      ]
+    },
+    "word-distractors": {
+      "line": 137,
+      "original": "allowed -= {\"distractors\"}",
+      "mutant": "pass",
+      "status": "killed",
+      "killedBy": [
+        "test_cohort_guards_distractors_and_metadata"
+      ]
+    },
+    "word-fragments": {
+      "line": 149,
+      "original": "need(W13[\"fragments\"](current[p]) == W13[\"fragments\"](source[p]), p,",
+      "mutant": "need(True, p,",
+      "status": "killed",
+      "killedBy": [
+        "test_cohort_guards_distractors_and_metadata"
+      ]
+    },
+    "wrapper-changed": {
+      "line": 185,
+      "original": " and after != entry[\"before\"]\n",
+      "mutant": "\n",
+      "status": "killed",
+      "killedBy": [
+        "test_line_classes_and_unwrapping"
+      ]
+    },
+    "wrapper-labels": {
+      "line": 181,
+      "original": "need(labelled(p,current[p]) == directed, p,",
+      "mutant": "need(True, p,",
+      "status": "killed",
+      "killedBy": [
+        "test_registered_bytes_insert_delete_and_anchor"
+      ]
+    },
+    "wrapper-not-delete": {
+      "line": 185,
+      "original": "wrapper = (after is not None and not entry",
+      "mutant": "wrapper = (not entry",
+      "status": "killed",
+      "killedBy": [
+        "test_cohort_guards_distractors_and_metadata",
+        "test_cohort_presence_and_raw_stroke_bytes",
+        "test_command_distinguishes_candidate_from_verified_tracking",
+        "test_deferred_and_out_of_scope_cards_stay_unchanged",
+        "test_each_bound_ledger_field_is_checked",
+        "test_exact_candidate_and_its_decisions",
+        "test_ledger_binds_bytes_and_accounts_for_omissions_both_ways",
+        "test_ledger_checks_each_base_status",
+        "test_ledger_keeps_scope_deferral_and_prior_history",
+        "test_line_classes_and_unwrapping",
+        "test_narrowed_reading_must_match_the_declaration",
+        "test_only_reconciled_records_may_rebind_source_hashes",
+        "test_quiz_exclusion_restoration_keeps_russian_extras",
+        "test_reading_restoration_on_an_existing_card",
+        "test_reconciled_readings_keep_the_accepted_layout_but_not_other_kana",
+        "test_reconciled_word_keeps_russian_decisions_and_target_links",
+        "test_registered_bytes_insert_delete_and_anchor",
+        "test_restorations_follow_target_order_with_positional_fallback",
+        "test_spaced_reading_notation_is_declared_and_cannot_hide_loss"
+      ]
+    },
+    "wrapper-not-insert": {
+      "line": 185,
+      "original": "not entry.get(\"insertAfter\") and after",
+      "mutant": "after",
+      "status": "killed",
+      "killedBy": [
+        "test_line_classes_and_unwrapping"
+      ]
+    },
+    "wrapper-unwraps": {
+      "line": 186,
+      "original": "and unwrap(p, after.encode()) == entry[\"before\"].encode())",
+      "mutant": "and True)",
+      "status": "killed",
+      "killedBy": [
+        "test_cohort_guards_distractors_and_metadata",
+        "test_cohort_presence_and_raw_stroke_bytes",
+        "test_command_distinguishes_candidate_from_verified_tracking",
+        "test_deferred_and_out_of_scope_cards_stay_unchanged",
+        "test_exact_candidate_and_its_decisions",
+        "test_ledger_binds_bytes_and_accounts_for_omissions_both_ways",
+        "test_line_classes_and_unwrapping",
+        "test_narrowed_reading_must_match_the_declaration",
+        "test_only_reconciled_records_may_rebind_source_hashes",
+        "test_quiz_exclusion_restoration_keeps_russian_extras",
+        "test_reading_restoration_on_an_existing_card",
+        "test_reconciled_readings_keep_the_accepted_layout_but_not_other_kana"
+      ]
+    }
+  }
+}
