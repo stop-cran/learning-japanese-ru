@@ -1,0 +1,416 @@
+{
+  "kind": "W29 final author mechanical validation, not device, release or learning-effectiveness evidence",
+  "date": "2026-12-10",
+  "ticket": "https://github.com/stop-cran/learning-japanese-ru/issues/199",
+  "measuredRevision": "ca50f7f5ac5dc4dc5484aee5086aae31aaf93708",
+  "measuredRevisionNote": "Signed acceptance commit. Every command below ran on a clean working tree at this revision. The commit that adds this record adds only it and w29-closure-final-001.json under docs/translation-batches, which is outside the runtime manifest.",
+  "source": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "base": "63caf275a5ce997fd32c69c4aa3b9cb54c17488a",
+  "environment": "Windows, Python 3.13.14",
+  "runtimeDelta": {
+    "contentVersion": [
+      "0e5bfe5fc7994cea",
+      "ec6f28a1b1832281"
+    ],
+    "added": [
+      "articles/basis-field-and-viewpoint.md",
+      "grammar/basis-field-viewpoint.json"
+    ],
+    "modified": [
+      "articles/about-targets-and-perspectives.md",
+      "articles/comparison-and-role-relations.md"
+    ],
+    "deleted": [],
+    "manifestFilesMap": [
+      7170,
+      7172
+    ]
+  },
+  "results": {
+    "commandsBeforeCommit": {
+      "snapshotTree": "cc02afd4e7f8c7a7e0e61241db99077fa882c78b",
+      "note": "Before committing, the accepted bytes were snapshotted into a temporary commit through a separate Git index. Its tree is identical to the tree of the measured revision. On it, the W29 closure check with --ledger exited 0 with 0 errors, verifiedLedger true and decisions restore-link 2, author 2, and the full unit suite ran 488 tests OK. The results below repeat these checks, and the rest, on the signed revision itself."
+    },
+    "commandsOnSignedRevision": {
+      "python -X utf8 -B tools/validate.py": {
+        "exit": 0,
+        "output": "0 error(s)",
+        "seconds": 154.188
+      },
+      "python -X utf8 -B tools/validate_grammar.py": {
+        "exit": 0,
+        "output": ""
+      },
+      "python -X utf8 -B tools/validate_grammar_vocabulary.py": {
+        "exit": 0,
+        "output": ""
+      },
+      "python -X utf8 -B -m unittest discover -s tools -p test_*.py": {
+        "exit": 0,
+        "tests": 488,
+        "baseTests": 455,
+        "w29Tests": 33,
+        "seconds": 89.847
+      },
+      "python -X utf8 -B -m unittest discover -s tools -p test_w*_closure.py": {
+        "exit": 0,
+        "tests": 361,
+        "seconds": 46.92
+      },
+      "python -X utf8 -B tools/build_manifest.py": {
+        "runs": 2,
+        "exit": 0,
+        "unchangedFromCommittedBytes": true,
+        "sha256Both": "767b852fde7662dccb566dc70e5b7cb54bb7f6587ba76efb61b7067bab0d99b2",
+        "output": "manifest.json: 7177 files incl. 3 images, 2 scene catalogs, 0 listening passages, 0 curriculum catalogs, 0 listening tasks, version ec6f28a1b1832281"
+      },
+      "python -X utf8 -B docs/translation-batches/w29-closure-check.py --revision HEAD --ledger --output <file>": {
+        "runs": 2,
+        "exit": 0,
+        "errors": [],
+        "decisions": {
+          "restore-link": 2,
+          "author": 2
+        },
+        "verifiedLedger": true,
+        "receipt": "docs/translation-batches/w29-closure-final-001.json",
+        "sha256Both": "bd0319aa9489e0a41af499658a78b8329ec5689857d3ce922fd6bd0e057fe151"
+      },
+      "python -X utf8 -B tools/grammar_vocabulary.py check --require-complete": {
+        "exit": 0,
+        "output": "Vocabulary coverage: 339/339 reviewed prompts; stage=pilot",
+        "inventoryRecords": [
+          265,
+          339
+        ],
+        "newReviewedExercises": 74,
+        "newSetSpans": 359,
+        "newSetWordLinks": 0
+      },
+      "python -X utf8 -B tools/check_content_budget.py": {
+        "files": 7186,
+        "entries": 7195,
+        "retainedBytes": 22648244,
+        "inflatedBytes": 22666408,
+        "localZipBytes": 10768828,
+        "listeningTaskMediaBytes": 0,
+        "exit": 0,
+        "baseFiles": 7184,
+        "baseEntries": 7193,
+        "baseRetainedBytes": 22381020,
+        "retainedBytesDelta": 267224
+      }
+    },
+    "progress": {
+      "generator": "tools/translation_progress.py report",
+      "before": "w1-en-6af98cb-inventory.json",
+      "after": "w1-en-d63eadf-inventory.json",
+      "ledger": "docs/translation-tracking.json",
+      "russianRoot": ".",
+      "equalIndependentOutputs": 2,
+      "equalCommittedBytes": true,
+      "sha256": "45588d61a9ef97fc894f936c705fc49bd11b8010b676b14a47ce1c7f80ae8806",
+      "adoptedEntries": [
+        7175,
+        7177
+      ],
+      "statuses": [
+        {
+          "draft-reviewed-runtime-blocked": 2,
+          "pending": 3874,
+          "reviewed-current": 6307,
+          "source-changed": 868
+        },
+        {
+          "draft-reviewed-runtime-blocked": 2,
+          "pending": 3872,
+          "reviewed-current": 6309,
+          "source-changed": 868
+        }
+      ],
+      "runtimeEntries": 11051,
+      "russianContentVersion": "ec6f28a1b1832281",
+      "checkpointReady": false,
+      "checkpointAuthority": null,
+      "note": "Base, then measured revision. reviewed-current rises by 2 and pending falls by 2: the two new files are reviewed, and the two inbound articles return to reviewed-current with updated records. source-changed and draft-reviewed-runtime-blocked are unchanged; no ru-changed or unreviewed-ru entry remains."
+    },
+    "tracking": {
+      "records": [
+        7175,
+        7177
+      ],
+      "newRecords": 2,
+      "inboundUpdated": 2,
+      "unrelatedChanges": 0,
+      "omittedOptionalLinks": {
+        "values": [
+          597,
+          598
+        ],
+        "records": [
+          386,
+          387
+        ],
+        "added": 3,
+        "restored": 2
+      },
+      "omittedQuizExclusions": [
+        61,
+        26
+      ],
+      "omittedQuizReadings": [
+        1,
+        1
+      ],
+      "note": "The 3 added omittedOptionalLinks values are the new article's three absent articles, kept as unlinked text. The 2 restored values are basis-field-and-viewpoint.md, removed from the two inbound article records whose links were restored. omittedQuizExclusions and omittedQuizReadings are unchanged from the base ([values, records])."
+    },
+    "mutations": {
+      "receipt": "docs/translation-batches/w29-mutation-sites-001.json",
+      "mutants": 208,
+      "survived": 1,
+      "equivalent": 1,
+      "carried": true,
+      "checkerSha256": "d4b5a30ce7207fd432f7dd546c3876217aeac1b5a82f01fcdc1be7bbcd63764a",
+      "testsSha256": "e839099c4ba412469177a00975ad475d0c4d7ad320f7ea88dac7300adafa914b",
+      "reason": "The checker and its tests are byte-identical to the revision the mutation record measured (3e1d8350), so the record still applies and no mutation was rerun."
+    },
+    "historicalAcceptedTrees": {
+      "carriedFrom": "w29-author-validation-001.json#results.historicalReplay.acceptedTrees",
+      "waves": "W8–W28",
+      "freshlyRepeatedAtThisStep": false,
+      "reason": "The accepted Git trees are immutable, and no original checker, test or receipt changed. The 361 historical fixture tests above also ran on this revision."
+    },
+    "historicalLiveInformational": {
+      "base": "63caf275a5ce997fd32c69c4aa3b9cb54c17488a",
+      "changedPaths": 18,
+      "changedByStatus": {
+        "M": 6,
+        "A": 12
+      },
+      "checkers": {
+        "w8": {
+          "exit": 1,
+          "errors": 8,
+          "baselineErrors": 8,
+          "addedErrors": 0,
+          "removedErrors": 0,
+          "addedNamingAddedPath": 0,
+          "addedNamingModifiedPathOnly": 0,
+          "unattributed": 0
+        },
+        "w9": {
+          "exit": 1,
+          "errors": 20,
+          "baselineErrors": 20,
+          "addedErrors": 0,
+          "removedErrors": 0,
+          "addedNamingAddedPath": 0,
+          "addedNamingModifiedPathOnly": 0,
+          "unattributed": 0
+        },
+        "w10": {
+          "exit": 1,
+          "errors": 1521,
+          "baselineErrors": 1521,
+          "addedErrors": 0,
+          "removedErrors": 0,
+          "addedNamingAddedPath": 0,
+          "addedNamingModifiedPathOnly": 0,
+          "unattributed": 0
+        },
+        "w11": {
+          "exit": 1,
+          "errors": 1,
+          "baselineErrors": 1,
+          "addedErrors": 0,
+          "removedErrors": 0,
+          "addedNamingAddedPath": 0,
+          "addedNamingModifiedPathOnly": 0,
+          "unattributed": 0
+        },
+        "w12": {
+          "exit": 1,
+          "errors": 1368,
+          "baselineErrors": 1368,
+          "addedErrors": 0,
+          "removedErrors": 0,
+          "addedNamingAddedPath": 0,
+          "addedNamingModifiedPathOnly": 0,
+          "unattributed": 0
+        },
+        "w13": {
+          "exit": 1,
+          "errors": 1349,
+          "baselineErrors": 1347,
+          "addedErrors": 2,
+          "removedErrors": 0,
+          "addedNamingAddedPath": 2,
+          "addedNamingModifiedPathOnly": 0,
+          "unattributed": 0
+        },
+        "w14": {
+          "exit": 1,
+          "errors": 1232,
+          "baselineErrors": 1230,
+          "addedErrors": 2,
+          "removedErrors": 0,
+          "addedNamingAddedPath": 2,
+          "addedNamingModifiedPathOnly": 0,
+          "unattributed": 0
+        },
+        "w15": {
+          "exit": 1,
+          "errors": 1158,
+          "baselineErrors": 1156,
+          "addedErrors": 2,
+          "removedErrors": 0,
+          "addedNamingAddedPath": 2,
+          "addedNamingModifiedPathOnly": 0,
+          "unattributed": 0
+        },
+        "w16": {
+          "exit": 1,
+          "errors": 1002,
+          "baselineErrors": 1000,
+          "addedErrors": 2,
+          "removedErrors": 0,
+          "addedNamingAddedPath": 2,
+          "addedNamingModifiedPathOnly": 0,
+          "unattributed": 0
+        },
+        "w17": {
+          "exit": 1,
+          "errors": 915,
+          "baselineErrors": 913,
+          "addedErrors": 2,
+          "removedErrors": 0,
+          "addedNamingAddedPath": 2,
+          "addedNamingModifiedPathOnly": 0,
+          "unattributed": 0
+        },
+        "w18": {
+          "exit": 1,
+          "errors": 637,
+          "baselineErrors": 635,
+          "addedErrors": 2,
+          "removedErrors": 0,
+          "addedNamingAddedPath": 2,
+          "addedNamingModifiedPathOnly": 0,
+          "unattributed": 0
+        },
+        "w19": {
+          "exit": 1,
+          "errors": 777,
+          "baselineErrors": 765,
+          "addedErrors": 12,
+          "removedErrors": 0,
+          "addedNamingAddedPath": 12,
+          "addedNamingModifiedPathOnly": 0,
+          "unattributed": 0
+        },
+        "w20": {
+          "exit": 1,
+          "errors": 563,
+          "baselineErrors": 561,
+          "addedErrors": 2,
+          "removedErrors": 0,
+          "addedNamingAddedPath": 2,
+          "addedNamingModifiedPathOnly": 0,
+          "unattributed": 0
+        },
+        "w21": {
+          "exit": 1,
+          "errors": 679,
+          "baselineErrors": 667,
+          "addedErrors": 12,
+          "removedErrors": 0,
+          "addedNamingAddedPath": 12,
+          "addedNamingModifiedPathOnly": 0,
+          "unattributed": 0
+        },
+        "w22": {
+          "exit": 1,
+          "errors": 499,
+          "baselineErrors": 497,
+          "addedErrors": 2,
+          "removedErrors": 0,
+          "addedNamingAddedPath": 2,
+          "addedNamingModifiedPathOnly": 0,
+          "unattributed": 0
+        },
+        "w23": {
+          "exit": 1,
+          "errors": 586,
+          "baselineErrors": 574,
+          "addedErrors": 12,
+          "removedErrors": 0,
+          "addedNamingAddedPath": 12,
+          "addedNamingModifiedPathOnly": 0,
+          "unattributed": 0
+        },
+        "w24": {
+          "exit": 1,
+          "errors": 386,
+          "baselineErrors": 384,
+          "addedErrors": 2,
+          "removedErrors": 0,
+          "addedNamingAddedPath": 2,
+          "addedNamingModifiedPathOnly": 0,
+          "unattributed": 0
+        },
+        "w25": {
+          "exit": 1,
+          "errors": 451,
+          "baselineErrors": 439,
+          "addedErrors": 12,
+          "removedErrors": 0,
+          "addedNamingAddedPath": 12,
+          "addedNamingModifiedPathOnly": 0,
+          "unattributed": 0
+        },
+        "w26": {
+          "exit": 1,
+          "errors": 217,
+          "baselineErrors": 215,
+          "addedErrors": 2,
+          "removedErrors": 0,
+          "addedNamingAddedPath": 2,
+          "addedNamingModifiedPathOnly": 0,
+          "unattributed": 0
+        },
+        "w27": {
+          "exit": 1,
+          "errors": 232,
+          "baselineErrors": 220,
+          "addedErrors": 12,
+          "removedErrors": 0,
+          "addedNamingAddedPath": 12,
+          "addedNamingModifiedPathOnly": 0,
+          "unattributed": 0
+        },
+        "w28": {
+          "exit": 1,
+          "errors": 4,
+          "baselineErrors": 0,
+          "addedErrors": 4,
+          "removedErrors": 0,
+          "addedNamingAddedPath": 2,
+          "addedNamingModifiedPathOnly": 2,
+          "unattributed": 0
+        },
+        "w29": {
+          "exit": 0,
+          "errors": 0,
+          "baselineErrors": null,
+          "addedErrors": 0,
+          "removedErrors": 0,
+          "addedNamingAddedPath": 0,
+          "addedNamingModifiedPathOnly": 0,
+          "unattributed": 0
+        }
+      },
+      "note": "Every checker ran without the ledger on the materialized measured revision and on the base. These are informational: each checker is a receipt bound to its own tree. Against the base, every added error names a path W29 changed; no error was removed and none is unattributed. W8–W12 are unchanged. W13–W18, W20, W22, W24 and W26 report the two new runtime files as unexpected runtime changes. W19, W21, W23, W25 and W27 report the twelve paths W29 added (the two runtime files and ten docs or tools files) as changes outside their scope. W28 reports the two new runtime files and the two restored inbound articles as unexpected runtime changes. No checker reports the modified ledger, inventory or progress files, the restored link text or the removed omittedOptionalLinks entries. The commit that adds this record and w29-closure-final-001.json adds two more paths to the W19, W21, W23, W25 and W27 counts."
+    }
+  },
+  "limits": "Review and binding are recorded separately. No ordinary Russian entry, pilot ref, media, app/device or release change. Local archive measurements are not public archive or device bytes. GitHub CI is not reported here. Historical checker failures on this live tree are observations, not acceptance gates. Paths outside the repository are written as [local temporary path]."
+}
