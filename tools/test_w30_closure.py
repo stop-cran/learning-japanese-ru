@@ -334,10 +334,12 @@ class W30Proof(unittest.TestCase):
         self.assertIn(f"{sets}: unexpected runtime change", self.audit())
 
     def test_other_runtime_namespaces_cannot_escape_the_revision_proof(self):
-        self.assertEqual([], self.proof["outside_runtime"](["manifest.json", "docs/note.md", "kanji/帝.md"]))
-        self.assertEqual(["images/extra.webp", "content-language.json", "reading-images/a.webp"],
-                         self.proof["outside_runtime"](["images/extra.webp", "content-language.json",
-                                                        "reading-images/a.webp"]))
+        self.assertEqual([], self.proof["outside_runtime"](["manifest.json", "docs/note.md", "kanji/帝.md",
+                                                            "content-language.json.bak", "imagesx/a.webp"]))
+        protected = ["images/extra.webp", "content-language.json", "scenes/a.json", "listening/a.json",
+                     "audio/a.mp3", "listening-tasks/a.json", "task-images/a.webp", "task-audio/a.mp3",
+                     "reading-images/a.webp"]
+        self.assertEqual(protected, self.proof["outside_runtime"](protected))
 
     def ledgers(self):
         h = lambda b: hashlib.sha256(b).hexdigest()
