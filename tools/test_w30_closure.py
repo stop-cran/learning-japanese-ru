@@ -77,6 +77,14 @@ class W30Proof(unittest.TestCase):
         self.non_wrapper = {OLD: (3, 6, 7)}
         self.notation = {K: {"帝みかど": "帝 みかど"}}
 
+    def review_guard(self, values):
+        line = f"quiz_exclusions: {values}"
+        self.ru[R] = self.ru[R].replace(raw("quiz_exclusions: [王]"), raw(line))
+        self.register[R]["4"] = {"before": "quiz_exclusions: [王]", "after": line}
+        self.non_wrapper[R] = (4,)
+        self.guards[R] = [v.strip() for v in values[1:-1].split(",")]
+        self.base["words/国.md"] = self.ru["words/国.md"] = md("title: страна", "国")
+
     def report(self, **kw):
         return self.proof["audit"](self.base, self.en, self.ru, COHORT, {R}, self.register, self.guards,
                                    self.narrowed, self.non_wrapper, {DEFER}, self.notation, **kw)
@@ -175,6 +183,18 @@ class W30Proof(unittest.TestCase):
         self.ru[R] = self.ru[R].replace(raw("quiz_exclusions: [王]"), raw("quiz_exclusions: [王, 国]"))
         self.guards[R] = ["王", "国"]
         self.has(self.audit(), f"{R}: reconciled Russian title or quiz decision changed")
+        self.setUp()
+        self.review_guard("[王, 国]")
+        self.assertEqual([f"{R}: reconciled Russian title or quiz decision changed"], self.audit())
+        report = self.report(review_added={R: ["国"]})
+        self.assertEqual([], report["errors"])
+        self.assertEqual(["国"], report["records"][R]["reviewAddedGuards"])
+        self.assertEqual([4], report["records"][R]["nonWrapperLines"])
+        for listed, values in ((["国"], "[王]"), (["国"], "[国, 王]"), (["無"], "[王, 国]"), (["国", "無"], "[王, 国]")):
+            with self.subTest(listed=listed, values=values):
+                self.setUp()
+                self.review_guard(values)
+                self.has(self.audit(review_added={R: listed}), f"{R}: reconciled Russian title or quiz decision changed")
         self.setUp()
         self.ru[R] = self.ru[R].replace(raw("kanji: [皇, 帝]"), raw("kanji: [帝]"))
         self.base[R] = self.base[R].replace(raw("kanji: [皇, 帝]"), raw("kanji: [帝]"))
@@ -458,12 +478,14 @@ class W30Proof(unittest.TestCase):
 
     def test_command_distinguishes_candidate_from_verified_tracking(self):
         baseline, records = self.ledgers()
-        register = json.dumps(self.register).encode()
         main = self.proof["main"]
         refs = {self.proof["BASE"]: self.base, self.proof["SOURCE"]: self.en, "resolved": self.ru}
-        objects = {"resolved:" + self.proof["REGISTER"]: register}
+        objects = {}
 
-        def run(*options, diff=b""):
+        def run(*options, diff=b"", review_added=None):
+            register = json.dumps(self.register).encode()
+            objects["resolved:" + self.proof["REGISTER"]] = register
+
             def git(*args):
                 if args == ("rev-parse", "--verify", "candidate^{commit}"):
                     return b"resolved\n"
@@ -474,7 +496,8 @@ class W30Proof(unittest.TestCase):
 
             with patch.dict(main.__globals__, COHORT=COHORT, RECONCILED={R}, GUARDS=self.guards,
                             NARROWED=self.narrowed, NON_WRAPPER=self.non_wrapper, DEFERRED={DEFER},
-                            NOTATION=self.notation, REGISTER_HASH=hashlib.sha256(register).hexdigest()), \
+                            NOTATION=self.notation, REGISTER_HASH=hashlib.sha256(register).hexdigest(),
+                            REVIEW_ADDED=review_added or {}), \
                  patch.dict(self.proof["W10"], git=git), patch.dict(self.proof["W13"], tree=refs.__getitem__), \
                  patch("sys.argv", [str(SCRIPT), "--revision", "candidate", *options]), redirect_stdout(io.StringIO()) as out:
                 status = main()
@@ -492,6 +515,9 @@ class W30Proof(unittest.TestCase):
         del records[S]
         objects["resolved" + tracking] = json.dumps({"records": list(records.values())}).encode()
         self.assertEqual((1, False, [f"{S}: missing ledger record"]), run("--ledger"))
+        self.review_guard("[王, 国]")
+        self.assertEqual((0, False, []), run(review_added={R: ["国"]}))
+        self.assertEqual((1, False, [f"{R}: reconciled Russian title or quiz decision changed"]), run())
 
     def test_script_propagates_failure_on_an_empty_revision(self):
         def git(command, **_):

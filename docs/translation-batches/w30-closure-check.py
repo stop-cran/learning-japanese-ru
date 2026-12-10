@@ -13,7 +13,7 @@ W10 = W13["W10"]
 SOURCE = W10["SOURCE"]
 BASE = "36126a0a916680b66a0ac5af48ab8b073ab915d1"
 REGISTER = "docs/translation-batches/w30-existing-edits.json"
-REGISTER_HASH = "70e6e1601372c6f5ac67f6075e92ae602757500a89bd6ede3011cbc4df028033"
+REGISTER_HASH = "5034b6c4239f73d7af2d1acb7a53d8ddd46e66d5d2d11225d4fc12aa78b5ec4a"
 EVIDENCE = "docs/translation-batches/w30-reconciliation.md"
 KANJI = "坊季底庫星替板柔栄武比毛汚清漁玉畜砂第策純績蒸虫補講軍香"
 NEW_WORDS = "お代わり 休講 取り消す 四季".split()
@@ -23,20 +23,24 @@ RECONCILED = {f"words/{w}.md" for w in """倉庫 功績 季節 寝坊 対策 徹
 DEFERRED = {"words/澄む.md"}
 # Russian-only quiz guards appended after the available source list; evidence is in w30-reconciliation.md.
 GUARDS = {f"kanji/{key}.md": list(values) for key, values in {
-    "底":"由根","替":"代換","柔":"優温軟","清":"純","玉":"球石宝","純":"真","軍":"兵","畜":"牛","庫":"蔵",
-    "毛":"髪","第":"番号","績":"成達","武":"軍兵","講":"団","補":"加"}.items()}
+    "底":"由根","替":"代換","柔":"優温軟","清":"純","玉":"球石宝王卵","純":"真","軍":"兵戦組団","畜":"牛","庫":"蔵",
+    "毛":"髪","第":"番号","績":"成達","武":"軍兵","講":"団","補":"加","季":"時","板":"版","策":"案図計",
+    "坊":"宅室寺"}.items()}
 GUARDS.update({f"words/{key}.md": values.split() for key, values in {
     "寝坊":"寝る 休む","柔道":"スポーツ","栄養":"食料品","次第":"流れ 途端","武器":"道具","比較":"比べる",
-    "為替":"通貨 翻訳","牧畜":"家畜","玉":"硬貨","衛星":"友 連れ 月","講義":"授業 教室 説明","お代わり":"皿"}.items()})
+    "為替":"通貨 翻訳","牧畜":"家畜","玉":"硬貨 レンズ 弾 卵 王","衛星":"友 連れ 月","講義":"授業 教室 説明",
+    "お代わり":"皿","季節":"時"}.items()})
+# Guards added to reconciled words in the review 001 fix round, after their accepted Russian lists.
+REVIEW_ADDED = {"words/玉.md": "レンズ 弾 卵 王".split(), "words/季節.md": ["時"]}
 # Selected readings whose only source example is absent; 坊っちゃん is outside the cohort.
 NARROWED = {"kanji/坊.md": {"quizOnyomi": ["ボッ"]}}
 # Source tokens written with the Russian spaced reading notation instead of the source's glued kanji+kana form.
 NOTATION = {"kanji/香.md": {"香きょう": "香 きょう"}}
-# Register lines that are not pure cohort-link wrappers: restored metadata and pre-ruled learner lines.
+# Register lines that are not pure cohort-link wrappers: restored metadata, pre-ruled and review-fix learner lines.
 NON_WRAPPER = {f"{group}/{name}.md": lines for group, rows in {
     "kanji": {"仮":(13,57),"卑":(14,45),"委":(11,),"旬":(13,14,51),"液":(11,),"準":(11,54),"爆":(11,),"畔":(13,),
               "皇":(13,),"磨":(11,),"練":(11,),"苗":(13,),"触":(11,),"鈍":(11,),"鑑":(14,47,51,56),"革":(11,)},
-    "words": {"柔道":(35,),"玉":(36,45),"香り":(25,)}}.items() for name, lines in rows.items()}
+    "words": {"柔道":(35,),"玉":(9,36,45),"香り":(25,),"看板":(40,),"季節":(8,)}}.items() for name, lines in rows.items()}
 digest, links, meta = (W10[k] for k in ("digest", "links", "metadata"))
 JAPANESE = W13["JAPANESE"]
 
@@ -89,7 +93,8 @@ def registered_bytes(data, edits):
 
 
 def audit(base, source, current, cohort, reconciled, register, guards, narrowed, non_wrapper, deferred, notation,
-          records=None, base_records=None):
+          records=None, base_records=None, review_added=None):
+    review_added = review_added or {}
     errors, rows = [], {}
     def need(condition, p, message):
         if not condition:
@@ -195,7 +200,9 @@ def audit(base, source, current, cohort, reconciled, register, guards, narrowed,
             fixed = {"title", "quiz_exclusions"}
             need({k:v for k,v in en.items() if k not in fixed} == {k:v for k,v in now.items() if k not in fixed},
                  p, "reconciled metadata differs from the source")
-            need(now.get("title") == old.get("title") and now.get("quiz_exclusions") == old.get("quiz_exclusions"),
+            added = review_added.get(p, [])
+            need(now.get("title") == old.get("title")
+                 and now.get("quiz_exclusions", []) == old.get("quiz_exclusions", []) + added,
                  p, "reconciled Russian title or quiz decision changed")
             quiz_lists(p, group, en, now)
             need(example_readings(current[p]) == example_readings(source[p]) and example_readings(source[p]), p,
@@ -205,7 +212,7 @@ def audit(base, source, current, cohort, reconciled, register, guards, narrowed,
             need(Counter(links(p,current[p])) == Counter(q for q in links(p,source[p]) if q in current),
                  p, "reconciled link counts differ from the source")
             row(p, "reconcile", omissions=omit(p, source[p]), baseRaw=digest(base[p]),
-                russianOnlyGuards=guards.get(p, []), nonWrapperLines=sorted(marked),
+                russianOnlyGuards=guards.get(p, []), reviewAddedGuards=added, nonWrapperLines=sorted(marked),
                 inbound=dict(Counter(q for q in links(p,source[p]) if q in cohort)))
             continue
         restored = {}
@@ -306,7 +313,7 @@ def main():
     def tracking(ref):
         return tracking_records(git("cat-file","blob",ref+":docs/translation-tracking.json"))
     report = audit(tree(BASE),tree(SOURCE),tree(rev),COHORT,RECONCILED,edits,GUARDS,NARROWED,NON_WRAPPER,DEFERRED,NOTATION,
-                   tracking(rev) if args.ledger else None,tracking(BASE) if args.ledger else None)
+                   tracking(rev) if args.ledger else None,tracking(BASE) if args.ledger else None,REVIEW_ADDED)
     paths = git("diff","--name-only","--no-renames","-z",BASE,rev).decode().split("\0")
     report["errors"].extend(f"{p}: unexpected runtime change" for p in outside_runtime(paths))
     report.update(revision=rev,verifiedLedger=args.ledger and not report["errors"])
