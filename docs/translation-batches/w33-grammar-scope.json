@@ -1,0 +1,129 @@
+{
+ "batch": "W33",
+ "ticket": "https://github.com/stop-cran/learning-japanese-ru/issues/209",
+ "program": "https://github.com/stop-cran/learning-japanese-ru/issues/7",
+ "date": "2026-12-11",
+ "scopeAt": "Controller decisions before authoring and before the first independent review. Not source acceptance, learner acceptance or a review verdict.",
+ "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "russianBaselineCommit": "a731f245dafc04a9df53a421a800fb76c7a71211",
+ "measuredInputs": "w33-intake.json",
+ "reproduce": "python -X utf8 -B docs/translation-batches/w33-intake.py --output <new-output>",
+ "closureCheck": "python -X utf8 -B docs/translation-batches/w33-closure-check.py --revision <commit> [--ledger] [--output <file>]",
+ "paths": {
+  "new": ["grammar/connected-text-grammar-intermediate.json"],
+  "changed": ["articles/sentence-composition-and-text-grammar.md"]
+ },
+ "boundary": "One new runtime set (46 whole exercises) and five bounded restorations in the accepted W31 article. No other learner file changes. The six external next-destination sets, their articles, curriculum/grammar.json, media, reader, device, ordinary Russian activation and release are outside this wave.",
+ "roles": "Controller (this native session): intake, scope, closure tooling and tests, review dispatch, application of the reviewed vocabulary proposal, tracking, progress, manifest, validation and publication. Learner author (one native child session): every learner byte of the set and the five article restorations, and the author decision record. Independent reviewer (one native child session at a time, read-only): learner review, rechecks and the reviewed vocabulary proposal. No runtime task workers.",
+ "learnerFields": {
+  "translated": [
+   "title",
+   "constructions[].label",
+   "relationships[].label",
+   "introductionGroups[].label",
+   "introductionGroups[].facets[].label",
+   "introductionGroups[].next[].reason",
+   "exercises[].translation",
+   "exercises[].evidence",
+   "exercises[].explanation",
+   "exercises[].options[].rationale",
+   "exercises[].additionalCorrectOptions[].rationale",
+   "exercises[].vocabulary.spans[].gloss"
+  ],
+  "kept": "Every other value equals the source after canonical serialization: ids, jlpt, target, relationship, prompt, answer, acceptedAnswers, option ids and labels, additionalCorrectOptions ids and labels, their membership and order, article, construction/relationship/group/facet ids and members, exampleKeys, importance, requires, promptSha256 and every retained span's start, end, text, reading and headword.",
+  "additionalCorrectOptionsPrecedent": "The W31 path list did not need this field because its three sets have none. The rationale is classified as learner text, and id/label as kept, exactly as in the accepted Russian basic-particles (3 exercises), compound-relations (2) and listing-and-examples (8) sets, whose W21/W23/W25 checkers mask every 'rationale' key. This is the same classification, not a new schema feature.",
+  "serialization": "json.dumps(ensure_ascii=False, indent=2) plus a final newline; LF line endings, as the W31 sets."
+ },
+ "additionalCorrectOptions": {
+  "connected-text-grammar-intermediate-bakery-afternoon-a": {"answer": "outcome (その結果)", "alsoCorrect": "next-event (すると)", "reading": "a next development alongside the causal result"},
+  "connected-text-grammar-intermediate-street-lights-a": {"answer": "outcome (その結果)", "alsoCorrect": "next-event (すると)", "reading": "a next development alongside the causal result"},
+  "connected-text-grammar-intermediate-classroom-windows": {"answer": "arranged-state (開けてあった)", "alsoCorrect": "natural-state (開いていた)", "reading": "an observed state reported without saying how it arose"},
+  "connected-text-grammar-intermediate-late-inn": {"answer": "arranged-state (つけてあった)", "alsoCorrect": "natural-state (ついていた)", "reading": "an observed state reported without saying how it arose"},
+  "contract": "Keep all four memberships, ids, labels and order. Translate each rationale, explanation, evidence and option rationale so that the alternative stays correct; no Russian wording may make it wrong, and feedback reached from either correct answer must stay true. The accepted strings are unchanged."
+ },
+ "projection": "Mask only the values of the exact LEARNER paths in w33-closure-check.py. Apply registered span changes (w33-span-changes.json, absent while empty) and the nine registered next drops to a copy of the source, then compare UTF-8 bytes after sorting object keys with compact separators, preserving Unicode and array order. Equal projections are not proof of semantic equivalence.",
+ "cueDecision": {
+  "madeBefore": "authoring and the first independent review",
+  "sourceShape": "All 46 source cues are one instruction template with only the printed candidate list substituted: 'Read the whole passage, including the sentences after the blank, and fill the blank with one of: {candidates}. Type one candidate as printed (or in kana), without punctuation.' Each list names every option label and every additionalCorrectOptions label of its exercise, in a fixed order. There are 18 lists; nine are used once.",
+  "decision": "Translate the template once and use that one Russian wording for all 46 exercises, substituting only the source candidate list, copied byte for byte in its source order with the source separator ' / '. Do not render, gloss, reorder, narrow, widen or annotate any candidate, and do not add item-specific wording. Keep the instruction to read the sentences after the blank and the typing instruction, which must stay true for every accepted string, including the alternative correct answers and kana spellings.",
+  "repeatedCueGuard": "Unchanged for the nine cue texts that serve several exercises: the same exercise partition as the source, at least two distinct keys per text, every candidate label inside the cue (W27/W31 per-text variant).",
+  "singletonCues": {
+   "exercises": [
+    "connected-text-grammar-intermediate-bakery-afternoon-b",
+    "connected-text-grammar-intermediate-meeting-plan",
+    "connected-text-grammar-intermediate-dog-walk",
+    "connected-text-grammar-intermediate-window-wind",
+    "connected-text-grammar-intermediate-classroom-windows",
+    "connected-text-grammar-intermediate-kitchen-light",
+    "connected-text-grammar-intermediate-late-inn",
+    "connected-text-grammar-intermediate-guest-room",
+    "connected-text-grammar-intermediate-cold-drinks"
+   ],
+   "why": "These lists are singletons only because the candidate forms (inflected verbs, or a two-way list beside a three-way one) belong to one passage. A single exercise cannot satisfy the two-distinct-keys proxy, so the proxy is replaced for exactly these nine by stronger evidence that the cue does not depend on the key: the cue wording is identical across all 46 exercises, and the candidate list is the complete printed option set in the source order, which choice mode shows anyway and typed mode needs for answer determinacy. The key sits first in three of the nine lists and second in six.",
+   "guard": "w33-closure-check.py: exact registry of these nine exercise ids (any other single-use cue, or a missing one, fails); one Russian template across all 46 cues; the source candidate list printed exactly once and in source order; source partition kept; repeated texts keep two distinct keys. Tests in tools/test_w33_closure.py fail without each condition.",
+   "notAWaiver": "The repeated-cue guard is not relaxed for any other cue or set. The registry does not certify the wording or the passage.",
+   "review": "The independent reviewer judges each of the nine individually, in its passage, with choices hidden and shown, including the alternative correct answers in classroom-windows and late-inn, and records a per-exercise verdict."
+  },
+  "limit": "The mechanical conditions prove a key-independent, complete cue. They do not prove that glosses, feedback, shared passages or the article do not disclose the answer; that is the disclosure audit and the independent review."
+ },
+ "spanMembership": {
+  "ruling": "https://github.com/stop-cran/learning-japanese-ru/issues/195#issuecomment-7570718913",
+  "rule": "Only an answer-bearing span may be removed, or a missing lexical span added without word, with no change to any prompt, promptSha256, key, option, accepted answer, id or other span. Each change is registered in docs/translation-batches/w33-span-changes.json as {path: [{exerciseId, op, span, reason, finding}]} with the source span object, and the checker allows exactly the registered set.",
+  "initialCount": 0,
+  "wordLinks": "Zero of 1,613 source spans carry word; no span may gain one."
+ },
+ "disclosureAudit": {
+  "owner": "learner author, recorded before the first independent review",
+  "classes": [
+   "1: instructions or cues that select the answer or print its assembly",
+   "2: pre-answer Russian (cue, any single hint or a combination of hints) that solves the tested distinction",
+   "3: feedback, evidence or an immutable prompt that answers another item in authored order"
+  ],
+  "required": "All 46 exercises with choices hidden and shown. Check tense/aspect and stage, result versus preparation (ていた/てあった/ておいた), participant roles, passive versus causative direction, benefit direction (あげた/もらった), necessity, register (である/です), and each connective contrast. Inspect every retained hint individually and in combination. Read the feedback of every correct alternative. Check all 17 shared-context candidates (w33-intake.json) in authored order and in both directions; verify the source claim that other decision points use words outside the option set rather than assume it. Record each adaptation (plannedAdaptations), each registered span change and each immutable-prompt or fixed-order limitation that cannot be fixed without changing Japanese.",
+  "articlePriming": "Recheck only where the new set or the five restorations introduce the relation; W31's accepted unrelated article text is not reopened.",
+  "translationsOfPassages": "A solved Russian rendering of a passage belongs in the post-answer explanation («Перевод: …»), not in a pre-answer field, as in W21-W31."
+ },
+ "nextDecisions": {
+  "internal": "Keep all ten in-set entries in source order with their importance, translating only the reason: what-follows -> expectation-or-topic -> restate-add-or -> contrary-or-confirmed -> both-sides-or-instead -> opening-and-closing -> register-unity -> voice-in-text -> benefit-direction -> state-in-narration -> what-follows (the last-to-first edge).",
+  "dropped": [
+   {"owner": "connected-text-grammar-intermediate-what-follows", "target": "result-topic-connectives-result", "set": "grammar/result-topic-connectives.json"},
+   {"owner": "connected-text-grammar-intermediate-expectation-or-topic", "target": "result-topic-connectives-tokoro-pair", "set": "grammar/result-topic-connectives.json"},
+   {"owner": "connected-text-grammar-intermediate-restate-add-or", "target": "result-topic-connectives-restate", "set": "grammar/result-topic-connectives.json"},
+   {"owner": "connected-text-grammar-intermediate-contrary-or-confirmed", "target": "correction-contrast-connectives-rather-or-contrary", "set": "grammar/correction-contrast-connectives.json"},
+   {"owner": "connected-text-grammar-intermediate-both-sides-or-instead", "target": "correction-contrast-connectives-both-sides-or-instead", "set": "grammar/correction-contrast-connectives.json"},
+   {"owner": "connected-text-grammar-intermediate-voice-in-text", "target": "passive-participants-roles", "set": "grammar/passive-participants.json"},
+   {"owner": "connected-text-grammar-intermediate-voice-in-text", "target": "causative-perspective-causative-roles", "set": "grammar/causative-perspective.json"},
+   {"owner": "connected-text-grammar-intermediate-benefit-direction", "target": "benefactive-requests-roles", "set": "grammar/benefactive-requests.json"},
+   {"owner": "connected-text-grammar-intermediate-state-in-narration", "target": "transitivity-results-context", "set": "grammar/transitivity-results.json"}
+  ],
+  "accounting": "Nine dropped occurrences to nine distinct target groups in six distinct absent sets (result-topic-connectives 3, correction-contrast-connectives 2, passive-participants 1, causative-perspective 1, benefactive-requests 1, transitivity-results 1). All are optional recommendations (importance 1), not requires. The checker fails if a dropped target becomes available, so a later unit must restore it.",
+  "prose": "No learner text says a set, group or recommendation is absent or disabled.",
+  "inbound": "At the base no other source set has next or requires into these ten groups, no RU runtime file or README names the set or its groups, and no ledger omittedOptionalLinks entry names them (w33-intake.json inbound). There is no inbound closure to restore."
+ },
+ "articleRestoration": {
+  "register": "docs/translation-batches/w31-author-decisions.json fourthSetRestoration items 1-5, read with w31-author-decisions-adjudication-001.json for item 1. No later adjudication changes them (w31-author-decisions-adjudication-002.json changes only the closing and intermediate ordering sets).",
+  "baseBytes": "684a25e7969a63ccab3785f16b1398c97368192a9596df3d7aa29ce98fe3e0eb, 38,767 bytes, 367 lines (unchanged since W31 merge 9513d7bb)",
+  "items": {
+   "1": "RU l6-8 replaced as a unit by the restoration clause; both section names stay plain text; no fragment link.",
+   "2": "RU l182-183: the set description returns with the set. The register's «уровня N3» for 'intermediate' is provisional: the set has 32 N3 and 14 N4 items. Choose accurate wording with the reviewer; keep editorial levels distinct from any official JLPT list.",
+   "3": "RU l284: the statement that items with N4 forms carry that level, verified against the 14 N4 items.",
+   "4": "RU l347-350: 'practises' returns, with the existing lists unchanged.",
+   "5": "RU l350-351: the N4-label clause returns after the editorial-level caveat; «В числе источников —» and the following links stay."
+  },
+  "verify": "Each restored claim must hold for the final 46 exercises: counts (46), short texts of about 130-200 characters (measured 128-197 with the blank; an approximation, not an invariant), one blank each, several decision points per passage, the other spot printed with words outside the candidate set, the deciding information sometimes after the blank, every candidate listed in the instruction line, and N4 labels on the N4-decided items.",
+  "guard": "w33-closure-check.py reverse-projects the article: every changed base line lies inside the four registered ranges (1: 6-8, 2: 182-183, 3: 284, 4-5: 347-351; an insertion may abut a range), each range changes, and the ordered link and heading lists equal the accepted W31 article. All other bytes equal W31's accepted article.",
+  "notReopened": "The W31 translation, omittedOptionalLinks (14 destinations, 17 occurrences), 21 external and one relative link, anchor decision and article priming records stay as accepted."
+ },
+ "vocabulary": {
+  "inventoryBaseline": "403 reviewed records for 403 exercises at stage pilot (a731f245).",
+  "expected": "449 after applying 46 reviewed records; the stage stays pilot.",
+  "gate": "The independent reviewer reads every gloss in its Russian exercise context and returns a proposal with 46 context hashes, per-exercise notes and complete ordered segmentations. The controller verifies its identity and contents, then runs tools/grammar_vocabulary.py apply --proposal on the real inventory and check --require-complete. An accepted proposal is not left unapplied."
+ },
+ "curriculum": "curriculum/grammar.json is absent and stays absent; the ten new groups have no chapter placement. Client presentation is carried from W31's source reading (Android 9420e4c2: grammar_no_chapters and the group/set browser), not rerun.",
+ "glossary": "Reuse the W19-W31 glossaries (w31-author-decisions.json glossary, glossaryReused, glossaryNotes) and the Russian article's existing terms for connectives, style and the N4 contrasts. Add a term only for a concept new to this set, record it, and use one term per concept.",
+ "sources": "The source content is attributed to the upstream contributors under CC BY-SA 4.0; this is a Russian adaptation. The target's grammar source inventories remain upstream guidance, not new accepted RU objects. No English file changes; English concerns go to owner notes, not issues.",
+ "limits": [
+  "Measurements and mechanical guards are not semantic review.",
+  "Client presentation is a carried source reading, not a device run."
+ ]
+}
