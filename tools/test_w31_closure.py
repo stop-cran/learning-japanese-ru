@@ -1,7 +1,9 @@
 """Small release-independent fixtures for the W31 projection, cue and navigation checks."""
 
+from contextlib import redirect_stdout
 from copy import deepcopy
 from hashlib import sha256
+from io import StringIO
 import json
 import os
 from pathlib import Path
@@ -203,6 +205,39 @@ class Closure(unittest.TestCase):
             for slug in ("sentence-composition-and-text-grammar.md", "sentence-composition.json",
                          "connected-text-grammar.json", "sentence-composition-intermediate.json"):
                 self.assertIn(slug, " ".join(report["errors"]))
+
+    def test_cli_succeeds_without_a_report_file_on_clean_git_input(self):
+        main, article = CHECK["main"], CHECK["ARTICLE"]
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            def git(*args):
+                return subprocess.check_output(["git", "-C", folder, "-c", "user.name=Fixture",
+                                                "-c", "user.email=fixture@example.invalid",
+                                                "-c", "commit.gpgsign=false", *args]).decode().strip()
+            git("init", "--quiet")
+            (root / article).parent.mkdir()
+            def commit(text):
+                (root / article).write_text(text, encoding="utf-8")
+                git("add", "--", article)
+                git("commit", "-qm", "fixture")
+                return git("rev-parse", "HEAD")
+            source, russian = commit("# Lesson\n"), commit("# Урок\n")
+            output = StringIO()
+            with patch.dict(main.__globals__, {"ROOT": root, "SETS": [], "BASE": source, "SOURCE": source}), redirect_stdout(output):
+                try:
+                    status = main(["--revision", russian])
+                except AttributeError as exc:
+                    self.fail(f"A report file must not be required: {exc}")
+            self.assertEqual(status, 0)
+            self.assertEqual(json.loads(output.getvalue()), {"revision": russian, "errors": []})
+
+    def test_intake_shared_context_screen_uses_normalized_boundary(self):
+        shared = runpy.run_path(str(SCRIPT.with_name("w31-intake.py")))["shared"]
+        text = "あいうえおかきくけこさしすせそた"
+        prompts = [{"id": "first", "prompt": "A " + text[:8] + "、" + text[8:]},
+                   {"id": "same", "prompt": "B " + text + "。"},
+                   {"id": "short", "prompt": text[:-1] + "別"}]
+        self.assertEqual(shared(prompts), [{"first": "first", "second": "same", "length": 16, "shared": text}])
 
     def test_self_reference_keeps_section_name_in_the_introduction(self):
         source = "# Lesson\nSee [Order](#order) and [Passages](#passages).\n## Order\nA.\n## Passages\nB."
