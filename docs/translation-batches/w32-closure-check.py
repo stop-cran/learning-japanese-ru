@@ -15,6 +15,7 @@ BASE = "9513d7bb3c899e52a024ce29d9e59552a577d76f"
 INTAKE_REVISION = "e00472ba398fa706b691e358640a073ce8e2b77e"
 INTAKE = "docs/translation-batches/w32-intake.json"
 DECISIONS = "docs/translation-batches/w32-existing-edits.json"
+GUARD_AMENDMENT = "docs/translation-batches/w32-guard-amendment-002.json"
 EVIDENCE = "docs/translation-batches/w32-reviewed-source.json"
 TRACKING = "docs/translation-tracking.json"
 PROSE = {f"kanji/{k}.md": set(lines) for k, lines in {
@@ -186,6 +187,35 @@ def hashes(source, current):
                 ruSha256=digest(current.replace(b"\r\n", b"\n")))
 
 
+def amend_guards(decisions, amendment):
+    guards = dict(decisions["guards"])
+    for path, change in amendment["changes"].items():
+        if guards.get(path, []) != change["before"]:
+            raise ValueError(f"{path}: guard amendment does not match its predecessor")
+        if change["after"]:
+            guards[path] = change["after"]
+        else:
+            guards.pop(path, None)
+    return dict(decisions, guards=guards)
+
+
+def bound_decisions(revision, decisions_revision):
+    git = W10["git"]
+    original = git("cat-file", "blob", decisions_revision + ":" + DECISIONS)
+    if original != git("cat-file", "blob", revision + ":" + DECISIONS):
+        raise ValueError("candidate differs from recorded edit decisions")
+    decisions = json.loads(original)
+    entry = git("ls-tree", decisions_revision, "--", GUARD_AMENDMENT)
+    if git("ls-tree", revision, "--", GUARD_AMENDMENT) != entry:
+        raise ValueError("candidate differs from recorded guard amendment")
+    if entry:
+        amendment = json.loads(git("cat-file", "blob", decisions_revision + ":" + GUARD_AMENDMENT))
+        if W10["digest"](original) != amendment["originalDecisionsSha256"]:
+            raise ValueError("guard amendment refers to a different edit register")
+        decisions = amend_guards(decisions, amendment)
+    return decisions
+
+
 def audit(revision, decisions_revision, ledger):
     git = W10["git"]
     def blob(ref, p):
@@ -196,9 +226,9 @@ def audit(revision, decisions_revision, ledger):
     if git("rev-parse", "--verify", decisions_revision + "^{commit}").decode().strip() != decisions_revision:
         raise ValueError("the reviewed decision revision must be a full immutable commit ID")
     intake = obj(INTAKE_REVISION, INTAKE)
-    decisions = obj(decisions_revision, DECISIONS)
-    if blob(INTAKE_REVISION, INTAKE) != blob(revision, INTAKE) or blob(decisions_revision, DECISIONS) != blob(revision, DECISIONS):
-        raise ValueError("candidate differs from pinned intake or recorded edit decisions")
+    decisions = bound_decisions(revision, decisions_revision)
+    if blob(INTAKE_REVISION, INTAKE) != blob(revision, INTAKE):
+        raise ValueError("candidate differs from pinned intake")
     cohort, strokes = set(intake["cohort"]), set(intake["strokeRaw"])
     existing = set(intake["reviewedCurrentInbound"]) | set(intake["restoreDistractors"]) | set(intake["restoreExclusions"])
     deferred = set(intake["deferredInbound"])

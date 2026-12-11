@@ -104,6 +104,17 @@ class W32Closure(unittest.TestCase):
             with self.subTest(candidate=bad):
                 self.assertTrue(any("multiplicities" in e for e in verify(bad)[0]))
 
+    def test_review_guard_amendment_requires_the_recorded_predecessor(self):
+        controls = {"guards": {"words/贈呈.md": ["賞"]}, "exceptions": {}, "substitutions": {}}
+        amendment = {"changes": {"words/贈呈.md": {"before": ["賞"], "after": []},
+                                 "kanji/冶.md": {"before": [], "after": ["処"]}}}
+        self.assertIn("amend_guards", self.proof, "review corrections need a separate, bound guard record")
+        amended = self.proof["amend_guards"](controls, amendment)
+        self.assertEqual(amended["guards"], {"kanji/冶.md": ["処"]})
+        self.assertEqual(controls["guards"], {"words/贈呈.md": ["賞"]})
+        with self.assertRaisesRegex(ValueError, "predecessor"):
+            self.proof["amend_guards"](amended, amendment)
+
     def test_ledger_keeps_deferred_bytes_and_only_closes_cohort_omissions(self):
         self.assertIn("check_ledger", self.proof, "ledger closure is not implemented")
         r = {"path": P, "sourceCommit": "old", "sourceSha256": "en", "sourceRawSha256": "enraw",
