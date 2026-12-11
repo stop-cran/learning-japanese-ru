@@ -1,0 +1,79 @@
+{
+  "phase": "same-reviewer targeted recheck; acceptance withheld",
+  "reviewerAppSession": "bba61c2d-98ba-4df3-8bf2-f902791f5c3f",
+  "reviewRevision": "0708da227bf6b90a7e1390e9c0baf723591e9726",
+  "parentReviewRevision": "3035ee2f5357199f5dcdd4a120e56f19b18c47f8",
+  "sourceRevision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "retainedFullReading": {
+    "initialReportBlob": "cf07cfe53c70d42137da52b5ca3353994b1437d4",
+    "initialCoverageBlob": "f871c9ca56698e57290de506c5c5b0f8318e329d",
+    "method": "Prior full learner/source reading reused only after exact successor object-delta verification. No repeated full source pass."
+  },
+  "successfulReturnedReads": {
+    "authorAdjudicationRawLines": [[1,130],[131,260],[261,400]],
+    "authorAdjudicationBytes": 22814,
+    "authorAdjudicationSha256": "052ac2d99a81a0b5b3237d51b6fdaeef889b9b87d2a44d4054bdbc73c5356371",
+    "spanRegistry": "All 60 lines returned with full exact objects/reasons; 4062 raw bytes",
+    "spanRegistrySha256": "c58a6d90a76583a85560369a4e1c588e23d897bf040e8c4563c56fd4e1ef9ec7",
+    "learnerDelta": "Entire four-removal/seven-gloss diff, not sample",
+    "completePairObjectsWithEveryHint": ["trip-email-a","trip-email-b","sweater-wash-a","sweater-wash-b"],
+    "completeNonVocabularyObjectsRevisited": ["bakery-afternoon-a","bakery-afternoon-b","kitten-garden-a","kitten-garden-b","street-lights-a","street-lights-b","weekend-survey-a","weekend-survey-b","weekend-survey-c"],
+    "exactNamedHintObjectsRevisited": ["その後 in bakery-b","見ると in kitten-b","一方 in weekend-b/c","おかげで in street-b","話 and 変わります in trip-a","結局 in sweater-a"],
+    "controllerProvenance": "Full w33-review-provenance-001.json at 024aaa7a; both normalized artifacts verified reversible against original raw blobs",
+    "failedOrTruncatedExcluded": [],
+    "executionEvidence": "Counted shells 86-97 completed exit 0; returned outputs had no truncation notice. Actual report extraction domains are not network/tool-wrapper domains."
+  },
+  "deterministicVerification": {
+    "signatureObserved": "G/9D94B9D311BD26A7",
+    "exactParent": "3035ee2f5357199f5dcdd4a120e56f19b18c47f8",
+    "changedPaths": [
+      "docs/translation-batches/w33-author-decisions-adjudication-001.json",
+      "docs/translation-batches/w33-span-changes.json",
+      "grammar/connected-text-grammar-intermediate.json",
+      "manifest.json"
+    ],
+    "currentGrammarBytes": 561604,
+    "currentGrammarSha256": "1ddebfeac871a0980cb57d77a793fe4b716821a0bcbe6f6bae5ff25e049c78dc",
+    "exercises": 46,
+    "retainedSpans": 1609,
+    "registryEntries": 4,
+    "registryCompleteSourceObjectsMatch": true,
+    "glossSubstitutions": 7,
+    "expectedObjectEqualsActualSuccessor": true,
+    "everyPromptHashAndRetainedSubstringMatches": true,
+    "articleBytesUnchanged": true,
+    "originalAuthorAuditBytesUnchanged": true,
+    "manifestOnlyGrammarDigestAndContentVersion": true,
+    "C1Counterexample": "bakery-a cue includes そこで; acceptedAnswers does not; learner cue and all keys unchanged",
+    "originalReviewAndCoverageLFNormalizationReversible": true
+  },
+  "findingDispositions": [
+    {"id":"F1","status":"resolved","boundary":"four registered 言いかえれば omissions and withdrawal of own-item-only ruling; not universal shared-context clearance"},
+    {"id":"F2","status":"resolved","boundary":"two past-reporting corrections checked in paired context"},
+    {"id":"F3","status":"resolved","boundary":"five comparative-quantity corrections only"},
+    {"id":"C1","status":"resolved","origin":"controller; record-only, no Japanese/cue/answer mutation"},
+    {"id":"F4","status":"unresolved","severity":"high","facet":"forward cross-item topic-change disclosure","objects":[{"exercise":"trip-email-a","start":120,"end":121,"text":"話","reading":"はなし","headword":"話","gloss":"разговор; тема"},{"exercise":"trip-email-a","start":122,"end":127,"text":"変わります","reading":"かわります","headword":"変わる","gloss":"меняться"}],"partner":"trip-email-b; ところで versus ところが","modes":"hidden/shown; authored-forward"},
+    {"id":"F5","status":"unresolved","severity":"medium","facet":"reverse cross-item discovery/result disclosure","objects":[{"exercise":"kitten-garden-b","start":41,"end":44,"text":"見ると","reading":"みると","headword":"見る","gloss":"смотреть; здесь — 見ると: посмотрев"},{"exercise":"street-lights-b","start":63,"end":67,"text":"おかげで","reading":"おかげで","headword":"おかげで","gloss":"благодаря этому"}],"partners":["kitten-garden-a; discovery すると versus caused result and response","street-lights-a; result その結果 with accepted すると preserved"],"modes":"hidden/shown; reverse-before-answer conditional on navigation","additionalSurface":"b post-answer translations Я посмотрел / Благодаря этому also retain reverse assistance; deleting hints alone does not certify attempt isolation"}
+  ],
+  "hypothesesNotConfirmedAsAdditionalDefects": [
+    {"object":"sweater-wash-a 結局 [144,146)","distinction":"conclusion/final outcome does not entail expectedness; can precede contrary outcomes too"},
+    {"object":"bakery-b その後 [105,108)","distinction":"chronology alone does not entail causal result or exclude deliberate later action"},
+    {"object":"weekend-b/c 一方 [93,95)/[89,91)","distinction":"contrast/coexistence is not a rendering of また addition itself; exact propositions still decide; residual support acknowledged"}
+  ],
+  "result": {
+    "correctness": "NEEDS FIX",
+    "coverage": "CLEAN within assigned targeted scope",
+    "RussianComprehensibility": "CLEAN within corrected/carried scope",
+    "acceptedRevision": null,
+    "vocabularyProposalGenerated": false,
+    "fixOwnership": "original author only; exact registered removals or explicitly approved presentation boundary, then same-reviewer targeted recheck"
+  },
+  "limits": [
+    "Textual hidden/shown analysis, not a reader/device test",
+    "Reverse exposure conditional on traversal; forward F4 independent of that condition",
+    "No new external-source certification or corpus audit",
+    "No fixture or controller inventory adoption claim",
+    "UTF-8/LF report/coverage bytes, not transport/transcript hashes",
+    "No tracked edits, commits, pushes, GitHub posts, delegation or vocabulary proposal"
+  ]
+}
