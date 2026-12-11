@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-11",
+  "kind": "W32 source-reading evidence; not a device observation or a decision on any individual pair",
+  "repository": "stop-cran/kanji-cards-android",
+  "revision": "8cb298a7d28055f04f1c26d3fd14d8ce37fa5981",
+  "kanji": {
+    "source": "https://github.com/stop-cran/kanji-cards-android/blob/8cb298a7d28055f04f1c26d3fd14d8ce37fa5981/core/src/main/kotlin/io/github/stopcran/kanji/core/quiz/QuizBuilder.kt#L21-L38",
+    "blob": "47ce071b68abb132e3df427ca54b0c83eebcec2a",
+    "caller": "https://github.com/stop-cran/kanji-cards-android/blob/8cb298a7d28055f04f1c26d3fd14d8ce37fa5981/app/src/main/java/io/github/stopcran/kanji/ui/QuizViewModel.kt#L184-L186",
+    "finding": "The caller passes its quizCards pool to options. The default count is four. Each eligible curated ID present in that pool is tried in order before the shuffled, shared-tag-ranked fallback. A candidate is rejected when it or the target directly excludes the other, when it has an exclusion in either direction with an already chosen card, or when its whole displayed title is already used. Adjacent words or identical semicolon segments of unequal titles are not deduplicated. If three eligible curated choices have filled the question, fallback does not add a fourth wrong option."
+  },
+  "words": {
+    "source": "https://github.com/stop-cran/kanji-cards-android/blob/8cb298a7d28055f04f1c26d3fd14d8ce37fa5981/core/src/main/kotlin/io/github/stopcran/kanji/core/words/Words.kt#L178-L223",
+    "blob": "5fc062b9d2ab1597236192d32ce3471c805dc76c",
+    "caller": "https://github.com/stop-cran/kanji-cards-android/blob/8cb298a7d28055f04f1c26d3fd14d8ce37fa5981/app/src/main/java/io/github/stopcran/kanji/ui/WordQuizViewModel.kt#L331",
+    "finding": "For meaning options, select deduplicates whole titles and word IDs and applies direct exclusions in either direction against the target and the chosen options. At most count minus two curated candidates are tried before the scored pool. The legacy JpToEn direction displays the lesson title; the reading direction uses ReadingOptions.build, not this title comparison."
+  },
+  "limits": "Neither source read ran the client or established a particular learner's pool, a displayed foil, frequency, confusion, or the practical necessity of a conservative guard. A shared segment is a screening candidate: the Japanese senses and actual Russian labels need their own evidence."
+}

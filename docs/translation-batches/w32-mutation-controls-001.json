@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-11",
+  "testedRevision": "f5e12d0004e1ba2c01c3006f759f6c41a034469d",
+  "kind": "Author-local focused mutation controls. Each mutant was compiled in memory from the named worktree checker; no file, Git ref or test was edited for the mutation. The first collection attempt expected one failure for a method with four failing subtests; the corrected collector records the actual number. No hosted CI or linguistic review is implied.",
+  "checkerRawSha256": "bdfffb903dc563e2c7a33ae8a943aac3430f8f6cf36b42de4d0e7c7f1bbac2ca",
+  "testRawSha256": "091b57e1de3478b61fb9adb4328fe16296f077c3a447f664473afdda2124f2c6",
+  "results": [
+    {
+      "test": "test_reverse_projection_preserves_every_unregistered_byte",
+      "original": "if not reverse_projection(path, original, candidate, cohort, exceptions):",
+      "mutant": "if False:",
+      "mutantAssertionFailures": 4,
+      "unexpectedErrors": 0,
+      "unmodifiedCasePassed": true
+    },
+    {
+      "test": "test_same_total_with_a_wrong_target_cannot_pass_even_if_wrappers_reverse",
+      "original": "if counts(candidate) != counts(source):",
+      "mutant": "if sum(counts(candidate).values()) != sum(counts(source).values()):",
+      "mutantAssertionFailures": 1,
+      "unexpectedErrors": 0,
+      "unmodifiedCasePassed": true
+    },
+    {
+      "test": "test_registered_wrong_metadata_order_is_not_an_authorization",
+      "original": "if now != expected:",
+      "mutant": "if False:",
+      "mutantAssertionFailures": 1,
+      "unexpectedErrors": 0,
+      "unmodifiedCasePassed": true
+    },
+    {
+      "test": "test_deferred_source_cannot_receive_even_an_otherwise_valid_wrapper",
+      "original": "return [] if original == candidate and not exceptions else [f\"{path}: deferred bytes changed\"]",
+      "mutant": "return []",
+      "mutantAssertionFailures": 1,
+      "unexpectedErrors": 0,
+      "unmodifiedCasePassed": true
+    },
+    {
+      "test": "test_registered_line_outside_the_authorized_comparison_is_rejected",
+      "original": "if int(key) not in field_lines and int(key) not in authorized_prose:",
+      "mutant": "if False:",
+      "mutantAssertionFailures": 1,
+      "unexpectedErrors": 0,
+      "unmodifiedCasePassed": true
+    },
+    {
+      "test": "test_new_card_requires_source_reading_links_in_the_correct_row",
+      "original": "need(attached and Counter(attached) == Counter(W10[\"reading_links\"](path, candidate, reading)),",
+      "mutant": "need(True,",
+      "mutantAssertionFailures": 1,
+      "unexpectedErrors": 0,
+      "unmodifiedCasePassed": true
+    },
+    {
+      "test": "test_ledger_keeps_deferred_bytes_and_only_closes_cohort_omissions",
+      "original": "if rec.get(k) != v:",
+      "mutant": "if False:",
+      "mutantAssertionFailures": 1,
+      "unexpectedErrors": 0,
+      "unmodifiedCasePassed": true
+    }
+  ]
+}

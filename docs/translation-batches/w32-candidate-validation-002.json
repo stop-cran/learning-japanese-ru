@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-11",
+  "scope": "Coordinator-local recheck of the learner-review corrections. Not independent acceptance, hosted CI, a device test or a release. Tracking and progress are identical to the W31 base.",
+  "reviewedPredecessor": "105c7eddf9a8c66693125cb428b3890a7697e55a",
+  "authorCorrection": "c9af09d6808de7742f7aff2618f4e95ac0042b79",
+  "candidateAndDecisionsRevision": "b6410d2bfd554e9671f3b9ded8bfd6d258511bc1",
+  "englishTarget": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "russianBase": "9513d7bb3c899e52a024ce29d9e59552a577d76f",
+  "learnerDelta": {
+    "paths": ["kanji/冶.md", "kanji/懐.md", "kanji/漠.md", "kanji/隊.md", "words/料亭.md", "words/贈呈.md"],
+    "identity": "All six raw SHA-256 values in w32-review-adjudication-20261211-001.md match the integrated blobs and the author correction. The other 183 of the 189 closure rows, including all 47 strokes, all 76 existing restorations/wrapper cards and all seven deferred rows, are identical to w32-closure-candidate-001.json. The original signed decisions and reconciliation were not edited.",
+    "rawBytesIncludingManifestComparedWithPredecessor": 1744
+  },
+  "closure": {
+    "report": "w32-closure-candidate-002.json",
+    "sha256": "87720635c91cc6b2b658a23bbefbdec074c620ac01fc537c6b54c46ad7bb4994",
+    "errors": [],
+    "verifiedLedger": false,
+    "crossChecks": "Running the closure checker with the predecessor's decisions against this successor, and with this successor's decisions against the predecessor, both failed with 'candidate differs from recorded guard amendment'."
+  },
+  "titleScreen": {
+    "report": "w32-title-screen-002.json",
+    "sha256": "1bc4203e966931c5e310dc54dfd755c0e127bb6558352a665d41ed4925e2dd4f",
+    "kanji": {"pool": 1143, "pairs": 52593, "hits": 27, "guardedHits": 20, "equalFullTitles": 0},
+    "words": {"pool": 5013, "pairs": 60078, "hits": 17, "guardedHits": 9, "equalFullTitles": 0},
+    "change": "Only 冶/処 changed among the 44 results: its direct guard is now present. 贈呈/賞 was not a literal title-screen hit. These are measurements of the titles and metadata, not client observations."
+  },
+  "localChecks": {
+    "validate": "python -X utf8 -B tools/validate.py: exit 0, 0 error(s)",
+    "focused": "python -X utf8 -B -m unittest tools.test_w32_closure: 10 tests, OK",
+    "contentVersion": "7b73aa250ecfc102",
+    "manifestRawSha256": "62d76e3b36be90eb6b282d9c3cf78d87316e05b350612a9a180e54a3e4f3ac3b",
+    "postManifestBudget": {"files": 7356, "entries": 7365, "retainedBytes": 23755535, "inflatedBytes": 23773699, "localZipBytes": 11108713, "listeningTaskMediaBytes": 0}
+  }
+}
