@@ -1,0 +1,317 @@
+{
+  "schemaVersion": 1,
+  "batch": "W33",
+  "record": "author adjudication",
+  "id": "w33-author-decisions-adjudication-002",
+  "date": "2026-12-12",
+  "state": "author follow-up correction; awaiting the same learner reviewer's recheck of the final delta; not a review sign-off",
+  "adjudicates": [
+    {
+      "path": "docs/translation-batches/w33-author-decisions.json",
+      "commit": "3035ee2f5357199f5dcdd4a120e56f19b18c47f8",
+      "gitBlob": "9e5c5f2593bb4051d644e5540a95226919c74965",
+      "rawBytes": 104666,
+      "rawSha256": "60c2e272d2a29ad459e8c04b11daa7ebb1c086d09615c20a1202008c79d564ba",
+      "note": "Original author record; signed; not edited."
+    },
+    {
+      "path": "docs/translation-batches/w33-author-decisions-adjudication-001.json",
+      "commit": "0708da227bf6b90a7e1390e9c0baf723591e9726",
+      "gitBlob": "dd804b4828a1f531c3781900744e7dca52ae1f61",
+      "rawBytes": 22814,
+      "rawSha256": "052ac2d99a81a0b5b3237d51b6fdaeef889b9b87d2a44d4054bdbc73c5356371",
+      "note": "Adjudication 001; signed; not edited."
+    }
+  ],
+  "precedence": "This record supersedes only the fields listed in supersededFields. Everything else in the original record and in adjudication 001 stands; adjudication 001 takes precedence over the original where they differ, and this record over both.",
+  "request": "Controller session a08aeb74-eb56-49fb-9b08-b5ee569ad85f, 2026-12-12: combine F4 (trip-email-a 話 [120,121) and 変わります [122,127)) and F5 (kitten-garden-b 見ると [41,44), street-lights-b おかげで [63,67)) in one signed successor; keep the four existing registry entries unchanged and append these four; use the existing «[…]» treatment for the two b post-answer translations at their partner slots and inspect each whole changed paragraph; no removal for 結局, その後 or 一方; correct the overstatement that 結局 is equivalent to expectedness; keep conditional reverse, source-Japanese, fixed-order and ordinary-learning carryover limits without claiming attempt isolation; keep Japanese, answers, street-lights-a's accepted すると, the article and unrelated hints unchanged.",
+  "review": {
+    "snapshot": "0708da227bf6b90a7e1390e9c0baf723591e9726",
+    "reviewerSession": "bba61c2d-98ba-4df3-8bf2-f902791f5c3f (same learner reviewer as the initial review)",
+    "reportGitBlob": "c9840e2088a25b0dc883761422f41312d9f3373d",
+    "reportRawBytes": 8364,
+    "reportRawSha256": "4f8f81adda729144f3a4de5bf01f1183864a8ca9a13bb5dd631bf122ae2177fe",
+    "reportLineEndings": "LF",
+    "coverageGitBlob": "99690adfcdfb2cb2d3b68c110a973bc996863794",
+    "coverageRawBytes": 6463,
+    "coverageRawSha256": "7323d9ee8ce8fad8248de72947831ea2de3c355a4ae058b0606b06202f5703d3",
+    "verdicts": "correctness NEEDS FIX (remaining cross-item disclosure: F4, F5); coverage CLEAN within the assigned scope; Russian comprehensibility CLEAN in the corrected glosses and carried scope; acceptance withheld; no vocabulary proposal",
+    "note": "Read in full by the author with git cat-file; hashes computed on the raw blob bytes. The report rechecks F1-F3 and C1 as resolved, raises F4 and F5, and adjudicates 結局, その後 and 一方 as not requiring removal."
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "status": "resolved (recheck 002)",
+      "note": "The four registered 言いかえれば removals; recorded in adjudication 001."
+    },
+    {
+      "id": "F2",
+      "status": "resolved (recheck 002)",
+      "note": "言っていました ×2; recorded in adjudication 001."
+    },
+    {
+      "id": "F3",
+      "status": "resolved (recheck 002)",
+      "note": "Comparative 多く ×5; the four non-comparative occurrences unchanged."
+    },
+    {
+      "id": "C1",
+      "status": "resolved (recheck 002)",
+      "note": "Controller record correction; recorded in adjudication 001."
+    },
+    {
+      "id": "F4",
+      "severity": "high",
+      "source": "independent learner reviewer, recheck 002; controller-verified",
+      "summary": "trip-email-a prints 話は変わりますが where trip-email-b, the next exercise in authored order, has its blank (key ところで, new topic, against ところが, contrary outcome). trip-email-a's glosses 話 «разговор; тема» and 変わります «меняться» together render 'the topic changes' at that slot before the learner answers trip-email-b; «[…]» in trip-email-a's post-answer translation does not hide the two lookups. A literal neutralization would keep the combined disclosure.",
+      "author": "Agreed; the author had flagged it in adjudication 001 (residualLimits[0]). Both whole spans are removed under the W27 recording (https://github.com/stop-cran/learning-japanese-ru/issues/195#issuecomment-7570718913) and registered as entries 5-6 of w33-span-changes.json.",
+      "status": "resolved by the author; pending reviewer recheck"
+    },
+    {
+      "id": "F5",
+      "severity": "medium",
+      "source": "independent learner reviewer, recheck 002; controller-verified",
+      "summary": "Reverse order: kitten-garden-b's 見ると [41,44) «смотреть; здесь — 見ると: посмотрев» turns kitten-garden-a's slot into perception (a's key すると is discovery, against その結果 and そこで); street-lights-b's おかげで [63,67) «благодаря этому» supplies the beneficial cause-and-result relation taught for street-lights-a's その結果 (すると also accepted). If b is opened before a is answered, the lookup can disclose a's relation in either choice mode. The b post-answer translations repeated it («Я посмотрел:», «Благодаря этому»).",
+      "author": "Agreed. Both whole spans are removed (registry entries 7-8). In both b «Перевод» texts the earlier slot is now «[…]», the existing treatment. The whole paragraphs were reread: in kitten-garden-b the added Russian «и выглянул» (not in 窓を開けてみた) would have supplied the same perception link before the masked slot, so b now reads «я открыл окно. […] под деревом, промокший под дождём, дрожал котёнок»; in street-lights-b no other causal wording was added («Прошлой весной вдоль неё поставили десять новых фонарей. […] за этот год людей… стало больше»). The Japanese facts and each b item's own teaching are unchanged; street-lights-a's accepted すると and its «Тоже верно» feedback are unchanged. This does not isolate reverse traversal: b's own option rationales still explain すると and その結果 (residualLimits).",
+      "status": "resolved by the author; pending reviewer recheck"
+    },
+    {
+      "id": "sweater-wash-a 結局 (adjudicated, no change)",
+      "source": "independent learner reviewer, recheck 002",
+      "summary": "結局 [144,146) «в конце концов; в итоге» marks a general conclusion; a final outcome can confirm or contradict an earlier expectation, so the gloss alone does not choose やはり over かえって in sweater-wash-b.",
+      "author": "Accepted. The gloss is unchanged. The author's descriptions of 結局 as a near-synonym of the partner key (original immutablePromptLimitations[0], plannedAdaptations[2]; adjudication 001 residualLimits[1] and [2]) overstated it and are corrected in supersededFields; the earlier flag that it might be F1-class is withdrawn. The «[…]» in sweater-wash-a's «Перевод» is kept as a conservative choice.",
+      "status": "no change; record corrected"
+    },
+    {
+      "id": "bakery-afternoon-b その後 (adjudicated, no change)",
+      "source": "independent learner reviewer, recheck 002",
+      "summary": "その後 [105,108) «после этого» supplies timing, not causation or deliberate agency; it does not choose among bakery-afternoon-a's distinctions.",
+      "author": "Accepted; unchanged; temporal carryover stays a recorded limit.",
+      "status": "no change"
+    },
+    {
+      "id": "weekend-survey-b/c 一方 (adjudicated, no change)",
+      "source": "independent learner reviewer, recheck 002",
+      "summary": "一方 [93,95)/[89,91) «с другой стороны; в то же время» marks contrast or coexistence, not the partner key また's addition relation; no blanket waiver for contrast words is intended.",
+      "author": "Accepted; unchanged; framing carryover stays a recorded limit.",
+      "status": "no change"
+    }
+  ],
+  "changes": {
+    "path": "grammar/connected-text-grammar-intermediate.json",
+    "baseline": "0708da227bf6b90a7e1390e9c0baf723591e9726",
+    "spanRemovals": [
+      {
+        "exercise": "trip-email-a",
+        "start": 120,
+        "end": 121,
+        "text": "話",
+        "russianGlossRemoved": "разговор; тема",
+        "finding": "F4"
+      },
+      {
+        "exercise": "trip-email-a",
+        "start": 122,
+        "end": 127,
+        "text": "変わります",
+        "russianGlossRemoved": "меняться",
+        "finding": "F4"
+      },
+      {
+        "exercise": "kitten-garden-b",
+        "start": 41,
+        "end": 44,
+        "text": "見ると",
+        "russianGlossRemoved": "смотреть; здесь — 見ると: посмотрев",
+        "finding": "F5"
+      },
+      {
+        "exercise": "street-lights-b",
+        "start": 63,
+        "end": 67,
+        "text": "おかげで",
+        "russianGlossRemoved": "благодаря этому",
+        "finding": "F5"
+      }
+    ],
+    "explanationChanges": [
+      {
+        "exercise": "kitten-garden-b",
+        "field": "explanation",
+        "before": "Перевод: «В воскресенье утром со стороны сада послышался тихий писк. Подумав, что бы это могло быть, я открыл окно и выглянул. Я посмотрел: под деревом, промокший под дождём, дрожал котёнок. Матери-кошки поблизости, похоже, не было. Если так оставить, он мог заболеть. Поэтому я завернул котёнка в старое полотенце и внёс в дом. С того дня котёнок стал членом нашей семьи». そこで вводит сознательный ответ рассказчика на опасность, описанную непосредственно перед этим.",
+        "after": "Перевод: «В воскресенье утром со стороны сада послышался тихий писк. Подумав, что бы это могло быть, я открыл окно. […] под деревом, промокший под дождём, дрожал котёнок. Матери-кошки поблизости, похоже, не было. Если так оставить, он мог заболеть. Поэтому я завернул котёнка в старое полотенце и внёс в дом. С того дня котёнок стал членом нашей семьи». そこで вводит сознательный ответ рассказчика на опасность, описанную непосредственно перед этим.",
+        "finding": "F5"
+      },
+      {
+        "exercise": "street-lights-b",
+        "field": "explanation",
+        "before": "Перевод: «Дорога до станции раньше по ночам была очень тёмной, и многие боялись ходить по ней в одиночку. Прошлой весной вдоль неё поставили десять новых фонарей. Благодаря этому за этот год людей, которые ходят ночью до станции пешком, стало больше, а магазины поблизости стали работать допоздна. Однажды вечером на прошлой неделе я тоже впервые за долгое время прошёл по этой дороге. И тут оказалось, что дорога была гораздо светлее, чем я думал, и по ней шли даже семьи с детьми». すると сообщает, что рассказчик обнаружил сразу после действия: пройдя по дороге, он видит, что она светлая и людная.",
+        "after": "Перевод: «Дорога до станции раньше по ночам была очень тёмной, и многие боялись ходить по ней в одиночку. Прошлой весной вдоль неё поставили десять новых фонарей. […] за этот год людей, которые ходят ночью до станции пешком, стало больше, а магазины поблизости стали работать допоздна. Однажды вечером на прошлой неделе я тоже впервые за долгое время прошёл по этой дороге. И тут оказалось, что дорога была гораздо светлее, чем я думал, и по ней шли даже семьи с детьми». すると сообщает, что рассказчик обнаружил сразу после действия: пройдя по дороге, он видит, что она светлая и людная.",
+        "finding": "F5"
+      }
+    ],
+    "glossCorrections": [],
+    "spanChangesFile": {
+      "path": "docs/translation-batches/w33-span-changes.json",
+      "rawBytes": 8288,
+      "rawSha256": "1cb76748fcc953b1ceb494f12fc6347ac85fd2f71749c66752a292b43e764f71",
+      "entries": 8,
+      "note": "Entries 1-4 are byte-identical to adjudication 001's registry; entries 5-8 are appended (5-6 F4, 7-8 F5). Each holds the exerciseId, op remove, the complete fixed-source span object (English gloss), the reason and the finding; w33-closure-check.py applies all eight to the source projection."
+    },
+    "unchanged": "Every Japanese prompt, promptSha256, id, jlpt, key, option and additionalCorrectOptions id/label/membership (including street-lights-a's すると), acceptedAnswers, every other span (offsets, text, reading, headword, gloss), every other learner string, the five article restorations and the next entries are identical to the adjudication 001 successor (generator-asserted)."
+  },
+  "counts": {
+    "vocabularySpans": {
+      "original": 1613,
+      "adjudication001": 1609,
+      "now": 1605
+    },
+    "translatedStrings": {
+      "original": 1933,
+      "adjudication001": 1929,
+      "now": 1925
+    },
+    "spanChanges": {
+      "original": 0,
+      "adjudication001": 4,
+      "now": 8
+    },
+    "changedLearnerStrings": {
+      "glosses": 0,
+      "explanations": 2
+    }
+  },
+  "supersededFields": {
+    "set.vocabularySpans": 1605,
+    "set.translatedStrings.spans.gloss": 1605,
+    "set.translatedStrings.total": 1925,
+    "learnerFields.cyrillic": "All 1925 translated strings contain Cyrillic; none contains a Latin word (generator scan of this successor).",
+    "spanChanges": {
+      "count": 8,
+      "file": "docs/translation-batches/w33-span-changes.json",
+      "note": "Eight whole spans are removed under the W27 later-unit mechanism: 言いかえれば ×4 (F1), trip-email-a 話 and 変わります (F4), kitten-garden-b 見ると and street-lights-b おかげで (F5). No span is added. Every other span keeps start, end, text, reading and headword."
+    },
+    "adjudication001.changes.spanChangesFile": "Superseded by changes.spanChangesFile in this record (eight entries).",
+    "immutablePromptLimitations[0]": "Printed Japanese at a partner slot stays in the immutable prompts. Its Russian glosses are removed where they render the partner's tested relation: 言いかえれば ×4 (F1), 話 + 変わります in trip-email-a (F4), 見ると in kitten-garden-b and おかげで in street-lights-b (F5). Retained, as adjudicated by the reviewer: 結局 «в конце концов; в итоге» in sweater-wash-a (general conclusion; does not choose やはり over かえって), その後 «после этого» in bakery-afternoon-b (timing only), 一方 «с другой стороны; в то же время» in weekend-survey-b/c (contrast or coexistence, not addition). These keep some general carryover. The W27 ruling allows later-unit removal of answer-bearing spans; it is not limited to an item's own spans (withdrawn in adjudication 001).",
+    "immutablePromptLimitations[1]": "Out of order: a later member's «Перевод» renders its own printed word at the earlier slot (for example «Но» for でも in cooking-class-b and trip-email-b, «Поэтому» for だから in bike-station-b, «но» for が in old-cinema-b, «а» for が in sisters-study-b, «После этого» for その後 in bakery-afternoon-b, «К тому же» for それに in library-rules-b/c). These follow the printed Japanese and relate to the earlier key to varying degrees; they are not claimed to be equivalent to it. kitten-garden-b and street-lights-b now use «[…]» there (F5). Exposure depends on reverse-before-answer traversal, which was not observed on a device.",
+    "glossaryNotes[1]": "Connective renderings in «Перевод»: その結果 «В результате»; すると «И тут оказалось, что…»; printed その後 «После этого»; そこで «Поэтому»; ところが «Однако»; ところで «Кстати»; また «Кроме того»; それに «К тому же»; つまり «То есть»; 言いかえれば «Иначе говоря»; なお «Обратите внимание:»; かえって «наоборот»; やはり «как и следовало ожидать» / «всё-таки»; 一方で «тогда как»; 代わりに «вместо того чтобы»; なぜなら «Дело в том, что»; そのため «По этой причине»; printed だから «Поэтому». だから and そこで share «Поэтому»; where a printed partner word would read like the partner key, the earlier member's «Перевод» uses «[…]» instead; kitten-garden-b and street-lights-b, the later members, also use «[…]» for their printed 見ると and そのおかげで at the earlier slot (F5).",
+    "plannedAdaptations[2]": "Shared passages: an earlier member's «Перевод» replaces a printed partner word that could read like a candidate with «[…]»: bakery-a だから, kitten-a だから, trip-a 話は変わりますが, cooking-a そういえば, library-a 言いかえれば and か, library-b か, weekend-a and weekend-b 言いかえれば, sweater-a 結局, old-cinema-a and sisters-a のではなく, empty-houses-a そこで. street-lights-a's 驚いたことに is translated (stance adverbial). 結局 is a general conclusion marker, not an equivalent of やはり; its «[…]» is a conservative choice.",
+    "adjudication001.residualLimits[0]": "Resolved: trip-email-a's 話 and 変わります spans are removed (F4); the printed Japanese 話は変わりますが remains.",
+    "adjudication001.residualLimits[1]": "Corrected: 結局 is a general conclusion marker; a final outcome can confirm or contradict an expectation, so its gloss does not encode やはり's confirmation of an expectation against かえって's contrary outcome. Not F1-class; retained as a general-conclusion carryover limit.",
+    "adjudication001.residualLimits[2]": "Printed Japanese at partner slots (言いかえれば, だから, でも, それに, か, その後, 見ると, そのおかげで, 結局, 一方, 話は変わりますが) remains in the immutable prompts; these words relate to the partner's relation to varying degrees and are not all equivalents of the partner key. Shared passages keep their fixed order; the 17 pairs are not independent transfer contexts.",
+    "adjudication001.supersededFields.disclosureAudit.classes": "Class 1: none. Class 2: none found for any item's own key. Class 3: cross-item Russian glosses that rendered a partner's tested relation are removed (F1, F4, F5); conditional reverse, printed-Japanese, fixed-order and ordinary-learning carryover remain (residualLimits).",
+    "adjudication001.supersededFields.disclosureAudit.distinctionsChecked.connectives": "No gloss renders a blank. 言いかえれば, 話 + 変わります (trip-email-a), 見ると (kitten-garden-b) and おかげで (street-lights-b) are no longer glossed at a partner slot. Retained partner-slot glosses (結局, その後, 一方) are listed in immutablePromptLimitations[0] (superseded text).",
+    "disclosureAudit.pairs": [
+      {
+        "pairIndex": 12,
+        "first": "trip-email-a",
+        "second": "trip-email-b",
+        "supersedes": "adjudication 001's correction for this pair",
+        "correction": "forward: a's glosses on 話 and 変わります at b's slot are removed (F4); a's «Перевод» keeps «[…]» there; the printed Japanese 話は変わりますが remains. Reverse: b's «Перевод» renders its printed でも «Но» at a's slot (limit)."
+      },
+      {
+        "pairIndex": 14,
+        "first": "kitten-garden-a",
+        "second": "kitten-garden-b",
+        "supersedes": "reverse",
+        "correction": "reverse: b's 見ると gloss at a's slot is removed and b's «Перевод» now reads «я открыл окно. […] под деревом…» (F5; «и выглянул» and «Я посмотрел:» removed); the printed Japanese 見ると and b's own rationale explaining すると as discovery remain conditional reverse carryover."
+      },
+      {
+        "pairIndex": 13,
+        "first": "street-lights-a",
+        "second": "street-lights-b",
+        "supersedes": "reverse and finding ('no disclosure found')",
+        "correction": "reverse: b's おかげで gloss at a's slot is removed and b's «Перевод» renders that slot «[…]» (F5); the printed Japanese そのおかげで and b's own rationale explaining その結果 as a result remain conditional reverse carryover. a's accepted すると and its feedback are unchanged. Finding: adapted.",
+        "finding": "adapted"
+      },
+      {
+        "pairIndex": 1,
+        "first": "sweater-wash-a",
+        "second": "sweater-wash-b",
+        "supersedes": "adjudication 001's correction for this pair",
+        "correction": "forward: a's 結局 gloss at b's slot is retained; it marks a general conclusion and does not encode やはり against かえって (reviewer, recheck 002)."
+      }
+    ],
+    "disclosureAudit.exercises": [
+      {
+        "index": 6,
+        "id": "connected-text-grammar-intermediate-trip-email-a",
+        "glossSpans": {
+          "original": 37,
+          "now": 35
+        },
+        "contextualGlossNotes": {
+          "original": 7,
+          "now": 7
+        },
+        "glossSpansNote": "37 → 35: 話 [120,121) and 変わります [122,127) are removed (registry entries 5-6).",
+        "hintsInspected": "言っていました «говорить; здесь — прошедшее время: в прогнозе говорили» (adjudication 001, F2), 着いてみる, 晴れて, 見えました as before. 話は変わりますが, printed where trip-email-b has its blank, is no longer glossed; the neighbouring 来月, クラス会, 来られ, 会いたがっています glosses are lexical and do not render a topic shift.",
+        "combinedHints": "No Russian hint now renders the topic shift at trip-email-b's slot.",
+        "verdict": "superseded: adjudication 001 kept the 話／変わります glosses as a residual cross-item limit; they are removed (F4); printed-Japanese carryover and fixed order remain limits"
+      },
+      {
+        "index": 3,
+        "id": "connected-text-grammar-intermediate-kitten-garden-b",
+        "glossSpans": {
+          "original": 36,
+          "now": 35
+        },
+        "contextualGlossNotes": {
+          "original": 10,
+          "now": 9
+        },
+        "glossSpansNote": "36 → 35: 見ると [41,44) is removed (registry entry 7).",
+        "hintsInspected": "病気, なって «здесь — て-форма», 包んで, 入れた as before; 開けてみた «попробовать открыть (прошедшее время)» does not encode perception; 見ると, printed at kitten-garden-a's slot, is no longer glossed.",
+        "adaptations": [
+          "«Перевод»: the earlier slot (printed 見ると) is «[…]», and «я открыл окно и выглянул» is now «я открыл окно» so that no added Russian perception wording precedes the masked slot (F5). kitten-garden-a's own «Перевод» is unchanged."
+        ],
+        "verdict": "superseded: the original treated the 見ると gloss as an immutable-prompt limit only; it is removed and the translation masked (F5); b's own rationales still explain すると (conditional reverse carryover)"
+      },
+      {
+        "index": 5,
+        "id": "connected-text-grammar-intermediate-street-lights-b",
+        "glossSpans": {
+          "original": 45,
+          "now": 44
+        },
+        "contextualGlossNotes": {
+          "original": 8,
+          "now": 8
+        },
+        "glossSpansNote": "45 → 44: おかげで [63,67) is removed (registry entry 8).",
+        "hintsInspected": "歩いてみた, 思っていた, ずっと, 明るく as before; おかげで, printed in そのおかげで at street-lights-a's slot, is no longer glossed (その was never glossed).",
+        "adaptations": [
+          "«Перевод»: the earlier slot (printed そのおかげで) is «[…]» instead of «Благодаря этому»; no other causal wording is added in the paragraph (F5)."
+        ],
+        "verdict": "superseded: the original's 'no disclosure found' for the pair missed the reverse おかげで gloss; removed and masked (F5); b's own rationales still explain その結果 (conditional reverse carryover)"
+      },
+      {
+        "index": 2,
+        "id": "connected-text-grammar-intermediate-kitten-garden-a",
+        "note": "Own hints and feedback unchanged. Reverse carryover from kitten-garden-b is reduced (F5) but not removed: printed 見ると and b's rationale explaining すると remain."
+      },
+      {
+        "index": 4,
+        "id": "connected-text-grammar-intermediate-street-lights-a",
+        "note": "Own hints, key その結果, accepted すると and both feedback branches unchanged. Reverse carryover from street-lights-b is reduced (F5) but not removed: printed そのおかげで and b's rationale explaining その結果 remain."
+      }
+    ],
+    "plannedAdaptations (addition)": [
+      "Span removals: trip-email-a 話 and 変わります (F4); kitten-garden-b 見ると and street-lights-b おかげで (F5).",
+      "Later-member «Перевод» masking: kitten-garden-b and street-lights-b render the earlier slot «[…]»; kitten-garden-b drops the added «и выглянул» (F5)."
+    ],
+    "authorChecks": "Superseded for the successor; the check outputs for the commit containing this record are reported to the controller, not embedded here."
+  },
+  "residualLimits": [
+    "Conditional reverse carryover (depends on reverse-before-answer traversal, not observed on a device): later members' printed Japanese at the earlier slot, their «Перевод» renderings listed in immutablePromptLimitations[1], and their own option rationales, which explain the earlier key's relation as part of their own teaching (for example kitten-garden-b and street-lights-b explaining すると and その結果). No attempt isolation is claimed.",
+    "Retained partner-slot glosses with general carryover, as adjudicated by the reviewer: 結局 (sweater-wash-a; general conclusion), その後 (bakery-afternoon-b; timing), 一方 (weekend-survey-b/c; contrast or coexistence).",
+    "Source Japanese and fixed order: printed partner-slot words remain in the immutable prompts; shared passages keep their authored order; the 17 pairs are not independent transfer contexts.",
+    "Ordinary learning carryover: feedback that explains a distinction in one item can help with its partner, by design of the taught contrasts.",
+    "kitten-garden-a and kitten-garden-b now translate 窓を開けてみた differently in their post-answer «Перевод» («я открыл окно и выглянул» in a, «я открыл окно» in b); both are within the Japanese, and only b's precedes a masked slot."
+  ],
+  "limits": [
+    "This is the author's correction record, not a review sign-off; the same learner reviewer's recheck of the final delta is pending.",
+    "Vocabulary coverage records, tracking, progress and publication remain controller gates.",
+    "No device, navigation or facet-rendering test was run."
+  ]
+}
