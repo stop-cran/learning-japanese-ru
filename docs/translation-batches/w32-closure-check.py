@@ -16,6 +16,7 @@ INTAKE_REVISION = "e00472ba398fa706b691e358640a073ce8e2b77e"
 INTAKE = "docs/translation-batches/w32-intake.json"
 DECISIONS = "docs/translation-batches/w32-existing-edits.json"
 GUARD_AMENDMENT = "docs/translation-batches/w32-guard-amendment-002.json"
+GUARD_FOLLOWUP = "docs/translation-batches/w32-guard-amendment-003.json"
 EVIDENCE = "docs/translation-batches/w32-reviewed-source.json"
 TRACKING = "docs/translation-tracking.json"
 PROSE = {f"kanji/{k}.md": set(lines) for k, lines in {
@@ -199,21 +200,32 @@ def amend_guards(decisions, amendment):
     return dict(decisions, guards=guards)
 
 
-def bound_decisions(revision, decisions_revision):
-    git = W10["git"]
-    original = git("cat-file", "blob", decisions_revision + ":" + DECISIONS)
-    if original != git("cat-file", "blob", revision + ":" + DECISIONS):
-        raise ValueError("candidate differs from recorded edit decisions")
+def reviewed_decisions(original, first, followup):
     decisions = json.loads(original)
-    entry = git("ls-tree", decisions_revision, "--", GUARD_AMENDMENT)
-    if git("ls-tree", revision, "--", GUARD_AMENDMENT) != entry:
-        raise ValueError("candidate differs from recorded guard amendment")
-    if entry:
-        amendment = json.loads(git("cat-file", "blob", decisions_revision + ":" + GUARD_AMENDMENT))
+    if first is not None:
+        amendment = json.loads(first)
         if W10["digest"](original) != amendment["originalDecisionsSha256"]:
             raise ValueError("guard amendment refers to a different edit register")
         decisions = amend_guards(decisions, amendment)
+    if followup is not None:
+        amendment = json.loads(followup)
+        if first is None or W10["digest"](first) != amendment["previousAmendmentSha256"]:
+            raise ValueError("follow-up guards require the exact previous amendment")
+        decisions = amend_guards(decisions, amendment)
     return decisions
+
+
+def bound_decisions(revision, decisions_revision):
+    git = W10["git"]
+    def bound(path):
+        entry = git("ls-tree", decisions_revision, "--", path)
+        if git("ls-tree", revision, "--", path) != entry:
+            raise ValueError(f"{path}: candidate differs from the recorded decision revision")
+        return git("cat-file", "blob", decisions_revision + ":" + path) if entry else None
+    original = bound(DECISIONS)
+    if original is None:
+        raise ValueError("missing W32 edit register")
+    return reviewed_decisions(original, bound(GUARD_AMENDMENT), bound(GUARD_FOLLOWUP))
 
 
 def audit(revision, decisions_revision, ledger):

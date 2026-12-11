@@ -1,5 +1,7 @@
 """Mutation controls for the W32 closure and its deliberately deferred sources."""
 
+from hashlib import sha256
+import json
 import runpy
 import unittest
 from pathlib import Path
@@ -114,6 +116,19 @@ class W32Closure(unittest.TestCase):
         self.assertEqual(controls["guards"], {"words/贈呈.md": ["賞"]})
         with self.assertRaisesRegex(ValueError, "predecessor"):
             self.proof["amend_guards"](amended, amendment)
+
+    def test_followup_guards_cannot_skip_or_substitute_the_first_review(self):
+        original = b'{"guards":{}}'
+        first = json.dumps({"originalDecisionsSha256": sha256(original).hexdigest(),
+                            "changes": {P: {"before": [], "after": ["冶"]}}}).encode()
+        second = json.dumps({"previousAmendmentSha256": sha256(first).hexdigest(),
+                             "changes": {P: {"before": ["冶"], "after": ["冶", "冴"]}}}).encode()
+        apply = self.proof["reviewed_decisions"]
+        self.assertEqual(apply(original, first, second)["guards"][P], ["冶", "冴"])
+        self.assertEqual(apply(original, first, None)["guards"][P], ["冶"])
+        for earlier in (None, first + b"\n"):
+            with self.subTest(earlier=earlier), self.assertRaises(ValueError):
+                apply(original, earlier, second)
 
     def test_ledger_keeps_deferred_bytes_and_only_closes_cohort_omissions(self):
         self.assertIn("check_ledger", self.proof, "ledger closure is not implemented")
