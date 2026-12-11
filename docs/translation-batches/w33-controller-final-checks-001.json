@@ -1,0 +1,170 @@
+{
+ "kind": "W33 controller final-candidate checks; not an independent review or release approval",
+ "measuredRevision": "3e2eee42e79f6af341f9bb9401e78e4b902f971b",
+ "results": {
+  "manifest-first": {
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "tools\\build_manifest.py"
+   ],
+   "exit": 0,
+   "seconds": 3.858,
+   "output": "manifest.json: 7348 files incl. 3 images, 2 scene catalogs, 0 listening passages, 0 curriculum catalogs, 0 listening tasks, version 616d3b9361dcac41",
+   "rawOutputSha256": "8b175c2538749f5d8ac68abc32162660bf86828c7f0b94abaddf6958b90188ec"
+  },
+  "manifest-second": {
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "tools\\build_manifest.py"
+   ],
+   "exit": 0,
+   "seconds": 3.113,
+   "output": "manifest.json: 7348 files incl. 3 images, 2 scene catalogs, 0 listening passages, 0 curriculum catalogs, 0 listening tasks, version 616d3b9361dcac41",
+   "rawOutputSha256": "8b175c2538749f5d8ac68abc32162660bf86828c7f0b94abaddf6958b90188ec"
+  },
+  "validator": {
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "tools\\validate.py"
+   ],
+   "exit": 0,
+   "seconds": 47.995,
+   "output": "0 error(s)",
+   "rawOutputSha256": "c87d0897e6616b01474906213df2ff35e9e0eeb5e6e86eaa0367145b271abcc5"
+  },
+  "vocabulary": {
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "tools\\grammar_vocabulary.py",
+    "check",
+    "--require-complete"
+   ],
+   "exit": 0,
+   "seconds": 0.419,
+   "output": "Vocabulary coverage: 449/449 reviewed prompts; stage=pilot",
+   "rawOutputSha256": "8867d29b2d9c37ec9eca753ff356ea70f333f490e6e57c1dc61d848b0c9cca4d"
+  },
+  "tests": {
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tools",
+    "-p",
+    "test_*.py"
+   ],
+   "exit": 0,
+   "seconds": 139.632,
+   "output": "..........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................\r\n----------------------------------------------------------------------\r\nRan 554 tests in 137.660s\r\n\r\nOK",
+   "rawOutputSha256": "d213e772d10a6f6368b13cf24540276744ad8732aca53912390db8f3bb8419b9",
+   "tests": 554
+  },
+  "closure": {
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "docs\\translation-batches\\w33-closure-check.py",
+    "--revision",
+    "3e2eee42e79f6af341f9bb9401e78e4b902f971b",
+    "--ledger",
+    "--output",
+    "<private output directory>\\closure.json"
+   ],
+   "exit": 0,
+   "seconds": 3.474,
+   "output": "{\"revision\": \"3e2eee42e79f6af341f9bb9401e78e4b902f971b\", \"errors\": []}",
+   "rawOutputSha256": "6b3ba704b3f88acfd33f22f470ca45c848e6b393b2599e628d0097732fe5e361"
+  },
+  "progress": {
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "tools\\translation_progress.py",
+    "report",
+    "--before",
+    "docs\\translation-batches\\w1-en-6af98cb-inventory.json",
+    "--after",
+    "docs\\translation-batches\\w1-en-d63eadf-inventory.json",
+    "--ledger",
+    "docs\\translation-tracking.json",
+    "--russian-root",
+    ".",
+    "--output",
+    "<private output directory>\\progress.json"
+   ],
+   "exit": 0,
+   "seconds": 13.85,
+   "output": "report: <private output directory>\\progress.json",
+   "rawOutputSha256": "856a9d56201c9d7088dbaad71c62088198dac80ba7ed905f1d4d9d16df03b9c6",
+   "byteIdenticalToCommittedReport": true
+  },
+  "budget": {
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "tools\\check_content_budget.py"
+   ],
+   "exit": 0,
+   "seconds": 8.426,
+   "output": "{'files': 7357, 'entries': 7366, 'retainedBytes': 24317533, 'inflatedBytes': 24335697, 'localZipBytes': 11176338, 'listeningTaskMediaBytes': 0}",
+   "rawOutputSha256": "ae9bddad59137b1c7bbb73dc8debcc814869ccad59df2707dfcfbaccebfea223",
+   "metrics": {
+    "files": 7357,
+    "entries": 7366,
+    "retainedBytes": 24317533,
+    "inflatedBytes": 24335697,
+    "localZipBytes": 11176338,
+    "listeningTaskMediaBytes": 0
+   }
+  },
+  "diff-check": {
+   "command": [
+    "git",
+    "diff",
+    "--check"
+   ],
+   "exit": 0,
+   "seconds": 0.076,
+   "output": "",
+   "rawOutputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+ },
+ "bindings": {
+  "manifest.json": "35c4c1726bc57f00b6e92135b5514dd4ab8e8d01a941ecaeeabe9e575ee6e8a0",
+  "docs/translation-tracking.json": "2d0739906fa9198f54923550fb1ca7b5d89045c85894223a3bb9af816abc8d70",
+  "docs/translation-progress.json": "15a1d868d4480a3a86f70b7725a4f9b5b094d19dfc254cefe444484234f889a9",
+  "docs/grammar-vocabulary-review.json": "022960d7284dfc7a4710e40c11ec95de9732d47828a16f2e31f654d6e2b25b8d",
+  "grammar/connected-text-grammar-intermediate.json": "b55f16f91bc59dffaf47783f8a8ea5ca4e9e92e0df87daad09324f10fc71a763",
+  "articles/sentence-composition-and-text-grammar.md": "343e506ee41fd092b1edaf7bb05131882ae0db6bd678f4a90194d40c40c4f325"
+ },
+ "contentVersion": "616d3b9361dcac41",
+ "manifestCounts": {
+  "files": 7343,
+  "images": 3,
+  "scenes": 2
+ },
+ "cleanAfter": true
+}
