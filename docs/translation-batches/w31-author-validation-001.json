@@ -1,0 +1,68 @@
+{
+ "date": "2026-12-11",
+ "kind": "Author-side validation of the corrected learner candidate; not source acceptance, vocabulary sign-off, hosted CI or device evidence.",
+ "base": "beb3fceb5506cfcd2844ef089147e96b38657282",
+ "source": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "initialLearnerReviewRevision": "36a5e22e74a60dde8ef60d9529609ce20f3d4f82",
+ "measuredRevision": "82715c08726547a36785b4cca782b29d762b215a",
+ "environment": "Windows, Python 3.13.14; clean signed integration of author delta e9ae9a0b75352538883d133d6a5276b0cd292b7d.",
+ "runtimeDelta": {
+  "added": [
+   "articles/sentence-composition-and-text-grammar.md",
+   "grammar/connected-text-grammar.json",
+   "grammar/sentence-composition-intermediate.json",
+   "grammar/sentence-composition.json"
+  ],
+  "existingLearnerFilesModified": [],
+  "deleted": [],
+  "manifestFilesMap": [7232, 7236],
+  "contentVersion": ["7bc446be3de6d6b3", "7b8bf5c3a13eef83"],
+  "manifestIncludesSeparately": {"images": 3, "sceneCatalogs": 2},
+  "stage": "Vocabulary inventory still at its W30 baseline. No checkpoint, ordinary entry, release or media authority."
+ },
+ "checks": {
+  "python -X utf8 -B tools/build_manifest.py": {
+   "runs": 2,
+   "exitEach": 0,
+   "eachByteIdenticalToCommittedManifest": true,
+   "sha256": "4951cbeca678d286364298a4cd345eccf4424207951bf48ef0dee0eec62786cd",
+   "output": "manifest.json: 7241 files incl. 3 images, 2 scene catalogs, 0 listening passages, 0 curriculum catalogs, 0 listening tasks, version 7b8bf5c3a13eef83"
+  },
+  "python -X utf8 -B tools/validate.py": {"exit": 0, "output": "0 error(s)"},
+  "python -X utf8 -B tools/validate_grammar.py": {"exit": 0, "output": "", "scope": "Module load only; no CLI entry point."},
+  "python -X utf8 -B tools/validate_grammar_vocabulary.py": {"exit": 0, "output": "", "scope": "Module load only; no CLI entry point."},
+  "explicitGrammarCorpus": {
+   "script": "import sys;from pathlib import Path;sys.path.insert(0,'tools');from validate_grammar import check_grammar;problems=[];result=check_grammar(lambda p,m:problems.append((p.name,m)),Path.cwd());print('check_grammar returned:',result,'diagnostics:',len(problems));print(*problems,sep='\\n');raise SystemExit(bool(problems))",
+   "invocation": "python -X utf8 -B -c <script>",
+   "exit": 0,
+   "output": "check_grammar returned: 12 diagnostics: 0",
+   "scope": "The grammar validator walked the actual twelve sets, including per-exercise vocabulary structure. This is not review of the Russian hints or coverage-inventory acceptance."
+  },
+  "python -X utf8 -B -m unittest discover -s tools -p test_*.py": {"exit": 0, "tests": 527, "suiteSeconds": 78.695, "result": "OK"},
+  "python -X utf8 -B -m unittest discover -s tools -p test_w*_closure.py": {"exit": 0, "tests": 400, "suiteSeconds": 84.82, "result": "OK", "scope": "Overlapping selection of historical and W31 fixtures, not an additional 400 distinct tests."},
+  "python -X utf8 -B docs/translation-batches/w31-closure-check.py --revision 82715c08726547a36785b4cca782b29d762b215a --output <file>": {
+   "exit": 0,
+   "errors": [],
+   "receipt": "docs/translation-batches/w31-closure-candidate-001.json",
+   "receiptSha256RepeatedRuns": "89b8deb1d48df20f596e00d12581104ca97e240f3019215cf131a4807969409c",
+   "verifiedLedger": false
+  },
+  "python -X utf8 -B tools/grammar_vocabulary.py check --require-complete": {
+   "exit": 1,
+   "distinctMissingW31Ids": 64,
+   "otherDiagnostics": 0,
+   "summary": "Vocabulary coverage: 339/339 reviewed prompts; stage=pilot",
+   "scope": "The inventory does not include W31 yet. Checked the exact 64 missing keys, not just how many diagnostic lines were emitted."
+  }
+ },
+ "archive": {
+  "command": "python -X utf8 -B tools/check_content_budget.py",
+  "exit": 0,
+  "afterManifest": true,
+  "baselineMeasurement": "eb260245a21835003c5101f9fec213985c45c3ab has the W30 base manifest and identical export files. The check reproduced the W30 final (002) figures. Metrics are local ZIP estimates, not downloaded public or client bytes.",
+  "baseline": {"files": 7246, "entries": 7255, "retainedBytes": 22829976, "inflatedBytes": 22848140, "localZipBytes": 10854977, "listeningTaskMediaBytes": 0},
+  "measured": {"files": 7250, "entries": 7259, "retainedBytes": 23320016, "inflatedBytes": 23338180, "localZipBytes": 10916132, "listeningTaskMediaBytes": 0},
+  "delta": {"files": 4, "entries": 4, "retainedBytes": 490040, "inflatedBytes": 490040, "localZipBytes": 61155, "listeningTaskMediaBytes": 0}
+ },
+ "targetedCorrection": "At 36a5e22e each of the 34 reported original whole hints remained in its exercise. On the measured integration none remain. Comparing the complete three serialized sets against proposal 001's projected hints gives zero other differences, including Japanese prompts, answer keys, remaining glosses and feedback. The article is byte-identical to the initial reviewed article. This mechanical comparison is not the independent corrected-byte recheck."
+}
