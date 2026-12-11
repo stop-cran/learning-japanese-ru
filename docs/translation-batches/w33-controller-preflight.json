@@ -1,0 +1,92 @@
+{
+ "phase": "Controller preflight before any W33 learner content is integrated; not learner/source acceptance, final validation or permission to merge.",
+ "date": "2026-12-11",
+ "ticket": "https://github.com/stop-cran/learning-japanese-ru/issues/209",
+ "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "russianBaseline": "a731f245dafc04a9df53a421a800fb76c7a71211",
+ "measuredRevision": "40becb7395f878423bd832492fbed8d83c3f22e4",
+ "workingTreeAtMeasurement": "clean; only the five committed W33 intake/scope/checker/test files differ from the Russian baseline",
+ "intakeReproduction": {
+  "command": "python -X utf8 -B docs/translation-batches/w33-intake.py --output <fresh file>",
+  "exit": 0,
+  "jsonEqualsCommittedIntake": true,
+  "exercises": 46,
+  "jlpt": {"3": 32, "4": 14},
+  "sourceSpans": 1613,
+  "distinctHeadwordGlossPairs": 624
+ },
+ "checks": {
+  "focusedTests": {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p test_w33_closure.py",
+   "tests": 11,
+   "exit": 0
+  },
+  "fullTests": {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p test_*.py",
+   "tests": 554,
+   "exit": 0,
+   "suiteSeconds": 88.018,
+   "note": "Includes the eleven new W33 tests; not a test of the as-yet-unintegrated learner candidate."
+  },
+  "validator": {
+   "command": "python -X utf8 -B tools/validate.py",
+   "exit": 0,
+   "output": "0 error(s)"
+  },
+  "vocabulary": {
+   "command": "python -X utf8 -B tools/grammar_vocabulary.py check --require-complete",
+   "exit": 0,
+   "output": "Vocabulary coverage: 403/403 reviewed prompts; stage=pilot"
+  },
+  "progressReproduction": {
+   "command": "python -X utf8 -B tools/translation_progress.py report --before docs/translation-batches/w1-en-6af98cb-inventory.json --after docs/translation-batches/w1-en-d63eadf-inventory.json --ledger docs/translation-tracking.json --russian-root . --output <fresh file>",
+   "exit": 0,
+   "byteIdenticalToCommittedReport": true
+  },
+  "budget": {
+   "command": "python -X utf8 -B tools/check_content_budget.py",
+   "exit": 0,
+   "files": 7356,
+   "entries": 7365,
+   "retainedBytes": 23755683,
+   "inflatedBytes": 23773847,
+   "localZipBytes": 11108824,
+   "listeningTaskMediaBytes": 0,
+   "note": "Measured with the unchanged accepted baseline manifest. The final candidate requires another measurement after manifest generation."
+  },
+  "realIncompleteSnapshotControl": {
+   "command": "python -X utf8 -B docs/translation-batches/w33-closure-check.py --revision 40becb7395f878423bd832492fbed8d83c3f22e4 --output <fresh file>",
+   "expectedExit": 1,
+   "actualExit": 1,
+   "errors": [
+    "articles/sentence-composition-and-text-grammar.md: restoration 1 was not applied",
+    "articles/sentence-composition-and-text-grammar.md: restoration 2 was not applied",
+    "articles/sentence-composition-and-text-grammar.md: restoration 3 was not applied",
+    "articles/sentence-composition-and-text-grammar.md: restoration 4-5 was not applied",
+    "grammar/connected-text-grammar-intermediate.json: missing learner file"
+   ],
+   "note": "Four bounded line ranges implement five restoration items. This expected failure proves the incomplete snapshot is not reported as W33 closure."
+  }
+ },
+ "historicalStructuralReplays": {
+  "W31": {
+   "command": "python -X utf8 -B docs/translation-batches/w31-closure-check.py --revision 2b1c973ba715a1fc4b6df9af439f99b32027d0d9 --ledger --output <fresh file>",
+   "exit": 0,
+   "errors": [],
+   "byteIdenticalTo": "docs/translation-batches/w31-closure-final-001.json"
+  },
+  "W32": {
+   "command": "python -X utf8 -B docs/translation-batches/w32-closure-check.py --revision 9ad39786cb4b5827913e8270b36c9e93fa07fd7c --decisions-revision 29da2d0719e07801f1d66d7d5fe4cc758fa1c22e --ledger --output <fresh file>",
+   "exit": 0,
+   "verifiedLedger": true,
+   "errors": [],
+   "decisions": {"author": 59, "defer": 7, "wrap": 66, "restore": 10, "copy-strokes": 47},
+   "note": "Uses the PR208-corrected console diagnostics. Does not redo W32 learner review or retrospectively satisfy its missed pre-merge gate."
+  }
+ },
+ "limits": [
+  "No W33 learner bytes, vocabulary proposal or applied W33 inventory existed in this measured controller revision.",
+  "The reviewer was only preparing against the source at this stage; no Russian acceptance is inferred.",
+  "No final-head CI, whole-PR review, device, media, ordinary Russian activation or release claim."
+ ]
+}
