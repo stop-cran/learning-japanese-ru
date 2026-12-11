@@ -291,7 +291,7 @@ def audit(revision, decisions_revision, ledger):
                 records=rows, verifiedLedger=ledger and not errors, errors=errors)
 
 
-if __name__ == "__main__":
+def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--revision", default="HEAD")
     parser.add_argument("--decisions-revision", required=True, help="exact commit holding the reviewed edit decisions")
@@ -303,5 +303,9 @@ if __name__ == "__main__":
         args.output.write_text(json.dumps(report, ensure_ascii=False, sort_keys=True, indent=1) + "\n",
                                encoding="utf-8", newline="\n")
     print(json.dumps({k:v for k,v in report.items() if k != "records"} | {
-        "decisions": Counter(r["decision"] for r in report["records"].values())}, ensure_ascii=False))
+        "decisions": Counter(r["decision"] for r in report["records"].values())}, ensure_ascii=True))
     raise SystemExit(int(bool(report["errors"])))
+
+
+if __name__ == "__main__":
+    main()

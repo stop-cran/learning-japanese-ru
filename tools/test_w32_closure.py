@@ -1,10 +1,14 @@
 """Mutation controls for the W32 closure and its deliberately deferred sources."""
 
 from hashlib import sha256
+from contextlib import redirect_stdout
+import io
 import json
 import runpy
+from tempfile import TemporaryDirectory
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 
 SCRIPT = Path(__file__).resolve().parents[1] / "docs/translation-batches/w32-closure-check.py"
@@ -29,6 +33,46 @@ class W32Closure(unittest.TestCase):
             "6": {"before": "Сравните со знаком 集.\r\n",
                   "after": "Сравните с [隼](隼.md).\r\nЗдесь важна правая часть.\r\n"},
         }
+
+    def test_cli_preserves_unicode_diagnostics_and_utf8_report_on_cp1252(self):
+        main = self.proof["main"]
+        for errors in ([], [f"{P}: ledger differs; проверка 乃"]):
+            for save in (False, True):
+                with self.subTest(errors=errors, save=save), TemporaryDirectory() as tmp:
+                    report = {
+                        "revision": "candidate", "base": "base", "source": "source",
+                        "decisionsRevision": "reviewed",
+                        "records": {P: {"decision": "author"}, "words/乃.md": {"decision": "author"},
+                                    "kanji/停.md": {"decision": "defer"}},
+                        "verifiedLedger": not errors, "errors": errors,
+                    }
+                    def audit(revision, decisions_revision, ledger):
+                        self.assertEqual((revision, decisions_revision, ledger),
+                                         ("candidate", "reviewed", True))
+                        return report
+                    saved = Path(tmp) / "report.json"
+                    argv = [str(SCRIPT), "--revision", "candidate",
+                            "--decisions-revision", "reviewed", "--ledger"]
+                    if save:
+                        argv += ["--output", str(saved)]
+                    with io.TextIOWrapper(io.BytesIO(), encoding="cp1252", errors="strict",
+                                          newline="\n", write_through=True) as output:
+                        with patch.dict(main.__globals__, audit=audit), patch("sys.argv", argv), \
+                                redirect_stdout(output), self.assertRaises(SystemExit) as raised:
+                            main()
+                        self.assertEqual(raised.exception.code, 1 if errors else 0)
+                        console = output.buffer.getvalue().decode("ascii")
+                    self.assertEqual(json.loads(console), {
+                        "revision": "candidate", "base": "base", "source": "source",
+                        "decisionsRevision": "reviewed", "verifiedLedger": not errors,
+                        "errors": errors, "decisions": {"author": 2, "defer": 1},
+                    })
+                    if save:
+                        self.assertEqual(saved.read_bytes(),
+                                         (json.dumps(report, ensure_ascii=False, sort_keys=True,
+                                                     indent=1) + "\n").encode("utf-8"))
+                    else:
+                        self.assertFalse(saved.exists())
 
     def errors(self, candidate=None, *, deferred=False):
         return self.check(P, self.old.encode(), self.en,
