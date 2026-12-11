@@ -319,3 +319,16 @@ These checks were run by the author:
 - Author scripts checked: link counts per target against the English source on the 59 cards and against the intake on the existing cards; the reverse projection; untouched deferred cards; exclusion and distractor integrity; absent link targets; and missing Japanese tokens.
 
 These checks are not CI and not independent review. No manifest, budget, archive, register, ledger, device or reader check was run. The Russian-only guards and their prose are new learner content and need the independent review. Their practical necessity is UNVERIFIED except where shown above.
+
+## Addendum 2026-12-11: example fragments and guard order
+
+This dated addendum corrects two integration findings. The record above is otherwise unchanged.
+
+**Example fragments.** The first word round rewrote the Japanese example fragments of 11 word cards: every word except 料亭. It replaced the source's ASCII parentheses and separator (one space, or a newline plus two spaces) with attached full-width parentheses. The Japanese sentences and readings were otherwise unchanged. All 22 example lines on those 11 cards now repeat the sentence, separator and parenthesized reading exactly as in the fixed English blob, followed by ` — ` and the unchanged Russian translation. The English blobs of 冴える and 冶金 use CRLF. Their separator is compared after normalizing that CRLF to LF, which is the line ending of the Russian files. 料亭's two examples already matched its source, which uses full-width parentheses. All 24 sentence–separator–reading triples on the 12 words occur exactly once in the Russian cards, in source order.
+
+**Guard order.** The Russian-only word guards are appended after the fixed, source-ordered lists, so each source list is an exact prefix of the Russian list:
+
+- 冴える: `[澄む, 透き通る, 明るい, 鋭い, 覚める, すっきり, 上手, 上手い, 器用, 優れる, 光る, 輝く, 冷える, 凍える, 寒い, はっきり]`
+- 贈呈: `[贈る, 贈り物, プレゼント, 差し上げる, あげる, 与える, 寄付, 渡す, くれる, 賞]`
+
+The other ten words' lists equal their source lists. The eight linked substitute comparisons on 崎, 懐, 拙, 昆 and 珠 are unchanged.
