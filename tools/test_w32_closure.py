@@ -88,6 +88,22 @@ class W32Closure(unittest.TestCase):
         for bad in (text.replace("氷, 准", "氷, 密"), text.replace("溶, 融", "溶, 勁"), text.replace("[ヤ]", "[]")):
             self.assertTrue(verify(bad))
 
+    def test_substitute_inherits_only_its_source_foil_link_occurrences(self):
+        source = "---\nkanji: 崎\ntitle: cape\ndistractors: [奇, 岩, 密]\n---\n[奇](奇.md) [岩](岩.md) 密\n"
+        card = source.replace("cape", "мыс").replace("[奇, 岩, 密]", "[峠, 岩, 理]").replace(
+            "[奇](奇.md)", "奇; [峠](峠.md)")
+        present = {f"kanji/{k}.md" for k in "崎峠岩理"}
+        def verify(text):
+            return self.proof["check_new"]("kanji/崎.md", source.encode(), text.encode(),
+                                           present, [], {"奇": "峠", "密": "理"})
+        errors, omissions = verify(card)
+        self.assertEqual(errors, [])
+        self.assertEqual(omissions, {"omittedOptionalLinks": ["奇.md"]})
+        for bad in (card.replace("[峠](峠.md)", "峠"), card + "[峠](峠.md)\n",
+                    card.replace("[峠](峠.md)", "[理](理.md)")):
+            with self.subTest(candidate=bad):
+                self.assertTrue(any("multiplicities" in e for e in verify(bad)[0]))
+
     def test_ledger_keeps_deferred_bytes_and_only_closes_cohort_omissions(self):
         self.assertIn("check_ledger", self.proof, "ledger closure is not implemented")
         r = {"path": P, "sourceCommit": "old", "sourceSha256": "en", "sourceRawSha256": "enraw",

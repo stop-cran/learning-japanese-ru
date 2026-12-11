@@ -118,7 +118,11 @@ def check_new(path, source, candidate, present, guards, subs):
         need(W13["fragments"](candidate) == W13["fragments"](source), "Japanese sentence/reading differs")
     need(ru == expected, "metadata differs from pinned readings or quiz decisions")
     outbound = W10["links"](path, source)
-    need(Counter(W10["links"](path, candidate)) == Counter(q for q in outbound if q in present),
+    expected_links = Counter(q for q in outbound if q in present)
+    if family == "kanji":
+        for absent, substitute in subs.items():
+            expected_links[f"kanji/{substitute}.md"] += outbound.count(f"kanji/{absent}.md")
+    need(Counter(W10["links"](path, candidate)) == expected_links,
          "outgoing target multiplicities differ")
     omitted = {}
     absent_links = W10["relative"](path, {q for q in outbound if q not in present})
