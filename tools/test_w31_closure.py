@@ -72,6 +72,15 @@ class Closure(unittest.TestCase):
         changed, _ = CHECK["check_set"](src, ru, [])
         self.assertNotEqual(changed["sourceProjectionSha256"], changed["russianProjectionSha256"])
 
+    def test_unknown_exercise_id_reports_projection_drift(self):
+        src, ru = pair()
+        ru["exercises"][1]["id"] = "mistyped-id"
+        try:
+            diagnostics = errors(src, ru)
+        except KeyError as exc:
+            self.fail(f"Unknown exercise ID aborted the report: {exc}")
+        self.assertIn("non-learner projection differs from the adjusted source", diagnostics)
+
     def test_requires_russian_on_all_learner_paths_including_evidence(self):
         src, ru = pair()
         for path, leaf in [(ru, "title"), (ru["exercises"][0], "evidence"),
@@ -265,3 +274,27 @@ class Closure(unittest.TestCase):
         self.assertIn(f"{path}: expected one new tracking record", result["errors"])
         self.assertIn(f"{path}: title: no Russian text in 'English only'", result["errors"])
         self.assertEqual(result["records"][path]["exercises"], 2)
+
+    def test_clean_snapshot_certifies_only_a_checked_ledger(self):
+        path, tracking = CHECK["ARTICLE"], CHECK["TRACKING"]
+        src, ru = b"# Lesson\n", "# Урок\n".encode()
+        s, r = sha256(src).hexdigest(), sha256(ru).hexdigest()
+        row = {"path": path, "coverage": "complete", "reviewStatus": "accepted",
+               "sourceCommit": CHECK["SOURCE"], "sourceRawSha256": s, "sourceSha256": s,
+               "ruGitRawSha256": r, "ruRawSha256": r, "ruSha256": r, "reviewEvidence": [CHECK["ACCEPTED"]]}
+        objects = {
+            ("rev-parse", "--verify", "HEAD^{commit}"): b"abc\n",
+            ("ls-tree", "-r", "--name-only", "-z", "abc"): f"{path}\0{tracking}\0{CHECK['ACCEPTED']}\0".encode(),
+            ("show", CHECK["SOURCE"] + ":" + path): src,
+            ("show", "abc:" + path): ru,
+            ("diff", "--no-renames", "--name-only", "-z", CHECK["BASE"], "abc"): f"{path}\0".encode(),
+            ("show", CHECK["BASE"] + ":" + tracking): b'{"records":[]}',
+            ("show", "abc:" + tracking): json.dumps({"records": [row]}).encode(),
+        }
+        snapshot = CHECK["snapshot"]
+        with patch.dict(snapshot.__globals__, {"git": lambda *args: objects[args], "SETS": []}):
+            for check_ledger in (False, True):
+                with self.subTest(check_ledger=check_ledger):
+                    report = snapshot("HEAD", ledger=check_ledger)
+                    self.assertEqual(report["errors"], [])
+                    self.assertIs(report["verifiedLedger"], check_ledger)
