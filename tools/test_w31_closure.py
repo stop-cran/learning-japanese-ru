@@ -149,12 +149,16 @@ class Closure(unittest.TestCase):
                         remove | {"exerciseId": "missing"}, remove | {"span": old | {"start": 1}}]:
             with self.subTest(invalid=invalid):
                 self.assertTrue(errors(src, ru, [invalid]))
+        for change in (remove | {"reason": "  "}, remove | {"exerciseId": "missing"}):
+            self.assertIn("unknown exercise or missing reason", " ".join(errors(src, ru, [change])))
+        self.assertIn("invalid span change", " ".join(errors(src, ru, [remove | {"span": old | {"end": 5}}])))
         self.assertTrue(errors(src, ru, [remove, remove]))
         new = {"start": 0, "end": 2, "text": "花子", "reading": "はなこ", "headword": "花子", "gloss": "Ханако"}
         ru["exercises"][0]["vocabulary"]["spans"].append(new)
         add = {"exerciseId": "ex-0", "op": "add", "span": new, "reason": "Unprotected name."}
         self.assertFalse(errors(src, ru, [remove, add]))
         self.assertTrue(errors(src, ru, [remove, add, add]))
+        self.assertIn("invalid span change", " ".join(errors(src, ru, [remove, add, add])))
 
     def test_article_keeps_absolute_and_materialized_links_in_order_only(self):
         en = "# Text\n## In order\n[a](#in-order) [b](other.md) [c](absent.md) [d](https://jlpt.jp/x)\n"
@@ -164,10 +168,15 @@ class Closure(unittest.TestCase):
         self.assertEqual(clean, [])
         self.assertEqual(row.get("omittedOptionalLinks"), ["absent.md"])
         self.assertEqual(row.get("plainSelfReferences"), [{"source": "#in-order", "russian": "#по-порядку"}])
+        broken_en = en.replace("](#in-order)", "](#unknown)")
+        self.assertIn("self reference has no corresponding heading: #unknown",
+                      CHECK["check_links"](broken_en, ru, present)[1])
         for altered in [ru.replace("](other.md)", "](absent.md)"), ru.replace("/x)", "/y)"),
                         ru + "[а](#по-порядку)", ru.replace("## По порядку", "По порядку")]:
             with self.subTest(altered=altered):
                 self.assertTrue(CHECK["check_links"](en, altered, present)[1])
+        self.assertIn("heading structure differs", CHECK["check_links"](
+            en, ru.replace("## По порядку", "### По порядку"), present)[1])
 
     def test_cli_fails_closed_on_missing_runtime_and_writes_scoped_report(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -226,6 +235,7 @@ class Closure(unittest.TestCase):
 
     def test_snapshot_rejects_unknown_span_register_and_out_of_scope_change(self):
         src, ru = pair()
+        ru["title"] = "English only"
         path = CHECK["SETS"][0]
         extra = "grammar/unassigned.json"
         objects = {
@@ -245,4 +255,5 @@ class Closure(unittest.TestCase):
         self.assertIn(f"{extra}: outside W31 scope", result["errors"])
         self.assertIn(f"{extra}: unknown span change set", result["errors"])
         self.assertIn(f"{path}: expected one new tracking record", result["errors"])
+        self.assertIn(f"{path}: title: no Russian text in 'English only'", result["errors"])
         self.assertEqual(result["records"][path]["exercises"], 2)
