@@ -1,0 +1,34 @@
+{
+ "batch": "W31",
+ "ticket": "https://github.com/stop-cran/learning-japanese-ru/issues/203",
+ "program": "https://github.com/stop-cran/learning-japanese-ru/issues/7",
+ "date": "2026-12-11",
+ "scopeAt": "Before the first review; this is author-side evidence, not source acceptance.",
+ "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "russianBaselineCommit": "beb3fceb5506cfcd2844ef089147e96b38657282",
+ "measuredInputs": "w31-intake.json",
+ "reproduce": "python -X utf8 -B docs/translation-batches/w31-intake.py --output <new-output>",
+ "newRuntimeObjects": 4,
+ "paths": [
+  "articles/sentence-composition-and-text-grammar.md",
+  "grammar/sentence-composition.json",
+  "grammar/connected-text-grammar.json",
+  "grammar/sentence-composition-intermediate.json"
+ ],
+ "boundary": "Only the new article and the three listed sets enter the runtime tree. No existing learner text is revised. The 46-exercise connected-text-grammar-intermediate is a separate unit; full article teaching on reading a passage is in scope, claims about practising that fourth set are not. No reader, media, release, checkpoint or ordinary Russian activation.",
+ "deviations": [
+  "The ticket's 448 distinct headword/gloss pairs are distinct within each set: 113 + 69 + 266. There are 413 unique pairs across the unit. This is not a reduction in the 953 target occurrences. Across sets the distinct cue, evidence, explanation and rationale strings total 37,869 characters (37,953 when counted separately by set); for W29 the same source calculation gives 242 pairs and 27,957 characters.",
+  "The normalized prompt overlap screen includes displayed chunks as well as narrative. In particular 22 characters (clean-before-call / wash-before-meal) and 16 (marathon / commute) continue across a context/chunk boundary. There is also a 16-character ordering overlap for window-check / hotel-luggage-check. All nine pairs at threshold 16 are listed in the intake; a repeated grammatical fragment alone does not establish a leak."
+ ],
+ "projection": "Mask only the value of the exact paths listed in LEARNER in w31-closure-check.py. The path, optional field presence, option order and all other JSON values are significant. Compare UTF-8 bytes after sorting object keys with compact separators and preserving Unicode and array order. An option label is Japanese and is NOT masked. Vocabulary start/end/text/reading/headword, promptSha256, member exampleKeys, importance and the eight next targets remain significant. A registered span removal or lexical addition without word is applied to a copy of the source before comparison. Equal projections are not proof of semantic equivalence.",
+ "cueDecision": {
+  "closingReport": "Keep both printed completions, not the solved Russian sentence. Group by cue text, not by relationship: six texts across two relationships; each text serves a pair with opposite answer IDs and contains every option label. The learner may type the printed completion or its all-hiragana spelling, without punctuation.",
+  "ordering": "Keep the construction, permissible placement and constraints, without assigning a chunk to its role. Whole-sentence options are not a list of named frames. One cue per relationship, at least two distinct answer IDs per cue, zero full option labels in the cue, and the same partition of exercise IDs as EN. Four basic and nine intermediate cues. Keys here mean answer IDs, not the number of accepted orders.",
+  "limit": "These mechanical conditions catch selective cues and full labels; they do not prove that the Russian wording or individual and combined glosses do not disclose the answer."
+ },
+ "links": "Per occurrence at the exact source line: w31-intake.json#links. Keep all 21 external URLs and the single materialized about-targets-and-perspectives.md link. Leave all 17 labels for 14 deferred article destinations in the teaching text without active links. Base inventory: no inbound RU manifest Markdown/JSON mention and no omittedOptionalLinks entry; neither README names the unit. The English inbound article result-and-topic-connectives.md:223 is outside this wave. No existing learner file needs editing.",
+ "anchorDecision": "Both pure-fragment references are plain Russian section names, not links. Source reading, not observed Android behavior: stop-cran/kanji-cards-android main 9420e4c2bdd37f1be6595faabf6efd9bb95c0c3a, core/src/main/kotlin/io/github/stopcran/kanji/core/markdown/Markdown.kt:24–28,173–178 rejects #... and emits the parsed label with no link target. MarkdownView.kt:225 attaches a click action only on the linked branch. Thus an authored fragment would show the label without navigating. RU tools/validate.py:314,330 skips pure fragments; this is not an anchor test. w31-closure-check.py maps the two EN headings to the corresponding RU heading positions and records the slugs that would exist.",
+ "curriculum": "No group requires another; eight next entries within the intermediate set form one chain, retained, and the two other sets have none. The 15 groups have no chapter placement. curriculum/grammar.json remains absent. Android source reading at 9420e4c2, not a client run: GrammarCurriculum.kt:42,53 returns Absent for an empty curriculum map; GrammarRoadmapScreen.kt:110,124 retains the group/set browser and uses grammar_no_chapters: «Каталог глав недоступен. Выберите группу или набор.» (values-ru/strings.xml:125).",
+ "wordLinks": "Zero word fields among 953 English spans; no card link is carried or added. This is a count of the three target sets, not evidence that every local gloss is safe.",
+ "sources": "The grammar-source inventories and linked grammar references remain upstream guidance, not new accepted RU objects. The source content is attributed to the upstream contributors under CC BY-SA 4.0; this is a Russian adaptation. No English file, private reader or manuscript is changed."
+}
