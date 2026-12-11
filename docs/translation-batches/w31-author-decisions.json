@@ -1,0 +1,2848 @@
+{
+  "schemaVersion": 1,
+  "batch": "W31",
+  "record": "author decisions",
+  "state": "author draft; not reviewed",
+  "stateNote": "Author record for W31 (issue 203), written in the author's worktree before any independent review. It holds the author's content judgments for the article and the three sets. Intake, scope and closure tooling, review dispatch, vocabulary records, tracking, final validation and publication are the coordinator's. Nothing here is a review sign-off, a CI result or a tracking claim. Local paths are written as [local temporary path].",
+  "ticket": "https://github.com/stop-cran/learning-japanese-ru/issues/203",
+  "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "russianBaselineCommit": "beb3fceb5506cfcd2844ef089147e96b38657282",
+  "paths": [
+    "articles/sentence-composition-and-text-grammar.md",
+    "grammar/sentence-composition.json",
+    "grammar/connected-text-grammar.json",
+    "grammar/sentence-composition-intermediate.json"
+  ],
+  "files": {
+    "articles/sentence-composition-and-text-grammar.md": {
+      "rawSha256": "3cb8d186b393daf50181b3743ce165fb42bc10aab5ce4653aeeeb5e7469dd221",
+      "rawBytes": 38556,
+      "lines": 367,
+      "lineEndings": "LF",
+      "targetGitBlob": "f7a813918fca485798ec88dfdfac55bcb37588b1",
+      "targetRawSha256": "f04e99c3fcca512281bfe866ecf9289232f11b2f60b0c798c0c57fe1c813f0a7",
+      "targetRawBytes": 24183,
+      "targetLines": 371
+    },
+    "grammar/sentence-composition.json": {
+      "rawSha256": "599bc20f50bb0ec73ccc46e2a686b1e7e7d238bc5f25fd98924abb09f0d9a4aa",
+      "rawBytes": 112691,
+      "lines": 2442,
+      "lineEndings": "LF",
+      "targetGitBlob": "fbc121b70d9b2c0e66a25276d9d9e2d4bc8f63a8",
+      "targetRawSha256": "1c7564e4437303bd6d3e432fcf6ecaa656e44457aec0780dbe296cfb412e984f",
+      "targetRawBytes": 95764,
+      "targetLines": 2442
+    },
+    "grammar/connected-text-grammar.json": {
+      "rawSha256": "eb2002b5e153f7cea0e2be99a6c1ad8df1393c6cfeac5e72a4d2f88767fb92f4",
+      "rawBytes": 93614,
+      "lines": 2538,
+      "lineEndings": "LF",
+      "targetGitBlob": "60bd726463078b8658cf964752e73233ae191f47",
+      "targetRawSha256": "545a59917de3c8c3ca5747498dd05b147788849fea9b7d9d0f12cd7befd40fcc",
+      "targetRawBytes": 84982,
+      "targetLines": 2538
+    },
+    "grammar/sentence-composition-intermediate.json": {
+      "rawSha256": "b2701b8a106de80620463f062e37b4929489c0bd3acc9529c9825baa2b51d4d6",
+      "rawBytes": 253418,
+      "lines": 5688,
+      "lineEndings": "LF",
+      "targetGitBlob": "45d59f2a5ac1f46d885f6c5dbf909b0a20dcbe77",
+      "targetRawSha256": "9554e603ed6066081b9bfb481e01fbc478d51e37b5d6070d3c85ebdfe5967cdd",
+      "targetRawBytes": 212246,
+      "targetLines": 5688
+    }
+  },
+  "sets": {
+    "grammar/sentence-composition.json": {
+      "exercises": 16,
+      "constructions": 8,
+      "relationships": 4,
+      "introductionGroups": [
+        "sentence-composition-instructions",
+        "sentence-composition-favors",
+        "sentence-composition-plans",
+        "sentence-composition-questions"
+      ],
+      "vocabularySpans": 207,
+      "authoredOrder": "array order equals introductionGroups member order",
+      "wordLinks": 0
+    },
+    "grammar/connected-text-grammar.json": {
+      "exercises": 12,
+      "constructions": 4,
+      "relationships": 2,
+      "introductionGroups": [
+        "connected-text-grammar-rules",
+        "connected-text-grammar-stages"
+      ],
+      "vocabularySpans": 250,
+      "authoredOrder": "array order equals introductionGroups member order",
+      "wordLinks": 0
+    },
+    "grammar/sentence-composition-intermediate.json": {
+      "exercises": 36,
+      "constructions": 18,
+      "relationships": 9,
+      "introductionGroups": [
+        "sentence-composition-intermediate-kurabete",
+        "sentence-composition-intermediate-nitotte",
+        "sentence-composition-intermediate-taishite",
+        "sentence-composition-intermediate-kawatte",
+        "sentence-composition-intermediate-totan",
+        "sentence-composition-intermediate-yoto",
+        "sentence-composition-intermediate-okage",
+        "sentence-composition-intermediate-tame",
+        "sentence-composition-intermediate-tabi"
+      ],
+      "vocabularySpans": 496,
+      "authoredOrder": "array order equals introductionGroups member order",
+      "wordLinks": 0
+    }
+  },
+  "learnerFields": {
+    "translated": [
+      "title",
+      "constructions[].label",
+      "relationships[].label",
+      "introductionGroups[].label",
+      "introductionGroups[].facets[].label",
+      "introductionGroups[].next[].reason",
+      "exercises[].translation",
+      "exercises[].evidence",
+      "exercises[].explanation",
+      "exercises[].options[].rationale",
+      "exercises[].vocabulary.spans[].gloss"
+    ],
+    "kept": "Every other field, including option labels, acceptedAnswers, the Japanese prompt, promptSha256 and every span's start, end, text, reading and headword, equals the target after canonical serialization (check_w31.py).",
+    "serialization": "json.dumps(ensure_ascii=False, indent=2) plus a final newline; LF line endings."
+  },
+  "deferredFourthSet": {
+    "set": "grammar/connected-text-grammar-intermediate.json",
+    "targetGitBlob": "84dffed4ff217f25b2018e5c7f13d73899f1b6f6",
+    "exercises": 46,
+    "decision": "Deferred to its own unit; not in this branch.",
+    "practiceClaims": "The RU article makes no claim about its practice. The four passages that describe it are adapted minimally (fourthSetRestoration) without saying that a set or question is absent. The grammar teaching of the passage sections (RU l180-337) is translated in full.",
+    "references": "No RU set or article file names it; no next entry or requires points to it from the three sets."
+  },
+  "cueDecision": {
+    "madeBefore": "the first independent review",
+    "closingReport": {
+      "scope": "connected-text-grammar: 6 cue texts, 3 per relationship, each shared by one pair with two different keys.",
+      "decision": "Covered by the W27 cueDecision. Each cue names exactly the two printed endings, as the target's typing instruction does, and is kept for answer determinacy with its candidate list unchanged.",
+      "template": "«Закончите итоговую фразу по тексту выше, не придумывая другого правила или события. Выберите одно из напечатанных окончаний: X / Y. Введите напечатанное окончание или его запись только хираганой, без знаков препинания.»",
+      "guard": "Grouped by cue text, not by relationship (the W29 per-text variant): each cue text serves at least two distinct keys and contains every option label of its exercises.",
+      "typingInstruction": "Both acceptedAnswers of every item are the printed ending and its all-hiragana spelling, so the instruction is true for each accepted answer.",
+      "distinctions": "The contrasts are kept in the closing-line renderings and the construction labels, not in the cue: なければならない «должен…» against なくてもいい «необязательно…»; てある (an existing result) against ておく («заранее…», a preparation still to be done)."
+    },
+    "ordering": {
+      "scope": "sentence-composition: 4 cue texts; sentence-composition-intermediate: 9 cue texts; one per relationship, each serving 4 exercises with two keys.",
+      "decision": "Not covered by W27: the cues choose no frame, and every option label is a whole answer sentence. Each cue keeps the target's constraint without saying which chunk takes which role. The Japanese markers and chunk forms stay in Japanese (は, に, 前に, 後で, かどうか, に比べて, にとって, の…は, に対して, が, に代わって, とたん, んです, ために, たびに, のおかげで), and the target's upper-case emphasis stays (ВСЁ, ДРУГОМУ, ДЕЙСТВИЙ, ПРОВЕРКОЙ).",
+      "guard": "One cue text per relationship; at least two distinct keys per cue text; no option label inside a cue.",
+      "taskNouns": "The target's task noun is rendered «пересказ» (report), «утверждение» (statement), «объяснение» (explanation) or «высказывание о намерении» (statement of intention). The totan, yoto, tame and tabi cues omit the polite-predicate sentence, as the target does; the yoto cue has its own wording for the polite final chunk."
+    },
+    "guardResult": "check_w31.py checks both guards; the recorded run reports PROBLEMS 0 (authorChecks.structuralCheck). The cueTexts table is computed from the files.",
+    "cueTexts": {
+      "sc-cue-1": {
+        "set": "sentence-composition",
+        "relationship": [
+          "instructions"
+        ],
+        "exercises": [
+          "sentence-composition-waiting-brother",
+          "sentence-composition-corridor-request",
+          "sentence-composition-notebook-reminder",
+          "sentence-composition-entrance-request"
+        ],
+        "distinctKeys": [
+          "instructor-other",
+          "instructor-self"
+        ],
+        "everyOptionLabelInCue": false,
+        "anyOptionLabelInCue": false,
+        "textSha256": "9762ae2cba654aecf51360ec7d85c89fbfbcc26d457e50880d1ad68c76845a75"
+      },
+      "sc-cue-2": {
+        "set": "sentence-composition",
+        "relationship": [
+          "favors"
+        ],
+        "exercises": [
+          "sentence-composition-umbrella-help",
+          "sentence-composition-directions-help",
+          "sentence-composition-address-unavailable",
+          "sentence-composition-carrying-unavailable"
+        ],
+        "distinctKeys": [
+          "benefit-other",
+          "benefit-self"
+        ],
+        "everyOptionLabelInCue": false,
+        "anyOptionLabelInCue": false,
+        "textSha256": "1f8e5371c8af05313ea2949c640f4cef51255898c86ce69cae17c887ae4ac6f8"
+      },
+      "sc-cue-3": {
+        "set": "sentence-composition",
+        "relationship": [
+          "plans"
+        ],
+        "exercises": [
+          "sentence-composition-clean-before-call",
+          "sentence-composition-wash-before-meal",
+          "sentence-composition-pack-before-station",
+          "sentence-composition-photos-before-email"
+        ],
+        "distinctKeys": [
+          "plan-action-a",
+          "plan-action-b"
+        ],
+        "everyOptionLabelInCue": false,
+        "anyOptionLabelInCue": false,
+        "textSha256": "a68414299bc3ddc09ec0b8455e726a96c6476c3a7a33762dae544082d39e6eac"
+      },
+      "sc-cue-4": {
+        "set": "sentence-composition",
+        "relationship": [
+          "questions"
+        ],
+        "exercises": [
+          "sentence-composition-window-check",
+          "sentence-composition-wallet-check",
+          "sentence-composition-attendance-check",
+          "sentence-composition-hotel-luggage-check"
+        ],
+        "distinctKeys": [
+          "question-action-a",
+          "question-action-b"
+        ],
+        "everyOptionLabelInCue": false,
+        "anyOptionLabelInCue": false,
+        "textSha256": "483d477e86549592a4b6dda3b2b46bae9a5cccee61d9fa8ff378bba0e9fe856c"
+      },
+      "ctg-cue-1": {
+        "set": "connected-text-grammar",
+        "relationship": [
+          "rules"
+        ],
+        "exercises": [
+          "connected-text-grammar-classroom-membership-friend",
+          "connected-text-grammar-classroom-membership-self"
+        ],
+        "distinctKeys": [
+          "optional",
+          "required"
+        ],
+        "everyOptionLabelInCue": true,
+        "anyOptionLabelInCue": true,
+        "textSha256": "ba5f63dde8136f3fc40276fa53fea03b6f62c2561cf9a8523689fd374d1911d7"
+      },
+      "ctg-cue-2": {
+        "set": "connected-text-grammar",
+        "relationship": [
+          "rules"
+        ],
+        "exercises": [
+          "connected-text-grammar-already-submitted-friend",
+          "connected-text-grammar-already-submitted-self"
+        ],
+        "distinctKeys": [
+          "optional",
+          "required"
+        ],
+        "everyOptionLabelInCue": true,
+        "anyOptionLabelInCue": true,
+        "textSha256": "5eb2fb9fb66aca6193e6d50fc1d89ae83ece9d733c8722556ffbf80205742e7d"
+      },
+      "ctg-cue-3": {
+        "set": "connected-text-grammar",
+        "relationship": [
+          "rules"
+        ],
+        "exercises": [
+          "connected-text-grammar-lunch-opt-out-self",
+          "connected-text-grammar-lunch-opt-out-friend"
+        ],
+        "distinctKeys": [
+          "optional",
+          "required"
+        ],
+        "everyOptionLabelInCue": true,
+        "anyOptionLabelInCue": true,
+        "textSha256": "760e432f6eaca2d215ac9f441b2fc69c5d4424d572adf800cd150948260594f0"
+      },
+      "ctg-cue-4": {
+        "set": "connected-text-grammar",
+        "relationship": [
+          "stages"
+        ],
+        "exercises": [
+          "connected-text-grammar-classroom-preparation-rules",
+          "connected-text-grammar-classroom-preparation-list"
+        ],
+        "distinctKeys": [
+          "arranged",
+          "prepare"
+        ],
+        "everyOptionLabelInCue": true,
+        "anyOptionLabelInCue": true,
+        "textSha256": "6e7e14f8dc2486c1d9383ad21366f006399a8c6d4e06c3cd471d1ccf1587f0f1"
+      },
+      "ctg-cue-5": {
+        "set": "connected-text-grammar",
+        "relationship": [
+          "stages"
+        ],
+        "exercises": [
+          "connected-text-grammar-changed-meeting-place-old",
+          "connected-text-grammar-changed-meeting-place-new"
+        ],
+        "distinctKeys": [
+          "arranged",
+          "prepare"
+        ],
+        "everyOptionLabelInCue": true,
+        "anyOptionLabelInCue": true,
+        "textSha256": "dfcd69eb9c0eda486f9f7160cec0efb96c1774565489666b0efc7a15531743b1"
+      },
+      "ctg-cue-6": {
+        "set": "connected-text-grammar",
+        "relationship": [
+          "stages"
+        ],
+        "exercises": [
+          "connected-text-grammar-cooking-handover-vegetables",
+          "connected-text-grammar-cooking-handover-meat"
+        ],
+        "distinctKeys": [
+          "arranged",
+          "prepare"
+        ],
+        "everyOptionLabelInCue": true,
+        "anyOptionLabelInCue": true,
+        "textSha256": "b44491fc119a7ea25c4b04d921f1d83ad14fd57fc91004523508b509c890c4de"
+      },
+      "sci-cue-1": {
+        "set": "sentence-composition-intermediate",
+        "relationship": [
+          "kurabete"
+        ],
+        "exercises": [
+          "sentence-composition-intermediate-station-distance",
+          "sentence-composition-intermediate-apple-prices",
+          "sentence-composition-intermediate-summer-heat",
+          "sentence-composition-intermediate-brothers-height"
+        ],
+        "distinctKeys": [
+          "kurabete-a",
+          "kurabete-b"
+        ],
+        "everyOptionLabelInCue": false,
+        "anyOptionLabelInCue": false,
+        "textSha256": "adef11bb7440dfce3325614dc5d8315191d4920ae1ab597adfc460355c4c09c4"
+      },
+      "sci-cue-2": {
+        "set": "sentence-composition-intermediate",
+        "relationship": [
+          "nitotte"
+        ],
+        "exercises": [
+          "sentence-composition-intermediate-daughter-letters",
+          "sentence-composition-intermediate-senior-explanation",
+          "sentence-composition-intermediate-grandchild-smile",
+          "sentence-composition-intermediate-sister-cooking"
+        ],
+        "distinctKeys": [
+          "nitotte-a",
+          "nitotte-b"
+        ],
+        "everyOptionLabelInCue": false,
+        "anyOptionLabelInCue": false,
+        "textSha256": "632793dd0f2dd376e8c1c4ad9ed070edfeab9e433ae67ddb7f86e993d3fe4035"
+      },
+      "sci-cue-3": {
+        "set": "sentence-composition-intermediate",
+        "relationship": [
+          "taishite"
+        ],
+        "exercises": [
+          "sentence-composition-intermediate-angry-customer",
+          "sentence-composition-intermediate-school-rules",
+          "sentence-composition-intermediate-son-lie",
+          "sentence-composition-intermediate-kind-sister"
+        ],
+        "distinctKeys": [
+          "taishite-a",
+          "taishite-b"
+        ],
+        "everyOptionLabelInCue": false,
+        "anyOptionLabelInCue": false,
+        "textSha256": "7fc95170f63daba5b078d50530bab75b5f4705cb3830e8687439e452d30c4429"
+      },
+      "sci-cue-4": {
+        "set": "sentence-composition-intermediate",
+        "relationship": [
+          "kawatte"
+        ],
+        "exercises": [
+          "sentence-composition-intermediate-manager-greeting",
+          "sentence-composition-intermediate-dinner-turn",
+          "sentence-composition-intermediate-teacher-cold",
+          "sentence-composition-intermediate-injured-player"
+        ],
+        "distinctKeys": [
+          "kawatte-a",
+          "kawatte-b"
+        ],
+        "everyOptionLabelInCue": false,
+        "anyOptionLabelInCue": false,
+        "textSha256": "dce93d217b8099dc32f07315d2a21cb1a01442f2c95077f794901393e51239cb"
+      },
+      "sci-cue-5": {
+        "set": "sentence-composition-intermediate",
+        "relationship": [
+          "totan"
+        ],
+        "exercises": [
+          "sentence-composition-intermediate-power-cut",
+          "sentence-composition-intermediate-barking-dog",
+          "sentence-composition-intermediate-rainbow",
+          "sentence-composition-intermediate-shop-opening"
+        ],
+        "distinctKeys": [
+          "totan-a",
+          "totan-b"
+        ],
+        "everyOptionLabelInCue": false,
+        "anyOptionLabelInCue": false,
+        "textSha256": "a49f3b4d3201886d81c3eb69b31716db55d77a91f15a1a6e733e42e95b48ff18"
+      },
+      "sci-cue-6": {
+        "set": "sentence-composition-intermediate",
+        "relationship": [
+          "yoto"
+        ],
+        "exercises": [
+          "sentence-composition-intermediate-leaving-home",
+          "sentence-composition-intermediate-bedtime",
+          "sentence-composition-intermediate-train-door",
+          "sentence-composition-intermediate-cake-strawberry"
+        ],
+        "distinctKeys": [
+          "yoto-a",
+          "yoto-b"
+        ],
+        "everyOptionLabelInCue": false,
+        "anyOptionLabelInCue": false,
+        "textSha256": "1b619d6de770f075e6dc92f8b3dcb873623cfb3c3172f4b935cc7979f73329dd"
+      },
+      "sci-cue-7": {
+        "set": "sentence-composition-intermediate",
+        "relationship": [
+          "okage"
+        ],
+        "exercises": [
+          "sentence-composition-intermediate-station-ride",
+          "sentence-composition-intermediate-new-colleague",
+          "sentence-composition-intermediate-lost-wallet",
+          "sentence-composition-intermediate-bedtime-stories"
+        ],
+        "distinctKeys": [
+          "okage-a",
+          "okage-b"
+        ],
+        "everyOptionLabelInCue": false,
+        "anyOptionLabelInCue": false,
+        "textSha256": "cbd1327c39fcf544be57cd3e15471db6b1c55097cd4c9d99c6c81abb660c053e"
+      },
+      "sci-cue-8": {
+        "set": "sentence-composition-intermediate",
+        "relationship": [
+          "tame"
+        ],
+        "exercises": [
+          "sentence-composition-intermediate-study-abroad",
+          "sentence-composition-intermediate-marathon",
+          "sentence-composition-intermediate-commute",
+          "sentence-composition-intermediate-family-visit"
+        ],
+        "distinctKeys": [
+          "tame-a",
+          "tame-b"
+        ],
+        "everyOptionLabelInCue": false,
+        "anyOptionLabelInCue": false,
+        "textSha256": "a464280ffa1c990ca16d4a49965698cd4e7aaf8722cd7b054bba09b0c1cd66ee"
+      },
+      "sci-cue-9": {
+        "set": "sentence-composition-intermediate",
+        "relationship": [
+          "tabi"
+        ],
+        "exercises": [
+          "sentence-composition-intermediate-grandmother-song",
+          "sentence-composition-intermediate-travel-photos",
+          "sentence-composition-intermediate-confusing-station",
+          "sentence-composition-intermediate-mother-calls"
+        ],
+        "distinctKeys": [
+          "tabi-a",
+          "tabi-b"
+        ],
+        "everyOptionLabelInCue": false,
+        "anyOptionLabelInCue": false,
+        "textSha256": "56fd8b657ea04cb22cf4eb47204516a12141f5b26b400d6b0075439b4e83f6b6"
+      }
+    }
+  },
+  "disclosureAudit": {
+    "auditedBefore": "first independent review",
+    "order": "authored order; sentence-composition: array order equals introductionGroups member order; connected-text-grammar: array order equals introductionGroups member order; sentence-composition-intermediate: array order equals introductionGroups member order",
+    "exercisesAudited": 64,
+    "method": "The author read every exercise in authored order with options hidden and shown: the Japanese prompt, the cue, the evidence line, every gloss split by prompt line (context line, chunk or closing line, blank line), the explanation and every rationale, each checked against the neighbouring items' prompts and answers. Mechanical support: check_w31.py (projection equality, promptSha256 and span offsets, cue guards, order-count claims against acceptedAnswers, the «Перевод: », «Подходит: » and «Не подходит: » prefixes, Latin-run inventory and English-word scan) and leak_w31.py (for every i<j in a set, item i's explanation and rationales contain neither item j's Russian target sentence nor any of its acceptedAnswers; no item's pre-answer texts contain its own target sentence; the first item of each connected-text pair contains none of the listed sentences that settle its partner). leak_w31.py detected all three mutants injected into a temporary copy (a partner-solving sentence, a partner's closing line and a later accepted answer) before the recorded run.",
+    "leakScan": {
+      "script": "[local temporary path]/leak_w31.py",
+      "scriptSha256LF": "83d4b0ddc605084a70457265898c6379f8e8baf0fa4386999a117283d2f90c2b",
+      "outputSha256LF": "4b88c15610493436cd28828ef3c4424f712cc450cbc11815ec0ef0dae7225026",
+      "lastLine": "PROBLEMS: 0"
+    },
+    "pairs": [
+      {
+        "pair": [
+          "connected-text-grammar-classroom-membership-friend",
+          "connected-text-grammar-classroom-membership-self"
+        ],
+        "ticketLength": 73,
+        "keys": [
+          "required",
+          "optional"
+        ],
+        "adjacent": true,
+        "finding": "adapted",
+        "detail": "The first item's explanation translates the passage without «Члены могут приходить без записи» and «Я член»; its wrong rationale drops the target's 'applies to members'. The full translation is in the second item's explanation."
+      },
+      {
+        "pair": [
+          "connected-text-grammar-already-submitted-friend",
+          "connected-text-grammar-already-submitted-self"
+        ],
+        "ticketLength": 78,
+        "keys": [
+          "required",
+          "optional"
+        ],
+        "adjacent": true,
+        "finding": "adapted",
+        "detail": "The first item's explanation leaves out the exception sentence and «Я подал вчера»; its wrong rationale no longer names the already-submitted exception (target: 'incorrectly applies the already-submitted exception to the friend'). The full translation is in the second item's explanation."
+      },
+      {
+        "pair": [
+          "connected-text-grammar-lunch-opt-out-self",
+          "connected-text-grammar-lunch-opt-out-friend"
+        ],
+        "ticketLength": 82,
+        "keys": [
+          "required",
+          "optional"
+        ],
+        "adjacent": true,
+        "finding": "adapted",
+        "detail": "The first item's explanation leaves out «Обед с собой не нужен» and «Друг будет есть школьную еду»; its wrong rationale drops the target's 'packed lunch is unnecessary'. The full translation is in the second item's explanation."
+      },
+      {
+        "pair": [
+          "connected-text-grammar-classroom-preparation-rules",
+          "connected-text-grammar-classroom-preparation-list"
+        ],
+        "ticketLength": 74,
+        "keys": [
+          "arranged",
+          "prepare"
+        ],
+        "adjacent": true,
+        "finding": "adapted",
+        "detail": "The first item's explanation leaves out that the list is not yet written and that the speaker will write it; its wrong rationale says the option promises future writing of the rules, which the text does not mention."
+      },
+      {
+        "pair": [
+          "connected-text-grammar-changed-meeting-place-old",
+          "connected-text-grammar-changed-meeting-place-new"
+        ],
+        "ticketLength": 66,
+        "keys": [
+          "arranged",
+          "prepare"
+        ],
+        "adjacent": true,
+        "finding": "adapted",
+        "detail": "The first item's explanation leaves out that the new notices are not yet printed and that the speaker will print them; its wrong rationale drops the target's 'the stated upcoming printing concerns the new notices'."
+      },
+      {
+        "pair": [
+          "connected-text-grammar-cooking-handover-vegetables",
+          "connected-text-grammar-cooking-handover-meat"
+        ],
+        "ticketLength": 71,
+        "keys": [
+          "arranged",
+          "prepare"
+        ],
+        "adjacent": true,
+        "finding": "adapted",
+        "detail": "The first item's explanation leaves out that the meat is not yet cut and that the speaker will cut it; its rationales mention only the vegetables."
+      },
+      {
+        "pair": [
+          "sentence-composition-clean-before-call",
+          "sentence-composition-wash-before-meal"
+        ],
+        "ticketLength": 22,
+        "shared": "「その後です。この順番に決めました。」 and the chunks 〔E：です〕〔D：予定〕〔C：前に〕",
+        "keys": [
+          "plan-action-a",
+          "plan-action-b"
+        ],
+        "adjacent": true,
+        "finding": "no Russian leak",
+        "detail": "The shared run is frame text. Each explanation names only its own two actions, and each answer follows from its own context. clean-before-call's answer is printed in the article (articlePriming); that is a property of the target article, not of this pair."
+      },
+      {
+        "pair": [
+          "sentence-composition-intermediate-marathon",
+          "sentence-composition-intermediate-commute"
+        ],
+        "ticketLength": 16,
+        "shared": "〔D：ことにしました〕〔C：ために〕 and と決めました",
+        "keys": [
+          "tame-b",
+          "tame-b"
+        ],
+        "adjacent": true,
+        "finding": "no Russian leak; fixed-order limitation",
+        "detail": "Both keys are tame-b, so repeating the previous chunk letter would also succeed. This is the target's key design, not a Russian disclosure. The marathon feedback names only the marathon and the running."
+      },
+      {
+        "pair": [
+          "sentence-composition-window-check",
+          "sentence-composition-hotel-luggage-check"
+        ],
+        "ticketLength": 16,
+        "shared": "確認します, 確認しますかどうか後で (final chunk and frame chunks)",
+        "keys": [
+          "question-action-a",
+          "question-action-b"
+        ],
+        "adjacent": false,
+        "finding": "no Russian leak",
+        "detail": "Positions 12 and 15 (zero-based), with wallet-check and attendance-check between them; the keys differ. window-check's feedback names only the room and the window. Both of its accepted answers are printed in the article (articlePriming)."
+      }
+    ],
+    "fixedOrderLimitations": [
+      "connected-text-grammar: each pair shares one Japanese passage, has opposite keys and is authored first-then-second; once the first answer is known, the second answer is the other ending. This is the target's design and cannot change without changing the Japanese or the order.",
+      "sentence-composition-intermediate marathon then commute: both keys are tame-b, so repeating the previous chunk letter succeeds.",
+      "The article's completed examples precede the sets: clean-before-call (RU l57) and window-check (RU l72, l77). The article prints directions-help's wrong option as its own example (RU l27).",
+      "Construction and facet labels name the key chunk letter for the plans and questions items and for all 36 N3 items (for example «Фрагмент A — цель, перед ために»), as the target labels do. If the client shows an item's target facet before the answer, the label gives the answer (limits)."
+    ],
+    "keysIdsLabelsPromptsChanged": 0,
+    "relationshipJudgments": {
+      "sentence-composition/instructions": {
+        "choicesHidden": "The Japanese context (a quoted request) fixes who gives the instruction and who receives it. The cue (sc-cue-1) states only constraints: は on one person and に on the OTHER, not both markers on one person, the instruction kept as one subordinate clause, the printed polite predicate, and the lexical base 言う «говорить» without voice. It does not say which person takes は. The evidence line is uniform. No Russian rendering of the context or the report appears before the answer.",
+        "choicesShown": "The two option labels are whole sentences that differ only in which person takes は and which takes に; neither label occurs in the cue. The context still decides.",
+        "vocabulary": "Second-line glosses give lexical meanings of printed chunks (the two persons, place or object, the clause verb, «не бегать» where the printed form is negative). The final chunk 言いました／言われました is not glossed. No gloss names a role, a marker or an order. Context-line glosses translate the scene.",
+        "afterAnswer": "«Перевод: текст — «…»; пересказ — «…»», then who gives the instruction and who receives it, then the statement that six orders are accepted, which matches the six acceptedAnswers. The key rationale states the roles; the wrong rationale says the roles are swapped against the scene.",
+        "neighbour": "The explanations of this relationship state the same rule (roles are kept by the markers and the voice; six orders), not another item's report. Each next item has other persons and its own context. The leak scan finds no later report or accepted answer in this item's feedback."
+      },
+      "sentence-composition/favors": {
+        "choicesHidden": "The Japanese context says who helped whom, or who failed to get help. The cue (sc-cue-2) requires は on one person and に on the OTHER, the printed polite predicate, and one favor described from its receiver's side, not two separate actions. It does not name the receiver.",
+        "choicesShown": "Two whole sentences with the persons swapped; neither label occurs in the cue. The context decides.",
+        "vocabulary": "Second-line glosses give the lexical verb («одалживать; давать на время», «сообщать; объяснять», «нести; переносить»), the object and the persons. The receiving forms てもらいました／てもらえませんでした are not glossed, and no gloss names the giver or the receiver.",
+        "afterAnswer": "«Перевод: текст — «…»; пересказ (со стороны получателя) — «…»» renders the report as one receiving-side action (plannedAdaptations), then who receives and who performs the help, then the six accepted orders (six acceptedAnswers). Rationales give reasons only.",
+        "neighbour": "Rule-level feedback (who receives, who performs, six orders); each next item has its own persons and scene. The leak scan is clean."
+      },
+      "sentence-composition/plans": {
+        "choicesHidden": "The context states the plan and, for the two recalled plans, what happened afterwards. The cue (sc-cue-3) says that 前に orders two ACTIONS inside the stated plan, not the time when the plan was made, and asks to keep the printed plan tense. It does not say which action comes first.",
+        "choicesShown": "Two sentences with the two actions swapped around 前に; neither label occurs in the cue. The context decides.",
+        "vocabulary": "Second-line glosses give the two verbs and their objects only; the 前に, 予定 and です／でした chunks are not glossed. No gloss orders the actions.",
+        "afterAnswer": "«Перевод: текст — «…»; пересказ — «…»» for the current plans and «прежний план — «…»» for the recalled plans, then the 前に reading and the plan tense. The explanation names 前に in Japanese (japaneseAdaptations). One acceptedAnswer each, and the explanation claims one order.",
+        "neighbour": "clean-before-call and wash-before-meal share a frame (pairs). Each explanation names only its own actions. The leak scan is clean."
+      },
+      "sentence-composition/questions": {
+        "choicesHidden": "The context says which event is settled and what is still to be checked. The cue (sc-cue-4) says that 後で links the established event with the CHECKING and かどうか marks the event in question, and asks to keep each clause whole. It does not say which event is which.",
+        "choicesShown": "Two sentences in which the clauses are swapped between 後で and かどうか; neither label occurs in the cue. The context decides.",
+        "vocabulary": "Both た-forms on the second line are glossed «…; здесь — прошедшее время», so tense does not separate the two clauses; the checking verb is glossed lexically, with «здесь — прошедшее время» where it is past. No gloss marks an event as settled or questioned.",
+        "afterAnswer": "«Перевод: текст — «…»; пересказ — «…»», which event is established and which is checked, and the two accepted orders (two acceptedAnswers).",
+        "neighbour": "Rule-level feedback; each next item has its own events. window-check and hotel-luggage-check share their final chunk (pairs). The leak scan is clean."
+      },
+      "connected-text-grammar/rules": {
+        "choicesHidden": "The Japanese passage states two rules for two groups and says which group the speaker and the friend belong to. The cue, shared by the pair (ctg-cue-1 to ctg-cue-3), names both printed endings, as the target's typing instruction does (the W27 cue type; cueDecision). It gives no Russian rendering of the passage or of the closing line. The evidence line is uniform.",
+        "choicesShown": "The same two endings as in the cue; showing them adds nothing.",
+        "vocabulary": "Glosses translate passage words (まだ «ещё не; пока не» and ていない «здесь — ещё не сделано» where the passage has them) and the subject and object of the closing line. No gloss says which rule applies to the named person, and the ending is not glossed.",
+        "afterAnswer": "First item of a pair: a partial passage translation «фрагмент текста — «… […] …»» and the closing line, without any Russian sentence that would settle the second item (plannedAdaptations). Second item: the full passage translation and its closing line. Rationales give reasons only; the first item's rationales do not state the other group's rule.",
+        "neighbour": "The first item precedes its partner; its feedback holds none of the partner's deciding sentences (leak-scan list). The second item's full translation follows the second answer. The previous pair's feedback concerns another passage."
+      },
+      "connected-text-grammar/stages": {
+        "choicesHidden": "The Japanese passage says what is already done and remains, and what is not yet done and will be done. The cue, shared by the pair (ctg-cue-4 to ctg-cue-6), names both printed endings (てあります／ておきます); it gives no Russian rendering of the passage or of the closing line. The evidence line is uniform.",
+        "choicesShown": "The same two endings as in the cue; showing them adds nothing.",
+        "vocabulary": "Glosses translate passage words, including まだ «ещё не; пока не», ていない «здесь — ещё не сделано» and the future plain verb («писать; написать», «печатать; напечатать», «резать; нарезать»), and the subject of the closing line. No gloss translates an ending or says which subject is done.",
+        "afterAnswer": "First item of a pair: a partial passage translation without the sentences about the not-yet-done object and the speaker's future action (plannedAdaptations). Second item: the full passage translation. The closing line renders てある as an existing result («…написаны», «напечатаны (и лежат готовыми)», «нарезаны (и готовы)») and ておく as «заранее …».",
+        "neighbour": "As in rules: the first item's feedback holds none of the partner's deciding sentences; the leak scan is clean."
+      },
+      "sentence-composition-intermediate/kurabete": {
+        "choicesHidden": "The context gives the two facts being compared. The cue (sci-cue-1) asks to attach は to one compared item and に比べて to the OTHER and to match the facts. It does not say which item takes which marker.",
+        "choicesShown": "Two whole sentences with the compared items swapped; neither label occurs in the cue. The context decides.",
+        "vocabulary": "Second-line glosses give the nouns and the adjective only; the は and に比べて chunks are not glossed.",
+        "afterAnswer": "«Перевод: контекст — «…»; предложение — «…»», which item the predicate describes and which is the standard of comparison, and the two accepted orders (two acceptedAnswers).",
+        "neighbour": "Rule-level feedback; each next item has other items and facts. The leak scan is clean."
+      },
+      "sentence-composition-intermediate/nitotte": {
+        "choicesHidden": "The context says whose view the evaluation is and whose thing is evaluated. The cue (sci-cue-2) asks to attach にとって to one person and the printed の…は chunk to the OTHER. It does not say which person.",
+        "choicesShown": "Two sentences with the two persons swapped; the context decides.",
+        "vocabulary": "Second-line glosses give the persons, the evaluated noun and the evaluation; にとって is not glossed. No gloss names the viewpoint holder.",
+        "afterAnswer": "«Перевод: контекст — «…»; предложение — «…»», whose point of view the evaluation is given from and whose thing is described, and the two orders.",
+        "neighbour": "Rule-level feedback; the leak scan is clean."
+      },
+      "sentence-composition-intermediate/taishite": {
+        "choicesHidden": "The context says who acts or feels and towards whom. The cue (sci-cue-3) asks to attach は to one person and に対して to the OTHER. It does not say which person.",
+        "choicesShown": "Two sentences with the persons swapped; the context decides.",
+        "vocabulary": "Second-line glosses give the persons, the manner word and the verb or adjective; に対して is not glossed.",
+        "afterAnswer": "«Перевод: контекст — «…»; предложение — «…»», who acts or feels and at whom it is directed, and the two orders.",
+        "neighbour": "Rule-level feedback; the leak scan is clean."
+      },
+      "sentence-composition-intermediate/kawatte": {
+        "choicesHidden": "The context says who normally acts and who stood in. The cue (sci-cue-4) asks to attach が to one person and に代わって to the OTHER. It does not say which person.",
+        "choicesShown": "Two sentences with the persons swapped; the context decides.",
+        "vocabulary": "Second-line glosses give the persons and the action; に代わって is not glossed.",
+        "afterAnswer": "«Перевод: контекст — «…»; предложение — «…»», who was replaced and who acted instead, and the two orders.",
+        "neighbour": "Rule-level feedback; the leak scan is clean."
+      },
+      "sentence-composition-intermediate/totan": {
+        "choicesHidden": "The context gives the two events and their order. The cue (sci-cue-5) asks to put とたん directly after one complete event clause and to end the other with the printed んです chunk, keeping the context's event order. It does not say which event is first.",
+        "choicesShown": "Two sentences with the events swapped around とたん; the context decides.",
+        "vocabulary": "Both た-form verbs on the second line are glossed «…; здесь — прошедшее время», so the glosses do not separate the events; とたん and んです are not glossed.",
+        "afterAnswer": "«Перевод: контекст — «…»; предложение — «…»», which event comes first and that the second follows at once; one accepted order.",
+        "neighbour": "Rule-level feedback; the leak scan is clean."
+      },
+      "sentence-composition-intermediate/yoto": {
+        "choicesHidden": "The context says who was about to act and who interrupted. The cue (sci-cue-6) asks that each person chunk be followed by exactly one が chunk and that the sentence end with the printed polite chunk. It does not say whose action takes ようとしたとき.",
+        "choicesShown": "Two sentences with the persons swapped; the context decides.",
+        "vocabulary": "The printed volitional verb is glossed «…; здесь — волевая форма» and the other verb «…; здесь — прошедшее время»; these name forms printed in the chunks and do not say which person takes them.",
+        "afterAnswer": "«Перевод: контекст — «…»; предложение — «…»», who was about to act and who interrupted; one accepted order.",
+        "neighbour": "Rule-level feedback; the leak scan is clean."
+      },
+      "sentence-composition-intermediate/okage": {
+        "choicesHidden": "The context says who helped and who got the good result. The cue (sci-cue-7) asks to attach のおかげで to one person and は to the OTHER. It does not say which person.",
+        "choicesShown": "Two sentences with the persons swapped; the context decides.",
+        "vocabulary": "Second-line glosses give the persons and the result; のおかげで is not glossed.",
+        "afterAnswer": "«Перевод: контекст — «…»; предложение — «…»», who is credited and who got the result, and the two orders.",
+        "neighbour": "Rule-level feedback; the leak scan is clean."
+      },
+      "sentence-composition-intermediate/tame": {
+        "choicesHidden": "The context says what the goal is and which step serves it. The cue (sci-cue-8) asks to put ために directly after one action clause and to end the other with the printed final chunk. It does not say which clause is the goal.",
+        "choicesShown": "Two sentences with goal and step swapped; the context decides.",
+        "vocabulary": "Second-line glosses give the verbs and nouns of both clauses lexically; ために, つもりです and ことにしました are not glossed.",
+        "afterAnswer": "«Перевод: контекст — «…»; предложение — «…»», which clause is the goal and which is the step; one accepted order.",
+        "neighbour": "marathon and commute share chunks (pairs). Rule-level feedback otherwise; the leak scan is clean."
+      },
+      "sentence-composition-intermediate/tabi": {
+        "choicesHidden": "The context says which event recurs and what happens every time. The cue (sci-cue-9) asks to put たびに directly after one action clause and to end the other with the printed んです chunk. It does not say which clause is the recurring occasion.",
+        "choicesShown": "Two sentences with the clauses swapped; the context decides.",
+        "vocabulary": "Second-line glosses give the verbs and nouns lexically; 言われる in mother-calls is glossed «говорить; здесь — страдательный залог», which names a printed form. たびに and んです are not glossed.",
+        "afterAnswer": "«Перевод: контекст — «…»; предложение — «…»», which event is the recurring occasion; one accepted order. The wrong rationale gives the context fact that rules out the reversed claim, as the target does.",
+        "neighbour": "Rule-level feedback; each wrong rationale cites only its own context. The leak scan is clean."
+      }
+    },
+    "exerciseFields": "index is zero-based; judgments names the relationshipJudgments entry (choicesHidden, choicesShown, vocabulary, afterAnswer, neighbour) that the author applied to the exercise after reading it; glossSpans is [all, first prompt line, second prompt line, closing line]; previous and next are the authored neighbours whose prompts and answers were compared; notes are exercise-specific findings.",
+    "exercises": {
+      "grammar/sentence-composition.json": [
+        {
+          "index": 0,
+          "id": "sentence-composition-waiting-brother",
+          "relationship": "instructions",
+          "key": "instructor-self",
+          "acceptedAnswers": 6,
+          "cueText": "sc-cue-1",
+          "judgments": "sentence-composition/instructions",
+          "glossSpans": [
+            9,
+            5,
+            4,
+            0
+          ],
+          "previous": null,
+          "next": "sentence-composition-corridor-request",
+          "pairRole": [],
+          "notes": [
+            "Article l42 and l45 print 私は先生に待つように言いました／言われました, a near frame with 先生 (articlePriming partial)."
+          ],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 1,
+          "id": "sentence-composition-corridor-request",
+          "relationship": "instructions",
+          "key": "instructor-other",
+          "acceptedAnswers": 6,
+          "cueText": "sc-cue-1",
+          "judgments": "sentence-composition/instructions",
+          "glossSpans": [
+            9,
+            5,
+            4,
+            0
+          ],
+          "previous": "sentence-composition-waiting-brother",
+          "next": "sentence-composition-notebook-reminder",
+          "pairRole": [],
+          "notes": [],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 2,
+          "id": "sentence-composition-notebook-reminder",
+          "relationship": "instructions",
+          "key": "instructor-self",
+          "acceptedAnswers": 6,
+          "cueText": "sc-cue-1",
+          "judgments": "sentence-composition/instructions",
+          "glossSpans": [
+            11,
+            7,
+            4,
+            0
+          ],
+          "previous": "sentence-composition-corridor-request",
+          "next": "sentence-composition-entrance-request",
+          "pairRole": [],
+          "notes": [
+            "The report keeps the target's passive perspective: «Младшей сестре было сказано мной принести тетрадь» (target: 'My younger sister was told by me to bring the notebook')."
+          ],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 3,
+          "id": "sentence-composition-entrance-request",
+          "relationship": "instructions",
+          "key": "instructor-other",
+          "acceptedAnswers": 6,
+          "cueText": "sc-cue-1",
+          "judgments": "sentence-composition/instructions",
+          "glossSpans": [
+            13,
+            9,
+            4,
+            0
+          ],
+          "previous": "sentence-composition-notebook-reminder",
+          "next": "sentence-composition-umbrella-help",
+          "pairRole": [],
+          "notes": [
+            "The report keeps the passive perspective: «Мне было сказано служащим подождать у входа»."
+          ],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 4,
+          "id": "sentence-composition-umbrella-help",
+          "relationship": "favors",
+          "key": "benefit-self",
+          "acceptedAnswers": 6,
+          "cueText": "sc-cue-2",
+          "judgments": "sentence-composition/favors",
+          "glossSpans": [
+            9,
+            5,
+            4,
+            0
+          ],
+          "previous": "sentence-composition-entrance-request",
+          "next": "sentence-composition-directions-help",
+          "pairRole": [],
+          "notes": [
+            "Report «Я одолжил зонт у старшей сестры» with «(сестра оказала мне эту услугу)»: one receiving-side action; «одолжить у» keeps the speaker as receiver."
+          ],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 5,
+          "id": "sentence-composition-directions-help",
+          "relationship": "favors",
+          "key": "benefit-other",
+          "acceptedAnswers": 6,
+          "cueText": "sc-cue-2",
+          "judgments": "sentence-composition/favors",
+          "glossSpans": [
+            11,
+            7,
+            4,
+            0
+          ],
+          "previous": "sentence-composition-umbrella-help",
+          "next": "sentence-composition-address-unavailable",
+          "pairRole": [],
+          "notes": [
+            "Article l27 prints this item's wrong option 私は友達に道を教えてもらいました as its own worked example, with its own translation (articlePriming partial). The item's context reverses the roles.",
+            "Report «Друг получил от меня объяснение, как пройти»."
+          ],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 6,
+          "id": "sentence-composition-address-unavailable",
+          "relationship": "favors",
+          "key": "benefit-self",
+          "acceptedAnswers": 6,
+          "cueText": "sc-cue-2",
+          "judgments": "sentence-composition/favors",
+          "glossSpans": [
+            11,
+            7,
+            4,
+            0
+          ],
+          "previous": "sentence-composition-directions-help",
+          "next": "sentence-composition-carrying-unavailable",
+          "pairRole": [],
+          "notes": [
+            "Article l37 explains 教えてもらえませんでした (articlePriming partial).",
+            "Report «Мне не удалось узнать адрес у друга» keeps the would-be receiver as the subject."
+          ],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 7,
+          "id": "sentence-composition-carrying-unavailable",
+          "relationship": "favors",
+          "key": "benefit-other",
+          "acceptedAnswers": 6,
+          "cueText": "sc-cue-2",
+          "judgments": "sentence-composition/favors",
+          "glossSpans": [
+            13,
+            9,
+            4,
+            0
+          ],
+          "previous": "sentence-composition-address-unavailable",
+          "next": "sentence-composition-clean-before-call",
+          "pairRole": [],
+          "notes": [
+            "Report «Сестре не удалось добиться, чтобы я отнёс коробку»: the sister is the would-be receiver."
+          ],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 8,
+          "id": "sentence-composition-clean-before-call",
+          "relationship": "plans",
+          "key": "plan-action-a",
+          "acceptedAnswers": 1,
+          "cueText": "sc-cue-3",
+          "judgments": "sentence-composition/plans",
+          "glossSpans": [
+            11,
+            9,
+            2,
+            0
+          ],
+          "previous": "sentence-composition-carrying-unavailable",
+          "next": "sentence-composition-wash-before-meal",
+          "pairRole": [
+            "first of pair sentence-composition-clean-before-call/sentence-composition-wash-before-meal"
+          ],
+          "notes": [
+            "Article l57 prints this item's only accepted answer with its translation (articlePriming completed)."
+          ],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 9,
+          "id": "sentence-composition-wash-before-meal",
+          "relationship": "plans",
+          "key": "plan-action-b",
+          "acceptedAnswers": 1,
+          "cueText": "sc-cue-3",
+          "judgments": "sentence-composition/plans",
+          "glossSpans": [
+            13,
+            10,
+            3,
+            0
+          ],
+          "previous": "sentence-composition-clean-before-call",
+          "next": "sentence-composition-pack-before-station",
+          "pairRole": [
+            "second of pair sentence-composition-clean-before-call/sentence-composition-wash-before-meal"
+          ],
+          "notes": [
+            "The explanation names «(фрагмент B)»: one Latin letter in an explanation (latinInLearnerText)."
+          ],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 10,
+          "id": "sentence-composition-pack-before-station",
+          "relationship": "plans",
+          "key": "plan-action-a",
+          "acceptedAnswers": 1,
+          "cueText": "sc-cue-3",
+          "judgments": "sentence-composition/plans",
+          "glossSpans": [
+            20,
+            16,
+            4,
+            0
+          ],
+          "previous": "sentence-composition-wash-before-meal",
+          "next": "sentence-composition-photos-before-email",
+          "pairRole": [],
+          "notes": [
+            "Recalled plan: the explanation labels the report «прежний план»."
+          ],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 11,
+          "id": "sentence-composition-photos-before-email",
+          "relationship": "plans",
+          "key": "plan-action-b",
+          "acceptedAnswers": 1,
+          "cueText": "sc-cue-3",
+          "judgments": "sentence-composition/plans",
+          "glossSpans": [
+            16,
+            12,
+            4,
+            0
+          ],
+          "previous": "sentence-composition-pack-before-station",
+          "next": "sentence-composition-window-check",
+          "pairRole": [],
+          "notes": [
+            "Recalled plan: the explanation labels the report «прежний план»; the context says the order changed, and the report keeps the plan."
+          ],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 12,
+          "id": "sentence-composition-window-check",
+          "relationship": "questions",
+          "key": "question-action-a",
+          "acceptedAnswers": 2,
+          "cueText": "sc-cue-4",
+          "judgments": "sentence-composition/questions",
+          "glossSpans": [
+            12,
+            7,
+            5,
+            0
+          ],
+          "previous": "sentence-composition-photos-before-email",
+          "next": "sentence-composition-wallet-check",
+          "pairRole": [
+            "first of pair sentence-composition-window-check/sentence-composition-hotel-luggage-check"
+          ],
+          "notes": [
+            "Article l72 and l77 print both accepted answers with translations (articlePriming completed)."
+          ],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 13,
+          "id": "sentence-composition-wallet-check",
+          "relationship": "questions",
+          "key": "question-action-b",
+          "acceptedAnswers": 2,
+          "cueText": "sc-cue-4",
+          "judgments": "sentence-composition/questions",
+          "glossSpans": [
+            14,
+            9,
+            5,
+            0
+          ],
+          "previous": "sentence-composition-window-check",
+          "next": "sentence-composition-attendance-check",
+          "pairRole": [],
+          "notes": [],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 14,
+          "id": "sentence-composition-attendance-check",
+          "relationship": "questions",
+          "key": "question-action-a",
+          "acceptedAnswers": 2,
+          "cueText": "sc-cue-4",
+          "judgments": "sentence-composition/questions",
+          "glossSpans": [
+            15,
+            9,
+            6,
+            0
+          ],
+          "previous": "sentence-composition-wallet-check",
+          "next": "sentence-composition-hotel-luggage-check",
+          "pairRole": [],
+          "notes": [],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 15,
+          "id": "sentence-composition-hotel-luggage-check",
+          "relationship": "questions",
+          "key": "question-action-b",
+          "acceptedAnswers": 2,
+          "cueText": "sc-cue-4",
+          "judgments": "sentence-composition/questions",
+          "glossSpans": [
+            20,
+            15,
+            5,
+            0
+          ],
+          "previous": "sentence-composition-attendance-check",
+          "next": null,
+          "pairRole": [
+            "second of pair sentence-composition-window-check/sentence-composition-hotel-luggage-check"
+          ],
+          "notes": [],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        }
+      ],
+      "grammar/connected-text-grammar.json": [
+        {
+          "index": 0,
+          "id": "connected-text-grammar-classroom-membership-friend",
+          "relationship": "rules",
+          "key": "required",
+          "acceptedAnswers": 2,
+          "cueText": "ctg-cue-1",
+          "judgments": "connected-text-grammar/rules",
+          "glossSpans": [
+            18,
+            13,
+            4,
+            1
+          ],
+          "previous": null,
+          "next": "connected-text-grammar-classroom-membership-self",
+          "pairRole": [
+            "first of pair connected-text-grammar-classroom-membership-friend/connected-text-grammar-classroom-membership-self"
+          ],
+          "notes": [
+            "Explanation omits «Члены могут приходить без записи» and «Я член»."
+          ],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 1,
+          "id": "connected-text-grammar-classroom-membership-self",
+          "relationship": "rules",
+          "key": "optional",
+          "acceptedAnswers": 2,
+          "cueText": "ctg-cue-1",
+          "judgments": "connected-text-grammar/rules",
+          "glossSpans": [
+            18,
+            13,
+            4,
+            1
+          ],
+          "previous": "connected-text-grammar-classroom-membership-friend",
+          "next": "connected-text-grammar-already-submitted-friend",
+          "pairRole": [
+            "second of pair connected-text-grammar-classroom-membership-friend/connected-text-grammar-classroom-membership-self"
+          ],
+          "notes": [],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 2,
+          "id": "connected-text-grammar-already-submitted-friend",
+          "relationship": "rules",
+          "key": "required",
+          "acceptedAnswers": 2,
+          "cueText": "ctg-cue-2",
+          "judgments": "connected-text-grammar/rules",
+          "glossSpans": [
+            22,
+            14,
+            6,
+            2
+          ],
+          "previous": "connected-text-grammar-classroom-membership-self",
+          "next": "connected-text-grammar-already-submitted-self",
+          "pairRole": [
+            "first of pair connected-text-grammar-already-submitted-friend/connected-text-grammar-already-submitted-self"
+          ],
+          "notes": [
+            "Explanation omits the exception sentence and «Я подал вчера»; the wrong rationale is rephrased (plannedAdaptations)."
+          ],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 3,
+          "id": "connected-text-grammar-already-submitted-self",
+          "relationship": "rules",
+          "key": "optional",
+          "acceptedAnswers": 2,
+          "cueText": "ctg-cue-2",
+          "judgments": "connected-text-grammar/rules",
+          "glossSpans": [
+            22,
+            14,
+            6,
+            2
+          ],
+          "previous": "connected-text-grammar-already-submitted-friend",
+          "next": "connected-text-grammar-lunch-opt-out-self",
+          "pairRole": [
+            "second of pair connected-text-grammar-already-submitted-friend/connected-text-grammar-already-submitted-self"
+          ],
+          "notes": [],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 4,
+          "id": "connected-text-grammar-lunch-opt-out-self",
+          "relationship": "rules",
+          "key": "required",
+          "acceptedAnswers": 2,
+          "cueText": "ctg-cue-3",
+          "judgments": "connected-text-grammar/rules",
+          "glossSpans": [
+            23,
+            13,
+            8,
+            2
+          ],
+          "previous": "connected-text-grammar-already-submitted-self",
+          "next": "connected-text-grammar-lunch-opt-out-friend",
+          "pairRole": [
+            "first of pair connected-text-grammar-lunch-opt-out-self/connected-text-grammar-lunch-opt-out-friend"
+          ],
+          "notes": [
+            "Explanation omits «Обед с собой не нужен» and «Друг будет есть школьную еду»; the wrong rationale says «общее положение текста» without stating it."
+          ],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 5,
+          "id": "connected-text-grammar-lunch-opt-out-friend",
+          "relationship": "rules",
+          "key": "optional",
+          "acceptedAnswers": 2,
+          "cueText": "ctg-cue-3",
+          "judgments": "connected-text-grammar/rules",
+          "glossSpans": [
+            23,
+            13,
+            8,
+            2
+          ],
+          "previous": "connected-text-grammar-lunch-opt-out-self",
+          "next": "connected-text-grammar-classroom-preparation-rules",
+          "pairRole": [
+            "second of pair connected-text-grammar-lunch-opt-out-self/connected-text-grammar-lunch-opt-out-friend"
+          ],
+          "notes": [],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 6,
+          "id": "connected-text-grammar-classroom-preparation-rules",
+          "relationship": "stages",
+          "key": "arranged",
+          "acceptedAnswers": 2,
+          "cueText": "ctg-cue-4",
+          "judgments": "connected-text-grammar/stages",
+          "glossSpans": [
+            23,
+            10,
+            10,
+            3
+          ],
+          "previous": "connected-text-grammar-lunch-opt-out-friend",
+          "next": "connected-text-grammar-classroom-preparation-list",
+          "pairRole": [
+            "first of pair connected-text-grammar-classroom-preparation-rules/connected-text-grammar-classroom-preparation-list"
+          ],
+          "notes": [
+            "Explanation omits the list sentences; the wrong rationale is rephrased."
+          ],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 7,
+          "id": "connected-text-grammar-classroom-preparation-list",
+          "relationship": "stages",
+          "key": "prepare",
+          "acceptedAnswers": 2,
+          "cueText": "ctg-cue-4",
+          "judgments": "connected-text-grammar/stages",
+          "glossSpans": [
+            23,
+            10,
+            10,
+            3
+          ],
+          "previous": "connected-text-grammar-classroom-preparation-rules",
+          "next": "connected-text-grammar-changed-meeting-place-old",
+          "pairRole": [
+            "second of pair connected-text-grammar-classroom-preparation-rules/connected-text-grammar-classroom-preparation-list"
+          ],
+          "notes": [],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 8,
+          "id": "connected-text-grammar-changed-meeting-place-old",
+          "relationship": "stages",
+          "key": "arranged",
+          "acceptedAnswers": 2,
+          "cueText": "ctg-cue-5",
+          "judgments": "connected-text-grammar/stages",
+          "glossSpans": [
+            18,
+            8,
+            8,
+            2
+          ],
+          "previous": "connected-text-grammar-classroom-preparation-list",
+          "next": "connected-text-grammar-changed-meeting-place-new",
+          "pairRole": [
+            "first of pair connected-text-grammar-changed-meeting-place-old/connected-text-grammar-changed-meeting-place-new"
+          ],
+          "notes": [
+            "Explanation omits the new-notice sentences; the wrong rationale drops 'the upcoming printing concerns the new notices'."
+          ],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 9,
+          "id": "connected-text-grammar-changed-meeting-place-new",
+          "relationship": "stages",
+          "key": "prepare",
+          "acceptedAnswers": 2,
+          "cueText": "ctg-cue-5",
+          "judgments": "connected-text-grammar/stages",
+          "glossSpans": [
+            18,
+            8,
+            8,
+            2
+          ],
+          "previous": "connected-text-grammar-changed-meeting-place-old",
+          "next": "connected-text-grammar-cooking-handover-vegetables",
+          "pairRole": [
+            "second of pair connected-text-grammar-changed-meeting-place-old/connected-text-grammar-changed-meeting-place-new"
+          ],
+          "notes": [],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 10,
+          "id": "connected-text-grammar-cooking-handover-vegetables",
+          "relationship": "stages",
+          "key": "arranged",
+          "acceptedAnswers": 2,
+          "cueText": "ctg-cue-6",
+          "judgments": "connected-text-grammar/stages",
+          "glossSpans": [
+            21,
+            8,
+            12,
+            1
+          ],
+          "previous": "connected-text-grammar-changed-meeting-place-new",
+          "next": "connected-text-grammar-cooking-handover-meat",
+          "pairRole": [
+            "first of pair connected-text-grammar-cooking-handover-vegetables/connected-text-grammar-cooking-handover-meat"
+          ],
+          "notes": [
+            "Explanation omits the meat sentences."
+          ],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 11,
+          "id": "connected-text-grammar-cooking-handover-meat",
+          "relationship": "stages",
+          "key": "prepare",
+          "acceptedAnswers": 2,
+          "cueText": "ctg-cue-6",
+          "judgments": "connected-text-grammar/stages",
+          "glossSpans": [
+            21,
+            8,
+            12,
+            1
+          ],
+          "previous": "connected-text-grammar-cooking-handover-vegetables",
+          "next": null,
+          "pairRole": [
+            "second of pair connected-text-grammar-cooking-handover-vegetables/connected-text-grammar-cooking-handover-meat"
+          ],
+          "notes": [],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        }
+      ],
+      "grammar/sentence-composition-intermediate.json": [
+        {
+          "index": 0,
+          "id": "sentence-composition-intermediate-station-distance",
+          "relationship": "kurabete",
+          "key": "kurabete-a",
+          "acceptedAnswers": 2,
+          "cueText": "sci-cue-1",
+          "judgments": "sentence-composition-intermediate/kurabete",
+          "glossSpans": [
+            14,
+            8,
+            6,
+            0
+          ],
+          "previous": null,
+          "next": "sentence-composition-intermediate-apple-prices",
+          "pairRole": [],
+          "notes": [],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 1,
+          "id": "sentence-composition-intermediate-apple-prices",
+          "relationship": "kurabete",
+          "key": "kurabete-b",
+          "acceptedAnswers": 2,
+          "cueText": "sci-cue-1",
+          "judgments": "sentence-composition-intermediate/kurabete",
+          "glossSpans": [
+            14,
+            8,
+            6,
+            0
+          ],
+          "previous": "sentence-composition-intermediate-station-distance",
+          "next": "sentence-composition-intermediate-summer-heat",
+          "pairRole": [],
+          "notes": [],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 2,
+          "id": "sentence-composition-intermediate-summer-heat",
+          "relationship": "kurabete",
+          "key": "kurabete-a",
+          "acceptedAnswers": 2,
+          "cueText": "sci-cue-1",
+          "judgments": "sentence-composition-intermediate/kurabete",
+          "glossSpans": [
+            12,
+            7,
+            5,
+            0
+          ],
+          "previous": "sentence-composition-intermediate-apple-prices",
+          "next": "sentence-composition-intermediate-brothers-height",
+          "pairRole": [],
+          "notes": [],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 3,
+          "id": "sentence-composition-intermediate-brothers-height",
+          "relationship": "kurabete",
+          "key": "kurabete-b",
+          "acceptedAnswers": 2,
+          "cueText": "sci-cue-1",
+          "judgments": "sentence-composition-intermediate/kurabete",
+          "glossSpans": [
+            9,
+            5,
+            4,
+            0
+          ],
+          "previous": "sentence-composition-intermediate-summer-heat",
+          "next": "sentence-composition-intermediate-daughter-letters",
+          "pairRole": [],
+          "notes": [],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 4,
+          "id": "sentence-composition-intermediate-daughter-letters",
+          "relationship": "nitotte",
+          "key": "nitotte-a",
+          "acceptedAnswers": 2,
+          "cueText": "sci-cue-2",
+          "judgments": "sentence-composition-intermediate/nitotte",
+          "glossSpans": [
+            16,
+            12,
+            4,
+            0
+          ],
+          "previous": "sentence-composition-intermediate-brothers-height",
+          "next": "sentence-composition-intermediate-senior-explanation",
+          "pairRole": [],
+          "notes": [],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 5,
+          "id": "sentence-composition-intermediate-senior-explanation",
+          "relationship": "nitotte",
+          "key": "nitotte-b",
+          "acceptedAnswers": 2,
+          "cueText": "sci-cue-2",
+          "judgments": "sentence-composition-intermediate/nitotte",
+          "glossSpans": [
+            13,
+            8,
+            5,
+            0
+          ],
+          "previous": "sentence-composition-intermediate-daughter-letters",
+          "next": "sentence-composition-intermediate-grandchild-smile",
+          "pairRole": [],
+          "notes": [],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 6,
+          "id": "sentence-composition-intermediate-grandchild-smile",
+          "relationship": "nitotte",
+          "key": "nitotte-b",
+          "acceptedAnswers": 2,
+          "cueText": "sci-cue-2",
+          "judgments": "sentence-composition-intermediate/nitotte",
+          "glossSpans": [
+            12,
+            7,
+            5,
+            0
+          ],
+          "previous": "sentence-composition-intermediate-senior-explanation",
+          "next": "sentence-composition-intermediate-sister-cooking",
+          "pairRole": [],
+          "notes": [],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 7,
+          "id": "sentence-composition-intermediate-sister-cooking",
+          "relationship": "nitotte",
+          "key": "nitotte-a",
+          "acceptedAnswers": 2,
+          "cueText": "sci-cue-2",
+          "judgments": "sentence-composition-intermediate/nitotte",
+          "glossSpans": [
+            14,
+            9,
+            5,
+            0
+          ],
+          "previous": "sentence-composition-intermediate-grandchild-smile",
+          "next": "sentence-composition-intermediate-angry-customer",
+          "pairRole": [],
+          "notes": [],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 8,
+          "id": "sentence-composition-intermediate-angry-customer",
+          "relationship": "taishite",
+          "key": "taishite-a",
+          "acceptedAnswers": 2,
+          "cueText": "sci-cue-3",
+          "judgments": "sentence-composition-intermediate/taishite",
+          "glossSpans": [
+            15,
+            10,
+            5,
+            0
+          ],
+          "previous": "sentence-composition-intermediate-sister-cooking",
+          "next": "sentence-composition-intermediate-school-rules",
+          "pairRole": [],
+          "notes": [
+            "佐藤さん has no gender in Japanese; Russian past tense needs one, and masculine «извинился» is used (deviations)."
+          ],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 9,
+          "id": "sentence-composition-intermediate-school-rules",
+          "relationship": "taishite",
+          "key": "taishite-b",
+          "acceptedAnswers": 2,
+          "cueText": "sci-cue-3",
+          "judgments": "sentence-composition-intermediate/taishite",
+          "glossSpans": [
+            12,
+            8,
+            4,
+            0
+          ],
+          "previous": "sentence-composition-intermediate-angry-customer",
+          "next": "sentence-composition-intermediate-son-lie",
+          "pairRole": [],
+          "notes": [],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 10,
+          "id": "sentence-composition-intermediate-son-lie",
+          "relationship": "taishite",
+          "key": "taishite-a",
+          "acceptedAnswers": 2,
+          "cueText": "sci-cue-3",
+          "judgments": "sentence-composition-intermediate/taishite",
+          "glossSpans": [
+            13,
+            9,
+            4,
+            0
+          ],
+          "previous": "sentence-composition-intermediate-school-rules",
+          "next": "sentence-composition-intermediate-kind-sister",
+          "pairRole": [],
+          "notes": [],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 11,
+          "id": "sentence-composition-intermediate-kind-sister",
+          "relationship": "taishite",
+          "key": "taishite-b",
+          "acceptedAnswers": 2,
+          "cueText": "sci-cue-3",
+          "judgments": "sentence-composition-intermediate/taishite",
+          "glossSpans": [
+            15,
+            11,
+            4,
+            0
+          ],
+          "previous": "sentence-composition-intermediate-son-lie",
+          "next": "sentence-composition-intermediate-manager-greeting",
+          "pairRole": [],
+          "notes": [],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 12,
+          "id": "sentence-composition-intermediate-manager-greeting",
+          "relationship": "kawatte",
+          "key": "kawatte-a",
+          "acceptedAnswers": 2,
+          "cueText": "sci-cue-4",
+          "judgments": "sentence-composition-intermediate/kawatte",
+          "glossSpans": [
+            12,
+            8,
+            4,
+            0
+          ],
+          "previous": "sentence-composition-intermediate-kind-sister",
+          "next": "sentence-composition-intermediate-dinner-turn",
+          "pairRole": [],
+          "notes": [],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 13,
+          "id": "sentence-composition-intermediate-dinner-turn",
+          "relationship": "kawatte",
+          "key": "kawatte-b",
+          "acceptedAnswers": 2,
+          "cueText": "sci-cue-4",
+          "judgments": "sentence-composition-intermediate/kawatte",
+          "glossSpans": [
+            14,
+            10,
+            4,
+            0
+          ],
+          "previous": "sentence-composition-intermediate-manager-greeting",
+          "next": "sentence-composition-intermediate-teacher-cold",
+          "pairRole": [],
+          "notes": [],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 14,
+          "id": "sentence-composition-intermediate-teacher-cold",
+          "relationship": "kawatte",
+          "key": "kawatte-b",
+          "acceptedAnswers": 2,
+          "cueText": "sci-cue-4",
+          "judgments": "sentence-composition-intermediate/kawatte",
+          "glossSpans": [
+            16,
+            10,
+            6,
+            0
+          ],
+          "previous": "sentence-composition-intermediate-dinner-turn",
+          "next": "sentence-composition-intermediate-injured-player",
+          "pairRole": [],
+          "notes": [
+            "The target genders the persons (Ms Yamada, Mr Hayashi); Russian follows it: «учительницы Ямады», «учитель Хаяси»."
+          ],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 15,
+          "id": "sentence-composition-intermediate-injured-player",
+          "relationship": "kawatte",
+          "key": "kawatte-a",
+          "acceptedAnswers": 2,
+          "cueText": "sci-cue-4",
+          "judgments": "sentence-composition-intermediate/kawatte",
+          "glossSpans": [
+            11,
+            7,
+            4,
+            0
+          ],
+          "previous": "sentence-composition-intermediate-teacher-cold",
+          "next": "sentence-composition-intermediate-power-cut",
+          "pairRole": [],
+          "notes": [],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 16,
+          "id": "sentence-composition-intermediate-power-cut",
+          "relationship": "totan",
+          "key": "totan-a",
+          "acceptedAnswers": 1,
+          "cueText": "sci-cue-5",
+          "judgments": "sentence-composition-intermediate/totan",
+          "glossSpans": [
+            11,
+            7,
+            4,
+            0
+          ],
+          "previous": "sentence-composition-intermediate-injured-player",
+          "next": "sentence-composition-intermediate-barking-dog",
+          "pairRole": [],
+          "notes": [],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 17,
+          "id": "sentence-composition-intermediate-barking-dog",
+          "relationship": "totan",
+          "key": "totan-b",
+          "acceptedAnswers": 1,
+          "cueText": "sci-cue-5",
+          "judgments": "sentence-composition-intermediate/totan",
+          "glossSpans": [
+            12,
+            8,
+            4,
+            0
+          ],
+          "previous": "sentence-composition-intermediate-power-cut",
+          "next": "sentence-composition-intermediate-rainbow",
+          "pairRole": [],
+          "notes": [],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 18,
+          "id": "sentence-composition-intermediate-rainbow",
+          "relationship": "totan",
+          "key": "totan-a",
+          "acceptedAnswers": 1,
+          "cueText": "sci-cue-5",
+          "judgments": "sentence-composition-intermediate/totan",
+          "glossSpans": [
+            11,
+            6,
+            5,
+            0
+          ],
+          "previous": "sentence-composition-intermediate-barking-dog",
+          "next": "sentence-composition-intermediate-shop-opening",
+          "pairRole": [],
+          "notes": [],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 19,
+          "id": "sentence-composition-intermediate-shop-opening",
+          "relationship": "totan",
+          "key": "totan-b",
+          "acceptedAnswers": 1,
+          "cueText": "sci-cue-5",
+          "judgments": "sentence-composition-intermediate/totan",
+          "glossSpans": [
+            14,
+            9,
+            5,
+            0
+          ],
+          "previous": "sentence-composition-intermediate-rainbow",
+          "next": "sentence-composition-intermediate-leaving-home",
+          "pairRole": [],
+          "notes": [],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 20,
+          "id": "sentence-composition-intermediate-leaving-home",
+          "relationship": "yoto",
+          "key": "yoto-a",
+          "acceptedAnswers": 1,
+          "cueText": "sci-cue-6",
+          "judgments": "sentence-composition-intermediate/yoto",
+          "glossSpans": [
+            11,
+            7,
+            4,
+            0
+          ],
+          "previous": "sentence-composition-intermediate-shop-opening",
+          "next": "sentence-composition-intermediate-bedtime",
+          "pairRole": [],
+          "notes": [],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 21,
+          "id": "sentence-composition-intermediate-bedtime",
+          "relationship": "yoto",
+          "key": "yoto-b",
+          "acceptedAnswers": 1,
+          "cueText": "sci-cue-6",
+          "judgments": "sentence-composition-intermediate/yoto",
+          "glossSpans": [
+            13,
+            8,
+            5,
+            0
+          ],
+          "previous": "sentence-composition-intermediate-leaving-home",
+          "next": "sentence-composition-intermediate-train-door",
+          "pairRole": [],
+          "notes": [],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 22,
+          "id": "sentence-composition-intermediate-train-door",
+          "relationship": "yoto",
+          "key": "yoto-b",
+          "acceptedAnswers": 1,
+          "cueText": "sci-cue-6",
+          "judgments": "sentence-composition-intermediate/yoto",
+          "glossSpans": [
+            19,
+            11,
+            8,
+            0
+          ],
+          "previous": "sentence-composition-intermediate-bedtime",
+          "next": "sentence-composition-intermediate-cake-strawberry",
+          "pairRole": [],
+          "notes": [
+            "田中さん: masculine «собирался» (no gender in Japanese)."
+          ],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 23,
+          "id": "sentence-composition-intermediate-cake-strawberry",
+          "relationship": "yoto",
+          "key": "yoto-a",
+          "acceptedAnswers": 1,
+          "cueText": "sci-cue-6",
+          "judgments": "sentence-composition-intermediate/yoto",
+          "glossSpans": [
+            17,
+            10,
+            7,
+            0
+          ],
+          "previous": "sentence-composition-intermediate-train-door",
+          "next": "sentence-composition-intermediate-station-ride",
+          "pairRole": [],
+          "notes": [],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 24,
+          "id": "sentence-composition-intermediate-station-ride",
+          "relationship": "okage",
+          "key": "okage-a",
+          "acceptedAnswers": 2,
+          "cueText": "sci-cue-7",
+          "judgments": "sentence-composition-intermediate/okage",
+          "glossSpans": [
+            9,
+            6,
+            3,
+            0
+          ],
+          "previous": "sentence-composition-intermediate-cake-strawberry",
+          "next": "sentence-composition-intermediate-new-colleague",
+          "pairRole": [],
+          "notes": [],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 25,
+          "id": "sentence-composition-intermediate-new-colleague",
+          "relationship": "okage",
+          "key": "okage-b",
+          "acceptedAnswers": 2,
+          "cueText": "sci-cue-7",
+          "judgments": "sentence-composition-intermediate/okage",
+          "glossSpans": [
+            15,
+            9,
+            6,
+            0
+          ],
+          "previous": "sentence-composition-intermediate-station-ride",
+          "next": "sentence-composition-intermediate-lost-wallet",
+          "pairRole": [],
+          "notes": [
+            "山田さん: masculine «смог» (no gender in Japanese).",
+            "覚えられました is glossed «осваивать; запоминать; здесь — смочь освоить (прошедшее время)»; it names the printed potential form, not a role."
+          ],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 26,
+          "id": "sentence-composition-intermediate-lost-wallet",
+          "relationship": "okage",
+          "key": "okage-b",
+          "acceptedAnswers": 2,
+          "cueText": "sci-cue-7",
+          "judgments": "sentence-composition-intermediate/okage",
+          "glossSpans": [
+            12,
+            8,
+            4,
+            0
+          ],
+          "previous": "sentence-composition-intermediate-new-colleague",
+          "next": "sentence-composition-intermediate-bedtime-stories",
+          "pairRole": [],
+          "notes": [
+            "Context gloss 見つけてくれました «находить (для него)» keeps the くれる direction of the context sentence, as the target gloss does; it restates the context, not the order."
+          ],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 27,
+          "id": "sentence-composition-intermediate-bedtime-stories",
+          "relationship": "okage",
+          "key": "okage-a",
+          "acceptedAnswers": 2,
+          "cueText": "sci-cue-7",
+          "judgments": "sentence-composition-intermediate/okage",
+          "glossSpans": [
+            11,
+            7,
+            4,
+            0
+          ],
+          "previous": "sentence-composition-intermediate-lost-wallet",
+          "next": "sentence-composition-intermediate-study-abroad",
+          "pairRole": [],
+          "notes": [
+            "Context gloss 読んでくれました «читать (для меня)», as in lost-wallet."
+          ],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 28,
+          "id": "sentence-composition-intermediate-study-abroad",
+          "relationship": "tame",
+          "key": "tame-a",
+          "acceptedAnswers": 1,
+          "cueText": "sci-cue-8",
+          "judgments": "sentence-composition-intermediate/tame",
+          "glossSpans": [
+            13,
+            8,
+            5,
+            0
+          ],
+          "previous": "sentence-composition-intermediate-bedtime-stories",
+          "next": "sentence-composition-intermediate-marathon",
+          "pairRole": [],
+          "notes": [],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 29,
+          "id": "sentence-composition-intermediate-marathon",
+          "relationship": "tame",
+          "key": "tame-b",
+          "acceptedAnswers": 1,
+          "cueText": "sci-cue-8",
+          "judgments": "sentence-composition-intermediate/tame",
+          "glossSpans": [
+            10,
+            6,
+            4,
+            0
+          ],
+          "previous": "sentence-composition-intermediate-study-abroad",
+          "next": "sentence-composition-intermediate-commute",
+          "pairRole": [
+            "first of pair sentence-composition-intermediate-marathon/sentence-composition-intermediate-commute"
+          ],
+          "notes": [],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 30,
+          "id": "sentence-composition-intermediate-commute",
+          "relationship": "tame",
+          "key": "tame-b",
+          "acceptedAnswers": 1,
+          "cueText": "sci-cue-8",
+          "judgments": "sentence-composition-intermediate/tame",
+          "glossSpans": [
+            19,
+            12,
+            7,
+            0
+          ],
+          "previous": "sentence-composition-intermediate-marathon",
+          "next": "sentence-composition-intermediate-family-visit",
+          "pairRole": [
+            "second of pair sentence-composition-intermediate-marathon/sentence-composition-intermediate-commute"
+          ],
+          "notes": [],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 31,
+          "id": "sentence-composition-intermediate-family-visit",
+          "relationship": "tame",
+          "key": "tame-a",
+          "acceptedAnswers": 1,
+          "cueText": "sci-cue-8",
+          "judgments": "sentence-composition-intermediate/tame",
+          "glossSpans": [
+            13,
+            8,
+            5,
+            0
+          ],
+          "previous": "sentence-composition-intermediate-commute",
+          "next": "sentence-composition-intermediate-grandmother-song",
+          "pairRole": [],
+          "notes": [],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 32,
+          "id": "sentence-composition-intermediate-grandmother-song",
+          "relationship": "tabi",
+          "key": "tabi-a",
+          "acceptedAnswers": 1,
+          "cueText": "sci-cue-9",
+          "judgments": "sentence-composition-intermediate/tabi",
+          "glossSpans": [
+            20,
+            15,
+            5,
+            0
+          ],
+          "previous": "sentence-composition-intermediate-family-visit",
+          "next": "sentence-composition-intermediate-travel-photos",
+          "pairRole": [],
+          "notes": [],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 33,
+          "id": "sentence-composition-intermediate-travel-photos",
+          "relationship": "tabi",
+          "key": "tabi-b",
+          "acceptedAnswers": 1,
+          "cueText": "sci-cue-9",
+          "judgments": "sentence-composition-intermediate/tabi",
+          "glossSpans": [
+            18,
+            13,
+            5,
+            0
+          ],
+          "previous": "sentence-composition-intermediate-grandmother-song",
+          "next": "sentence-composition-intermediate-confusing-station",
+          "pairRole": [],
+          "notes": [],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 34,
+          "id": "sentence-composition-intermediate-confusing-station",
+          "relationship": "tabi",
+          "key": "tabi-b",
+          "acceptedAnswers": 1,
+          "cueText": "sci-cue-9",
+          "judgments": "sentence-composition-intermediate/tabi",
+          "glossSpans": [
+            18,
+            13,
+            5,
+            0
+          ],
+          "previous": "sentence-composition-intermediate-travel-photos",
+          "next": "sentence-composition-intermediate-mother-calls",
+          "pairRole": [],
+          "notes": [],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        },
+        {
+          "index": 35,
+          "id": "sentence-composition-intermediate-mother-calls",
+          "relationship": "tabi",
+          "key": "tabi-a",
+          "acceptedAnswers": 1,
+          "cueText": "sci-cue-9",
+          "judgments": "sentence-composition-intermediate/tabi",
+          "glossSpans": [
+            18,
+            13,
+            5,
+            0
+          ],
+          "previous": "sentence-composition-intermediate-confusing-station",
+          "next": null,
+          "pairRole": [],
+          "notes": [
+            "言われる is glossed «говорить; здесь — страдательный залог»: it names the printed passive form and does not say which clause takes たびに."
+          ],
+          "verdict": "no pre-answer disclosure found by the author in the item texts or the preceding feedback (choices hidden and shown); article priming and label limits are recorded separately"
+        }
+      ]
+    }
+  },
+  "spanDeviations": {
+    "count": 0,
+    "note": "No span is added, removed or moved. Every span's start, end, text, reading and headword equals the target; only glosses are translated."
+  },
+  "plannedAdaptations": {
+    "articles/sentence-composition-and-text-grammar.md": [
+      "W31: Translate the complete pinned article (target 371 lines, RU 367 lines). Tables, examples, quotations and all Japanese are kept; the only Japanese addition is a topic label (japaneseAdaptations).",
+      "W31: Line map: RU line = target line for l1-181; target l182-187 become RU l182-183; RU line = target line − 4 from target l188 to the end.",
+      "W31: The self-anchor links at target l7 and l8 become plain text naming the Russian section (anchorDecision). The l8 clause belongs to the fourth set and is adapted (fourthSetRestoration item 1).",
+      "W31: 17 links to 14 absent articles become plain-text topic labels (omittedOptionalLinks). The link to about-targets-and-perspectives.md (RU l138) is kept, and the 21 external links are byte-identical to the target.",
+      "W31: Four practice passages about the absent fourth set are adapted minimally (fourthSetRestoration); the passage-section teaching is translated in full.",
+      "W31: RU l96 adds «(X и Y в таблице — существительные или именные группы)»: the target table uses X and Y without defining them (target l96).",
+      "W31: RU l10 renders 'a starred-position shortcut' as «не сокращённый формат, где называют лишь фрагмент на месте со звёздочкой»."
+    ],
+    "grammar/sentence-composition.json": [
+      "W31: Each explanation starts «Перевод: текст — «…»; пересказ — «…»» (favors: «пересказ со стороны получателя»; recalled plans: «прежний план»). The Russian sentences come after the answer, as in W21-W29.",
+      "W31: Rationales give reasons only and start «Подходит: …» or «Не подходит: …». The target repeats the explanation as the key rationale; the Russian translation is given once, in the explanation. Japanese runs dropped by this are listed in japaneseAdaptations.",
+      "W31: Favor reports are one receiving-side action: umbrella-help «Я одолжил зонт у старшей сестры» (with «сестра оказала мне эту услугу»), directions-help «Друг получил от меня объяснение, как пройти», address-unavailable «Мне не удалось узнать адрес у друга», carrying-unavailable «Сестре не удалось добиться, чтобы я отнёс коробку». The target's 'received the umbrella-lending help' is not calqued.",
+      "W31: Passive instruction reports keep the target's perspective: «Младшей сестре было сказано мной принести тетрадь», «Мне было сказано служащим подождать у входа».",
+      "W31: Plan explanations name 前に in Japanese where the target says 'the before-clause'.",
+      "W31: wash-before-meal's explanation says «(фрагмент B)», as the target says 'chunk B'."
+    ],
+    "grammar/connected-text-grammar.json": [
+      "W31: Each explanation starts «Перевод: текст — «…»; итоговая фраза — «…»». In the first item of each pair (membership-friend, already-submitted-friend, lunch-opt-out-self, preparation-rules, meeting-place-old, cooking-vegetables), «фрагмент текста — «… […] …»» translates only the sentences that item needs. The full passage translation is in the second item's explanation (disclosureAudit.pairs). W29 did the same for pc-light-good-supported.",
+      "W31: Wrong rationales do not repeat the passage translation (the target repeats it in every rationale); they give the reason only.",
+      "W31: First-item wrong rationales do not state the partner's rule. membership-friend drops 'applies to members'. already-submitted-friend reads «Не подходит: друг ещё не подал заявление, а таким людям текст велит подать его сегодня. Если перенести на друга другое правило из текста, это условие потеряется.» instead of 'That incorrectly applies the already-submitted exception to the friend'. lunch-opt-out-self drops 'that a packed lunch is unnecessary'. meeting-place-old drops 'the stated upcoming printing concerns the new notices'. preparation-rules says «обещанием написать правила в будущем, о котором текст не говорит» for 'an unprovided future writing commitment'.",
+      "W31: Closing lines keep the contrasts: なければならない «должен…», なくてもいい «необязательно…»; てある «…написаны», «…напечатаны (и лежат готовыми)», «…нарезаны (и готовы)»; ておく «…заранее напишу», «…заранее напечатаю», «…заранее нарежу».",
+      "W31: The ticket says to move a solved Russian sentence into the explanation. No solved sentence was in a pre-answer field here, so the adaptation removes the partner-solving sentences from the first item's after-answer text instead."
+    ],
+    "grammar/sentence-composition-intermediate.json": [
+      "W31: Each explanation starts «Перевод: контекст — «…»; предложение — «…»».",
+      "W31: Rationales give reasons only, as in sentence-composition.",
+      "W31: The eight in-set next reasons share one Russian text, «Продолжите упражнения на порядок фрагментов с другой конструкцией N3.», as the target shares 'Continue ordering practice with another N3 pattern.'",
+      "W31: The title and the next reasons say N3, and the construction and facet labels keep the chunk letters A and B, as the target does (latinInLearnerText)."
+    ]
+  },
+  "japaneseAdaptations": {
+    "note": "Japanese runs of target learner strings that the Russian text drops or adds, by JSON path (zero-based exercise index) for the sets and by Russian line for the article. The drops are in rationales where the target repeats the explanation or names the markers; the Russian rationale gives the reason, and the explanation keeps the Japanese. The additions are «здесь — て-форма» glosses for the target's 'connecting form' and 前に in the plan explanations. Prompts, answers, option labels and evidence are unchanged.",
+    "grammar/sentence-composition.json": {
+      "exercises/0/options/0/rationale": "drops に, は",
+      "exercises/0/vocabulary/spans/3/gloss": "adds て",
+      "exercises/1/options/1/rationale": "drops に, は",
+      "exercises/1/vocabulary/spans/3/gloss": "adds て",
+      "exercises/2/options/0/rationale": "drops に, は",
+      "exercises/2/vocabulary/spans/5/gloss": "adds て",
+      "exercises/3/options/1/rationale": "drops は",
+      "exercises/3/vocabulary/spans/3/gloss": "adds て",
+      "exercises/4/options/0/rationale": "drops を",
+      "exercises/5/options/1/rationale": "drops を",
+      "exercises/6/options/0/rationale": "drops を",
+      "exercises/7/options/1/rationale": "drops を",
+      "exercises/7/vocabulary/spans/7/gloss": "adds て",
+      "exercises/8/explanation": "adds 前に",
+      "exercises/8/options/0/rationale": "drops 予定",
+      "exercises/9/explanation": "adds 前に",
+      "exercises/9/options/1/rationale": "drops 予定",
+      "exercises/10/explanation": "adds 前に",
+      "exercises/10/options/0/rationale": "drops 予定",
+      "exercises/10/vocabulary/spans/6/gloss": "adds て",
+      "exercises/11/explanation": "adds 前に",
+      "exercises/11/options/1/rationale": "drops 予定, 予定でした",
+      "exercises/11/vocabulary/spans/3/gloss": "adds て",
+      "exercises/11/vocabulary/spans/8/gloss": "adds て",
+      "exercises/13/vocabulary/spans/5/gloss": "adds て",
+      "exercises/14/vocabulary/spans/5/gloss": "adds て"
+    },
+    "grammar/connected-text-grammar.json": {},
+    "grammar/sentence-composition-intermediate.json": {
+      "exercises/0/options/0/rationale": "drops に比べて, は",
+      "exercises/0/vocabulary/spans/3/gloss": "adds て",
+      "exercises/1/options/1/rationale": "drops に比べて, は",
+      "exercises/2/options/0/rationale": "drops に比べて, は",
+      "exercises/3/options/1/rationale": "drops に比べて, は",
+      "exercises/6/vocabulary/spans/3/gloss": "adds て",
+      "exercises/8/vocabulary/spans/7/gloss": "adds て",
+      "exercises/9/vocabulary/spans/3/gloss": "adds て",
+      "exercises/10/vocabulary/spans/5/gloss": "adds て",
+      "exercises/11/vocabulary/spans/8/gloss": "adds て",
+      "exercises/15/vocabulary/spans/2/gloss": "adds て",
+      "exercises/16/options/0/rationale": "drops とたん",
+      "exercises/17/options/1/rationale": "drops とたん",
+      "exercises/18/options/0/rationale": "drops とたん",
+      "exercises/19/options/1/rationale": "drops とたん",
+      "exercises/20/options/0/rationale": "drops が",
+      "exercises/20/vocabulary/spans/2/gloss": "adds て",
+      "exercises/21/options/1/rationale": "drops が",
+      "exercises/21/vocabulary/spans/2/gloss": "adds て",
+      "exercises/22/options/1/rationale": "drops が",
+      "exercises/23/options/0/rationale": "drops が",
+      "exercises/23/vocabulary/spans/8/gloss": "adds て",
+      "exercises/26/vocabulary/spans/5/gloss": "adds て",
+      "exercises/28/options/0/rationale": "drops ために",
+      "exercises/29/options/1/rationale": "drops ために",
+      "exercises/30/options/1/rationale": "drops ために",
+      "exercises/31/options/0/rationale": "drops ために",
+      "exercises/32/options/0/rationale": "drops たびに",
+      "exercises/33/options/1/rationale": "drops たびに",
+      "exercises/34/options/1/rationale": "drops たびに",
+      "exercises/35/options/0/rationale": "drops たびに"
+    },
+    "articles/sentence-composition-and-text-grammar.md": {
+      "l81-82": "かどうか moves from l81 to l82 by line wrapping; no change in the text.",
+      "l332": "adds である, となっている, ずに, なし, ことか: the Russian topic label of the absent written-register-and-casual-markers article keeps the Japanese of the target title."
+    }
+  },
+  "latinInLearnerText": {
+    "note": "W23-W29 set learner texts had no Latin letters. Here the prompts print chunk letters (〔A：…〕) and the target labels name them, so the Russian labels keep A and B; the target's N3 stays in the sentence-composition-intermediate title and next reasons. connected-text-grammar has none. The counts below are computed from the files; a closure guard would need exactly these runs on a whitelist.",
+    "grammar/sentence-composition.json": {
+      "runs": {
+        "A": 4,
+        "B": 5
+      },
+      "fields": 9,
+      "paths": [
+        "constructions/4/label",
+        "constructions/5/label",
+        "constructions/6/label",
+        "constructions/7/label",
+        "exercises/9/explanation",
+        "introductionGroups/2/facets/0/label",
+        "introductionGroups/2/facets/1/label",
+        "introductionGroups/3/facets/0/label",
+        "introductionGroups/3/facets/1/label"
+      ]
+    },
+    "grammar/connected-text-grammar.json": {
+      "runs": {},
+      "fields": 0,
+      "paths": []
+    },
+    "grammar/sentence-composition-intermediate.json": {
+      "runs": {
+        "N3": 9,
+        "A": 18,
+        "B": 18
+      },
+      "fields": 45,
+      "paths": [
+        "constructions/0/label",
+        "constructions/1/label",
+        "constructions/10/label",
+        "constructions/11/label",
+        "constructions/12/label",
+        "constructions/13/label",
+        "constructions/14/label",
+        "constructions/15/label",
+        "constructions/16/label",
+        "constructions/17/label",
+        "constructions/2/label",
+        "constructions/3/label",
+        "constructions/4/label",
+        "constructions/5/label",
+        "constructions/6/label",
+        "constructions/7/label",
+        "constructions/8/label",
+        "constructions/9/label",
+        "introductionGroups/0/facets/0/label",
+        "introductionGroups/0/facets/1/label",
+        "introductionGroups/0/next/0/reason",
+        "introductionGroups/1/facets/0/label",
+        "introductionGroups/1/facets/1/label",
+        "introductionGroups/1/next/0/reason",
+        "introductionGroups/2/facets/0/label",
+        "introductionGroups/2/facets/1/label",
+        "introductionGroups/2/next/0/reason",
+        "introductionGroups/3/facets/0/label",
+        "introductionGroups/3/facets/1/label",
+        "introductionGroups/3/next/0/reason",
+        "introductionGroups/4/facets/0/label",
+        "introductionGroups/4/facets/1/label",
+        "introductionGroups/4/next/0/reason",
+        "introductionGroups/5/facets/0/label",
+        "introductionGroups/5/facets/1/label",
+        "introductionGroups/5/next/0/reason",
+        "introductionGroups/6/facets/0/label",
+        "introductionGroups/6/facets/1/label",
+        "introductionGroups/6/next/0/reason",
+        "introductionGroups/7/facets/0/label",
+        "introductionGroups/7/facets/1/label",
+        "introductionGroups/7/next/0/reason",
+        "introductionGroups/8/facets/0/label",
+        "introductionGroups/8/facets/1/label",
+        "title"
+      ]
+    }
+  },
+  "glossary": [
+    [
+      "chunk",
+      "фрагмент"
+    ],
+    [
+      "labeled chunk (〔A：…〕)",
+      "фрагмент с буквой"
+    ],
+    [
+      "ordering (a chunk sentence)",
+      "порядок фрагментов"
+    ],
+    [
+      "report (of a scene)",
+      "пересказ"
+    ],
+    [
+      "reported instruction",
+      "переданное указание"
+    ],
+    [
+      "instruction giver / addressee",
+      "тот, кто даёт указание / тот, кому его дают"
+    ],
+    [
+      "receiving-side favor",
+      "услуга со стороны её получателя"
+    ],
+    [
+      "receiving-side report",
+      "пересказ со стороны получателя"
+    ],
+    [
+      "receiving participant",
+      "получатель услуги"
+    ],
+    [
+      "would-be receiving participant",
+      "тот, кто хотел получить услугу"
+    ],
+    [
+      "stated plan / current plan / recalled plan",
+      "названный план / текущий план / прежний план"
+    ],
+    [
+      "embedded (whether) question",
+      "встроенный вопрос"
+    ],
+    [
+      "established event",
+      "установленное событие"
+    ],
+    [
+      "closing report",
+      "итоговая фраза"
+    ],
+    [
+      "passage",
+      "текст (связный текст)"
+    ],
+    [
+      "connective",
+      "связующее выражение"
+    ],
+    [
+      "required / not required",
+      "обязательно / необязательно"
+    ],
+    [
+      "result already in place (てある)",
+      "уже имеющийся результат (намеренного действия)"
+    ],
+    [
+      "preparation (ておく)",
+      "подготовка, которую ещё предстоит сделать; «заранее …»"
+    ],
+    [
+      "standard of comparison (に比べて)",
+      "эталон сравнения"
+    ],
+    [
+      "point of view (にとって)",
+      "с чьей точки зрения дана оценка"
+    ],
+    [
+      "target of an action or attitude (に対して)",
+      "на кого направлено действие или отношение"
+    ],
+    [
+      "replacement (に代わって)",
+      "замена: тот, кого заменили / заменяющий человек"
+    ],
+    [
+      "credit (のおかげで)",
+      "заслуга: тот, кому обязаны результатом"
+    ],
+    [
+      "first event (たとたん)",
+      "первое событие; второе следует сразу"
+    ],
+    [
+      "interrupted intention (ようとしたとき)",
+      "тот, кто собирался действовать / тот, кто прервал"
+    ],
+    [
+      "purpose (ために)",
+      "цель / шаг"
+    ],
+    [
+      "recurring occasion (たびに)",
+      "повторяющийся случай"
+    ],
+    [
+      "volitional form",
+      "волевая форма"
+    ]
+  ],
+  "glossaryReused": {
+    "эталон сравнения": "W27 (grammar/comparison-role-relations.json; w27-grammar-scope.json)",
+    "точка зрения, с точки зрения": "W29 (w29-grammar-scope.json glossary) and articles/about-targets-and-perspectives.md",
+    "на кого направлено": "articles/about-targets-and-perspectives.md",
+    "встроенный вопрос": "W29 (grammar/basis-field-viewpoint.json)",
+    "связующее выражение": "W27 (w27-grammar-scope.json) and articles/about-targets-and-perspectives.md",
+    "gloss notes «здесь — прошедшее время», «здесь — て-форма», «здесь — отрицание», «здесь — страдательный залог»": "W19-W29 sets (for example grammar/compound-relations.json, grammar/comparison-role-relations.json, grammar/basis-field-viewpoint.json)",
+    "さん «вежливое обращение к человеку (господин, госпожа)»; surnames «X (фамилия)»": "W27 (grammar/comparison-role-relations.json)",
+    "six absent-topic labels": "see omittedOptionalLinksNote (labelSource)"
+  },
+  "glossaryNotes": [
+    "No Japanese frame is equated with a Russian preposition or case: «по сравнению с», «для», «перед», «вместо», «благодаря», «как только», «когда … собирался», «чтобы», «каждый раз, когда», «перед тем, как» are renderings of whole sentences in context.",
+    "One term per concept, as listed in glossary; 会員 is «член» in glosses and in the article's passage section.",
+    "Gloss form notes: «здесь — прошедшее время»; «здесь — て-форма» for the target's 'connecting form'; «здесь — ещё не сделано» for ていない; «здесь — волевая форма» (new); «здесь — отрицание»; «здесь — страдательный залог». A target gloss 'will X' becomes the plain infinitive, so no gloss asserts a gendered past or a future.",
+    "Where Russian grammar needs a gender and the Japanese gives none (私, 佐藤さん, 田中さん, 木村さん, 山田さん in new-colleague), masculine forms are used. Persons that the target or the Japanese genders (姉, 妹, 母, 祖母, Ms Yamada and Mr Hayashi in teacher-cold) keep their gender.",
+    "Absent topics are named «тема «…»» in running text with a Russian rendering of the target article title; learner prose never says that an article, set or question is absent."
+  ],
+  "article": {
+    "path": "articles/sentence-composition-and-text-grammar.md",
+    "title": "«От фрагментов предложения к грамматике связного текста» (target: 'From sentence chunks to connected grammar')",
+    "headings": "16 headings, the same structure as the target. RU heading lines: 1, 12, 23, 55, 70, 87, 94, 114, 131, 146, 180, 185, 255, 269, 282, 338 (target: 1, 12, 23, 55, 70, 87, 94, 114, 131, 146, 180, 189, 259, 273, 286, 342).",
+    "lineOffsetNote": "RU line = target line for l1-181; target l182-187 → RU l182-183; RU line = target line − 4 for target l188-371."
+  },
+  "omittedOptionalLinks": {
+    "articles/sentence-composition-and-text-grammar.md": [
+      "benefactive-actions.md",
+      "embedded-questions-and-reports.md",
+      "volition-plans-and-goals.md",
+      "comparisons-change-and-degree.md",
+      "reasons-and-contrasts.md",
+      "necessity-advice-and-instructions.md",
+      "japanese-actions-states-and-time.md",
+      "result-and-topic-connectives.md",
+      "correction-and-contrast-connectives.md",
+      "emphatic-causes-and-reason-connectives.md",
+      "written-register-and-casual-markers.md",
+      "passive-and-affected-participants.md",
+      "making-letting-and-being-made-to-act.md",
+      "actions-events-and-results.md"
+    ]
+  },
+  "omittedOptionalLinksNote": [
+    {
+      "destination": "benefactive-actions.md",
+      "targetLines": [
+        53,
+        339
+      ],
+      "russianLines": [
+        53,
+        335
+      ],
+      "targetTitle": "Doing things for others and asking favors",
+      "russianLabel": "Действия для других и просьбы об услуге",
+      "labelSource": "new, provisional"
+    },
+    {
+      "destination": "embedded-questions-and-reports.md",
+      "targetLines": [
+        53
+      ],
+      "russianLines": [
+        53
+      ],
+      "targetTitle": "Embedded questions, reports and noticing",
+      "russianLabel": "Встроенные вопросы, передача сведений и осознание",
+      "labelSource": "reused: articles/basis-field-and-viewpoint.md:217 (W29)"
+    },
+    {
+      "destination": "volition-plans-and-goals.md",
+      "targetLines": [
+        68,
+        141
+      ],
+      "russianLines": [
+        68,
+        141
+      ],
+      "targetTitle": "Volition, plans and goals",
+      "russianLabel": "Намерение, планы и цели",
+      "labelSource": "new, provisional"
+    },
+    {
+      "destination": "comparisons-change-and-degree.md",
+      "targetLines": [
+        139
+      ],
+      "russianLines": [
+        139
+      ],
+      "targetTitle": "Comparisons, changes and degree",
+      "russianLabel": "Сравнения, изменения и степень",
+      "labelSource": "reused: articles/comparison-and-role-relations.md:198 (W27)"
+    },
+    {
+      "destination": "reasons-and-contrasts.md",
+      "targetLines": [
+        140
+      ],
+      "russianLines": [
+        140
+      ],
+      "targetTitle": "Reasons, contrasts and conversational prefaces",
+      "russianLabel": "Причины, противопоставления и разговорные вступления",
+      "labelSource": "new, provisional"
+    },
+    {
+      "destination": "necessity-advice-and-instructions.md",
+      "targetLines": [
+        175
+      ],
+      "russianLines": [
+        175
+      ],
+      "targetTitle": "Necessity, advice and instructions",
+      "russianLabel": "Необходимость, советы и указания",
+      "labelSource": "new, provisional"
+    },
+    {
+      "destination": "japanese-actions-states-and-time.md",
+      "targetLines": [
+        176
+      ],
+      "russianLines": [
+        176
+      ],
+      "targetTitle": "Japanese actions, states, and time",
+      "russianLabel": "Действия, состояния и время",
+      "labelSource": "reused: articles/japanese-verb-foundations.md:20"
+    },
+    {
+      "destination": "result-and-topic-connectives.md",
+      "targetLines": [
+        178,
+        333
+      ],
+      "russianLines": [
+        178,
+        329
+      ],
+      "targetTitle": "Result and topic connectives",
+      "russianLabel": "Связующие выражения результата и темы",
+      "labelSource": "new, provisional"
+    },
+    {
+      "destination": "correction-and-contrast-connectives.md",
+      "targetLines": [
+        334
+      ],
+      "russianLines": [
+        330
+      ],
+      "targetTitle": "Correction and contrast connectives: not A but B, rather, instead, mind you",
+      "russianLabel": "Связующие выражения поправки и противопоставления",
+      "labelSource": "reused: articles/comparison-and-role-relations.md:206 (W27)"
+    },
+    {
+      "destination": "emphatic-causes-and-reason-connectives.md",
+      "targetLines": [
+        335
+      ],
+      "russianLines": [
+        331
+      ],
+      "targetTitle": "Emphatic causes, purpose and reason connectives",
+      "russianLabel": "Подчёркнутые причины, цель и связующие выражения причины",
+      "labelSource": "new, provisional"
+    },
+    {
+      "destination": "written-register-and-casual-markers.md",
+      "targetLines": [
+        336
+      ],
+      "russianLines": [
+        332
+      ],
+      "targetTitle": "Written register and negation: である, となっている, ずに, なし, ことか and casual markers",
+      "russianLabel": "Письменный стиль и отрицание: である, となっている, ずに, なし, ことか и разговорные показатели",
+      "labelSource": "new, provisional"
+    },
+    {
+      "destination": "passive-and-affected-participants.md",
+      "targetLines": [
+        337
+      ],
+      "russianLines": [
+        333
+      ],
+      "targetTitle": "Passive voice and affected participants",
+      "russianLabel": "Страдательный залог и затронутые участники",
+      "labelSource": "reused: articles/japanese-verb-foundations.md:119"
+    },
+    {
+      "destination": "making-letting-and-being-made-to-act.md",
+      "targetLines": [
+        338
+      ],
+      "russianLines": [
+        334
+      ],
+      "targetTitle": "Making, letting and being made to act",
+      "russianLabel": "Заставить, позволить и быть вынужденным действовать",
+      "labelSource": "reused: articles/japanese-verb-foundations.md:122"
+    },
+    {
+      "destination": "actions-events-and-results.md",
+      "targetLines": [
+        340
+      ],
+      "russianLines": [
+        336
+      ],
+      "targetTitle": "Actions, events and the state left behind",
+      "russianLabel": "Действия, события и оставшееся состояние",
+      "labelSource": "new, provisional"
+    }
+  ],
+  "keptLinks": [
+    {
+      "destination": "about-targets-and-perspectives.md",
+      "targetLine": 138,
+      "russianLine": 138,
+      "decision": "kept; the article is present at the base"
+    }
+  ],
+  "externalLinks": {
+    "count": 21,
+    "bunpro.jp": 19,
+    "jlpt.jp": 2,
+    "identicalToTarget": true
+  },
+  "anchorDecision": {
+    "decision": "no-anchor",
+    "fragments": [
+      {
+        "targetLine": 7,
+        "fragment": "#ordering-sentences-with-n3-patterns",
+        "russianLine": 8,
+        "russianText": "в разделе «Порядок фрагментов в предложениях с конструкциями N3»",
+        "russianHeadingLine": 87,
+        "slugThatWouldExist": "порядок-фрагментов-в-предложениях-с-конструкциями-n3"
+      },
+      {
+        "targetLine": 8,
+        "fragment": "#reading-a-whole-passage-before-filling-a-blank",
+        "russianLine": null,
+        "russianText": "removed with the fourth-set clause (fourthSetRestoration item 1); its restoration names the section as plain text",
+        "russianHeadingLine": 180,
+        "slugThatWouldExist": "прочитайте-весь-текст-прежде-чем-заполнять-пропуск"
+      }
+    ],
+    "evidence": "Applies the W27 and W29 anchorDecision: at client 0f1ddcd3, Markdown.kt l27 returns no target for a link that starts with '#'. No fragment link is kept, so no slug test is needed on this branch.",
+    "limit": "The author did not re-read the client at its current main; that recheck is the coordinator's."
+  },
+  "fourthSetRestoration": [
+    {
+      "item": 1,
+      "targetLines": "6-8",
+      "targetText": "This practice adds 16 sentence-composition questions and 12 closing-report questions across six short passages, plus 36 N3 ordering questions built on the patterns in [Ordering sentences with N3 patterns](#ordering-sentences-with-n3-patterns), and 46 passage gap-fill questions in [Reading a whole passage before filling a blank](#reading-a-whole-passage-before-filling-a-blank).",
+      "russianLines": "6-8",
+      "russianNow": "В упражнениях к этой статье — 16 заданий на составление предложения и 12 заданий на итоговую фразу по шести коротким текстам, а также 36 заданий на порядок фрагментов с конструкциями N3, которые разобраны в разделе «Порядок фрагментов в предложениях с конструкциями N3».",
+      "restoration": "В упражнениях к этой статье — 16 заданий на составление предложения и 12 заданий на итоговую фразу по шести коротким текстам, 36 заданий на порядок фрагментов с конструкциями N3, которые разобраны в разделе «Порядок фрагментов в предложениях с конструкциями N3», а также 46 заданий на заполнение пропуска в тексте к разделу «Прочитайте весь текст, прежде чем заполнять пропуск».",
+      "change": "drops the 46-question clause and its self-anchor; keeps 16, 12 and 36"
+    },
+    {
+      "item": 2,
+      "targetLines": "182-187",
+      "targetText": "The intermediate passage set uses short texts of about 130–200 characters, each with one blank. When a passage holds several decisions, it becomes several exercises. In each one, the other spot is printed with wording that is not one of the candidates, so you cannot rule out a candidate just because it already appears in the text. Most blanks sit inside the passage, not in its last line. If the passage shows the deciding information after the blank, read to the end before you choose. In typed mode the options are hidden, so the instruction line always lists every candidate.",
+      "russianLines": "182-183",
+      "russianNow": "Решающие сведения в связном тексте могут стоять и после пропуска. Поэтому дочитайте текст до конца, прежде чем выбирать.",
+      "restoration": "В наборе связных текстов уровня N3 тексты короткие, примерно 130–200 знаков, и в каждом один пропуск. Если в тексте нужно принять несколько решений, из него делают несколько заданий. В каждом из них другое такое место напечатано словами, которых нет среди вариантов, поэтому вариант нельзя отбросить лишь потому, что он уже встречается в тексте. Большинство пропусков стоит внутри текста, а не в его последней строке. Если решающие сведения стоят после пропуска, дочитайте текст до конца, прежде чем выбирать. В режиме ввода варианты скрыты, поэтому в строке задания всегда перечислены все варианты.",
+      "change": "keeps only the general reading advice; the set description returns with the set. «уровня N3» for 'intermediate' is provisional; the restoring unit decides."
+    },
+    {
+      "item": 3,
+      "targetLines": "288",
+      "targetText": "Some items reuse N4 forms. Their level reflects that, but the decision still needs the whole passage.",
+      "russianLines": "284",
+      "russianNow": "Здесь снова встречаются формы уровня N4, но выбор между ними всё равно требует всего текста.",
+      "restoration": "Некоторые задания снова используют формы уровня N4. Их уровень указан с учётом этого, но выбор всё равно требует всего текста.",
+      "change": "drops the claim about item levels"
+    },
+    {
+      "item": 4,
+      "targetLines": "351-354",
+      "targetText": "The N3 passage section practises choosing a connective from the rest of a passage (…), keeping one style through a text (である against です), and N4 contrasts decided by the whole story: passive against causative, てあげた against てもらった, and ていた, てあった and ておいた.",
+      "russianLines": "347-350",
+      "russianNow": "Раздел о связных текстах уровня N3 объясняет, как выбрать связующее выражение по остальному тексту (…), как выдержать один стиль во всём тексте (である против です) и как по всему рассказу решить противопоставления уровня N4: …",
+      "restoration": "Раздел о связных текстах уровня N3 отрабатывает выбор связующего выражения по остальному тексту (…), выдерживание одного стиля во всём тексте (である против です) и противопоставления уровня N4, которые решает весь рассказ: …",
+      "change": "'practises' becomes «объясняет»; the lists are unchanged"
+    },
+    {
+      "item": 5,
+      "targetLines": "354-355",
+      "targetText": "Levels are editorial estimates, because JLPT publishes no official grammar list; items whose decisive form is N4 are labelled N4.",
+      "russianLines": "350-351",
+      "russianNow": "Уровни — редакционная оценка, потому что JLPT не публикует официального списка грамматики.",
+      "restoration": "Уровни — редакционная оценка, потому что JLPT не публикует официального списка грамматики; задания, где решающая форма относится к N4, помечены уровнем N4.",
+      "change": "drops the N4-label clause"
+    }
+  ],
+  "fourthSetKeptTrueInBothTrees": [
+    {
+      "targetLine": 250,
+      "russianLines": "246-247",
+      "text": "In these passages, 代わりに has its substitution sense…",
+      "reason": "true of the article's own examples in that section"
+    },
+    {
+      "targetLine": 268,
+      "russianLine": 264,
+      "text": "If the blank opens a sentence, read to the end of that sentence before you choose the opener.",
+      "reason": "general reading advice; it claims no question"
+    }
+  ],
+  "articlePriming": {
+    "note": "The article is a lesson that the client opens separately from the sets; like the target, it works through some items. Target and RU share these line numbers (all are below l182). Completed: the article prints an item's accepted answer. Partial: the article prints a near sentence or a deciding form in another context.",
+    "completed": [
+      {
+        "exercise": "sentence-composition-clean-before-call",
+        "articleLine": 57,
+        "detail": "its only accepted answer, with translation"
+      },
+      {
+        "exercise": "sentence-composition-window-check",
+        "articleLines": [
+          72,
+          77
+        ],
+        "detail": "both accepted answers, with translations"
+      }
+    ],
+    "partial": [
+      {
+        "exercise": "sentence-composition-directions-help",
+        "articleLine": 27,
+        "detail": "the article's worked example 私は友達に道を教えてもらいました is this item's wrong option; in the item's context the roles are reversed"
+      },
+      {
+        "exercise": "sentence-composition-address-unavailable",
+        "articleLine": 37,
+        "detail": "the article explains 教えてもらえませんでした after its 道 examples; the item asks about 住所"
+      },
+      {
+        "exercise": "sentence-composition instructions items",
+        "articleLines": [
+          42,
+          45
+        ],
+        "detail": "the article contrasts 私は先生に待つように言いました and 私は先生に待つように言われました"
+      }
+    ]
+  },
+  "nextDecisions": [
+    {
+      "path": "grammar/sentence-composition-intermediate.json",
+      "entries": 8,
+      "chain": "kurabete → nitotte → taishite → kawatte → totan → yoto → okage → tame → tabi",
+      "decision": "kept",
+      "sourceReason": "Continue ordering practice with another N3 pattern.",
+      "russianReason": "Продолжите упражнения на порядок фрагментов с другой конструкцией N3."
+    },
+    {
+      "path": "grammar/sentence-composition.json",
+      "entries": 0
+    },
+    {
+      "path": "grammar/connected-text-grammar.json",
+      "entries": 0
+    }
+  ],
+  "nextShapeNote": "At the target d63eadf, no other grammar set has a next or requires entry into the 15 groups of these three sets (author scan of every target grammar/*.json), and no group of them has requires.",
+  "inboundClosure": "At the base beb3fceb, no RU learner file (articles/, grammar/, curriculum/, README.md) names the article path or a set id of this unit. Mentions exist only in docs: the w1 inventories and report, 139-…-inventory-001.json, w23-grammar-scope.json (inboundRestorationsNote, a source scan) and docs/translation-progress.json. No omittedOptionalLinks entry names them. At the target, the only article that links the new article is result-and-topic-connectives.md, which is absent in RU and belongs to its own unit.",
+  "curriculum": {
+    "curriculumGrammarJson": "absent at the base and stays absent",
+    "newGroupsPlacement": "The 15 new groups have no curriculum placement.",
+    "clientPresentation": "As W29 recorded from client 0f1ddcd3 source (not run on a device): without curriculum/grammar.json the client shows grammar_no_chapters and keeps the group and set browser. The author did not re-read the client."
+  },
+  "deviations": [
+    "Latin letters in set learner text: A and B in 4 sentence-composition construction labels, 4 facet labels and 1 explanation, and in 18 sentence-composition-intermediate construction labels and 18 facet labels; N3 in the sentence-composition-intermediate title and its 8 next reasons. W23-W29 had none (latinInLearnerText).",
+    "«здесь — て-форма» renders the target's 'connecting form' (W27/W29 precedent), not a literal «соединительная форма».",
+    "Eight absent-topic labels are new and provisional (omittedOptionalLinksNote); a later unit may rename them.",
+    "Masculine forms for persons that the Japanese leaves ungendered (glossaryNotes).",
+    "New gloss term «волевая форма»; the author found no earlier RU term for the volitional form in the base's grammar sets, articles or scope records.",
+    "The ticket's figures were recounted at the target d63eadf and all match: article 371 lines, 24,183 bytes, 16 headings; sets 95,764, 84,982 and 212,246 bytes; 16, 12 and 36 exercises; 207, 250 and 496 spans; 12, 12 and 20 items with more than one accepted answer; one evidence text per set; no requires and no word field; fourth set 46 exercises. The RU article has 367 lines (fourthSetRestoration)."
+  ],
+  "limits": [
+    "No independent review has run; every judgment here is the author's.",
+    "Construction and facet labels name the key chunk letter, as the target's do. Whether the client shows an item's facet before the answer was not checked (UNVERIFIED).",
+    "The client's anchor behaviour at its current main was not re-read (UNVERIFIED there); the W27/W29 reading at 0f1ddcd3 is applied.",
+    "Vocabulary coverage records for the 64 exercises are not on this branch; grammar_vocabulary.py check lists them as 'no coverage record'.",
+    "Validator runs are author checks in this worktree, not CI.",
+    "Russian naturalness is the author's judgment; no native-speaker review is claimed.",
+    "The leak scan matches exact strings; it does not prove that no paraphrase settles a later item. The author's reading covers paraphrase."
+  ],
+  "authorChecks": {
+    "note": "Run by the author in this worktree on the files of this record; not CI.",
+    "tools/build_manifest.py": "exit 0; 'manifest.json: 7241 files incl. 3 images, 2 scene catalogs, 0 listening passages, 0 curriculum catalogs, 0 listening tasks, version bc70e03329f0943d'",
+    "tools/validate.py": "exit 0; '0 error(s)'",
+    "tools/validate_grammar.py": "exit 0; no output",
+    "tools/validate_grammar_vocabulary.py": "exit 0; no output",
+    "tools/grammar_vocabulary.py check": "exit 1; 64 'no coverage record' lines, one per new exercise, then 'Vocabulary coverage: 339/339 reviewed prompts; stage=pilot' (expected before the coordinator's vocabulary records)",
+    "tools/check_content_budget.py": "exit 0; files 7250, entries 7259, retainedBytes 23328714, inflatedBytes 23346878, localZipBytes 10916566",
+    "structuralCheck": {
+      "script": "[local temporary path]/check_w31.py",
+      "scriptSha256LF": "ebf213c5fb8d3031da0ff90db9d31f8be7090d344db5b44ef9371f8148a2d1b2",
+      "outputSha256LF": "f16663eaa92f7ee8054e8690a7cff6f757433fcf060bca8cd01519d037c07d28",
+      "lastLine": "PROBLEMS: 0"
+    }
+  }
+}
