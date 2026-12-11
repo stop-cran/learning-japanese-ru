@@ -1,0 +1,45 @@
+{
+ "phase": "actual controller inventory application after independent acceptance",
+ "preApplicationRevision": "e12d16bb9bf092c23acf12ad5a3262635b271a68",
+ "reviewedRevision": "1b6b646e740f6a6e40373001858912bd0834d5d9",
+ "reviewerAppSession": "bba61c2d-98ba-4df3-8bf2-f902791f5c3f",
+ "proposal": {
+  "rawBytes": 365883,
+  "rawSha256": "76a94a4d422633d0f880badf9f2470f15180841995a7db03a3b48362f63f4e77",
+  "exercises": 46,
+  "hintOccurrences": 1605,
+  "scopeAndAnnotationsExactlyMatchReviewedBytes": true
+ },
+ "command": [
+  "python",
+  "-X",
+  "utf8",
+  "-B",
+  "tools\\grammar_vocabulary.py",
+  "apply",
+  "--proposal",
+  "<private reviewed proposal>",
+  "--require-complete"
+ ],
+ "exit": 0,
+ "stdout": "Vocabulary coverage: 449/449 reviewed prompts; stage=pilot\r\n",
+ "stderr": "",
+ "rawStdoutSha256": "8867d29b2d9c37ec9eca753ff356ea70f333f490e6e57c1dc61d848b0c9cca4d",
+ "rawStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "inventoryBefore": {
+  "records": 403,
+  "rawSha256": "deb13a987c4e83e486db569c52aa2d5a9027c9ad4178f6957332fd8b902a764c"
+ },
+ "inventoryAfter": {
+  "records": 449,
+  "rawSha256": "022960d7284dfc7a4710e40c11ec95de9732d47828a16f2e31f654d6e2b25b8d"
+ },
+ "stage": "pilot",
+ "allPriorRecordsAndEnvelopePreserved": true,
+ "learnerAndManifestBytesUnchanged": {
+  "grammar/connected-text-grammar-intermediate.json": "b55f16f91bc59dffaf47783f8a8ea5ca4e9e92e0df87daad09324f10fc71a763",
+  "articles/sentence-composition-and-text-grammar.md": "343e506ee41fd092b1edaf7bb05131882ae0db6bd678f4a90194d40c40c4f325",
+  "manifest.json": "35c4c1726bc57f00b6e92135b5514dd4ab8e8d01a941ecaeeabe9e575ee6e8a0"
+ },
+ "limits": "Application and structural completeness, not a substitute for the independent learner review or final whole-PR review; no release or ordinary activation approval."
+}

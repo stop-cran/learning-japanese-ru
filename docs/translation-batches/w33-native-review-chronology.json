@@ -1,0 +1,100 @@
+{
+  "batch": "W33",
+  "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "controller": "a08aeb74-eb56-49fb-9b08-b5ee569ad85f",
+  "identities": {
+    "author": {
+      "appSession": "336e220f-c48b-4f8d-8621-ed275092f3af",
+      "creationHandle": "1cb67e54-4734-4c65-8682-6435850051d4",
+      "branch": "romanko-microsoft-w33-learner-author"
+    },
+    "learnerReviewer": {
+      "appSession": "bba61c2d-98ba-4df3-8bf2-f902791f5c3f",
+      "creationHandle": "d625f43c-5826-446a-86e3-800139e961ce",
+      "branch": "romanko-microsoft-w33-learner-review"
+    },
+    "technicalReviewer": {
+      "appSession": "22aaa4ff-3b43-4f63-8c17-d97956a2e5c3",
+      "creationHandle": "83ca3380-db5a-4f6f-897e-50f4bdf2131b",
+      "branch": "romanko-microsoft-redesigned-happiness"
+    }
+  },
+  "identityMethod": "Native get_session resolves each actual app ID to a distinct worktree with this controller as creator and coordinating creator. Local worktree paths are omitted. No runtime worker ID substitutes for a native session.",
+  "observedHandoffs": [
+    {
+      "role": "learnerReviewer",
+      "phase": "source preparation only",
+      "scopeRevision": "40becb7395f878423bd832492fbed8d83c3f22e4",
+      "dispatchCompletedAt": "2026-12-11T22:10:30.281Z",
+      "busyObservedAt": "2026-12-11T22:10:55.221Z",
+      "idleObservedAt": "2026-12-11T22:16:22.318Z",
+      "nativeUpdatedAtWhenIdleObserved": "2026-12-11T22:16:07.738Z",
+      "acceptance": "No Russian acceptance or proposal."
+    },
+    {
+      "role": "technicalReviewer",
+      "phase": "controller support pre-review",
+      "reviewedRevision": "1ab7b1ac49e8aa433b06c5213eebb830970037e2",
+      "creationCompletedAt": "2026-12-11T22:18:45.173Z",
+      "busyObservedAt": "2026-12-11T22:19:05.877Z",
+      "idleObservedAt": "2026-12-11T22:24:59.083Z",
+      "nativeUpdatedAtWhenIdleObserved": "2026-12-11T22:24:23.816Z",
+      "acceptance": "One support-record finding; not final whole-PR review."
+    },
+    {
+      "role": "technicalReviewer",
+      "phase": "two-ID scope adjudication targeted recheck",
+      "reviewedRevision": "8908278a9bb8a347fcae2f7a97406ca06fe3e3c1",
+      "dispatchCompletedAt": "2026-12-11T22:26:17.173Z",
+      "idleObservedAt": "2026-12-11T22:28:17.030Z",
+      "nativeUpdatedAtWhenIdleObserved": "2026-12-11T22:27:51.184Z",
+      "acceptance": "F1 resolved in the bounded support-record scope only."
+    },
+    {
+      "role": "learnerReviewer",
+      "phase": "delivery of already-completed source artifacts only",
+      "bothReviewersIdleObservedAt": [
+        "2026-12-11T22:40:15.332Z",
+        "2026-12-11T22:40:15.375Z"
+      ],
+      "dispatchCompletedAt": "2026-12-11T22:40:37.550Z",
+      "idleObservedAt": "2026-12-11T22:41:25.950Z",
+      "nativeUpdatedAtWhenIdleObserved": "2026-12-11T22:41:01.500Z",
+      "acceptance": "No new source reading or Russian review."
+    },
+    {
+      "role": "learnerReviewer",
+      "phase": "full initial Russian review",
+      "learnerReadRevision": "2f6688d78e4ccac13019e1682543ab6edfa66701",
+      "reviewedRevision": "3035ee2f5357199f5dcdd4a120e56f19b18c47f8",
+      "technicalReviewerIdleObservedAt": "2026-12-11T22:49:10.554Z",
+      "dispatchCompletedAt": "2026-12-11T22:49:49.367Z",
+      "signedAuthorRecordSuppliedAt": "2026-12-11T22:50:34.120Z",
+      "nativeUpdatedAtWhenIdleObserved": "2026-12-11T22:56:15.608Z",
+      "acceptance": "Three findings; no vocabulary proposal or learner acceptance. Reading carried to 3035 only after byte equality and full author-record reading."
+    },
+    {
+      "role": "learnerReviewer",
+      "phase": "targeted correction and named carryover recheck",
+      "reviewedRevision": "0708da227bf6b90a7e1390e9c0baf723591e9726",
+      "technicalIdleResultRecordedAt": "2026-12-11T23:06:24.944Z",
+      "dispatchRequestedAt": "2026-12-11T23:06:58.025Z",
+      "dispatchCompletedAt": "2026-12-11T23:07:16.943Z",
+      "idleResultRecordedAt": "2026-12-11T23:12:21.690Z",
+      "nativeUpdatedAtWhenIdleObserved": "2026-12-11T23:11:14.253Z",
+      "acceptance": "F1-F3 and C1 resolved. F4/F5 identified; no learner acceptance or proposal."
+    },
+    {
+      "role": "learnerReviewer",
+      "phase": "final-delta recheck and conditional proposal preparation",
+      "reviewedRevision": "1b6b646e740f6a6e40373001858912bd0834d5d9",
+      "technicalIdleResultRecordedAt": "2026-12-11T23:22:17.240Z",
+      "dispatchRequestedAt": "2026-12-11T23:22:40.512Z",
+      "dispatchCompletedAt": "2026-12-11T23:23:04.385Z",
+      "nativeUpdatedAtWhenIdleObserved": "2026-12-11T23:27:47.314Z",
+      "acceptance": "Actual final report 96c7bccee2ed9690d842c814b67f5ec1d19579aa accepted this exact learner/source revision with its recorded limits. Fresh native identity/worktree/coordinator/idle verification preceded controller acceptance and real proposal application."
+    }
+  ],
+  "timeDomain": "UTC. Dispatch/creation times are actual external-tool request completions from the controller event record, not later-persisted replay timestamps. Idle observations and native updated_at are identified separately; neither is asserted to be an exact process-exit timestamp. Fields explicitly named ResultRecordedAt are tool-result persistence timestamps, not external-call completions; their idle results were recorded before the next dispatch.",
+  "scopeLimit": "This is a handoff record, not proof of semantic correctness or a child-process trace. Later correction/recheck, adoption and final whole-PR phases must be recorded before this file is used as the final wave chronology."
+}
