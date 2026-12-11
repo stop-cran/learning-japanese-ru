@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-11",
+  "scope": "Coordinator-local checks on the complete, pre-acceptance candidate. Not the independent review, a hosted CI run, a device test, or a release decision. No W32 entries were written to tracking or progress.",
+  "russianBase": "9513d7bb3c899e52a024ce29d9e59552a577d76f",
+  "englishSource": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "russianCandidate": "105c7eddf9a8c66693125cb428b3890a7697e55a",
+  "authorHead": "038932d826af20bc3b407edaab7d8aa1a6c5753c",
+  "integration": {
+    "learnerIdentity": "Git diff for kanji/, words/ and w32-reconciliation.md is empty between the author head and its integration 2d716355c. The subsequent decision-register and checker commits do not modify those files.",
+    "wordExamples": "On author predecessor d5770485, 22 of 24 sentence/separator/reading triples had been reformatted. All 24 now equal the pinned W13 fragments on all 12 words after CRLF-to-LF normalization on both sides, including the two original full-width examples in 料亭. The two word guard additions now follow the complete source arrays.",
+    "foilNavigation": "Eight absent linked foil comparisons have one navigable substitute apiece, exactly where the source foil had an occurrence (among nine substitutions). 較/証 was not linked and 軽 receives no link. Original absent teaching remains plain text subject to the 較 explanation in the reconciliation. These eight links are additional to the counts for present source destinations.",
+    "checkerRegression": "Before the change, test_substitute_inherits_only_its_source_foil_link_occurrences failed with 'kanji/崎.md: outgoing target multiplicities differ'. Afterward all nine W32 tests passed, including missing, duplicate and wrong-target substitute link controls. The original signed mutation receipt was not edited.",
+    "registeredAnchors": 18,
+    "existingPathsWithNonWrapperChanges": 10
+  },
+  "structure": {
+    "command": "python -X utf8 -B docs/translation-batches/w32-closure-check.py --revision 105c7eddf9a8c66693125cb428b3890a7697e55a --decisions-revision 105c7eddf9a8c66693125cb428b3890a7697e55a --output docs/translation-batches/w32-closure-candidate-001.json",
+    "exit": 0,
+    "errors": [],
+    "ledgerChecked": false,
+    "reportSha256": "e9f283a613a262a9e0dad48465e029669d2753dcbc438a8ab0775bfab926527e",
+    "newLessons": 59,
+    "rawStrokeCopies": 47,
+    "inboundWrappersAdded": 77,
+    "existingWrapperOnly": 66,
+    "existingRestorations": 10,
+    "deferredUnchanged": 7,
+    "newOmissions": {
+      "optionalLinkValues": 37,
+      "optionalLinkRecords": 19,
+      "quizExclusionValues": 17,
+      "quizExclusionRecords": 12,
+      "quizReadingValues": 0
+    }
+  },
+  "titleScreen": {
+    "report": "w32-title-screen-001.json",
+    "rawSha256": "cf2ac9f82203ef76df023c736185b008f93e595c12086e8a173baa4c5836dcf2",
+    "kanji": {"pool": 1143, "pairs": 52593, "hits": 27, "directlyGuardedHits": 19, "fullTitleIdentities": 0},
+    "words": {"pool": 5013, "pairs": 60078, "hits": 17, "directlyGuardedHits": 9, "fullTitleIdentities": 0},
+    "limits": "These are mechanical hits, not a search of every sense or proof of practical necessity. In particular 隼/鷹 has equal Russian segment «сокол» and a direct guard. The quiz source reading does not establish an observed option on a device."
+  },
+  "tests": {
+    "command": "python -X utf8 -B -m unittest discover -s tools -p test_*.py",
+    "exit": 0,
+    "ran": 540,
+    "suiteSeconds": 122.351
+  },
+  "validate": {"command": "python -X utf8 -B tools/validate.py", "exit": 0, "output": "0 error(s)"},
+  "manifest": {
+    "command": "python -X utf8 -B tools/build_manifest.py",
+    "identicalRuns": 2,
+    "baseContentVersion": "7b8bf5c3a13eef83",
+    "contentVersion": "29ef3134a671db98",
+    "rawSha256": "ec4e7b48bff7c67d9586cfcb17e9eb50d2983d68295183b768acc2469c5307d3",
+    "totalEntries": 7347,
+    "entriesAdded": 106,
+    "entriesModified": 76,
+    "entriesRemoved": 0
+  },
+  "budgetAfterManifest": {
+    "command": "python -X utf8 -B tools/check_content_budget.py",
+    "exit": 0,
+    "baselineEvidence": "w31-author-validation-002.json, results.budgetAfterManifest.candidate; that measured tree and the W31 merge have identical export contents.",
+    "candidate": {"files": 7356, "entries": 7365, "retainedBytes": 23753791, "inflatedBytes": 23771955, "localZipBytes": 11108183, "listeningTaskMediaBytes": 0},
+    "delta": {"files": 106, "entries": 106, "retainedBytes": 433775, "inflatedBytes": 433775, "localZipBytes": 192051, "listeningTaskMediaBytes": 0},
+    "rawByteDelta": {"newLessons": 298721, "wrapperOnlyCards": 1247, "restoredCards": 408, "newStrokes": 124053, "manifest": 9346},
+    "limits": "Local budget ZIP uses the repository/ prefix, not GitHub's archive container. The delta in file payloads includes the manifest."
+  }
+}
