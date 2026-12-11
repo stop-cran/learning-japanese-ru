@@ -1,0 +1,507 @@
+{
+ "kind": "W31 final author-local checks on the signed tracking commit. Not hosted CI, whole-PR review or release acceptance.",
+ "date": "2026-12-11",
+ "ticket": "https://github.com/stop-cran/learning-japanese-ru/issues/203",
+ "base": "beb3fceb5506cfcd2844ef089147e96b38657282",
+ "source": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "learnerRevision": "82715c08726547a36785b4cca782b29d762b215a",
+ "reviewAndBindingsRevision": "6d46d32174f052f31bd07e6ea2b50eb92e71dbb3",
+ "measuredRevision": "2b1c973ba715a1fc4b6df9af439f99b32027d0d9",
+ "platform": "Windows",
+ "python": "3.13.14",
+ "git": "git version 2.56.1.windows.1",
+ "runtimeDelta": {
+  "added": [
+   "articles/sentence-composition-and-text-grammar.md",
+   "grammar/connected-text-grammar.json",
+   "grammar/sentence-composition-intermediate.json",
+   "grammar/sentence-composition.json"
+  ],
+  "removed": [],
+  "modified": [],
+  "fileCounts": [
+   7232,
+   7236
+  ],
+  "versions": [
+   "7bc446be3de6d6b3",
+   "7b8bf5c3a13eef83"
+  ]
+ },
+ "results": {
+  "buildManifest": {
+   "command": "python -X utf8 -B tools/build_manifest.py",
+   "runs": [
+    {
+     "exit": 0,
+     "seconds": 2.99,
+     "output": "manifest.json: 7241 files incl. 3 images, 2 scene catalogs, 0 listening passages, 0 curriculum catalogs, 0 listening tasks, version 7b8bf5c3a13eef83"
+    },
+    {
+     "exit": 0,
+     "seconds": 2.68,
+     "output": "manifest.json: 7241 files incl. 3 images, 2 scene catalogs, 0 listening passages, 0 curriculum catalogs, 0 listening tasks, version 7b8bf5c3a13eef83"
+    }
+   ],
+   "contentVersion": "7b8bf5c3a13eef83",
+   "sha256": "4951cbeca678d286364298a4cd345eccf4424207951bf48ef0dee0eec62786cd",
+   "runsEqualCommittedBytes": 2
+  },
+  "validate": {
+   "exit": 0,
+   "seconds": 35.03,
+   "output": "0 error(s)"
+  },
+  "grammarCorpus": {
+   "exit": 0,
+   "seconds": 0.19,
+   "output": "check_grammar returned: 12 diagnostics: 0"
+  },
+  "grammarCorpusCommand": "Used check_grammar with a diagnostic collector on the actual repository root, as in w31-author-validation-001.json.",
+  "grammarModules": {
+   "validate_grammar.py": {
+    "exit": 0,
+    "seconds": 0.13,
+    "output": ""
+   },
+   "validate_grammar_vocabulary.py": {
+    "exit": 0,
+    "seconds": 0.09,
+    "output": ""
+   },
+   "scope": "Direct invocation just loads these modules. validate.py and the explicit corpus call perform the validation."
+  },
+  "tests": {
+   "unittest discover": {
+    "exit": 0,
+    "tests": 527,
+    "suiteSeconds": 114.272
+   },
+   "historical and W31 closure fixtures": {
+    "exit": 0,
+    "tests": 400,
+    "suiteSeconds": 55.49
+   },
+   "commands": [
+    "python -X utf8 -B -m unittest discover -s tools -p test_*.py",
+    "python -X utf8 -B -m unittest discover -s tools -p test_w*_closure.py"
+   ],
+   "note": "The closure suite overlaps the full suite."
+  },
+  "vocabulary": {
+   "command": "python -X utf8 -B tools/grammar_vocabulary.py check --require-complete",
+   "exit": 0,
+   "seconds": 0.37,
+   "output": "Vocabulary coverage: 403/403 reviewed prompts; stage=pilot",
+   "existingRowsUnchanged": 339,
+   "newReviewedRows": 64,
+   "w31Hints": 919,
+   "inventoryRawSha256": "deb13a987c4e83e486db569c52aa2d5a9027c9ad4178f6957332fd8b902a764c"
+  },
+  "closure": {
+   "command": "python -X utf8 -B docs/translation-batches/w31-closure-check.py --revision 2b1c973ba715a1fc4b6df9af439f99b32027d0d9 --ledger --output <file>",
+   "exitEach": 0,
+   "identicalRuns": 2,
+   "verifiedLedger": true,
+   "errors": [],
+   "file": "docs/translation-batches/w31-closure-final-001.json",
+   "rawSha256": "0fe74d0be21f7fa62a9d56f39c4fc569d0d57bf5ea04731f560aa46a7405c65b"
+  },
+  "progress": {
+   "command": "python -X utf8 -B tools/translation_progress.py report --before docs/translation-batches/w1-en-6af98cb-inventory.json --after docs/translation-batches/w1-en-d63eadf-inventory.json --ledger docs/translation-tracking.json --russian-root . --output <fresh file>",
+   "runsEqualCommittedBytes": 2,
+   "exitEach": 0,
+   "adoptedEntries": 7241,
+   "statuses": {
+    "draft-reviewed-runtime-blocked": 2,
+    "pending": 3808,
+    "reviewed-current": 6405,
+    "source-changed": 836
+   },
+   "russianContentVersion": "7b8bf5c3a13eef83",
+   "checkpointReady": false,
+   "checkpointAuthority": null,
+   "beforeStatuses": {
+    "draft-reviewed-runtime-blocked": 2,
+    "pending": 3812,
+    "reviewed-current": 6401,
+    "source-changed": 836
+   },
+   "unchangedBaselineRows": 7237,
+   "trackingRawSha256": "45d79931c1833be634ce5b372b2578353ffdb0d6697687fc6f3f93d2cab8dcc3",
+   "progressRawSha256": "1158bc963ed1e146336c7abfeb1d90789a9034c3e27f73061a498d00ee551a87",
+   "changedProgressEntries": [
+    "articles/sentence-composition-and-text-grammar.md",
+    "grammar/connected-text-grammar.json",
+    "grammar/sentence-composition-intermediate.json",
+    "grammar/sentence-composition.json"
+   ],
+   "deferredFourthSet": "pending",
+   "unreconciledGuidanceChanged": false,
+   "generationNote": "The first attempt to regenerate directly over the old report returned FileExistsError by design and did not overwrite it. A fresh output was generated and checked before replacing that file; the two signed-tree regenerations above used fresh outputs."
+  },
+  "budgetAfterManifest": {
+   "command": "python -X utf8 -B tools/check_content_budget.py",
+   "exit": 0,
+   "baseline": {
+    "revision": "eb260245a21835003c5101f9fec213985c45c3ab",
+    "base": "beb3fceb5506cfcd2844ef089147e96b38657282",
+    "note": "Clean W31 development checkpoint with exactly the W30 base manifest. None of the files changed versus the base enters the export name list. Actual local budget measured before adding the W31 learner files. Not a hosted or client archive.",
+    "manifestRawSha256": "65f8dc2afe6f25a29b442f3921f5c9806401f5545737903325f466f13aa77a42",
+    "contentVersion": "7bc446be3de6d6b3",
+    "manifestCounts": {
+     "files": 7232,
+     "images": 3,
+     "scenes": 2
+    },
+    "metrics": {
+     "files": 7246,
+     "entries": 7255,
+     "retainedBytes": 22829976,
+     "inflatedBytes": 22848140,
+     "localZipBytes": 10854977,
+     "listeningTaskMediaBytes": 0
+    }
+   },
+   "candidate": {
+    "files": 7250,
+    "entries": 7259,
+    "retainedBytes": 23320016,
+    "inflatedBytes": 23338180,
+    "localZipBytes": 10916132,
+    "listeningTaskMediaBytes": 0
+   },
+   "delta": {
+    "files": 4,
+    "entries": 4,
+    "retainedBytes": 490040,
+    "inflatedBytes": 490040,
+    "localZipBytes": 61155,
+    "listeningTaskMediaBytes": 0
+   }
+  }
+ },
+ "historical": {
+  "acceptedTreeRuns": {
+   "w8": {
+    "revision": "c9042d017c509e9e34b09b75ab365998936f913a",
+    "exit": 0,
+    "errors": 0,
+    "seconds": 7.6
+   },
+   "w9": {
+    "revision": "0d2a21d268687a5ecb7dc62acc0657e8adb1a287",
+    "exit": 0,
+    "errors": 0,
+    "seconds": 4.9
+   },
+   "w10": {
+    "revision": "d9381479af052f59cfc39da44b4c87484baa3412",
+    "exit": 0,
+    "errors": 0,
+    "seconds": 108.8
+   },
+   "w11": {
+    "revision": "8364ea0a24af1194fdae97db2fff7f0d808480eb",
+    "exit": 0,
+    "errors": 0,
+    "seconds": 2.4
+   },
+   "w12": {
+    "revision": "1ea9a086ddee149ac23b7a4b034e702bd39d637f",
+    "exit": 0,
+    "errors": 0,
+    "seconds": 3.7,
+    "verifiedLedger": true
+   },
+   "w13": {
+    "revision": "84f30c232864b979f6dd3ed8c51e6ff829963c9b",
+    "exit": 0,
+    "errors": 0,
+    "seconds": 10.6,
+    "verifiedLedger": true
+   },
+   "w14": {
+    "revision": "88b00032bb52a06d598b63d04fef60570de1d2b6",
+    "exit": 0,
+    "errors": 0,
+    "seconds": 13.0,
+    "verifiedLedger": true
+   },
+   "w15": {
+    "revision": "56344ff8bd78a56812118c99906233dbaec83056",
+    "exit": 0,
+    "errors": 0,
+    "seconds": 10.8,
+    "verifiedLedger": true
+   },
+   "w16": {
+    "revision": "4e3af28c5b26a4c335597fda45fb1bd300f8d798",
+    "exit": 0,
+    "errors": 0,
+    "seconds": 10.5,
+    "verifiedLedger": true
+   },
+   "w17": {
+    "revision": "8ce19763d6d6019fa3e8465cdbaa92b496684346",
+    "exit": 0,
+    "errors": 0,
+    "seconds": 10.8,
+    "verifiedLedger": true
+   },
+   "w18": {
+    "revision": "0816548a1fdd8c7cda256a8afe8b308f16cd02ce",
+    "exit": 0,
+    "errors": 0,
+    "seconds": 11.5,
+    "verifiedLedger": true
+   },
+   "w19": {
+    "revision": "1bf9f9fe66a887528f7d8c135581624527e5f535",
+    "exit": 0,
+    "errors": 0,
+    "seconds": 1.6,
+    "verifiedLedger": true
+   },
+   "w20": {
+    "revision": "17c884907303383ae9514a2446ff9e82f369ceb1",
+    "exit": 0,
+    "errors": 0,
+    "seconds": 11.6,
+    "verifiedLedger": true
+   },
+   "w21": {
+    "revision": "d0286c14b5afbff5b25ccc30ca93db899992a4b3",
+    "exit": 0,
+    "errors": 0,
+    "seconds": 1.6,
+    "verifiedLedger": true
+   },
+   "w22": {
+    "revision": "df10e4b548d9b09a55f15833868fdc3219a86598",
+    "exit": 0,
+    "errors": 0,
+    "seconds": 10.9,
+    "verifiedLedger": true
+   },
+   "w23": {
+    "revision": "ff7e82b5af34e57c093a2a465c0b4515bd1b7735",
+    "exit": 0,
+    "errors": 0,
+    "seconds": 1.9,
+    "verifiedLedger": true
+   },
+   "w24": {
+    "revision": "60807e548c3cefd895e8330d19d4e2bbaa7b98ac",
+    "exit": 0,
+    "errors": 0,
+    "seconds": 10.6,
+    "verifiedLedger": true
+   },
+   "w25": {
+    "revision": "fb4d57217edb1d4230da142f326e36dc75efa01f",
+    "exit": 0,
+    "errors": 0,
+    "seconds": 1.9,
+    "verifiedLedger": true
+   },
+   "w26": {
+    "revision": "de74ae97c04c8da5024225f7ba634a7b479ba984",
+    "exit": 0,
+    "errors": 0,
+    "seconds": 11.5,
+    "verifiedLedger": true
+   },
+   "w27": {
+    "revision": "5cac72e7089fd550ba98fbe7776ebdec03fff156",
+    "exit": 0,
+    "errors": 0,
+    "seconds": 1.7,
+    "verifiedLedger": true
+   },
+   "w28": {
+    "revision": "63caf275a5ce997fd32c69c4aa3b9cb54c17488a",
+    "exit": 0,
+    "errors": 0,
+    "seconds": 3.0,
+    "verifiedLedger": true
+   },
+   "w29": {
+    "revision": "36126a0a916680b66a0ac5af48ab8b073ab915d1",
+    "exit": 0,
+    "errors": 0,
+    "seconds": 1.8,
+    "verifiedLedger": true
+   },
+   "w30": {
+    "revision": "beb3fceb5506cfcd2844ef089147e96b38657282",
+    "exit": 0,
+    "errors": 0,
+    "seconds": 3.4,
+    "verifiedLedger": true
+   }
+  },
+  "liveOnMeasuredTree": {
+   "w8": {
+    "revision": "2b1c973ba715a1fc4b6df9af439f99b32027d0d9",
+    "exit": 1,
+    "errors": 9,
+    "seconds": 8.9
+   },
+   "w9": {
+    "revision": "2b1c973ba715a1fc4b6df9af439f99b32027d0d9",
+    "exit": 1,
+    "errors": 20,
+    "seconds": 6.1
+   },
+   "w10": {
+    "revision": "2b1c973ba715a1fc4b6df9af439f99b32027d0d9",
+    "exit": 1,
+    "errors": 1655,
+    "seconds": 190.0
+   },
+   "w11": {
+    "revision": "2b1c973ba715a1fc4b6df9af439f99b32027d0d9",
+    "exit": 1,
+    "errors": 1,
+    "seconds": 2.7
+   },
+   "w12": {
+    "revision": "2b1c973ba715a1fc4b6df9af439f99b32027d0d9",
+    "exit": 1,
+    "errors": 1503,
+    "seconds": 4.7,
+    "verifiedLedger": false
+   },
+   "w13": {
+    "revision": "2b1c973ba715a1fc4b6df9af439f99b32027d0d9",
+    "exit": 1,
+    "errors": 2978,
+    "seconds": 13.6,
+    "verifiedLedger": false
+   },
+   "w14": {
+    "revision": "2b1c973ba715a1fc4b6df9af439f99b32027d0d9",
+    "exit": 1,
+    "errors": 2706,
+    "seconds": 13.8,
+    "verifiedLedger": false
+   },
+   "w15": {
+    "revision": "2b1c973ba715a1fc4b6df9af439f99b32027d0d9",
+    "exit": 1,
+    "errors": 2593,
+    "seconds": 14.0,
+    "verifiedLedger": false
+   },
+   "w16": {
+    "revision": "2b1c973ba715a1fc4b6df9af439f99b32027d0d9",
+    "exit": 1,
+    "errors": 2235,
+    "seconds": 14.3,
+    "verifiedLedger": false
+   },
+   "w17": {
+    "revision": "2b1c973ba715a1fc4b6df9af439f99b32027d0d9",
+    "exit": 1,
+    "errors": 2115,
+    "seconds": 15.0,
+    "verifiedLedger": false
+   },
+   "w18": {
+    "revision": "2b1c973ba715a1fc4b6df9af439f99b32027d0d9",
+    "exit": 1,
+    "errors": 1545,
+    "seconds": 12.4,
+    "verifiedLedger": false
+   },
+   "w19": {
+    "revision": "2b1c973ba715a1fc4b6df9af439f99b32027d0d9",
+    "exit": 1,
+    "errors": 966,
+    "seconds": 1.5,
+    "verifiedLedger": false
+   },
+   "w20": {
+    "revision": "2b1c973ba715a1fc4b6df9af439f99b32027d0d9",
+    "exit": 1,
+    "errors": 1428,
+    "seconds": 14.1,
+    "verifiedLedger": false
+   },
+   "w21": {
+    "revision": "2b1c973ba715a1fc4b6df9af439f99b32027d0d9",
+    "exit": 1,
+    "errors": 868,
+    "seconds": 1.8,
+    "verifiedLedger": false
+   },
+   "w22": {
+    "revision": "2b1c973ba715a1fc4b6df9af439f99b32027d0d9",
+    "exit": 1,
+    "errors": 1300,
+    "seconds": 12.6,
+    "verifiedLedger": false
+   },
+   "w23": {
+    "revision": "2b1c973ba715a1fc4b6df9af439f99b32027d0d9",
+    "exit": 1,
+    "errors": 775,
+    "seconds": 1.4,
+    "verifiedLedger": false
+   },
+   "w24": {
+    "revision": "2b1c973ba715a1fc4b6df9af439f99b32027d0d9",
+    "exit": 1,
+    "errors": 1069,
+    "seconds": 15.4,
+    "verifiedLedger": false
+   },
+   "w25": {
+    "revision": "2b1c973ba715a1fc4b6df9af439f99b32027d0d9",
+    "exit": 1,
+    "errors": 642,
+    "seconds": 1.9,
+    "verifiedLedger": false
+   },
+   "w26": {
+    "revision": "2b1c973ba715a1fc4b6df9af439f99b32027d0d9",
+    "exit": 1,
+    "errors": 733,
+    "seconds": 16.3,
+    "verifiedLedger": false
+   },
+   "w27": {
+    "revision": "2b1c973ba715a1fc4b6df9af439f99b32027d0d9",
+    "exit": 1,
+    "errors": 430,
+    "seconds": 1.6,
+    "verifiedLedger": false
+   },
+   "w28": {
+    "revision": "2b1c973ba715a1fc4b6df9af439f99b32027d0d9",
+    "exit": 1,
+    "errors": 333,
+    "seconds": 4.3,
+    "verifiedLedger": false
+   },
+   "w29": {
+    "revision": "2b1c973ba715a1fc4b6df9af439f99b32027d0d9",
+    "exit": 1,
+    "errors": 200,
+    "seconds": 1.7,
+    "verifiedLedger": false
+   },
+   "w30": {
+    "revision": "2b1c973ba715a1fc4b6df9af439f99b32027d0d9",
+    "exit": 1,
+    "errors": 8,
+    "seconds": 3.7,
+    "verifiedLedger": false
+   }
+  },
+  "scope": "Each historic W8–W30 checker passed on its own accepted tree. Live results on the later W31 tree are informational, not 23 W31 acceptance gates; exit codes and error counts are reported without reclassifying them as passes or inferring causes. Fixtures were also run in the test selection above."
+ },
+ "mutationEvidence": "w31-mutation-sites-002.json: 35 isolated mutants killed across 16 detecting test methods; no unexpected errors or survivors. Earlier controls are preserved separately.",
+ "limits": "No client, device, CI or public archive fetch in this measurement. Fixed-order and priming limits from both independent reviews stand. The two final measurement files do not change runtime content; final records review and publication evidence belong to later events."
+}

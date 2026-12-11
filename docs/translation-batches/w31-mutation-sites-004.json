@@ -1,0 +1,127 @@
+{
+ "date": "2026-12-11",
+ "kind": "Supplemental author-local checker CLI and intake regression evidence, not CI or learner review. No production or learner bytes changed.",
+ "previousTestsRevision": "92c4f30ef07e756e813346c3a463e22a35667a50",
+ "previousReceipt": "docs/translation-batches/w31-mutation-sites-003.json",
+ "checkerSha256": "a280b1811a910117651a52e52bb393f375bf915d77c468f9e2266f7e71995a39",
+ "intakeSha256": "d462c3db27eca7a18ff9d49e501bf7c4b0b9f691411fda9552e7c7481579242b",
+ "previousTestsSha256": "370e70dced5c2ed9404f16bb68ad644a3d5cdb6e8b19b4e53a1e64c756e36abc",
+ "testsSha256": "599ceebe9b8da64f4f1cf801827c03c033af2380a0240566821e43b483ed10ae",
+ "scope": "All 18 previous test methods remain unchanged (AST comparison). The positive CLI test uses real Git commits, the checker entry point and stdout without --output, complementing the existing failing CLI process test. The intake test places an unchanged normalized 16-character overlap next to a 15-character near miss. All five isolated controls survived the preceding 18 tests; none survives the 20-test suite. No mutant was committed.",
+ "unmodifiedTools": {
+  "exit": 0,
+  "tests": 20,
+  "failingAssertions": [],
+  "testErrors": []
+ },
+ "command": "python -X utf8 -B -m unittest discover -s tools -p test_w31_closure.py",
+ "realGitIntakeReplay": {
+  "command": "python -X utf8 -B docs/translation-batches/w31-intake.py --output <fresh file>",
+  "source": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "base": "beb3fceb5506cfcd2844ef089147e96b38657282",
+  "outputEqualSignedIntake": true,
+  "rawSha256": "5411f5e5e7f48a37254bedb692ca6c04419eaef51c816efcdd602557871b99da"
+ },
+ "sites": [
+  {
+   "file": "docs/translation-batches/w31-closure-check.py",
+   "line": 215,
+   "before": "if args.output:",
+   "after": "if True:",
+   "previousSuite": {
+    "exit": 0,
+    "tests": 18,
+    "failingAssertions": [],
+    "testErrors": []
+   },
+   "updatedSuite": {
+    "exit": 1,
+    "tests": 20,
+    "failingAssertions": [
+     "test_cli_succeeds_without_a_report_file_on_clean_git_input"
+    ],
+    "testErrors": []
+   }
+  },
+  {
+   "file": "docs/translation-batches/w31-closure-check.py",
+   "line": 218,
+   "before": "return int(bool(result[\"errors\"]))",
+   "after": "return 1",
+   "previousSuite": {
+    "exit": 0,
+    "tests": 18,
+    "failingAssertions": [],
+    "testErrors": []
+   },
+   "updatedSuite": {
+    "exit": 1,
+    "tests": 20,
+    "failingAssertions": [
+     "test_cli_succeeds_without_a_report_file_on_clean_git_input"
+    ],
+    "testErrors": []
+   }
+  },
+  {
+   "file": "docs/translation-batches/w31-intake.py",
+   "line": 31,
+   "before": "if match.size >= 16:",
+   "after": "if match.size > 16:",
+   "previousSuite": {
+    "exit": 0,
+    "tests": 18,
+    "failingAssertions": [],
+    "testErrors": []
+   },
+   "updatedSuite": {
+    "exit": 1,
+    "tests": 20,
+    "failingAssertions": [
+     "test_intake_shared_context_screen_uses_normalized_boundary"
+    ],
+    "testErrors": []
+   }
+  },
+  {
+   "file": "docs/translation-batches/w31-intake.py",
+   "line": 31,
+   "before": "if match.size >= 16:",
+   "after": "if match.size >= 15:",
+   "previousSuite": {
+    "exit": 0,
+    "tests": 18,
+    "failingAssertions": [],
+    "testErrors": []
+   },
+   "updatedSuite": {
+    "exit": 1,
+    "tests": 20,
+    "failingAssertions": [
+     "test_intake_shared_context_screen_uses_normalized_boundary"
+    ],
+    "testErrors": []
+   }
+  },
+  {
+   "file": "docs/translation-batches/w31-intake.py",
+   "line": 26,
+   "before": "re.sub(r\"[^\\u3041-\\u3096\\u30a1-\\u30faー\\u3400-\\u9fff々0-9]\", \"\", e[\"prompt\"])",
+   "after": "e[\"prompt\"]",
+   "previousSuite": {
+    "exit": 0,
+    "tests": 18,
+    "failingAssertions": [],
+    "testErrors": []
+   },
+   "updatedSuite": {
+    "exit": 1,
+    "tests": 20,
+    "failingAssertions": [
+     "test_intake_shared_context_screen_uses_normalized_boundary"
+    ],
+    "testErrors": []
+   }
+  }
+ ]
+}

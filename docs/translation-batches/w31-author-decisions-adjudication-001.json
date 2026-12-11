@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "batch": "W31",
+  "record": "author adjudication",
+  "id": "w31-author-decisions-adjudication-001",
+  "date": "2026-12-11",
+  "adjudicates": {
+    "path": "docs/translation-batches/w31-author-decisions.json",
+    "commit": "77f087745198256a2a053111c5203e2fd41df082",
+    "gitBlob": "515eee4e80a99ca790dc44ceed41f61542addc3c",
+    "rawSha256": "44d4f014d1fb17df81576ed87bf4e5266d82725e6aef6e0361c2418dc2240bb7",
+    "note": "The adjudicated record is signed and is not edited. The fields listed in supersededFields are superseded by this record; all other fields stand."
+  },
+  "request": "Coordinator session b6a8ae64-173e-4786-85ac-4e366b2d661e, 2026-12-11: restore the target l8 reference to the retained RU l180 section as a plain-text section name, without claiming 46 exercises, keeping the line count stable if natural.",
+  "basis": "Issue 203, Article links: unless a link reaches a heading, keep the reference as plain text that names the Russian section. Both target fragment references (l7 and l8) therefore become plain references, even though the fourth set is deferred. The adjudicated record removed the l8 reference together with the 46-question clause (anchorDecision.fragments[1].russianLine null), so the RU opening named only the first section.",
+  "change": {
+    "path": "articles/sentence-composition-and-text-grammar.md",
+    "russianLines": "6-8",
+    "before": [
+      "В упражнениях к этой статье — 16 заданий на составление предложения и 12 заданий на итоговую фразу",
+      "по шести коротким текстам, а также 36 заданий на порядок фрагментов с конструкциями N3, которые разобраны",
+      "в разделе «Порядок фрагментов в предложениях с конструкциями N3»."
+    ],
+    "after": [
+      "В упражнениях к этой статье — 16 заданий на составление предложения и 12 заданий на итоговую фразу по шести коротким текстам,",
+      "а также 36 заданий на порядок фрагментов с конструкциями N3, которые разобраны в разделе «Порядок фрагментов в предложениях с конструкциями N3».",
+      "Как заполнять пропуск в связном тексте, разобрано в разделе «Прочитайте весь текст, прежде чем заполнять пропуск»."
+    ],
+    "addedSentence": "Как заполнять пропуск в связном тексте, разобрано в разделе «Прочитайте весь текст, прежде чем заполнять пропуск».",
+    "linesBefore": 367,
+    "linesAfter": 367,
+    "lineMapChanged": false,
+    "rawSha256Before": "3cb8d186b393daf50181b3743ce165fb42bc10aab5ce4653aeeeb5e7469dd221",
+    "rawBytesBefore": 38556,
+    "rawSha256After": "684a25e7969a63ccab3785f16b1398c97368192a9596df3d7aa29ce98fe3e0eb",
+    "rawBytesAfter": 38767,
+    "lineEndings": "LF",
+    "japaneseRunsChanged": false,
+    "linksChanged": "none; both section names are plain text, no Markdown link or fragment is added",
+    "practiceClaim": "none: the added sentence names the section that teaches how to fill a blank in a passage; it names no question count and no set.",
+    "wrapping": "RU l6-8 are rewrapped within themselves so that each section name stays on one line; the 16, 12 and 36 counts and the wording of the first sentence are unchanged."
+  },
+  "manifest": {
+    "contentVersionBefore": "bc70e03329f0943d",
+    "contentVersionAfter": "cb39084b7d3e80a8",
+    "files": 7241,
+    "note": "Regenerated with tools/build_manifest.py; only the article hash and contentVersion change."
+  },
+  "restorationText": {
+    "fourthSetRestorationItem": 1,
+    "replacesRussianLines": "6-8",
+    "text": "В упражнениях к этой статье — 16 заданий на составление предложения и 12 заданий на итоговую фразу по шести коротким текстам, 36 заданий на порядок фрагментов с конструкциями N3, которые разобраны в разделе «Порядок фрагментов в предложениях с конструкциями N3», а также 46 заданий на заполнение пропуска в тексте к разделу «Прочитайте весь текст, прежде чем заполнять пропуск».",
+    "note": "The restoration replaces RU l6-8 as a whole. The plain-text l8 sentence is folded into the restored clause, whose wording is unchanged from the adjudicated record."
+  },
+  "supersededFields": [
+    {
+      "field": "files['articles/sentence-composition-and-text-grammar.md'].rawSha256",
+      "was": "3cb8d186b393daf50181b3743ce165fb42bc10aab5ce4653aeeeb5e7469dd221",
+      "now": "684a25e7969a63ccab3785f16b1398c97368192a9596df3d7aa29ce98fe3e0eb"
+    },
+    {
+      "field": "files['articles/sentence-composition-and-text-grammar.md'].rawBytes",
+      "was": 38556,
+      "now": 38767
+    },
+    {
+      "field": "plannedAdaptations['articles/sentence-composition-and-text-grammar.md'][2]",
+      "was": "W31: The self-anchor links at target l7 and l8 become plain text naming the Russian section (anchorDecision). The l8 clause belongs to the fourth set and is adapted (fourthSetRestoration item 1).",
+      "now": "W31: The self-anchor links at target l7 and l8 become plain text naming the Russian sections (anchorDecision): RU l7 names «Порядок фрагментов в предложениях с конструкциями N3», and RU l8 names «Прочитайте весь текст, прежде чем заполнять пропуск» without the 46-question clause (fourthSetRestoration item 1)."
+    },
+    {
+      "field": "anchorDecision.fragments[0].russianLine",
+      "was": 8,
+      "now": 7
+    },
+    {
+      "field": "anchorDecision.fragments[1].russianLine",
+      "was": null,
+      "now": 8
+    },
+    {
+      "field": "anchorDecision.fragments[1].russianText",
+      "was": "removed with the fourth-set clause (fourthSetRestoration item 1); its restoration names the section as plain text",
+      "now": "раздел «Прочитайте весь текст, прежде чем заполнять пропуск» (plain text)"
+    },
+    {
+      "field": "fourthSetRestoration[0].russianNow",
+      "was": "В упражнениях к этой статье — 16 заданий на составление предложения и 12 заданий на итоговую фразу по шести коротким текстам, а также 36 заданий на порядок фрагментов с конструкциями N3, которые разобраны в разделе «Порядок фрагментов в предложениях с конструкциями N3».",
+      "now": "В упражнениях к этой статье — 16 заданий на составление предложения и 12 заданий на итоговую фразу по шести коротким текстам, а также 36 заданий на порядок фрагментов с конструкциями N3, которые разобраны в разделе «Порядок фрагментов в предложениях с конструкциями N3». Как заполнять пропуск в связном тексте, разобрано в разделе «Прочитайте весь текст, прежде чем заполнять пропуск»."
+    },
+    {
+      "field": "fourthSetRestoration[0].change",
+      "was": "drops the 46-question clause and its self-anchor; keeps 16, 12 and 36",
+      "now": "drops the 46-question clause; keeps 16, 12 and 36 and both section names as plain text. The restoration replaces RU l6-8 as a whole. The plain-text l8 sentence is folded into the restored clause, whose wording is unchanged from the adjudicated record."
+    },
+    {
+      "field": "authorChecks['tools/build_manifest.py']",
+      "was": "exit 0; 'manifest.json: 7241 files incl. 3 images, 2 scene catalogs, 0 listening passages, 0 curriculum catalogs, 0 listening tasks, version bc70e03329f0943d'",
+      "now": "exit 0; 'manifest.json: 7241 files incl. 3 images, 2 scene catalogs, 0 listening passages, 0 curriculum catalogs, 0 listening tasks, version cb39084b7d3e80a8'"
+    },
+    {
+      "field": "authorChecks['tools/check_content_budget.py']",
+      "was": "exit 0; files 7250, entries 7259, retainedBytes 23328714, inflatedBytes 23346878, localZipBytes 10916566",
+      "now": "exit 0; files 7250, entries 7259, retainedBytes 23328925, inflatedBytes 23347089, localZipBytes 10916591"
+    }
+  ],
+  "unchanged": "fourthSetRestoration[0].restoration (wording), the three sets, the cue decisions, the disclosure audit and pair dispositions, the glossary, omittedOptionalLinks and their RU lines (l53 onward), articlePriming lines, japaneseAdaptations, the line map (RU = target for l1-181) and the article line count (367). RU l6-8 contain no Japanese and no link.",
+  "authorChecks": {
+    "note": "Run by the author in this worktree after the change; not CI.",
+    "tools/build_manifest.py": "exit 0; version cb39084b7d3e80a8, 7241 files",
+    "tools/validate.py": "exit 0; '0 error(s)'",
+    "tools/validate_grammar.py": "exit 0; no output",
+    "tools/validate_grammar_vocabulary.py": "exit 0; no output",
+    "tools/check_content_budget.py": "exit 0; files 7250, entries 7259"
+  },
+  "limits": [
+    "No independent review has run on this change."
+  ]
+}

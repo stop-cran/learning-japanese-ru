@@ -1,0 +1,2282 @@
+{
+  "schemaVersion": 1,
+  "id": "connected-text-grammar",
+  "title": "Грамматика в связных текстах",
+  "article": "articles/sentence-composition-and-text-grammar.md",
+  "constructions": [
+    {
+      "id": "required",
+      "label": "Названное действие обязательно"
+    },
+    {
+      "id": "optional",
+      "label": "Названное действие необязательно"
+    },
+    {
+      "id": "arranged",
+      "label": "Названный результат уже есть"
+    },
+    {
+      "id": "prepare",
+      "label": "Названную подготовку ещё предстоит сделать"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rules",
+      "label": "Обязательные и необязательные действия: к кому относится правило",
+      "constructions": [
+        "required",
+        "optional"
+      ]
+    },
+    {
+      "id": "stages",
+      "label": "Уже имеющиеся результаты и ещё не сделанная подготовка",
+      "constructions": [
+        "arranged",
+        "prepare"
+      ]
+    }
+  ],
+  "introductionGroups": [
+    {
+      "id": "connected-text-grammar-rules",
+      "label": "Обязательные и необязательные действия: к кому относится правило",
+      "facets": [
+        {
+          "id": "required",
+          "label": "Названное действие обязательно"
+        },
+        {
+          "id": "optional",
+          "label": "Названное действие необязательно"
+        }
+      ],
+      "members": [
+        {
+          "exerciseId": "connected-text-grammar-classroom-membership-friend",
+          "facetId": "required",
+          "exampleKey": "passage-classroom-membership"
+        },
+        {
+          "exerciseId": "connected-text-grammar-classroom-membership-self",
+          "facetId": "optional",
+          "exampleKey": "passage-classroom-membership"
+        },
+        {
+          "exerciseId": "connected-text-grammar-already-submitted-friend",
+          "facetId": "required",
+          "exampleKey": "passage-already-submitted"
+        },
+        {
+          "exerciseId": "connected-text-grammar-already-submitted-self",
+          "facetId": "optional",
+          "exampleKey": "passage-already-submitted"
+        },
+        {
+          "exerciseId": "connected-text-grammar-lunch-opt-out-self",
+          "facetId": "required",
+          "exampleKey": "passage-lunch-opt-out"
+        },
+        {
+          "exerciseId": "connected-text-grammar-lunch-opt-out-friend",
+          "facetId": "optional",
+          "exampleKey": "passage-lunch-opt-out"
+        }
+      ],
+      "next": [],
+      "requires": []
+    },
+    {
+      "id": "connected-text-grammar-stages",
+      "label": "Уже имеющиеся результаты и ещё не сделанная подготовка",
+      "facets": [
+        {
+          "id": "arranged",
+          "label": "Названный результат уже есть"
+        },
+        {
+          "id": "prepare",
+          "label": "Названную подготовку ещё предстоит сделать"
+        }
+      ],
+      "members": [
+        {
+          "exerciseId": "connected-text-grammar-classroom-preparation-rules",
+          "facetId": "arranged",
+          "exampleKey": "passage-classroom-preparation"
+        },
+        {
+          "exerciseId": "connected-text-grammar-classroom-preparation-list",
+          "facetId": "prepare",
+          "exampleKey": "passage-classroom-preparation"
+        },
+        {
+          "exerciseId": "connected-text-grammar-changed-meeting-place-old",
+          "facetId": "arranged",
+          "exampleKey": "passage-changed-meeting-place"
+        },
+        {
+          "exerciseId": "connected-text-grammar-changed-meeting-place-new",
+          "facetId": "prepare",
+          "exampleKey": "passage-changed-meeting-place"
+        },
+        {
+          "exerciseId": "connected-text-grammar-cooking-handover-vegetables",
+          "facetId": "arranged",
+          "exampleKey": "passage-cooking-handover"
+        },
+        {
+          "exerciseId": "connected-text-grammar-cooking-handover-meat",
+          "facetId": "prepare",
+          "exampleKey": "passage-cooking-handover"
+        }
+      ],
+      "next": [],
+      "requires": []
+    }
+  ],
+  "exercises": [
+    {
+      "id": "connected-text-grammar-classroom-membership-friend",
+      "jlpt": 4,
+      "target": "required",
+      "relationship": "rules",
+      "prompt": "この教室は会員も会員でない人も利用できます。会員は予約なしで来てもかまいません。会員でない人は、来る前に予約が必要です。\n私は会員で、友達は会員ではありません。\n友達は____。",
+      "translation": "Закончите итоговую фразу по тексту выше, не придумывая другого правила или события. Выберите одно из напечатанных окончаний: 予約しなければなりません / 予約しなくてもいいです. Введите напечатанное окончание или его запись только хираганой, без знаков препинания.",
+      "evidence": "Опирайтесь на весь данный контекст и на требуемое действие, а не на факт, которого в тексте нет.",
+      "explanation": "Перевод: фрагмент текста — «Этим классом могут пользоваться и члены, и те, кто членом не является. […] Тем, кто не член, перед приходом нужно записаться заранее. […] Друг членом не является»; итоговая фраза — «Друг должен записаться заранее». Друг не член, поэтому к нему относится названное для таких людей правило.",
+      "answer": "required",
+      "acceptedAnswers": [
+        "予約しなければなりません",
+        "よやくしなければなりません"
+      ],
+      "options": [
+        {
+          "id": "required",
+          "label": "予約しなければなりません",
+          "rationale": "Подходит: друг не член, а таким людям текст велит записаться перед приходом."
+        },
+        {
+          "id": "optional",
+          "label": "予約しなくてもいいです",
+          "rationale": "Не подходит: друг не член, а таким людям текст прямо велит записываться перед приходом. Если перенести на друга другое правило из текста, это условие потеряется."
+        }
+      ],
+      "vocabulary": {
+        "schemaVersion": 1,
+        "promptSha256": "c0444d6cb3e7da5d259bf6e83f1814ae31e0c1e61971747eba9a676128925e2d",
+        "spans": [
+          {
+            "start": 0,
+            "end": 2,
+            "text": "この",
+            "reading": "この",
+            "headword": "この",
+            "gloss": "этот"
+          },
+          {
+            "start": 2,
+            "end": 4,
+            "text": "教室",
+            "reading": "きょうしつ",
+            "headword": "教室",
+            "gloss": "класс (комната для занятий)"
+          },
+          {
+            "start": 5,
+            "end": 7,
+            "text": "会員",
+            "reading": "かいいん",
+            "headword": "会員",
+            "gloss": "член (организации)"
+          },
+          {
+            "start": 8,
+            "end": 10,
+            "text": "会員",
+            "reading": "かいいん",
+            "headword": "会員",
+            "gloss": "член (организации)"
+          },
+          {
+            "start": 13,
+            "end": 14,
+            "text": "人",
+            "reading": "ひと",
+            "headword": "人",
+            "gloss": "человек"
+          },
+          {
+            "start": 22,
+            "end": 24,
+            "text": "会員",
+            "reading": "かいいん",
+            "headword": "会員",
+            "gloss": "член (организации)"
+          },
+          {
+            "start": 25,
+            "end": 27,
+            "text": "予約",
+            "reading": "よやく",
+            "headword": "予約",
+            "gloss": "предварительная запись; бронирование"
+          },
+          {
+            "start": 40,
+            "end": 42,
+            "text": "会員",
+            "reading": "かいいん",
+            "headword": "会員",
+            "gloss": "член (организации)"
+          },
+          {
+            "start": 45,
+            "end": 46,
+            "text": "人",
+            "reading": "ひと",
+            "headword": "人",
+            "gloss": "человек"
+          },
+          {
+            "start": 48,
+            "end": 50,
+            "text": "来る",
+            "reading": "くる",
+            "headword": "来る",
+            "gloss": "приходить"
+          },
+          {
+            "start": 50,
+            "end": 51,
+            "text": "前",
+            "reading": "まえ",
+            "headword": "前",
+            "gloss": "до; перед"
+          },
+          {
+            "start": 52,
+            "end": 54,
+            "text": "予約",
+            "reading": "よやく",
+            "headword": "予約",
+            "gloss": "предварительная запись; бронирование"
+          },
+          {
+            "start": 61,
+            "end": 62,
+            "text": "私",
+            "reading": "わたし",
+            "headword": "私",
+            "gloss": "я"
+          },
+          {
+            "start": 63,
+            "end": 65,
+            "text": "会員",
+            "reading": "かいいん",
+            "headword": "会員",
+            "gloss": "член (организации)"
+          },
+          {
+            "start": 67,
+            "end": 69,
+            "text": "友達",
+            "reading": "ともだち",
+            "headword": "友達",
+            "gloss": "друг"
+          },
+          {
+            "start": 70,
+            "end": 72,
+            "text": "会員",
+            "reading": "かいいん",
+            "headword": "会員",
+            "gloss": "член (организации)"
+          },
+          {
+            "start": 81,
+            "end": 83,
+            "text": "友達",
+            "reading": "ともだち",
+            "headword": "友達",
+            "gloss": "друг"
+          }
+        ]
+      }
+    },
+    {
+      "id": "connected-text-grammar-classroom-membership-self",
+      "jlpt": 4,
+      "target": "optional",
+      "relationship": "rules",
+      "prompt": "この教室は会員も会員でない人も利用できます。会員は予約なしで来てもかまいません。会員でない人は、来る前に予約が必要です。\n私は会員で、友達は会員ではありません。\n私は____。",
+      "translation": "Закончите итоговую фразу по тексту выше, не придумывая другого правила или события. Выберите одно из напечатанных окончаний: 予約しなければなりません / 予約しなくてもいいです. Введите напечатанное окончание или его запись только хираганой, без знаков препинания.",
+      "evidence": "Опирайтесь на весь данный контекст и на требуемое действие, а не на факт, которого в тексте нет.",
+      "explanation": "Перевод: текст — «Этим классом могут пользоваться и члены, и те, кто членом не является. Члены могут приходить и без предварительной записи. Тем, кто не член, перед приходом нужно записаться заранее. Я член, а друг — нет»; итоговая фраза — «Мне необязательно записываться заранее». Говорящий — член; «необязательно» не означает запрета записываться.",
+      "answer": "optional",
+      "acceptedAnswers": [
+        "予約しなくてもいいです",
+        "よやくしなくてもいいです"
+      ],
+      "options": [
+        {
+          "id": "required",
+          "label": "予約しなければなりません",
+          "rationale": "Не подходит: так на говорящего, который является членом, переносится требование для тех, кто членом не является."
+        },
+        {
+          "id": "optional",
+          "label": "予約しなくてもいいです",
+          "rationale": "Подходит: говорящий — член, поэтому записываться ему необязательно; это не запрет записываться."
+        }
+      ],
+      "vocabulary": {
+        "schemaVersion": 1,
+        "promptSha256": "9ae2f99b46e4a3d6677ba2a659bd74d8b4f6a06347ccbd15a615ff25dd7b7cfd",
+        "spans": [
+          {
+            "start": 0,
+            "end": 2,
+            "text": "この",
+            "reading": "この",
+            "headword": "この",
+            "gloss": "этот"
+          },
+          {
+            "start": 2,
+            "end": 4,
+            "text": "教室",
+            "reading": "きょうしつ",
+            "headword": "教室",
+            "gloss": "класс (комната для занятий)"
+          },
+          {
+            "start": 5,
+            "end": 7,
+            "text": "会員",
+            "reading": "かいいん",
+            "headword": "会員",
+            "gloss": "член (организации)"
+          },
+          {
+            "start": 8,
+            "end": 10,
+            "text": "会員",
+            "reading": "かいいん",
+            "headword": "会員",
+            "gloss": "член (организации)"
+          },
+          {
+            "start": 13,
+            "end": 14,
+            "text": "人",
+            "reading": "ひと",
+            "headword": "人",
+            "gloss": "человек"
+          },
+          {
+            "start": 22,
+            "end": 24,
+            "text": "会員",
+            "reading": "かいいん",
+            "headword": "会員",
+            "gloss": "член (организации)"
+          },
+          {
+            "start": 25,
+            "end": 27,
+            "text": "予約",
+            "reading": "よやく",
+            "headword": "予約",
+            "gloss": "предварительная запись; бронирование"
+          },
+          {
+            "start": 40,
+            "end": 42,
+            "text": "会員",
+            "reading": "かいいん",
+            "headword": "会員",
+            "gloss": "член (организации)"
+          },
+          {
+            "start": 45,
+            "end": 46,
+            "text": "人",
+            "reading": "ひと",
+            "headword": "人",
+            "gloss": "человек"
+          },
+          {
+            "start": 48,
+            "end": 50,
+            "text": "来る",
+            "reading": "くる",
+            "headword": "来る",
+            "gloss": "приходить"
+          },
+          {
+            "start": 50,
+            "end": 51,
+            "text": "前",
+            "reading": "まえ",
+            "headword": "前",
+            "gloss": "до; перед"
+          },
+          {
+            "start": 52,
+            "end": 54,
+            "text": "予約",
+            "reading": "よやく",
+            "headword": "予約",
+            "gloss": "предварительная запись; бронирование"
+          },
+          {
+            "start": 61,
+            "end": 62,
+            "text": "私",
+            "reading": "わたし",
+            "headword": "私",
+            "gloss": "я"
+          },
+          {
+            "start": 63,
+            "end": 65,
+            "text": "会員",
+            "reading": "かいいん",
+            "headword": "会員",
+            "gloss": "член (организации)"
+          },
+          {
+            "start": 67,
+            "end": 69,
+            "text": "友達",
+            "reading": "ともだち",
+            "headword": "友達",
+            "gloss": "друг"
+          },
+          {
+            "start": 70,
+            "end": 72,
+            "text": "会員",
+            "reading": "かいいん",
+            "headword": "会員",
+            "gloss": "член (организации)"
+          },
+          {
+            "start": 81,
+            "end": 82,
+            "text": "私",
+            "reading": "わたし",
+            "headword": "私",
+            "gloss": "я"
+          }
+        ]
+      }
+    },
+    {
+      "id": "connected-text-grammar-already-submitted-friend",
+      "jlpt": 4,
+      "target": "required",
+      "relationship": "rules",
+      "prompt": "今日は申込書を出す日です。まだ出していない人は、今日出す必要があります。一度出した人は、もう一度出さなくてもかまいません。\n私は昨日出しましたが、友達はまだ出していません。\n友達は申込書を____。",
+      "translation": "Закончите итоговую фразу по тексту выше, не придумывая другого правила или события. Выберите одно из напечатанных окончаний: 出さなければなりません / 出さなくてもいいです. Введите напечатанное окончание или его запись только хираганой, без знаков препинания.",
+      "evidence": "Опирайтесь на весь данный контекст и на требуемое действие, а не на факт, которого в тексте нет.",
+      "explanation": "Перевод: фрагмент текста — «Сегодня — день подачи заявлений. Те, кто ещё не подал заявление, должны подать его сегодня. […] Друг ещё не подал»; итоговая фраза — «Друг должен подать заявление». Друг относится к тем, кто ещё не подал.",
+      "answer": "required",
+      "acceptedAnswers": [
+        "出さなければなりません",
+        "ださなければなりません"
+      ],
+      "options": [
+        {
+          "id": "required",
+          "label": "出さなければなりません",
+          "rationale": "Подходит: друг ещё не подал заявление, а такие люди должны подать его сегодня."
+        },
+        {
+          "id": "optional",
+          "label": "出さなくてもいいです",
+          "rationale": "Не подходит: друг ещё не подал заявление, а таким людям текст велит подать его сегодня. Если перенести на друга другое правило из текста, это условие потеряется."
+        }
+      ],
+      "vocabulary": {
+        "schemaVersion": 1,
+        "promptSha256": "8dba9f8e1dc43827614e7934d3b668f5e9d862eb0a2a51778b17579a6af29e74",
+        "spans": [
+          {
+            "start": 0,
+            "end": 2,
+            "text": "今日",
+            "reading": "きょう",
+            "headword": "今日",
+            "gloss": "сегодня"
+          },
+          {
+            "start": 3,
+            "end": 6,
+            "text": "申込書",
+            "reading": "もうしこみしょ",
+            "headword": "申込書",
+            "gloss": "заявление; бланк заявления"
+          },
+          {
+            "start": 7,
+            "end": 9,
+            "text": "出す",
+            "reading": "だす",
+            "headword": "出す",
+            "gloss": "подавать; сдавать"
+          },
+          {
+            "start": 9,
+            "end": 10,
+            "text": "日",
+            "reading": "ひ",
+            "headword": "日",
+            "gloss": "день"
+          },
+          {
+            "start": 13,
+            "end": 15,
+            "text": "まだ",
+            "reading": "まだ",
+            "headword": "まだ",
+            "gloss": "ещё не; пока не"
+          },
+          {
+            "start": 15,
+            "end": 21,
+            "text": "出していない",
+            "reading": "だしていない",
+            "headword": "出す",
+            "gloss": "подавать; здесь — ещё не сделано"
+          },
+          {
+            "start": 21,
+            "end": 22,
+            "text": "人",
+            "reading": "ひと",
+            "headword": "人",
+            "gloss": "человек"
+          },
+          {
+            "start": 24,
+            "end": 26,
+            "text": "今日",
+            "reading": "きょう",
+            "headword": "今日",
+            "gloss": "сегодня"
+          },
+          {
+            "start": 26,
+            "end": 28,
+            "text": "出す",
+            "reading": "だす",
+            "headword": "出す",
+            "gloss": "подавать; сдавать"
+          },
+          {
+            "start": 36,
+            "end": 38,
+            "text": "一度",
+            "reading": "いちど",
+            "headword": "一度",
+            "gloss": "один раз"
+          },
+          {
+            "start": 38,
+            "end": 41,
+            "text": "出した",
+            "reading": "だした",
+            "headword": "出す",
+            "gloss": "подавать; здесь — прошедшее время"
+          },
+          {
+            "start": 41,
+            "end": 42,
+            "text": "人",
+            "reading": "ひと",
+            "headword": "人",
+            "gloss": "человек"
+          },
+          {
+            "start": 44,
+            "end": 48,
+            "text": "もう一度",
+            "reading": "もういちど",
+            "headword": "一度",
+            "gloss": "ещё раз"
+          },
+          {
+            "start": 62,
+            "end": 63,
+            "text": "私",
+            "reading": "わたし",
+            "headword": "私",
+            "gloss": "я"
+          },
+          {
+            "start": 64,
+            "end": 66,
+            "text": "昨日",
+            "reading": "きのう",
+            "headword": "昨日",
+            "gloss": "вчера"
+          },
+          {
+            "start": 66,
+            "end": 71,
+            "text": "出しました",
+            "reading": "だしました",
+            "headword": "出す",
+            "gloss": "подавать; здесь — прошедшее время"
+          },
+          {
+            "start": 73,
+            "end": 75,
+            "text": "友達",
+            "reading": "ともだち",
+            "headword": "友達",
+            "gloss": "друг"
+          },
+          {
+            "start": 76,
+            "end": 78,
+            "text": "まだ",
+            "reading": "まだ",
+            "headword": "まだ",
+            "gloss": "ещё не; пока не"
+          },
+          {
+            "start": 78,
+            "end": 85,
+            "text": "出していません",
+            "reading": "だしていません",
+            "headword": "出す",
+            "gloss": "подавать; здесь — ещё не сделано"
+          },
+          {
+            "start": 87,
+            "end": 89,
+            "text": "友達",
+            "reading": "ともだち",
+            "headword": "友達",
+            "gloss": "друг"
+          },
+          {
+            "start": 90,
+            "end": 93,
+            "text": "申込書",
+            "reading": "もうしこみしょ",
+            "headword": "申込書",
+            "gloss": "заявление; бланк заявления"
+          }
+        ]
+      }
+    },
+    {
+      "id": "connected-text-grammar-already-submitted-self",
+      "jlpt": 4,
+      "target": "optional",
+      "relationship": "rules",
+      "prompt": "今日は申込書を出す日です。まだ出していない人は、今日出す必要があります。一度出した人は、もう一度出さなくてもかまいません。\n私は昨日出しましたが、友達はまだ出していません。\n私は申込書を____。",
+      "translation": "Закончите итоговую фразу по тексту выше, не придумывая другого правила или события. Выберите одно из напечатанных окончаний: 出さなければなりません / 出さなくてもいいです. Введите напечатанное окончание или его запись только хираганой, без знаков препинания.",
+      "evidence": "Опирайтесь на весь данный контекст и на требуемое действие, а не на факт, которого в тексте нет.",
+      "explanation": "Перевод: текст — «Сегодня — день подачи заявлений. Те, кто ещё не подал заявление, должны подать его сегодня. Тем, кто уже подал его один раз, подавать снова необязательно. Я подал заявление вчера, а друг ещё не подал»; итоговая фраза — «Мне необязательно подавать заявление (ещё раз)». То, что говорящий уже подал заявление, — тот прежний факт, из-за которого действует исключение.",
+      "answer": "optional",
+      "acceptedAnswers": [
+        "出さなくてもいいです",
+        "ださなくてもいいです"
+      ],
+      "options": [
+        {
+          "id": "required",
+          "label": "出さなければなりません",
+          "rationale": "Не подходит: общий день подачи не требует, чтобы говорящий повторял уже сделанную подачу."
+        },
+        {
+          "id": "optional",
+          "label": "出さなくてもいいです",
+          "rationale": "Подходит: говорящий уже подал заявление вчера, а таким людям подавать его снова необязательно."
+        }
+      ],
+      "vocabulary": {
+        "schemaVersion": 1,
+        "promptSha256": "b57ebb2d5b5cefeaac638ec811a1ca4234d29f4c0a81bd91627febbe4f6136ee",
+        "spans": [
+          {
+            "start": 0,
+            "end": 2,
+            "text": "今日",
+            "reading": "きょう",
+            "headword": "今日",
+            "gloss": "сегодня"
+          },
+          {
+            "start": 3,
+            "end": 6,
+            "text": "申込書",
+            "reading": "もうしこみしょ",
+            "headword": "申込書",
+            "gloss": "заявление; бланк заявления"
+          },
+          {
+            "start": 7,
+            "end": 9,
+            "text": "出す",
+            "reading": "だす",
+            "headword": "出す",
+            "gloss": "подавать; сдавать"
+          },
+          {
+            "start": 9,
+            "end": 10,
+            "text": "日",
+            "reading": "ひ",
+            "headword": "日",
+            "gloss": "день"
+          },
+          {
+            "start": 13,
+            "end": 15,
+            "text": "まだ",
+            "reading": "まだ",
+            "headword": "まだ",
+            "gloss": "ещё не; пока не"
+          },
+          {
+            "start": 15,
+            "end": 21,
+            "text": "出していない",
+            "reading": "だしていない",
+            "headword": "出す",
+            "gloss": "подавать; здесь — ещё не сделано"
+          },
+          {
+            "start": 21,
+            "end": 22,
+            "text": "人",
+            "reading": "ひと",
+            "headword": "人",
+            "gloss": "человек"
+          },
+          {
+            "start": 24,
+            "end": 26,
+            "text": "今日",
+            "reading": "きょう",
+            "headword": "今日",
+            "gloss": "сегодня"
+          },
+          {
+            "start": 26,
+            "end": 28,
+            "text": "出す",
+            "reading": "だす",
+            "headword": "出す",
+            "gloss": "подавать; сдавать"
+          },
+          {
+            "start": 36,
+            "end": 38,
+            "text": "一度",
+            "reading": "いちど",
+            "headword": "一度",
+            "gloss": "один раз"
+          },
+          {
+            "start": 38,
+            "end": 41,
+            "text": "出した",
+            "reading": "だした",
+            "headword": "出す",
+            "gloss": "подавать; здесь — прошедшее время"
+          },
+          {
+            "start": 41,
+            "end": 42,
+            "text": "人",
+            "reading": "ひと",
+            "headword": "人",
+            "gloss": "человек"
+          },
+          {
+            "start": 44,
+            "end": 48,
+            "text": "もう一度",
+            "reading": "もういちど",
+            "headword": "一度",
+            "gloss": "ещё раз"
+          },
+          {
+            "start": 62,
+            "end": 63,
+            "text": "私",
+            "reading": "わたし",
+            "headword": "私",
+            "gloss": "я"
+          },
+          {
+            "start": 64,
+            "end": 66,
+            "text": "昨日",
+            "reading": "きのう",
+            "headword": "昨日",
+            "gloss": "вчера"
+          },
+          {
+            "start": 66,
+            "end": 71,
+            "text": "出しました",
+            "reading": "だしました",
+            "headword": "出す",
+            "gloss": "подавать; здесь — прошедшее время"
+          },
+          {
+            "start": 73,
+            "end": 75,
+            "text": "友達",
+            "reading": "ともだち",
+            "headword": "友達",
+            "gloss": "друг"
+          },
+          {
+            "start": 76,
+            "end": 78,
+            "text": "まだ",
+            "reading": "まだ",
+            "headword": "まだ",
+            "gloss": "ещё не; пока не"
+          },
+          {
+            "start": 78,
+            "end": 85,
+            "text": "出していません",
+            "reading": "だしていません",
+            "headword": "出す",
+            "gloss": "подавать; здесь — ещё не сделано"
+          },
+          {
+            "start": 87,
+            "end": 88,
+            "text": "私",
+            "reading": "わたし",
+            "headword": "私",
+            "gloss": "я"
+          },
+          {
+            "start": 89,
+            "end": 92,
+            "text": "申込書",
+            "reading": "もうしこみしょ",
+            "headword": "申込書",
+            "gloss": "заявление; бланк заявления"
+          }
+        ]
+      }
+    },
+    {
+      "id": "connected-text-grammar-lunch-opt-out-self",
+      "jlpt": 4,
+      "target": "required",
+      "relationship": "rules",
+      "prompt": "遠足の昼ご飯は学校が用意します。弁当はいりません。ただし、学校のご飯を食べない人は自分で弁当を用意しなければなりません。\n私は学校のご飯を食べません。友達は学校のご飯を食べます。\n私は弁当を____。",
+      "translation": "Закончите итоговую фразу по тексту выше, не придумывая другого правила или события. Выберите одно из напечатанных окончаний: 用意しなければなりません / 用意しなくてもいいです. Введите напечатанное окончание или его запись только хираганой, без знаков препинания.",
+      "evidence": "Опирайтесь на весь данный контекст и на требуемое действие, а не на факт, которого в тексте нет.",
+      "explanation": "Перевод: фрагмент текста — «Обед на экскурсии обеспечит школа. […] Однако те, кто не будет есть школьную еду, должны сами приготовить себе обед с собой. Я не буду есть школьную еду. […]»; итоговая фраза — «Я должен приготовить обед с собой». Решение не есть школьную еду подводит говорящего под исключение, прямо названное в тексте.",
+      "answer": "required",
+      "acceptedAnswers": [
+        "用意しなければなりません",
+        "よういしなければなりません"
+      ],
+      "options": [
+        {
+          "id": "required",
+          "label": "用意しなければなりません",
+          "rationale": "Подходит: говорящий не будет есть школьную еду, а для таких людей текст прямо называет исключение."
+        },
+        {
+          "id": "optional",
+          "label": "用意しなくてもいいです",
+          "rationale": "Не подходит: так общее положение текста распространяется и на говорящего, хотя к нему относится названное исключение."
+        }
+      ],
+      "vocabulary": {
+        "schemaVersion": 1,
+        "promptSha256": "b9a548081f65fec04f824c0caececc1db29cf6ac29cd00888283716d4bddb93f",
+        "spans": [
+          {
+            "start": 0,
+            "end": 2,
+            "text": "遠足",
+            "reading": "えんそく",
+            "headword": "遠足",
+            "gloss": "экскурсия; школьная поездка"
+          },
+          {
+            "start": 3,
+            "end": 6,
+            "text": "昼ご飯",
+            "reading": "ひるごはん",
+            "headword": "昼ご飯",
+            "gloss": "обед"
+          },
+          {
+            "start": 7,
+            "end": 9,
+            "text": "学校",
+            "reading": "がっこう",
+            "headword": "学校",
+            "gloss": "школа"
+          },
+          {
+            "start": 10,
+            "end": 15,
+            "text": "用意します",
+            "reading": "よういします",
+            "headword": "用意する",
+            "gloss": "готовить; обеспечивать"
+          },
+          {
+            "start": 16,
+            "end": 18,
+            "text": "弁当",
+            "reading": "べんとう",
+            "headword": "弁当",
+            "gloss": "обед с собой; бэнто"
+          },
+          {
+            "start": 25,
+            "end": 28,
+            "text": "ただし",
+            "reading": "ただし",
+            "headword": "ただし",
+            "gloss": "однако; но с исключением"
+          },
+          {
+            "start": 29,
+            "end": 31,
+            "text": "学校",
+            "reading": "がっこう",
+            "headword": "学校",
+            "gloss": "школа"
+          },
+          {
+            "start": 32,
+            "end": 34,
+            "text": "ご飯",
+            "reading": "ごはん",
+            "headword": "ご飯",
+            "gloss": "еда"
+          },
+          {
+            "start": 35,
+            "end": 39,
+            "text": "食べない",
+            "reading": "たべない",
+            "headword": "食べる",
+            "gloss": "не есть"
+          },
+          {
+            "start": 39,
+            "end": 40,
+            "text": "人",
+            "reading": "ひと",
+            "headword": "人",
+            "gloss": "человек"
+          },
+          {
+            "start": 41,
+            "end": 43,
+            "text": "自分",
+            "reading": "じぶん",
+            "headword": "自分",
+            "gloss": "сам"
+          },
+          {
+            "start": 44,
+            "end": 46,
+            "text": "弁当",
+            "reading": "べんとう",
+            "headword": "弁当",
+            "gloss": "обед с собой; бэнто"
+          },
+          {
+            "start": 61,
+            "end": 62,
+            "text": "私",
+            "reading": "わたし",
+            "headword": "私",
+            "gloss": "я"
+          },
+          {
+            "start": 63,
+            "end": 65,
+            "text": "学校",
+            "reading": "がっこう",
+            "headword": "学校",
+            "gloss": "школа"
+          },
+          {
+            "start": 66,
+            "end": 68,
+            "text": "ご飯",
+            "reading": "ごはん",
+            "headword": "ご飯",
+            "gloss": "еда"
+          },
+          {
+            "start": 69,
+            "end": 74,
+            "text": "食べません",
+            "reading": "たべません",
+            "headword": "食べる",
+            "gloss": "не есть"
+          },
+          {
+            "start": 75,
+            "end": 77,
+            "text": "友達",
+            "reading": "ともだち",
+            "headword": "友達",
+            "gloss": "друг"
+          },
+          {
+            "start": 78,
+            "end": 80,
+            "text": "学校",
+            "reading": "がっこう",
+            "headword": "学校",
+            "gloss": "школа"
+          },
+          {
+            "start": 81,
+            "end": 83,
+            "text": "ご飯",
+            "reading": "ごはん",
+            "headword": "ご飯",
+            "gloss": "еда"
+          },
+          {
+            "start": 84,
+            "end": 88,
+            "text": "食べます",
+            "reading": "たべます",
+            "headword": "食べる",
+            "gloss": "есть (пищу)"
+          },
+          {
+            "start": 90,
+            "end": 91,
+            "text": "私",
+            "reading": "わたし",
+            "headword": "私",
+            "gloss": "я"
+          },
+          {
+            "start": 92,
+            "end": 94,
+            "text": "弁当",
+            "reading": "べんとう",
+            "headword": "弁当",
+            "gloss": "обед с собой; бэнто"
+          }
+        ]
+      }
+    },
+    {
+      "id": "connected-text-grammar-lunch-opt-out-friend",
+      "jlpt": 4,
+      "target": "optional",
+      "relationship": "rules",
+      "prompt": "遠足の昼ご飯は学校が用意します。弁当はいりません。ただし、学校のご飯を食べない人は自分で弁当を用意しなければなりません。\n私は学校のご飯を食べません。友達は学校のご飯を食べます。\n友達は弁当を____。",
+      "translation": "Закончите итоговую фразу по тексту выше, не придумывая другого правила или события. Выберите одно из напечатанных окончаний: 用意しなければなりません / 用意しなくてもいいです. Введите напечатанное окончание или его запись только хираганой, без знаков препинания.",
+      "evidence": "Опирайтесь на весь данный контекст и на требуемое действие, а не на факт, которого в тексте нет.",
+      "explanation": "Перевод: текст — «Обед на экскурсии обеспечит школа. Обед с собой не нужен. Однако те, кто не будет есть школьную еду, должны сами приготовить себе обед с собой. Я не буду есть школьную еду. Друг будет есть школьную еду»; итоговая фраза — «Другу необязательно готовить обед с собой». Друг ест школьную еду, поэтому требование для тех, кто от неё отказывается, к нему не относится.",
+      "answer": "optional",
+      "acceptedAnswers": [
+        "用意しなくてもいいです",
+        "よういしなくてもいいです"
+      ],
+      "options": [
+        {
+          "id": "required",
+          "label": "用意しなければなりません",
+          "rationale": "Не подходит: так требование для тех, кто отказывается от школьной еды, применяется к другу, который её ест."
+        },
+        {
+          "id": "optional",
+          "label": "用意しなくてもいいです",
+          "rationale": "Подходит: друг будет есть школьную еду, поэтому требование для отказавшихся к нему не относится."
+        }
+      ],
+      "vocabulary": {
+        "schemaVersion": 1,
+        "promptSha256": "d9fdb0a9f736aebb2164248fad14293b5a9bddc042ad62768cdaebdc144fd81f",
+        "spans": [
+          {
+            "start": 0,
+            "end": 2,
+            "text": "遠足",
+            "reading": "えんそく",
+            "headword": "遠足",
+            "gloss": "экскурсия; школьная поездка"
+          },
+          {
+            "start": 3,
+            "end": 6,
+            "text": "昼ご飯",
+            "reading": "ひるごはん",
+            "headword": "昼ご飯",
+            "gloss": "обед"
+          },
+          {
+            "start": 7,
+            "end": 9,
+            "text": "学校",
+            "reading": "がっこう",
+            "headword": "学校",
+            "gloss": "школа"
+          },
+          {
+            "start": 10,
+            "end": 15,
+            "text": "用意します",
+            "reading": "よういします",
+            "headword": "用意する",
+            "gloss": "готовить; обеспечивать"
+          },
+          {
+            "start": 16,
+            "end": 18,
+            "text": "弁当",
+            "reading": "べんとう",
+            "headword": "弁当",
+            "gloss": "обед с собой; бэнто"
+          },
+          {
+            "start": 25,
+            "end": 28,
+            "text": "ただし",
+            "reading": "ただし",
+            "headword": "ただし",
+            "gloss": "однако; но с исключением"
+          },
+          {
+            "start": 29,
+            "end": 31,
+            "text": "学校",
+            "reading": "がっこう",
+            "headword": "学校",
+            "gloss": "школа"
+          },
+          {
+            "start": 32,
+            "end": 34,
+            "text": "ご飯",
+            "reading": "ごはん",
+            "headword": "ご飯",
+            "gloss": "еда"
+          },
+          {
+            "start": 35,
+            "end": 39,
+            "text": "食べない",
+            "reading": "たべない",
+            "headword": "食べる",
+            "gloss": "не есть"
+          },
+          {
+            "start": 39,
+            "end": 40,
+            "text": "人",
+            "reading": "ひと",
+            "headword": "人",
+            "gloss": "человек"
+          },
+          {
+            "start": 41,
+            "end": 43,
+            "text": "自分",
+            "reading": "じぶん",
+            "headword": "自分",
+            "gloss": "сам"
+          },
+          {
+            "start": 44,
+            "end": 46,
+            "text": "弁当",
+            "reading": "べんとう",
+            "headword": "弁当",
+            "gloss": "обед с собой; бэнто"
+          },
+          {
+            "start": 61,
+            "end": 62,
+            "text": "私",
+            "reading": "わたし",
+            "headword": "私",
+            "gloss": "я"
+          },
+          {
+            "start": 63,
+            "end": 65,
+            "text": "学校",
+            "reading": "がっこう",
+            "headword": "学校",
+            "gloss": "школа"
+          },
+          {
+            "start": 66,
+            "end": 68,
+            "text": "ご飯",
+            "reading": "ごはん",
+            "headword": "ご飯",
+            "gloss": "еда"
+          },
+          {
+            "start": 69,
+            "end": 74,
+            "text": "食べません",
+            "reading": "たべません",
+            "headword": "食べる",
+            "gloss": "не есть"
+          },
+          {
+            "start": 75,
+            "end": 77,
+            "text": "友達",
+            "reading": "ともだち",
+            "headword": "友達",
+            "gloss": "друг"
+          },
+          {
+            "start": 78,
+            "end": 80,
+            "text": "学校",
+            "reading": "がっこう",
+            "headword": "学校",
+            "gloss": "школа"
+          },
+          {
+            "start": 81,
+            "end": 83,
+            "text": "ご飯",
+            "reading": "ごはん",
+            "headword": "ご飯",
+            "gloss": "еда"
+          },
+          {
+            "start": 84,
+            "end": 88,
+            "text": "食べます",
+            "reading": "たべます",
+            "headword": "食べる",
+            "gloss": "есть (пищу)"
+          },
+          {
+            "start": 90,
+            "end": 92,
+            "text": "友達",
+            "reading": "ともだち",
+            "headword": "友達",
+            "gloss": "друг"
+          },
+          {
+            "start": 93,
+            "end": 95,
+            "text": "弁当",
+            "reading": "べんとう",
+            "headword": "弁当",
+            "gloss": "обед с собой; бэнто"
+          }
+        ]
+      }
+    },
+    {
+      "id": "connected-text-grammar-classroom-preparation-rules",
+      "jlpt": 4,
+      "target": "arranged",
+      "relationship": "stages",
+      "prompt": "明日は授業があります。先生が教室のルールを黒板に書きました。文字は今も残っています。\n明日の持ち物のリストはまだ書いていません。私が授業の前にノートに書きます。\n教室のルールは黒板に____。",
+      "translation": "Закончите итоговую фразу по тексту выше, не придумывая другого правила или события. Выберите одно из напечатанных окончаний: 書いてあります / 書いておきます. Введите напечатанное окончание или его запись только хираганой, без знаков препинания.",
+      "evidence": "Опирайтесь на весь данный контекст и на требуемое действие, а не на факт, которого в тексте нет.",
+      "explanation": "Перевод: фрагмент текста — «Завтра будет урок. Учитель написал правила класса на доске. Надпись до сих пор осталась. […]»; итоговая фраза — «Правила класса написаны на доске». Прежняя надпись сохранилась: фраза сообщает об уже имеющемся результате намеренного действия.",
+      "answer": "arranged",
+      "acceptedAnswers": [
+        "書いてあります",
+        "かいてあります"
+      ],
+      "options": [
+        {
+          "id": "arranged",
+          "label": "書いてあります",
+          "rationale": "Подходит: учитель уже написал правила, и надпись осталась; это уже имеющийся результат намеренного действия."
+        },
+        {
+          "id": "prepare",
+          "label": "書いておきます",
+          "rationale": "Не подходит: так сообщение об уже имеющемся результате заменяется обещанием написать правила в будущем, о котором текст не говорит."
+        }
+      ],
+      "vocabulary": {
+        "schemaVersion": 1,
+        "promptSha256": "e71f7cf922be18256203ed6048e82b3c14adca8b3b6158d07decd5c227684fd1",
+        "spans": [
+          {
+            "start": 0,
+            "end": 2,
+            "text": "明日",
+            "reading": "あした",
+            "headword": "明日",
+            "gloss": "завтра"
+          },
+          {
+            "start": 3,
+            "end": 5,
+            "text": "授業",
+            "reading": "じゅぎょう",
+            "headword": "授業",
+            "gloss": "урок; занятие"
+          },
+          {
+            "start": 11,
+            "end": 13,
+            "text": "先生",
+            "reading": "せんせい",
+            "headword": "先生",
+            "gloss": "учитель"
+          },
+          {
+            "start": 14,
+            "end": 16,
+            "text": "教室",
+            "reading": "きょうしつ",
+            "headword": "教室",
+            "gloss": "класс (комната для занятий)"
+          },
+          {
+            "start": 17,
+            "end": 20,
+            "text": "ルール",
+            "reading": "るーる",
+            "headword": "ルール",
+            "gloss": "правила"
+          },
+          {
+            "start": 21,
+            "end": 23,
+            "text": "黒板",
+            "reading": "こくばん",
+            "headword": "黒板",
+            "gloss": "классная доска"
+          },
+          {
+            "start": 30,
+            "end": 32,
+            "text": "文字",
+            "reading": "もじ",
+            "headword": "文字",
+            "gloss": "надпись; буквы"
+          },
+          {
+            "start": 33,
+            "end": 34,
+            "text": "今",
+            "reading": "いま",
+            "headword": "今",
+            "gloss": "сейчас"
+          },
+          {
+            "start": 43,
+            "end": 45,
+            "text": "明日",
+            "reading": "あした",
+            "headword": "明日",
+            "gloss": "завтра"
+          },
+          {
+            "start": 46,
+            "end": 49,
+            "text": "持ち物",
+            "reading": "もちもの",
+            "headword": "持ち物",
+            "gloss": "вещи, которые нужно взять с собой"
+          },
+          {
+            "start": 50,
+            "end": 53,
+            "text": "リスト",
+            "reading": "りすと",
+            "headword": "リスト",
+            "gloss": "список"
+          },
+          {
+            "start": 64,
+            "end": 65,
+            "text": "私",
+            "reading": "わたし",
+            "headword": "私",
+            "gloss": "я"
+          },
+          {
+            "start": 66,
+            "end": 68,
+            "text": "授業",
+            "reading": "じゅぎょう",
+            "headword": "授業",
+            "gloss": "урок; занятие"
+          },
+          {
+            "start": 69,
+            "end": 70,
+            "text": "前",
+            "reading": "まえ",
+            "headword": "前",
+            "gloss": "до; перед"
+          },
+          {
+            "start": 71,
+            "end": 74,
+            "text": "ノート",
+            "reading": "のーと",
+            "headword": "ノート",
+            "gloss": "тетрадь"
+          },
+          {
+            "start": 75,
+            "end": 79,
+            "text": "書きます",
+            "reading": "かきます",
+            "headword": "書く",
+            "gloss": "писать; написать"
+          },
+          {
+            "start": 81,
+            "end": 83,
+            "text": "教室",
+            "reading": "きょうしつ",
+            "headword": "教室",
+            "gloss": "класс (комната для занятий)"
+          },
+          {
+            "start": 84,
+            "end": 87,
+            "text": "ルール",
+            "reading": "るーる",
+            "headword": "ルール",
+            "gloss": "правила"
+          },
+          {
+            "start": 88,
+            "end": 90,
+            "text": "黒板",
+            "reading": "こくばん",
+            "headword": "黒板",
+            "gloss": "классная доска"
+          }
+        ]
+      }
+    },
+    {
+      "id": "connected-text-grammar-classroom-preparation-list",
+      "jlpt": 4,
+      "target": "prepare",
+      "relationship": "stages",
+      "prompt": "明日は授業があります。先生が教室のルールを黒板に書きました。文字は今も残っています。\n明日の持ち物のリストはまだ書いていません。私が授業の前にノートに書きます。\n持ち物のリストはノートに____。",
+      "translation": "Закончите итоговую фразу по тексту выше, не придумывая другого правила или события. Выберите одно из напечатанных окончаний: 書いてあります / 書いておきます. Введите напечатанное окончание или его запись только хираганой, без знаков препинания.",
+      "evidence": "Опирайтесь на весь данный контекст и на требуемое действие, а не на факт, которого в тексте нет.",
+      "explanation": "Перевод: текст — «Завтра будет урок. Учитель написал правила класса на доске. Надпись до сих пор осталась. Список вещей, которые нужно взять с собой завтра, ещё не написан. Я напишу его в тетради перед уроком»; итоговая фраза — «Список вещей, которые нужно взять с собой, я заранее напишу в тетради». Это названное в тексте дело, которое ещё не сделано и должно быть сделано до урока.",
+      "answer": "prepare",
+      "acceptedAnswers": [
+        "書いておきます",
+        "かいておきます"
+      ],
+      "options": [
+        {
+          "id": "arranged",
+          "label": "書いてあります",
+          "rationale": "Не подходит: так список представлен уже написанным, хотя текст прямо говорит, что его ещё не написали."
+        },
+        {
+          "id": "prepare",
+          "label": "書いておきます",
+          "rationale": "Подходит: список ещё не написан, и говорящий напишет его заранее, до урока."
+        }
+      ],
+      "vocabulary": {
+        "schemaVersion": 1,
+        "promptSha256": "29a7b51794fbbdde8594d793593917d51b0b5fbb4c59da8b03502b30155fd519",
+        "spans": [
+          {
+            "start": 0,
+            "end": 2,
+            "text": "明日",
+            "reading": "あした",
+            "headword": "明日",
+            "gloss": "завтра"
+          },
+          {
+            "start": 3,
+            "end": 5,
+            "text": "授業",
+            "reading": "じゅぎょう",
+            "headword": "授業",
+            "gloss": "урок; занятие"
+          },
+          {
+            "start": 11,
+            "end": 13,
+            "text": "先生",
+            "reading": "せんせい",
+            "headword": "先生",
+            "gloss": "учитель"
+          },
+          {
+            "start": 14,
+            "end": 16,
+            "text": "教室",
+            "reading": "きょうしつ",
+            "headword": "教室",
+            "gloss": "класс (комната для занятий)"
+          },
+          {
+            "start": 17,
+            "end": 20,
+            "text": "ルール",
+            "reading": "るーる",
+            "headword": "ルール",
+            "gloss": "правила"
+          },
+          {
+            "start": 21,
+            "end": 23,
+            "text": "黒板",
+            "reading": "こくばん",
+            "headword": "黒板",
+            "gloss": "классная доска"
+          },
+          {
+            "start": 30,
+            "end": 32,
+            "text": "文字",
+            "reading": "もじ",
+            "headword": "文字",
+            "gloss": "надпись; буквы"
+          },
+          {
+            "start": 33,
+            "end": 34,
+            "text": "今",
+            "reading": "いま",
+            "headword": "今",
+            "gloss": "сейчас"
+          },
+          {
+            "start": 43,
+            "end": 45,
+            "text": "明日",
+            "reading": "あした",
+            "headword": "明日",
+            "gloss": "завтра"
+          },
+          {
+            "start": 46,
+            "end": 49,
+            "text": "持ち物",
+            "reading": "もちもの",
+            "headword": "持ち物",
+            "gloss": "вещи, которые нужно взять с собой"
+          },
+          {
+            "start": 50,
+            "end": 53,
+            "text": "リスト",
+            "reading": "りすと",
+            "headword": "リスト",
+            "gloss": "список"
+          },
+          {
+            "start": 64,
+            "end": 65,
+            "text": "私",
+            "reading": "わたし",
+            "headword": "私",
+            "gloss": "я"
+          },
+          {
+            "start": 66,
+            "end": 68,
+            "text": "授業",
+            "reading": "じゅぎょう",
+            "headword": "授業",
+            "gloss": "урок; занятие"
+          },
+          {
+            "start": 69,
+            "end": 70,
+            "text": "前",
+            "reading": "まえ",
+            "headword": "前",
+            "gloss": "до; перед"
+          },
+          {
+            "start": 71,
+            "end": 74,
+            "text": "ノート",
+            "reading": "のーと",
+            "headword": "ノート",
+            "gloss": "тетрадь"
+          },
+          {
+            "start": 75,
+            "end": 79,
+            "text": "書きます",
+            "reading": "かきます",
+            "headword": "書く",
+            "gloss": "писать; написать"
+          },
+          {
+            "start": 81,
+            "end": 84,
+            "text": "持ち物",
+            "reading": "もちもの",
+            "headword": "持ち物",
+            "gloss": "вещи, которые нужно взять с собой"
+          },
+          {
+            "start": 85,
+            "end": 88,
+            "text": "リスト",
+            "reading": "りすと",
+            "headword": "リスト",
+            "gloss": "список"
+          },
+          {
+            "start": 89,
+            "end": 92,
+            "text": "ノート",
+            "reading": "のーと",
+            "headword": "ノート",
+            "gloss": "тетрадь"
+          }
+        ]
+      }
+    },
+    {
+      "id": "connected-text-grammar-changed-meeting-place-old",
+      "jlpt": 4,
+      "target": "arranged",
+      "relationship": "stages",
+      "prompt": "説明会の場所が変わりました。古い案内はもう印刷しましたが、捨てていません。\n新しい案内はまだ印刷していません。明日までに新しい案内を印刷します。\n古い案内は____。",
+      "translation": "Закончите итоговую фразу по тексту выше, не придумывая другого правила или события. Выберите одно из напечатанных окончаний: 印刷してあります / 印刷しておきます. Введите напечатанное окончание или его запись только хираганой, без знаков препинания.",
+      "evidence": "Опирайтесь на весь данный контекст и на требуемое действие, а не на факт, которого в тексте нет.",
+      "explanation": "Перевод: фрагмент текста — «Место информационного собрания изменилось. Старые объявления уже напечатаны, но их не выбросили. […]»; итоговая фраза — «Старые объявления напечатаны (и лежат готовыми)». То, что сведения в них устарели, не отменяет уже имеющегося результата печати.",
+      "answer": "arranged",
+      "acceptedAnswers": [
+        "印刷してあります",
+        "いんさつしてあります"
+      ],
+      "options": [
+        {
+          "id": "arranged",
+          "label": "印刷してあります",
+          "rationale": "Подходит: старые объявления уже напечатаны и не выброшены; то, что сведения в них устарели, не отменяет этого результата."
+        },
+        {
+          "id": "prepare",
+          "label": "印刷しておきます",
+          "rationale": "Не подходит: так придумывается будущая подготовка — напечатать старые объявления, а о такой печати текст не говорит."
+        }
+      ],
+      "vocabulary": {
+        "schemaVersion": 1,
+        "promptSha256": "04cd4162e7689b39a59b3be4f5888ad373d8a2fa4f58feab785ef9b7c3887008",
+        "spans": [
+          {
+            "start": 0,
+            "end": 3,
+            "text": "説明会",
+            "reading": "せつめいかい",
+            "headword": "説明会",
+            "gloss": "информационное собрание"
+          },
+          {
+            "start": 4,
+            "end": 6,
+            "text": "場所",
+            "reading": "ばしょ",
+            "headword": "場所",
+            "gloss": "место"
+          },
+          {
+            "start": 7,
+            "end": 13,
+            "text": "変わりました",
+            "reading": "かわりました",
+            "headword": "変わる",
+            "gloss": "меняться; здесь — прошедшее время"
+          },
+          {
+            "start": 14,
+            "end": 16,
+            "text": "古い",
+            "reading": "ふるい",
+            "headword": "古い",
+            "gloss": "старый"
+          },
+          {
+            "start": 16,
+            "end": 18,
+            "text": "案内",
+            "reading": "あんない",
+            "headword": "案内",
+            "gloss": "объявление; уведомление"
+          },
+          {
+            "start": 38,
+            "end": 41,
+            "text": "新しい",
+            "reading": "あたらしい",
+            "headword": "新しい",
+            "gloss": "новый"
+          },
+          {
+            "start": 41,
+            "end": 43,
+            "text": "案内",
+            "reading": "あんない",
+            "headword": "案内",
+            "gloss": "объявление; уведомление"
+          },
+          {
+            "start": 55,
+            "end": 57,
+            "text": "明日",
+            "reading": "あした",
+            "headword": "明日",
+            "gloss": "завтра"
+          },
+          {
+            "start": 60,
+            "end": 63,
+            "text": "新しい",
+            "reading": "あたらしい",
+            "headword": "新しい",
+            "gloss": "новый"
+          },
+          {
+            "start": 63,
+            "end": 65,
+            "text": "案内",
+            "reading": "あんない",
+            "headword": "案内",
+            "gloss": "объявление; уведомление"
+          },
+          {
+            "start": 66,
+            "end": 71,
+            "text": "印刷します",
+            "reading": "いんさつします",
+            "headword": "印刷する",
+            "gloss": "печатать; напечатать"
+          },
+          {
+            "start": 73,
+            "end": 75,
+            "text": "古い",
+            "reading": "ふるい",
+            "headword": "古い",
+            "gloss": "старый"
+          },
+          {
+            "start": 75,
+            "end": 77,
+            "text": "案内",
+            "reading": "あんない",
+            "headword": "案内",
+            "gloss": "объявление; уведомление"
+          }
+        ]
+      }
+    },
+    {
+      "id": "connected-text-grammar-changed-meeting-place-new",
+      "jlpt": 4,
+      "target": "prepare",
+      "relationship": "stages",
+      "prompt": "説明会の場所が変わりました。古い案内はもう印刷しましたが、捨てていません。\n新しい案内はまだ印刷していません。明日までに新しい案内を印刷します。\n新しい案内は____。",
+      "translation": "Закончите итоговую фразу по тексту выше, не придумывая другого правила или события. Выберите одно из напечатанных окончаний: 印刷してあります / 印刷しておきます. Введите напечатанное окончание или его запись только хираганой, без знаков препинания.",
+      "evidence": "Опирайтесь на весь данный контекст и на требуемое действие, а не на факт, которого в тексте нет.",
+      "explanation": "Перевод: текст — «Место информационного собрания изменилось. Старые объявления уже напечатаны, но их не выбросили. Новые объявления ещё не напечатаны. К завтрашнему дню я напечатаю новые объявления»; итоговая фраза — «Новые объявления я заранее напечатаю». В тексте прямо сказано, что их ещё не напечатали.",
+      "answer": "prepare",
+      "acceptedAnswers": [
+        "印刷しておきます",
+        "いんさつしておきます"
+      ],
+      "options": [
+        {
+          "id": "arranged",
+          "label": "印刷してあります",
+          "rationale": "Не подходит: так завершённое состояние старых объявлений переносится на новые."
+        },
+        {
+          "id": "prepare",
+          "label": "印刷しておきます",
+          "rationale": "Подходит: новые объявления ещё не напечатаны, и говорящий напечатает их заранее, к завтрашнему дню."
+        }
+      ],
+      "vocabulary": {
+        "schemaVersion": 1,
+        "promptSha256": "4f5b841b1e1998985289dc4bd69d24071c4a3484ac0a2133e8655521649eab69",
+        "spans": [
+          {
+            "start": 0,
+            "end": 3,
+            "text": "説明会",
+            "reading": "せつめいかい",
+            "headword": "説明会",
+            "gloss": "информационное собрание"
+          },
+          {
+            "start": 4,
+            "end": 6,
+            "text": "場所",
+            "reading": "ばしょ",
+            "headword": "場所",
+            "gloss": "место"
+          },
+          {
+            "start": 7,
+            "end": 13,
+            "text": "変わりました",
+            "reading": "かわりました",
+            "headword": "変わる",
+            "gloss": "меняться; здесь — прошедшее время"
+          },
+          {
+            "start": 14,
+            "end": 16,
+            "text": "古い",
+            "reading": "ふるい",
+            "headword": "古い",
+            "gloss": "старый"
+          },
+          {
+            "start": 16,
+            "end": 18,
+            "text": "案内",
+            "reading": "あんない",
+            "headword": "案内",
+            "gloss": "объявление; уведомление"
+          },
+          {
+            "start": 38,
+            "end": 41,
+            "text": "新しい",
+            "reading": "あたらしい",
+            "headword": "新しい",
+            "gloss": "новый"
+          },
+          {
+            "start": 41,
+            "end": 43,
+            "text": "案内",
+            "reading": "あんない",
+            "headword": "案内",
+            "gloss": "объявление; уведомление"
+          },
+          {
+            "start": 55,
+            "end": 57,
+            "text": "明日",
+            "reading": "あした",
+            "headword": "明日",
+            "gloss": "завтра"
+          },
+          {
+            "start": 60,
+            "end": 63,
+            "text": "新しい",
+            "reading": "あたらしい",
+            "headword": "新しい",
+            "gloss": "новый"
+          },
+          {
+            "start": 63,
+            "end": 65,
+            "text": "案内",
+            "reading": "あんない",
+            "headword": "案内",
+            "gloss": "объявление; уведомление"
+          },
+          {
+            "start": 66,
+            "end": 71,
+            "text": "印刷します",
+            "reading": "いんさつします",
+            "headword": "印刷する",
+            "gloss": "печатать; напечатать"
+          },
+          {
+            "start": 73,
+            "end": 76,
+            "text": "新しい",
+            "reading": "あたらしい",
+            "headword": "新しい",
+            "gloss": "новый"
+          },
+          {
+            "start": 76,
+            "end": 78,
+            "text": "案内",
+            "reading": "あんない",
+            "headword": "案内",
+            "gloss": "объявление; уведомление"
+          }
+        ]
+      }
+    },
+    {
+      "id": "connected-text-grammar-cooking-handover-vegetables",
+      "jlpt": 4,
+      "target": "arranged",
+      "relationship": "stages",
+      "prompt": "友達と料理をしています。友達が野菜を切りました。切った野菜は皿にあります。\n肉はまだ切っていません。友達は買い物に行きます。私が友達の帰る前に肉を切ります。\n野菜は____。",
+      "translation": "Закончите итоговую фразу по тексту выше, не придумывая другого правила или события. Выберите одно из напечатанных окончаний: 切ってあります / 切っておきます. Введите напечатанное окончание или его запись только хираганой, без знаков препинания.",
+      "evidence": "Опирайтесь на весь данный контекст и на требуемое действие, а не на факт, которого в тексте нет.",
+      "explanation": "Перевод: фрагмент текста — «Я готовлю вместе с другом. Друг нарезал овощи. Нарезанные овощи лежат на тарелке. […]»; итоговая фраза — «Овощи нарезаны (и готовы)». Говорящий может сообщить о результате действия друга, не утверждая, что сделал это сам.",
+      "answer": "arranged",
+      "acceptedAnswers": [
+        "切ってあります",
+        "きってあります"
+      ],
+      "options": [
+        {
+          "id": "arranged",
+          "label": "切ってあります",
+          "rationale": "Подходит: друг уже нарезал овощи, и они лежат на тарелке; говорящий сообщает о результате, не утверждая, что резал сам."
+        },
+        {
+          "id": "prepare",
+          "label": "切っておきます",
+          "rationale": "Не подходит: так вместо сообщения об уже имеющемся результате работы друга добавляется план нарезать овощи в будущем."
+        }
+      ],
+      "vocabulary": {
+        "schemaVersion": 1,
+        "promptSha256": "d20a2c7b8698b394ffd2ad9ebaa1df64addca864b90f2e9944f9017c0f84d052",
+        "spans": [
+          {
+            "start": 0,
+            "end": 2,
+            "text": "友達",
+            "reading": "ともだち",
+            "headword": "友達",
+            "gloss": "друг"
+          },
+          {
+            "start": 3,
+            "end": 5,
+            "text": "料理",
+            "reading": "りょうり",
+            "headword": "料理",
+            "gloss": "приготовление еды"
+          },
+          {
+            "start": 12,
+            "end": 14,
+            "text": "友達",
+            "reading": "ともだち",
+            "headword": "友達",
+            "gloss": "друг"
+          },
+          {
+            "start": 15,
+            "end": 17,
+            "text": "野菜",
+            "reading": "やさい",
+            "headword": "野菜",
+            "gloss": "овощи"
+          },
+          {
+            "start": 27,
+            "end": 29,
+            "text": "野菜",
+            "reading": "やさい",
+            "headword": "野菜",
+            "gloss": "овощи"
+          },
+          {
+            "start": 30,
+            "end": 31,
+            "text": "皿",
+            "reading": "さら",
+            "headword": "皿",
+            "gloss": "тарелка"
+          },
+          {
+            "start": 38,
+            "end": 39,
+            "text": "肉",
+            "reading": "にく",
+            "headword": "肉",
+            "gloss": "мясо"
+          },
+          {
+            "start": 50,
+            "end": 52,
+            "text": "友達",
+            "reading": "ともだち",
+            "headword": "友達",
+            "gloss": "друг"
+          },
+          {
+            "start": 53,
+            "end": 56,
+            "text": "買い物",
+            "reading": "かいもの",
+            "headword": "買い物",
+            "gloss": "покупки"
+          },
+          {
+            "start": 57,
+            "end": 61,
+            "text": "行きます",
+            "reading": "いきます",
+            "headword": "行く",
+            "gloss": "идти; ехать"
+          },
+          {
+            "start": 62,
+            "end": 63,
+            "text": "私",
+            "reading": "わたし",
+            "headword": "私",
+            "gloss": "я"
+          },
+          {
+            "start": 64,
+            "end": 66,
+            "text": "友達",
+            "reading": "ともだち",
+            "headword": "友達",
+            "gloss": "друг"
+          },
+          {
+            "start": 67,
+            "end": 69,
+            "text": "帰る",
+            "reading": "かえる",
+            "headword": "帰る",
+            "gloss": "возвращаться"
+          },
+          {
+            "start": 69,
+            "end": 70,
+            "text": "前",
+            "reading": "まえ",
+            "headword": "前",
+            "gloss": "до; перед"
+          },
+          {
+            "start": 71,
+            "end": 72,
+            "text": "肉",
+            "reading": "にく",
+            "headword": "肉",
+            "gloss": "мясо"
+          },
+          {
+            "start": 73,
+            "end": 77,
+            "text": "切ります",
+            "reading": "きります",
+            "headword": "切る",
+            "gloss": "резать; нарезать"
+          },
+          {
+            "start": 79,
+            "end": 81,
+            "text": "野菜",
+            "reading": "やさい",
+            "headword": "野菜",
+            "gloss": "овощи"
+          }
+        ]
+      }
+    },
+    {
+      "id": "connected-text-grammar-cooking-handover-meat",
+      "jlpt": 4,
+      "target": "prepare",
+      "relationship": "stages",
+      "prompt": "友達と料理をしています。友達が野菜を切りました。切った野菜は皿にあります。\n肉はまだ切っていません。友達は買い物に行きます。私が友達の帰る前に肉を切ります。\n肉は____。",
+      "translation": "Закончите итоговую фразу по тексту выше, не придумывая другого правила или события. Выберите одно из напечатанных окончаний: 切ってあります / 切っておきます. Введите напечатанное окончание или его запись только хираганой, без знаков препинания.",
+      "evidence": "Опирайтесь на весь данный контекст и на требуемое действие, а не на факт, которого в тексте нет.",
+      "explanation": "Перевод: текст — «Я готовлю вместе с другом. Друг нарезал овощи. Нарезанные овощи лежат на тарелке. Мясо ещё не нарезано. Друг пойдёт за покупками. Я нарежу мясо до того, как друг вернётся»; итоговая фраза — «Мясо я заранее нарежу». Это дело, которое говорящему ещё предстоит сделать до возвращения друга.",
+      "answer": "prepare",
+      "acceptedAnswers": [
+        "切っておきます",
+        "きっておきます"
+      ],
+      "options": [
+        {
+          "id": "arranged",
+          "label": "切ってあります",
+          "rationale": "Не подходит: так мясо представлено уже нарезанным, а по тексту оно ещё не нарезано, и резать его будет говорящий, пока друг ходит за покупками."
+        },
+        {
+          "id": "prepare",
+          "label": "切っておきます",
+          "rationale": "Подходит: мясо ещё не нарезано, и говорящий нарежет его заранее, до возвращения друга."
+        }
+      ],
+      "vocabulary": {
+        "schemaVersion": 1,
+        "promptSha256": "b440873f77f5441f7ee9133ab559d27fa294fccc43ee640f97865394c0a891f4",
+        "spans": [
+          {
+            "start": 0,
+            "end": 2,
+            "text": "友達",
+            "reading": "ともだち",
+            "headword": "友達",
+            "gloss": "друг"
+          },
+          {
+            "start": 3,
+            "end": 5,
+            "text": "料理",
+            "reading": "りょうり",
+            "headword": "料理",
+            "gloss": "приготовление еды"
+          },
+          {
+            "start": 12,
+            "end": 14,
+            "text": "友達",
+            "reading": "ともだち",
+            "headword": "友達",
+            "gloss": "друг"
+          },
+          {
+            "start": 15,
+            "end": 17,
+            "text": "野菜",
+            "reading": "やさい",
+            "headword": "野菜",
+            "gloss": "овощи"
+          },
+          {
+            "start": 27,
+            "end": 29,
+            "text": "野菜",
+            "reading": "やさい",
+            "headword": "野菜",
+            "gloss": "овощи"
+          },
+          {
+            "start": 30,
+            "end": 31,
+            "text": "皿",
+            "reading": "さら",
+            "headword": "皿",
+            "gloss": "тарелка"
+          },
+          {
+            "start": 38,
+            "end": 39,
+            "text": "肉",
+            "reading": "にく",
+            "headword": "肉",
+            "gloss": "мясо"
+          },
+          {
+            "start": 50,
+            "end": 52,
+            "text": "友達",
+            "reading": "ともだち",
+            "headword": "友達",
+            "gloss": "друг"
+          },
+          {
+            "start": 53,
+            "end": 56,
+            "text": "買い物",
+            "reading": "かいもの",
+            "headword": "買い物",
+            "gloss": "покупки"
+          },
+          {
+            "start": 57,
+            "end": 61,
+            "text": "行きます",
+            "reading": "いきます",
+            "headword": "行く",
+            "gloss": "идти; ехать"
+          },
+          {
+            "start": 62,
+            "end": 63,
+            "text": "私",
+            "reading": "わたし",
+            "headword": "私",
+            "gloss": "я"
+          },
+          {
+            "start": 64,
+            "end": 66,
+            "text": "友達",
+            "reading": "ともだち",
+            "headword": "友達",
+            "gloss": "друг"
+          },
+          {
+            "start": 67,
+            "end": 69,
+            "text": "帰る",
+            "reading": "かえる",
+            "headword": "帰る",
+            "gloss": "возвращаться"
+          },
+          {
+            "start": 69,
+            "end": 70,
+            "text": "前",
+            "reading": "まえ",
+            "headword": "前",
+            "gloss": "до; перед"
+          },
+          {
+            "start": 71,
+            "end": 72,
+            "text": "肉",
+            "reading": "にく",
+            "headword": "肉",
+            "gloss": "мясо"
+          },
+          {
+            "start": 73,
+            "end": 77,
+            "text": "切ります",
+            "reading": "きります",
+            "headword": "切る",
+            "gloss": "резать; нарезать"
+          },
+          {
+            "start": 79,
+            "end": 80,
+            "text": "肉",
+            "reading": "にく",
+            "headword": "肉",
+            "gloss": "мясо"
+          }
+        ]
+      }
+    }
+  ]
+}

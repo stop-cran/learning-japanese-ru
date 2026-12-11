@@ -1,0 +1,325 @@
+{
+ "ticket": "https://github.com/stop-cran/learning-japanese-ru/issues/203",
+ "date": "2026-12-11",
+ "kind": "Author-local W31 closure mutation evidence. Not hosted CI or learner review.",
+ "checker": {
+  "path": "docs/translation-batches/w31-closure-check.py",
+  "sha256": "6dfb1ee902f4e6b0dc6930613e885248850adea0df91adbaa5a5e81216422370"
+ },
+ "tests": {
+  "path": "tools/test_w31_closure.py",
+  "sha256": "42b27da2623ec3dd299146d9f528febb431a1025fc41b2b43b54c2542d82240a",
+  "methods": 15
+ },
+ "unmutatedCommand": "python -X utf8 -B -m unittest discover -s tools -p test_w31_closure.py",
+ "method": "In a temporary fixture with the actual W31 checker, tests, vocabulary validator and 本 word path, replace one statement or expression at a time; invoke unittest discovery on each resulting checker. The table gives the exact text edit and failing assertions per method. No mutant was committed. Scope is the listed guards, not exhaustive mutation of all possible code or semantic coverage.",
+ "initialAttempts": [
+  {
+   "testsSha256": "47287c4bf38980699915186c61e5d7072885077d19b74843a48363e689e65801",
+   "baseline": "255ed9fc8178c3b6544a6f4baf5d9006d8ccf465",
+   "complete": false,
+   "result": "Ten mutants produced output. Removing the heading-structure diagnostic or the per-file forwarding of validation problems survived those tests. The next mutant's empty-tree CLI subprocess stalled before writing its result; a separate invocation of the same mutated checker against the same empty commit returned the four expected missing-file diagnostics and exit 1. Its stall cause was not established. The isolated processes were stopped; no result for that site or the remaining sites is attributed to this attempt."
+  },
+  {
+   "testsSha256": "71ac41ac23abf4abd679969dd8786a23b571799797b7ead8a9005bd3d34cd20c",
+   "complete": true,
+   "sites": 34,
+   "survivors": [
+    "drop append at 122"
+   ],
+   "assertionKills": 33,
+   "testErrors": 0,
+   "result": "Tightened assertions for exact span removals/additions, required reasons, missing fragment targets and per-file error propagation. A lost heading-structure diagnostic still survived because removing the heading also invalidated the self-reference. The final fixture changes only the heading level."
+  }
+ ],
+ "final": {
+  "sites": 34,
+  "assertionKills": 34,
+  "testErrors": 0,
+  "survivors": [],
+  "methodsThatKillAtLeastOneMutant": 15
+ },
+ "mutations": [
+  {
+   "line": 76,
+   "before": "errors.append(\"non-learner projection differs from the adjusted source\")",
+   "after": "pass",
+   "failingAssertions": [
+    "test_only_exact_documented_span_changes_allowed",
+    "test_project_preserves_option_labels_metadata_and_structure"
+   ]
+  },
+  {
+   "line": 89,
+   "before": "errors.extend(f\"{identity}: {p}\" for p in vocabulary_problems(e, ROOT))",
+   "after": "pass",
+   "failingAssertions": [
+    "test_invalid_spans_and_hashes_fail_even_if_identical_to_source"
+   ]
+  },
+  {
+   "line": 102,
+   "before": "errors.append(\"cue text no longer serves the same exercises as the source\")",
+   "after": "pass",
+   "failingAssertions": [
+    "test_multiple_closing_pairs_share_relationship_but_not_cues"
+   ]
+  },
+  {
+   "line": 104,
+   "before": "errors.append(\"cue group does not have two distinct keys\")",
+   "after": "pass",
+   "failingAssertions": [
+    "test_cues_retain_source_partitions_and_opposing_keys"
+   ]
+  },
+  {
+   "line": 106,
+   "before": "errors.append(\"ordering relationship does not have exactly one cue\")",
+   "after": "pass",
+   "failingAssertions": [
+    "test_ordering_has_one_cue_per_relationship"
+   ]
+  },
+  {
+   "line": 122,
+   "before": "errors.append(\"heading structure differs\")",
+   "after": "pass",
+   "failingAssertions": [
+    "test_article_keeps_absolute_and_materialized_links_in_order_only"
+   ]
+  },
+  {
+   "line": 134,
+   "before": "errors.append(\"article links differ from materialized and external source destinations\")",
+   "after": "pass",
+   "failingAssertions": [
+    "test_article_keeps_absolute_and_materialized_links_in_order_only"
+   ]
+  },
+  {
+   "line": 155,
+   "before": "errors.append(\"unrelated tracking data changed\")",
+   "after": "pass",
+   "failingAssertions": [
+    "test_ledger_binds_only_four_rows_and_source_omissions"
+   ]
+  },
+  {
+   "line": 192,
+   "before": "errors.extend(f\"{path}: {p}\" for p in problems)",
+   "after": "pass",
+   "failingAssertions": [
+    "test_snapshot_rejects_unknown_span_register_and_out_of_scope_change"
+   ]
+  },
+  {
+   "line": 195,
+   "before": "errors.extend(f\"{p}: outside W31 scope\" for p in outside_scope(filter(None, changed)))",
+   "after": "pass",
+   "failingAssertions": [
+    "test_snapshot_rejects_unknown_span_register_and_out_of_scope_change"
+   ]
+  },
+  {
+   "line": 196,
+   "before": "errors.extend(f\"{p}: unknown span change set\" for p in changes.keys() - set(SETS))",
+   "after": "pass",
+   "failingAssertions": [
+    "test_snapshot_rejects_unknown_span_register_and_out_of_scope_change"
+   ]
+  },
+  {
+   "line": 55,
+   "before": "errors.append(f\"{identity}: unknown exercise or missing reason for span change\")",
+   "after": "pass",
+   "failingAssertions": [
+    "test_only_exact_documented_span_changes_allowed"
+   ]
+  },
+  {
+   "line": 79,
+   "before": "errors.append(f\"{path}: no Russian text in {text!r}\")",
+   "after": "pass",
+   "failingAssertions": [
+    "test_requires_russian_on_all_learner_paths_including_evidence",
+    "test_snapshot_rejects_unknown_span_register_and_out_of_scope_change"
+   ]
+  },
+  {
+   "line": 91,
+   "before": "errors.append(f\"{identity}: word link is outside the W31 ruling\")",
+   "after": "pass",
+   "failingAssertions": [
+    "test_invalid_spans_and_hashes_fail_even_if_identical_to_source"
+   ]
+  },
+  {
+   "line": 159,
+   "before": "errors.append(f\"{path}: expected one new tracking record\")",
+   "after": "pass",
+   "failingAssertions": [
+    "test_ledger_binds_only_four_rows_and_source_omissions",
+    "test_snapshot_rejects_unknown_span_register_and_out_of_scope_change"
+   ]
+  },
+  {
+   "line": 172,
+   "before": "errors.append(f\"{path}: tracking omissions or review evidence differ\")",
+   "after": "pass",
+   "failingAssertions": [
+    "test_ledger_binds_only_four_rows_and_source_omissions"
+   ]
+  },
+  {
+   "line": 183,
+   "before": "errors.append(f\"{path}: missing learner file\")",
+   "after": "pass",
+   "failingAssertions": [
+    "test_cli_fails_closed_on_missing_runtime_and_writes_scoped_report"
+   ]
+  },
+  {
+   "line": 199,
+   "before": "errors.extend(ledger_errors(old, new, bindings))",
+   "after": "pass",
+   "failingAssertions": [
+    "test_snapshot_rejects_unknown_span_register_and_out_of_scope_change"
+   ]
+  },
+  {
+   "line": 65,
+   "before": "errors.append(f\"{identity}: invalid span change at {span['start']}\")",
+   "after": "pass",
+   "failingAssertions": [
+    "test_only_exact_documented_span_changes_allowed"
+   ]
+  },
+  {
+   "line": 100,
+   "before": "errors.append(f\"{identity}: wrong option disclosure in cue for {option['id']}\")",
+   "after": "pass",
+   "failingAssertions": [
+    "test_ordering_cue_never_prints_a_sentence_option",
+    "test_requires_each_closed_cue_to_name_all_options"
+   ]
+  },
+  {
+   "line": 128,
+   "before": "errors.append(f\"self reference has no corresponding heading: {href}\")",
+   "after": "pass",
+   "failingAssertions": [
+    "test_article_keeps_absolute_and_materialized_links_in_order_only"
+   ]
+  },
+  {
+   "line": 170,
+   "before": "errors.append(f\"{path}: incorrect tracking {key}\")",
+   "after": "pass",
+   "failingAssertions": [
+    "test_ledger_binds_only_four_rows_and_source_omissions"
+   ]
+  },
+  {
+   "line": 214,
+   "before": "return int(bool(result[\"errors\"]))",
+   "after": "return 0",
+   "failingAssertions": [
+    "test_cli_fails_closed_on_missing_runtime_and_writes_scoped_report"
+   ]
+  },
+  {
+   "line": 74,
+   "before": "canonical(projection(russian, (), strings))",
+   "after": "canonical(projection(adjusted, (), strings))",
+   "failingAssertions": [
+    "test_multiple_closing_pairs_share_relationship_but_not_cues",
+    "test_only_exact_documented_span_changes_allowed",
+    "test_project_preserves_option_labels_metadata_and_structure",
+    "test_reports_distinct_source_and_russian_projection_digests",
+    "test_requires_each_closed_cue_to_name_all_options",
+    "test_snapshot_rejects_unknown_span_register_and_out_of_scope_change"
+   ]
+  },
+  {
+   "line": 54,
+   "before": "or not change.get(\"reason\", \"\").strip()",
+   "after": "",
+   "failingAssertions": [
+    "test_only_exact_documented_span_changes_allowed"
+   ]
+  },
+  {
+   "line": 59,
+   "before": "and span in spans:\n            spans.remove(span)",
+   "after": "and any(s[\"start\"] == span[\"start\"] for s in spans):\n            spans.remove(next(s for s in spans if s[\"start\"] == span[\"start\"]))",
+   "failingAssertions": [
+    "test_only_exact_documented_span_changes_allowed"
+   ]
+  },
+  {
+   "line": 61,
+   "before": "and not any(s[\"start\"] == span[\"start\"] for s in spans)",
+   "after": "",
+   "failingAssertions": [
+    "test_only_exact_documented_span_changes_allowed"
+   ]
+  },
+  {
+   "line": 103,
+   "before": "< 2 for group in keys.values()",
+   "after": "< 1 for group in keys.values()",
+   "failingAssertions": [
+    "test_cues_retain_source_partitions_and_opposing_keys"
+   ]
+  },
+  {
+   "line": 105,
+   "before": "if not closing and any(",
+   "after": "if any(",
+   "failingAssertions": [
+    "test_multiple_closing_pairs_share_relationship_but_not_cues"
+   ]
+  },
+  {
+   "line": 158,
+   "before": "len(rows) != 1",
+   "after": "not rows",
+   "failingAssertions": [
+    "test_ledger_binds_only_four_rows_and_source_omissions"
+   ]
+  },
+  {
+   "line": 165,
+   "before": "\"sourceSha256\": hexhash(src.replace(b\"\\r\\n\", b\"\\n\"))",
+   "after": "\"sourceSha256\": hexhash(src)",
+   "failingAssertions": [
+    "test_ledger_binds_only_four_rows_and_source_omissions"
+   ]
+  },
+  {
+   "line": 171,
+   "before": "or ACCEPTED not in rec.get(\"reviewEvidence\", [])",
+   "after": "",
+   "failingAssertions": [
+    "test_ledger_binds_only_four_rows_and_source_omissions"
+   ]
+  },
+  {
+   "line": 171,
+   "before": "rec.get(\"omittedOptionalLinks\", []) != omitted or ",
+   "after": "",
+   "failingAssertions": [
+    "test_ledger_binds_only_four_rows_and_source_omissions"
+   ]
+  },
+  {
+   "line": 147,
+   "before": "and not re.fullmatch",
+   "after": "and not re.match",
+   "failingAssertions": [
+    "test_change_boundary_forbids_unrelated_and_private_byproducts"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,404 @@
+{
+ "date": "2026-12-11",
+ "method": "Each isolated checker copy was mutated once; all W31 tests executed with unittest discovery. Each assertion failure and unexpected test error is identified separately. The working checker and source material were never modified by the campaign.",
+ "checkerSha256": "a280b1811a910117651a52e52bb393f375bf915d77c468f9e2266f7e71995a39",
+ "testsSha256": "7bcf4832ef6bdb2f624d197d8b88195bff47cac2f3ebaeb26810a2509faf17fc",
+ "sites": [
+  {
+   "mutation": "drop append at 76",
+   "line": 76,
+   "before": "errors.append(\"non-learner projection differs from the adjusted source\")",
+   "after": "pass",
+   "exit": 1,
+   "failingAssertions": [
+    "test_only_exact_documented_span_changes_allowed",
+    "test_project_preserves_option_labels_metadata_and_structure"
+   ],
+   "testErrors": []
+  },
+  {
+   "mutation": "drop extend at 89",
+   "line": 89,
+   "before": "errors.extend(f\"{identity}: {p}\" for p in vocabulary_problems(e, ROOT))",
+   "after": "pass",
+   "exit": 1,
+   "failingAssertions": [
+    "test_invalid_spans_and_hashes_fail_even_if_identical_to_source"
+   ],
+   "testErrors": []
+  },
+  {
+   "mutation": "drop append at 102",
+   "line": 102,
+   "before": "errors.append(\"cue text no longer serves the same exercises as the source\")",
+   "after": "pass",
+   "exit": 1,
+   "failingAssertions": [
+    "test_multiple_closing_pairs_share_relationship_but_not_cues"
+   ],
+   "testErrors": []
+  },
+  {
+   "mutation": "drop append at 104",
+   "line": 104,
+   "before": "errors.append(\"cue group does not have two distinct keys\")",
+   "after": "pass",
+   "exit": 1,
+   "failingAssertions": [
+    "test_cues_retain_source_partitions_and_opposing_keys"
+   ],
+   "testErrors": []
+  },
+  {
+   "mutation": "drop append at 106",
+   "line": 106,
+   "before": "errors.append(\"ordering relationship does not have exactly one cue\")",
+   "after": "pass",
+   "exit": 1,
+   "failingAssertions": [
+    "test_ordering_has_one_cue_per_relationship"
+   ],
+   "testErrors": []
+  },
+  {
+   "mutation": "drop append at 122",
+   "line": 122,
+   "before": "errors.append(\"heading structure differs\")",
+   "after": "pass",
+   "exit": 1,
+   "failingAssertions": [
+    "test_article_keeps_absolute_and_materialized_links_in_order_only"
+   ],
+   "testErrors": []
+  },
+  {
+   "mutation": "drop append at 138",
+   "line": 138,
+   "before": "errors.append(\"article links differ from materialized and external source destinations\")",
+   "after": "pass",
+   "exit": 1,
+   "failingAssertions": [
+    "test_article_keeps_absolute_and_materialized_links_in_order_only"
+   ],
+   "testErrors": []
+  },
+  {
+   "mutation": "drop append at 159",
+   "line": 159,
+   "before": "errors.append(\"unrelated tracking data changed\")",
+   "after": "pass",
+   "exit": 1,
+   "failingAssertions": [
+    "test_ledger_binds_only_four_rows_and_source_omissions"
+   ],
+   "testErrors": []
+  },
+  {
+   "mutation": "drop extend at 196",
+   "line": 196,
+   "before": "errors.extend(f\"{path}: {p}\" for p in problems)",
+   "after": "pass",
+   "exit": 1,
+   "failingAssertions": [
+    "test_snapshot_rejects_unknown_span_register_and_out_of_scope_change"
+   ],
+   "testErrors": []
+  },
+  {
+   "mutation": "drop extend at 199",
+   "line": 199,
+   "before": "errors.extend(f\"{p}: outside W31 scope\" for p in outside_scope(filter(None, changed)))",
+   "after": "pass",
+   "exit": 1,
+   "failingAssertions": [
+    "test_snapshot_rejects_unknown_span_register_and_out_of_scope_change"
+   ],
+   "testErrors": []
+  },
+  {
+   "mutation": "drop extend at 200",
+   "line": 200,
+   "before": "errors.extend(f\"{p}: unknown span change set\" for p in changes.keys() - set(SETS))",
+   "after": "pass",
+   "exit": 1,
+   "failingAssertions": [
+    "test_snapshot_rejects_unknown_span_register_and_out_of_scope_change"
+   ],
+   "testErrors": []
+  },
+  {
+   "mutation": "drop append at 55",
+   "line": 55,
+   "before": "errors.append(f\"{identity}: unknown exercise or missing reason for span change\")",
+   "after": "pass",
+   "exit": 1,
+   "failingAssertions": [
+    "test_only_exact_documented_span_changes_allowed"
+   ],
+   "testErrors": []
+  },
+  {
+   "mutation": "drop append at 79",
+   "line": 79,
+   "before": "errors.append(f\"{path}: no Russian text in {text!r}\")",
+   "after": "pass",
+   "exit": 1,
+   "failingAssertions": [
+    "test_requires_russian_on_all_learner_paths_including_evidence",
+    "test_snapshot_rejects_unknown_span_register_and_out_of_scope_change"
+   ],
+   "testErrors": []
+  },
+  {
+   "mutation": "drop append at 91",
+   "line": 91,
+   "before": "errors.append(f\"{identity}: word link is outside the W31 ruling\")",
+   "after": "pass",
+   "exit": 1,
+   "failingAssertions": [
+    "test_invalid_spans_and_hashes_fail_even_if_identical_to_source"
+   ],
+   "testErrors": []
+  },
+  {
+   "mutation": "drop append at 163",
+   "line": 163,
+   "before": "errors.append(f\"{path}: expected one new tracking record\")",
+   "after": "pass",
+   "exit": 1,
+   "failingAssertions": [
+    "test_ledger_binds_only_four_rows_and_source_omissions",
+    "test_snapshot_rejects_unknown_span_register_and_out_of_scope_change"
+   ],
+   "testErrors": []
+  },
+  {
+   "mutation": "drop append at 176",
+   "line": 176,
+   "before": "errors.append(f\"{path}: tracking omissions or review evidence differ\")",
+   "after": "pass",
+   "exit": 1,
+   "failingAssertions": [
+    "test_ledger_binds_only_four_rows_and_source_omissions"
+   ],
+   "testErrors": []
+  },
+  {
+   "mutation": "drop append at 187",
+   "line": 187,
+   "before": "errors.append(f\"{path}: missing learner file\")",
+   "after": "pass",
+   "exit": 1,
+   "failingAssertions": [
+    "test_cli_fails_closed_on_missing_runtime_and_writes_scoped_report"
+   ],
+   "testErrors": []
+  },
+  {
+   "mutation": "drop extend at 203",
+   "line": 203,
+   "before": "errors.extend(ledger_errors(old, new, bindings))",
+   "after": "pass",
+   "exit": 1,
+   "failingAssertions": [
+    "test_snapshot_rejects_unknown_span_register_and_out_of_scope_change"
+   ],
+   "testErrors": []
+  },
+  {
+   "mutation": "drop append at 65",
+   "line": 65,
+   "before": "errors.append(f\"{identity}: invalid span change at {span['start']}\")",
+   "after": "pass",
+   "exit": 1,
+   "failingAssertions": [
+    "test_only_exact_documented_span_changes_allowed"
+   ],
+   "testErrors": []
+  },
+  {
+   "mutation": "drop append at 100",
+   "line": 100,
+   "before": "errors.append(f\"{identity}: wrong option disclosure in cue for {option['id']}\")",
+   "after": "pass",
+   "exit": 1,
+   "failingAssertions": [
+    "test_ordering_cue_never_prints_a_sentence_option",
+    "test_requires_each_closed_cue_to_name_all_options"
+   ],
+   "testErrors": []
+  },
+  {
+   "mutation": "drop append at 130",
+   "line": 130,
+   "before": "errors.append(f\"self reference has no corresponding heading: {href}\")",
+   "after": "pass",
+   "exit": 1,
+   "failingAssertions": [
+    "test_article_keeps_absolute_and_materialized_links_in_order_only"
+   ],
+   "testErrors": []
+  },
+  {
+   "mutation": "drop append at 174",
+   "line": 174,
+   "before": "errors.append(f\"{path}: incorrect tracking {key}\")",
+   "after": "pass",
+   "exit": 1,
+   "failingAssertions": [
+    "test_ledger_binds_only_four_rows_and_source_omissions"
+   ],
+   "testErrors": []
+  },
+  {
+   "mutation": "drop append at 132",
+   "line": 132,
+   "before": "errors.append(f\"plain section reference missing from its source section: {title}\")",
+   "after": "pass",
+   "exit": 1,
+   "failingAssertions": [
+    "test_self_reference_keeps_section_name_in_the_introduction"
+   ],
+   "testErrors": []
+  },
+  {
+   "mutation": "replace return int(bool(result[\"errors\"]))",
+   "line": 218,
+   "before": "return int(bool(result[\"errors\"]))",
+   "after": "return 0",
+   "exit": 1,
+   "failingAssertions": [
+    "test_cli_fails_closed_on_missing_runtime_and_writes_scoped_report"
+   ],
+   "testErrors": []
+  },
+  {
+   "mutation": "replace canonical(projection(russian, (), strings))",
+   "line": 74,
+   "before": "canonical(projection(russian, (), strings))",
+   "after": "canonical(projection(adjusted, (), strings))",
+   "exit": 1,
+   "failingAssertions": [
+    "test_multiple_closing_pairs_share_relationship_but_not_cues",
+    "test_only_exact_documented_span_changes_allowed",
+    "test_project_preserves_option_labels_metadata_and_structure",
+    "test_reports_distinct_source_and_russian_projection_digests",
+    "test_requires_each_closed_cue_to_name_all_options",
+    "test_snapshot_rejects_unknown_span_register_and_out_of_scope_change"
+   ],
+   "testErrors": []
+  },
+  {
+   "mutation": "replace or not change.get(\"reason\", \"\").strip()",
+   "line": 54,
+   "before": "or not change.get(\"reason\", \"\").strip()",
+   "after": "",
+   "exit": 1,
+   "failingAssertions": [
+    "test_only_exact_documented_span_changes_allowed"
+   ],
+   "testErrors": []
+  },
+  {
+   "mutation": "replace and span in spans:\n            spans.remove(span)",
+   "line": 59,
+   "before": "and span in spans:\n            spans.remove(span)",
+   "after": "and any(s[\"start\"] == span[\"start\"] for s in spans):\n            spans.remove(next(s for s in spans if s[\"start\"] == span[\"start\"]))",
+   "exit": 1,
+   "failingAssertions": [
+    "test_only_exact_documented_span_changes_allowed"
+   ],
+   "testErrors": []
+  },
+  {
+   "mutation": "replace and not any(s[\"start\"] == span[\"start\"] for s in spans)",
+   "line": 61,
+   "before": "and not any(s[\"start\"] == span[\"start\"] for s in spans)",
+   "after": "",
+   "exit": 1,
+   "failingAssertions": [
+    "test_only_exact_documented_span_changes_allowed"
+   ],
+   "testErrors": []
+  },
+  {
+   "mutation": "replace < 2 for group in keys.values()",
+   "line": 103,
+   "before": "< 2 for group in keys.values()",
+   "after": "< 1 for group in keys.values()",
+   "exit": 1,
+   "failingAssertions": [
+    "test_cues_retain_source_partitions_and_opposing_keys"
+   ],
+   "testErrors": []
+  },
+  {
+   "mutation": "replace if not closing and any(",
+   "line": 105,
+   "before": "if not closing and any(",
+   "after": "if any(",
+   "exit": 1,
+   "failingAssertions": [
+    "test_multiple_closing_pairs_share_relationship_but_not_cues"
+   ],
+   "testErrors": []
+  },
+  {
+   "mutation": "replace len(rows) != 1",
+   "line": 162,
+   "before": "len(rows) != 1",
+   "after": "not rows",
+   "exit": 1,
+   "failingAssertions": [
+    "test_ledger_binds_only_four_rows_and_source_omissions"
+   ],
+   "testErrors": []
+  },
+  {
+   "mutation": "replace \"sourceSha256\": hexhash(src.replace(b\"\\r\\n\", b\"\\n\"))",
+   "line": 169,
+   "before": "\"sourceSha256\": hexhash(src.replace(b\"\\r\\n\", b\"\\n\"))",
+   "after": "\"sourceSha256\": hexhash(src)",
+   "exit": 1,
+   "failingAssertions": [
+    "test_ledger_binds_only_four_rows_and_source_omissions"
+   ],
+   "testErrors": []
+  },
+  {
+   "mutation": "replace or ACCEPTED not in rec.get(\"reviewEvidence\", [])",
+   "line": 175,
+   "before": "or ACCEPTED not in rec.get(\"reviewEvidence\", [])",
+   "after": "",
+   "exit": 1,
+   "failingAssertions": [
+    "test_ledger_binds_only_four_rows_and_source_omissions"
+   ],
+   "testErrors": []
+  },
+  {
+   "mutation": "replace rec.get(\"omittedOptionalLinks\", []) != omitted or ",
+   "line": 175,
+   "before": "rec.get(\"omittedOptionalLinks\", []) != omitted or ",
+   "after": "",
+   "exit": 1,
+   "failingAssertions": [
+    "test_ledger_binds_only_four_rows_and_source_omissions"
+   ],
+   "testErrors": []
+  },
+  {
+   "mutation": "replace and not re.fullmatch",
+   "line": 151,
+   "before": "and not re.fullmatch",
+   "after": "and not re.match",
+   "exit": 1,
+   "failingAssertions": [
+    "test_change_boundary_forbids_unrelated_and_private_byproducts"
+   ],
+   "testErrors": []
+  }
+ ],
+ "survivors": [],
+ "scope": "Second immutable public receipt: pre-review reference guard, relative to w31-mutation-sites-001.json. All 35 mutations separately failed assertions; all 16 test methods detected at least one. No test errors. Author-local, not hosted CI."
+}
