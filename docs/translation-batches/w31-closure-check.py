@@ -120,12 +120,16 @@ def check_links(source, russian, present):
     en, ru = headings(source), headings(russian)
     if [h for h, _ in en] != [h for h, _ in ru]:
         errors.append("heading structure differs")
-    translated_headings = {anchor(a): anchor(b) for (_, a), (_, b) in zip(en, ru)}
+    translated_headings = {anchor(a): b.strip() for (_, a), (_, b) in zip(en, ru)}
+    en_sections, ru_sections = (re.split(r"^#{1,6} .+$", text, flags=re.MULTILINE) for text in (source, russian))
     for href in LINK.findall(source):
         if href.startswith("#"):
-            plain.append({"source": href, "russian": translated_headings.get(href)})
-            if href not in translated_headings:
+            title = translated_headings.get(href)
+            plain.append({"source": href, "russian": anchor(title) if title else None})
+            if not title:
                 errors.append(f"self reference has no corresponding heading: {href}")
+            elif any(href in LINK.findall(a) and title not in b for a, b in zip(en_sections, ru_sections)):
+                errors.append(f"plain section reference missing from its source section: {title}")
         elif href.startswith("https://") or str(PurePosixPath(ARTICLE).parent / href) in present:
             keep.append(href)
         else:

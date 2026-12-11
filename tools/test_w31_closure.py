@@ -195,6 +195,14 @@ class Closure(unittest.TestCase):
                          "connected-text-grammar.json", "sentence-composition-intermediate.json"):
                 self.assertIn(slug, " ".join(report["errors"]))
 
+    def test_self_reference_keeps_section_name_in_the_introduction(self):
+        source = "# Lesson\nSee [Order](#order) and [Passages](#passages).\n## Order\nA.\n## Passages\nB."
+        good = "# Урок\nСм. «Порядок» и «Тексты».\n## Порядок\nА.\n## Тексты\nБ."
+        self.assertEqual(CHECK["check_links"](source, good, set())[1], [])
+        missing = good.replace(" и «Тексты»", "") + "\nВ разделе «Тексты»."
+        self.assertIn("plain section reference missing from its source section: Тексты",
+                      CHECK["check_links"](source, missing, set())[1])
+
     def test_change_boundary_forbids_unrelated_and_private_byproducts(self):
         legit = [*CHECK["SETS"], CHECK["ARTICLE"], "docs/translation-batches/w31-intake.json",
                  "docs/translation-batches/w31-closure-check.py", "docs/translation-tracking.json",
