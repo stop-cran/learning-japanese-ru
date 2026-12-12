@@ -1,0 +1,92 @@
+{
+ "workingTreeBaseCommit": "b52f7cf29d4d0683980011c385aaad55db207c97",
+ "publicationBaseline": "8ded5ad6697db2f3cc88976502a644bb5448be63",
+ "reviewedRevision": "e5443e42fa3193b6b44cd7ed3ed70bc1377fb2b9",
+ "reviewedTree": "fa681b67450e4776c0811cf73daca5a8d9814fb6",
+ "commands": [
+  {
+   "command": "python -X utf8 -B tools\\validate.py",
+   "exitCode": 0,
+   "stdout": "0 error(s)"
+  },
+  {
+   "command": "python -X utf8 -B tools\\build_manifest.py",
+   "exitCode": 0,
+   "contentVersion": "c763227c9ba836a0"
+  },
+  {
+   "command": "python -X utf8 -B tools\\translation_progress.py report --before docs\\translation-batches\\w1-en-6af98cb-inventory.json --after docs\\translation-batches\\w1-en-d63eadf-inventory.json --ledger docs\\translation-tracking.json --output [local temporary path]",
+   "exitCode": 0
+  },
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p 'test_*.py'",
+   "exitCode": 0,
+   "tests": 690,
+   "seconds": 115.902
+  },
+  {
+   "command": "python -X utf8 -B tools\\check_content_budget.py",
+   "exitCode": 0,
+   "afterManifestGeneration": true,
+   "measurements": {
+    "files": 7484,
+    "entries": 7493,
+    "retainedBytes": 26402826,
+    "inflatedBytes": 26420990,
+    "localZipBytes": 11648179,
+    "listeningTaskMediaBytes": 0
+   }
+  },
+  {
+   "command": "python -X utf8 -B tools\\grammar_vocabulary.py check --require-complete",
+   "exitCode": 0,
+   "reviewedPrompts": 773,
+   "totalPrompts": 773,
+   "inventoryStage": "pilot"
+  }
+ ],
+ "determinism": {
+  "method": "Recompute production build_manifest and current_report in memory and compare exact canonical raw bytes.",
+  "manifestRawEqual": true,
+  "progressRawEqual": true,
+  "manifestRawSha256": "ca5c8a3c24d7d8546d7d4fb1ff69bd8e207b21bc207d1af79dcf8ccb3ec6af98",
+  "progressRawSha256": "aa7db00f9ba76223ef8b0a259eab93634dede1d30ff0e26d9b426ad2645e15a5"
+ },
+ "accounting": {
+  "adoptedEntries": 7475,
+  "statuses": {
+   "draft-reviewed-runtime-blocked": 2,
+   "pending": 3574,
+   "reviewed-current": 6893,
+   "source-changed": 582
+  },
+  "checkpointReady": false,
+  "checkpointAuthority": null
+ },
+ "boundedChecks": {
+  "allSevenRuntimeFilesEqualIndependentAcceptedRevision": true,
+  "newTrackingObjects": 4,
+  "extendedOwnerTrackingRecords": 3,
+  "priorVocabularyRecordsValueAndRelativeOrderEqual": 709,
+  "newVocabularyRecords": 64,
+  "inventoryEnvelopeEqual": true,
+  "newHints": 150,
+  "laneIntersections": {
+   "w42RuntimePaths": [],
+   "w43RuntimePaths": [],
+   "w44RuntimePaths": []
+  },
+  "ledgerAcceptanceAndIndependentPinChecks": true,
+  "pathHygiene": {
+   "inheritedNonblockingFlags": 598,
+   "introducedNetFlags": 0,
+   "workingFlags": 0
+  }
+ },
+ "limits": [
+  "This is working-byte precommit evidence; the immutable committed closure --ledger is checked separately.",
+  "The first broad progress print exceeded the tool output limit. Only bounded scalar/status output and this exact in-memory recomputation are used as accounting evidence.",
+  "Structural, archive and byte checks do not certify Japanese/Russian semantics, app/device behavior, native fluency, effectiveness, activation, media or release.",
+  "Inventory stage remains pilot. --require-complete verifies all current corpus records, not unrestricted ordinary RU entry."
+ ]
+}
