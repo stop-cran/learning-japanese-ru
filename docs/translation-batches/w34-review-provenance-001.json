@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "batch": "W34",
+  "issue": "https://github.com/stop-cran/learning-japanese-ru/issues/211",
+  "phase": "initial independent learner/source review; findings unresolved",
+  "reviewRevision": "b73c6088901441a86168e3d10887505af0d55005",
+  "learnerRevision": "d5b200565cb1acb343e2e099880038d75695ab21",
+  "learnerRevisionRelation": "The reviewed controller integration commit b73c6088 has tree 5efe5f789603385a9e548ddf5c27f63c2b9d0f42, identical to the author's signed d5b20056 tree.",
+  "decisionsRevision": "0449e3064b88741407e522a6c41b677d4cb04242",
+  "sourceRevision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "acceptedSourceRevision": "6af98cb717755690a9ca793e5454a96ebd7a8f9f",
+  "baseline": "775636a72d2116492462b40579d37375ddbb0815",
+  "nativeIdentity": {
+    "appSession": "ea2c8688-cb07-42de-bba7-6e3322e3bed6",
+    "projectSessionAlias": "ea82364e-e017-4e9d-a58d-d86fcc255e09",
+    "aliasNote": "The reviewer's message and the coverage field reviewerAppSessionId name the project-session alias ea82364e; native get_session resolves both IDs to the same app session ea2c8688. They are one reviewer, not two.",
+    "creatorAndCoordinator": "d930a562-b09c-4b86-b533-462cf7472657",
+    "sessionType": "worktree",
+    "branch": "romanko-microsoft-w34-learner-reviewer",
+    "branchNote": "The app renamed the session branch after creation (created as romanko-microsoft-animated-train at b73c6088); the worktree and app ID did not change.",
+    "verification": "Before accepting this report the controller called get_session with both IDs and confirmed one isolated native worktree, this controller as creator and coordinating creator, and idle state. Local paths are deliberately omitted.",
+    "nativeUpdatedAtWhenIdleObserved": "2026-12-12T01:31:23.557Z",
+    "idleObservedAt": "2026-12-12T01:38:15.010Z",
+    "modelFamily": "unverified; no family comparison claimed"
+  },
+  "artifacts": [
+    {
+      "path": "docs/translation-batches/w34-independent-review-001.md",
+      "sourceBlob": "b73f520930cdc82a77f3c81a99e04b514557fba1",
+      "sourceRawBytes": 7691,
+      "sourceRawSha256": "60b2f66796af1fe3d9b32ce774861357a036f635f350683400f1eddbd5a9b030",
+      "sourceLineEndings": "22 LF; no CR; no BOM",
+      "repositoryBytes": 7691,
+      "repositorySha256": "60b2f66796af1fe3d9b32ce774861357a036f635f350683400f1eddbd5a9b030",
+      "repositoryBlob": "b73f520930cdc82a77f3c81a99e04b514557fba1"
+    },
+    {
+      "path": "docs/translation-batches/w34-independent-review-001-coverage.json",
+      "sourceBlob": "6fb7704cd46af1c456e014ee091da6dbc4e81e04",
+      "sourceRawBytes": 20387,
+      "sourceRawSha256": "ede775fa07da829c93d554338d7bf406d29f42215590814b8681d1b9981897ef",
+      "sourceLineEndings": "166 LF; no CR; no BOM",
+      "repositoryBytes": 20387,
+      "repositorySha256": "ede775fa07da829c93d554338d7bf406d29f42215590814b8681d1b9981897ef",
+      "repositoryBlob": "6fb7704cd46af1c456e014ee091da6dbc4e81e04"
+    }
+  ],
+  "preservation": {
+    "transform": "None. The reviewer's artifacts were already UTF-8, LF-only and without BOM, so the repository copies are byte-identical (same Git blob IDs). No report wording, coverage claim, finding or status was changed.",
+    "verification": "The controller read each blob with git cat-file, checked the reported raw size and SHA-256, checked for CR and BOM, and confirmed that git hash-object of the committed file returns the reviewer's blob ID.",
+    "hashDomains": "Hashes cover the reviewer's stored artifact bytes, which equal the committed bytes. They are not hashes of the cross-session message, tool wrappers, network transport or a reading transcript."
+  },
+  "dispositionAtCapture": {
+    "F1": "unresolved; kanji/番.md:52 reverses 男's components (inherited from RU base 775636a7)",
+    "F2": "unresolved; record row for 勘定–給与 uses JMdict 1210750 sense 3 'consideration; allowance' as a money overlap; guard retention is not itself disputed",
+    "F3": "unresolved; kanji/事.md:64-65 and words/柚.md:51-52 still refer to an absent overview and an absent kanji card (inherited), and the record's presence-neutral claims at :22 and :69 are inaccurate for them",
+    "optional": "子:28 wording polish at the author's discretion; the controller asked for the record clarification that 零/造/清/温 are restorations of target links already present in accepted EN, not EN deltas",
+    "quizFacet": "No newly unsafe answer demonstrated; necessity of the conservative 勘定–給与 and 削る–外す guards for the exact Russian labels is UNVERIFIED. The controller asked the author to state that qualification in both record rows, not to delete either guard.",
+    "nextGate": "Original-author corrections, then a bounded recheck by this same native reviewer. This initial review does not grant learner acceptance, ledger adoption, final whole-PR clearance or merge approval."
+  }
+}
