@@ -1,0 +1,88 @@
+{
+ "record": "W41 same-reviewer final delivery and actual-return corroboration",
+ "reviewedRevision": "d6bacdb1aafa9545d6d9fd6ce21861d9c7437470",
+ "reviewedTree": "be2c0273c37795b370780bb5cabb35be865c83ea",
+ "priorReviewedRevision": "00bae481d35198acbec18f62e0276ab692858379",
+ "reviewerSession": "07fad2ae-30f4-4f9e-ad62-81e87b890b41",
+ "reviewerIdleSnapshotUpdatedAt": "2026-12-12T17:40:43.357Z",
+ "artifacts": {
+  "docs/translation-batches/w41-learner-recheck-002.md": {
+   "rawBytes": 7326,
+   "rawSha256": "6e0ae75783b0822e7b4da536bee291271b3311d3d5701b13d99809c9f7de40b8"
+  },
+  "docs/translation-batches/w41-learner-recheck-002-vocabulary-proposal.json": {
+   "rawBytes": 97522,
+   "rawSha256": "4ca04372b760ac41d785ec691370a75f95863ae5861000903e73bde36e37fbfe"
+  },
+  "docs/translation-batches/w41-learner-recheck-002-cue-registry.json": {
+   "rawBytes": 10447,
+   "rawSha256": "3b2527e602fb23c7c6aa3960117ab4a6559d95bc71899c449b2bcb6e24aafd4b"
+  },
+  "docs/translation-batches/w41-learner-recheck-002-coverage.json": {
+   "rawBytes": 6648,
+   "rawSha256": "7e28cfe331e128c37d47dba2dcad72833a99d031fed63bf8dbc5df2c1d014692"
+  }
+ },
+ "returnedEvidence": [
+  {
+   "toolCallId": "toolu_019oWt9adcrx9LoXS43Mrwbi",
+   "purpose": "Completed six-key comparison and 410-path unchanged-card check",
+   "returnedAt": "2026-12-12T17:32:44.510Z",
+   "toolName": "read_powershell",
+   "shellExitCode": 0,
+   "decodedReturnUtf8Bytes": 1093,
+   "decodedReturnUtf8Sha256": "d20fa3894b767d4b903d8788d03ca6822d988a4926d2d9588f221e5dcc345b98"
+  },
+  {
+   "toolCallId": "toolu_01PmkoUk6WJmSzuQqERtQXs1",
+   "purpose": "Five affected exercise link rescans",
+   "returnedAt": "2026-12-12T17:33:22.350Z",
+   "toolName": "powershell",
+   "shellExitCode": 0,
+   "decodedReturnUtf8Bytes": 1055,
+   "decodedReturnUtf8Sha256": "0ab5f2931db602d42ba67a3542f92a4768b7a30f880c0a06e4cdf6d85edf95dd"
+  },
+  {
+   "toolCallId": "toolu_01RrL5tPeaisADYBPkTQMmeG",
+   "purpose": "Future-visit safe-control comparison",
+   "returnedAt": "2026-12-12T17:33:33.096Z",
+   "toolName": "powershell",
+   "shellExitCode": 0,
+   "decodedReturnUtf8Bytes": 1486,
+   "decodedReturnUtf8Sha256": "26d805097a4010a863954837e9398121b6b7de4d1dd7eeb10bf63ec0e0f5a1fe"
+  },
+  {
+   "toolCallId": "toolu_012ukuaiwBk1W2NxMPpVpkXN",
+   "purpose": "Final independently authored proposal and registry validation",
+   "returnedAt": "2026-12-12T17:39:02.759Z",
+   "toolName": "powershell",
+   "shellExitCode": 0,
+   "decodedReturnUtf8Bytes": 389,
+   "decodedReturnUtf8Sha256": "bd396df8957c70ad6ee4dea9baf1cfd25b9b2e1027a6121d267cd3c7811da49b"
+  },
+  {
+   "toolCallId": "toolu_01TxUNCTF9xPYLsS82XykzDU",
+   "purpose": "Full final report returned through stdout",
+   "returnedAt": "2026-12-12T17:40:14.732Z",
+   "toolName": "powershell",
+   "shellExitCode": 0,
+   "decodedReturnUtf8Bytes": 8066,
+   "decodedReturnUtf8Sha256": "4f2ac636ad51111e70f1b661153af082f69135b123fc824a49148afd69f0d80d"
+  }
+ ],
+ "controllerChecks": [
+  "All four delivered raw artifacts match the independently announced lengths and hashes, contain LF only and no local paths.",
+  "All seven learner bindings match the accepted Git blobs and working bytes; only the six registered word keys differ from the initial reviewed grammar.",
+  "All 64 distinct context notes and complete segmentations were checked with the real vocabulary functions and reproduce the 431 spans and 287 remaining word links exactly.",
+  "Both final cue registries pass the existing exact membership/hash checker with 64 singleton partitions.",
+  "Initial raw report and coverage remain identical to the original delivery."
+ ],
+ "qualification": [
+  "Round-001 full exercise/article/owner reading carries forward on unchanged bytes; the delta recheck adds no new full card readings.",
+  "The reviewer fully read 12 original linked cards and mechanically screened 132; the recheck confirmed 410 first/second-hop paths unchanged and rescanned affected links.",
+  "A preliminary private proposal-helper run stopped on the function segment かもしれません (script exit 1, outer shell exit 0). The corrected final run explicitly printed exit=0; only its final delivered proposal hash is accepted.",
+  "The proposal-only in-memory coverage check had 585 expected no-coverage messages outside W41; it was not a complete corpus check. Actual complete CLI application is recorded separately.",
+  "Decoded tool-return hashes are not raw network hashes or hashes of comprehension. Reviewer model family remains unverified.",
+  "Reader/device behavior, native fluency, effectiveness, activation, media and release remain unverified or unapproved."
+ ]
+}

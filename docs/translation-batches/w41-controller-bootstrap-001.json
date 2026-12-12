@@ -1,0 +1,65 @@
+{
+  "record": "W41 controller bootstrap, not learner acceptance",
+  "issue": "https://github.com/stop-cran/learning-japanese-ru/issues/223",
+  "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "authoringStackCommit": "979dab13303a2dffc2f42072e070d0ab2f8ca086",
+  "runtimePaths": 7,
+  "runtimeFilesChangedAtBootstrap": 0,
+  "concurrentW40Paths": 100,
+  "w40Intersection": [],
+  "sourceMeasurement": {
+    "newObjects": 3,
+    "exercises": 64,
+    "vocabularySpans": 431,
+    "wordLinks": 293,
+    "acceptedStrings": 722,
+    "ordinaryOptions": 138,
+    "extraCorrectOptions": 0
+  },
+  "checks": [
+    {
+      "command": ["python", "-X", "utf8", "-B", "-m", "unittest", "discover", "-s", "tools", "-p", "test_w39_closure.py"],
+      "exit": 0,
+      "tests": 13,
+      "purpose": "Inherited W39 controller baseline"
+    },
+    {
+      "command": ["python", "-X", "utf8", "-B", "-m", "unittest", "discover", "-s", "tools", "-p", "test_w41_closure.py"],
+      "exit": 1,
+      "tests": 12,
+      "failures": 12,
+      "purpose": "RED: W41 functions absent; expected assertion failures, not import errors"
+    },
+    {
+      "command": ["python", "-X", "utf8", "-B", "-m", "unittest", "discover", "-s", "tools", "-p", "test_w41_closure.py"],
+      "exit": 0,
+      "tests": 12,
+      "purpose": "GREEN: operation, projection, exception, navigation, ledger and acceptance guards"
+    },
+    {
+      "command": ["python", "-X", "utf8", "-B", "-m", "unittest", "discover", "-s", "tools"],
+      "exit": 0,
+      "tests": 625,
+      "seconds": 129.174,
+      "purpose": "Full controller/tool regression suite before learner authoring"
+    },
+    {
+      "command": ["git", "diff", "--cached", "--check"],
+      "exit": 0,
+      "purpose": "Controller-only staged diff formatting"
+    }
+  ],
+  "issueBody": {
+    "bytes": 5443,
+    "rawSha256": "994a3d2817dbcb91d523b513f5ee5511eb39c57c92d5cba83f5cada9f703ccda",
+    "lineEndings": "LF",
+    "parentReadback": "Reported byte-identical after filing as stop-cran."
+  },
+  "pending": [
+    "W39 technical clearance or merge before the single native author starts",
+    "W39 merge before any time-linking owner edit",
+    "Independent learner review, exact cue registry and vocabulary proposal",
+    "Actual adoption on merged main, regenerated accounting and technical review"
+  ],
+  "limits": "Mechanical source measurements and synthetic mutation controls do not approve Russian content. No learner runtime bytes, shared accounting, historical checkers, English content, activation, devices, media or release were changed by this bootstrap."
+}

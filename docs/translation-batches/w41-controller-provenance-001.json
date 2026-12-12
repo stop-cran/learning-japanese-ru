@@ -1,0 +1,41 @@
+{
+  "record": "W41 acceptance-origin control before learner adoption",
+  "issue": "https://github.com/stop-cran/learning-japanese-ru/issues/223",
+  "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "baselineController": "2e1c7ac0fce2b36cd50e025d3c01c7893cf6b276",
+  "observedGap": "The initial W41 guard bound current ruRawSha256 values but did not tie a self-consistent rewritten acceptance and cue registry back to an independent delivery. W39 technical finding T01 exposed the analogous gap in its earlier checker.",
+  "sourceEvidence": {
+    "commit": "3a76714eb383552316da49b9bedea71914e84cad",
+    "path": "docs/translation-batches/w39-technical-clearance-003.md",
+    "historicalFilesModified": false
+  },
+  "change": [
+    "Check the source raw/LF, current raw/LF, accepted-owner baseline and omission domains, preserving the older source binding of the word owner.",
+    "Require a separately pinned reviewed commit/tree and raw reviewer-registry hash; the pin remains absent and adoption is rejected until independent delivery.",
+    "Require committed review evidence and exact proposal bytes, and compare all learner bytes against the independently pinned revision.",
+    "Reject rewritten cue sets or origins even when their current registry hashes are self-consistent."
+  ],
+  "checks": [
+    {
+      "command": ["python", "-X", "utf8", "-B", "-m", "unittest", "discover", "-s", "tools", "-p", "test_w41_closure.py"],
+      "exit": 1,
+      "tests": 15,
+      "failuresIncludingSubtests": 7,
+      "purpose": "RED: five hash-domain mutations accepted and two provenance behaviors absent"
+    },
+    {
+      "command": ["python", "-X", "utf8", "-B", "-m", "unittest", "tools.test_w39_closure", "tools.test_w41_closure"],
+      "exit": 0,
+      "tests": 28,
+      "purpose": "GREEN: new provenance controls and existing W39/W41 mutation cases"
+    },
+    {
+      "command": ["python", "-X", "utf8", "-B", "-m", "unittest", "discover", "-s", "tools"],
+      "exit": 0,
+      "tests": 628,
+      "seconds": 136.328,
+      "purpose": "Full controller/tool regression suite after acceptance-origin changes"
+    }
+  ],
+  "limits": "Controller checks and test fixtures only. No independent review pin, learner acceptance, shared-accounting adoption, W39-owner edit, device, media, activation or release is asserted."
+}
