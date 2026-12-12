@@ -1,0 +1,165 @@
+{
+ "record": "W37 actual completed working-tree gates before integration commit",
+ "headBeforeIntegration": "0a2ba0b1d5a6c96d2b21f3e38ffb42a7b770c629",
+ "acceptedLearnerRevision": "0a2ba0b1d5a6c96d2b21f3e38ffb42a7b770c629",
+ "source": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "base": "60abf67144a359d27d318ade3edbb5e24c083970",
+ "commands": [
+  {
+   "label": "unittest",
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tools",
+    "-p",
+    "test_*.py"
+   ],
+   "startedAt": "2026-12-12T09:50:55.430455+00:00",
+   "exit": 0,
+   "seconds": 94.659,
+   "stdout": "",
+   "stderr": "..............................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................\r\n----------------------------------------------------------------------\r\nRan 590 tests in 93.427s\r\n\r\nOK\r\n",
+   "rawStdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "rawStderrSha256": "f46fdf3b50d01a916a2e8c25c70c4f92515dd72e7909f40b48e345bd9b0e9ee0",
+   "textDomain": "Decoded UTF-8; repository/session-root paths replaced if present. Raw-output hashes remain separate."
+  },
+  {
+   "label": "validator",
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "tools\\validate.py"
+   ],
+   "startedAt": "2026-12-12T09:50:55.375769+00:00",
+   "exit": 0,
+   "seconds": 32.192,
+   "stdout": "0 error(s)\r\n",
+   "stderr": "",
+   "rawStdoutSha256": "c87d0897e6616b01474906213df2ff35e9e0eeb5e6e86eaa0367145b271abcc5",
+   "rawStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "textDomain": "Decoded UTF-8; repository/session-root paths replaced if present. Raw-output hashes remain separate."
+  },
+  {
+   "label": "vocabulary",
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "tools\\grammar_vocabulary.py",
+    "check",
+    "--require-complete"
+   ],
+   "startedAt": "2026-12-12T09:51:27.757394+00:00",
+   "exit": 0,
+   "seconds": 0.253,
+   "stdout": "Vocabulary coverage: 523/523 reviewed prompts; stage=pilot\r\n",
+   "stderr": "",
+   "rawStdoutSha256": "66841b76c224725cbb5fc20ef86dad3c1ae040883997643ef6cfe9bb5b78cde1",
+   "rawStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "textDomain": "Decoded UTF-8; repository/session-root paths replaced if present. Raw-output hashes remain separate."
+  },
+  {
+   "label": "budget",
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "tools\\check_content_budget.py"
+   ],
+   "startedAt": "2026-12-12T09:50:55.363182+00:00",
+   "exit": 0,
+   "seconds": 6.654,
+   "stdout": "{'files': 7361, 'entries': 7370, 'retainedBytes': 24724711, 'inflatedBytes': 24742875, 'localZipBytes': 11258528, 'listeningTaskMediaBytes': 0}\r\n",
+   "stderr": "",
+   "rawStdoutSha256": "4a140d8570db34e2922e0b479e6c4fa5b5b7653e97c907f4e480442157b87db2",
+   "rawStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "textDomain": "Decoded UTF-8; repository/session-root paths replaced if present. Raw-output hashes remain separate."
+  },
+  {
+   "label": "whitespace",
+   "command": [
+    "git",
+    "-c",
+    "core.whitespace=-blank-at-eol",
+    "diff",
+    "--check",
+    "60abf67144a359d27d318ade3edbb5e24c083970"
+   ],
+   "startedAt": "2026-12-12T09:51:02.223725+00:00",
+   "exit": 0,
+   "seconds": 0.412,
+   "stdout": "",
+   "stderr": "",
+   "rawStdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "rawStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "textDomain": "Decoded UTF-8; repository/session-root paths replaced if present. Raw-output hashes remain separate."
+  }
+ ],
+ "freshGeneratorChecks": {
+  "manifestRegenerationByteEqual": true,
+  "contentVersion": "1a2b1d16bc76a43e",
+  "progressRegenerationObjectEqual": true,
+  "budgetOrder": "Actual budget ran after the manifest CLI and deterministic generation checks completed; repeated pure generation checks after the full test suite also matched."
+ },
+ "tracking": {
+  "before": 7350,
+  "after": 7352,
+  "ledgerErrors": [],
+  "preservedEnvelopeAndUnrelatedRows": true
+ },
+ "progress": {
+  "adoptedEntries": 7352,
+  "runtimeEntries": 11051,
+  "statuses": {
+   "draft-reviewed-runtime-blocked": 2,
+   "pending": 3697,
+   "reviewed-current": 6626,
+   "source-changed": 726
+  },
+  "checkpointAuthority": null,
+  "checkpointReady": false
+ },
+ "runtimeCounts": {
+  "grammarSets": 15,
+  "grammarExercises": 523,
+  "articles": 11
+ },
+ "archiveBudget": {
+  "files": 7361,
+  "entries": 7370,
+  "retainedBytes": 24724711,
+  "inflatedBytes": 24742875,
+  "localZipBytes": 11258528,
+  "listeningTaskMediaBytes": 0
+ },
+ "workingChangesRawSha256": {
+  "docs/grammar-vocabulary-review.json": "42e38474cef0cfa2f052f8efa2523cfb979dd44f402e0a120765f7e746d9d708",
+  "docs/translation-batches/w37-accounting-generation-001.json": "bfe19313212f9c34ae6c1c192356519e75ccb33721049080741bcb81057b9558",
+  "docs/translation-batches/w37-grammar-reviewed-source.json": "742d81222259354a35f7b2f1ca843c404ffbd0da6e709ff528bf80bc140d8186",
+  "docs/translation-batches/w37-learner-recheck-002-bindings.json": "8f33a084e5e50da359fdcd8da1ea8b214398aa1eafed27d7132e920b7322f578",
+  "docs/translation-batches/w37-learner-recheck-002-coverage.json": "9623c4dd2e7e9489b05ced4753091298d4c9394a537bd2e70ddead82de0594b3",
+  "docs/translation-batches/w37-learner-recheck-002.md": "d7234837a60a67a6c640e7ca6a936003966f75c4346e6b6ea8e155b9247ef9a3",
+  "docs/translation-batches/w37-learner-review-001-coverage.json": "f6bcb71706f1074635c04b6ed36438088ec3e299d4414b0ee71c61c288cb07a9",
+  "docs/translation-batches/w37-learner-review-001-vocabulary-proposal.json": "ef330f63558c00c65d931d0603b708b7ebea4c0224eee23709d9ce3e7e0b1ab4",
+  "docs/translation-batches/w37-learner-review-001.md": "202959f1e4423b0f75426422c7e7f0bf527744608c641ae85040289a54cb66de",
+  "docs/translation-batches/w37-native-review-chronology.json": "ec1359bb9ce8f7383b602cd39de05dd52c5e928a902349cffa0c425f94554a39",
+  "docs/translation-batches/w37-review-provenance-001.json": "a1d13517ff45b48505264f49678b6759db10322b4a15bf6798f6ed164857391c",
+  "docs/translation-batches/w37-review-provenance-002.json": "94ee866d4d6f34e6cd2c0ef474ec60d237bf1a771e1c2d50c2588188751b9b48",
+  "docs/translation-batches/w37-vocabulary-application-001.json": "3067dbe799d59c3ebe2f14e3d6aa3ece7ccceced8f1f7a9124fd4b756c8bd405",
+  "docs/translation-progress.json": "4d9e0d3b50985e37fe7ad8fc934ae120afe08570e9d06697697251ba300a3f76",
+  "docs/translation-tracking.json": "3761ef39eaad6cec0ff93b007cc7047f7e25e935c1c9877066e3430f472f6270",
+  "manifest.json": "47e71c084d1a077330565761f79ce2db6f1be359f74c97bc8f799854fc846135"
+ },
+ "learnerBytesEqualQualifiedReviewedHead": true,
+ "limits": "Actual current-byte structural gates, not new semantic/native/reader/device acceptance. Committed --ledger closure, completed-head technical review, final-delta clearance and publication remain separate gates."
+}
