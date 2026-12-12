@@ -1,0 +1,523 @@
+{
+ "schemaVersion": 1,
+ "batch": "W38",
+ "record": "same-reviewer technical recheck 002",
+ "reviewerSessionId": "3e56523f-33e3-4e29-a19e-bd763751b185",
+ "model": "Auto mode; underlying model not established; no family credited",
+ "previousReviewCommit": "971cba8eb1b5f53ffb8527156213eb919fdbfe3c",
+ "snapshot": "b43dfdbde6e2186a0cbff779dbb96a14b622dc17",
+ "deltaCommits": [
+  {
+   "commit": "c37ea0cd444322f0bb2ce3a44ff19743fc3c875f",
+   "signature": "G 9D94B9D311BD26A7",
+   "committerTimeUtc": "2026-12-12T13:56:29Z",
+   "added": [
+    "docs/translation-batches/w38-controller-mutations-001.json",
+    "docs/translation-batches/w38-technical-resolution-001.md"
+   ],
+   "modified": [
+    "docs/translation-batches/w38-native-review-chronology.json",
+    "docs/translation-batches/w38-reviewed-source.json",
+    "docs/translation-progress.json",
+    "docs/translation-tracking.json",
+    "tools/test_w38_closure.py"
+   ]
+  },
+  {
+   "commit": "b43dfdbde6e2186a0cbff779dbb96a14b622dc17",
+   "signature": "G 9D94B9D311BD26A7",
+   "committerTimeUtc": "2026-12-12T13:57:16Z",
+   "added": [
+    "docs/translation-batches/w38-controller-checks-002.json",
+    "docs/translation-batches/w38-final-closure-002.json"
+   ],
+   "modified": []
+  }
+ ],
+ "pins": {
+  "ruBase": "badac2b66e87a56af0e934e75b61eedb5a7c759c",
+  "fixedEn": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "acceptedEn": "6af98cb717755690a9ca793e5454a96ebd7a8f9f",
+  "learnerAcceptedAndDecisions": "1bdc3b45f77a4a25b2ac43e254a95435d4ef5db4",
+  "originMainOnFetch": "badac2b66e87a56af0e934e75b61eedb5a7c759c"
+ },
+ "findingStatus": {
+  "T1": "resolved",
+  "T2": "resolved by the review-001 erratum; historical contract unchanged",
+  "T3": "resolved",
+  "O1-O4": "optional and qualified; unchanged",
+  "new": []
+ },
+ "t1": {
+  "receiptReviewEvidence": {
+   "before": 11,
+   "after": 13,
+   "added": [
+    "docs/translation-batches/w38-review-provenance-002.json",
+    "docs/translation-batches/w38-native-review-chronology.json"
+   ],
+   "insertedAfter": "docs/translation-batches/w38-review-provenance-001.json",
+   "previousOrderKept": true,
+   "allPathsExistAtSnapshot": true,
+   "otherReceiptKeysChanged": []
+  },
+  "tracking": {
+   "envelopeEqual": true,
+   "paths": 7354,
+   "sameOrder": true,
+   "changedRecords": 54,
+   "changedEqualsReceiptScope": true,
+   "changedFields": [
+    "reviewEvidence"
+   ],
+   "cohortReviewEvidenceEqualsBasePrefixPlusReceipt": true
+  },
+  "progress": {
+   "entries": 11051,
+   "changedEntries": 54,
+   "changedEqualsReceiptScope": true,
+   "changedFields": [
+    "reviewEvidence"
+   ],
+   "otherTopLevelKeysEqual": true,
+   "freshRegenerationSha256": "3758e2add0316f87962bd5af8fc7f4c3d060b0c91ac27af9953869c5981d9c45",
+   "byteIdenticalToCommitted": true
+  }
+ },
+ "t2": {
+  "pointerCards": 21,
+  "pointerCardOmissionValues": {
+   "b5eef94fb740d5d2133c078ad8f37883d5184746": {
+    "total": 70,
+    "articleLinks": 42,
+    "wordLinks": 28
+   },
+   "189360b894a2237d611d6c6e5854603886f31ee1": {
+    "total": 70,
+    "articleLinks": 42,
+    "wordLinks": 28
+   },
+   "b43dfdbde6e2186a0cbff779dbb96a14b622dc17": {
+    "total": 70,
+    "articleLinks": 42,
+    "wordLinks": 28
+   }
+  },
+  "contractIntakeAndCheckerChangedSince": {
+   "189360b894a2237d611d6c6e5854603886f31ee1": false
+  }
+ },
+ "t3": {
+  "w38TestsByCommit": {
+   "c2a995c969a41c4f48a4517cc6a8f8f7397c8948": 8,
+   "70fe89698b2b16c64622f41a0b0926594cdbafbe": 9,
+   "c37ea0cd444322f0bb2ce3a44ff19743fc3c875f": 10
+  },
+  "method": "anchor-based neutralization of each of the 23 review-001 checker controls in turn; checker bytes restored after each run",
+  "unmodifiedChecker": {
+   "exit": 0,
+   "testsRun": 10,
+   "failTests": [],
+   "errorTests": []
+  },
+  "controls": [
+   {
+    "id": "K01",
+    "control": "check_new: presence alarm call removed",
+    "exit": 1,
+    "testsRun": 10,
+    "failTests": [
+     "test_new_card_cannot_bypass_presence_wording_alarm"
+    ],
+    "errorTests": []
+   },
+   {
+    "id": "K02",
+    "control": "check_stroke: always accept",
+    "exit": 1,
+    "testsRun": 10,
+    "failTests": [
+     "test_stroke_requires_raw_identity_not_normalized_equality"
+    ],
+    "errorTests": []
+   },
+   {
+    "id": "K03",
+    "control": "check_changed_paths: allowlist disabled",
+    "exit": 1,
+    "testsRun": 10,
+    "failTests": [
+     "test_scope_check_covers_media_not_in_the_legacy_tree_reader"
+    ],
+    "errorTests": []
+   },
+   {
+    "id": "K04",
+    "control": "check_presence: accepted pointer check disabled",
+    "exit": 1,
+    "testsRun": 10,
+    "failTests": [
+     "test_new_presence_claim_rejected_but_old_pointer_preserved"
+    ],
+    "errorTests": []
+   },
+   {
+    "id": "K05",
+    "control": "check_presence: obsolete 物騒 sentence check disabled",
+    "exit": 1,
+    "testsRun": 10,
+    "failTests": [
+     "test_new_presence_claim_rejected_but_old_pointer_preserved"
+    ],
+    "errorTests": []
+   },
+   {
+    "id": "K06",
+    "control": "check_presence: 物騒 qualification-loss check disabled",
+    "exit": 1,
+    "testsRun": 10,
+    "failTests": [
+     "test_new_presence_claim_rejected_but_old_pointer_preserved"
+    ],
+    "errorTests": []
+   },
+   {
+    "id": "K07",
+    "control": "check_disposition: exact hunk enumeration disabled",
+    "exit": 1,
+    "testsRun": 10,
+    "failTests": [
+     "test_source_disposition_cannot_skip_hunks_or_presence_adaptation"
+    ],
+    "errorTests": []
+   },
+   {
+    "id": "K08",
+    "control": "check_new: Russian-title check disabled",
+    "exit": 1,
+    "testsRun": 10,
+    "failTests": [
+     "test_new_kanji_localizes_only_title_and_preserves_every_guard"
+    ],
+    "errorTests": []
+   },
+   {
+    "id": "K09",
+    "control": "check_new: non-title metadata equality disabled",
+    "exit": 1,
+    "testsRun": 10,
+    "failTests": [
+     "test_new_kanji_localizes_only_title_and_preserves_every_guard"
+    ],
+    "errorTests": []
+   },
+   {
+    "id": "K10",
+    "control": "check_new: guard-target presence disabled",
+    "exit": 1,
+    "testsRun": 10,
+    "failTests": [
+     "test_new_kanji_localizes_only_title_and_preserves_every_guard"
+    ],
+    "errorTests": [],
+    "previouslyMissed": true,
+    "failingAssertionLines": [
+     54,
+     54
+    ],
+    "assertion": "False is not true"
+   },
+   {
+    "id": "K11",
+    "control": "expected_ledger: adaptation history dropped",
+    "exit": 1,
+    "testsRun": 10,
+    "failTests": [
+     "test_ledger_preserves_history_and_unrelated_rows_and_appends_new_records"
+    ],
+    "errorTests": []
+   },
+   {
+    "id": "K12",
+    "control": "expected_ledger: reviewEvidence history dropped",
+    "exit": 1,
+    "testsRun": 10,
+    "failTests": [
+     "test_ledger_preserves_history_and_unrelated_rows_and_appends_new_records"
+    ],
+    "errorTests": [],
+    "previouslyMissed": true,
+    "failingAssertionLines": [
+     113
+    ],
+    "assertion": "Lists differ: ['docs/translation-batches/w38-reviewed-source.json'] != ['old-review', 'docs/translation-batches/w38-reviewed-source.json']"
+   },
+   {
+    "id": "K13",
+    "control": "check_ledger: W38 adaptation-prefix check disabled",
+    "exit": 1,
+    "testsRun": 10,
+    "failTests": [
+     "test_ledger_preserves_history_and_unrelated_rows_and_appends_new_records"
+    ],
+    "errorTests": [],
+    "previouslyMissed": true,
+    "failingAssertionLines": [
+     126
+    ],
+    "assertion": "'words/騒ぐ.md: W38 adaptation record missing' not found in []"
+   },
+   {
+    "id": "K14",
+    "control": "check_acceptance: receipt source/base check disabled",
+    "exit": 1,
+    "testsRun": 10,
+    "failTests": [
+     "test_acceptance_binds_all_paths_identity_revision_and_hashes"
+    ],
+    "errorTests": [],
+    "previouslyMissed": true,
+    "failingAssertionLines": [
+     149,
+     149
+    ],
+    "assertion": "'receipt source/base differs' not found in []"
+   },
+   {
+    "id": "K15",
+    "control": "check_acceptance: receipt runtime scope check disabled",
+    "exit": 1,
+    "testsRun": 10,
+    "failTests": [
+     "test_acceptance_binds_all_paths_identity_revision_and_hashes"
+    ],
+    "errorTests": [],
+    "previouslyMissed": true,
+    "failingAssertionLines": [
+     149
+    ],
+    "assertion": "'receipt runtime scope differs' not found in ['words/騒ぐ.md: acceptance receipt hashes differ']"
+   },
+   {
+    "id": "K16",
+    "control": "check_acceptance: receipt self-citation check disabled",
+    "exit": 1,
+    "testsRun": 10,
+    "failTests": [
+     "test_acceptance_binds_all_paths_identity_revision_and_hashes"
+    ],
+    "errorTests": [],
+    "previouslyMissed": true,
+    "failingAssertionLines": [
+     149
+    ],
+    "assertion": "'receipt does not cite itself' not found in []"
+   },
+   {
+    "id": "K17",
+    "control": "check_acceptance: acceptance revision check disabled",
+    "exit": 1,
+    "testsRun": 10,
+    "failTests": [
+     "test_acceptance_binds_all_paths_identity_revision_and_hashes"
+    ],
+    "errorTests": []
+   },
+   {
+    "id": "K18",
+    "control": "check_acceptance: reviewer identity check disabled",
+    "exit": 1,
+    "testsRun": 10,
+    "failTests": [
+     "test_acceptance_binds_all_paths_identity_revision_and_hashes"
+    ],
+    "errorTests": []
+   },
+   {
+    "id": "K19",
+    "control": "check_acceptance: learner card scope check disabled",
+    "exit": 1,
+    "testsRun": 10,
+    "failTests": [
+     "test_acceptance_binds_all_paths_identity_revision_and_hashes"
+    ],
+    "errorTests": []
+   },
+   {
+    "id": "K20",
+    "control": "check_acceptance: verdict check disabled",
+    "exit": 1,
+    "testsRun": 10,
+    "failTests": [
+     "test_acceptance_binds_all_paths_identity_revision_and_hashes"
+    ],
+    "errorTests": [],
+    "previouslyMissed": true,
+    "failingAssertionLines": [
+     141
+    ],
+    "assertion": "[] is not true"
+   },
+   {
+    "id": "K21",
+    "control": "check_acceptance: per-path receipt hash check disabled",
+    "exit": 1,
+    "testsRun": 10,
+    "failTests": [
+     "test_acceptance_binds_all_paths_identity_revision_and_hashes"
+    ],
+    "errorTests": [],
+    "previouslyMissed": true,
+    "failingAssertionLines": [
+     154,
+     154,
+     154,
+     154
+    ],
+    "assertion": "'words/騒ぐ.md: acceptance receipt hashes differ' not found in []"
+   },
+   {
+    "id": "K22",
+    "control": "check_acceptance: stroke verifiedAssets check disabled",
+    "exit": 1,
+    "testsRun": 10,
+    "failTests": [
+     "test_acceptance_binds_all_paths_identity_revision_and_hashes"
+    ],
+    "errorTests": [],
+    "previouslyMissed": true,
+    "failingAssertionLines": [
+     162
+    ],
+    "assertion": "'strokes/騒.json: reviewer mechanical asset identity missing' not found in []"
+   },
+   {
+    "id": "K23",
+    "control": "audit: pinned intake digest check disabled",
+    "exit": 1,
+    "testsRun": 10,
+    "failTests": [
+     "test_audit_rejects_replaced_intake_before_source_reads"
+    ],
+    "errorTests": [],
+    "previouslyMissed": true,
+    "failingAssertionLines": [
+     174
+    ],
+    "assertion": "\"candidate intake differs\" does not match \"a full immutable decisions revision is required\""
+   }
+  ],
+  "caught": 23,
+  "caughtByErrorOnly": 0,
+  "controllerMutationRecordFailureCountsMatch": true,
+  "checkerSha256AfterRestore": "c353963bd5158d410706a0fb884deaa9ea89e909bff7665b85d03ff0d976a7be",
+  "checkerGitDiffExit": 0
+ },
+ "closure": {
+  "c37ea0cd444322f0bb2ce3a44ff19743fc3c875f": {
+   "exit": 0,
+   "records": 54,
+   "verifiedLedger": true,
+   "errors": [],
+   "outputSha256": "ae16cee65c17031bf2bb13904771acf135b9acc0e8ed4ca95302620b2409b1c6",
+   "byteIdenticalTo": "docs/translation-batches/w38-final-closure-002.json"
+  },
+  "b43dfdbde6e2186a0cbff779dbb96a14b622dc17": {
+   "exit": 0,
+   "records": 54,
+   "verifiedLedger": true,
+   "errors": [],
+   "differsFromC37OutputOnlyIn": [
+    "revision"
+   ]
+  }
+ },
+ "chronology": {
+  "rowsCorroboratedByNativeLogs": "18/18",
+  "newRows": 3,
+  "newRowsUtc": [
+   "2026-12-12T12:47:44.004Z create",
+   "2026-12-12T12:49:13.147Z observation busy",
+   "2026-12-12T13:47:28.927Z observation busy"
+  ],
+  "reviewerTaskCompleteUtc": "2026-12-12T13:47:47.286Z",
+  "correctionsCommittedAfterReviewerTurn": true
+ },
+ "leakScan": {
+  "addedLines": 1438,
+  "hits": 1,
+  "hit": "w38-native-review-chronology.json baseBranch git branch name; same form already in earlier public batch records"
+ },
+ "commands": [
+  {
+   "command": "git merge-base --is-ancestor 971cba8eb1b5f53ffb8527156213eb919fdbfe3c b43dfdbde6e2186a0cbff779dbb96a14b622dc17",
+   "exit": 0
+  },
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p \"test_*.py\"",
+   "exit": 0,
+   "result": "Ran 600 tests in 121.111s; OK"
+  },
+  {
+   "command": "python -X utf8 -B -m unittest tools.test_w38_closure tools.test_w36_closure tools.test_w34_closure",
+   "exit": 0,
+   "result": "Ran 23 tests; OK"
+  },
+  {
+   "command": "python -X utf8 -B docs\\translation-batches\\w38-closure-check.py --revision c37ea0cd444322f0bb2ce3a44ff19743fc3c875f --decisions-revision 1bdc3b45f77a4a25b2ac43e254a95435d4ef5db4 --ledger --output <private>",
+   "exit": 0
+  },
+  {
+   "command": "python -X utf8 -B docs\\translation-batches\\w38-closure-check.py --revision b43dfdbde6e2186a0cbff779dbb96a14b622dc17 --decisions-revision 1bdc3b45f77a4a25b2ac43e254a95435d4ef5db4 --ledger --output <private>",
+   "exit": 0
+  },
+  {
+   "command": "python -X utf8 -B tools\\validate.py",
+   "exit": 0,
+   "result": "0 error(s)"
+  },
+  {
+   "command": "python -X utf8 -B tools\\build_manifest.py; git diff --exit-code -- manifest.json",
+   "exit": 0,
+   "result": "7354 files; version 3d58516fb45cb19d; unchanged"
+  },
+  {
+   "command": "python -X utf8 -B tools\\translation_progress.py report --before docs\\translation-batches\\w1-en-6af98cb-inventory.json --after docs\\translation-batches\\w1-en-d63eadf-inventory.json --ledger docs\\translation-tracking.json --russian-root . --output <private>",
+   "exit": 0,
+   "result": "byte-identical to committed docs/translation-progress.json"
+  },
+  {
+   "command": "python -X utf8 -B tools\\check_content_budget.py",
+   "exit": 0,
+   "result": {
+    "files": 7363,
+    "entries": 7372,
+    "retainedBytes": 24748544,
+    "inflatedBytes": 24766708,
+    "localZipBytes": 11267403,
+    "listeningTaskMediaBytes": 0
+   }
+  },
+  {
+   "command": "git diff --check 971cba8eb1b5f53ffb8527156213eb919fdbfe3c b43dfdbde6e2186a0cbff779dbb96a14b622dc17",
+   "exit": 0
+  },
+  {
+   "command": "git diff --exit-code 1bdc3b45f77a4a25b2ac43e254a95435d4ef5db4 b43dfdbde6e2186a0cbff779dbb96a14b622dc17 -- kanji words strokes docs/translation-batches/w38-author-decisions.json",
+   "exit": 0
+  },
+  {
+   "command": "python -X utf8 -B <private-checker-control-harness>",
+   "exit": 0
+  }
+ ],
+ "python": "3.13.14 locally; CI uses 3.12 (not run)",
+ "limits": [
+  "Delta-only recheck: review 001 checks of unchanged content and its 37 real-object mutants were not repeated.",
+  "Semantics, inherited provenance and learner qualifications were not re-audited or upgraded.",
+  "The 23 neutralizations are an anchor-based set, not every possible checker change.",
+  "The controller's pre-commit working tree is not observable; reruns used the committed snapshot.",
+  "Final-head checks on the report commit are reported in the clearance message, not in this file.",
+  "No hosted download, reader, media, device, activation, release or W39 work."
+ ]
+}
