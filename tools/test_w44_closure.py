@@ -76,6 +76,7 @@ class W44Closure(unittest.TestCase):
             self.check["word_replay"]("words/漬ける.md", "浸ける\n".encode(), [site, site])
 
     def test_two_missing_kun_values_produce_two_omissions_and_explicit_empty_lists(self):
+        self.check["GUARD_AMENDMENTS"].clear()
         source = ("---\nkanji: 浸\ntitle: soak\nonyomi: [シン]\nkunyomi: [ひた.す, ひた.る, つ.かる]\n"
                   "quizOnyomi: []\nquizKunyomi: [ひた.す, ひた.る]\n---\n## Readings\n"
                   "| ひた.す | kun | [浸す](../words/浸す.md) ひたす |\n"
@@ -111,6 +112,7 @@ class W44Closure(unittest.TestCase):
         self.assertTrue(self.check["stroke"]("strokes/滝.json", raw, raw.replace(b"\r\n", b"\n"))[0])
 
     def test_new_card_retains_guard_order_and_rejects_ru_extras_or_presence_prose(self):
+        self.check["GUARD_AMENDMENTS"].clear()
         source = ("---\nkanji: 丹\ntitle: cinnabar\nquiz_exclusions: [赤, 紅, 允, 薬, 剤]\n"
                   "distractors: [舟, 円]\n---\n丹 [赤](赤.md) [允](允.md) [剤](剤.md)。\n").encode()
         good = source.replace(b"title: cinnabar", "title: киноварь".encode()).replace(
@@ -133,6 +135,7 @@ class W44Closure(unittest.TestCase):
             "[朝, 允, 日]".encode(), "[朝, 日, 明]".encode())
         present = {f"kanji/{c}.md" for c in "旦朝日明且但星"}
         review = {"review": "docs/translation-batches/review.json", "reviewRawSha256": "e" * 64}
+        self.check["GUARD_AMENDMENTS"].clear()
         self.check["GUARD_AMENDMENTS"]["kanji/旦.md"] = [
             review | {"value": "明", "position": 2, "reason": "Risk: рассвет fits 明ける."}]
         check = lambda raw, inventory=present, target=source: self.check["new_card"](
@@ -150,6 +153,64 @@ class W44Closure(unittest.TestCase):
         self.assertEqual(evidence(lambda path: b"x" if path == review["review"] else None,
                                   digest=lambda data: "e" * 64), [])
         self.assertTrue(evidence(lambda path: b"x", digest=lambda data: "f" * 64))
+
+    def test_exact_guard_amendments_require_each_value_after_filtered_source_guards(self):
+        cases = (
+            ("懸", "掛垂努勉依悩", "掲"),
+            ("挿", "入植苗挟刺", "閉"),
+            ("揺", "震動乱", "迷"),
+            ("揮", "令命将導掲示操", "呈司"),
+            ("操", "扱営徳", "御治局政"),
+            ("旦", "朝日", "明"),
+            ("条", "件個筋線状態候部章列並", "枝画"),
+            ("渇", "乾干枯燥欲恋求", "願"),
+            ("源", "元原泉根本因緒初起由創資", "始序"),
+            ("瀬", "浅滝流川河位", "所場機能際"),
+            ("憲", "法律規則制準官公禁例式格度程約定章理令命管治御統政警訓守体質性構権任係数", "司"),
+            ("浸", "漬湿", "沈"),
+            ("丹", "赤紅薬", "真"),
+            ("淡", "薄微涼軽弱清白温", "明"),
+            ("狂", "乱荒暴激騒熱変異", "凝"),
+        )
+        registry = self.check["GUARD_AMENDMENTS"]
+        self.assertEqual({f"kanji/{owner}.md": additions for owner, _, additions in cases},
+                         {path: "".join(a["value"] for a in values) for path, values in registry.items()})
+        self.assertEqual(sum(map(len, registry.values())), 25)
+        self.assertNotIn("kanji/明.md", registry)
+        for path, values in registry.items():
+            for amendment in values:
+                self.assertEqual(len(amendment["value"]), 1)
+                self.assertEqual(amendment["review"], "docs/translation-batches/w44-learner-result-001.json")
+                self.assertEqual(amendment["reviewRawSha256"],
+                                 "5fb5a89a33e4bcf5133b455ce4f1f0829fe4aecb83b7479982dfdecc7395a102")
+                self.assertTrue(amendment["reason"].startswith("Risk: "))
+        for owner, original, additions in cases:
+            with self.subTest(owner=owner):
+                self.assertEqual([a["position"] for a in registry[f"kanji/{owner}.md"]],
+                                 list(range(len(original), len(original) + len(additions))))
+
+                def card(title, guards):
+                    return (f"---\nkanji: {owner}\ntitle: {title}\nquiz_exclusions: [{', '.join(guards)}]\n"
+                            f"distractors: [舟, 円]\n---\n{owner}\n").encode()
+
+                source = card("source", ["未", *original])
+                expected = [*original, *additions]
+                good = card("значение", expected)
+                present = {f"kanji/{value}.md" for value in owner + original + additions + "舟円語"}
+                check = lambda data, inventory=present, target=source: self.check["new_card"](
+                    f"kanji/{owner}.md", target, data, inventory)
+                errors, row = check(good)
+                self.assertEqual(errors, [])
+                self.assertEqual(row["omittedQuizExclusions"], ["未"])
+                for offset, value in enumerate(additions, len(original)):
+                    with self.subTest(value=value):
+                        self.assertTrue(check(card("значение", expected[:offset] + expected[offset + 1:]))[0])
+                        self.assertTrue(check(good, present - {f"kanji/{value}.md"})[0])
+                        before, after = "distractors: [舟, 円]".encode(), f"distractors: [舟, {value}]".encode()
+                        self.assertTrue(check(good.replace(before, after), present, source.replace(before, after))[0])
+                self.assertTrue(check(card("значение", [*expected, "語"]))[0])
+                self.assertTrue(check(card("значение", [*expected, additions[0]]))[0])
+                self.assertTrue(check(card("значение", list(reversed(expected))))[0])
 
     def test_reading_totals_count_values_not_fields_or_consumed_iterators(self):
         records = iter([{"omittedQuizReadings": {"quizKunyomi": ["ひた.す", "ひた.る"]}}, {},

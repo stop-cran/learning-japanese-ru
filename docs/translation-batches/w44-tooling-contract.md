@@ -88,8 +88,46 @@ meaning contrast, not missing cards.
 Keep all nonlocalized source metadata, full reading lists and required
 distractors. Remove only the exact source `quiz_exclusions` entries whose
 targets remain absent, preserving the other values' order:
-41 values on 20 owners under the W8 rule. There are no newly authorized
-Russian-only guards and no restored historical omissions in W44.
+41 values on 20 owners under the W8 rule. The only Russian-only guards are the
+25 approved values below; there are no restored historical omissions in W44.
+
+### Approved direct Russian-answer guards
+
+After [learner review 001](w44-learner-review-001.md), the coordinator approved
+exactly these 25 values, owned by the new cards. Positions are zero-based, after
+the presence-filtered source prefix.
+
+| Owner | Appended values in order | Positions |
+|---|---|---|
+| 懸 | 掲 | 6 |
+| 挿 | 閉 | 5 |
+| 揺 | 迷 | 3 |
+| 揮 | 呈, 司 | 7–8 |
+| 操 | 御, 治, 局, 政 | 3–6 |
+| 旦 | 明 | 2 |
+| 条 | 枝, 画 | 11–12 |
+| 渇 | 願 | 7 |
+| 源 | 始, 序 | 12–13 |
+| 瀬 | 所, 場, 機, 能, 際 | 6–10 |
+| 憲 | 司 | 36 |
+| 浸 | 沈 | 2 |
+| 丹 | 真 | 3 |
+| 淡 | 明 | 8 |
+| 狂 | 凝 | 8 |
+
+Each value has its own `GUARD_AMENDMENTS` entry and required-value,
+target-presence and distractor-conflict mutations; the registry test also
+requires exactly 25 values. Exclusions are symmetric in the validator and app,
+so 旦→明 is declared on 旦 and `kanji/明.md` stays unchanged. No reverse pair or
+transitive expansion is authorized. Existing source order and omission totals
+remain unchanged. Entries bind the reviewer's assessments in
+[result 001](w44-learner-result-001.json), raw SHA-256
+`5fb5a89a33e4bcf5133b455ce4f1f0829fe4aecb83b7479982dfdecc7395a102`.
+These are Russian-answer protections, not Japanese equivalences. 揮→司, 渇→願,
+瀬→能, 憲→司 and 浸→沈 are qualified; frequency for 操→局, 操→政, 丹→真, 淡→明
+and 狂→凝 remains UNVERIFIED. Declined and kept as qualified residuals:
+瀬→席, 丹–情, 既–了, 条–事, 条–理, 柄–権 and 柄–題. The same author applies the
+metadata; the same reviewer checks changed bytes and metadata before acceptance.
 
 Five unsupported selected-reading values are omitted:
 

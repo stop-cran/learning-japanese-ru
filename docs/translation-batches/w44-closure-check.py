@@ -23,7 +23,95 @@ RECEIPT = "docs/translation-batches/w44-reviewed-source.json"
 ACCEPTANCE = "docs/translation-batches/w44-learner-acceptance.json"
 REVIEW_REPORT_COMMIT = None
 # Exact coordinator-approved Russian-only guards: path -> [{value, position, review, reviewRawSha256, reason}].
-GUARD_AMENDMENTS = {}
+GUARD_REVIEW = {
+    "review": "docs/translation-batches/w44-learner-result-001.json",
+    "reviewRawSha256": "5fb5a89a33e4bcf5133b455ce4f1f0829fe4aecb83b7479982dfdecc7395a102",
+    "qualification": "Conservative Russian bare-answer protection, not Japanese equivalence; frequency and ordinary quiz incidence not measured.",
+    "protectionScope": "Exact direct Russian answers only, declared on the W44 owner; no reverse-file or transitive expansion.",
+}
+SECONDARY = {"qualification": "Coordinator-approved qualified secondary-sense guard; frequency and ordinary quiz incidence UNVERIFIED."}
+GUARD_AMENDMENTS = {
+    "kanji/懸.md": [
+        {**GUARD_REVIEW, "value": "掲", "position": 6, "confidence": "high",
+         "reason": "Risk: вывешивать/выставлять напоказ fit the taught hanging and display senses of 懸 (懸賞)."},
+    ],
+    "kanji/挿.md": [
+        {**GUARD_REVIEW, "value": "閉", "position": 5, "confidence": "medium",
+         "reason": "Risk: закрывать fits the taught rare 挿す sense of closing, locking or fastening."},
+    ],
+    "kanji/揺.md": [
+        {**GUARD_REVIEW, "value": "迷", "position": 3, "confidence": "high",
+         "reason": "Risk: колебаться fits the taught wavering of feelings (揺れる, 動揺)."},
+    ],
+    "kanji/揮.md": [
+        {**GUARD_REVIEW, "value": "呈", "position": 7, "confidence": "high",
+         "reason": "Risk: проявлять fits the taught 揮う sense of exercising ability."},
+        {**GUARD_REVIEW, "value": "司", "position": 8, "confidence": "qualified-medium-low",
+         "reason": "Risk: руководить fits the taught word-level direction sense of 指揮, not a general gloss of 揮う."},
+    ],
+    "kanji/操.md": [
+        {**GUARD_REVIEW, "value": "御", "position": 3, "confidence": "high",
+         "reason": "Risk: управлять fits the taught handling sense of 操る, 操縦 and 操作."},
+        {**GUARD_REVIEW, "value": "治", "position": 4, "confidence": "high",
+         "reason": "Risk: управлять fits the taught handling sense of 操る, 操縦 and 操作."},
+        {**GUARD_REVIEW, **SECONDARY, "value": "局", "position": 5, "confidence": "qualified-low-medium",
+         "reason": "Risk: bare управление can name the taught handling of 操 (操作, 操車)."},
+        {**GUARD_REVIEW, **SECONDARY, "value": "政", "position": 6, "confidence": "qualified-low-medium",
+         "reason": "Risk: bare управление can name the taught handling of 操 (操作, 操車)."},
+    ],
+    "kanji/旦.md": [
+        {**GUARD_REVIEW, "value": "明", "position": 2, "confidence": "medium-high",
+         "reason": "Risk: рассвет, the title of 旦, fits the taught 明ける/夜明け sense of 明; declared on 旦 only."},
+    ],
+    "kanji/条.md": [
+        {**GUARD_REVIEW, "value": "枝", "position": 11, "confidence": "medium",
+         "reason": "Risk: ветка fits the taught twig sense of 条 (枝条, 柳条)."},
+        {**GUARD_REVIEW, "value": "画", "position": 12, "confidence": "low-medium",
+         "reason": "Risk: черта can name the taught line or streak sense of 条; no kanji-stroke equivalence asserted."},
+    ],
+    "kanji/渇.md": [
+        {**GUARD_REVIEW, "value": "願", "position": 7, "confidence": "qualified-medium-low",
+         "reason": "Risk: желание fits the taught strong craving of 渇き and 渇愛."},
+    ],
+    "kanji/源.md": [
+        {**GUARD_REVIEW, "value": "始", "position": 12, "confidence": "high",
+         "reason": "Risk: начало fits the taught origin sense of 源, already guarded against 元, 初 and 緒."},
+        {**GUARD_REVIEW, "value": "序", "position": 13, "confidence": "medium",
+         "reason": "Risk: начало fits the taught origin sense of 源; the preface sense of 序 is not asserted."},
+    ],
+    "kanji/瀬.md": [
+        {**GUARD_REVIEW, "value": "所", "position": 6, "confidence": "medium",
+         "reason": "Risk: место fits the taught independent noun sense of 瀬 as position or place (立つ瀬)."},
+        {**GUARD_REVIEW, "value": "場", "position": 7, "confidence": "medium",
+         "reason": "Risk: место fits the taught independent noun sense of 瀬 as position or place (立つ瀬)."},
+        {**GUARD_REVIEW, "value": "機", "position": 8, "confidence": "medium-high",
+         "reason": "Risk: удобный случай fits the taught opportunity sense of 瀬."},
+        {**GUARD_REVIEW, "value": "能", "position": 9, "confidence": "qualified-low-medium",
+         "reason": "Risk: bare возможность fits the taught opportunity sense of 瀬; ability is not asserted."},
+        {**GUARD_REVIEW, "value": "際", "position": 10, "confidence": "medium-low",
+         "reason": "Risk: случай fits the taught opportunity sense of 瀬."},
+    ],
+    "kanji/憲.md": [
+        {**GUARD_REVIEW, "value": "司", "position": 36, "confidence": "qualified-medium",
+         "reason": "Risk: должностное лицо fits the taught regulation-and-officials branch of 憲 (憲兵, 官憲)."},
+    ],
+    "kanji/浸.md": [
+        {**GUARD_REVIEW, "value": "沈", "position": 2, "confidence": "qualified-medium",
+         "reason": "Risk: погружать fits both the title of 浸 and the accepted 沈める sense of 沈."},
+    ],
+    "kanji/丹.md": [
+        {**GUARD_REVIEW, **SECONDARY, "value": "真", "position": 3, "confidence": "qualified-low-medium",
+         "reason": "Risk: искренность in the title of 丹 fits the taught まこと sincerity sense of 真."},
+    ],
+    "kanji/淡.md": [
+        {**GUARD_REVIEW, **SECONDARY, "value": "明", "position": 8, "confidence": "qualified-low-medium",
+         "reason": "Risk: светлый fits the taught light-colour sense of 淡."},
+    ],
+    "kanji/狂.md": [
+        {**GUARD_REVIEW, **SECONDARY, "value": "凝", "position": 8, "confidence": "qualified-low-medium",
+         "reason": "Risk: увлекаться fits the taught 狂 sense of becoming wildly absorbed."},
+    ],
+}
 
 
 def guard_evidence_errors(read, digest=digest):
