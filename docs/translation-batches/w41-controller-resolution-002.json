@@ -1,0 +1,49 @@
+{
+ "record": "W41 final learner-finding disposition after same-reviewer recheck",
+ "supersedesDispositionOnly": "docs/translation-batches/w41-controller-resolution-001.json",
+ "reviewedRevision": "d6bacdb1aafa9545d6d9fd6ce21861d9c7437470",
+ "reviewedTree": "be2c0273c37795b370780bb5cabb35be865c83ea",
+ "reviewerSession": "07fad2ae-30f4-4f9e-ad62-81e87b890b41",
+ "authorSession": "4c3463c7-de04-4725-be95-df5d8994cfbb",
+ "reviewEvidence": [
+  "docs/translation-batches/w41-learner-review-001-report.md",
+  "docs/translation-batches/w41-learner-review-001-coverage.json",
+  "docs/translation-batches/w41-learner-provenance-001.json",
+  "docs/translation-batches/w41-learner-recheck-002.md",
+  "docs/translation-batches/w41-learner-recheck-002-coverage.json",
+  "docs/translation-batches/w41-learner-provenance-002.json"
+ ],
+ "findingStatus": {
+  "F1": "resolved",
+  "F2": "resolved",
+  "F3": "resolved",
+  "F4": "resolved",
+  "F5": "resolved"
+ },
+ "implementation": "The same author removed exactly the six registered word keys; all local spans, readings, headwords, glosses, cues, grading fields, article text and owner restorations are unchanged. The same independent reviewer accepted the corrected snapshot and delivered its complete 64-context segmentation proposal and final cue registry.",
+ "controllerVerification": "Confirmed that deleting only the six registered keys from the original reviewed RU JSON reproduces the corrected files, including their serialized bytes. Confirmed all seven raw bindings at the accepted snapshot and the four owner baselines at the W40 merge. The reviewer's returned delta comparisons and report stdout are corroborated separately; no new full reading of unchanged learner content is claimed.",
+ "qualification": "F1/F2 directly expose accepted text in the relevant scene. F3/F4/F5 remain conservative, occurrence-specific protections at medium confidence. Reader order, pairing, pre-answer label display and in-card navigation remain unverified; these are not observed Android defects.",
+ "optionalStatus": {
+  "O1": "optional, unapplied",
+  "O2": "optional, unapplied",
+  "O3": "optional, unapplied"
+ },
+ "negativeControls": [
+  "The 予定 link in cond-positive-time remains.",
+  "The 美術館 links in both visit tasks remain.",
+  "The 利用 link in cond2-case-completed-use remains.",
+  "The 着く link in cond-mixed-regret-hours remains."
+ ],
+ "acceptedCounts": {
+  "exercises": 64,
+  "spans": 431,
+  "wordLinks": 287,
+  "uniqueLinkedCards": 141,
+  "acceptedAnswers": 722,
+  "ordinaryOptions": 138,
+  "extraCorrectOptions": 0,
+  "cuePartitions": 64
+ },
+ "carryForward": "The original full exercise/article/owner review is retained for byte-identical content. Twelve linked cards were fully read and 132 mechanically screened in round 001; round 002 adds a bounded delta rescan, not new full card readings.",
+ "limits": "Qualified text/data acceptance only. No native-speaker, effectiveness, reader, device, media, checkpoint, ordinary RU activation or release acceptance. Historical round-001 artifacts remain unchanged."
+}

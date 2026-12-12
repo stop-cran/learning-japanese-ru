@@ -1,0 +1,33 @@
+{
+ "record": "W41 actual independent-proposal application with complete inventory check",
+ "reviewedRevision": "d6bacdb1aafa9545d6d9fd6ce21861d9c7437470",
+ "proposal": "docs/translation-batches/w41-learner-recheck-002-vocabulary-proposal.json",
+ "proposalRawSha256": "4ca04372b760ac41d785ec691370a75f95863ae5861000903e73bde36e37fbfe",
+ "proposalRawBytes": 97522,
+ "commands": [
+  {
+   "command": "python -X utf8 -B tools\\grammar_vocabulary.py apply --proposal docs\\translation-batches\\w41-learner-recheck-002-vocabulary-proposal.json --require-complete",
+   "exitCode": 0,
+   "outputRawSha256": "51e6093fe8e20ee332eae4ff9830b2ddfd6dcd70be11ba77c106461d225aa316",
+   "output": "Vocabulary coverage: 649/649 reviewed prompts; stage=pilot\r\n"
+  },
+  {
+   "command": "python -X utf8 -B tools\\grammar_vocabulary.py check --require-complete",
+   "exitCode": 0,
+   "outputRawSha256": "51e6093fe8e20ee332eae4ff9830b2ddfd6dcd70be11ba77c106461d225aa316",
+   "output": "Vocabulary coverage: 649/649 reviewed prompts; stage=pilot\r\n"
+  }
+ ],
+ "beforeReviewed": 585,
+ "afterReviewed": 649,
+ "stage": "pilot",
+ "oldRecordsAndEnvelopeUnchanged": true,
+ "sevenLearnerFilesRawUnchangedByApply": true,
+ "counts": {
+  "exercises": 64,
+  "spans": 431,
+  "wordLinks": 287,
+  "exclusions": 621
+ },
+ "limits": "No init, no new semantic review or stage/activation promotion."
+}

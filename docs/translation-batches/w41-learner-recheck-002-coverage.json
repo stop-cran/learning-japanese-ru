@@ -1,0 +1,181 @@
+{
+ "record": "W41 learner recheck 002: delta coverage and carry-forward (reviewer-delivered)",
+ "reviewer": "Copilot W41 learner reviewer; session 07fad2ae-30f4-4f9e-ad62-81e87b890b41 (Auto mode; underlying model unverified)",
+ "snapshot": {
+  "revision": "d6bacdb1aafa9545d6d9fd6ce21861d9c7437470",
+  "tree": "be2c0273c37795b370780bb5cabb35be865c83ea",
+  "priorReviewed": "00bae481d35198acbec18f62e0276ab692858379",
+  "signature": "G 9D94B9D311BD26A7 (local git verify)"
+ },
+ "deltaChecked": {
+  "grammarDiff": "exactly six removed word keys; deep-equal to 00bae481 JSON with only those keys deleted",
+  "otherSevenPaths": "five byte-identical to 00bae481",
+  "linkedCards": "410 first- and second-hop card paths reachable at 00bae481 byte-identical at d6bacdb1 (W40 merge touches none)",
+  "omittedArticleTargets": "five omitted-link articles still absent; presence-neutral prose stays correct",
+  "wordOmissionLedger": "six records in w41-word-omissions.json match the removed spans and state F1-F5 boundaries accurately",
+  "preserved001": "w41-learner-review-001-report.md and -coverage.json raw-identical to the reviewer originals"
+ },
+ "findings": [
+  {
+   "finding": "F1",
+   "file": "grammar/conditionals-core.json",
+   "exerciseId": "cond-form-baai-rain",
+   "span": [
+    11,
+    16,
+    "中止します"
+   ],
+   "change": "word 中止 removed; reading/headword/gloss «отменим» kept",
+   "status": "resolved",
+   "recheck": "Only remaining link 試合; first/second-hop rescan finds no 雨の/あめの/雨のため. Instruction unchanged."
+  },
+  {
+   "finding": "F2",
+   "file": "grammar/conditionals-contexts.json",
+   "exerciseId": "cond2-device-press",
+   "span": [
+    [
+     7,
+     10,
+     "ボタン"
+    ],
+    [
+     22,
+     25,
+     "ボタン"
+    ]
+   ],
+   "change": "both word ボタン keys removed; gloss «кнопка» kept",
+   "status": "resolved",
+   "recheck": "No word links remain in this exercise; 押すと/おすと unreachable from the task."
+  },
+  {
+   "finding": "F3",
+   "file": "grammar/conditionals-core.json",
+   "exerciseId": "cond-premise-future-visit",
+   "span": [
+    10,
+    12,
+    "予定"
+   ],
+   "change": "word 予定 removed; gloss «план» kept",
+   "status": "resolved",
+   "recheck": "Remaining links 美術館/明日/先/買う; 行く hits there are only the citation base printed in the instruction (行く（いく, идти）). Conservative medium-confidence boundary retained; 予定 link in cond-positive-time intentionally kept."
+  },
+  {
+   "finding": "F4",
+   "file": "grammar/conditionals-contexts.json",
+   "exerciseId": "cond2-trigger-arrival",
+   "span": [
+    3,
+    5,
+    "到着"
+   ],
+   "change": "word 到着 removed; gloss «прибытие» kept",
+   "status": "resolved",
+   "recheck": "Remaining links 電話/後/駅/私; no first/second-hop 着いたら/ついたら/到着したら. In-card navigation remains unverified (limit retained)."
+  },
+  {
+   "finding": "F5",
+   "file": "grammar/conditionals-contexts.json",
+   "exerciseId": "cond2-device-not-press",
+   "span": [
+    20,
+    23,
+    "ボタン"
+   ],
+   "change": "word ボタン removed; gloss «кнопка» kept",
+   "status": "resolved",
+   "recheck": "Remaining links 普段/消える; no 押すと/押さないと reachable. Reader order unverified (limit retained)."
+  },
+  {
+   "finding": "O1-O3",
+   "status": "optional",
+   "recheck": "Intentionally unapplied; bytes unchanged; remain optional polish, not blockers."
+  }
+ ],
+ "carriedForward": "All other learner bytes are hash-identical to the 00bae481 review; round-001 reading, per-exercise notes and safe-control judgments (美術館, 利用, 着く in cond-mixed-regret-hours) carry forward unchanged. Not reread: unchanged exercise fields, article, owner deltas.",
+ "limitsCarried": [
+  "12 cards fully read, 132 mechanically screened (not upgraded)",
+  "reader order/pairing, pre-answer label display and in-card link navigation unverified",
+  "article/example teach-then-practice priming and paired post-answer explanations are source design",
+  "no device/reader/native-speaker/effectiveness/activation/media/release claim"
+ ],
+ "sevenPathBindings": {
+  "articles/japanese-conditionals.md": {
+   "gitBlob": "e72ba2f0859f5151452ec3306aca862d15bfc134",
+   "rawSha256": "f51a31b34ca773c9572e0bd797a0a868100dc69a45e74fe4cd9a2d232c89ae8b",
+   "rawBytes": 29091,
+   "crlf": 0,
+   "unchangedSince00bae481": true
+  },
+  "grammar/conditionals-core.json": {
+   "gitBlob": "f057cd37cfc2768127954ae41ce512764665a571",
+   "rawSha256": "a848c65324a855e83c8ed526b1a45af125a4aaa8ef3555d388f1e629efd1a5d8",
+   "rawBytes": 141160,
+   "crlf": 0,
+   "unchangedSince00bae481": false
+  },
+  "grammar/conditionals-contexts.json": {
+   "gitBlob": "5864aca72b5ffef7d524409c2f39a68e43103924",
+   "rawSha256": "ec6c35a855bb1798c4794b447337c9967b53df8150c9db01c4fa8398a7cf5056",
+   "rawBytes": 168016,
+   "crlf": 0,
+   "unchangedSince00bae481": false
+  },
+  "articles/about-targets-and-perspectives.md": {
+   "gitBlob": "c10f4b19b30b8a4c22ea18af567437c65faa4d3b",
+   "rawSha256": "d4eee6de3c93aca21543bf43a583f3f01ce8ba2d932d36ca7b0e814aaefda870",
+   "rawBytes": 29992,
+   "crlf": 0,
+   "unchangedSince00bae481": true
+  },
+  "articles/japanese-listing-and-examples.md": {
+   "gitBlob": "7f88fa2b782dc72cde4e887967617ecf73909f7c",
+   "rawSha256": "172f4088c94b36e42df6d1f08a857c53761278c5954c16dad12df1fd79b292cf",
+   "rawBytes": 45964,
+   "crlf": 0,
+   "unchangedSince00bae481": true
+  },
+  "words/場合.md": {
+   "gitBlob": "9f184a513e2b2bc07e8b020f26474c9e5ca23665",
+   "rawSha256": "58e2ea6c915d358c9efa84d3c99f66fef48e9b595dc552739fc66d98fac27c03",
+   "rawBytes": 2876,
+   "crlf": 0,
+   "unchangedSince00bae481": true
+  },
+  "grammar/time-linking.json": {
+   "gitBlob": "a7e4872073101527c5284ddfbab805eb6d48c29e",
+   "rawSha256": "dae97d5d0e22ab517661ba47dd18a1d6d12ee7b2764eda8bc2df7c92c9dc4dd9",
+   "rawBytes": 158824,
+   "crlf": 0,
+   "unchangedSince00bae481": true
+  }
+ },
+ "deliverables": {
+  "w41-learner-recheck-002-vocabulary-proposal.json": {
+   "rawBytes": 97522,
+   "rawSha256": "4ca04372b760ac41d785ec691370a75f95863ae5861000903e73bde36e37fbfe"
+  },
+  "w41-learner-recheck-002-cue-registry.json": {
+   "rawBytes": 10447,
+   "rawSha256": "3b2527e602fb23c7c6aa3960117ab4a6559d95bc71899c449b2bcb6e24aafd4b"
+  }
+ },
+ "counts": {
+  "exercises": 64,
+  "spans": 431,
+  "wordLinks": 287,
+  "wordLinksCore": 146,
+  "wordLinksContexts": 141,
+  "linkedCards": 141,
+  "acceptedStrings": 722,
+  "options": 138,
+  "cuePartitions": 64,
+  "exclusions": {
+   "function": 325,
+   "grammar-target": 94,
+   "punctuation": 202
+  }
+ }
+}

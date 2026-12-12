@@ -1,0 +1,103 @@
+{
+ "record": "W41 controller verification of the adopted conditional pair",
+ "adoptionRevision": "d29957ab282ad6c4dede3b61f363c63e7872ca28",
+ "adoptionTree": "68bcba1d66db93f839ebdae85f923cdff8ccc7c8",
+ "publicationBaseline": "de78cd6a7a8e0515dd30f58ca49d7fea9f07b30f",
+ "learnerReviewedRevision": "d6bacdb1aafa9545d6d9fd6ce21861d9c7437470",
+ "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "commands": [
+  {
+   "command": "python -X utf8 -B tools\\grammar_vocabulary.py apply --proposal docs\\translation-batches\\w41-learner-recheck-002-vocabulary-proposal.json --require-complete",
+   "exitCode": 0,
+   "evidence": "docs/translation-batches/w41-vocabulary-application-001.json"
+  },
+  {
+   "command": "python -X utf8 -B tools\\grammar_vocabulary.py check --require-complete",
+   "exitCode": 0,
+   "output": "Vocabulary coverage: 649/649 reviewed prompts; stage=pilot"
+  },
+  {
+   "command": "python -X utf8 -B tools\\build_manifest.py",
+   "exitCode": 0,
+   "output": "manifest.json: 7408 files incl. 3 images, 2 scene catalogs, 0 listening passages, 0 curriculum catalogs, 0 listening tasks, version 84a85b05e1f8cbcb"
+  },
+  {
+   "command": "python -X utf8 -B tools\\validate.py",
+   "exitCode": 0,
+   "output": "0 error(s)"
+  },
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p test_w41_closure.py",
+   "exitCode": 0,
+   "tests": 17,
+   "result": "OK"
+  },
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p test_*.py",
+   "exitCode": 0,
+   "tests": 643,
+   "durationSeconds": 129.866,
+   "result": "OK"
+  },
+  {
+   "command": "python -X utf8 -B docs\\translation-batches\\w41-closure-check.py --revision d29957ab282ad6c4dede3b61f363c63e7872ca28 --ledger --output docs\\translation-batches\\w41-final-closure-001.json",
+   "exitCode": 0,
+   "errors": [],
+   "verifiedLedger": true
+  },
+  {
+   "command": "git -c core.whitespace=-blank-at-eol diff --check de78cd6a7a8e0515dd30f58ca49d7fea9f07b30f HEAD",
+   "exitCode": 0,
+   "qualification": "Retain the article's 26 intentional Markdown hard-break lines, inherited from the source convention."
+  },
+  {
+   "command": "python -X utf8 -B tools\\check_content_budget.py",
+   "exitCode": 0,
+   "afterFinalManifest": true,
+   "result": {
+    "files": 7417,
+    "entries": 7426,
+    "retainedBytes": 25563078,
+    "inflatedBytes": 25581242,
+    "localZipBytes": 11456434,
+    "listeningTaskMediaBytes": 0
+   }
+  }
+ ],
+ "determinism": {
+  "method": "Regenerate the manifest with build_manifest.build_manifest and progress with translation_progress.current_report; serialize through the production indent/sort/LF settings and compare raw bytes.",
+  "exitCode": 0,
+  "manifestByteEqual": true,
+  "manifestRawSha256": "a1c2f89a72fc89f8af6971f0484b9fec6272d869693715ffcdd8c01fb051c902",
+  "contentVersion": "84a85b05e1f8cbcb",
+  "progressByteEqual": true,
+  "progressRawSha256": "c2275cd0a757b23d27dac0e5300919245cd2b0423ee88f33bcb48a547c1a0560",
+  "sourceBeforeInventory": "docs/translation-batches/w1-en-6af98cb-inventory.json",
+  "sourceAfterInventory": "docs/translation-batches/w1-en-d63eadf-inventory.json"
+ },
+ "candidateAccounting": {
+  "adopted": 7408,
+  "reviewedCurrent": 6786,
+  "sourceChanged": 622,
+  "pending": 3641,
+  "draftReviewedRuntimeBlocked": 2,
+  "optionalOmissions": {
+   "values": 862,
+   "owners": 538
+  },
+  "grammarSets": 19,
+  "grammarExercises": 649,
+  "articles": 13
+ },
+ "qualifiedBoundary": {
+  "sevenLearnerFilesUnchangedSinceAcceptance": true,
+  "previous585VocabularyRecordsAndEnvelopePreserved": true,
+  "threeNewTrackingObjects": true,
+  "fourBoundedOwnerRebindings": true,
+  "checkpointReady": false,
+  "checkpointAuthority": null,
+  "technicalReview": "pending",
+  "publication": "not yet requested",
+  "limitations": "Structural checks and local archive measurements do not establish reader/device behavior, native fluency, learning effectiveness, media approval, ordinary RU activation or release."
+ }
+}

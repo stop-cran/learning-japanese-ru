@@ -1,0 +1,799 @@
+{
+ "record": "W41 technical review 001 evidence (read-only)",
+ "snapshot": {
+  "revision": "7477aab2b4362e78b7e714c009432215469141bf",
+  "tree": "c83ea4a3b1a7aa338cfa4460c791b093c8c851fb",
+  "uncommittedIncluded": false,
+  "publicationBaseline": "de78cd6a7a8e0515dd30f58ca49d7fea9f07b30f",
+  "authoringStack": "979dab13303a2dffc2f42072e070d0ab2f8ca086",
+  "source": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "sourceRepinned": false,
+  "learnerPin": {
+   "revision": "d6bacdb1aafa9545d6d9fd6ce21861d9c7437470",
+   "tree": "be2c0273c37795b370780bb5cabb35be865c83ea",
+   "ancestor": true
+  }
+ },
+ "commands": [
+  {
+   "command": "python -X utf8 -B docs/translation-batches/w41-closure-check.py --revision 7477aab2b4362e78b7e714c009432215469141bf --ledger --output <private>",
+   "exitCode": 0,
+   "errors": [],
+   "verifiedLedger": true,
+   "publicationBaseline": "de78cd6a7a8e0515dd30f58ca49d7fea9f07b30f"
+  },
+  {
+   "command": "python -X utf8 -B docs/translation-batches/w41-closure-check.py --revision 7477aab2b4362e78b7e714c009432215469141bf",
+   "exitCode": 0,
+   "errors": []
+  },
+  {
+   "command": "python -X utf8 -B docs/translation-batches/w41-closure-check.py --revision d29957ab282ad6c4dede3b61f363c63e7872ca28 --ledger --output <private>",
+   "exitCode": 0,
+   "errors": [],
+   "byteEqualToCommittedFinalClosure": true,
+   "sha256": "2c83d1d74a0a44a0debadee1da6c41c794e4572439257ac44ba1dd6f6263c011"
+  },
+  {
+   "command": "python -X utf8 -B tools/validate.py",
+   "exitCode": 0,
+   "output": "0 error(s)"
+  },
+  {
+   "command": "python -X utf8 -B tools/grammar_vocabulary.py check --require-complete",
+   "exitCode": 0,
+   "output": "Vocabulary coverage: 649/649 reviewed prompts; stage=pilot"
+  },
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p test_w41_closure.py -v",
+   "exitCode": 0,
+   "tests": 17,
+   "result": "OK"
+  },
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p test_*.py",
+   "exitCode": 0,
+   "tests": 643,
+   "durationSeconds": 116.137,
+   "result": "OK"
+  },
+  {
+   "command": "git -c core.whitespace=-blank-at-eol diff --check de78cd6a7a8e0515dd30f58ca49d7fea9f07b30f 7477aab2b4362e78b7e714c009432215469141bf",
+   "exitCode": 0,
+   "defaultModeTrailingWhitespaceLines": {
+    "articles/japanese-conditionals.md": 26
+   },
+   "articleLinesEndingExactlyTwoSpaces": 26,
+   "sourceHardBreakLines": 26
+  },
+  {
+   "command": "python -X utf8 -B tools/check_content_budget.py",
+   "exitCode": 0,
+   "result": {
+    "files": 7417,
+    "entries": 7426,
+    "retainedBytes": 25563078,
+    "inflatedBytes": 25581242,
+    "localZipBytes": 11456434,
+    "listeningTaskMediaBytes": 0
+   }
+  },
+  {
+   "command": "in-memory build_manifest.build_manifest + translation_progress.current_report (indent=1, sort_keys, LF)",
+   "exitCode": 0,
+   "manifestByteEqual": true,
+   "manifestRawSha256": "a1c2f89a72fc89f8af6971f0484b9fec6272d869693715ffcdd8c01fb051c902",
+   "contentVersion": "84a85b05e1f8cbcb",
+   "progressByteEqual": true,
+   "progressRawSha256": "c2275cd0a757b23d27dac0e5300919245cd2b0423ee88f33bcb48a547c1a0560"
+  },
+  {
+   "command": "private independent object-level check script",
+   "exitCode": 0,
+   "problems": []
+  },
+  {
+   "command": "private in-memory mutation red-checks of real checker on real candidate objects",
+   "exitCode": 0
+  }
+ ],
+ "runtimeScope": {
+  "changedCount": 38,
+  "runtimeChanged": [
+   "articles/about-targets-and-perspectives.md",
+   "articles/japanese-conditionals.md",
+   "articles/japanese-listing-and-examples.md",
+   "grammar/conditionals-contexts.json",
+   "grammar/conditionals-core.json",
+   "grammar/time-linking.json",
+   "manifest.json",
+   "words/場合.md"
+  ],
+  "nonDocsNonRuntime": [
+   "tools/test_w41_closure.py"
+  ],
+  "docsChangedOutsideW41": [
+   "docs/grammar-vocabulary-review.json",
+   "docs/translation-progress.json",
+   "docs/translation-tracking.json"
+  ],
+  "adoptToCandidate": [
+   "docs/translation-batches/w41-controller-verification-001.json",
+   "docs/translation-batches/w41-final-closure-001.json"
+  ],
+  "pinToCandidateSevenChanged": [],
+  "w40Paths": 100,
+  "w40OverlapWithW41Changes": [],
+  "w40BlobsChangedBaseToCandidate": [],
+  "ownerBlobsSameStackVsBase": {
+   "articles/about-targets-and-perspectives.md": true,
+   "articles/japanese-listing-and-examples.md": true,
+   "words/場合.md": true,
+   "grammar/time-linking.json": true
+  },
+  "historicalCheckersChanged": []
+ },
+ "projection": {
+  "nonLearnerDifferences": [
+   [
+    "grammar/conditionals-core.json",
+    "/exercises/cond-form-baai-rain/vocabulary/spans/1/word"
+   ],
+   [
+    "grammar/conditionals-core.json",
+    "/exercises/cond-premise-future-visit/vocabulary/spans/3/word"
+   ],
+   [
+    "grammar/conditionals-contexts.json",
+    "/exercises/cond2-trigger-arrival/vocabulary/spans/1/word"
+   ],
+   [
+    "grammar/conditionals-contexts.json",
+    "/exercises/cond2-device-press/vocabulary/spans/2/word"
+   ],
+   [
+    "grammar/conditionals-contexts.json",
+    "/exercises/cond2-device-press/vocabulary/spans/5/word"
+   ],
+   [
+    "grammar/conditionals-contexts.json",
+    "/exercises/cond2-device-not-press/vocabulary/spans/5/word"
+   ]
+  ],
+  "sets": {
+   "grammar/conditionals-core.json": {
+    "learnerStringsWithoutCyrillic": [],
+    "exercises": 30,
+    "spans": 187,
+    "wordLinks": 146,
+    "sourceWordLinks": 148,
+    "acceptedAnswers": 403,
+    "options": 70,
+    "extraCorrect": 0,
+    "duplicateCues": 0,
+    "rawLF": true,
+    "rawSha256": "a848c65324a855e83c8ed526b1a45af125a4aaa8ef3555d388f1e629efd1a5d8",
+    "cueOperationPairs": {
+     "Attach->Образуйте": 2,
+     "Choose->Выберите": 6,
+     "Complete->Образуйте": 3,
+     "Put->Образуйте": 2,
+     "Use->Образуйте": 17
+    },
+    "cueJapaneseRunMismatch": [],
+    "formationCuesContainingAnAcceptedString": [
+     "cond-positive-member"
+    ]
+   },
+   "grammar/conditionals-contexts.json": {
+    "learnerStringsWithoutCyrillic": [],
+    "exercises": 34,
+    "spans": 244,
+    "wordLinks": 141,
+    "sourceWordLinks": 145,
+    "acceptedAnswers": 319,
+    "options": 68,
+    "extraCorrect": 0,
+    "duplicateCues": 0,
+    "rawLF": true,
+    "rawSha256": "ec6c35a855bb1798c4794b447337c9967b53df8150c9db01c4fa8398a7cf5056",
+    "cueOperationPairs": {
+     "Choose->Выберите": 6,
+     "Complete->Образуйте": 8,
+     "Restate->Выберите,": 1,
+     "Retell->Выберите,": 1,
+     "Use->Образуйте": 18
+    },
+    "cueJapaneseRunMismatch": [],
+    "formationCuesContainingAnAcceptedString": [
+     "cond2-hypothesis-manager",
+     "cond2-hypothesis-bird",
+     "cond2-hypothesis-student",
+     "transfer-excursion-preparation",
+     "transfer-empty-room-switch"
+    ]
+   }
+  },
+  "distinctLinkedCardsUnion": 141
+ },
+ "article": {
+  "sourceRawSha256": "7c7b92750282acae5668da48e5152778b8b4318e5d7b01cd739be32874b81dfb",
+  "sourceLfSha256": "067a617f8eaec518fb87a263408e6cccacd95ee45044d183265e228953286629",
+  "sourceHasCRLF": true,
+  "ruHasCR": false,
+  "ruRawSha256": "f51a31b34ca773c9572e0bd797a0a868100dc69a45e74fe4cd9a2d232c89ae8b",
+  "ruLines": 249,
+  "sourceLines": 249,
+  "ruHardBreakLines": 26,
+  "sourceHardBreakLines": 26,
+  "sourceLinks": 16,
+  "ruLinks": [
+   "../words/場合.md",
+   "japanese-actions-states-and-time.md",
+   "https://www.tofugu.com/japanese-grammar/conditional-form-tara/",
+   "https://www.tofugu.com/japanese-grammar/verb-conditional-form-ba/",
+   "https://www.tofugu.com/japanese-grammar/i-adjective-conditional-form-kereba/",
+   "https://www.tofugu.com/japanese-grammar/conditional-form-nara/",
+   "https://www.tofugu.com/japanese-grammar/verb-to/",
+   "https://guidetojapanese.org/learn/grammar/conditionals",
+   "https://bunpro.jp/grammar_points/ばあいは"
+  ],
+  "externalRu": [
+   "https://www.tofugu.com/japanese-grammar/conditional-form-tara/",
+   "https://www.tofugu.com/japanese-grammar/verb-conditional-form-ba/",
+   "https://www.tofugu.com/japanese-grammar/i-adjective-conditional-form-kereba/",
+   "https://www.tofugu.com/japanese-grammar/conditional-form-nara/",
+   "https://www.tofugu.com/japanese-grammar/verb-to/",
+   "https://guidetojapanese.org/learn/grammar/conditionals",
+   "https://bunpro.jp/grammar_points/ばあいは"
+  ],
+  "omittedSourceLinks": [
+   "koto-wake-and-formal-nouns.md",
+   "koto-wake-and-formal-nouns.md",
+   "noni-and-concessive-contrasts.md",
+   "concession-and-supposition.md#1-three-roles-for-a-condition",
+   "necessity-advice-and-instructions.md",
+   "reasons-and-contrasts.md#ても-and-paired-alternatives",
+   "koto-wake-and-formal-nouns.md"
+  ],
+  "ruLocalTargetsMissing": [],
+  "ruLocalWithAnchor": [],
+  "omittedValues": [
+   "concession-and-supposition.md",
+   "koto-wake-and-formal-nouns.md",
+   "necessity-advice-and-instructions.md",
+   "noni-and-concessive-contrasts.md",
+   "reasons-and-contrasts.md"
+  ],
+  "omittedOccurrences": 7,
+  "omittedTargetsPresent": []
+ },
+ "owners": {
+  "articles/about-targets-and-perspectives.md": {
+   "baseRawSha256": "cea8ded14d02a7ac1fb808328d4b2e335ef6f5e8b0a33aa9c3564b1b0308824c",
+   "candRawSha256": "d4eee6de3c93aca21543bf43a583f3f01ce8ba2d932d36ca7b0e814aaefda870",
+   "sameLineCount": true,
+   "changedLines": 1,
+   "crInBase": false,
+   "crInCand": false,
+   "delta": [
+    [
+     315,
+     "  (тема «こと, わけ и грамматика на основе существительных») и об условных конструкциях (тема «Японские условные",
+     "  (тема «こと, わけ и грамматика на основе существительных») и об [условных конструкциях](japanese-conditionals.md) (тема «Японские условные"
+    ]
+   ]
+  },
+  "articles/japanese-listing-and-examples.md": {
+   "baseRawSha256": "91d881c50f907627dc010059356d4c648bf79889103940ec6d6c7c8e4c710fda",
+   "candRawSha256": "172f4088c94b36e42df6d1f08a857c53761278c5954c16dad12df1fd79b292cf",
+   "sameLineCount": true,
+   "changedLines": 1,
+   "crInBase": false,
+   "crInCand": false,
+   "delta": [
+    [
+     62,
+     "А **食べると眠くなる**, «когда ем, меня клонит в сон», содержит условное と, не と для перечисления существительных.",
+     "А **食べると眠くなる**, «когда ем, меня клонит в сон», содержит [условное と](japanese-conditionals.md), не と для перечисления существительных."
+    ]
+   ]
+  },
+  "words/場合.md": {
+   "baseRawSha256": "5c8580284c5e277ba56b48281c355ec751fff7b333f81fb4c767a7543f3b4ce4",
+   "candRawSha256": "58e2ea6c915d358c9efa84d3c99f66fef48e9b595dc552739fc66d98fac27c03",
+   "sameLineCount": true,
+   "changedLines": 1,
+   "crInBase": false,
+   "crInCand": false,
+   "delta": [
+    [
+     48,
+     "Сопоставляйте эту модель с условными конструкциями たら, ば, なら и と.",
+     "Сопоставляйте эту модель с [условными конструкциями たら, ば, なら и と](../articles/japanese-conditionals.md)."
+    ]
+   ]
+  },
+  "grammar/time-linking.json": {
+   "baseRawSha256": "2ed2bb6de203d3e2b9ae06875148dd75950bbcee24ea9426965457c7f20c2a2c",
+   "candRawSha256": "dae97d5d0e22ab517661ba47dd18a1d6d12ee7b2764eda8bc2df7c92c9dc4dd9",
+   "sameLineCount": false,
+   "changedLines": 63,
+   "crInBase": false,
+   "crInCand": false
+  }
+ },
+ "timeLinkingNext": {
+  "source": [
+   {
+    "groupId": "conditionals-contexts-timing",
+    "importance": 2,
+    "reason": "Reuse the original preparation, trigger and ongoing-event comparisons."
+   },
+   {
+    "groupId": "noni-contrasts-forms",
+    "importance": 2,
+    "reason": "Compare the existing no-ni contrasts without declaring universal interchangeability."
+   }
+  ],
+  "base": [],
+  "cand": [
+   {
+    "groupId": "conditionals-contexts-timing",
+    "importance": 2,
+    "reason": "Повторите исходные сопоставления подготовки, события-рубежа и действия в процессе."
+   }
+  ]
+ },
+ "timeLinkingOtherwiseEqualToBase": true,
+ "tracking": {
+  "envelopeEqual": true,
+  "baseRows": 7405,
+  "candRows": 7408,
+  "appended": [
+   "articles/japanese-conditionals.md",
+   "grammar/conditionals-core.json",
+   "grammar/conditionals-contexts.json"
+  ],
+  "prefixOrderEqual": true,
+  "unrelatedChanged": [],
+  "owners": {
+   "articles/japanese-listing-and-examples.md": {
+    "changedKeys": [
+     "adaptations",
+     "omittedOptionalLinks",
+     "reviewEvidence",
+     "ruGitRawSha256",
+     "ruRawSha256",
+     "ruSha256"
+    ],
+    "omittedBefore": [
+     "degree-excess-and-addition.md",
+     "focus-limits-and-intervals.md",
+     "japanese-conditionals.md",
+     "koto-wake-and-formal-nouns.md",
+     "noni-and-concessive-contrasts.md",
+     "quantity-ranges-and-frequency.md"
+    ],
+    "omittedAfter": [
+     "degree-excess-and-addition.md",
+     "focus-limits-and-intervals.md",
+     "koto-wake-and-formal-nouns.md",
+     "noni-and-concessive-contrasts.md",
+     "quantity-ranges-and-frequency.md"
+    ],
+    "adaptPrefix": true,
+    "evidPrefix": true,
+    "added": {
+     "adaptations": [
+      "W41: Wrap exactly the existing phrase «условное と» with japanese-conditionals.md; every other accepted-owner byte is unchanged.",
+      "W41: Retain all previous source bindings, adaptations and review evidence. Review covers this bounded navigation change, not a new whole-owner semantic acceptance."
+     ],
+     "reviewEvidence": [
+      "docs/translation-batches/w41-learner-recheck-002.md",
+      "docs/translation-batches/w41-learner-recheck-002-coverage.json",
+      "docs/translation-batches/w41-learner-provenance-002.json",
+      "docs/translation-batches/w41-controller-resolution-002.json",
+      "docs/translation-batches/w41-vocabulary-application-001.json",
+      "docs/translation-batches/w41-grammar-reviewed-source.json"
+     ]
+    },
+    "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+    "ruRawSha256": "172f4088c94b36e42df6d1f08a857c53761278c5954c16dad12df1fd79b292cf",
+    "ruRawMatchesBlob": true
+   },
+   "words/場合.md": {
+    "changedKeys": [
+     "adaptations",
+     "reviewEvidence",
+     "ruGitRawSha256",
+     "ruRawSha256",
+     "ruSha256"
+    ],
+    "omittedBefore": "<absent>",
+    "omittedAfter": "<absent>",
+    "adaptPrefix": true,
+    "evidPrefix": true,
+    "added": {
+     "adaptations": [
+      "W41: Wrap exactly the existing phrase «условными конструкциями たら, ば, なら и と» with ../articles/japanese-conditionals.md; every other accepted-owner byte is unchanged.",
+      "W41: Retain all previous source bindings, adaptations and review evidence. Review covers this bounded navigation change, not a new whole-owner semantic acceptance."
+     ],
+     "reviewEvidence": [
+      "docs/translation-batches/w41-learner-recheck-002.md",
+      "docs/translation-batches/w41-learner-recheck-002-coverage.json",
+      "docs/translation-batches/w41-learner-provenance-002.json",
+      "docs/translation-batches/w41-controller-resolution-002.json",
+      "docs/translation-batches/w41-vocabulary-application-001.json",
+      "docs/translation-batches/w41-grammar-reviewed-source.json"
+     ]
+    },
+    "sourceCommit": "6af98cb717755690a9ca793e5454a96ebd7a8f9f",
+    "ruRawSha256": "58e2ea6c915d358c9efa84d3c99f66fef48e9b595dc552739fc66d98fac27c03",
+    "ruRawMatchesBlob": true
+   },
+   "articles/about-targets-and-perspectives.md": {
+    "changedKeys": [
+     "adaptations",
+     "omittedOptionalLinks",
+     "reviewEvidence",
+     "ruGitRawSha256",
+     "ruRawSha256",
+     "ruSha256"
+    ],
+    "omittedBefore": [
+     "japanese-conditionals.md",
+     "koto-wake-and-formal-nouns.md",
+     "noni-and-concessive-contrasts.md",
+     "only-and-unexpected-inclusion.md",
+     "wa-ga-mo-topic-and-inclusion.md"
+    ],
+    "omittedAfter": [
+     "koto-wake-and-formal-nouns.md",
+     "noni-and-concessive-contrasts.md",
+     "only-and-unexpected-inclusion.md",
+     "wa-ga-mo-topic-and-inclusion.md"
+    ],
+    "adaptPrefix": true,
+    "evidPrefix": true,
+    "added": {
+     "adaptations": [
+      "W41: Wrap exactly the existing phrase «условных конструкциях» with japanese-conditionals.md; every other accepted-owner byte is unchanged.",
+      "W41: Retain all previous source bindings, adaptations and review evidence. Review covers this bounded navigation change, not a new whole-owner semantic acceptance."
+     ],
+     "reviewEvidence": [
+      "docs/translation-batches/w41-learner-recheck-002.md",
+      "docs/translation-batches/w41-learner-recheck-002-coverage.json",
+      "docs/translation-batches/w41-learner-provenance-002.json",
+      "docs/translation-batches/w41-controller-resolution-002.json",
+      "docs/translation-batches/w41-vocabulary-application-001.json",
+      "docs/translation-batches/w41-grammar-reviewed-source.json"
+     ]
+    },
+    "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+    "ruRawSha256": "d4eee6de3c93aca21543bf43a583f3f01ce8ba2d932d36ca7b0e814aaefda870",
+    "ruRawMatchesBlob": true
+   },
+   "grammar/time-linking.json": {
+    "changedKeys": [
+     "adaptations",
+     "reviewEvidence",
+     "ruGitRawSha256",
+     "ruRawSha256",
+     "ruSha256"
+    ],
+    "omittedBefore": "<absent>",
+    "omittedAfter": "<absent>",
+    "adaptPrefix": true,
+    "evidPrefix": true,
+    "added": {
+     "adaptations": [
+      "W41: Restore only time-linking-concession-messages → conditionals-contexts-timing at source index 0, importance 2, with the independently reviewed Russian reason after W39 merged; all other owner bytes and vocabulary contexts are unchanged.",
+      "W41: Preserve the original W39 source binding and review history; noni-contrasts-forms remains unavailable and omitted."
+     ],
+     "reviewEvidence": [
+      "docs/translation-batches/w41-learner-recheck-002.md",
+      "docs/translation-batches/w41-learner-recheck-002-coverage.json",
+      "docs/translation-batches/w41-learner-provenance-002.json",
+      "docs/translation-batches/w41-controller-resolution-002.json",
+      "docs/translation-batches/w41-vocabulary-application-001.json",
+      "docs/translation-batches/w41-grammar-reviewed-source.json"
+     ]
+    },
+    "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+    "ruRawSha256": "dae97d5d0e22ab517661ba47dd18a1d6d12ee7b2764eda8bc2df7c92c9dc4dd9",
+    "ruRawMatchesBlob": true
+   }
+  }
+ },
+ "trackingNewRows": [
+  {
+   "adaptations": [
+    "W41: Translate the complete 249-line conditional article while preserving visible Japanese runs, heading hierarchy, seven external URLs and the 場合 card link.",
+    "W41: Omit seven occurrences into five absent articles using presence-neutral prose; keep the W39 time article without the source heading anchor.",
+    "W41: Full initial learner review and same-reviewer corrected-head carry-forward accept unchanged article bytes; source design and reader/effectiveness limits remain."
+   ],
+   "coverage": "complete",
+   "omittedOptionalLinks": [
+    "concession-and-supposition.md",
+    "koto-wake-and-formal-nouns.md",
+    "necessity-advice-and-instructions.md",
+    "noni-and-concessive-contrasts.md",
+    "reasons-and-contrasts.md"
+   ],
+   "path": "articles/japanese-conditionals.md",
+   "reviewEvidence": [
+    "docs/translation-batches/w41-learner-recheck-002.md",
+    "docs/translation-batches/w41-learner-recheck-002-coverage.json",
+    "docs/translation-batches/w41-learner-provenance-002.json",
+    "docs/translation-batches/w41-controller-resolution-002.json",
+    "docs/translation-batches/w41-vocabulary-application-001.json",
+    "docs/translation-batches/w41-grammar-reviewed-source.json"
+   ],
+   "reviewStatus": "accepted",
+   "ruGitRawSha256": "f51a31b34ca773c9572e0bd797a0a868100dc69a45e74fe4cd9a2d232c89ae8b",
+   "ruRawSha256": "f51a31b34ca773c9572e0bd797a0a868100dc69a45e74fe4cd9a2d232c89ae8b",
+   "ruSha256": "f51a31b34ca773c9572e0bd797a0a868100dc69a45e74fe4cd9a2d232c89ae8b",
+   "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+   "sourceRawSha256": "7c7b92750282acae5668da48e5152778b8b4318e5d7b01cd739be32874b81dfb",
+   "sourceSha256": "067a617f8eaec518fb87a263408e6cccacd95ee45044d183265e228953286629"
+  },
+  {
+   "adaptations": [
+    "W41: Translate all 30 complete contexts and learner fields; preserve Japanese prompts, IDs, order, levels, keys, 403 accepted strings and 70 ordinary options.",
+    "W41: Preserve 187 vocabulary spans and 146 word links after the exact F1/F3 card-button omissions; local support is unchanged. All 30 context-specific segmentations were independently delivered and applied through the existing CLI.",
+    "W41: Preserve formation/selection operations and ordered Japanese cue runs; the independently reviewed registry binds 30 singleton cue partitions. No span exceptions, additional-correct branches or new prerequisites."
+   ],
+   "coverage": "complete",
+   "path": "grammar/conditionals-core.json",
+   "reviewEvidence": [
+    "docs/translation-batches/w41-learner-recheck-002.md",
+    "docs/translation-batches/w41-learner-recheck-002-coverage.json",
+    "docs/translation-batches/w41-learner-provenance-002.json",
+    "docs/translation-batches/w41-controller-resolution-002.json",
+    "docs/translation-batches/w41-vocabulary-application-001.json",
+    "docs/translation-batches/w41-grammar-reviewed-source.json"
+   ],
+   "reviewStatus": "accepted",
+   "ruGitRawSha256": "a848c65324a855e83c8ed526b1a45af125a4aaa8ef3555d388f1e629efd1a5d8",
+   "ruRawSha256": "a848c65324a855e83c8ed526b1a45af125a4aaa8ef3555d388f1e629efd1a5d8",
+   "ruSha256": "a848c65324a855e83c8ed526b1a45af125a4aaa8ef3555d388f1e629efd1a5d8",
+   "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+   "sourceRawSha256": "09a083633d629a8217b5949705800548feb3a3f72c7a34a3a621815d6a03b57a",
+   "sourceSha256": "09a083633d629a8217b5949705800548feb3a3f72c7a34a3a621815d6a03b57a"
+  },
+  {
+   "adaptations": [
+    "W41: Translate all 34 complete contexts and learner fields; preserve Japanese prompts, IDs, order, levels, keys, 319 accepted strings and 68 ordinary options.",
+    "W41: Preserve 244 vocabulary spans and 141 word links after four exact F2/F4/F5 card-button omissions; all local support remains. Independently reviewed complete segmentation was applied through the existing CLI.",
+    "W41: Preserve formation/selection operations and ordered Japanese cue runs with 34 independently reviewed singleton partitions. All eight pair-internal next entries stay; no external omissions or new prerequisites."
+   ],
+   "coverage": "complete",
+   "path": "grammar/conditionals-contexts.json",
+   "reviewEvidence": [
+    "docs/translation-batches/w41-learner-recheck-002.md",
+    "docs/translation-batches/w41-learner-recheck-002-coverage.json",
+    "docs/translation-batches/w41-learner-provenance-002.json",
+    "docs/translation-batches/w41-controller-resolution-002.json",
+    "docs/translation-batches/w41-vocabulary-application-001.json",
+    "docs/translation-batches/w41-grammar-reviewed-source.json"
+   ],
+   "reviewStatus": "accepted",
+   "ruGitRawSha256": "ec6c35a855bb1798c4794b447337c9967b53df8150c9db01c4fa8398a7cf5056",
+   "ruRawSha256": "ec6c35a855bb1798c4794b447337c9967b53df8150c9db01c4fa8398a7cf5056",
+   "ruSha256": "ec6c35a855bb1798c4794b447337c9967b53df8150c9db01c4fa8398a7cf5056",
+   "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+   "sourceRawSha256": "c660debc0c562104663805ae45d62dd1d45f4e32cdff33a454853e9cd1a6858e",
+   "sourceSha256": "c660debc0c562104663805ae45d62dd1d45f4e32cdff33a454853e9cd1a6858e"
+  }
+ ],
+ "vocabulary": {
+  "envelopeEqual": true,
+  "baseRecords": 585,
+  "candRecords": 649,
+  "baseRecordsUnchanged": true,
+  "newKeysFiles": {
+   "conditionals-contexts.json": 34,
+   "conditionals-core.json": 30
+  },
+  "proposalRawBytes": 97522,
+  "proposalSha256": "4ca04372b760ac41d785ec691370a75f95863ae5861000903e73bde36e37fbfe",
+  "proposalReviewer": "Copilot W41 learner reviewer; session 07fad2ae-30f4-4f9e-ad62-81e87b890b41",
+  "proposalExercises": 64,
+  "proposalDistinctNotes": 64,
+  "proposalKeysEqualNew": true,
+  "stage": "pilot",
+  "applyMismatches": [],
+  "rebuiltInventoryByteEqual": true,
+  "candRawSha256": "5be29fdab75dcbc4f3d7c03513fc6a2e83f6aa8ffc63836a67bc79dcb9159594",
+  "newRecordsCoverageSpansPlusExclusions": 1052,
+  "exclusionReasons": {
+   "function": 325,
+   "punctuation": 202,
+   "grammar-target": 94
+  },
+  "blankProtected": true
+ },
+ "provenance": {
+  "artifacts": {
+   "docs/translation-batches/w41-learner-review-001-report.md": {
+    "bytesOk": true,
+    "shaOk": true,
+    "lfOnly": true,
+    "commitsTouching": 1,
+    "firstCommit": "33f066b5b6127f194448b22f71173ac1bade471b",
+    "firstEqualsCurrent": true
+   },
+   "docs/translation-batches/w41-learner-review-001-coverage.json": {
+    "bytesOk": true,
+    "shaOk": true,
+    "lfOnly": true,
+    "commitsTouching": 1,
+    "firstCommit": "33f066b5b6127f194448b22f71173ac1bade471b",
+    "firstEqualsCurrent": true
+   },
+   "docs/translation-batches/w41-learner-recheck-002.md": {
+    "bytesOk": true,
+    "shaOk": true,
+    "lfOnly": true,
+    "commitsTouching": 1,
+    "firstCommit": "d29957ab282ad6c4dede3b61f363c63e7872ca28",
+    "firstEqualsCurrent": true
+   },
+   "docs/translation-batches/w41-learner-recheck-002-vocabulary-proposal.json": {
+    "bytesOk": true,
+    "shaOk": true,
+    "lfOnly": true,
+    "commitsTouching": 1,
+    "firstCommit": "d29957ab282ad6c4dede3b61f363c63e7872ca28",
+    "firstEqualsCurrent": true
+   },
+   "docs/translation-batches/w41-learner-recheck-002-cue-registry.json": {
+    "bytesOk": true,
+    "shaOk": true,
+    "lfOnly": true,
+    "commitsTouching": 1,
+    "firstCommit": "d29957ab282ad6c4dede3b61f363c63e7872ca28",
+    "firstEqualsCurrent": true
+   },
+   "docs/translation-batches/w41-learner-recheck-002-coverage.json": {
+    "bytesOk": true,
+    "shaOk": true,
+    "lfOnly": true,
+    "commitsTouching": 1,
+    "firstCommit": "d29957ab282ad6c4dede3b61f363c63e7872ca28",
+    "firstEqualsCurrent": true
+   }
+  },
+  "registrySha256": "3b2527e602fb23c7c6aa3960117ab4a6559d95bc71899c449b2bcb6e24aafd4b",
+  "cueSetsEqualRegistry": true,
+  "registryCoversCurrentCuesAsSingletons": true,
+  "reviewPinNoneThrough": [
+   "cb70dafca",
+   "66b512d55",
+   "33f066b5b"
+  ],
+  "reviewPinIntroducedBy": [
+   "d29957ab282ad6c4dede3b61f363c63e7872ca28 Adopt independently reviewed W41 conditional pair"
+  ],
+  "deliveryTextCorroboration": {
+   "where": "controller session inbound turn 16",
+   "timestampUtc": "2026-12-12T17:41:05",
+   "statesSizesAndSha256": {
+    "w41-learner-recheck-002.md": [
+     7326,
+     "6e0ae75783b0822e7b4da536bee291271b3311d3d5701b13d99809c9f7de40b8"
+    ],
+    "w41-learner-recheck-002-vocabulary-proposal.json": [
+     97522,
+     "4ca04372b760ac41d785ec691370a75f95863ae5861000903e73bde36e37fbfe"
+    ],
+    "w41-learner-recheck-002-cue-registry.json": [
+     10447,
+     "3b2527e602fb23c7c6aa3960117ab4a6559d95bc71899c449b2bcb6e24aafd4b"
+    ],
+    "w41-learner-recheck-002-coverage.json": [
+     6648,
+     "7e28cfe331e128c37d47dba2dcad72833a99d031fed63bf8dbc5df2c1d014692"
+    ]
+   },
+   "limit": "Stored text has no sender header; attribution by first-person content only."
+  }
+ },
+ "accounting": {
+  "adopted": 7408,
+  "reviewedCurrent": 6786,
+  "sourceChanged": 622,
+  "pending": 3641,
+  "draftReviewedRuntimeBlocked": 2,
+  "checkpointReady": false,
+  "checkpointAuthority": null,
+  "omissionValues": 862,
+  "omissionOwners": 538,
+  "omissionDistinctDestinations": 642,
+  "grammarSets": 19,
+  "grammarExercises": 649,
+  "articles": 13,
+  "manifestDelta": {
+   "added": [
+    "articles/japanese-conditionals.md",
+    "grammar/conditionals-contexts.json",
+    "grammar/conditionals-core.json"
+   ],
+   "changed": [
+    "articles/about-targets-and-perspectives.md",
+    "articles/japanese-listing-and-examples.md",
+    "grammar/time-linking.json",
+    "words/場合.md"
+   ],
+   "contentVersion": [
+    "fcc6c8c638891ea8",
+    "84a85b05e1f8cbcb"
+   ]
+  }
+ },
+ "hygiene": {
+  "w41SupportFilesScanned": 27,
+  "crOrLocalPathFiles": {},
+  "w41JsonStrictParseFailures": [],
+  "authorityInflationHits": [],
+  "commitSignaturesLocal": {
+   "G": 18
+  },
+  "w41BatchFiles": 26,
+  "w41BatchJsonFilesStrictParsed": 23,
+  "w41SupportFilesIncludingTest": 27
+ },
+ "mutationRedChecks": {
+  "baselineCore": [],
+  "baselineContexts": [],
+  "restoreRegisteredWordKey": true,
+  "removeUnregisteredWordKey(cond-positive-time 予定)": true,
+  "changeAcceptedAnswer": true,
+  "reorderOptions": true,
+  "addExtraCorrectBranch": true,
+  "changeCueJapaneseRun": true,
+  "switchFormationToSelection": true,
+  "cueBytesDifferFromRegistry": true,
+  "nextImportanceChanged": true,
+  "requiresAdded": true,
+  "promptChanged": true,
+  "sixthOmissionDroppedFromRegistry": true,
+  "articleBaseline": [],
+  "articleDropExternalUrl": true,
+  "articleRestoreEnglishAnchor": true,
+  "ledgerUnrelatedRowChanged": true,
+  "ledgerAddEmptyOmissionFieldTo場合": true,
+  "ledgerRebind場合Source": true,
+  "ledgerBaselineStructural": [],
+  "provenanceBaseline": [],
+  "provenanceSelfConsistentForgedProposal": true,
+  "provenanceLearnerBytesChanged": true
+ },
+ "findings": [],
+ "optional": [
+  {
+   "id": "O-T1",
+   "severity": "low",
+   "facet": "docs consistency",
+   "location": "docs/translation-batches/w41-grammar-scope.json:1416",
+   "note": "Initial-freeze deviation sentence predates the six registered word-button exceptions; historically accurate; cross-reference optional."
+  },
+  {
+   "id": "O-T2",
+   "severity": "low",
+   "facet": "labeling",
+   "location": "docs/translation-batches/w41-closure-check.py:15; docs/translation-batches/w41-grammar-scope.json ownerBindings",
+   "note": "base/baselineCommit name 979dab13 while bytes bind to de78cd6a; owner blobs identical at both."
+  }
+ ],
+ "limits": [
+  "Pin independence rests on out-of-band agreement; REVIEW_PIN, proposal and receipt land in one commit.",
+  "No semantic, native, pedagogical, reader-order, in-card navigation, device, media, effectiveness, checkpoint, activation or release claim.",
+  "F3-F5 medium confidence and O1-O3 status carried as recorded.",
+  "GitHub signature verification not queried.",
+  "Model family unverified."
+ ],
+ "englishSourceConcerns": "none recorded",
+ "clearance": "qualified technical clearance for 7477aab2b4362e78b7e714c009432215469141bf within the stated scope, for qualified source-progress publication only"
+}

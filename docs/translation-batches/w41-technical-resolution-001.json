@@ -1,0 +1,24 @@
+{
+ "record": "W41 controller resolution of technical review 001",
+ "issue": "https://github.com/stop-cran/learning-japanese-ru/issues/223",
+ "review": "docs/translation-batches/w41-technical-review-001.md",
+ "evidence": "docs/translation-batches/w41-technical-evidence-001.json",
+ "provenance": "docs/translation-batches/w41-technical-provenance-001.json",
+ "reviewedRevision": "7477aab2b4362e78b7e714c009432215469141bf",
+ "reviewedTree": "c83ea4a3b1a7aa338cfa4460c791b093c8c851fb",
+ "findings": [],
+ "decision": "Qualified technical clearance accepted as stated. No finding requires a change; no learner, runtime, vocabulary, tracking, progress, manifest or checker byte changes.",
+ "optional": {
+  "O-T1": {
+   "confirmedBy": "w41-grammar-scope.json line 1416 at 7477aab2 reads 'No span, word-button or Japanese cue-run exceptions accepted at this initial freeze.' The scope's later commits a867644f and d6bacdb1 bind publication baselines only.",
+   "disposition": "declined",
+   "reason": "The sentence is accurate for the freeze it records. The six later word-button omissions are bound in w41-word-omissions.json, WORD_EXCEPTIONS in w41-closure-check.py, w41-controller-resolution-002.json and w41-grammar-reviewed-source.json. Editing the frozen scope would only add a cross-reference."
+  },
+  "O-T2": {
+   "confirmedBy": "w41-closure-check.py BASE and the four scope ownerBindings baselineCommit values (lines 47, 64, 82, 93) name 979dab13. The owner blobs are identical at 979dab13 and de78cd6a: about-targets 59afe4cc, listing 6f07f762, 場合 9c49908d, time-linking 5012c551. The scope publicationBaselineCommit is de78cd6a.",
+   "disposition": "declined",
+   "reason": "Label only; no byte, check or accounting effect. Renaming it would change a frozen controller record and the checker after technical clearance."
+  }
+ },
+ "next": "The same technical reviewer's final-delta confirmation of the exact publication head, then publication by the coordinator."
+}
