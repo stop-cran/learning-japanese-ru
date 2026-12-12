@@ -1,0 +1,483 @@
+{
+ "review": "W40 independent publication-rebaseline recheck 003",
+ "disposition": "TECHNICALLY CLEAR within the assigned technical scope",
+ "revision": "807b7ea5825a604cb12cb34571069df307585169",
+ "publishedBaseline": "c57f4cba08d9147d98b50a210c740602c3b70fa2",
+ "previouslyClearedRevision": "b72c8589e2814d4b8ec1d9b725d221df08f9be74",
+ "acceptedRevision": "f52d6b1669cf482861b5f385698842cef6bc54ac",
+ "decisionsRevision": "c00f127e1ceccb5583479b9aacddcdfdcb0ce4ff",
+ "scope": "Only W40's integration over published W39, immutable byte/record/ordering carry-forward, regenerated outputs and exact-head local checks. No linguistic re-audit or new mutation campaign.",
+ "findings": [],
+ "optional": [],
+ "report": {
+  "path": "w40-technical-rebaseline-003.md",
+  "sha256": "112cf528cfffcef0a77ee8160af06ac10ba859ad9a8a82b2a9259d2edf941c11",
+  "bytes": 5078
+ },
+ "immutableProof": {
+  "checks": 144,
+  "failed": [],
+  "scopeRows": 100,
+  "runtimeRowsIdenticalToAcceptedAndPriorClearance": true,
+  "closureRowsIdenticalToPriorClearance": true,
+  "W40TrackingProgressManifestEntriesIdenticalToPriorClearance": true,
+  "allOutsideEntriesAndTheirOrderEqualPublishedBase": true,
+  "allNonW40ManifestRuntimeBlobsEqualPublishedBase": true,
+  "T1T2CheckerTestsAndEvidenceUnchanged": true,
+  "selectedResults": [
+   {
+    "check": "merge-not-rebase-lineage",
+    "passed": true,
+    "detail": {
+     "807b7ea5825a604cb12cb34571069df307585169": [
+      "311cc97250dfd602794ed8920446b0f88e3735d7"
+     ],
+     "dca7f06969acd8e88a1743fd73bcc2e8ae00e118": [
+      "b72c8589e2814d4b8ec1d9b725d221df08f9be74",
+      "c57f4cba08d9147d98b50a210c740602c3b70fa2"
+     ],
+     "311cc97250dfd602794ed8920446b0f88e3735d7": [
+      "dca7f06969acd8e88a1743fd73bcc2e8ae00e118"
+     ]
+    }
+   },
+   {
+    "check": "reviewed-ancestors-preserved",
+    "passed": true,
+    "detail": {
+     "f52d6b1669cf482861b5f385698842cef6bc54ac": 0,
+     "b48d48a1aa7d6db62fe2ccd2b277e3766654c1ef": 0,
+     "3a5d8e345ef93a8240e2b595ff3eb4af6a6d4417": 0,
+     "c57f4cba08d9147d98b50a210c740602c3b70fa2": 0
+    }
+   },
+   {
+    "check": "rebaseline-signatures",
+    "passed": true,
+    "detail": {
+     "dca7f06969acd8e88a1743fd73bcc2e8ae00e118": {
+      "exit": 0,
+      "status": "G 9D94B9D311BD26A7"
+     },
+     "311cc97250dfd602794ed8920446b0f88e3735d7": {
+      "exit": 0,
+      "status": "G 9D94B9D311BD26A7"
+     },
+     "807b7ea5825a604cb12cb34571069df307585169": {
+      "exit": 0,
+      "status": "G 9D94B9D311BD26A7"
+     }
+    }
+   },
+   {
+    "check": "published-w39-live",
+    "passed": true,
+    "detail": {
+     "exit": 0,
+     "result": {
+      "baseRefName": "main",
+      "headRefOid": "3a76714eb383552316da49b9bedea71914e84cad",
+      "mergeCommit": {
+       "oid": "c57f4cba08d9147d98b50a210c740602c3b70fa2"
+      },
+      "mergedAt": "2026-12-12T16:47:08Z",
+      "state": "MERGED",
+      "url": "https://github.com/stop-cran/learning-japanese-ru/pull/224"
+     }
+    }
+   },
+   {
+    "check": "disjoint-runtime-lanes",
+    "passed": true,
+    "detail": {
+     "w39FinalDiffCount": 48,
+     "previousW40DiffCount": 145,
+     "sharedPaths": [
+      "docs/translation-progress.json",
+      "docs/translation-tracking.json",
+      "manifest.json"
+     ],
+     "runtimeIntersection": [],
+     "w39Paths": [
+      "articles/japanese-actions-states-and-time.md",
+      "articles/japanese-verb-foundations.md",
+      "articles/sentence-composition-and-text-grammar.md",
+      "grammar/n5-actions-time.json",
+      "grammar/n5-verb-foundations.json",
+      "grammar/result-topic-connectives.json",
+      "grammar/time-linking.json"
+     ]
+    }
+   },
+   {
+    "check": "receipt-only-base-change",
+    "passed": true,
+    "detail": {
+     "oldBase": "f0b0ac6c2ce383a15ce4b10a4890f20074c094c6",
+     "newBase": "c57f4cba08d9147d98b50a210c740602c3b70fa2",
+     "authority": {
+      "checkpointAuthority": null,
+      "checkpointReady": false,
+      "deviceMediaReleaseOrOrdinaryActivationApproval": false
+     }
+    }
+   },
+   {
+    "check": "tracking-exact-map",
+    "passed": true,
+    "detail": {
+     "added": 48,
+     "updated": 52,
+     "removed": 0
+    }
+   },
+   {
+    "check": "progress-exact-map",
+    "passed": true,
+    "detail": {
+     "added": 0,
+     "updated": 100,
+     "removed": 0
+    }
+   },
+   {
+    "check": "manifest-exact-map-and-version",
+    "passed": true,
+    "detail": {
+     "added": 48,
+     "updated": 52,
+     "removed": 0,
+     "contentVersion": "fcc6c8c638891ea8"
+    }
+   },
+   {
+    "check": "recomputed-accounting-before",
+    "passed": true,
+    "detail": {
+     "adopted": 7357,
+     "statuses": {
+      "draft-reviewed-runtime-blocked": 2,
+      "pending": 3692,
+      "reviewed-current": 6683,
+      "source-changed": 674
+     }
+    }
+   },
+   {
+    "check": "recomputed-accounting-after",
+    "passed": true,
+    "detail": {
+     "adopted": 7405,
+     "statuses": {
+      "draft-reviewed-runtime-blocked": 2,
+      "pending": 3644,
+      "reviewed-current": 6783,
+      "source-changed": 622
+     }
+    }
+   },
+   {
+    "check": "recomputed-omittedOptionalLinks",
+    "passed": true,
+    "detail": [
+     [
+      821,
+      517
+     ],
+     [
+      859,
+      537
+     ]
+    ]
+   },
+   {
+    "check": "recomputed-omittedQuizExclusions",
+    "passed": true,
+    "detail": [
+     [
+      69,
+      34
+     ],
+     [
+      98,
+      52
+     ]
+    ]
+   },
+   {
+    "check": "exact-100-progress-transitions",
+    "passed": true,
+    "detail": [
+     {
+      "before": "pending",
+      "after": "reviewed-current",
+      "count": 48
+     },
+     {
+      "before": "source-changed",
+      "after": "reviewed-current",
+      "count": 52
+     }
+    ]
+   },
+   {
+    "check": "published-W39-vocabulary-preserved",
+    "passed": true,
+    "detail": {
+     "records": 585,
+     "rawSha256": "92f99ac68bf928a346f74d69a4e966f6fc798fc88450756a2c28d221f4f5a0d6",
+     "stage": "pilot"
+    }
+   },
+   {
+    "check": "authority-remains-false",
+    "passed": true,
+    "detail": {
+     "receiptAuthority": {
+      "checkpointAuthority": null,
+      "checkpointReady": false,
+      "deviceMediaReleaseOrOrdinaryActivationApproval": false
+     },
+     "checkpointReady": false,
+     "checkpointAuthority": null
+    }
+   },
+   {
+    "check": "base-to-head-diff-check",
+    "passed": true,
+    "detail": {
+     "command": [
+      "git",
+      "diff",
+      "--check",
+      "c57f4cba08d9147d98b50a210c740602c3b70fa2",
+      "807b7ea5825a604cb12cb34571069df307585169"
+     ],
+     "exit": 0,
+     "output": ""
+    }
+   }
+  ],
+  "fullProofRecord": {
+   "path": "w40-rebaseline-003-proof.json",
+   "sha256": "5483c9774e1fff2b8a03fbea601c1b0647381764cc49d448ac0ad698f17336e5",
+   "bytes": 34937
+  }
+ },
+ "execution": {
+  "snapshot": {
+   "revision": "807b7ea5825a604cb12cb34571069df307585169",
+   "files": 10634,
+   "rawBytes": 216766762,
+   "method": "Every tracked regular Git blob materialized and reread byte-identically in a new private directory; no .git, checkout, index or repository write."
+  },
+  "snapshotPathBlobMapSha256": "11e28822eca2c20309d0012e1878e44d83b2a59e2a2774507546f7af1babb0f1",
+  "snapshotUnmodifiedAfterChecks": true,
+  "repositoryUnchanged": true,
+  "method": "All tracked regular blobs materialized into a new private directory, without checkout or .git. The closure CLI alone used read-only existing-object-store routing. The full suite had no such Git environment. Native manifest and budget functions ran in-process; exported paths came from git archive at the exact revision, with manifest-membership completeness checked.",
+  "commands": [
+   {
+    "check": "closure",
+    "command": [
+     "python",
+     "-X",
+     "utf8",
+     "-B",
+     "docs\\translation-batches\\w40-closure-check.py",
+     "--revision",
+     "807b7ea5825a604cb12cb34571069df307585169",
+     "--decisions-revision",
+     "c00f127e1ceccb5583479b9aacddcdfdcb0ce4ff",
+     "--base",
+     "c57f4cba08d9147d98b50a210c740602c3b70fa2",
+     "--ledger",
+     "--output",
+     "<session-files>\\w40-rebaseline-003-fresh-closure.json"
+    ],
+    "exit": 0,
+    "elapsedSeconds": 37.998,
+    "output": "{\"base\": \"c57f4cba08d9147d98b50a210c740602c3b70fa2\", \"revision\": \"807b7ea5825a604cb12cb34571069df307585169\", \"decisionsRevision\": \"c00f127e1ceccb5583479b9aacddcdfdcb0ce4ff\", \"source\": \"d63eadfadc0f2615c8266870c5c8a3d61ddf273f\", \"omissions\": {\"omittedOptionalLinks\": {\"before\": [821, 517], \"cohort\": [38, 20], \"after\": [859, 537]}, \"omittedQuizExclusions\": {\"before\": [69, 34], \"cohort\": [29, 18], \"after\": [98, 52]}}, \"verifiedLedger\": true, \"errors\": [], \"objects\": 100}\n",
+    "logLfSha256": "1d146b307243d57340b76de5a99c3a87691aec86dfbda5710720a05bdebf64db",
+    "gitReadOnlyObjectRouting": true
+   },
+   {
+    "check": "validator",
+    "command": [
+     "python",
+     "-X",
+     "utf8",
+     "-B",
+     "tools\\validate.py"
+    ],
+    "exit": 0,
+    "elapsedSeconds": 53.918,
+    "output": "0 error(s)\n",
+    "logLfSha256": "d76219a16ae024518727cd88255c3c11316194b0b7181b95aa3bb3d46a6472db",
+    "gitReadOnlyObjectRouting": false
+   },
+   {
+    "check": "vocabulary",
+    "command": [
+     "python",
+     "-X",
+     "utf8",
+     "-B",
+     "tools\\grammar_vocabulary.py",
+     "check",
+     "--require-complete"
+    ],
+    "exit": 0,
+    "elapsedSeconds": 0.511,
+    "output": "Vocabulary coverage: 585/585 reviewed prompts; stage=pilot\n",
+    "logLfSha256": "cf74114a4b86f1f0d9d7ca9a37b5daada87ed6481ccce557815eb6772f62c33a",
+    "gitReadOnlyObjectRouting": false
+   },
+   {
+    "check": "manifest",
+    "command": [
+     "python",
+     "-X",
+     "utf8",
+     "-B",
+     "-c",
+     "import sys,json,hashlib;from pathlib import Path;sys.path.insert(0,'tools');from build_manifest import build_manifest;m=build_manifest(Path('.'));fresh=(json.dumps(m,ensure_ascii=False,indent=1,sort_keys=True)+'\\n').encode();actual=Path('manifest.json').read_bytes();print(json.dumps({'sameRawBytes':fresh==actual,'sha256':hashlib.sha256(fresh).hexdigest(),'bytes':len(fresh),'contentVersion':m['contentVersion']},sort_keys=True));assert fresh==actual"
+    ],
+    "exit": 0,
+    "elapsedSeconds": 5.367,
+    "output": "{\"bytes\": 664532, \"contentVersion\": \"fcc6c8c638891ea8\", \"sameRawBytes\": true, \"sha256\": \"b566b71d5fd6a942d0b246b854e91382939f5978f716f1555eeda428060d5129\"}\n",
+    "logLfSha256": "0c4695b50030d98c291adc187173e3f5f2ded42dbb4eb66d72a217c87c0cd064",
+    "gitReadOnlyObjectRouting": false
+   },
+   {
+    "check": "progress",
+    "command": [
+     "python",
+     "-X",
+     "utf8",
+     "-B",
+     "tools\\translation_progress.py",
+     "report",
+     "--before",
+     "docs\\translation-batches\\w1-en-6af98cb-inventory.json",
+     "--after",
+     "docs\\translation-batches\\w1-en-d63eadf-inventory.json",
+     "--ledger",
+     "docs\\translation-tracking.json",
+     "--russian-root",
+     ".",
+     "--output",
+     "<session-files>\\w40-rebaseline-003-fresh-progress.json"
+    ],
+    "exit": 0,
+    "elapsedSeconds": 13.534,
+    "output": "report: <session-files>\\w40-rebaseline-003-fresh-progress.json\n",
+    "logLfSha256": "347ac8aab272a9a8b6a47e8a55991c86bd842a4d7e63bdd2314ab6e21008a05f",
+    "gitReadOnlyObjectRouting": false
+   },
+   {
+    "check": "budget",
+    "command": [
+     "python",
+     "-X",
+     "utf8",
+     "-B",
+     "-c",
+     "import json,sys;from pathlib import Path;sys.path.insert(0,'tools');from check_content_budget import check;names=json.loads(Path(sys.argv[1]).read_bytes());print(json.dumps(check(Path('.'),names),sort_keys=True))",
+     "<session-files>\\w40-rebaseline-003-export-names.json"
+    ],
+    "exit": 0,
+    "elapsedSeconds": 11.593,
+    "output": "{\"entries\": 7423, \"files\": 7414, \"inflatedBytes\": 25242277, \"listeningTaskMediaBytes\": 0, \"localZipBytes\": 11399059, \"retainedBytes\": 25224113}\n",
+    "logLfSha256": "c5ee69c7e7bbefbce211bd699017e9b1a5fab13d63fc0a20c323092bc9e95b84",
+    "gitReadOnlyObjectRouting": false
+   },
+   {
+    "check": "full-tests",
+    "command": [
+     "python",
+     "-X",
+     "utf8",
+     "-B",
+     "-m",
+     "unittest",
+     "discover",
+     "-s",
+     "tools",
+     "-p",
+     "test_*.py"
+    ],
+    "exit": 0,
+    "elapsedSeconds": 143.667,
+    "output": "..................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................\n----------------------------------------------------------------------\nRan 626 tests in 142.521s\n\nOK\n",
+    "logLfSha256": "34560ea446766fc5174c35fb044628b6cbb53b9a3bcf417dd5caef5299847e67",
+    "gitReadOnlyObjectRouting": false
+   }
+  ]
+ },
+ "reproduced": {
+  "closure": {
+   "errors": [],
+   "objects": 100,
+   "verifiedLedger": true,
+   "matchesCommitted003ExceptRevision": true,
+   "output": {
+    "path": "w40-rebaseline-003-fresh-closure.json",
+    "sha256": "1d389ef73054d3d63778a2c32a822a06ba9933ed9923c40ea4523904adf47cb6",
+    "bytes": 62988
+   }
+  },
+  "manifest": {
+   "bytes": 664532,
+   "contentVersion": "fcc6c8c638891ea8",
+   "sameRawBytes": true,
+   "sha256": "b566b71d5fd6a942d0b246b854e91382939f5978f716f1555eeda428060d5129"
+  },
+  "progress": {
+   "matchesCommittedRawBytes": true,
+   "output": {
+    "path": "w40-rebaseline-003-fresh-progress.json",
+    "sha256": "928e4647d548ddaeea98378131c3de1411fecd3c7d9215810c65d61ba42d58c3",
+    "bytes": 11189609
+   }
+  },
+  "budget": {
+   "entries": 7423,
+   "files": 7414,
+   "inflatedBytes": 25242277,
+   "listeningTaskMediaBytes": 0,
+   "localZipBytes": 11399059,
+   "retainedBytes": 25224113
+  },
+  "missingManifestExports": [],
+  "controllerRecordedRevision": "311cc97250dfd602794ed8920446b0f88e3735d7",
+  "finalFourEvidenceRecordsCorroborated": true
+ },
+ "priorReportsPreserved": [
+  {
+   "path": "w40-technical-review-001.md",
+   "sha256": "aa0387f62a626321e0e144e98822365b62da9282fedb3ab0195b14b08ba1343e",
+   "bytes": 8651
+  },
+  {
+   "path": "w40-technical-evidence-001.json",
+   "sha256": "ea70fd5083eee5b391d6a4a7f358fd4a52e3a6179e0bd7e976007e9a6e3960cc",
+   "bytes": 25260
+  },
+  {
+   "path": "w40-technical-recheck-002.md",
+   "sha256": "f257c4cd7bf20bd9f08cc14adef04dbf0deb8ee9289a771d2d8bd55b5b69dcfa",
+   "bytes": 4537
+  },
+  {
+   "path": "w40-technical-recheck-002-evidence.json",
+   "sha256": "d9c79b7140a664ec42dd44541d82b633ba66ac0d5b9f57e4c4e3ac090c57e050",
+   "bytes": 20826
+  }
+ ],
+ "limits": [
+  "Prior T1/T2 negative-test resolution carries by unchanged logic and evidence plus the fresh full suite; no new mutation campaign is claimed.",
+  "Learner 002 remains withdrawn, 003 rejected for its snapshot, 004 accepted-qualified only for supporting clients.",
+  "No GitHub CI, remote archive, old-client, device, media, activation or release verification/approval.",
+  "No repository edits, checkout, commits, pushes, comments or publication."
+ ]
+}
