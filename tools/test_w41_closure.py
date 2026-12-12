@@ -14,7 +14,7 @@ CHECK = runpy.run_path(str(SCRIPT)) if SCRIPT.exists() else {}
 
 
 def invoke(test, name, *args):
-    test.assertIn(name, CHECK, f"W41 {name} behavior has not been implemented")
+    test.assertTrue(name in CHECK, f"W41 {name} behavior has not been implemented")
     return CHECK[name](*args)
 
 
@@ -42,6 +42,34 @@ def cue_fixture():
     )):
         row["translation"] = cue
     return source, russian
+
+
+def provenance_fixture():
+    head, tree = "a" * 40, "b" * 40
+    report_path = "docs/translation-batches/w41-learner-review-001.md"
+    registry_path = "docs/translation-batches/w41-reviewer-cues-001.json"
+    proposal_path = "docs/translation-batches/w41-vocabulary-proposal-001.json"
+    registry = {"reviewedRevision": head, "sets": {"grammar/conditionals-core.json": [
+        {"exerciseIds": ["one"], "cueSha256": sha256("Образуйте.".encode()).hexdigest()}]}}
+    registry_raw = encoded(registry)
+    proposal = b'{"reviewer":"independent","exercises":[]}\n'
+    artifacts = {report_path: b"bounded learner acceptance\n", registry_path: registry_raw, proposal_path: proposal}
+    receipt = {
+        "status": "accepted-for-qualified-source-progress", "sourceCommit": CHECK["SOURCE"],
+        "cueReview": CHECK["CUES"], "reviewedRevision": head, "reviewedTree": tree,
+        "reviewEvidence": [report_path], "controllerResolution": report_path,
+        "proposal": {"path": proposal_path, "rawBytes": len(proposal), "rawSha256": sha256(proposal).hexdigest()},
+    }
+    cue_review = {
+        "reviewer": "independent", "reviewedRevision": head,
+        "reviewEvidence": [report_path, registry_path],
+        "derivedFrom": {"path": registry_path, "rawSha256": sha256(registry_raw).hexdigest()},
+        "sets": deepcopy(registry["sets"]),
+    }
+    russian = {"grammar/conditionals-core.json": b"reviewed learner bytes\n"}
+    reviewed = {"revision": head, "tree": tree, "ancestor": True, "files": deepcopy(russian)}
+    pin = {"revision": head, "tree": tree, "cueRegistrySha256": sha256(registry_raw).hexdigest()}
+    return receipt, cue_review, artifacts, reviewed, russian, pin
 
 
 class W41Cues(unittest.TestCase):
@@ -257,6 +285,67 @@ class W41Adoption(unittest.TestCase):
         self.assertTrue(invoke(self, "acceptance_errors", receipt, records))
         receipt["records"].pop("words/場合.md")
         self.assertTrue(invoke(self, "acceptance_errors", receipt, records))
+
+    def test_acceptance_binds_raw_lf_source_and_owner_baseline_domains(self):
+        records = {"words/場合.md": {
+            "sourceCommit": "old-source", "sourceRawSha256": sha256(b"source\r\n").hexdigest(),
+            "sourceSha256": sha256(b"source\n").hexdigest(),
+            "ruRawSha256": sha256(b"new\n").hexdigest(), "ruGitRawSha256": sha256(b"new\n").hexdigest(),
+            "ruSha256": sha256(b"new\n").hexdigest(), "baseReviewedRawSha256": sha256(b"old\n").hexdigest(),
+            "omittedOptionalLinks": [],
+        }}
+        receipt = {"records": deepcopy(records)}
+        self.assertEqual(invoke(self, "acceptance_errors", receipt, records), [])
+        for key, value in [
+            ("sourceCommit", "new-source"), ("sourceRawSha256", sha256(b"source\n").hexdigest()),
+            ("ruGitRawSha256", "stale"), ("baseReviewedRawSha256", "wrong-owner"),
+            ("omittedOptionalLinks", ["invented.md"]),
+        ]:
+            changed = deepcopy(receipt)
+            changed["records"]["words/場合.md"][key] = value
+            with self.subTest(key=key):
+                self.assertTrue(invoke(self, "acceptance_errors", changed, records))
+
+    def test_acceptance_origin_rejects_rewritten_receipts_and_unreadable_or_missing_evidence(self):
+        args = provenance_fixture()
+        self.assertEqual(invoke(self, "provenance_errors", *args), [])
+        for mutate in [
+            lambda a: a[0].update(status="pending"),
+            lambda a: a[0].update(reviewedRevision="c" * 40),
+            lambda a: a[0].update(reviewedTree="c" * 40),
+            lambda a: a[0].update(reviewEvidence=[]),
+            lambda a: a[0]["proposal"].update(rawBytes=1),
+            lambda a: a[0]["proposal"].update(rawSha256="rewritten"),
+            lambda a: a[2].clear(),
+            lambda a: a[3].update(ancestor=False),
+            lambda a: a[3].update(revision="c" * 40),
+            lambda a: a[3].update(files={}),
+            lambda a: a[4].update({"grammar/conditionals-core.json": b"changed after review\n"}),
+            lambda a: a.__setitem__(5, None),
+        ]:
+            changed = list(deepcopy(args))
+            mutate(changed)
+            self.assertTrue(invoke(self, "provenance_errors", *changed))
+
+    def test_cue_registry_cannot_be_replaced_by_self_consistent_new_hashes(self):
+        args = provenance_fixture()
+        for mutate in [
+            lambda a: a[1].update(reviewedRevision="c" * 40),
+            lambda a: a[1].update(reviewer=""),
+            lambda a: a[1].update(reviewEvidence=[]),
+            lambda a: a[1]["sets"].clear(),
+            lambda a: a[1]["derivedFrom"].update(rawSha256="changed"),
+        ]:
+            changed = list(deepcopy(args))
+            mutate(changed)
+            self.assertTrue(invoke(self, "provenance_errors", *changed))
+        changed = list(deepcopy(args))
+        raw = encoded({"reviewedRevision": args[0]["reviewedRevision"], "sets": {"different": []}})
+        registry_path = changed[1]["derivedFrom"]["path"]
+        changed[2][registry_path] = raw
+        changed[1]["derivedFrom"]["rawSha256"] = sha256(raw).hexdigest()
+        changed[1]["sets"] = {"different": []}
+        self.assertTrue(invoke(self, "provenance_errors", *changed))
 
 
 if __name__ == "__main__":

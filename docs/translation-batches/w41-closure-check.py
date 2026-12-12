@@ -9,6 +9,7 @@ from pathlib import Path
 import posixpath
 import re
 import runpy
+import subprocess
 
 
 BASE = "979dab13303a2dffc2f42072e070d0ab2f8ca086"
@@ -46,6 +47,8 @@ OPERATIONS = {
 }
 SPAN_EXCEPTIONS = {}
 WORD_EXCEPTIONS = {}
+# Populated only from the independently delivered final learner acceptance.
+REVIEW_PIN = None
 JAPANESE = re.compile(r"[ぁ-ゖァ-ヺ一-龯々〆ー]+")
 RUSSIAN = re.compile("[А-Яа-яЁё]")
 LINK = re.compile(r"(?<!!)\[[^]\n]*\]\(([^()\s]+)\)")
@@ -223,8 +226,54 @@ def acceptance_errors(receipt, records):
     errors, accepted = [], receipt.get("records", {})
     if set(accepted) != set(records):
         errors.append("acceptance does not exactly cover all seven runtime files")
-    errors.extend(f"{p}: current bytes differ from learner acceptance"
-                  for p, row in records.items() if accepted.get(p, {}).get("ruRawSha256") != row["ruRawSha256"])
+    fields = ("sourceCommit", "sourceRawSha256", "sourceSha256", "ruRawSha256", "ruGitRawSha256",
+              "ruSha256", "baseReviewedRawSha256", "omittedOptionalLinks")
+    errors.extend(f"{p}: acceptance {key} differs from the current source/learner/baseline binding"
+                  for p, row in records.items() for key in fields
+                  if key in row and accepted.get(p, {}).get(key) != row[key])
+    return errors
+
+
+def provenance_errors(receipt, cue_review, artifacts, reviewed, russian, pin):
+    errors = []
+    if pin is None:
+        return ["independent learner delivery has not yet been pinned for adoption"]
+    for key, value in {"status": "accepted-for-qualified-source-progress", "sourceCommit": SOURCE,
+                       "cueReview": CUES, "reviewedRevision": pin["revision"], "reviewedTree": pin["tree"]}.items():
+        if receipt.get(key) != value:
+            errors.append(f"acceptance {key} differs from the independently pinned delivery")
+    evidence = receipt.get("reviewEvidence") or []
+    proposal = receipt.get("proposal") or {}
+    if not evidence:
+        errors.append("acceptance requires committed review evidence")
+    errors.extend(f"acceptance evidence {p!r} is not committed"
+                  for p in (*evidence, receipt.get("controllerResolution"), proposal.get("path")) if p not in artifacts)
+    raw = artifacts.get(proposal.get("path"))
+    if raw is not None and (len(raw) != proposal.get("rawBytes") or sha256(raw).hexdigest() != proposal.get("rawSha256")):
+        errors.append("acceptance proposal bytes differ from its recorded size/hash")
+    if (reviewed.get("revision") != pin["revision"] or reviewed.get("tree") != pin["tree"]
+            or not reviewed.get("ancestor")):
+        errors.append("reviewed commit/tree must match the independent pin and be an ancestor of the candidate")
+    if reviewed.get("files") != russian:
+        errors.append("candidate learner bytes differ from the independent review snapshot")
+    if cue_review is None:
+        return errors + ["missing independent cue registry provenance"]
+    if not cue_review.get("reviewer") or cue_review.get("reviewedRevision") != pin["revision"]:
+        errors.append("cue review must name the independent reviewer and accepted revision")
+    cue_evidence = cue_review.get("reviewEvidence") or []
+    errors.extend(f"cue review evidence {p!r} is not committed" for p in cue_evidence if p not in artifacts)
+    derived = cue_review.get("derivedFrom") or {}
+    path = derived.get("path")
+    if path not in artifacts or path not in cue_evidence:
+        errors.append("cue review must derive from the committed reviewer registry named in its evidence")
+    else:
+        raw = artifacts[path]
+        if derived.get("rawSha256") != pin["cueRegistrySha256"] or sha256(raw).hexdigest() != pin["cueRegistrySha256"]:
+            errors.append("cue review does not derive from the exact independently delivered registry")
+        else:
+            registry = json.loads(raw)
+            if registry.get("sets") != cue_review.get("sets"):
+                errors.append("cue review partitions differ from the independent registry")
     return errors
 
 
@@ -303,7 +352,40 @@ def snapshot(revision, ledger=False):
         if ACCEPTED not in present:
             errors.append("missing learner acceptance receipt")
         else:
-            errors.extend(acceptance_errors(json.loads(git("show", f"{revision}:{ACCEPTED}")), result["records"]))
+            receipt = json.loads(git("show", f"{revision}:{ACCEPTED}"))
+            bindings = {}
+            for p in NEW + OWNERS:
+                old_source = {key: old_rows[p][key] for key in ("sourceCommit", "sourceRawSha256", "sourceSha256")} if p in OWNERS else {
+                    "sourceCommit": SOURCE, "sourceRawSha256": sha256(source[p]).hexdigest(),
+                    "sourceSha256": sha256(source[p].replace(b"\r\n", b"\n")).hexdigest(),
+                }
+                bindings[p] = {
+                    **old_source, "ruRawSha256": sha256(russian[p]).hexdigest(),
+                    "ruGitRawSha256": sha256(russian[p]).hexdigest(),
+                    "ruSha256": sha256(russian[p].replace(b"\r\n", b"\n")).hexdigest(),
+                    "baseReviewedRawSha256": sha256(prior[p]).hexdigest() if p in prior else None,
+                    "omittedOptionalLinks": omissions[p],
+                }
+            errors.extend(acceptance_errors(receipt, bindings))
+            evidence = [*(receipt.get("reviewEvidence") or []), receipt.get("controllerResolution"),
+                        (receipt.get("proposal") or {}).get("path")]
+            if cue_review:
+                evidence.extend(cue_review.get("reviewEvidence") or [])
+                evidence.append((cue_review.get("derivedFrom") or {}).get("path"))
+            artifacts = {p: git("show", f"{revision}:{p}") for p in evidence if p in present}
+            reviewed = {}
+            if REVIEW_PIN:
+                pin = REVIEW_PIN["revision"]
+                try:
+                    reviewed = {
+                        "revision": git("rev-parse", "--verify", f"{pin}^{{commit}}").decode().strip(),
+                        "tree": git("rev-parse", "--verify", f"{pin}^{{tree}}").decode().strip(),
+                        "ancestor": git("merge-base", pin, revision).decode().strip() == pin,
+                        "files": {p: git("show", f"{pin}:{p}") for p in NEW + OWNERS},
+                    }
+                except subprocess.CalledProcessError as exc:
+                    errors.append(f"independent review snapshot cannot be read: git exit {exc.returncode}")
+            errors.extend(provenance_errors(receipt, cue_review, artifacts, reviewed, russian, REVIEW_PIN))
         result["verifiedLedger"] = not errors
     return result
 
