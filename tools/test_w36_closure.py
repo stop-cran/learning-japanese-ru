@@ -119,8 +119,11 @@ class W36Closure(unittest.TestCase):
             target["expressions"][0][field] = value
             self.assertTrue(self.proof["check_counter"](target, target), field)
         target = self.counter()
+        target["title"] = "Возраст"
+        target["expressions"][0].update(cue="Возраст: 1 год.", explanation="Счётное слово возраста.")
         target["expressions"].append(deepcopy(target["expressions"][0]))
-        self.assertTrue(self.proof["check_counter"](target, target))
+        errors = self.proof["check_counter"](target, target)
+        self.assertTrue(any("duplicate expression ID" in error for error in errors), errors)
 
     def test_ledger_rejects_null_omissions_order_changes_and_unrelated_changes(self):
         hashes = {k: "new" for k in self.proof["HASHES"]}
