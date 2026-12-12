@@ -21,7 +21,7 @@ INTAKE_HASH = "6a45c68db02f896d189d233d70b65a006462af46b9be4779bc85edbcb62781d7"
 DECISIONS = "docs/translation-batches/w44-author-decisions.json"
 RECEIPT = "docs/translation-batches/w44-reviewed-source.json"
 ACCEPTANCE = "docs/translation-batches/w44-learner-acceptance.json"
-REVIEW_REPORT_COMMIT = None
+REVIEW_REPORT_COMMIT = "86d46b5a6c6aa6b8e0952508c453c0ca218dea80"
 # Exact coordinator-approved Russian-only guards: path -> [{value, position, review, reviewRawSha256, reason}].
 GUARD_REVIEW = {
     "review": "docs/translation-batches/w44-learner-result-001.json",
