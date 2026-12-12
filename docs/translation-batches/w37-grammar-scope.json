@@ -1,0 +1,152 @@
+{
+ "batch": "W37",
+ "ticket": "https://github.com/stop-cran/learning-japanese-ru/issues/217",
+ "program": "https://github.com/stop-cran/learning-japanese-ru/issues/7",
+ "scopeAt": "Controller's execution freeze before learner authoring or independent review; structural measurements are not semantic acceptance.",
+ "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "russianBaselineCommit": "60abf67144a359d27d318ade3edbb5e24c083970",
+ "russianBaselineTree": "12549ae006aab117ddd837f9cfaf09e18c4f5f8f",
+ "comparisonPin": "b9ff8355ac1d3c788acecf71037f1450c1a18ddb",
+ "measuredInputs": "docs/translation-batches/w37-intake.json",
+ "paths": {
+  "new": ["articles/correction-and-contrast-connectives.md", "grammar/correction-contrast-connectives.json"],
+  "changed": [
+   "articles/comparison-and-role-relations.md", "articles/result-and-topic-connectives.md",
+   "articles/sentence-composition-and-text-grammar.md", "grammar/connected-text-grammar-intermediate.json"
+  ]
+ },
+ "sourceBindings": {
+  "articles/correction-and-contrast-connectives.md": {
+   "blob": "d9c782ebd348ee69a9622454f2ac63e18984d955",
+   "rawSha256": "3f500ecd82d1cad7ed38559158ae323a2f914ad6d544fa935c4848d36ce6e24b",
+   "bytes": 15703,
+   "lines": 233
+  },
+  "grammar/correction-contrast-connectives.json": {
+   "blob": "47397f986b3ba996d157b65508858429b1c02092",
+   "rawSha256": "c8697062450a9983728f4dc7ea4fd9f6dfc9d9a23cb356763a1947920855a0e2",
+   "bytes": 106137,
+   "lines": 3169
+  }
+ },
+ "sourceMeasurement": {
+  "exercises": 31,
+  "jlpt": {"N3": 31},
+  "vocabularySpans": 221,
+  "wordLinks": 0,
+  "constructions": 8,
+  "relationships": 4,
+  "introductionGroups": 4,
+  "additionalCorrectOptionExercises": 0,
+  "internalNextEntries": 3,
+  "omittedExternalNextEntries": 5,
+  "effectiveRequires": 0,
+  "sourceArticleRelativeLinks": 8,
+  "keptArticleRelativeLinks": 3,
+  "omittedArticleDestinations": 5,
+  "omittedArticleLinkOccurrences": 5,
+  "externalUrls": 8,
+  "sourceCardDependencies": 0
+ },
+ "boundary": "One whole article and one whole 31-exercise grammar set, plus exactly two incoming next entries and three article links in four existing owners. No other grammar units, curriculum, cards, W38+, media, devices, activation, release or checkpoint-authority changes. No English mutations or public English-attention notes.",
+ "roles": {
+  "controller": "Scope, closure controls/tests, serialized native handoffs, independent vocabulary proposal application, tracking, progress, manifest, validation and publication.",
+  "author": "One coordinated native learner-author worktree; all six learner files and its author decisions/audit. No shared accounting or remote writes.",
+  "learnerReviewer": "One independent native read-only reviewer for full learner scope, same-reviewer corrections/rechecks and a complete 31-context vocabulary proposal.",
+  "technicalReviewer": "A separate native read-only review after learner acceptance/accounting, then same-reviewer clearance of the exact publication head.",
+  "serialization": "Fresh exact-ID native idle/status observations before handoffs; at most one reviewer active. No hidden review delegation or runtime workers."
+ },
+ "learnerFields": {
+  "translated": [
+   "title", "constructions[].label", "relationships[].label", "introductionGroups[].label",
+   "introductionGroups[].facets[].label", "introductionGroups[].next[].reason",
+   "exercises[].translation", "exercises[].evidence", "exercises[].explanation",
+   "exercises[].options[].rationale", "exercises[].additionalCorrectOptions[].rationale",
+   "exercises[].vocabulary.spans[].gloss"
+  ],
+  "kept": "All other set fields and array order equal the fixed source after exactly registered next omissions and independently accepted span exceptions. Preserve Japanese prompts/hashes, IDs, keys, accepted forms, levels, option labels, memberships and article Japanese material/hierarchy. No extra claims or disclaimers.",
+  "serialization": "UTF-8 JSON, ensure_ascii=False, indent=2 and final LF, including the existing set's verified baseline serialization."
+ },
+ "cueDecision": {
+  "partitions": [
+   {"group": "correction", "exercises": 8, "operation": "interpretation"},
+   {"group": "rather-or-contrary", "exercises": 10, "operation": "interpretation"},
+   {"group": "both-sides-or-instead", "exercises": 7, "operation": "insertion"},
+   {"group": "qualify-or-add", "exercises": 6, "operation": "insertion"}
+  ],
+  "singletonRegistry": [],
+  "prefixes": {"Interpretation task:": "Определите функцию", "Insert only ": "Вставьте только "},
+  "preserve": "Keep the exact source cue-text membership partitions. Every Japanese label, reading and accepted variant must stay in the same order throughout the whole cue, not only its first sentence; the interpretation definitions follow the first sentence. Keep both operations. Every repeated cue must cover at least two distinct primary keys.",
+  "guardLimit": "The Russian operation prefixes are a syntactic authoring contract, not semantic proof. No source singleton exceptions. Full-context independent review still checks source fidelity, comprehensibility and disclosure."
+ },
+ "nextDecisions": {
+  "keep": [
+   {"owner": "correction-contrast-connectives-correction", "target": "correction-contrast-connectives-rather-or-contrary", "importance": 2},
+   {"owner": "correction-contrast-connectives-rather-or-contrary", "target": "correction-contrast-connectives-both-sides-or-instead", "importance": 1},
+   {"owner": "correction-contrast-connectives-qualify-or-add", "target": "correction-contrast-connectives-correction", "importance": 1}
+  ],
+  "omitted": [
+   {"owner": "correction-contrast-connectives-correction", "target": "n5-reasons-contrasts-reason-or-contrast", "set": "grammar/n5-reasons-contrasts.json", "sourceIndex": 1, "importance": 1},
+   {"owner": "correction-contrast-connectives-rather-or-contrary", "target": "noni-contrasts-overlap", "set": "grammar/noni-contrasts.json", "sourceIndex": 0, "importance": 1},
+   {"owner": "correction-contrast-connectives-both-sides-or-instead", "target": "formal-nouns-causes-instead-or-while", "set": "grammar/formal-nouns-causes.json", "sourceIndex": 0, "importance": 2},
+   {"owner": "correction-contrast-connectives-both-sides-or-instead", "target": "formal-nouns-causes-cause-or-tradeoff", "set": "grammar/formal-nouns-causes.json", "sourceIndex": 1, "importance": 2},
+   {"owner": "correction-contrast-connectives-qualify-or-add", "target": "conversation-connectors-discourse", "set": "grammar/conversation-connectors.json", "sourceIndex": 0, "importance": 1}
+  ],
+  "restored": [
+   {"owner": "connected-text-grammar-intermediate-contrary-or-confirmed", "target": "correction-contrast-connectives-rather-or-contrary", "sourceIndex": 1, "importance": 1, "sourceReason": "Revisit かえって against むしろ."},
+   {"owner": "connected-text-grammar-intermediate-both-sides-or-instead", "target": "correction-contrast-connectives-both-sides-or-instead", "sourceIndex": 1, "importance": 1, "sourceReason": "Revisit 一方で and 代わりに in single sentences."}
+  ],
+  "inboundBoundary": "Only these two next entries and their Russian reasons change in the accepted W33 owner. All other bytes stay baseline-identical. Keep the historic W33 nine-omission receipt and W35 disposition unchanged; add W37's disposition, reducing current outstanding W33 omissions from six to four.",
+  "dependencies": "No foundationRequirements declarations or effective requires in this unit. Outgoing next omissions are optional recommendations, not missing hard prerequisites."
+ },
+ "articleLinks": {
+  "kept": ["japanese-listing-and-examples.md", "result-and-topic-connectives.md", "comparison-and-role-relations.md"],
+  "omitted": {
+   "reasons-and-contrasts.md": [209],
+   "noni-and-concessive-contrasts.md": [210],
+   "koto-wake-and-formal-nouns.md": [211],
+   "emphatic-causes-and-reason-connectives.md": [215],
+   "concession-and-supposition.md": [217]
+  },
+  "external": "Preserve all eight ordered Bunpro URLs at source lines 230-233.",
+  "restored": [
+   {"owner": "articles/comparison-and-role-relations.md", "baseLine": 206, "sourceLine": 203, "label": "Связующие выражения поправки и противопоставления"},
+   {"owner": "articles/result-and-topic-connectives.md", "baseLine": 226, "sourceLine": 226, "label": "Поправка к сказанному и противопоставление"},
+   {"owner": "articles/sentence-composition-and-text-grammar.md", "baseLine": 334, "sourceLine": 334, "label": "Связующие выражения поправки и противопоставления"}
+  ],
+  "restorationOperation": "Wrap exactly one existing label per owner with correction-and-contrast-connectives.md. Preserve every other byte; remove only this destination from each owner's omittedOptionalLinks.",
+  "prose": "Keep the overlap/trade-off qualification at source 149-153. Handle the neighboring-article language at 155-156 presence-neutrally. Omit unavailable links without announcing absent or disabled lessons or adding Russian-only disclaimers."
+ },
+ "spanMembership": {
+  "ruling": "https://github.com/stop-cran/learning-japanese-ru/issues/195#issuecomment-7570718913",
+  "initialApprovedExceptions": 0,
+  "registry": "docs/translation-batches/w37-span-changes.json",
+  "shape": "{path: [{exerciseId, op, span, reason, finding}]}",
+  "rule": "Begin with all 221 spans. Only whole answer-bearing spans may be removed or missing lexical spans added without word after exact independent findings and acceptance. Removal uses the exact source object. Preserve prompts/hashes, IDs, keys, options and all accepted forms. The source span count is not a promise of accepted final count."
+ },
+ "disclosureAudit": {
+  "scope": "All 31 exercises, options hidden and shown, every hint alone and combined, all feedback, article priming and authored order; four existing owners in their exact bounded restoration context.",
+  "classes": ["instruction or cue gives/assembles the answer", "Russian before-answer hints solve the tested distinction", "feedback or immutable prompt discloses another item"],
+  "translations": "Solved full Russian passage renderings belong only after the answer. Interpret source connective/adverb labels rather than convert the task to insertion. Preserve qualifications instead of absolute opposition rules."
+ },
+ "vocabulary": {
+  "baseline": "492/492 reviewed contexts at pilot stage",
+  "proposal": "Independent reviewer supplies all 31 contextSha256 values, reviewer identity, per-exercise notes and complete ordered segmentations of every prompt.",
+  "application": "Controller runs grammar_vocabulary.py apply --proposal ... --require-complete, never init, then check --require-complete. Preserve the old 492 records and inventory envelope/order; next-only restorations do not change their context hashes.",
+  "expectedAfterAcceptance": "523/523 reviewed contexts, still pilot stage"
+ },
+ "accounting": {
+  "w35Comparison": {"adopted": 7350, "reviewedCurrent": 6574, "sourceChanged": 776, "pending": 3699, "runtimeBlocked": 2},
+  "w36Baseline": {"adopted": 7350, "reviewedCurrent": 6624, "sourceChanged": 726, "pending": 3699, "runtimeBlocked": 2},
+  "expectedConditionalDelta": {"adopted": [7350, 7352], "reviewedCurrent": [6624, 6626], "pending": [3699, 3697], "sourceChanged": [726, 726], "runtimeBlocked": [2, 2]},
+  "runtimeCountsAfterAcceptance": {"grammarSets": 15, "grammarExercises": 523, "articles": 11},
+  "remainingGrammarPlanningOnly": {"sets": 104, "exercises": 3016},
+  "tracking": "Append only the new article and set after acceptance. Rebind the four existing owners in place; preserve row order, envelope, prior source bindings, historical adaptations/evidence and unrelated rows.",
+  "gates": "Exact-byte source projection/closure, real vocabulary proposal application, validator, full unittest suite, deterministic manifest/progress, budget after manifest, completed-head technical review and exact final-delta clearance.",
+  "publication": "Exact-head PR CI, head-matched merge request, merge parents/tree equality, main ref and post-merge main CI, then append-only qualified program closeout. No local paths or Agent assessment in public records."
+ },
+ "limitations": [
+  "Immutable Git blobs, not a new independent archive download, supply source bytes.",
+  "No source reading, structural control or validator establishes semantic acceptance, native proficiency, learning effectiveness, device behavior or release approval."
+ ]
+}

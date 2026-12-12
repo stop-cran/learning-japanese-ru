@@ -1,0 +1,110 @@
+{
+ "record": "W37 controller controls before authoring, no learner acceptance",
+ "source": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "base": "60abf67144a359d27d318ade3edbb5e24c083970",
+ "tests": [
+  {
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tools",
+    "-p",
+    "test_w37_closure.py"
+   ],
+   "phase": "RED before implementation",
+   "exit": 1,
+   "tests": 11,
+   "failures": 16,
+   "cause": "Assertions for the missing W37 guard behaviors, including subtests; no import errors."
+  },
+  {
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tools",
+    "-p",
+    "test_w37_closure.py"
+   ],
+   "phase": "GREEN after implementation",
+   "exit": 0,
+   "tests": 11
+  },
+  {
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tools",
+    "-p",
+    "test_*.py"
+   ],
+   "phase": "Full controller suite",
+   "exit": 0,
+   "tests": 590,
+   "reportedSeconds": 84.674
+  }
+ ],
+ "sourceBindingsCheckedAgainstGit": {
+  "articles/correction-and-contrast-connectives.md": {
+   "blob": "d9c782ebd348ee69a9622454f2ac63e18984d955",
+   "rawSha256": "3f500ecd82d1cad7ed38559158ae323a2f914ad6d544fa935c4848d36ce6e24b",
+   "bytes": 15703,
+   "lines": 233
+  },
+  "grammar/correction-contrast-connectives.json": {
+   "blob": "47397f986b3ba996d157b65508858429b1c02092",
+   "rawSha256": "c8697062450a9983728f4dc7ea4fd9f6dfc9d9a23cb356763a1947920855a0e2",
+   "bytes": 106137,
+   "lines": 3169
+  }
+ },
+ "absentUnitNegativeControl": {
+  "command": [
+   "python",
+   "-X",
+   "utf8",
+   "-B",
+   "docs\\translation-batches\\w37-closure-check.py",
+   "--revision",
+   "60abf67144a359d27d318ade3edbb5e24c083970"
+  ],
+  "exit": 1,
+  "result": {
+   "revision": "60abf67144a359d27d318ade3edbb5e24c083970",
+   "errors": [
+    "articles/correction-and-contrast-connectives.md: missing learner file",
+    "grammar/correction-contrast-connectives.json: missing learner file"
+   ]
+  }
+ },
+ "preflightHarnessCorrection": "The first preflight exited 1 after incorrectly expecting verifiedLedger in compact CLI stdout. W33 main prints only revision/errors; the full snapshot carries verifiedLedger and the new unit test checks it. Corrected the session harness, not the inherited CLI or checker.",
+ "guards": [
+  "Four exact whole-cue partitions; full Japanese sequence, readings, variants and operation prefixes.",
+  "No singleton cue; each repeated cue retains at least two primary keys.",
+  "Two new objects plus four bounded owners; unrelated learner files and historical W33/W35 records rejected.",
+  "Exact source next order/importance and Russian reasons; reverse reconstruction preserves every other owner byte.",
+  "Literal wrapping in all three articles; four tracking rebindings plus two appended rows preserve history."
+ ],
+ "limitations": [
+  "Unit tests use small synthetic fixtures; semantic fidelity and disclosure still require full learner review.",
+  "The set/article are absent at this base. The closure's negative result is expected, not acceptance.",
+  "Test counts/exit codes above are observed command returns; no unrecorded stdout-byte hash is claimed."
+ ]
+}
