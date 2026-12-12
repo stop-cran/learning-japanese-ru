@@ -197,7 +197,100 @@
    "role": "learner reviewer",
    "sessionId": "9053a4c0-3703-4c91-89ba-426ea957ac1f",
    "state": "idle"
+  },
+  {
+   "observedAt": "2026-12-12T15:40:50.739Z",
+   "eventId": "4c076299-d108-4b35-a59a-ed59976efa39",
+   "toolCallId": "call_4f6ce5f1758b4970bf34048143a0e4bf",
+   "action": "same-session message admitted",
+   "role": "author",
+   "sessionId": "cd4dd43e-2a5d-4098-b414-fd31ae0d98bb"
+  },
+  {
+   "observedAt": "2026-12-12T15:45:51.281Z",
+   "eventId": "50a412ef-32f8-48df-aff0-7837e57bdcac",
+   "toolCallId": "call_098724ecd39542cb830f7c0fc5f78d76",
+   "action": "activity observed",
+   "role": "author",
+   "sessionId": "cd4dd43e-2a5d-4098-b414-fd31ae0d98bb",
+   "state": "busy"
+  },
+  {
+   "observedAt": "2026-12-12T15:46:02.507Z",
+   "eventId": "e244b183-928e-499c-aff7-6c3df490dc36",
+   "role": "author",
+   "sessionId": "cd4dd43e-2a5d-4098-b414-fd31ae0d98bb",
+   "action": "session.task_complete"
+  },
+  {
+   "observedAt": "2026-12-12T15:47:00.201Z",
+   "eventId": "447d5a80-08d9-46e9-bbdf-ed8386d1e620",
+   "toolCallId": "call_2805cb27ab7d4faea51a385f909db404",
+   "action": "same-session message admitted",
+   "role": "learner reviewer",
+   "sessionId": "9053a4c0-3703-4c91-89ba-426ea957ac1f"
+  },
+  {
+   "observedAt": "2026-12-12T15:47:18.464Z",
+   "eventId": "d410ed4b-87af-4e89-984d-2a3edb71be99",
+   "toolCallId": "call_8738ba36c96948e7aabe812090cadd9a",
+   "action": "activity observed",
+   "role": "learner reviewer",
+   "sessionId": "9053a4c0-3703-4c91-89ba-426ea957ac1f",
+   "state": "busy"
+  },
+  {
+   "observedAt": "2026-12-12T15:51:08.595Z",
+   "eventId": "84354fea-b36a-40b4-98b9-29a37bd6f9d8",
+   "toolCallId": "call_9c2e107e6a5a430992ed66cca746f93f",
+   "action": "activity observed",
+   "role": "learner reviewer",
+   "sessionId": "9053a4c0-3703-4c91-89ba-426ea957ac1f",
+   "state": "busy"
+  },
+  {
+   "observedAt": "2026-12-12T15:51:33.925Z",
+   "eventId": "d4180cef-b172-4d0e-9e19-1a5e453690c3",
+   "role": "learner reviewer",
+   "sessionId": "9053a4c0-3703-4c91-89ba-426ea957ac1f",
+   "action": "session.task_complete"
+  },
+  {
+   "observedAt": "2026-12-12T15:54:01.637Z",
+   "eventId": "7eca0442-859d-4be2-9a9a-da8b7c9353c7",
+   "toolCallId": "call_a109e2c3fdd84a3a995ce23e7517eb6d",
+   "action": "activity observed",
+   "role": "learner reviewer",
+   "sessionId": "9053a4c0-3703-4c91-89ba-426ea957ac1f",
+   "state": "idle"
   }
  ],
- "limits": "Native create/message completions evidence admission, not execution. Idle states and child task-complete events are timed observations, not proof of process termination. This is scoped to the named W40 sessions, not all other work in the repository."
+ "limits": "Native create/message completions evidence admission, not execution. Idle states and child task-complete events are timed observations, not proof of process termination. This is scoped to the named W40 sessions, not all other work in the repository.",
+ "learnerDispositionHistory": [
+  {
+   "round": "001",
+   "candidate": "c00f127e1ceccb5583479b9aacddcdfdcb0ce4ff",
+   "disposition": "needs-fix"
+  },
+  {
+   "round": "002",
+   "candidate": "461c6129ad50d4c35315c298819c7b0b11658d98",
+   "disposition": "withdrawn by 003",
+   "historicalArtifact": "w40-learner-recheck-002-acceptance.json",
+   "sha256": "f95f344fb16848980c10ddf04dead311d0e2a52fbc69c7366b4934130ea4c39e"
+  },
+  {
+   "round": "003",
+   "candidate": "461c6129ad50d4c35315c298819c7b0b11658d98",
+   "disposition": "authoritative needs-fix on that revision; F1 partially resolved and blocking",
+   "historicalArtifact": "w40-learner-recheck-003-result.json",
+   "sha256": "930d2d79c48b6f5a4c7f372b9e435e246d6914bb885202b768fe770af07d81bb"
+  },
+  {
+   "round": "004",
+   "candidate": "f52d6b1669cf482861b5f385698842cef6bc54ac",
+   "disposition": "accepted-qualified",
+   "historicalArtifact": "w40-learner-acceptance.json"
+  }
+ ]
 }
