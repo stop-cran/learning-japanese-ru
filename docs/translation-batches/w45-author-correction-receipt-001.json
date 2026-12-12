@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "wave": "W45",
+  "finding": "W45-L01",
+  "status": "author-corrected-not-independently-rechecked-or-accepted",
+  "repository": "stop-cran/learning-japanese-ru",
+  "authorCorrectionBaseCommit": "dda1ae675cdd731089f24b713cc63510de1f8366",
+  "reviewedRuntimeCommit": "08e45ffe58350e86df5d05e6f470e0ddd8579c81",
+  "correctionCommit": "cfd14fcd151872890b23a7aa7d46293997876b82",
+  "sourceRepository": "stop-cran/learning-japanese",
+  "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "authority": {
+    "disposition": "docs/translation-batches/w45-learner-disposition-001.json",
+    "registry": "docs/translation-batches/w45-span-changes.json",
+    "review": "docs/translation-batches/w45-learner-review-001.md",
+    "decision": "Remove only the two registered pre-answer distress hints; preserve every other runtime byte."
+  },
+  "changedRuntimePath": "grammar/try-prepare-complete.json",
+  "runtimeBinding": {
+    "beforeGitBlob": "02e84e9786c32f1a0428717ed40fdb5b365b3cb5",
+    "afterGitBlob": "64d59212ddd81123a2a5d19f2b409dbeffda1586",
+    "beforeRawSha256": "411fe546d705274c17d2820f8162257768620b53bc14d79cdc901bbff0d1f633",
+    "afterRawSha256": "02766a29e4127dce555b0928bcbd184a4adb0128a56c9963f68ff182a6457107",
+    "encoding": "UTF-8",
+    "lineEndings": "LF",
+    "format": "Canonical two-space JSON with final newline"
+  },
+  "removedOccurrences": [
+    {
+      "exerciseId": "try-prepare-complete-letter-discarded",
+      "originalIndex": 0,
+      "span": {
+        "start": 0,
+        "end": 3,
+        "text": "困った",
+        "reading": "こまった",
+        "headword": "困る",
+        "gloss": "здесь восклицание: вот беда; у меня неприятности"
+      }
+    },
+    {
+      "exerciseId": "try-prepare-complete-meeting-asleep",
+      "originalIndex": 0,
+      "span": {
+        "start": 0,
+        "end": 3,
+        "text": "困った",
+        "reading": "こまった",
+        "headword": "困る",
+        "gloss": "здесь восклицание: вот беда; у меня неприятности"
+      }
+    }
+  ],
+  "reverseDeltaProof": {
+    "method": "Parse the corrected JSON, insert the exact original objects at index zero in their named exercises, serialize as canonical UTF-8 LF JSON, then compare raw bytes with the reviewed Git object and the correction-base Git object.",
+    "reinsertedRawSha256": "411fe546d705274c17d2820f8162257768620b53bc14d79cdc901bbff0d1f633",
+    "equalsReviewedRawBytes": true,
+    "equalsCorrectionBaseRawBytes": true,
+    "correctedBytesEqualOnlyAuthorizedRemovals": true,
+    "privateProof": "[local temporary path]\\w45-correction-reverse-proof.json",
+    "preserved": "Both prompts and prompt hashes, instructions, accepted strings, answer/options and rationales, post-answer explanations, all ordinary hints, and every other runtime byte.",
+    "remainingHintsInChangedSet": 44,
+    "totalRemainingHints": 150,
+    "unchangedSixRuntimeRawSha256": {
+      "articles/benefactive-actions.md": "d784ef6d140b07fc56739d6ab4b06a1b4996824f42d909f13eb358262a5c8950",
+      "articles/trying-preparing-and-finishing.md": "e8b9735efa4423905eeb8e09abcb6f92e10b5f1dd8145d98ec735337fa3adbe4",
+      "grammar/benefactive-requests.json": "1973d6127865a7168a310f3a37dd4f6873cff821c9d508d61cb13cb9e2f758d2",
+      "articles/sentence-composition-and-text-grammar.md": "70243c3faed92b8ae18e37cf83e55afe2821de1590c1da37e4fc2f2b1941e3a1",
+      "articles/japanese-actions-states-and-time.md": "8667d40fe7b36694d57dc4e4455a4836c70816633299f7949f02b6cdcb3afe7c",
+      "grammar/connected-text-grammar-intermediate.json": "35000295a364d1b3c2d0647de2b3e2fafbd5f9e942a3a33f17c9f6a5aee0565f"
+    }
+  },
+  "checks": [
+    {
+      "command": "python -X utf8 -B docs\\translation-batches\\w45-closure-check.py --revision HEAD --output [local temporary path]\\w45-correction-before.json",
+      "revision": "dda1ae675cdd731089f24b713cc63510de1f8366",
+      "exitCode": 1,
+      "errors": [
+        "grammar/try-prepare-complete.json: non-learner projection differs from the adjusted source"
+      ],
+      "meaning": "Expected rejection: registered removals had not yet been applied."
+    },
+    {
+      "command": "python -X utf8 -B [local temporary path]\\w45_correction_proof.py",
+      "exitCode": 0,
+      "result": "Exact reverse raw-byte equality, only two authorized removals, all six other runtime files raw-identical, canonical UTF-8 LF, and 150 remaining hints."
+    },
+    {
+      "command": "git diff --check",
+      "exitCode": 0,
+      "result": "Sole runtime diff is sixteen deleted lines forming the two exact registered span objects."
+    },
+    {
+      "command": "git diff --cached --check",
+      "exitCode": 0,
+      "result": "No staged whitespace errors."
+    },
+    {
+      "command": "python -X utf8 -B docs\\translation-batches\\w45-closure-check.py --revision HEAD --output [local temporary path]\\w45-correction-closure.json",
+      "revision": "cfd14fcd151872890b23a7aa7d46293997876b82",
+      "exitCode": 0,
+      "errors": [],
+      "verifiedLedger": false
+    },
+    {
+      "command": "python -X utf8 -B -m unittest discover -s tools -p test_w45_closure.py",
+      "revision": "cfd14fcd151872890b23a7aa7d46293997876b82",
+      "exitCode": 0,
+      "testsRun": 17,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "command": "git log -1 --format='%H %G? %GK'",
+      "revision": "cfd14fcd151872890b23a7aa7d46293997876b82",
+      "exitCode": 0,
+      "localSignatureStatus": "G",
+      "signingKey": "9D94B9D311BD26A7"
+    }
+  ],
+  "limits": [
+    "This receipt records the author correction and mechanical verification, not same-reviewer recheck or learner acceptance.",
+    "The correction is occurrence-specific; the benefactive notebook-transfer difficulty hint and all other lexical help remain unchanged.",
+    "No checker, tests, span registry, previous receipts, learner artifacts, manifest, tracking/progress or vocabulary-review files were edited by this correction.",
+    "No new sessions or agents, publication, push, adoption, activation, media/device work or archiving."
+  ]
+}
