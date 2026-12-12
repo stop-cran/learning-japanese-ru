@@ -1,0 +1,1260 @@
+{
+  "batch": "W44",
+  "reviewSnapshot": "6af3cdc313e136440f8b9640c6beba0642b01ca9",
+  "decisionsRevision": "15844b774dfffc69f8f071fcec476e7dd4228244",
+  "publishedBaseline": "e71a8c324b87ff1c83b401e0859630f5f22b2fed",
+  "fixedSource": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "reviewerSessionId": "3b2b6439-aa9b-4684-9cf5-73b9a56ddf04",
+  "reviewerModel": "auto (GitHub Copilot app Auto mode; the concrete underlying model is selected dynamically and was not identified)",
+  "verdict": "needs-fix",
+  "verdicts": {
+    "correctness": "NEEDS FIX",
+    "coverage": "CLEAN",
+    "russianComprehensibility": "NEEDS FIX"
+  },
+  "additionalFacets": {
+    "japaneseMeaningPreservation": "NEEDS FIX",
+    "presenceNeutrality": "CLEAN",
+    "englishPolysemyIndependence": "CLEAN",
+    "wrapperPlacements": "CLEAN",
+    "strokeRawIdentity": "CLEAN"
+  },
+  "acceptanceIssued": false,
+  "runtimeEdited": false,
+  "report": "w44-learner-review-001.md",
+  "coverage": "w44-learner-coverage-001.json",
+  "findings": [
+    {
+      "id": "F1",
+      "title": "18 of the author's 19 proposed exact guards are needed or needed-conservative; none is implemented",
+      "severity": "medium",
+      "facet": "russian-quiz-answer-safety",
+      "status": "unresolved",
+      "locations": [
+        "docs/translation-batches/w44-reconciliation.md",
+        "kanji/懸.md",
+        "kanji/挿.md",
+        "kanji/揺.md",
+        "kanji/揮.md",
+        "kanji/操.md",
+        "kanji/旦.md",
+        "kanji/条.md",
+        "kanji/渇.md",
+        "kanji/源.md",
+        "kanji/瀬.md"
+      ],
+      "exactPairs": [
+        [
+          "懸",
+          "掲"
+        ],
+        [
+          "挿",
+          "閉"
+        ],
+        [
+          "揺",
+          "迷"
+        ],
+        [
+          "揮",
+          "呈"
+        ],
+        [
+          "揮",
+          "司"
+        ],
+        [
+          "操",
+          "御"
+        ],
+        [
+          "操",
+          "治"
+        ],
+        [
+          "旦",
+          "明"
+        ],
+        [
+          "条",
+          "枝"
+        ],
+        [
+          "条",
+          "画"
+        ],
+        [
+          "渇",
+          "願"
+        ],
+        [
+          "源",
+          "始"
+        ],
+        [
+          "源",
+          "序"
+        ],
+        [
+          "瀬",
+          "所"
+        ],
+        [
+          "瀬",
+          "場"
+        ],
+        [
+          "瀬",
+          "機"
+        ],
+        [
+          "瀬",
+          "能"
+        ],
+        [
+          "瀬",
+          "際"
+        ]
+      ],
+      "detailAndEvidence": "Per-value evidence is in guardProposalAssessments: 8 needed (懸→掲, 揺→迷, 揮→呈, 操→御, 操→治, 旦→明, 源→始, 瀬→機), 10 needed-conservative (挿→閉, 揮→司, 条→枝, 条→画, 渇→願, 源→序, 瀬→所, 瀬→場, 瀬→能, 瀬→際), 1 optional (瀬→席). Each pair was checked on both sides at the snapshot: no quiz_exclusions declaration exists on either side. Retitling the W44 kanji does not remove overlaps that come from body-taught senses.",
+      "correctionBoundary": "Coordinator exact-value approval, then author adds only the approved values on the W44 owner (symmetric); no edits to accepted neighbor titles; rescreen changed metadata.",
+      "confidence": "per value; see guardProposalAssessments"
+    },
+    {
+      "id": "F2",
+      "title": "憲/司: «должностное лицо» is taught for 憲 but unguarded",
+      "severity": "medium",
+      "facet": "russian-quiz-answer-safety",
+      "status": "unresolved",
+      "locations": [
+        "kanji/憲.md:23",
+        "kanji/憲.md:48",
+        "kanji/憲.md:49",
+        "kanji/司.md:3"
+      ],
+      "exactPairs": [
+        [
+          "憲",
+          "司"
+        ]
+      ],
+      "detailAndEvidence": "憲:23 teaches the Daijisen branch «регулирование и должностных лиц» (憲兵, 官憲 at 49); 憲:48 explicitly contrasts 公 with «должностное лицо — человек, занимающий пост». The accepted 司 title is «ведать делом; должностное лицо; руководить». The source guards 官/監/督/僚/公/任/係/士 for this branch but not 司; neither side declares the pair.",
+      "correctionBoundary": "Exact guard 憲→司 on the W44 owner, or an explicit coordinator decision to accept the residual ambiguity.",
+      "confidence": "qualified-medium"
+    },
+    {
+      "id": "F3",
+      "title": "揮: «прилагать усилия» mistranslates 'to exert' and creates exact label collisions with 努/勉",
+      "severity": "medium",
+      "facet": "japanese-meaning-preservation; russian-quiz-answer-safety",
+      "status": "unresolved",
+      "locations": [
+        "kanji/揮.md:34",
+        "kanji/揮.md:36",
+        "kanji/努.md:3",
+        "kanji/勉.md:3"
+      ],
+      "exactPairs": [
+        [
+          "揮",
+          "努"
+        ],
+        [
+          "揮",
+          "勉"
+        ]
+      ],
+      "detailAndEvidence": "EN d63 揮.md:34 glosses 揮う 'to swing; to wield (physically); to exert' and line 36 explains JMdict 振るう s2 'to exercise (e.g. power, ability); to exhibit; to display'. RU 揮.md:34 renders 'exert' as «прилагать усилия» (make an effort), while RU:36 itself says «проявлять способности, применять силу». «прилагать усилия» is the whole accepted 努 title and the second 勉 segment, so a 揮 question offering those labels becomes defensible.",
+      "correctionBoundary": "Wording only: «взмахивать, орудовать; применять (силу, способности)». No guard is needed after the fix.",
+      "confidence": "high"
+    },
+    {
+      "id": "F4",
+      "title": "浸/沈: the new title «погружать в жидкость» is the accepted Russian gloss of 沈める",
+      "severity": "medium",
+      "facet": "russian-quiz-answer-safety",
+      "status": "unresolved",
+      "locations": [
+        "kanji/浸.md:3",
+        "kanji/浸.md:23",
+        "kanji/沈.md:32",
+        "kanji/沈.md:33",
+        "kanji/沈.md:38"
+      ],
+      "exactPairs": [
+        [
+          "浸",
+          "沈"
+        ]
+      ],
+      "detailAndEvidence": "The accepted 沈 card glosses 沈む «тонуть; погружаться» and 沈める «топить; погружать (что-либо)»; in a 沈 question the 浸 label «погружать в жидкость; …» is defensible, and in a 浸 question «тонуть» is weaker. The W44 sibling 漬 already guards 沈 for the same soaking overlap; EN 浸 did not need it because its English labels differ.",
+      "correctionBoundary": "Exact guard 浸→沈 on the W44 owner, or retitle 浸 with a label not shared with 沈める and rescreen.",
+      "confidence": "qualified-medium"
+    },
+    {
+      "id": "F5",
+      "title": "Further qualified secondary-sense pairs (11) for coordinator decision",
+      "severity": "low",
+      "facet": "russian-quiz-answer-safety",
+      "status": "unresolved",
+      "locations": [
+        "kanji/丹.md:23",
+        "kanji/真.md:37",
+        "kanji/情.md:31",
+        "kanji/既.md:25",
+        "kanji/既.md:36",
+        "kanji/了.md:3",
+        "kanji/淡.md:27",
+        "kanji/明.md:3",
+        "kanji/狂.md:23",
+        "kanji/狂.md:34",
+        "kanji/凝.md:3",
+        "kanji/操.md:33",
+        "kanji/操.md:52",
+        "kanji/条.md:30",
+        "kanji/条.md:32",
+        "kanji/柄.md:25"
+      ],
+      "exactPairs": [
+        [
+          "丹",
+          "真"
+        ],
+        [
+          "丹",
+          "情"
+        ],
+        [
+          "既",
+          "了"
+        ],
+        [
+          "淡",
+          "明"
+        ],
+        [
+          "狂",
+          "凝"
+        ],
+        [
+          "操",
+          "局"
+        ],
+        [
+          "操",
+          "政"
+        ],
+        [
+          "条",
+          "事"
+        ],
+        [
+          "条",
+          "理"
+        ],
+        [
+          "柄",
+          "権"
+        ],
+        [
+          "柄",
+          "題"
+        ]
+      ],
+      "detailAndEvidence": "丹 «искренность» vs 真 まこと «истина; искренность» (strongest of the group) and 情 «сострадание; искренность; участие»; 既 «дойти до конца/полнота» (皆既) vs 了 «завершение» (source guards 完/全/終/済/卒); 淡彩 «светлая окраска» vs 明 «светлый»; 狂う «неистово увлекаться» vs 凝 «…; увлекаться»; 操作/操車/操船 «управление» vs 局 «управление; отделение» and 政 «политика; управление»; 条 Daijisen «дело, обстоятельство» (別条) vs 事 «дело; событие», «последовательность рассуждения» (条理) vs 理 «принцип; логика»; 柄 «власть в чьих-либо руках» (権柄) vs 権 «власть; право», «предмет разговора» (話柄) vs 題 «тема; вопрос». Each overlap is with one segment of a multi-sense label or a literary/compound-led sense; none is declared on either side.",
+      "correctionBoundary": "Per exact pair: conservative guard on the W44 owner or accepted residual ambiguity; no edits to accepted neighbors.",
+      "confidence": "low-to-medium; frequency and quiz necessity UNVERIFIED"
+    },
+    {
+      "id": "F6",
+      "title": "憲:53 adds an unsupported 'mathematical regularity' framing",
+      "severity": "low",
+      "facet": "japanese-correctness",
+      "status": "unresolved",
+      "locations": [
+        "kanji/憲.md:53"
+      ],
+      "exactPairs": [],
+      "detailAndEvidence": "«Закон государства и математическая закономерность — разные вещи.» implies that KANJIDIC2's 'law' gloss of 数 means a mathematical law; the source only contrasts that gloss with Daijisen's senses (number, count, several, fate, scheme, abbreviation for mathematics).",
+      "correctionBoundary": "Delete the first sentence; keep the rest of the note.",
+      "confidence": "medium-high"
+    },
+    {
+      "id": "F7",
+      "title": "挿:49 inverts the 挟む/挿む spelling relation",
+      "severity": "low",
+      "facet": "japanese-correctness",
+      "status": "unresolved",
+      "locations": [
+        "kanji/挿.md:49",
+        "kanji/挿.md:37"
+      ],
+      "exactPairs": [],
+      "detailAndEvidence": "«[挟] … встречается в 挟む, варианте 挿む» reads as if 挟む were a variant of 挿む. EN d63:37/51 and RU:37 state the opposite: the JMdict entry is headed 挟む and lists 挿む among its spellings.",
+      "correctionBoundary": "e.g. «[挟] «зажимать между» пишется в 挟む; то же слово JMdict допускает и в записи 挿む.»",
+      "confidence": "high"
+    },
+    {
+      "id": "F8",
+      "title": "揺:29 keeps an unmotivated quiz-mechanics sentence",
+      "severity": "low",
+      "facet": "russian-comprehensibility",
+      "status": "unresolved",
+      "locations": [
+        "kanji/揺.md:29"
+      ],
+      "exactPairs": [],
+      "detailAndEvidence": "«Не приписывайте эти четыре специальных чтения знакам 入, 見 и 休.» is residue of the source's wrong-answer rationale (those signs are 揺's distractors). A learner has no reason to attach ゆ/よる/あゆく/あよく to 入/見/休.",
+      "correctionBoundary": "Delete the sentence, or replace with «Эти чтения относятся только к перечисленным старинным словам.»",
+      "confidence": "high"
+    }
+  ],
+  "findingDispositions": [
+    {
+      "id": "F1",
+      "status": "unresolved"
+    },
+    {
+      "id": "F2",
+      "status": "unresolved"
+    },
+    {
+      "id": "F3",
+      "status": "unresolved"
+    },
+    {
+      "id": "F4",
+      "status": "unresolved"
+    },
+    {
+      "id": "F5",
+      "status": "unresolved"
+    },
+    {
+      "id": "F6",
+      "status": "unresolved"
+    },
+    {
+      "id": "F7",
+      "status": "unresolved"
+    },
+    {
+      "id": "F8",
+      "status": "unresolved"
+    },
+    {
+      "id": "O1",
+      "status": "optional"
+    },
+    {
+      "id": "O2",
+      "status": "optional"
+    },
+    {
+      "id": "O3",
+      "status": "optional"
+    },
+    {
+      "id": "O4",
+      "status": "optional"
+    },
+    {
+      "id": "O5",
+      "status": "optional"
+    },
+    {
+      "id": "O6",
+      "status": "optional"
+    },
+    {
+      "id": "O7",
+      "status": "optional"
+    }
+  ],
+  "optional": [
+    {
+      "id": "O1",
+      "location": "kanji/惑.md:48",
+      "text": "«Не путайте его с верхней частью 惑 — 或.» is an unmotivated new warning (迷 and 或 look unrelated); suggest «Верхняя часть 惑 — 或.»"
+    },
+    {
+      "id": "O2",
+      "location": "kanji/懸.md:3",
+      "text": "Title «ставить на кон» omits the first taught sense подвешивать/висеть; «подвешивать; ставить на кон» would need a rescreen (掛/垂 guarded; 掲 already in F1)."
+    },
+    {
+      "id": "O3",
+      "location": "kanji/描.md:37",
+      "text": "«нерасцвеченный» is rare; «нераскрашенный» is clearer."
+    },
+    {
+      "id": "O4",
+      "location": "kanji/滝.md:31-32",
+      "text": "«отличайте от исконного названия водопада» is an unmotivated rewrite; e.g. «Онное чтение по KANJIDIC2; пример слова здесь не приводится.»"
+    },
+    {
+      "id": "O5",
+      "location": "kanji/淡.md:55",
+      "text": "«…а не синонимы всех этих слов» is unclear; the source point is that these senses are not exclusive to one sign."
+    },
+    {
+      "id": "O6",
+      "location": "kanji/狂.md:49",
+      "text": "«Не смешивайте …» drops the source point that these signs overlap 狂's disorder/intensity/enthusiasm senses; suggest «частично пересекаются с отдельными значениями 狂 (разлад, неистовство, увлечение), но…»."
+    },
+    {
+      "id": "O7",
+      "location": "kanji/汁.md:3",
+      "text": "«сок растения» may read as plant sap only, while fruit juice (果汁, レモンの汁) is taught; «сок; суп, бульон» is an option after rescreen."
+    }
+  ],
+  "guardProposalAssessments": [
+    {
+      "owner": "懸",
+      "value": "掲",
+      "authorQualified": false,
+      "assessment": "needed",
+      "direction": "both; primary 懸 question offering «вывешивать; выставлять напоказ; публиковать»",
+      "locations": [
+        "kanji/懸.md:23",
+        "kanji/懸.md:27-28",
+        "kanji/懸.md:48"
+      ],
+      "valueTitle": "вывешивать; выставлять напоказ; публиковать",
+      "evidence": "懸 teaches подвешивать/висеть (23, 27, 48: повесить пальто или картину) and Daijisen «выставлять на виду: 懸賞» (28); both segments of 掲's label are defensible meanings of 懸. JMdict 掛ける／懸ける 1207610. Retitling 懸 cannot remove body-taught senses.",
+      "retitlingAlternative": "not sufficient: the overlap comes from senses taught in the W44 lesson body or an accepted neighbor body, not only from the new title",
+      "confidence": "high"
+    },
+    {
+      "owner": "挿",
+      "value": "閉",
+      "authorQualified": false,
+      "assessment": "needed-conservative",
+      "direction": "primary 挿 question offering «закрывать; быть закрытым»",
+      "locations": [
+        "kanji/挿.md:23"
+      ],
+      "valueTitle": "закрывать; быть закрытым",
+      "evidence": "挿:23 lists the fifth JMdict sense of 挿す (1399830 s5) «закрывать, запирать или застёгивать»; 閉's first segment matches it. Narrow, rare sense; frequency UNVERIFIED.",
+      "retitlingAlternative": "not sufficient: the overlap comes from senses taught in the W44 lesson body or an accepted neighbor body, not only from the new title",
+      "confidence": "medium"
+    },
+    {
+      "owner": "揺",
+      "value": "迷",
+      "authorQualified": false,
+      "assessment": "needed",
+      "direction": "both",
+      "locations": [
+        "kanji/揺.md:23",
+        "kanji/揺.md:25",
+        "kanji/揺.md:37",
+        "kanji/揺.md:41"
+      ],
+      "valueTitle": "заблудиться; колебаться",
+      "evidence": "Exact segment «колебаться»: 揺 teaches figurative wavering (23), 動揺 «колебания; смятение» (25, 37), 揺るぐ «колебаться» (41); JMdict 揺れる 1545710 s2. Russian «колебаться» also covers physical swaying, so 迷's label is defensible for 揺 and 揺's swaying is defensible for the prompt «колебаться».",
+      "retitlingAlternative": "not sufficient: the overlap comes from senses taught in the W44 lesson body or an accepted neighbor body, not only from the new title",
+      "confidence": "high"
+    },
+    {
+      "owner": "揮",
+      "value": "呈",
+      "authorQualified": false,
+      "assessment": "needed",
+      "direction": "both",
+      "locations": [
+        "kanji/揮.md:3",
+        "kanji/揮.md:23",
+        "kanji/揮.md:36"
+      ],
+      "valueTitle": "преподносить; предлагать; проявлять",
+      "evidence": "Exact segment «проявлять»: 揮's own title contains «проявлять способности» and line 36 teaches JMdict 振るう/揮う 2037010 s2 «проявлять способности, применять силу». Retitling 揮 would not remove the body-taught sense.",
+      "retitlingAlternative": "not sufficient: the overlap comes from senses taught in the W44 lesson body or an accepted neighbor body, not only from the new title",
+      "confidence": "high"
+    },
+    {
+      "owner": "揮",
+      "value": "司",
+      "authorQualified": true,
+      "assessment": "needed-conservative",
+      "direction": "primary 揮 question offering «ведать делом; должностное лицо; руководить»",
+      "locations": [
+        "kanji/揮.md:23",
+        "kanji/揮.md:25"
+      ],
+      "valueTitle": "ведать делом; должностное лицо; руководить",
+      "evidence": "«руководить» is reached through 指揮 «командование, руководство» (25) and the sentence «Отсюда переход к руководству» (23); word-level (JMdict 指揮 1309700), not a standalone 揮う sense. Conservative protection only.",
+      "retitlingAlternative": "not sufficient: the overlap comes from senses taught in the W44 lesson body or an accepted neighbor body, not only from the new title",
+      "confidence": "medium-low"
+    },
+    {
+      "owner": "操",
+      "value": "御",
+      "authorQualified": false,
+      "assessment": "needed",
+      "direction": "both",
+      "locations": [
+        "kanji/操.md:23",
+        "kanji/操.md:25",
+        "kanji/操.md:33",
+        "kanji/操.md:36",
+        "kanji/操.md:50-52"
+      ],
+      "valueTitle": "почтительный префикс; управлять",
+      "evidence": "操 is taught as управлять/управление throughout: 操る «управлять механизмом» (36; JMdict 1400010 s1/s4), 操縦 «управление транспортом» (25), 操作 «управление» (33), 操車/操船 (52). 御's bare «управлять» is a defensible answer for 操 and vice versa.",
+      "retitlingAlternative": "not sufficient: the overlap comes from senses taught in the W44 lesson body or an accepted neighbor body, not only from the new title",
+      "confidence": "high"
+    },
+    {
+      "owner": "操",
+      "value": "治",
+      "authorQualified": false,
+      "assessment": "needed",
+      "direction": "both",
+      "locations": [
+        "kanji/操.md:23",
+        "kanji/操.md:36"
+      ],
+      "valueTitle": "управлять; лечить",
+      "evidence": "Same evidence as 操→御; 治's first segment is the bare verb «управлять».",
+      "retitlingAlternative": "not sufficient: the overlap comes from senses taught in the W44 lesson body or an accepted neighbor body, not only from the new title",
+      "confidence": "high"
+    },
+    {
+      "owner": "旦",
+      "value": "明",
+      "authorQualified": false,
+      "assessment": "needed",
+      "direction": "both (declare on 旦; exclusions are symmetric)",
+      "locations": [
+        "kanji/旦.md:3",
+        "kanji/旦.md:23",
+        "kanji/明.md:39",
+        "kanji/明.md:41-42",
+        "kanji/明.md:58-59"
+      ],
+      "valueTitle": "светлый; ясный",
+      "evidence": "The accepted 明 card teaches 明らむ/明ける «рассветать», 夜明け «рассвет», 明け方 «время около рассвета»; 旦's whole title is «рассвет». In a 明 question the 旦 label is defensible; in a 旦 question «светлый» is weaker. Retitling 旦 cannot avoid «рассвет».",
+      "retitlingAlternative": "not sufficient: the overlap comes from senses taught in the W44 lesson body or an accepted neighbor body, not only from the new title",
+      "confidence": "medium-high"
+    },
+    {
+      "owner": "条",
+      "value": "枝",
+      "authorQualified": false,
+      "assessment": "needed-conservative",
+      "direction": "primary 条 question offering «ветка; веточка»",
+      "locations": [
+        "kanji/条.md:27",
+        "kanji/条.md:56",
+        "kanji/条.md:57"
+      ],
+      "valueTitle": "ветка; веточка",
+      "evidence": "Daijisen sense «тонкая ветвь: 枝条» (27), 柳条 «ветка ивы» (57) and the explicit reminder «Не забывайте отдельное значение «ветка» (枝)» (56). Literary sense; modern frequency UNVERIFIED.",
+      "retitlingAlternative": "not sufficient: the overlap comes from senses taught in the W44 lesson body or an accepted neighbor body, not only from the new title",
+      "confidence": "medium"
+    },
+    {
+      "owner": "条",
+      "value": "画",
+      "authorQualified": false,
+      "assessment": "needed-conservative",
+      "direction": "primary 条 question offering «изображение; черта»",
+      "locations": [
+        "kanji/条.md:23",
+        "kanji/条.md:28",
+        "kanji/条.md:45"
+      ],
+      "valueTitle": "изображение; черта",
+      "evidence": "条 teaches «линия, полоса» (23, 45) and «след в виде линии» (28); Russian «черта» also means a drawn line, so 画's second segment is plausible for 条. Russian-polysemy-driven; source already guards 線/筋.",
+      "retitlingAlternative": "not sufficient: the overlap comes from senses taught in the W44 lesson body or an accepted neighbor body, not only from the new title",
+      "confidence": "low-medium"
+    },
+    {
+      "owner": "渇",
+      "value": "願",
+      "authorQualified": true,
+      "assessment": "needed-conservative",
+      "direction": "primary 渇 question offering «желание; просьба»",
+      "locations": [
+        "kanji/渇.md:23",
+        "kanji/渇.md:25",
+        "kanji/渇.md:33",
+        "kanji/渇.md:42"
+      ],
+      "valueTitle": "желание; просьба",
+      "evidence": "渇 teaches «острое желание чего-либо» (23), 渇愛 «страстное желание» (25), 渇望 (33), «страстно желать» (42); JMdict 渇き 1208510 s2, 渇愛 2555510. Parallel to the existing 欲 «желание» guard. 願's «просьба» segment is not a 渇 sense, so the overlap is partial.",
+      "retitlingAlternative": "not sufficient: the overlap comes from senses taught in the W44 lesson body or an accepted neighbor body, not only from the new title",
+      "confidence": "medium-low"
+    },
+    {
+      "owner": "源",
+      "value": "始",
+      "authorQualified": false,
+      "assessment": "needed",
+      "direction": "both",
+      "locations": [
+        "kanji/源.md:23",
+        "kanji/源.md:25",
+        "kanji/源.md:27",
+        "kanji/源.md:40"
+      ],
+      "valueTitle": "начало; начинать",
+      "evidence": "源 teaches «начало потока», «начало явления (起源)», もと «начало», suffix 源 «источник, начало» (JMdict 1263360 s2). 元 «начало; прежний», 初 «первый; начало» and 緒 «шнур; начало» are already guarded; 始 «начало» is the same answer gap.",
+      "retitlingAlternative": "not sufficient: the overlap comes from senses taught in the W44 lesson body or an accepted neighbor body, not only from the new title",
+      "confidence": "high"
+    },
+    {
+      "owner": "源",
+      "value": "序",
+      "authorQualified": false,
+      "assessment": "needed-conservative",
+      "direction": "primary 源 question offering «порядок следования; предисловие; начало»",
+      "locations": [
+        "kanji/源.md:23",
+        "kanji/源.md:25",
+        "kanji/源.md:40"
+      ],
+      "valueTitle": "порядок следования; предисловие; начало",
+      "evidence": "Same «начало» evidence; 序 already guards 始/緒/初/元 for that segment.",
+      "retitlingAlternative": "not sufficient: the overlap comes from senses taught in the W44 lesson body or an accepted neighbor body, not only from the new title",
+      "confidence": "medium"
+    },
+    {
+      "owner": "瀬",
+      "value": "所",
+      "authorQualified": false,
+      "assessment": "needed-conservative",
+      "direction": "primary 瀬 question offering «место»",
+      "locations": [
+        "kanji/瀬.md:23",
+        "kanji/瀬.md:25",
+        "kanji/瀬.md:36",
+        "kanji/瀬.md:48"
+      ],
+      "valueTitle": "место",
+      "evidence": "瀬 teaches «переносно — место или положение человека» (23) and JMdict 瀬 1374360 s3 «положение, место» (25), 立つ瀬 (36). 所's entire label is that segment. The new 瀬 title avoids «место», but body-taught senses still make the distractor defensible.",
+      "retitlingAlternative": "not sufficient: the overlap comes from senses taught in the W44 lesson body or an accepted neighbor body, not only from the new title",
+      "confidence": "medium"
+    },
+    {
+      "owner": "瀬",
+      "value": "場",
+      "authorQualified": false,
+      "assessment": "needed-conservative",
+      "direction": "primary 瀬 question offering «место; площадка»",
+      "locations": [
+        "kanji/瀬.md:23",
+        "kanji/瀬.md:25"
+      ],
+      "valueTitle": "место; площадка",
+      "evidence": "Same evidence as 瀬→所 for the first segment.",
+      "retitlingAlternative": "not sufficient: the overlap comes from senses taught in the W44 lesson body or an accepted neighbor body, not only from the new title",
+      "confidence": "medium"
+    },
+    {
+      "owner": "瀬",
+      "value": "席",
+      "authorQualified": false,
+      "assessment": "optional",
+      "direction": "primary 瀬 question offering «место; сиденье»",
+      "locations": [
+        "kanji/瀬.md:23",
+        "kanji/瀬.md:25"
+      ],
+      "valueTitle": "место; сиденье",
+      "evidence": "«сиденье» fixes the seat reading of «место», while 瀬's place sense is figurative standing (立つ瀬). Harmless as a conservative guard, not clearly needed.",
+      "retitlingAlternative": "not sufficient: the overlap comes from senses taught in the W44 lesson body or an accepted neighbor body, not only from the new title",
+      "confidence": "low"
+    },
+    {
+      "owner": "瀬",
+      "value": "機",
+      "authorQualified": false,
+      "assessment": "needed",
+      "direction": "both",
+      "locations": [
+        "kanji/瀬.md:25"
+      ],
+      "valueTitle": "механизм; удобный случай",
+      "evidence": "Exact segment: line 25 gives JMdict 瀬 1374360 s4 as «удобный случай, возможность», identical to 機's second segment.",
+      "retitlingAlternative": "not sufficient: the overlap comes from senses taught in the W44 lesson body or an accepted neighbor body, not only from the new title",
+      "confidence": "medium-high"
+    },
+    {
+      "owner": "瀬",
+      "value": "能",
+      "authorQualified": true,
+      "assessment": "needed-conservative",
+      "direction": "primary 瀬 question offering «способность; возможность»",
+      "locations": [
+        "kanji/瀬.md:25"
+      ],
+      "valueTitle": "способность; возможность",
+      "evidence": "Literal string «возможность» at line 25, but 能's pairing with «способность» signals capability/possibility, while 瀬 means opportunity. Qualified protection.",
+      "retitlingAlternative": "not sufficient: the overlap comes from senses taught in the W44 lesson body or an accepted neighbor body, not only from the new title",
+      "confidence": "low-medium"
+    },
+    {
+      "owner": "瀬",
+      "value": "際",
+      "authorQualified": false,
+      "assessment": "needed-conservative",
+      "direction": "primary 瀬 question offering «край; случай»",
+      "locations": [
+        "kanji/瀬.md:25"
+      ],
+      "valueTitle": "край; случай",
+      "evidence": "Russian «случай» (occasion) overlaps 瀬's taught «удобный случай» (25); Daijisen 瀬 also lists おり/機会 (not quoted in the Russian body). 瀬戸際 «грань» is word-level and is not used as evidence.",
+      "retitlingAlternative": "not sufficient: the overlap comes from senses taught in the W44 lesson body or an accepted neighbor body, not only from the new title",
+      "confidence": "medium-low"
+    }
+  ],
+  "titleScan": {
+    "pool": 1232,
+    "poolComposition": "1198 W42-accepted titles plus 34 W44 titles at the review snapshot",
+    "method": "For every W44 title segment and every sense taught in the W44 lesson body, regex families of Russian stems were searched over all 1232 titles; automated title-title and title-to-body token scans were used only as candidate generators. Each candidate was dispositioned by reading the W44 lesson and, where needed, the neighbor card body; existing guards were checked on both sides.",
+    "directions": [
+      "kanji to Russian choices",
+      "Russian to kanji choices"
+    ],
+    "eitherSideGuardCheck": true,
+    "exactFindingPairs": {
+      "authorProposalsNeeded": 18,
+      "authorProposalsOptional": 1,
+      "furtherRequired": 4,
+      "furtherQualified": 11
+    },
+    "notSubstantiatedExamples": [
+      "丹–心 (only 真心)",
+      "惑–疑",
+      "慎–考",
+      "懸–励/勤 (懸命 word-level)",
+      "描–像/述/映",
+      "揮–営/治/御 «управлять»",
+      "揮–才/能/筆/房/刷",
+      "操–正/理",
+      "既–末",
+      "旦–主/夫 (旦那)",
+      "条–況/情/規/則/法/律",
+      "柄–質/布",
+      "歓–飯 «приём пищи»",
+      "殻–膚/肌/革/余",
+      "渇–試/験 «испытывать», 渇–祈",
+      "源–系",
+      "浸–浴/業",
+      "淡–単/冷 (淡白/冷淡 word-level)",
+      "漸–歩/推/遅",
+      "狂–失",
+      "瀬–件/況/座/面/顔"
+    ],
+    "limits": "Candidate screening, not proof of synonymy or whole-corpus semantic acceptance; no quiz run was performed."
+  },
+  "measurements": {
+    "runtimeIdenticalToAuthor": {
+      "paths": 100,
+      "identical": 100,
+      "authorRevision": "15844b774dfffc69f8f071fcec476e7dd4228244"
+    },
+    "changedPathsVersusPublishedBaseline": {
+      "runtime": 100,
+      "nonRuntime": 7
+    },
+    "exactWordWrapperReversals": {
+      "words/やや.md": {
+        "baseRawSha256": "a864b88d5a9de3c544aff224d396bbc2fab9d0c7e3f56b5af8121dffd1c609e6",
+        "candidateRawSha256": "eadb3c89b16e76116af2a6476fd17d3bb7e0de98d5b58bc97b2b5af346cd7df6",
+        "exactApprovedWrapperReplay": true,
+        "sites": [
+          {
+            "baseLine": 25,
+            "character": "漸"
+          }
+        ]
+      },
+      "words/一旦.md": {
+        "baseRawSha256": "295e9051e19bb6ce72f7c87bea16f7ec856df4e22b7f40cfd7835799f72c6eef",
+        "candidateRawSha256": "8ea2632c65e99d85d71fd38a50944a3dd2388ebbf3d62561b91cd84027b1ad9b",
+        "exactApprovedWrapperReplay": true,
+        "sites": [
+          {
+            "baseLine": 28,
+            "character": "旦"
+          }
+        ]
+      },
+      "words/一生懸命.md": {
+        "baseRawSha256": "b805af085e8e568b6dc495dfd8f3184c6713d8481519c8f0ba05a18363f37851",
+        "candidateRawSha256": "dfcce566d6c901e09a3251e38080b87411637c886c5049350b2eec175a96e62b",
+        "exactApprovedWrapperReplay": true,
+        "sites": [
+          {
+            "baseLine": 29,
+            "character": "懸"
+          }
+        ]
+      },
+      "words/分析.md": {
+        "baseRawSha256": "6f4ff7b0aa0102d2501ff737e150f5bd30ee637012bc839a9589ca2fe95e3341",
+        "candidateRawSha256": "b41d3f54409d5c47adeb4233c95e355161e2f640732e31e4e0962cb7b28030c4",
+        "exactApprovedWrapperReplay": true,
+        "sites": [
+          {
+            "baseLine": 28,
+            "character": "析"
+          }
+        ]
+      },
+      "words/慎重.md": {
+        "baseRawSha256": "f237bbbf37cd4cc7cbc3ddb40aab5b8895e7ffed2159ecc2c37586780d64c509",
+        "candidateRawSha256": "d4f6e5f5442c0ebfa4621c5db197363933abe349a56c7b80a280259bf8ea30ea",
+        "exactApprovedWrapperReplay": true,
+        "sites": [
+          {
+            "baseLine": 28,
+            "character": "慎"
+          }
+        ]
+      },
+      "words/憲法.md": {
+        "baseRawSha256": "227e387245e06025126d13dbf1b92b5b06cf1710a04cc375c70443deb91c42b5",
+        "candidateRawSha256": "79bbb4c8aee8a0a4bb6a0ffe3f475719e6c64c3e748ce51eb6c9ef0c357dd97d",
+        "exactApprovedWrapperReplay": true,
+        "sites": [
+          {
+            "baseLine": 27,
+            "character": "憲"
+          }
+        ]
+      },
+      "words/挿す.md": {
+        "baseRawSha256": "3b62f738ee2972ea75d4a97295e94542b756c5857e3b7176255d7d8654cfa37c",
+        "candidateRawSha256": "c97347d1e9954d182c9fc71adf80a6bc780208d64f81e7358cb96d9bf91b51f7",
+        "exactApprovedWrapperReplay": true,
+        "sites": [
+          {
+            "baseLine": 28,
+            "character": "挿"
+          }
+        ]
+      },
+      "words/描く.md": {
+        "baseRawSha256": "e8f39ff09cbaad60e8bc2cdbfd1f5a0e847b35637d210a86313e17513d2022f9",
+        "candidateRawSha256": "02cb5d874a58edfa8cfaf659f8c4450c5c035b5016a47ca31be6ccffb742faf3",
+        "exactApprovedWrapperReplay": true,
+        "sites": [
+          {
+            "baseLine": 28,
+            "character": "描"
+          }
+        ]
+      },
+      "words/揺れる.md": {
+        "baseRawSha256": "a37def0b5425dcbfbd5f21f1cd4af78cd2ca7edefe10e0d84e3af8c6802575be",
+        "candidateRawSha256": "89023d11673461cc17bdfc5fa1fbe4927e3638aef09ceef485c6a70406f9fad3",
+        "exactApprovedWrapperReplay": true,
+        "sites": [
+          {
+            "baseLine": 30,
+            "character": "揺"
+          }
+        ]
+      },
+      "words/操作.md": {
+        "baseRawSha256": "1205010fb12b4f95698be70e0bd83642eed39925a2c226ec5daa127667e75503",
+        "candidateRawSha256": "7055889068ac2b4ee1956fefad19e0fe0bdd61796228fc299222e9d99ee90254",
+        "exactApprovedWrapperReplay": true,
+        "sites": [
+          {
+            "baseLine": 29,
+            "character": "操"
+          }
+        ]
+      },
+      "words/既に.md": {
+        "baseRawSha256": "aaaf2daf98b914db6d68bc726538a42d8810ea682a60fee724cfdfc3eddeb22c",
+        "candidateRawSha256": "05ac0173925fa83f16343be83f51eee340dcadc8771b38e43cf15fc64ae66e33",
+        "exactApprovedWrapperReplay": true,
+        "sites": [
+          {
+            "baseLine": 28,
+            "character": "既"
+          }
+        ]
+      },
+      "words/朗らか.md": {
+        "baseRawSha256": "ccd4635d5764826c8b7803710daa06de44a0049966ecfcd8c4684a0214e4e11b",
+        "candidateRawSha256": "1f28b9e09b23344788dac6f35a6a2e64e7ccda49c9ef2ea66609dbec00ec9f32",
+        "exactApprovedWrapperReplay": true,
+        "sites": [
+          {
+            "baseLine": 25,
+            "character": "朗"
+          }
+        ]
+      },
+      "words/条件.md": {
+        "baseRawSha256": "6fbed0bed2d3617a451761f07b30d8959e400ed910170eb6a9849b12101f0a97",
+        "candidateRawSha256": "8b2bdd8e9939252277d198a76caf4866d661eacba572aab79a840776f9da2ca4",
+        "exactApprovedWrapperReplay": true,
+        "sites": [
+          {
+            "baseLine": 27,
+            "character": "条"
+          }
+        ]
+      },
+      "words/柄.md": {
+        "baseRawSha256": "0e1725b68a9a75218343a9ec1cf81ca80b2444dbf7165056e3b2d8a9a8c9a44d",
+        "candidateRawSha256": "67244d18bbad8f5f604ace756aa75d628a2e7e00e5fb0c0543a05c471c9618e8",
+        "exactApprovedWrapperReplay": true,
+        "sites": [
+          {
+            "baseLine": 30,
+            "character": "柄"
+          }
+        ]
+      },
+      "words/栓.md": {
+        "baseRawSha256": "a5c0bae126796348147d793c1677c37d34606a876ac6c453e8187c52437ebd66",
+        "candidateRawSha256": "1c7cb3b0151e5f6d4459797c6ab65794cf585b6c2418b78208343266ed6047f2",
+        "exactApprovedWrapperReplay": true,
+        "sites": [
+          {
+            "baseLine": 27,
+            "character": "栓"
+          }
+        ]
+      },
+      "words/歓迎.md": {
+        "baseRawSha256": "ebb4de72a6c46b1c317cbeb59395c5523787608e966ebc3838dfddc2a4e3124e",
+        "candidateRawSha256": "7e310ab42eb5bf316a01f31c7a531cf1afd4e171198651d52744afbc7f5fdfb3",
+        "exactApprovedWrapperReplay": true,
+        "sites": [
+          {
+            "baseLine": 25,
+            "character": "歓"
+          }
+        ]
+      },
+      "words/殻.md": {
+        "baseRawSha256": "1aabd3c529322bfd8fc2978b6ac2c11c6845f4d2e3afcb7916f81b2d635173e0",
+        "candidateRawSha256": "d16b683d3befa95e90003995517749d08ce1bce5fc28aba7b508184c49dd3fd0",
+        "exactApprovedWrapperReplay": true,
+        "sites": [
+          {
+            "baseLine": 26,
+            "character": "殻"
+          }
+        ]
+      },
+      "words/汁.md": {
+        "baseRawSha256": "b3819ca8b9cc4b19d1541f8e17bfec2a9572c22ce9ad81140097a1b46c7aa868",
+        "candidateRawSha256": "305611aa7153d39c9f9cf636c04fe4a4a2b2a8a8cf8b7c460b67b26fd1d231ee",
+        "exactApprovedWrapperReplay": true,
+        "sites": [
+          {
+            "baseLine": 27,
+            "character": "汁"
+          }
+        ]
+      },
+      "words/汽車.md": {
+        "baseRawSha256": "7de54746a284aa04d36d5d9a9436d1853e642bbce462505594345d39baeae122",
+        "candidateRawSha256": "e81b8cfb93cc402c039d6fd23fcc2fcaf1c2de1618e6402ff8e18049e1040825",
+        "exactApprovedWrapperReplay": true,
+        "sites": [
+          {
+            "baseLine": 24,
+            "character": "汽"
+          }
+        ]
+      },
+      "words/泡.md": {
+        "baseRawSha256": "d3cf4a93104a738e48798678d489ae771456ab294a5f4476848abfa7e58eb9e7",
+        "candidateRawSha256": "c4ad56f32050a5132f702c0e02ab045ceddb1272119c9907e6427795eddd972b",
+        "exactApprovedWrapperReplay": true,
+        "sites": [
+          {
+            "baseLine": 24,
+            "character": "泡"
+          }
+        ]
+      },
+      "words/淡水.md": {
+        "baseRawSha256": "2907e9886d8e1a7b987da0c859362d232fb7391f9b9474a7fed02df0c2dee544",
+        "candidateRawSha256": "b98a3daae7b2ec660ef9d1baae6edb8e5d8868caba078cc04391d938f78674b9",
+        "exactApprovedWrapperReplay": true,
+        "sites": [
+          {
+            "baseLine": 29,
+            "character": "淡"
+          }
+        ]
+      },
+      "words/渇く.md": {
+        "baseRawSha256": "46ad6d381268f3d7d8429a7ab50cb081f600057b658679291840439ba2b6bb3b",
+        "candidateRawSha256": "c2577610a416bc83f55873c7200f3d64479ff299d54b3afc086ffcc6971b2cb7",
+        "exactApprovedWrapperReplay": true,
+        "sites": [
+          {
+            "baseLine": 25,
+            "character": "渇"
+          }
+        ]
+      },
+      "words/滝.md": {
+        "baseRawSha256": "e0d48afb10b8cf3ce8932dd78e413e50907ae5b406e77c69ef43d937b9e6d098",
+        "candidateRawSha256": "a8a06732bf5de9746247a407d45edf1c9a274d9291426a285c4cc97ac28eb755",
+        "exactApprovedWrapperReplay": true,
+        "sites": [
+          {
+            "baseLine": 25,
+            "character": "滝"
+          }
+        ]
+      },
+      "words/漫画.md": {
+        "baseRawSha256": "729367144fad334a22f115176ee8c64304a8dc41ee86df5b6127d78cbc044734",
+        "candidateRawSha256": "864671f0d5cd0a2337e2007c88cfef40ba55df0cc9220d0ff0420c4b42a43cf0",
+        "exactApprovedWrapperReplay": true,
+        "sites": [
+          {
+            "baseLine": 26,
+            "character": "漫"
+          }
+        ]
+      },
+      "words/漬ける.md": {
+        "baseRawSha256": "0e4b8d77ccc7c90bc150ae4b586d404dd15c80858e9516f9d28ad55e3c956263",
+        "candidateRawSha256": "9baa9a8968d92694722ed77711a3dec3de59f3c341cc7ce71b8d033144d45014",
+        "exactApprovedWrapperReplay": true,
+        "sites": [
+          {
+            "baseLine": 28,
+            "character": "浸"
+          },
+          {
+            "baseLine": 33,
+            "character": "漬"
+          }
+        ]
+      },
+      "words/濁る.md": {
+        "baseRawSha256": "37d6b016261d58acba3105202d4ec188d250736980c4dd7ac5d8f0fb3a19ac37",
+        "candidateRawSha256": "ffcb579a38e0824a75acf0bd727f643ab658d5e4e8e9e43d4d3ac5ce9c4c0a18",
+        "exactApprovedWrapperReplay": true,
+        "sites": [
+          {
+            "baseLine": 28,
+            "character": "濁"
+          }
+        ]
+      },
+      "words/瀬戸物.md": {
+        "baseRawSha256": "2962340da30588e53e1b1711cdfae4dc05eb9a76efdc7d0b38a8ddb97e87bb99",
+        "candidateRawSha256": "0f36283e069751a2d4fb7c4c97d8caf1acc84e2ce83e982ef2ce96693e9b8c23",
+        "exactApprovedWrapperReplay": true,
+        "sites": [
+          {
+            "baseLine": 28,
+            "character": "瀬"
+          }
+        ]
+      },
+      "words/狂う.md": {
+        "baseRawSha256": "adb6b25c4e56fd81f7945299db881d583a69853d3d4d3cd652e11e0a50d7ba22",
+        "candidateRawSha256": "6b12d5986fa1044c68724e19ede60c98bcb361560fd397604bf9ee7a02cf4c1c",
+        "exactApprovedWrapperReplay": true,
+        "sites": [
+          {
+            "baseLine": 26,
+            "character": "狂"
+          }
+        ]
+      },
+      "words/発揮.md": {
+        "baseRawSha256": "76a343cd9c537486101342e7fcbf9bc1f88646845b046d3af167abec0264429f",
+        "candidateRawSha256": "137555d42a0f203525688940d1e7d6da9b46635267a16b3e9e119c9a8436b829",
+        "exactApprovedWrapperReplay": true,
+        "sites": [
+          {
+            "baseLine": 23,
+            "character": "揮"
+          }
+        ]
+      },
+      "words/相撲.md": {
+        "baseRawSha256": "e2c4fe2305dc012d33afa911e6ee26ccc9bd04258303979b70533e93bc83d104",
+        "candidateRawSha256": "dd317e4fd5e684cc43c9d559221bd47dc7c18e590f9e05139781df3b0c3de64b",
+        "exactApprovedWrapperReplay": true,
+        "sites": [
+          {
+            "baseLine": 24,
+            "character": "撲"
+          }
+        ]
+      },
+      "words/資源.md": {
+        "baseRawSha256": "896447f0b06693d149feef5ee4383c1174d40ac7f04993dbce14c0d23ce5e106",
+        "candidateRawSha256": "3d3630dbf1363eb2d967e878f77fbfc2f45b414b012c48c7148bcbcb209d6b7d",
+        "exactApprovedWrapperReplay": true,
+        "sites": [
+          {
+            "baseLine": 29,
+            "character": "源"
+          }
+        ]
+      },
+      "words/迷惑.md": {
+        "baseRawSha256": "a49cc4918c3a095e0ea5ca6311e5ea726f87835bcf003999d60ba877ff4c516e",
+        "candidateRawSha256": "0756aa61053a136171c6b5612cc12d3bc795a93534d96fa5120a180c978c3f3e",
+        "exactApprovedWrapperReplay": true,
+        "sites": [
+          {
+            "baseLine": 28,
+            "character": "惑"
+          }
+        ]
+      }
+    },
+    "sourceMetadataExceptApprovedAdaptations": {
+      "fieldsIdentical": [
+        "kanji",
+        "jlpt",
+        "tags",
+        "strokes",
+        "radical",
+        "radicalNumber",
+        "onyomi",
+        "kunyomi",
+        "distractors"
+      ],
+      "titlesLocalized": 34,
+      "omittedQuizExclusions": {
+        "owners": 20,
+        "values": 41,
+        "allAbsentFromRuTree": true,
+        "orderPreserved": true
+      },
+      "omittedSelectedReadings": {
+        "owners": 4,
+        "values": 5,
+        "items": {
+          "丹": {
+            "quizOnyomi": [
+              "タン"
+            ]
+          },
+          "撲": {
+            "quizOnyomi": [
+              "ボク"
+            ]
+          },
+          "浸": {
+            "quizKunyomi": [
+              "ひた.す",
+              "ひた.る"
+            ]
+          },
+          "漸": {
+            "quizOnyomi": [
+              "ゼン"
+            ]
+          }
+        }
+      },
+      "fullReadingsRetained": true
+    },
+    "lineEndings": {
+      "ruLessonsWithCRLF": 0,
+      "sourceLessonsWithCRLF": [
+        "kanji/滝.md"
+      ],
+      "strokesWithCRLF": 0
+    },
+    "actualValidator": {
+      "command": "python -X utf8 -B tools/validate.py",
+      "output": "0 error(s)",
+      "exitCode": 0
+    },
+    "immutableClosure": {
+      "command": "python -X utf8 -B docs/translation-batches/w44-closure-check.py --revision 6af3cdc313e136440f8b9640c6beba0642b01ca9 --decisions-revision 15844b774dfffc69f8f071fcec476e7dd4228244 --base e71a8c324b87ff1c83b401e0859630f5f22b2fed",
+      "objects": 100,
+      "errors": [],
+      "verifiedLedger": false,
+      "omissions": {
+        "omittedOptionalLinks": {
+          "after": [
+            971,
+            587
+          ],
+          "before": [
+            913,
+            562
+          ],
+          "cohort": [
+            58,
+            25
+          ]
+        },
+        "omittedQuizExclusions": {
+          "after": [
+            160,
+            85
+          ],
+          "before": [
+            119,
+            65
+          ],
+          "cohort": [
+            41,
+            20
+          ]
+        },
+        "omittedQuizReadings": {
+          "after": [
+            11,
+            10
+          ],
+          "before": [
+            6,
+            6
+          ],
+          "cohort": [
+            5,
+            4
+          ]
+        }
+      },
+      "exitCode": 0
+    },
+    "presenceScan": "No Russian claim that a card, lesson, quiz or guard is available or unavailable was found in the 34 lessons; the contract's adapted sites and 12 guard-availability paragraphs were read in context.",
+    "englishPolysemySites": {
+      "慎": "51-52 at EN: 議 обсуждение vs 慎重 обдуманность, no English dependence",
+      "憲": "86-122 at EN: «конституция государства» and contrasts explained in Russian",
+      "栓": "57-59 at EN: штамп vs пробка, no English 'seal' dependence"
+    }
+  },
+  "qualifications": [
+    "All 34 Russian lessons and all 34 fixed EN source lessons were read completely; neighbor cards were read only where needed to disposition a candidate.",
+    "Japanese facts inherited from the verified EN source were checked for translation fidelity, not re-audited against dictionaries; new Russian claims were checked against the source text.",
+    "The 33 wrappers were read in their complete sentences and compared with the EN d63 placements; the underlying accepted word prose was not re-audited.",
+    "Stroke assets were compared mechanically (Git blob and raw SHA-256), not visually.",
+    "Guard assessments are evidence for coordinator exact-value approval, not approvals.",
+    "Reviewer model: Auto mode; the concrete model was not identified and must not be counted as a specific model family.",
+    "No reader, app, device, native-speaker, publication or release check; no tracking, progress, manifest or runtime edits."
+  ],
+  "privateEvidenceFiles": [
+    "notes.md",
+    "mech.json",
+    "reversal.json",
+    "srcinfo.json",
+    "guards.json",
+    "pool.json",
+    "evid.txt",
+    "closure.json",
+    "validate.txt"
+  ]
+}
