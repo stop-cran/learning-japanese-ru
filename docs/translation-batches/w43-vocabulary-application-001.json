@@ -1,0 +1,40 @@
+{
+ "record": "W43 actual independent-proposal application with complete inventory check",
+ "reviewedRevision": "a5c6d8e56923da4c9a553a0d0cc311f9f2f2f02b",
+ "reviewedTree": "ee27f08add95bcdbe9c36ee8037727c8f840ef10",
+ "proposal": "docs/translation-batches/w43-learner-recheck-002-vocabulary-proposal.json",
+ "proposalRawSha256": "58674aa6ea5165944f02934a279374221be1415c498f47dfedd806687d2a1763",
+ "proposalRawBytes": 103311,
+ "commands": [
+  {
+   "command": "python -X utf8 -B tools\\grammar_vocabulary.py apply --proposal docs\\translation-batches\\w43-learner-recheck-002-vocabulary-proposal.json --require-complete",
+   "exitCode": 0,
+   "stdoutRawSha256": "e1ab9a2fb6943b7df755401771646fc92914efa4c4946d53dc251e475203d053",
+   "stderrRawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stdout": "Vocabulary coverage: 709/709 reviewed prompts; stage=pilot\r\n",
+   "stderr": ""
+  },
+  {
+   "command": "python -X utf8 -B tools\\grammar_vocabulary.py check --require-complete",
+   "exitCode": 0,
+   "stdoutRawSha256": "e1ab9a2fb6943b7df755401771646fc92914efa4c4946d53dc251e475203d053",
+   "stderrRawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stdout": "Vocabulary coverage: 709/709 reviewed prompts; stage=pilot\r\n",
+   "stderr": ""
+  }
+ ],
+ "beforeReviewed": 649,
+ "afterReviewed": 709,
+ "beforeInventoryRawSha256": "5be29fdab75dcbc4f3d7c03513fc6a2e83f6aa8ffc63836a67bc79dcb9159594",
+ "afterInventoryRawSha256": "a7ba7880545fadaa5794bec149b3cb567b1456dc0d12107bb409b66936d6e8ac",
+ "stage": "pilot",
+ "oldRecordsAndEnvelopeUnchanged": true,
+ "fourLearnerFilesRawUnchangedByApply": true,
+ "counts": {
+  "exercises": 60,
+  "spans": 317,
+  "wordLinks": 0,
+  "exclusions": 492
+ },
+ "limits": "No init, new semantic review, stage/activation promotion or device assertion."
+}

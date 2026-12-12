@@ -1,0 +1,251 @@
+{
+ "record": "W43 technical review 001 companion evidence (read-only)",
+ "report": "w43-technical-review-001.md",
+ "candidate": {
+  "revision": "65b01c747fbcc11494b7bc12792102c19d408c69",
+  "tree": "9e9077e69ef4480980735a8a9fcf085c1b9c28b9",
+  "clean": true
+ },
+ "base": "0c9efd28ecf60d8d57073b4d973fa5d33bf8357a",
+ "remoteMainAtReview": "0c9efd28ecf60d8d57073b4d973fa5d33bf8357a",
+ "acceptedSnapshot": {
+  "revision": "a5c6d8e56923da4c9a553a0d0cc311f9f2f2f02b",
+  "tree": "ee27f08add95bcdbe9c36ee8037727c8f840ef10",
+  "ancestor": true
+ },
+ "adoption": {
+  "revision": "06f4434af7157b90d84bb8c7e6078ddc44fce13d",
+  "tree": "59e71b1e9f11a201b1cb68de4d92d15614d2a01c",
+  "signature": "G 9D94B9D311BD26A7"
+ },
+ "runtimeBlobsEqualAtA5_06f_65b": {
+  "grammar/productive-descriptions.json": "98182fa9a02345ba35058e4138cb912fc54465ce",
+  "grammar/descriptive-contexts.json": "8011bbff2bfb97921dab8db098389a04bea8d72d",
+  "articles/ease-methods-and-descriptive-forms.md": "f4142643287b5e5fa52a720a6debdaa655614471",
+  "articles/japanese-adjective-foundations.md": "1d98d0a4816ee119c26bce73fe3214314cbf4eb4"
+ },
+ "commands": [
+  {
+   "command": "python docs/translation-batches/w43-closure-check.py --revision 65b01c747fbcc11494b7bc12792102c19d408c69 --ledger --output <session diag>",
+   "exitCode": 0,
+   "errors": [],
+   "verifiedLedger": true
+  },
+  {
+   "command": "python docs/translation-batches/w43-closure-check.py --revision 06f4434af7157b90d84bb8c7e6078ddc44fce13d --ledger --output <session diag>",
+   "exitCode": 0,
+   "outputRawBytes": 4905,
+   "outputRawSha256": "d9dee76a94574b6d090e439dd5619c9f4a066193b087300c546294ef5dc5edae",
+   "equalToCommittedClosureFinal": true
+  },
+  {
+   "command": "python docs/translation-batches/w43-closure-check.py --revision a5c6d8e56923da4c9a553a0d0cc311f9f2f2f02b",
+   "exitCode": 0
+  },
+  {
+   "command": "python -m unittest tools.test_w43_closure -v",
+   "exitCode": 0,
+   "tests": 16
+  },
+  {
+   "command": "in-memory build_manifest.build_manifest(ROOT)",
+   "byteEqual": true,
+   "rawBytes": 665188,
+   "rawSha256": "0d60fedb45fbf4ae9ec9ad0892eab24d29e77f268308a0fda0afd0ba02cef49a",
+   "contentVersion": "3e849d7761b591bf"
+  },
+  {
+   "command": "in-memory translation_progress.current_report(w1-en-6af98cb-inventory, w1-en-d63eadf-inventory, translation-tracking, ROOT)",
+   "byteEqual": true,
+   "rawBytes": 11194730,
+   "rawSha256": "3ead811c66abfdad4588efe55d37b772124f3c18a0b4332a3a55f40ab8704f2e",
+   "statuses": {
+    "draft-reviewed-runtime-blocked": 2,
+    "pending": 3638,
+    "reviewed-current": 6789,
+    "source-changed": 622
+   },
+   "adoptedEntries": 7411
+  },
+  {
+   "command": "isolated export: python -X utf8 -B tools/grammar_vocabulary.py apply --proposal docs/translation-batches/w43-learner-recheck-002-vocabulary-proposal.json --require-complete (base inventory)",
+   "attempt": 1,
+   "exitCode": 1,
+   "invalidReason": "Windows tar mangled UTF-8 words/ names; pre-existing word links failed; inventory and grammar outputs were nevertheless byte-equal"
+  },
+  {
+   "command": "isolated export (Python tarfile): same apply",
+   "attempt": 2,
+   "exitCode": 0,
+   "inventoryByteEqualHead": true,
+   "inventoryRawSha256": "a7ba7880545fadaa5794bec149b3cb567b1456dc0d12107bb409b66936d6e8ac",
+   "grammarFilesByteEqualAfterApply": 21
+  },
+  {
+   "command": "isolated export: python -X utf8 -B tools/grammar_vocabulary.py check --require-complete",
+   "exitCode": 0
+  },
+  {
+   "command": "python -X utf8 -B tools/grammar_vocabulary.py check --require-complete (worktree)",
+   "exitCode": 0,
+   "stdout": "Vocabulary coverage: 709/709 reviewed prompts; stage=pilot"
+  },
+  {
+   "command": "python -X utf8 -B tools/check_content_budget.py",
+   "exitCode": 0,
+   "stdout": {
+    "files": 7420,
+    "entries": 7429,
+    "retainedBytes": 25870416,
+    "inflatedBytes": 25888580,
+    "localZipBytes": 11496780,
+    "listeningTaskMediaBytes": 0
+   }
+  },
+  {
+   "command": "python -X utf8 -B tools/validate.py",
+   "exitCode": 0,
+   "stdout": "0 error(s)"
+  },
+  {
+   "command": "git ls-remote origin refs/heads/main",
+   "exitCode": 0
+  },
+  {
+   "command": "gh api repos/stop-cran/learning-japanese-ru/issues/comments/7570718913",
+   "exitCode": 0,
+   "readOnly": true
+  },
+  {
+   "command": "history path scan (git diff-tree -r -m) base..06f / base..65b",
+   "exitCode": 0,
+   "base06f": {
+    "commits": 10,
+    "uniqueBlobs": 46,
+    "rawBytes": 31674558
+   },
+   "base65b": {
+    "commits": 11,
+    "uniqueBlobs": 48,
+    "rawBytes": 31680795
+   },
+   "hits": 0,
+   "categories": [
+    "drive-letter",
+    "home",
+    "application-data",
+    "os-user"
+   ]
+  }
+ ],
+ "counts": {
+  "exercises": 60,
+  "sourceHints": 326,
+  "finalHints": {
+   "productive": 61,
+   "descriptive": 256,
+   "total": 317
+  },
+  "removals": {
+   "occurrences": 9,
+   "contexts": 7,
+   "additions": 0
+  },
+  "acceptedStrings": 314,
+  "ordinaryOptions": 128,
+  "extraCorrect": 0,
+  "wordLinks": 0,
+  "effectiveRequires": 0,
+  "keptNext": 9,
+  "omittedNext": {
+   "productive-descriptions-ease-suffixes": "n5-comparisons-change-excess-formation",
+   "productive-descriptions-adverb-forms": "transitivity-results-quality"
+  },
+  "cuePartitions": [
+   30,
+   13
+  ],
+  "singletons": [
+   30,
+   12
+  ],
+  "articleJapaneseRuns": 362,
+  "articleLinks": {
+   "source": 28,
+   "external": 17,
+   "retainedLocal": 3,
+   "omittedOccurrences": 8,
+   "omittedFiles": 6
+  },
+  "inventory": {
+   "old": 649,
+   "new": 60,
+   "total": 709,
+   "exclusions": 492
+  },
+  "tracking": {
+   "rows": [
+    7408,
+    7411
+   ],
+   "optionalOmissions": [
+    [
+     862,
+     538
+    ],
+    [
+     867,
+     539
+    ]
+   ],
+   "quizExclusionOmissions": [
+    98,
+    52
+   ]
+  },
+  "runtimeSurface": {
+   "grammarSets": 21,
+   "exercises": 709,
+   "articles": 14
+  }
+ },
+ "freshMutationHarness": {
+  "baseline": [
+   [],
+   []
+  ],
+  "restoreRemoved_undetected": "0/9",
+  "removeRetained_undetected": "0/317",
+  "extraRemoval_spanErrors": true,
+  "glossEdit_checkSet_detected": false,
+  "wordLink_detected": true,
+  "cueEdit_detected": true,
+  "dropKeptNext_detected": true,
+  "keepOmittedNext_detected": true,
+  "optionOrder_detected": true,
+  "acceptedAdd_detected": true,
+  "requiresAdd_detected": true,
+  "article_baseline": [],
+  "article_urlEdit_detected": true,
+  "article_anchorAdded_detected": true,
+  "article_omittedTargetPresent_detected": true,
+  "article_JPpunctEdit_detected_by_article_errors": false,
+  "owner_baseline": [],
+  "owner_otherEdit_detected": true,
+  "ledger_baseline": [],
+  "ledger_unrelatedRow_detected": true,
+  "ledger_envelope_detected": true,
+  "ledger_ownerAcceptedDropped_detected": true,
+  "ledger_newCoverage_detected": true,
+  "ledger_newAdaptationsEmptied_detected": false,
+  "ledger_newEvidenceReducedToAccepted_detected": false
+ },
+ "findings": [],
+ "optional": [
+  "O-A w43-closure-check.py:270 new-row adaptations/reviewEvidence not bound to receipt",
+  "O-B :225 checker does not bind manifest/progress/inventory content",
+  "O-C :79/:166 heuristics ignore gloss/punctuation-only edits; ledger raw pin catches",
+  "O-D :83/:204 helpers read working tree, not --revision"
+ ],
+ "verdict": "technically READY for the coordinator decision; not a publication authorization"
+}

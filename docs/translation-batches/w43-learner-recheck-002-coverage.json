@@ -1,0 +1,3236 @@
+{
+  "reviewer": "Copilot W43 independent learner reviewer; app session e3645fd9-38b8-45c7-85b4-15174f978218; execution session f208c12f-28c7-4e3b-ba02-162049583fb7",
+  "reviewedRevision": "a5c6d8e56923da4c9a553a0d0cc311f9f2f2f02b",
+  "reviewedTree": "ee27f08add95bcdbe9c36ee8037727c8f840ef10",
+  "status": "accepted-exact-snapshot-with-carried-forward-scope",
+  "sourceRevision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "publicationBaseline": "0c9efd28ecf60d8d57073b4d973fa5d33bf8357a",
+  "initialReviewedRevision": "f103cd34f08912462122f16a4992f11ef503d4f7",
+  "initialReviewedTree": "5bef3b96dcb7a1b07d64f8c6ad95bf4b90d4b023",
+  "initialArtifacts": {
+    "w43-learner-review-001.md": {
+      "path": "docs/translation-batches/w43-learner-review-001.md",
+      "bytes": 7617,
+      "sha256": "dd7f472f599d586da229ffae5351e3ca913206969d8bc1f5931b780946146b7f",
+      "equalsImmutablePrivateOriginal": true
+    },
+    "w43-learner-coverage-001.json": {
+      "path": "docs/translation-batches/w43-learner-coverage-001.json",
+      "bytes": 146451,
+      "sha256": "9be603f33dbdd2eec1ac95ed3f1a4022f977495e1cfe084a557b67be1b7d04b1",
+      "equalsImmutablePrivateOriginal": true
+    },
+    "w43-learner-cue-registry-001.json": {
+      "path": "docs/translation-batches/w43-learner-cue-registry-001.json",
+      "bytes": 58025,
+      "sha256": "2760353c7eb8fcb56f97dc006fc2dd44cb4611d5891b492f5d858825b67a902d",
+      "equalsImmutablePrivateOriginal": true
+    },
+    "w43-learner-vocabulary-proposal-001.json": {
+      "path": "docs/translation-batches/w43-learner-vocabulary-proposal-001.json",
+      "bytes": 107125,
+      "sha256": "f63e015c53d02490769341d1bb14691ab737000a0b27094d5d81c867dfa794dc",
+      "equalsImmutablePrivateOriginal": true
+    }
+  },
+  "verdicts": {
+    "JapaneseCorrectness": "CLEAN",
+    "ScopedCoverage": "CLEAN",
+    "RussianComprehensibility": "CLEAN"
+  },
+  "findings": [
+    {
+      "id": "W43-R1",
+      "initialSeverity": "medium",
+      "initialFacet": "scoped learning-operation coverage / pre-answer disclosure",
+      "status": "resolved",
+      "confidence": "high",
+      "exerciseIds": [
+        "descriptive-contexts-nonmetal-lid"
+      ],
+      "withheldOccurrences": [
+        {
+          "start": 5,
+          "end": 7,
+          "text": "本体"
+        },
+        {
+          "start": 13,
+          "end": 15,
+          "text": "ふた"
+        },
+        {
+          "start": 16,
+          "end": 17,
+          "text": "木"
+        }
+      ],
+      "currentLineRanges": {
+        "descriptive-contexts-nonmetal-lid": [
+          1639,
+          1725
+        ]
+      },
+      "recheckNotes": {
+        "descriptive-contexts-nonmetal-lid": "Recheck002: full typed and visible-choice operations, all32 accepted strings, both options and full segmentation re-read. W43-R1 resolved: 本体[5:7],ふた[13:15],木[16:17] are protected. 材料,メモ and supplied金属 remain; no word-link fallback exists. The learner must identify the component when typing and form the specified negative predicate."
+      },
+      "regressionFound": false
+    },
+    {
+      "id": "W43-R2",
+      "initialSeverity": "medium",
+      "initialFacet": "scoped learning-operation coverage / shared-passage evidence disclosure",
+      "status": "resolved",
+      "confidence": "high",
+      "exerciseIds": [
+        "descriptive-contexts-reply-to-work-style-antecedent",
+        "descriptive-contexts-reply-to-work-style-already-doing"
+      ],
+      "withheldOccurrences": [
+        {
+          "start": 34,
+          "end": 38,
+          "text": "できます"
+        }
+      ],
+      "currentLineRanges": {
+        "descriptive-contexts-reply-to-work-style-antecedent": [
+          1013,
+          1133
+        ],
+        "descriptive-contexts-reply-to-work-style-already-doing": [
+          1134,
+          1254
+        ]
+      },
+      "recheckNotes": {
+        "descriptive-contexts-reply-to-work-style-antecedent": "Recheck002: full context and segmentation re-read. W43-R2 resolved: B's できます[34:38] is now protected, not a hint. A's しています[13:18] remains about A's regular activity; the two speakers are not conflated. The antecedent claim, all answers and feedback are unchanged.",
+        "descriptive-contexts-reply-to-work-style-already-doing": "Recheck002: full context and segmentation re-read. W43-R2 resolved: B's ability-versus-actuality premise is no longer translated by a pre-answer できます hint. A's regular-action hint and claim-side もう/働いています remain legitimate support; neither proves B's claim. Not-established does not mean false."
+      },
+      "regressionFound": false
+    },
+    {
+      "id": "W43-R3",
+      "initialSeverity": "medium",
+      "initialFacet": "scoped learning-operation coverage / shared-passage evidence disclosure",
+      "status": "resolved",
+      "confidence": "high",
+      "exerciseIds": [
+        "descriptive-contexts-lid-versus-body-lid",
+        "descriptive-contexts-lid-versus-body-body-too"
+      ],
+      "withheldOccurrences": [
+        {
+          "start": 26,
+          "end": 28,
+          "text": "不明"
+        }
+      ],
+      "currentLineRanges": {
+        "descriptive-contexts-lid-versus-body-lid": [
+          2015,
+          2135
+        ],
+        "descriptive-contexts-lid-versus-body-body-too": [
+          2136,
+          2256
+        ]
+      },
+      "recheckNotes": {
+        "descriptive-contexts-lid-versus-body-lid": "Recheck002: full paired-context interpretation and segmentation re-read. W43-R3 resolved: shared 不明[26:28] is protected. Ordinary material/component nouns and claim-side 分かる clarify words but do not supply the body's unknown status. The supported lid claim and all grading fields are unchanged.",
+        "descriptive-contexts-lid-versus-body-body-too": "Recheck002: full context and segmentation re-read. W43-R3 resolved: passage-side 不明[26:28] no longer gives the decisive uncertainty as a hint. Affirmative claim-side 分かります[46:51] remains; understanding that claim is not proof of it. No conclusion that the body is non-wooden is introduced."
+      },
+      "regressionFound": false
+    },
+    {
+      "id": "W43-R4",
+      "initialSeverity": "medium",
+      "initialFacet": "scoped learning-operation coverage / shared-passage evidence disclosure",
+      "status": "resolved",
+      "confidence": "high",
+      "exerciseIds": [
+        "descriptive-contexts-expression-not-motive-appearance",
+        "descriptive-contexts-expression-not-motive-genuine-feeling"
+      ],
+      "withheldOccurrences": [
+        {
+          "start": 23,
+          "end": 29,
+          "text": "分かりません"
+        }
+      ],
+      "currentLineRanges": {
+        "descriptive-contexts-expression-not-motive-appearance": [
+          3323,
+          3427
+        ],
+        "descriptive-contexts-expression-not-motive-genuine-feeling": [
+          3428,
+          3540
+        ]
+      },
+      "recheckNotes": {
+        "descriptive-contexts-expression-not-motive-appearance": "Recheck002: full context and segmentation re-read. W43-R4 resolved: passage-side 分かりません[23:29] is protected in this shared passage. Appearance and acting vocabulary remain; the visible-expression claim and reasoning still do not establish motive or genuine inner feeling.",
+        "descriptive-contexts-expression-not-motive-genuine-feeling": "Recheck002: full context and segmentation re-read. W43-R4 resolved: negative knowledge at 分かりません[23:29] is no longer supplied before judgment. Affirmative claim-side 分かります[50:55] remains and does not validate the claim. Complete feedback still treats genuine feeling as unestablished, not necessarily false."
+      },
+      "regressionFound": false
+    }
+  ],
+  "optional": [
+    {
+      "id": "W43-O1",
+      "status": "optional",
+      "applied": false,
+      "decision": "Not required; previously reviewed cue wording remains unchanged."
+    }
+  ],
+  "newFindings": [],
+  "runtimeFiles": {
+    "grammar/productive-descriptions.json": {
+      "rawBytes": 111753,
+      "rawSha256": "634774614ef7f4ddb840ad72d968d67ed4441d6c03f4656bcdc7e691183558ab",
+      "gitBlob": "98182fa9a02345ba35058e4138cb912fc54465ce",
+      "workEqualsGitBlob": true,
+      "initialRawSha256": "634774614ef7f4ddb840ad72d968d67ed4441d6c03f4656bcdc7e691183558ab",
+      "equalsInitialRaw": true
+    },
+    "grammar/descriptive-contexts.json": {
+      "rawBytes": 159631,
+      "rawSha256": "87b3fab5712d883494eabccf7ec102d9813c4920d25133a5e100fc15bc7bfc15",
+      "gitBlob": "8011bbff2bfb97921dab8db098389a04bea8d72d",
+      "workEqualsGitBlob": true,
+      "initialRawSha256": "f1833db69b02f78c2a8ca3305d0af07b37aeadd5cbde1597ad7aa805a25807b1",
+      "equalsInitialRaw": false
+    },
+    "articles/ease-methods-and-descriptive-forms.md": {
+      "rawBytes": 35576,
+      "rawSha256": "2be3afe74860c87aafb791d740a0329fa6bfc97e58c92c954f336eacd972bbc0",
+      "gitBlob": "f4142643287b5e5fa52a720a6debdaa655614471",
+      "workEqualsGitBlob": true,
+      "initialRawSha256": "2be3afe74860c87aafb791d740a0329fa6bfc97e58c92c954f336eacd972bbc0",
+      "equalsInitialRaw": true
+    },
+    "articles/japanese-adjective-foundations.md": {
+      "rawBytes": 10861,
+      "rawSha256": "7ac7a4469d61c58d480d3749c6dccfcdf2df7b203dc7e22ce9fcc7f595a5db29",
+      "gitBlob": "1d98d0a4816ee119c26bce73fe3214314cbf4eb4",
+      "workEqualsGitBlob": true,
+      "initialRawSha256": "7ac7a4469d61c58d480d3749c6dccfcdf2df7b203dc7e22ce9fcc7f595a5db29",
+      "equalsInitialRaw": true
+    }
+  },
+  "scope": {
+    "newSemanticReading": "Only seven regenerated contexts; complete objects plus final segmentation, including every retained hint and all pre-/post-answer fields.",
+    "carriedForward": "53 unchanged complete exercise raw objects; unchanged non-vocabulary fields in the seven affected objects; all set metadata; complete shared article; only the original owner-wrapper scope.",
+    "notReopened": "Earlier accepted waves, optional O1, private reader/order/ID observations, Android, release or ordinary RU activation.",
+    "fullScopeTotals": {
+      "exercises": 60,
+      "hints": 317,
+      "constructions": 25,
+      "relationships": 12,
+      "groups": 12,
+      "options": 128,
+      "acceptedStrings": 314,
+      "additionalCorrectBranches": 0
+    }
+  },
+  "actualBoundedReturns": [
+    {
+      "file": "w43-recheck-contexts-01.txt",
+      "bytes": 8881,
+      "sha256": "27fc24df2c8dc18057ac1c896d3e89e4fd9b9174060fd2fe51cd3f03ce214a5e",
+      "lines": 29,
+      "firstUnit": "BEGIN CONTEXT descriptive-contexts-reply-to-work-style-antecedent; raw lines 1013-1133",
+      "lastUnit": "descriptive-contexts-reply-to-work-style-already-doing/options",
+      "returnedRange": [
+        1,
+        29
+      ],
+      "actualReturnComplete": true,
+      "semanticReadCompleted": true,
+      "endMarkerObserved": true
+    },
+    {
+      "file": "w43-recheck-contexts-02.txt",
+      "bytes": 9783,
+      "sha256": "be6fbfed078b520c4d48e1199430bbfb4dfd22732c555a7f53a1e16ec3c5b269",
+      "lines": 28,
+      "firstUnit": "descriptive-contexts-reply-to-work-style-already-doing/vocabulary",
+      "lastUnit": "descriptive-contexts-lid-versus-body-lid/evidence",
+      "returnedRange": [
+        1,
+        28
+      ],
+      "actualReturnComplete": true,
+      "semanticReadCompleted": true,
+      "endMarkerObserved": true
+    },
+    {
+      "file": "w43-recheck-contexts-03.txt",
+      "bytes": 9794,
+      "sha256": "c212f43bff74bb1f3f6ad6186a1b157440938319ac246ab865da18db94ac367d",
+      "lines": 24,
+      "firstUnit": "descriptive-contexts-lid-versus-body-lid/explanation",
+      "lastUnit": "END CONTEXT descriptive-contexts-lid-versus-body-body-too",
+      "returnedRange": [
+        1,
+        24
+      ],
+      "actualReturnComplete": true,
+      "semanticReadCompleted": true,
+      "endMarkerObserved": true
+    },
+    {
+      "file": "w43-recheck-contexts-04.txt",
+      "bytes": 8693,
+      "sha256": "47287811e60558a0d181132e1fdf31a480deb7ac8d44b207330caf165d1f3b07",
+      "lines": 29,
+      "firstUnit": "BEGIN CONTEXT descriptive-contexts-expression-not-motive-appearance; raw lines 3323-3427",
+      "lastUnit": "descriptive-contexts-expression-not-motive-genuine-feeling/options",
+      "returnedRange": [
+        1,
+        29
+      ],
+      "actualReturnComplete": true,
+      "semanticReadCompleted": true,
+      "endMarkerObserved": true
+    },
+    {
+      "file": "w43-recheck-contexts-05.txt",
+      "bytes": 2857,
+      "sha256": "2a14fbd5401c837769cbf7e7dbd73654125b1df7f2b15c7c6ac57e9795fcbb0d",
+      "lines": 5,
+      "firstUnit": "descriptive-contexts-expression-not-motive-genuine-feeling/vocabulary",
+      "lastUnit": "END CONTEXT descriptive-contexts-expression-not-motive-genuine-feeling",
+      "returnedRange": [
+        1,
+        5
+      ],
+      "actualReturnComplete": true,
+      "semanticReadCompleted": true,
+      "endMarkerObserved": true
+    }
+  ],
+  "carryForwardBasis": {
+    "exactNineRemovalReconstructionEqualsCorrectedRawFile": true,
+    "descriptiveMetadataStructuredEquality": true,
+    "53UnchangedExerciseRawObjectsEqual": true,
+    "allNonVocabularyExerciseFieldsEqual": true,
+    "productiveArticleOwnerRawEquality": true,
+    "originalArtifactsPrivateAndCommittedEqual": true,
+    "proof": "w43-recheck-snapshot-equality-002.json",
+    "proofRawSha256": "45640c9a68d327f11b8dbc77163501bb4da422269deb7816cd3c78c5b3b6f874",
+    "qualification": "Equality carries forward the original review, not new semantic rereading. Seven changed full objects were independently re-read before issuing this acceptance."
+  },
+  "carriedForwardArticleRanges": [
+    {
+      "file": "articles/ease-methods-and-descriptive-forms.md",
+      "originalActuallyReadRange": [
+        1,
+        355
+      ],
+      "currentRawEqualsReviewedRaw": true,
+      "newSemanticReading": false
+    },
+    {
+      "file": "articles/japanese-adjective-foundations.md",
+      "originalActuallyReadRange": [
+        99,
+        113
+      ],
+      "changedWrapperLine": 108,
+      "currentRawEqualsReviewedRaw": true,
+      "restOfArticleNotReReviewed": true,
+      "newSemanticReading": false
+    }
+  ],
+  "exercises": [
+    {
+      "file": "grammar/productive-descriptions.json",
+      "exerciseId": "productive-descriptions-book-ease-form",
+      "currentRawLineRange": [
+        112,
+        165
+      ],
+      "contextSha256": "03d24ad422bb05cd50135b350a45e7735bb93c014a68785013639fc7b0d76df3",
+      "affected": false,
+      "rawObjectSha256": "2d371842f7aaf130b70c37f848349cdea0c5ea58f222883b061a5faf000d6f81",
+      "initialRawObjectSha256": "2d371842f7aaf130b70c37f848349cdea0c5ea58f222883b061a5faf000d6f81",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 2,
+      "currentFullSegmentationSha256": "e97650b8b42a9ce54371b001ca10242c986f3689e507fb6a698ba7584f484cf1",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-productive-descriptions-01.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 3,
+      "acceptedStrings": 2,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. Named やすい operation: form the 読み stem and affirmative plain nonpast adjective. Book/this hints do not supply the inflected answer; visible alternatives reduce the operation to recognition."
+    },
+    {
+      "file": "grammar/productive-descriptions.json",
+      "exerciseId": "productive-descriptions-bread-ease-form",
+      "currentRawLineRange": [
+        166,
+        219
+      ],
+      "contextSha256": "1604703d3230fb14475cadf7fa4f3692491871c565db6c27c9f5035e51a99a60",
+      "affected": false,
+      "rawObjectSha256": "0381539f141c04d671a5c8dbc69a8d89ef19d9de35725b6ac565c06a288d319a",
+      "initialRawObjectSha256": "0381539f141c04d671a5c8dbc69a8d89ef19d9de35725b6ac565c06a288d319a",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 2,
+      "currentFullSegmentationSha256": "2f3a49876d0644752acd9fbb4f9530ba870462b74bd54f9e8634e1bf31796a36",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-productive-descriptions-01.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 3,
+      "acceptedStrings": 2,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. Named ease suffix with 食べる and affirmative plain past adjective; 昨日 supplies context, not suffix or inflection. All accepted past forms and distractors read."
+    },
+    {
+      "file": "grammar/productive-descriptions.json",
+      "exerciseId": "productive-descriptions-screen-difficulty-form",
+      "currentRawLineRange": [
+        220,
+        275
+      ],
+      "contextSha256": "38790e945757530d1ffac7dd7f618cdee08aa0e845a14e6d42e97da33e9c0fd7",
+      "affected": false,
+      "rawObjectSha256": "076c30b9f04da7dfe9e1aea803f1dc26c5082bb7f062e2a4721137e6ecc3581d",
+      "initialRawObjectSha256": "076c30b9f04da7dfe9e1aea803f1dc26c5082bb7f062e2a4721137e6ecc3581d",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 2,
+      "currentFullSegmentationSha256": "c1464fb9b31b928d7c6f52e9397838c164a8b056a8301d76cdfb96ae1e237626",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-productive-descriptions-01.txt",
+        "w43-read-productive-descriptions-02.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 3,
+      "acceptedStrings": 4,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. Named にくい formation from 見る; 見/観 spellings do not license changing the meaning or source variants. Screen hint leaves the requested transformation intact."
+    },
+    {
+      "file": "grammar/productive-descriptions.json",
+      "exerciseId": "productive-descriptions-path-difficulty-form",
+      "currentRawLineRange": [
+        276,
+        337
+      ],
+      "contextSha256": "33e648ce7738f10ce0288b03b86fd8421f367ea2fa37c521d6efbe9d458cef28",
+      "affected": false,
+      "rawObjectSha256": "15c39d5352001680a56e79cfe49802036ffcdca2badf945dca9fd0f71b7453de",
+      "initialRawObjectSha256": "15c39d5352001680a56e79cfe49802036ffcdca2badf945dca9fd0f71b7453de",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 3,
+      "currentFullSegmentationSha256": "d3051bbe3c1b409dfa5947d31545789c4eac09bbdaffe35ee39ba473b5c3f632",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-productive-descriptions-02.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 3,
+      "acceptedStrings": 2,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. Named にくい operation from 歩く in affirmative plain past form; all alternatives compared with the actual requested tense and construction, not merely with one sample."
+    },
+    {
+      "file": "grammar/productive-descriptions.json",
+      "exerciseId": "productive-descriptions-conversation-burden-form",
+      "currentRawLineRange": [
+        338,
+        384
+      ],
+      "contextSha256": "7a2dd376224d0c18467a0d3df7bc3294954e22f7c71f42d394528ccecb401c2d",
+      "affected": false,
+      "rawObjectSha256": "c330a20ad49d7ed9ddd0bc180b5952c0ce543a5eee746ecd113ab62a3b2adbd1",
+      "initialRawObjectSha256": "c330a20ad49d7ed9ddd0bc180b5952c0ce543a5eee746ecd113ab62a3b2adbd1",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 1,
+      "currentFullSegmentationSha256": "a72817c627dd0d07474e154a1ef2e64164d33b412b4b3ddbfffb01b3b7937baa",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-productive-descriptions-02.txt",
+        "w43-read-productive-descriptions-03.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 3,
+      "acceptedStrings": 3,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. Named づらい from 話す; source spelling variants and emotional-burden qualification retained. Teacher hint does not give the requested inflected form."
+    },
+    {
+      "file": "grammar/productive-descriptions.json",
+      "exerciseId": "productive-descriptions-chair-burden-form",
+      "currentRawLineRange": [
+        385,
+        439
+      ],
+      "contextSha256": "050ccfd872738b6e746407843cea6aef569172c66e8802885098dbc67cf8e82c",
+      "affected": false,
+      "rawObjectSha256": "dc004139c64b27a7884b660f5d7c2797c23fcbf3eb9abb78754ed1810a32e1e6",
+      "initialRawObjectSha256": "dc004139c64b27a7884b660f5d7c2797c23fcbf3eb9abb78754ed1810a32e1e6",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 2,
+      "currentFullSegmentationSha256": "43ef9d8da984a44e01011ba5e3c9c469e58333846238d41c9d19f360bb13d5b6",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-productive-descriptions-03.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 3,
+      "acceptedStrings": 3,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. Named づらい from 座る in affirmative plain past form; complete accepted strings and the easy/hard alternatives checked. The chair noun is safe support."
+    },
+    {
+      "file": "grammar/productive-descriptions.json",
+      "exerciseId": "productive-descriptions-toy-proneness-form",
+      "currentRawLineRange": [
+        440,
+        494
+      ],
+      "contextSha256": "a2293505da23fa32329e7e5b0d3dddd8477172eca4f9a38267b614f76014e95a",
+      "affected": false,
+      "rawObjectSha256": "2bd39c2bff73580aee87e6d1df55a604b1efa3b25eccdc6f2a888506b8355008",
+      "initialRawObjectSha256": "2bd39c2bff73580aee87e6d1df55a604b1efa3b25eccdc6f2a888506b8355008",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 2,
+      "currentFullSegmentationSha256": "0d3901aae1be6a2eb323764b9e437b0e1067f106fd505a708fcf057be472924c",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-productive-descriptions-03.txt",
+        "w43-read-productive-descriptions-04.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 3,
+      "acceptedStrings": 3,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. Named やすい tendency from 壊れる, not an assertion that breaking is desirable or effortless. Toy hint is non-target vocabulary."
+    },
+    {
+      "file": "grammar/productive-descriptions.json",
+      "exerciseId": "productive-descriptions-icy-road-proneness-form",
+      "currentRawLineRange": [
+        495,
+        558
+      ],
+      "contextSha256": "529a88a722438473aeb2994b82be3aa7f8e94d5afbc6afd0b4006c78b01f05ea",
+      "affected": false,
+      "rawObjectSha256": "d2577c93f31e0dad5bbd62a65ddfed69387d9707ae9ba249fa728514fc7a4e22",
+      "initialRawObjectSha256": "d2577c93f31e0dad5bbd62a65ddfed69387d9707ae9ba249fa728514fc7a4e22",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 3,
+      "currentFullSegmentationSha256": "d045ed3f0c9c6f9682775a82498d4f0a41729baba44b142543fcd736d02df5fb",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-productive-descriptions-04.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 3,
+      "acceptedStrings": 4,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. Named tendency from 滑る with past/polarity requirements; ice-related scenario does not add a claim that やすい always means positive ease."
+    },
+    {
+      "file": "grammar/productive-descriptions.json",
+      "exerciseId": "productive-descriptions-book-clear-print",
+      "currentRawLineRange": [
+        559,
+        607
+      ],
+      "contextSha256": "b9a4d094b72430f0662c2b0e2884edc066cd686a9f8801d174d636f6abc8bff9",
+      "affected": false,
+      "rawObjectSha256": "21fedf40018fb874693cb75842fb4adfa3e5d63ac20fe693212e6b4f323a7650",
+      "initialRawObjectSha256": "21fedf40018fb874693cb75842fb4adfa3e5d63ac20fe693212e6b4f323a7650",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 2,
+      "currentFullSegmentationSha256": "e97650b8b42a9ce54371b001ca10242c986f3689e507fb6a698ba7584f484cf1",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-productive-descriptions-04.txt",
+        "w43-read-productive-descriptions-05.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 2,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. Context selects ease with やすい before formation; large clear print differs from an unconditional suffix-given task. Book hint is safe; the Japanese basis still needs a stem."
+    },
+    {
+      "file": "grammar/productive-descriptions.json",
+      "exerciseId": "productive-descriptions-bread-soft-texture",
+      "currentRawLineRange": [
+        608,
+        656
+      ],
+      "contextSha256": "9a320e9b101d3fc3930b2233e2c65aa49db2e84328638c0bfc50162b368e53c2",
+      "affected": false,
+      "rawObjectSha256": "6e39575abc30e86eb6f3dc15aa3ce577130d1c2d4088c8f5a328e013342b963f",
+      "initialRawObjectSha256": "6e39575abc30e86eb6f3dc15aa3ce577130d1c2d4088c8f5a328e013342b963f",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 2,
+      "currentFullSegmentationSha256": "2f3a49876d0644752acd9fbb4f9530ba870462b74bd54f9e8634e1bf31796a36",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-productive-descriptions-05.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 2,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. Soft comfortable chewing selects ease, with requested past form. Mildly awkward Russian wording does not alter the contrast or make another supplied option correct."
+    },
+    {
+      "file": "grammar/productive-descriptions.json",
+      "exerciseId": "productive-descriptions-book-faint-print",
+      "currentRawLineRange": [
+        657,
+        707
+      ],
+      "contextSha256": "ea9564dbdbfcaed738e3b1ca5486431a21a3003fdd162dd0ea074e57ac1ab2ce",
+      "affected": false,
+      "rawObjectSha256": "fd94e9ff5eafe6bb0aa44bfa99a149e529eec3344b640d7ebe14b7af361b1b9f",
+      "initialRawObjectSha256": "fd94e9ff5eafe6bb0aa44bfa99a149e529eec3344b640d7ebe14b7af361b1b9f",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 2,
+      "currentFullSegmentationSha256": "e97650b8b42a9ce54371b001ca10242c986f3689e507fb6a698ba7584f484cf1",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-productive-descriptions-05.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 4,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. Faint print motivates にくい without asserting a universal exclusion of づらい. Typed mode selects and conjugates; choice mode recognizes the completed form."
+    },
+    {
+      "file": "grammar/productive-descriptions.json",
+      "exerciseId": "productive-descriptions-bread-painful-chewing",
+      "currentRawLineRange": [
+        708,
+        758
+      ],
+      "contextSha256": "51c7c1415a645166b8a7fe449b86749d52f81d2b7e7ec84cf81a8083b1c5078e",
+      "affected": false,
+      "rawObjectSha256": "1549b6861ae9f3e8bc57ce5dd3a36e03d363437a3aa010f847ecee62b7d90f87",
+      "initialRawObjectSha256": "1549b6861ae9f3e8bc57ce5dd3a36e03d363437a3aa010f847ecee62b7d90f87",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 2,
+      "currentFullSegmentationSha256": "2f3a49876d0644752acd9fbb4f9530ba870462b74bd54f9e8634e1bf31796a36",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-productive-descriptions-05.txt",
+        "w43-read-productive-descriptions-06.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 4,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. Physical discomfort motivates づらい; qualification preserves overlap with にくい rather than declaring a rigid semantic partition."
+    },
+    {
+      "file": "grammar/productive-descriptions.json",
+      "exerciseId": "productive-descriptions-name-writing-method",
+      "currentRawLineRange": [
+        759,
+        805
+      ],
+      "contextSha256": "71c52a6fa230f63b875bc36535cf558a36124abe57b54103619d697b151c0ec0",
+      "affected": false,
+      "rawObjectSha256": "ac01f7e3f9607fa615d5575f50077ac8dba5984e452d4b250785f74be1c5e431",
+      "initialRawObjectSha256": "ac01f7e3f9607fa615d5575f50077ac8dba5984e452d4b250785f74be1c5e431",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 1,
+      "currentFullSegmentationSha256": "f24e81e790458300ea0bdc3a134bcee0225c2b7323b0b0b1b998ce3918af9d75",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-productive-descriptions-06.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 8,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. Assemble 名前の書き方 with the noun linker and verb stem; 教えて is a safe lexical request-frame hint. No full answer is supplied in a pre-answer hint."
+    },
+    {
+      "file": "grammar/productive-descriptions.json",
+      "exerciseId": "productive-descriptions-vegetable-eating-method",
+      "currentRawLineRange": [
+        806,
+        852
+      ],
+      "contextSha256": "c0bc33ece7264c8d737021af7953bd64453fe3fd5ccc71d30bdc4acd81ad2c91",
+      "affected": false,
+      "rawObjectSha256": "04ccf1597ba5c5317cdc2ee50bc7aecec9a1105d64a075caa12494e2a85160e5",
+      "initialRawObjectSha256": "04ccf1597ba5c5317cdc2ee50bc7aecec9a1105d64a075caa12494e2a85160e5",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 1,
+      "currentFullSegmentationSha256": "f24e81e790458300ea0bdc3a134bcee0225c2b7323b0b0b1b998ce3918af9d75",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-productive-descriptions-06.txt",
+        "w43-read-productive-descriptions-07.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 8,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. Assemble the eating-method noun phrase rather than a finite verb. All kana/kanji accepted strings read; request-frame ください remains functional."
+    },
+    {
+      "file": "grammar/productive-descriptions.json",
+      "exerciseId": "productive-descriptions-language-study-method",
+      "currentRawLineRange": [
+        853,
+        915
+      ],
+      "contextSha256": "40ec128853e939714bda7e08d5bc728cc0dfa216d0ab8a925bb6d8f3e7ea80e8",
+      "affected": false,
+      "rawObjectSha256": "0e834e7d824f107965b2a1fb16f460066812cdedf0288302ce1146355f1bf6b9",
+      "initialRawObjectSha256": "0e834e7d824f107965b2a1fb16f460066812cdedf0288302ce1146355f1bf6b9",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 1,
+      "currentFullSegmentationSha256": "f24e81e790458300ea0bdc3a134bcee0225c2b7323b0b0b1b998ce3918af9d75",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-productive-descriptions-07.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 24,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. The する compound needs 勉強の仕方 rather than mechanical 勉強し方. Accepted 日本語 readings remain source-qualified; no equal-frequency claim added."
+    },
+    {
+      "file": "grammar/productive-descriptions.json",
+      "exerciseId": "productive-descriptions-restaurant-booking-method",
+      "currentRawLineRange": [
+        916,
+        962
+      ],
+      "contextSha256": "81d84004bc7380a365d4d5cd13af60db44822a7c22d3aaf39b6bb3690ec3704f",
+      "affected": false,
+      "rawObjectSha256": "13581cc92c86ca85007afc1d8e53e0a848e702a79b2d9fd73bf273c79b48c3ba",
+      "initialRawObjectSha256": "13581cc92c86ca85007afc1d8e53e0a848e702a79b2d9fd73bf273c79b48c3ba",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 1,
+      "currentFullSegmentationSha256": "f24e81e790458300ea0bdc3a134bcee0225c2b7323b0b0b1b998ce3918af9d75",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-productive-descriptions-07.txt",
+        "w43-read-productive-descriptions-08.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 8,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. 予約する is the actual supplied input; the ID does not add a restaurant noun to the answer. Reservation-method phrase preserves the compound-noun/の/仕方 structure and its source-listed accepted spellings."
+    },
+    {
+      "file": "grammar/productive-descriptions.json",
+      "exerciseId": "productive-descriptions-long-conversation-adverb",
+      "currentRawLineRange": [
+        963,
+        1012
+      ],
+      "contextSha256": "77df359edbb919bc781458ab194e20489d45a0066c1c201d3aef48a875464640",
+      "affected": false,
+      "rawObjectSha256": "33d1da2c87e5800ef5b884baa786c50b77493bcfbc20a8d7ab060d5907611558",
+      "initialRawObjectSha256": "33d1da2c87e5800ef5b884baa786c50b77493bcfbc20a8d7ab060d5907611558",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 2,
+      "currentFullSegmentationSha256": "c29c533fd5db50ead2c129ce89d337dc965945de41bfdbc34d6eab7f07559a2e",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-productive-descriptions-08.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 3,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. 長い becomes 長く modifying 話しました; Russian duration explanation is natural and does not import an English -ly rule or mandatory adjacency."
+    },
+    {
+      "file": "grammar/productive-descriptions.json",
+      "exerciseId": "productive-descriptions-high-throw-adverb",
+      "currentRawLineRange": [
+        1013,
+        1061
+      ],
+      "contextSha256": "d53753b51b6efdcd5f3560cf3b865136226e6692bf4eac104b133ef9529c0cc7",
+      "affected": false,
+      "rawObjectSha256": "95a43d8a48f98b7c7e2f4b3731e142d74d8f79124f1769a87c761eb1c140201e",
+      "initialRawObjectSha256": "95a43d8a48f98b7c7e2f4b3731e142d74d8f79124f1769a87c761eb1c140201e",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 2,
+      "currentFullSegmentationSha256": "4b678d622c496947077b5e113682da4769d360b454ef86610c63c2c66c1985bc",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-productive-descriptions-08.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 2,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. 高く modifies the throw; ボール and 投げました hints do not give the transformed adjective. Quality-noun distractor is interpreted in this actual sentence."
+    },
+    {
+      "file": "grammar/productive-descriptions.json",
+      "exerciseId": "productive-descriptions-good-consideration-adverb",
+      "currentRawLineRange": [
+        1062,
+        1101
+      ],
+      "contextSha256": "5e0c53d168f807149587eb58d8b0a52deac1f86c8d95644135f5068f6ad03f3d",
+      "affected": false,
+      "rawObjectSha256": "8395d3f1abac48d017dfcb6296956617d20835f64a5232083a322476ae18b68b",
+      "initialRawObjectSha256": "8395d3f1abac48d017dfcb6296956617d20835f64a5232083a322476ae18b68b",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 1,
+      "currentFullSegmentationSha256": "1fcb1d268f5d7c4b57b0309899f3a2a50cecce5fa31341ab0a4012ff1a352f39",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-productive-descriptions-08.txt",
+        "w43-read-productive-descriptions-09.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 1,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. いい uses よく, not いく. 考えて hint supports the non-target verb while the irregular adjective transformation remains for the learner."
+    },
+    {
+      "file": "grammar/productive-descriptions.json",
+      "exerciseId": "productive-descriptions-quiet-night-adverb",
+      "currentRawLineRange": [
+        1102,
+        1151
+      ],
+      "contextSha256": "15a24d212fd2fcb82dbcd610b509659ea77409794cc22c4bf3d0b99622ee90b5",
+      "affected": false,
+      "rawObjectSha256": "90fae0c7bd23d3b942cc0be255e5201468d58c72ca54ec65f84d859563d2f726",
+      "initialRawObjectSha256": "90fae0c7bd23d3b942cc0be255e5201468d58c72ca54ec65f84d859563d2f726",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 2,
+      "currentFullSegmentationSha256": "91ccbfa8683b425fbdcad094b2f1180c60160a78c5d4fa5d9f51853b61c116af",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-productive-descriptions-09.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 3,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. 静かに is the requested adverbial form; the night/speaking hints do not gloss the missing modifier. No universal Russian adverb-suffix equivalence is taught."
+    },
+    {
+      "file": "grammar/productive-descriptions.json",
+      "exerciseId": "productive-descriptions-neat-name-adverb",
+      "currentRawLineRange": [
+        1152,
+        1202
+      ],
+      "contextSha256": "aba301a43a790fe8a024e6f416fee7b785f48f3cc09da671f72837637425cab5",
+      "affected": false,
+      "rawObjectSha256": "18f3a0aa40160824bf3321d912238538c03bee2eb30ec46d8ca0d116d52b13eb",
+      "initialRawObjectSha256": "18f3a0aa40160824bf3321d912238538c03bee2eb30ec46d8ca0d116d52b13eb",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 2,
+      "currentFullSegmentationSha256": "07e6755318923d98a6fce8e126c540f1533466925cd6ca9a8a40ffd1f3118482",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-productive-descriptions-09.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 4,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. きれい becomes きれいに to describe neat writing; final い does not make it an い-adjective. Name/writing hints remain lexical, with no missing-answer string."
+    },
+    {
+      "file": "grammar/productive-descriptions.json",
+      "exerciseId": "productive-descriptions-tower-height-noun",
+      "currentRawLineRange": [
+        1203,
+        1251
+      ],
+      "contextSha256": "0e2de36f5762e7b15c0a785aae2c27ce1e18ce39fa546a3a68ec903db6983b5f",
+      "affected": false,
+      "rawObjectSha256": "173f6b163d846a63ac8848e7a351bcc19b3f18dd0f251caf6ee949e9ff4e70c9",
+      "initialRawObjectSha256": "173f6b163d846a63ac8848e7a351bcc19b3f18dd0f251caf6ee949e9ff4e70c9",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 2,
+      "currentFullSegmentationSha256": "cffedbfa7511deac200de475442550b24d1d1a30c78404b9fd8948a514131058",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-productive-descriptions-09.txt",
+        "w43-read-productive-descriptions-10.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 2,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. 高い becomes 高さ in the measured-height slot; tower and measurement hints are ordinary surrounding vocabulary, not a definition of the blank."
+    },
+    {
+      "file": "grammar/productive-descriptions.json",
+      "exerciseId": "productive-descriptions-ribbon-length-noun",
+      "currentRawLineRange": [
+        1252,
+        1300
+      ],
+      "contextSha256": "4b4734d3e7c62effd11e4d694b4322051751f14cfa9d31f26f38eae5de584489",
+      "affected": false,
+      "rawObjectSha256": "31541db6e6658a83ed5504f3dc9a4ca6d20692e343b07240bc73db67935c1e30",
+      "initialRawObjectSha256": "31541db6e6658a83ed5504f3dc9a4ca6d20692e343b07240bc73db67935c1e30",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 2,
+      "currentFullSegmentationSha256": "89c9058868d66cd306df9abc9952f70b4e1ba65739ff82e6e190dcb9acda6966",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-productive-descriptions-10.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 2,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. 長さ occupies the object slot after リボンの; source duration-only 永 spelling is not generalized to physical length. All accepted forms read."
+    },
+    {
+      "file": "grammar/productive-descriptions.json",
+      "exerciseId": "productive-descriptions-person-goodness-noun",
+      "currentRawLineRange": [
+        1301,
+        1359
+      ],
+      "contextSha256": "d99bf488b862196c0b68739d07268a7fdc233693c4c7184b1c23a42246dc0be3",
+      "affected": false,
+      "rawObjectSha256": "50f463fc2e4f565d3607f47a5eb232bab4e75f295d7fbf46e5147721150846ec",
+      "initialRawObjectSha256": "50f463fc2e4f565d3607f47a5eb232bab4e75f295d7fbf46e5147721150846ec",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 3,
+      "currentFullSegmentationSha256": "22f219d151d74de90ab6b340a7e3cf54f8b71c818bd606eecd6a3d034e76b28a",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-productive-descriptions-10.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 4,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. よさ, not いさ, uses the よい base. The article/feedback permit a quality without imposing a numerical-measurement-only meaning on さ."
+    },
+    {
+      "file": "grammar/productive-descriptions.json",
+      "exerciseId": "productive-descriptions-tool-convenience-noun",
+      "currentRawLineRange": [
+        1360,
+        1416
+      ],
+      "contextSha256": "327444f690c55fd65fd6412b8725acc2aa54e89885a71056f454b6db8f06131a",
+      "affected": false,
+      "rawObjectSha256": "004c7aa842aaf50d5b748229cb78a1e4042204daf16d6fa70c2785736847d22c",
+      "initialRawObjectSha256": "004c7aa842aaf50d5b748229cb78a1e4042204daf16d6fa70c2785736847d22c",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 3,
+      "currentFullSegmentationSha256": "1b65c7fd223099e44affefd7ecc8e92f9fb45a6801a8912b6b9437c0580f6d6d",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-productive-descriptions-10.txt",
+        "w43-read-productive-descriptions-11.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 2,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. 便利さ is a noun phrase with the tool; convenience is a quality, not necessarily measurable numerically. Explanation/request hints do not define the missing noun."
+    },
+    {
+      "file": "grammar/productive-descriptions.json",
+      "exerciseId": "productive-descriptions-town-beauty-noun",
+      "currentRawLineRange": [
+        1417,
+        1467
+      ],
+      "contextSha256": "44b22de19e1121c909784830b90bda9ffca600a44bfcd98ef0f3487a3cd53470",
+      "affected": false,
+      "rawObjectSha256": "052e100a8946350116abfa0274fc5e8d9aea9239d85e8dd0052df29348ebaa68",
+      "initialRawObjectSha256": "052e100a8946350116abfa0274fc5e8d9aea9239d85e8dd0052df29348ebaa68",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 2,
+      "currentFullSegmentationSha256": "cc1086bc3cb73ce7104085b60e37a7bd7079ada71c0bbc99b4ace3577cdb7d02",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-productive-descriptions-11.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 4,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. きれいさ illustrates the な-adjective base despite final い. Town/surprise lexical hints leave the target derivation unglossed."
+    },
+    {
+      "file": "grammar/productive-descriptions.json",
+      "exerciseId": "productive-descriptions-ribbon-length-role",
+      "currentRawLineRange": [
+        1468,
+        1524
+      ],
+      "contextSha256": "e2a9fc4851077d14ad576e82160023907d1234672e15c950cedab8b1dab2ca4a",
+      "affected": false,
+      "rawObjectSha256": "52e390dbc9a9d81b48146a586055c24c2dd942c2b9a18ffcc56c994b26fa6f73",
+      "initialRawObjectSha256": "52e390dbc9a9d81b48146a586055c24c2dd942c2b9a18ffcc56c994b26fa6f73",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 3,
+      "currentFullSegmentationSha256": "5e8a463dab7fdeaa394c2c09392983e77e27af442893c06e95083f1ad3c9d5a6",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-productive-descriptions-11.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 2,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. Classify the quoted 長さ, not generate it. The quoted target is explicitly protected; measuring context supports noun-role interpretation without glossing the target."
+    },
+    {
+      "file": "grammar/productive-descriptions.json",
+      "exerciseId": "productive-descriptions-tool-convenience-role",
+      "currentRawLineRange": [
+        1525,
+        1581
+      ],
+      "contextSha256": "782378b6efb710d8972984728abca33dee84210044455176641f58da0507fa3f",
+      "affected": false,
+      "rawObjectSha256": "e3aa63e9e5c6db3ccc924cb965dd9edab5ee4521427de314c4eac8a127d25943",
+      "initialRawObjectSha256": "e3aa63e9e5c6db3ccc924cb965dd9edab5ee4521427de314c4eac8a127d25943",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 3,
+      "currentFullSegmentationSha256": "83c84a3a4a7427f111cac52666e6dbf728a0079d8aab55911172996fbf602ab7",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-productive-descriptions-11.txt",
+        "w43-read-productive-descriptions-12.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 2,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. Classify 便利さ as a quality noun. Convenience itself stays protected; 大切 is non-target predicative vocabulary."
+    },
+    {
+      "file": "grammar/productive-descriptions.json",
+      "exerciseId": "productive-descriptions-long-conversation-role",
+      "currentRawLineRange": [
+        1582,
+        1630
+      ],
+      "contextSha256": "89a004f68caa9973bc11ea6091bdd6c001142bf8970fd2dc2b06a8619bf3ffbf",
+      "affected": false,
+      "rawObjectSha256": "4d46a898b80bc033a742d96c86afda8fdeec45bdf8b019b62d1d11304fed552a",
+      "initialRawObjectSha256": "4d46a898b80bc033a742d96c86afda8fdeec45bdf8b019b62d1d11304fed552a",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 2,
+      "currentFullSegmentationSha256": "5907f4456847520532bbaf7edb406fd1046f4fb82059268e2cd3a3d0831db117",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-productive-descriptions-12.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 2,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. Classify the quoted 長く as an adverbial form modifying speaking. Giving the fragment is intentional in classification, not a production answer leak."
+    },
+    {
+      "file": "grammar/productive-descriptions.json",
+      "exerciseId": "productive-descriptions-careful-writing-role",
+      "currentRawLineRange": [
+        1631,
+        1687
+      ],
+      "contextSha256": "f4fc7429201e3bdce9e02d1e60b9518f55f7d91b4151f43b843e09247b3b2504",
+      "affected": false,
+      "rawObjectSha256": "2977c839fac6ac3074eb89401adf1c71e5d8c07e0885dd10711cd6379a8b45b5",
+      "initialRawObjectSha256": "2977c839fac6ac3074eb89401adf1c71e5d8c07e0885dd10711cd6379a8b45b5",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 3,
+      "currentFullSegmentationSha256": "5ccbe6c71a257724053fe8dc0e5dfa52cbdb73659bea1abc3a475c9f6b954b9c",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-productive-descriptions-12.txt",
+        "w43-read-productive-descriptions-13.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 2,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. Classify 丁寧に; both the quoted fragment and blank stay protected. The request frame and name/writing hints do not supply a translated role label."
+    },
+    {
+      "file": "grammar/descriptive-contexts.json",
+      "exerciseId": "descriptive-contexts-sample-box-kind",
+      "currentRawLineRange": [
+        367,
+        447
+      ],
+      "contextSha256": "f7d2340af51a14c9456fa11fff571e72a26d8088d785bddc779e9a0b1c38d277",
+      "affected": false,
+      "rawObjectSha256": "eb2848e7491fbab32c604f8614608f31833ef2d29c23cd5c7b2d1ba2a18f08ac",
+      "initialRawObjectSha256": "eb2848e7491fbab32c604f8614608f31833ef2d29c23cd5c7b2d1ba2a18f08ac",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 5,
+      "currentFullSegmentationSha256": "586c2b46c2653b6d29e07df59f5f9787aa501489382016f13e69ac6c94ad2217",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-descriptive-contexts-01.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 10,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. Assemble the speaker-demonstrated kind phrase with the supplied noun. Showing and wanting hints leave こういう/こういった/こうした selection and assembly to the learner."
+    },
+    {
+      "file": "grammar/descriptive-contexts.json",
+      "exerciseId": "descriptive-contexts-listener-work-kind",
+      "currentRawLineRange": [
+        448,
+        536
+      ],
+      "contextSha256": "72946b24e2abc9b8d5bc168d0ac5f0b7fc3a8298f40c2cb9c94dc996c4bb9e19",
+      "affected": false,
+      "rawObjectSha256": "26f468e912f4678eeb461d8dd605d59c8543f27664056ad602192ce20b79dc65",
+      "initialRawObjectSha256": "26f468e912f4678eeb461d8dd605d59c8543f27664056ad602192ce20b79dc65",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 6,
+      "currentFullSegmentationSha256": "24fcc2348ec4d82ec3d83be62ba6c1193c716b67c15c17b7440d5f9285c31b6b",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-descriptive-contexts-01.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 10,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. Assemble the listener-referential kind phrase from A's description. 働ける and 興味 support the scenario; target そう-family expression is absent from hints."
+    },
+    {
+      "file": "grammar/descriptive-contexts.json",
+      "exerciseId": "descriptive-contexts-unknown-tools",
+      "currentRawLineRange": [
+        537,
+        637
+      ],
+      "contextSha256": "cc4a00d19dd8423cdfecd064a6b1fd55466891a715eb07e975e095120ee646c9",
+      "affected": false,
+      "rawObjectSha256": "3c6bf37858fca36a3c0ec69a1061066c575aa9fc9edfacd6a8093cc7a94dae6b",
+      "initialRawObjectSha256": "3c6bf37858fca36a3c0ec69a1061066c575aa9fc9edfacd6a8093cc7a94dae6b",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 8,
+      "currentFullSegmentationSha256": "377cbc16a99da00fc8e57c70cedcf366a6e332136cd0dce5d4ff9d751c91882c",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-descriptive-contexts-01.txt",
+        "w43-read-descriptive-contexts-02.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 6,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. Form the unknown-kind question using どんな with the supplied noun. まだ/聞いていません do not answer which question phrase to form; no inference judgment is being scored here."
+    },
+    {
+      "file": "grammar/descriptive-contexts.json",
+      "exerciseId": "descriptive-contexts-clarify-meaning",
+      "currentRawLineRange": [
+        638,
+        706
+      ],
+      "contextSha256": "4b0f72016faaf530898404f1016762c02cf61073aa8765f0ad39201e81faad88",
+      "affected": false,
+      "rawObjectSha256": "0809c0d34560062ebaecddc6957bad4e5dd79c1daa878eba16093b685136c15b",
+      "initialRawObjectSha256": "0809c0d34560062ebaecddc6957bad4e5dd79c1daa878eba16093b685136c15b",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 4,
+      "currentFullSegmentationSha256": "d189604f5a2c2bc75a719ca422980e6e69fb11fffa2f1d25f326f4e085465a05",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-descriptive-contexts-02.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 6,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. Form a meaning-clarification question using the supplied 意味 noun. The quoted short-summary phrase is not the accepted answer; all listed kind-expression variants retain their source qualifications."
+    },
+    {
+      "file": "grammar/descriptive-contexts.json",
+      "exerciseId": "descriptive-contexts-book-type-scope-type",
+      "currentRawLineRange": [
+        707,
+        859
+      ],
+      "contextSha256": "0c400efd394c4f5e0524d772e40d6b759eb7421acc9d3a3d1566c00cee17d65d",
+      "affected": false,
+      "rawObjectSha256": "ca1ecb32db358023a5297cf7e0e192cfd414fdbca00b81289272c3412edfc4e1",
+      "initialRawObjectSha256": "ca1ecb32db358023a5297cf7e0e192cfd414fdbca00b81289272c3412edfc4e1",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 15,
+      "currentFullSegmentationSha256": "d58d2d790ee843a38aca0666d567a63ec28ce781a2368874d38546109af9c6ff",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-descriptive-contexts-02.txt",
+        "w43-read-descriptive-contexts-03.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 2,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. Supported kind-level preference: lexical photo/description/short hints do not gloss こういう. Complete claim, both outcomes and shared passage read."
+    },
+    {
+      "file": "grammar/descriptive-contexts.json",
+      "exerciseId": "descriptive-contexts-book-type-scope-only-copy",
+      "currentRawLineRange": [
+        860,
+        1012
+      ],
+      "contextSha256": "1a119454893aa3102d2f4a032cc7090c2e11112c3462dab3c86458d18af3ed8a",
+      "affected": false,
+      "rawObjectSha256": "6426bbe18350b1efe9115b683a7c06ea4d3c5d7191f540110b333d49829ad3a6",
+      "initialRawObjectSha256": "6426bbe18350b1efe9115b683a7c06ea4d3c5d7191f540110b333d49829ad3a6",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 15,
+      "currentFullSegmentationSha256": "7b9571a5760be6fa2e4815cac9512242499aa2773b63657dfd7855d0d97916f6",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-descriptive-contexts-03.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 2,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. Only-this-copy claim is not established, rather than necessarily false. こういう and だけ stay unhinted; 一冊 is a count label, not an assertion of exclusive preference."
+    },
+    {
+      "file": "grammar/descriptive-contexts.json",
+      "exerciseId": "descriptive-contexts-reply-to-work-style-antecedent",
+      "currentRawLineRange": [
+        1013,
+        1133
+      ],
+      "contextSha256": "84cc7c23f41ed7762f31fb133b364cf85d8829c85a3b9a8ff7218125dc8f14db",
+      "affected": true,
+      "rawObjectSha256": "26c91173b665e43d1c2ca4045d36f33d44977aa3e243e3a68379936c6b63a188",
+      "initialRawObjectSha256": "2a04fd832021309b9c699b9dd11c0a515b9ddec8ce13be86cf878fd9cc699260",
+      "rawObjectEqualsInitial": false,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 11,
+      "currentFullSegmentationSha256": "8856f87d89cf1edd0f917dc277099e717afebf31ffc84f968ecca973825750ba",
+      "reviewBasis": "new-complete-context-reading",
+      "actualNewReturnedPages": [
+        "w43-recheck-contexts-01.txt"
+      ],
+      "initialActuallyReadPages": [
+        "w43-read-descriptive-contexts-03.txt",
+        "w43-read-descriptive-contexts-04.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 2,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002: full context and segmentation re-read. W43-R2 resolved: B's できます[34:38] is now protected, not a hint. A's しています[13:18] remains about A's regular activity; the two speakers are not conflated. The antecedent claim, all answers and feedback are unchanged."
+    },
+    {
+      "file": "grammar/descriptive-contexts.json",
+      "exerciseId": "descriptive-contexts-reply-to-work-style-already-doing",
+      "currentRawLineRange": [
+        1134,
+        1254
+      ],
+      "contextSha256": "1fdd1304542c33180ed293165b4a1921fb729cf7db20e0e3e7d0e619ceca2215",
+      "affected": true,
+      "rawObjectSha256": "1b7163d41144756e2261e64b0c54646fa13eec2c1294d4c4e7645a52dc16d80a",
+      "initialRawObjectSha256": "80e037d4df05ee65979c73b9846ccb4e25aa660f6d657b9fa050ab6f6b46a9ac",
+      "rawObjectEqualsInitial": false,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 11,
+      "currentFullSegmentationSha256": "308c4b0a825f2b3d0ab025b9efb2568fc2400f91c673bfc4ccff93cc19ba5394",
+      "reviewBasis": "new-complete-context-reading",
+      "actualNewReturnedPages": [
+        "w43-recheck-contexts-01.txt",
+        "w43-recheck-contexts-02.txt"
+      ],
+      "initialActuallyReadPages": [
+        "w43-read-descriptive-contexts-04.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 2,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002: full context and segmentation re-read. W43-R2 resolved: B's ability-versus-actuality premise is no longer translated by a pre-answer できます hint. A's regular-action hint and claim-side もう/働いています remain legitimate support; neither proves B's claim. Not-established does not mean false."
+    },
+    {
+      "file": "grammar/descriptive-contexts.json",
+      "exerciseId": "descriptive-contexts-bag-properties-question-qualities",
+      "currentRawLineRange": [
+        1255,
+        1375
+      ],
+      "contextSha256": "cd41685afbb4ad6ec0fbca7982c081514bc1be9a158f97455721b0ef6ff4eec6",
+      "affected": false,
+      "rawObjectSha256": "721c706074f0d0c709d21eedc2bbc840bea1af40cff78c12be20e3baa2578279",
+      "initialRawObjectSha256": "721c706074f0d0c709d21eedc2bbc840bea1af40cff78c12be20e3baa2578279",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 11,
+      "currentFullSegmentationSha256": "e6f96b2027edf0e85ecfa5c0e505117b216e2817d64a3a23ffab95eb37b1f5af",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-descriptive-contexts-05.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 2,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. どんな asks for kind/properties; reply qualities do not alone prove that interpretation without reading the question. Target interrogative remains protected."
+    },
+    {
+      "file": "grammar/descriptive-contexts.json",
+      "exerciseId": "descriptive-contexts-bag-properties-question-number-only",
+      "currentRawLineRange": [
+        1376,
+        1504
+      ],
+      "contextSha256": "f99bbf91b182193c5c69a9a344f8ecdf320d186129c8fc0582c6c238234d830e",
+      "affected": false,
+      "rawObjectSha256": "ca7ae49c35d5d938fd9b408dc0126b09f1356573565e38f60d9645074688ed72",
+      "initialRawObjectSha256": "ca7ae49c35d5d938fd9b408dc0126b09f1356573565e38f60d9645074688ed72",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 12,
+      "currentFullSegmentationSha256": "a1bcb103ed7d979970360ecf462cfc0214012e5b21bfe8fb1d5b12a5ac6b8b7c",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-descriptive-contexts-05.txt",
+        "w43-read-descriptive-contexts-06.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 2,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. A request for only a stock number is not established. Number/store hints translate the claim, not its truth; どんな and restrictive だけ remain protected."
+    },
+    {
+      "file": "grammar/descriptive-contexts.json",
+      "exerciseId": "descriptive-contexts-paper-box",
+      "currentRawLineRange": [
+        1505,
+        1567
+      ],
+      "contextSha256": "86460499c6f5671688ae39465de411c9ba3696f029affb6bfedc3936d1bf4a66",
+      "affected": false,
+      "rawObjectSha256": "b83340f09c080685717faeec95e0526fcfcdba31122b300da07fcf5707ab8da1",
+      "initialRawObjectSha256": "b83340f09c080685717faeec95e0526fcfcdba31122b300da07fcf5707ab8da1",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 2,
+      "currentFullSegmentationSha256": "c0a8e4b4d11607cb221f98fbbdd75723dddc368332d83d8105894812f3c2015c",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-descriptive-contexts-06.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 16,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. Form the supplied paper-material state with できている. Accepted で/から variants retain contextual overlap; no absolute visible/raw-material dichotomy added."
+    },
+    {
+      "file": "grammar/descriptive-contexts.json",
+      "exerciseId": "descriptive-contexts-mixed-cloth",
+      "currentRawLineRange": [
+        1568,
+        1638
+      ],
+      "contextSha256": "ece749d0d848249c3e83b06ead93da4eea07c0f045b815580998d33f3858d767",
+      "affected": false,
+      "rawObjectSha256": "964026e3e8ed6c14d38469a9d7c5a30be1333dbc9c5d3f6b47be1ffd61c6dd3b",
+      "initialRawObjectSha256": "964026e3e8ed6c14d38469a9d7c5a30be1333dbc9c5d3f6b47be1ffd61c6dd3b",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 2,
+      "currentFullSegmentationSha256": "932d4a652dcf48e7572368b1768c74dddda9dd0c2130ae537452e7d0de2969fc",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-descriptive-contexts-06.txt",
+        "w43-read-descriptive-contexts-07.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 24,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. Form the cotton-and-linen material state, preserving both components. Complete accepted variants and the one-material alternative read."
+    },
+    {
+      "file": "grammar/descriptive-contexts.json",
+      "exerciseId": "descriptive-contexts-nonmetal-lid",
+      "currentRawLineRange": [
+        1639,
+        1725
+      ],
+      "contextSha256": "c12c899d2af8d030627fb67edd7a1acd3ed659d10a713958a4a689f6519c2d15",
+      "affected": true,
+      "rawObjectSha256": "cb742b1fd27fd16e829ffbe6b018e48a054d46b3fd2c4eeb423939d9445d9b8f",
+      "initialRawObjectSha256": "69c23464fecfcc538dcdbfea161b467a888aa5aa0dbaf4a220bb70b07068bced",
+      "rawObjectEqualsInitial": false,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 3,
+      "currentFullSegmentationSha256": "22479ee8474860a4e7087b455d72bf370e5a115af98529b668c0e63505aa95c7",
+      "reviewBasis": "new-complete-context-reading",
+      "actualNewReturnedPages": [
+        "w43-recheck-contexts-02.txt"
+      ],
+      "initialActuallyReadPages": [
+        "w43-read-descriptive-contexts-07.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 32,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002: full typed and visible-choice operations, all32 accepted strings, both options and full segmentation re-read. W43-R1 resolved: 本体[5:7],ふた[13:15],木[16:17] are protected. 材料,メモ and supplied金属 remain; no word-link fallback exists. The learner must identify the component when typing and form the specified negative predicate."
+    },
+    {
+      "file": "grammar/descriptive-contexts.json",
+      "exerciseId": "descriptive-contexts-not-milk-product",
+      "currentRawLineRange": [
+        1726,
+        1804
+      ],
+      "contextSha256": "d04be78ce18ae897cc3cb82029a07d2bf3388b493376c00d2fdaea8a28a9d6c3",
+      "affected": false,
+      "rawObjectSha256": "9e4b547a09ac8e461d9b897f034d863b25b26a329984431d52e189a512e1a15d",
+      "initialRawObjectSha256": "9e4b547a09ac8e461d9b897f034d863b25b26a329984431d52e189a512e1a15d",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 2,
+      "currentFullSegmentationSha256": "44a526afac965630618ded94a1498f25b6dca03fcc4e59f489274a43739af011",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-descriptive-contexts-07.txt",
+        "w43-read-descriptive-contexts-08.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 32,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. Form the negative milk-source/material description using the specified subject context. All negative alternatives checked without asserting the unseen actual material."
+    },
+    {
+      "file": "grammar/descriptive-contexts.json",
+      "exerciseId": "descriptive-contexts-cloth-two-materials-both",
+      "currentRawLineRange": [
+        1805,
+        1917
+      ],
+      "contextSha256": "4f7d4d4f13fcd49cd138373a58665296616cd75065b1815c2dc3b3e23f529b11",
+      "affected": false,
+      "rawObjectSha256": "c3390dd392222b6b425ace4568a681a2990735cfc5c4120814863d9cb34c0123",
+      "initialRawObjectSha256": "c3390dd392222b6b425ace4568a681a2990735cfc5c4120814863d9cb34c0123",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 10,
+      "currentFullSegmentationSha256": "33524e01caf6bb5ac661b4715a075020252a905685983bde10767571174ed581",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-descriptive-contexts-08.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 2,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. The sentence supports both listed materials. Lexical cotton/linen hints leave と, も and the material-state construction to interpret; no percentage claim is inferred."
+    },
+    {
+      "file": "grammar/descriptive-contexts.json",
+      "exerciseId": "descriptive-contexts-cloth-two-materials-cotton-only",
+      "currentRawLineRange": [
+        1918,
+        2014
+      ],
+      "contextSha256": "5888d4a5001b22eccd971fbd7c4fa5e245b6adc5aa66e1b3701e53aaf85b0e79",
+      "affected": false,
+      "rawObjectSha256": "d4548a0b5b87b8e060296733cd16000d769b82b991d529b163949ae83131d3d9",
+      "initialRawObjectSha256": "d4548a0b5b87b8e060296733cd16000d769b82b991d529b163949ae83131d3d9",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 8,
+      "currentFullSegmentationSha256": "8c1a6920821c524011f0b04b1bf29baae16853a4ce6f2eb6af77eda6133bfb7c",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-descriptive-contexts-08.txt",
+        "w43-read-descriptive-contexts-09.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 2,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. Only-cotton conclusion conflicts with the listed second material; the task's not-established response also covers that failure. The restrictive だけ remains protected."
+    },
+    {
+      "file": "grammar/descriptive-contexts.json",
+      "exerciseId": "descriptive-contexts-lid-versus-body-lid",
+      "currentRawLineRange": [
+        2015,
+        2135
+      ],
+      "contextSha256": "d274ebe2ec1cc404fb6d50e7ba822d40fd280d0c67b2b50f5d7a7d7ca2e3b65f",
+      "affected": true,
+      "rawObjectSha256": "c469165eac49f909449d1d0bc21dfe68cabf7efdc5370b3c02e6f7027f807e6e",
+      "initialRawObjectSha256": "60882f2674bc71b4824ec57aaf1bd1e7706933af01dcedbba75e938fa7d2dbd9",
+      "rawObjectEqualsInitial": false,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 11,
+      "currentFullSegmentationSha256": "f58a21b2749101d7ec38a89738582bbb7779b201b8c6e692f1364f269692ca4b",
+      "reviewBasis": "new-complete-context-reading",
+      "actualNewReturnedPages": [
+        "w43-recheck-contexts-02.txt",
+        "w43-recheck-contexts-03.txt"
+      ],
+      "initialActuallyReadPages": [
+        "w43-read-descriptive-contexts-09.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 2,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002: full paired-context interpretation and segmentation re-read. W43-R3 resolved: shared 不明[26:28] is protected. Ordinary material/component nouns and claim-side 分かる clarify words but do not supply the body's unknown status. The supported lid claim and all grading fields are unchanged."
+    },
+    {
+      "file": "grammar/descriptive-contexts.json",
+      "exerciseId": "descriptive-contexts-lid-versus-body-body-too",
+      "currentRawLineRange": [
+        2136,
+        2256
+      ],
+      "contextSha256": "ec8d9d9d4b0a738cda8da79abfe4354399ce02e769d3c6b13739f471a6e548e1",
+      "affected": true,
+      "rawObjectSha256": "0b12405f4ad8b3b230861634468c69ac8e11551aadf0271c9baf82b1f7a6bad0",
+      "initialRawObjectSha256": "3adadd5675ef54b4d4062734075afefd2f58cf603d1cabd9f897f0d0eeabb675",
+      "rawObjectEqualsInitial": false,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 11,
+      "currentFullSegmentationSha256": "e8889229c278cbe098b3f4de2c6ba84ad539d7ff8077eb1cf7fd2a03acc4f14b",
+      "reviewBasis": "new-complete-context-reading",
+      "actualNewReturnedPages": [
+        "w43-recheck-contexts-03.txt"
+      ],
+      "initialActuallyReadPages": [
+        "w43-read-descriptive-contexts-09.txt",
+        "w43-read-descriptive-contexts-10.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 2,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002: full context and segmentation re-read. W43-R3 resolved: passage-side 不明[26:28] no longer gives the decisive uncertainty as a hint. Affirmative claim-side 分かります[46:51] remains; understanding that claim is not proof of it. No conclusion that the body is non-wooden is introduced."
+    },
+    {
+      "file": "grammar/descriptive-contexts.json",
+      "exerciseId": "descriptive-contexts-recycled-card-direction-paper-source",
+      "currentRawLineRange": [
+        2257,
+        2385
+      ],
+      "contextSha256": "0e096c2bd28f48ec2044a6c2d386219cdf8c32bd12dee6d99042230c14aecf2e",
+      "affected": false,
+      "rawObjectSha256": "8a5709d4e7ab075a90bff5c0b276f3dd36ae71539e8bb8f3b00907680a2bc425",
+      "initialRawObjectSha256": "8a5709d4e7ab075a90bff5c0b276f3dd36ae71539e8bb8f3b00907680a2bc425",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 12,
+      "currentFullSegmentationSha256": "2a69159158152f7d37b50aa98676f54e489e62ea90b78848a7ea34826d50032b",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-descriptive-contexts-10.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 2,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. Read old paper as material and card as resulting object through からできています. Lexical noun/result hints do not reverse or explicitly translate that protected relation."
+    },
+    {
+      "file": "grammar/descriptive-contexts.json",
+      "exerciseId": "descriptive-contexts-recycled-card-direction-reversed",
+      "currentRawLineRange": [
+        2386,
+        2514
+      ],
+      "contextSha256": "b9bc416ab865d31937f28ce3c14290992752ed2bc6c6d6f0233692199288408d",
+      "affected": false,
+      "rawObjectSha256": "4f82325da314d46653700d866fdfed7f9681df260b7be925fa8558d903191154",
+      "initialRawObjectSha256": "4f82325da314d46653700d866fdfed7f9681df260b7be925fa8558d903191154",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 12,
+      "currentFullSegmentationSha256": "7880e0c80c19265ea7666d07c3f420022128b9234b1bf9b4d2ad409572d9fb44",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-descriptive-contexts-10.txt",
+        "w43-read-descriptive-contexts-11.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 2,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. The reversed material/product claim is not supported. All result-word and noun hints were checked in this reversed claim as well as the positive partner."
+    },
+    {
+      "file": "grammar/descriptive-contexts.json",
+      "exerciseId": "descriptive-contexts-reception-watch",
+      "currentRawLineRange": [
+        2515,
+        2565
+      ],
+      "contextSha256": "14c23e777a006b3e1104681c56cc7dcf29c51a9ffa2b42ec86aa14d7759ca73b",
+      "affected": false,
+      "rawObjectSha256": "c8e8bb84f5e1219fbd58f382d6a5b92eec7fb30a41808793f014bd9a3b21b222",
+      "initialRawObjectSha256": "c8e8bb84f5e1219fbd58f382d6a5b92eec7fb30a41808793f014bd9a3b21b222",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 2,
+      "currentFullSegmentationSha256": "3c80d62a376bc5f7434bcc7c096d13dc24d2a752cc75f72ddfbbdb6c390c38d6",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-descriptive-contexts-11.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 4,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. Form the conventional watch-wearing state, not manufacture or unrestricted possession. Reception/person hints do not give をしています."
+    },
+    {
+      "file": "grammar/descriptive-contexts.json",
+      "exerciseId": "descriptive-contexts-telephone-voice",
+      "currentRawLineRange": [
+        2566,
+        2624
+      ],
+      "contextSha256": "3abcff2a2380524cca9087c2d88054f3474ccd15bf184b3e3a623473576e4293",
+      "affected": false,
+      "rawObjectSha256": "9d829425e054338cfc078a28ebdfc261a8c1f1501d0648226b305abd2ea5aec3",
+      "initialRawObjectSha256": "9d829425e054338cfc078a28ebdfc261a8c1f1501d0648226b305abd2ea5aec3",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 3,
+      "currentFullSegmentationSha256": "4d3070236ff1e134b3a5f65382a1d0a90206c5bbab2048d213a0ec87d3553485",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-descriptive-contexts-11.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 4,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. Form the beautiful-voice descriptive state, not an ongoing act of making a voice. Telephone/speaking/sister hints do not supply the missing feature construction."
+    },
+    {
+      "file": "grammar/descriptive-contexts.json",
+      "exerciseId": "descriptive-contexts-photo-not-troubled",
+      "currentRawLineRange": [
+        2625,
+        2679
+      ],
+      "contextSha256": "bdbcaf8a473e88d03173417224df5e5d907813aca3d1e1224d0555fe61b08ae9",
+      "affected": false,
+      "rawObjectSha256": "ba29eb45dfb005c929c231ab8e12d086809287689e587f4e271cc2fc0b477c89",
+      "initialRawObjectSha256": "ba29eb45dfb005c929c231ab8e12d086809287689e587f4e271cc2fc0b477c89",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 2,
+      "currentFullSegmentationSha256": "cdd5ec6833c952e7da51fa1d9dd9bbee5a6a7bc327a72d1a0b113bfe54f5eba5",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-descriptive-contexts-11.txt",
+        "w43-read-descriptive-contexts-12.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 8,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. Form the requested negative troubled-expression state. Full accepted polite negatives and the affirmative alternative read; no inference about inner feeling is added."
+    },
+    {
+      "file": "grammar/descriptive-contexts.json",
+      "exerciseId": "descriptive-contexts-no-piercing-jewelry",
+      "currentRawLineRange": [
+        2680,
+        2742
+      ],
+      "contextSha256": "c0f5c0fa83be0096600fa61a2d9fa739d6d2a3854307d7bb7c62d734b8f97040",
+      "affected": false,
+      "rawObjectSha256": "8feac749b65356b947d7dbdcf4121a47276a390e953a01a4e223ea8f10c02123",
+      "initialRawObjectSha256": "8feac749b65356b947d7dbdcf4121a47276a390e953a01a4e223ea8f10c02123",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 3,
+      "currentFullSegmentationSha256": "6137126fb8212ec480d4b502c38c11af8720a20acae5e1482be3f356e37bbe6f",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-descriptive-contexts-12.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 8,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. Form the negative accessory-wearing state for the given photograph. It does not assert that the person owns no jewelry or never wears any."
+    },
+    {
+      "file": "grammar/descriptive-contexts.json",
+      "exerciseId": "descriptive-contexts-voice-without-singing-quality",
+      "currentRawLineRange": [
+        2743,
+        2887
+      ],
+      "contextSha256": "50b3b2d44807276d3b81e849669752c5f3af2c028c9066a5c909e9be5c200be4",
+      "affected": false,
+      "rawObjectSha256": "1f637ac250c7e04e7f554ba87513d98a580e126f03ec9ec78f226b538d6a5fcd",
+      "initialRawObjectSha256": "1f637ac250c7e04e7f554ba87513d98a580e126f03ec9ec78f226b538d6a5fcd",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 14,
+      "currentFullSegmentationSha256": "505d37b9a4d1fb7ea3bd720346b514de81c80efbf7d9fad2695e409ac5311142",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-descriptive-contexts-12.txt",
+        "w43-read-descriptive-contexts-13.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 2,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. Voice feature is supported even without current speaking. をしています is protected; the separate no-speaking gloss does not alone establish what the first sentence means."
+    },
+    {
+      "file": "grammar/descriptive-contexts.json",
+      "exerciseId": "descriptive-contexts-voice-without-singing-singing",
+      "currentRawLineRange": [
+        2888,
+        3032
+      ],
+      "contextSha256": "b4e95ce35045c2800a7530ac6cf75d7680cd8b0d7804eb80dd18c1f607273880",
+      "affected": false,
+      "rawObjectSha256": "09b59829564b98e31bdb4892249feebe1c85bff51e66d06b6b81f17508049455",
+      "initialRawObjectSha256": "09b59829564b98e31bdb4892249feebe1c85bff51e66d06b6b81f17508049455",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 14,
+      "currentFullSegmentationSha256": "948cb11b1e626add709d87f30a4352e4ec390335b1eac12f17ba8bddf05a08fc",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-descriptive-contexts-13.txt",
+        "w43-read-descriptive-contexts-14.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 2,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. The first sentence does not assert singing. Do not equate not speaking with not singing; preserved feedback explicitly avoids that universal claim. Claim-side singing gloss is lexical, not proof of an event."
+    },
+    {
+      "file": "grammar/descriptive-contexts.json",
+      "exerciseId": "descriptive-contexts-watch-not-manufacturing-wearing",
+      "currentRawLineRange": [
+        3033,
+        3169
+      ],
+      "contextSha256": "504843d08694c11f7eff23e53c80a20550d8415a1b6f6b5948fe6d581e42bbe1",
+      "affected": false,
+      "rawObjectSha256": "de83db88dda6542a9a6f41dc3c53b264a3930ffed1cd1233a93448002b7177bf",
+      "initialRawObjectSha256": "de83db88dda6542a9a6f41dc3c53b264a3930ffed1cd1233a93448002b7177bf",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 13,
+      "currentFullSegmentationSha256": "5dbf8e798a951182b92f5e91e97a8269d22210d5863270b74be1064be1e10312",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-descriptive-contexts-14.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 2,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. 時計をしています describes wearing. Claim-side 身に着けている can clarify the claim without translating the protected source predicate; hand location does not decide the lexical use."
+    },
+    {
+      "file": "grammar/descriptive-contexts.json",
+      "exerciseId": "descriptive-contexts-watch-not-manufacturing-assembling",
+      "currentRawLineRange": [
+        3170,
+        3322
+      ],
+      "contextSha256": "503bc88daec72e85344e8ddd4961e0a3b5edb916cbc4e5139b02522a7a9d9d5e",
+      "affected": false,
+      "rawObjectSha256": "e49ebfb5232d6a62e89a805e8c91150528ac1b0607bd3032cd5b056225c3757f",
+      "initialRawObjectSha256": "e49ebfb5232d6a62e89a805e8c91150528ac1b0607bd3032cd5b056225c3757f",
+      "rawObjectEqualsInitial": true,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 15,
+      "currentFullSegmentationSha256": "a789cc3efc57fd9e0bfa13736a7ad50a5ad083e8226d48090e569a9fc75bd0f9",
+      "reviewBasis": "exact-equality-carry-forward",
+      "actualNewReturnedPages": [],
+      "initialActuallyReadPages": [
+        "w43-read-descriptive-contexts-14.txt",
+        "w43-read-descriptive-contexts-15.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 2,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002 carry-forward by exact exercise/segment equality, not repeated semantic reading. Assembly activity is not established by the wearing description. 組み立てています translates the claim but not the original predicate; all hints retained."
+    },
+    {
+      "file": "grammar/descriptive-contexts.json",
+      "exerciseId": "descriptive-contexts-expression-not-motive-appearance",
+      "currentRawLineRange": [
+        3323,
+        3427
+      ],
+      "contextSha256": "6da47202d1b2152a88fd3982f7de64156524d5c7fc59b18b40e995204e86547f",
+      "affected": true,
+      "rawObjectSha256": "e5fc5d4cc07d500be79b4c9cf043efee6d01fc03241e46f340f3dd3b78cecb0f",
+      "initialRawObjectSha256": "4e7d0cfd9b875ad7021288a9b298f53497a376ee69767a913fdaf13b2f3c859a",
+      "rawObjectEqualsInitial": false,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 9,
+      "currentFullSegmentationSha256": "46ee300d002067be344a23af42f813faa9f69c9a70709a96469b2f58d32661d1",
+      "reviewBasis": "new-complete-context-reading",
+      "actualNewReturnedPages": [
+        "w43-recheck-contexts-04.txt"
+      ],
+      "initialActuallyReadPages": [
+        "w43-read-descriptive-contexts-15.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 2,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002: full context and segmentation re-read. W43-R4 resolved: passage-side 分かりません[23:29] is protected in this shared passage. Appearance and acting vocabulary remain; the visible-expression claim and reasoning still do not establish motive or genuine inner feeling."
+    },
+    {
+      "file": "grammar/descriptive-contexts.json",
+      "exerciseId": "descriptive-contexts-expression-not-motive-genuine-feeling",
+      "currentRawLineRange": [
+        3428,
+        3540
+      ],
+      "contextSha256": "07623307e66ae5a67c2652a807ced08ef13688d03286ef4bc7429f5f4865313c",
+      "affected": true,
+      "rawObjectSha256": "8e2a542bc6042912704d0cbf4e39998d72633d79e0b34bbbcfc56a88515fe2c9",
+      "initialRawObjectSha256": "a93cafd3e05ffaba204b06cc4fa6bb32247afaa329ca9d15b6d6d541644335dd",
+      "rawObjectEqualsInitial": false,
+      "nonVocabularyFieldsEqualInitial": true,
+      "currentVocabularyEqualsIndependentlyProposedSegmentation": true,
+      "currentLexicalSpans": 10,
+      "currentFullSegmentationSha256": "f8b19bdfb2811d33280f391680aa5940aa2e98f44b6a75e91d887c730a19390f",
+      "reviewBasis": "new-complete-context-reading",
+      "actualNewReturnedPages": [
+        "w43-recheck-contexts-04.txt",
+        "w43-recheck-contexts-05.txt"
+      ],
+      "initialActuallyReadPages": [
+        "w43-read-descriptive-contexts-15.txt",
+        "w43-read-descriptive-contexts-16.txt"
+      ],
+      "reviewedFieldNames": [
+        "id",
+        "jlpt",
+        "target",
+        "relationship",
+        "prompt",
+        "translation",
+        "evidence",
+        "explanation",
+        "answer",
+        "acceptedAnswers",
+        "options",
+        "vocabulary"
+      ],
+      "optionsWithAllRationales": 2,
+      "acceptedStrings": 2,
+      "allLexicalAndExclusionSegmentsReviewed": true,
+      "newReviewNotes": "Recheck002: full context and segmentation re-read. W43-R4 resolved: negative knowledge at 分かりません[23:29] is no longer supplied before judgment. Affirmative claim-side 分かります[50:55] remains and does not validate the claim. Complete feedback still treats genuine feeling as unestablished, not necessarily false."
+    }
+  ],
+  "limits": [
+    "No device, Android or reader run; hidden/visible-choice inspection is content-level and does not certify UI behavior.",
+    "Original source-evidence, uncommon-spelling and non-native/non-effectiveness qualifications remain.",
+    "No new Japanese factual claim or source repin; no fresh dictionary fetch was necessary for this exact removal-only delta.",
+    "Private reader/order/ID observations remain private and are not resolved by these changes.",
+    "No init/apply, inventory, tracking, manifest, progress, commit or public-post operation was performed.",
+    "The sole authorized checkout mutation was a guarded clean fast-forward to the assigned candidate; the checkout remains clean at that revision."
+  ],
+  "newReadingTotals": {
+    "contexts": 7,
+    "retainedHints": 66,
+    "withheldOccurrences": 9,
+    "options": 14,
+    "acceptedStrings": 44
+  },
+  "amendmentRecordsActuallyRead": [
+    {
+      "path": "docs/translation-batches/w43-span-amendment-001.json",
+      "rawBytes": 7809,
+      "rawSha256": "21b02985a1435abcac6dd018e140d0f5b3c06c8597cbd3aebf1b5eff6253fc13",
+      "actualReturnedRange": [
+        1,
+        168
+      ],
+      "fullReturnRead": true
+    },
+    {
+      "path": "docs/translation-batches/w43-span-changes.json",
+      "rawBytes": 5778,
+      "rawSha256": "afbe77aa78fc55bb785deaca4d7dee2900aa5d39c44b234d3220e66a58616b32",
+      "actualReturnedRange": [
+        1,
+        131
+      ],
+      "fullReturnRead": true
+    },
+    {
+      "path": "docs/translation-batches/w43-span-mutations-001.json",
+      "rawBytes": 6817,
+      "rawSha256": "d7f4bd2eab9aa2816d0674a4d52ce1fa64ba392cb6cb87f1c0145337ef0b5700",
+      "actualReturnedRange": [
+        1,
+        194
+      ],
+      "fullReturnRead": true
+    },
+    {
+      "path": "docs/translation-batches/w43-review-resolution-001.json",
+      "rawBytes": 1880,
+      "rawSha256": "e91e1e11db73a3d22ef03e8c3582daef98ab49b685b8c7a89d43ec8ba1c98594",
+      "actualReturnedRange": [
+        1,
+        52
+      ],
+      "fullReturnRead": true
+    }
+  ],
+  "helperReadScope": [
+    {
+      "path": "docs/translation-batches/w43-closure-check.py",
+      "actualRanges": [
+        [
+          85,
+          119
+        ],
+        [
+          191,
+          219
+        ]
+      ],
+      "alsoRead": "complete exact diff from initial revision (nine occurrence registrations); unchanged helper context carries forward"
+    },
+    {
+      "path": "tools/test_w43_closure.py",
+      "actualRanges": [
+        [
+          1,
+          110
+        ],
+        [
+          236,
+          265
+        ]
+      ],
+      "rangeQualification": "The added test was returned as the exact diff; an initial unbounded read returned only a size-limit notice and is not counted as reading.",
+      "notClaimed": "No full-file semantic audit of this test module."
+    },
+    {
+      "path": "docs/translation-batches/w43-grammar-scope.json",
+      "actualRead": "Exact three-line amendment-link diff with surrounding context; unchanged scope retained."
+    }
+  ],
+  "independentCurrentMutationEvidence": {
+    "reviewedRevision": "a5c6d8e56923da4c9a553a0d0cc311f9f2f2f02b",
+    "sourceRevision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+    "command": [
+      "python",
+      "-X",
+      "utf8",
+      "-B",
+      "[local temporary path]\\w43-recheck-mutations.py"
+    ],
+    "pathQualification": "Only the private script location is redacted; repository paths and Git object identifiers are exact.",
+    "candidateErrors": [],
+    "checkerRawSha256": "6dbd230b77ae7760d8d07ec60449466403d8a785c11684a7fff9345f0cf14a1d",
+    "historicalRecordPath": "docs/translation-batches/w43-span-mutations-001.json",
+    "historicalRecordRawSha256": "d7f4bd2eab9aa2816d0674a4d52ce1fa64ba392cb6cb87f1c0145337ef0b5700",
+    "historicalCheckerHashMatches": true,
+    "mutations": [
+      {
+        "mutation": "restore required removal descriptive-contexts-reply-to-work-style-antecedent (34, 38, 'できます')",
+        "rejected": true,
+        "errors": [
+          "non-learner projection differs from the adjusted source",
+          "exercises/*/vocabulary/spans/*/gloss: no Russian text"
+        ]
+      },
+      {
+        "mutation": "restore required removal descriptive-contexts-reply-to-work-style-already-doing (34, 38, 'できます')",
+        "rejected": true,
+        "errors": [
+          "non-learner projection differs from the adjusted source",
+          "exercises/*/vocabulary/spans/*/gloss: no Russian text"
+        ]
+      },
+      {
+        "mutation": "restore required removal descriptive-contexts-nonmetal-lid (5, 7, '本体')",
+        "rejected": true,
+        "errors": [
+          "non-learner projection differs from the adjusted source",
+          "exercises/*/vocabulary/spans/*/gloss: no Russian text"
+        ]
+      },
+      {
+        "mutation": "restore required removal descriptive-contexts-nonmetal-lid (13, 15, 'ふた')",
+        "rejected": true,
+        "errors": [
+          "non-learner projection differs from the adjusted source",
+          "exercises/*/vocabulary/spans/*/gloss: no Russian text"
+        ]
+      },
+      {
+        "mutation": "restore required removal descriptive-contexts-nonmetal-lid (16, 17, '木')",
+        "rejected": true,
+        "errors": [
+          "non-learner projection differs from the adjusted source",
+          "exercises/*/vocabulary/spans/*/gloss: no Russian text"
+        ]
+      },
+      {
+        "mutation": "restore required removal descriptive-contexts-lid-versus-body-lid (26, 28, '不明')",
+        "rejected": true,
+        "errors": [
+          "non-learner projection differs from the adjusted source",
+          "exercises/*/vocabulary/spans/*/gloss: no Russian text"
+        ]
+      },
+      {
+        "mutation": "restore required removal descriptive-contexts-lid-versus-body-body-too (26, 28, '不明')",
+        "rejected": true,
+        "errors": [
+          "non-learner projection differs from the adjusted source",
+          "exercises/*/vocabulary/spans/*/gloss: no Russian text"
+        ]
+      },
+      {
+        "mutation": "restore required removal descriptive-contexts-expression-not-motive-appearance (23, 29, '分かりません')",
+        "rejected": true,
+        "errors": [
+          "non-learner projection differs from the adjusted source",
+          "exercises/*/vocabulary/spans/*/gloss: no Russian text"
+        ]
+      },
+      {
+        "mutation": "restore required removal descriptive-contexts-expression-not-motive-genuine-feeling (23, 29, '分かりません')",
+        "rejected": true,
+        "errors": [
+          "non-learner projection differs from the adjusted source",
+          "exercises/*/vocabulary/spans/*/gloss: no Russian text"
+        ]
+      },
+      {
+        "mutation": "remove retained control descriptive-contexts-nonmetal-lid 材料",
+        "rejected": true,
+        "errors": [
+          "non-learner projection differs from the adjusted source"
+        ]
+      },
+      {
+        "mutation": "remove retained control descriptive-contexts-nonmetal-lid メモ",
+        "rejected": true,
+        "errors": [
+          "non-learner projection differs from the adjusted source"
+        ]
+      },
+      {
+        "mutation": "remove retained control descriptive-contexts-nonmetal-lid 金属",
+        "rejected": true,
+        "errors": [
+          "non-learner projection differs from the adjusted source"
+        ]
+      },
+      {
+        "mutation": "remove retained control descriptive-contexts-reply-to-work-style-antecedent しています",
+        "rejected": true,
+        "errors": [
+          "non-learner projection differs from the adjusted source"
+        ]
+      },
+      {
+        "mutation": "remove retained control descriptive-contexts-reply-to-work-style-already-doing しています",
+        "rejected": true,
+        "errors": [
+          "non-learner projection differs from the adjusted source"
+        ]
+      },
+      {
+        "mutation": "remove retained control descriptive-contexts-lid-versus-body-body-too 分かります",
+        "rejected": true,
+        "errors": [
+          "non-learner projection differs from the adjusted source"
+        ]
+      },
+      {
+        "mutation": "remove retained control descriptive-contexts-expression-not-motive-genuine-feeling 分かります",
+        "rejected": true,
+        "errors": [
+          "non-learner projection differs from the adjusted source"
+        ]
+      },
+      {
+        "mutation": "change protected prompt",
+        "rejected": true,
+        "errors": [
+          "non-learner projection differs from the adjusted source",
+          "descriptive-contexts-sample-box-kind: vocabulary belongs to a different prompt revision"
+        ]
+      },
+      {
+        "mutation": "change protected acceptedAnswers",
+        "rejected": true,
+        "errors": [
+          "non-learner projection differs from the adjusted source"
+        ]
+      },
+      {
+        "mutation": "change retained span offset",
+        "rejected": true,
+        "errors": [
+          "non-learner projection differs from the adjusted source",
+          "descriptive-contexts-sample-box-kind: span text does not match its occurrence"
+        ]
+      },
+      {
+        "mutation": "change source removal full object",
+        "rejected": true,
+        "errors": [
+          "descriptive-contexts-reply-to-work-style-antecedent: invalid span change at 34",
+          "non-learner projection differs from the adjusted source"
+        ]
+      },
+      {
+        "mutation": "missing registered removal",
+        "rejected": true,
+        "errors": [
+          "grammar/descriptive-contexts.json: reviewed span exceptions are not exactly recorded",
+          "non-learner projection differs from the adjusted source"
+        ]
+      },
+      {
+        "mutation": "duplicate registered removal",
+        "rejected": true,
+        "errors": [
+          "grammar/descriptive-contexts.json: unregistered span change",
+          "grammar/descriptive-contexts.json: reviewed span exceptions are not exactly recorded",
+          "descriptive-contexts-reply-to-work-style-antecedent: invalid span change at 34"
+        ]
+      },
+      {
+        "mutation": "register and apply an unapproved extra removal",
+        "rejected": true,
+        "errors": [
+          "grammar/descriptive-contexts.json: unregistered span change",
+          "grammar/descriptive-contexts.json: reviewed span exceptions are not exactly recorded",
+          "descriptive-contexts-sample-box-kind: unknown exercise or missing reason/finding for span change",
+          "non-learner projection differs from the adjusted source"
+        ]
+      }
+    ],
+    "limits": "Read-only in-memory mutation controls rerun on the actual corrected candidate. They establish mechanical boundaries, not semantic acceptance; no runtime files were changed.",
+    "runtimeFilesWritten": false
+  },
+  "targetedTestObservation": {
+    "command": [
+      "python",
+      "-X",
+      "utf8",
+      "-B",
+      "-m",
+      "unittest",
+      "tools.test_w43_closure"
+    ],
+    "exitCode": 0,
+    "actualOutput": "................\n----------------------------------------------------------------------\nRan 16 tests in 0.012s\n\nOK\n",
+    "recordingQualification": "Observed complete prior tool return in this same recheck; not claimed as a fresh invocation by the artifact issuer."
+  },
+  "finalVerification": {
+    "currentNoLedgerClosureExitCode": 0,
+    "currentNoLedgerClosureErrors": [],
+    "actualUnadoptedInventoryExitCode": 1,
+    "missingW43Contexts": 60,
+    "baselineReviewedPrompts": 649,
+    "pureProposalChecks": 60,
+    "inMemoryCompleteCoverageProblems": [],
+    "inMemoryQualification": "Only an in-memory copied inventory was augmented; the actual corpus already contains the exact approved317 spans. No simulated runtime replacement is needed.",
+    "actualInventoryRawSha256Unchanged": "5be29fdab75dcbc4f3d7c03513fc6a2e83f6aa8ffc63836a67bc79dcb9159594",
+    "cueHelperErrors": [],
+    "cuePartitions": {
+      "productive": 30,
+      "descriptive": 13
+    },
+    "finalStatusPorcelain": "",
+    "finalHead": "a5c6d8e56923da4c9a553a0d0cc311f9f2f2f02b",
+    "finalTree": "ee27f08add95bcdbe9c36ee8037727c8f840ef10"
+  },
+  "recordedCommands": [
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exitCode": 0,
+      "stdout": "a5c6d8e56923da4c9a553a0d0cc311f9f2f2f02b\n",
+      "stderr": "",
+      "pathQualification": "Absolute interpreter/private output locations redacted; exact original commands retained in private diagnostics."
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      "exitCode": 0,
+      "stdout": "ee27f08add95bcdbe9c36ee8037727c8f840ef10\n",
+      "stderr": "",
+      "pathQualification": "Absolute interpreter/private output locations redacted; exact original commands retained in private diagnostics."
+    },
+    {
+      "command": [
+        "git",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "pathQualification": "Absolute interpreter/private output locations redacted; exact original commands retained in private diagnostics."
+    },
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "-B",
+        "docs\\translation-batches\\w43-closure-check.py",
+        "--revision",
+        "a5c6d8e56923da4c9a553a0d0cc311f9f2f2f02b",
+        "--output",
+        "[local temporary path]\\w43-recheck-final-closure-002.json"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"revision\": \"a5c6d8e56923da4c9a553a0d0cc311f9f2f2f02b\", \"errors\": []}\n",
+      "stderr": "",
+      "pathQualification": "Absolute interpreter/private output locations redacted; exact original commands retained in private diagnostics."
+    },
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "-B",
+        "tools\\grammar_vocabulary.py",
+        "check",
+        "--require-complete"
+      ],
+      "exitCode": 1,
+      "stdout": "productive-descriptions.json:productive-descriptions-neat-name-adverb: no coverage record\ndescriptive-contexts.json:descriptive-contexts-not-milk-product: no coverage record\ndescriptive-contexts.json:descriptive-contexts-reply-to-work-style-already-doing: no coverage record\ndescriptive-contexts.json:descriptive-contexts-nonmetal-lid: no coverage record\ndescriptive-contexts.json:descriptive-contexts-listener-work-kind: no coverage record\nproductive-descriptions.json:productive-descriptions-person-goodness-noun: no coverage record\ndescriptive-contexts.json:descriptive-contexts-photo-not-troubled: no coverage record\ndescriptive-contexts.json:descriptive-contexts-expression-not-motive-genuine-feeling: no coverage record\nproductive-descriptions.json:productive-descriptions-tool-convenience-role: no coverage record\nproductive-descriptions.json:productive-descriptions-good-consideration-adverb: no coverage record\ndescriptive-contexts.json:descriptive-contexts-expression-not-motive-appearance: no coverage record\ndescriptive-contexts.json:descriptive-contexts-voice-without-singing-quality: no coverage record\nproductive-descriptions.json:productive-descriptions-path-difficulty-form: no coverage record\ndescriptive-contexts.json:descriptive-contexts-unknown-tools: no coverage record\nproductive-descriptions.json:productive-descriptions-ribbon-length-role: no coverage record\ndescriptive-contexts.json:descriptive-contexts-cloth-two-materials-cotton-only: no coverage record\ndescriptive-contexts.json:descriptive-contexts-voice-without-singing-singing: no coverage record\ndescriptive-contexts.json:descriptive-contexts-clarify-meaning: no coverage record\nproductive-descriptions.json:productive-descriptions-toy-proneness-form: no coverage record\nproductive-descriptions.json:productive-descriptions-name-writing-method: no coverage record\nproductive-descriptions.json:productive-descriptions-vegetable-eating-method: no coverage record\nproductive-descriptions.json:productive-descriptions-bread-soft-texture: no coverage record\nproductive-descriptions.json:productive-descriptions-long-conversation-role: no coverage record\nproductive-descriptions.json:productive-descriptions-language-study-method: no coverage record\ndescriptive-contexts.json:descriptive-contexts-bag-properties-question-qualities: no coverage record\nproductive-descriptions.json:productive-descriptions-tool-convenience-noun: no coverage record\nproductive-descriptions.json:productive-descriptions-restaurant-booking-method: no coverage record\nproductive-descriptions.json:productive-descriptions-careful-writing-role: no coverage record\ndescriptive-contexts.json:descriptive-contexts-telephone-voice: no coverage record\nproductive-descriptions.json:productive-descriptions-town-beauty-noun: no coverage record\nproductive-descriptions.json:productive-descriptions-bread-ease-form: no coverage record\nproductive-descriptions.json:productive-descriptions-icy-road-proneness-form: no coverage record\nproductive-descriptions.json:productive-descriptions-book-ease-form: no coverage record\ndescriptive-contexts.json:descriptive-contexts-cloth-two-materials-both: no coverage record\nproductive-descriptions.json:productive-descriptions-tower-height-noun: no coverage record\ndescriptive-contexts.json:descriptive-contexts-watch-not-manufacturing-assembling: no coverage record\nproductive-descriptions.json:productive-descriptions-quiet-night-adverb: no coverage record\ndescriptive-contexts.json:descriptive-contexts-no-piercing-jewelry: no coverage record\ndescriptive-contexts.json:descriptive-contexts-lid-versus-body-lid: no coverage record\ndescriptive-contexts.json:descriptive-contexts-watch-not-manufacturing-wearing: no coverage record\nproductive-descriptions.json:productive-descriptions-ribbon-length-noun: no coverage record\ndescriptive-contexts.json:descriptive-contexts-bag-properties-question-number-only: no coverage record\ndescriptive-contexts.json:descriptive-contexts-reception-watch: no coverage record\ndescriptive-contexts.json:descriptive-contexts-sample-box-kind: no coverage record\ndescriptive-contexts.json:descriptive-contexts-mixed-cloth: no coverage record\ndescriptive-contexts.json:descriptive-contexts-lid-versus-body-body-too: no coverage record\nproductive-descriptions.json:productive-descriptions-chair-burden-form: no coverage record\nproductive-descriptions.json:productive-descriptions-bread-painful-chewing: no coverage record\ndescriptive-contexts.json:descriptive-contexts-recycled-card-direction-reversed: no coverage record\nproductive-descriptions.json:productive-descriptions-book-clear-print: no coverage record\nproductive-descriptions.json:productive-descriptions-screen-difficulty-form: no coverage record\ndescriptive-contexts.json:descriptive-contexts-paper-box: no coverage record\nproductive-descriptions.json:productive-descriptions-long-conversation-adverb: no coverage record\ndescriptive-contexts.json:descriptive-contexts-book-type-scope-only-copy: no coverage record\nproductive-descriptions.json:productive-descriptions-high-throw-adverb: no coverage record\ndescriptive-contexts.json:descriptive-contexts-book-type-scope-type: no coverage record\ndescriptive-contexts.json:descriptive-contexts-reply-to-work-style-antecedent: no coverage record\nproductive-descriptions.json:productive-descriptions-book-faint-print: no coverage record\ndescriptive-contexts.json:descriptive-contexts-recycled-card-direction-paper-source: no coverage record\nproductive-descriptions.json:productive-descriptions-conversation-burden-form: no coverage record\nVocabulary coverage: 649/649 reviewed prompts; stage=pilot\n",
+      "stderr": "",
+      "pathQualification": "Absolute interpreter/private output locations redacted; exact original commands retained in private diagnostics."
+    },
+    {
+      "command": [
+        "git",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "pathQualification": "Absolute interpreter/private output locations redacted; exact original commands retained in private diagnostics."
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exitCode": 0,
+      "stdout": "a5c6d8e56923da4c9a553a0d0cc311f9f2f2f02b\n",
+      "stderr": "",
+      "pathQualification": "Absolute interpreter/private output locations redacted; exact original commands retained in private diagnostics."
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      "exitCode": 0,
+      "stdout": "ee27f08add95bcdbe9c36ee8037727c8f840ef10\n",
+      "stderr": "",
+      "pathQualification": "Absolute interpreter/private output locations redacted; exact original commands retained in private diagnostics."
+    }
+  ],
+  "authorizedFastForward": {
+    "fromRevision": "f103cd34f08912462122f16a4992f11ef503d4f7",
+    "toRevision": "a5c6d8e56923da4c9a553a0d0cc311f9f2f2f02b",
+    "exitCode": 0,
+    "command": [
+      "git",
+      "-c",
+      "merge.autoStash=false",
+      "merge",
+      "--ff-only",
+      "--no-edit",
+      "a5c6d8e56923da4c9a553a0d0cc311f9f2f2f02b"
+    ],
+    "guards": "Clean status, exact initial HEAD and merge-base --is-ancestor checked immediately before execution.",
+    "observedResult": "Fast-forward; final HEAD/tree verified; no uncommitted files."
+  },
+  "hashDomains": "Actual UTF-8 LF artifact bytes and explicitly named raw runtime/object slices. Report stdout wrapper, tool serialization and network bytes are separate domains."
+}

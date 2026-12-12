@@ -1,0 +1,104 @@
+{
+  "record": "W43 controller preparation; not learner or publication acceptance",
+  "issue": "https://github.com/stop-cran/learning-japanese-ru/issues/227",
+  "timestamp": "2026-12-12T18:27:10.069271+00:00",
+  "authoringStackCommit": "7477aab2b4362e78b7e714c009432215469141bf",
+  "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "controllerFiles": {
+    "docs/translation-batches/w43-grammar-scope.json": {
+      "rawBytes": 101147,
+      "rawSha256": "82a2861ecb5c8d6317f96a67ca46a8dd924b1c8efb749e066a13abba661553d0"
+    },
+    "docs/translation-batches/w43-span-changes.json": {
+      "rawBytes": 92,
+      "rawSha256": "d8d7c04bf99bd0ab1d6bb890ca06ad4e3e722c2940ecd9f62b9b9b53fcf2e1b3"
+    },
+    "docs/translation-batches/w43-closure-check.py": {
+      "rawBytes": 25108,
+      "rawSha256": "8651f2093c59caf0c53fd857e08b558230b639b80dfd24429fffa01cfe022511"
+    },
+    "tools/test_w43_closure.py": {
+      "rawBytes": 24789,
+      "rawSha256": "57e21c3e8597b4d676bafb72068c651344ec5bd76b935b403e9afc5bfcc0a34d"
+    }
+  },
+  "checks": [
+    {
+      "command": "python -X utf8 -B -m unittest discover -s tools -p test_w43_closure.py",
+      "exitCode": 1,
+      "tests": 14,
+      "logSha256": "92d25fc73652064b4190d2ba29011e86b9996de7de902374ec4fcef452c6fd26"
+    },
+    {
+      "command": "python -X utf8 -B -m unittest discover -s tools -p test_w43_closure.py",
+      "exitCode": 0,
+      "tests": 14,
+      "logSha256": "b79cfe7b36258c58aee573a2bcab1372f89343bdab6a4a62f253e0b5093a12fd"
+    },
+    {
+      "command": "python -X utf8 -B -m unittest discover -s tools -p test_w43_closure.py -k frozen_source",
+      "exitCode": 1,
+      "tests": 1,
+      "logSha256": "50f2ce3402bb171c871ef6353fc2f7b980ddc4974b7c335737938fe00e060bfa"
+    },
+    {
+      "command": "python -X utf8 -B -m unittest discover -s tools -p 'test_w*_closure.py'",
+      "exitCode": 0,
+      "tests": 531,
+      "logSha256": "5a9ee0b425cf536a2b4f26904108816abac5184e24300bc67221e65a919c9a42"
+    },
+    {
+      "command": "python -X utf8 -B -m unittest discover -s tools",
+      "exitCode": 0,
+      "tests": 658,
+      "logSha256": "ae8f0dae21137b7c38daa77345d41177ecec20f9381bb5800239e7e6d6dcf6af"
+    }
+  ],
+  "sourceIntegration": {
+    "timestamp": "2026-12-12T18:24:41.266368+00:00",
+    "fixedSource": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+    "authoringBase": "7477aab2b4362e78b7e714c009432215469141bf",
+    "sourceBindings": "matched",
+    "sourceIntegration": {
+      "grammar/productive-descriptions.json": {
+        "exercises": 30,
+        "spans": 61,
+        "acceptedAnswers": 118,
+        "ordinaryOptions": 68,
+        "extraCorrectOptions": 0,
+        "wordLinks": 0,
+        "expectedEnglishFixtureRejections": 354
+      },
+      "grammar/descriptive-contexts.json": {
+        "exercises": 30,
+        "spans": 265,
+        "acceptedAnswers": 196,
+        "ordinaryOptions": 60,
+        "extraCorrectOptions": 0,
+        "wordLinks": 0,
+        "expectedEnglishFixtureRejections": 512
+      }
+    },
+    "articleOmittedOccurrences": 8,
+    "articleExternalUrls": 17,
+    "ownerReverseDelta": "matched",
+    "w41Intersection": [],
+    "w42Intersection": [],
+    "note": "In-memory structural fixtures only; no learner bytes authored or reviewed.",
+    "command": "python -X utf8 -B <session-files>/w43_check_controller.py",
+    "exitCode": 0
+  },
+  "observations": [
+    "Initial 14 tests failed because W43 behavior was absent; implementation passed those 14 tests.",
+    "The exact-source href fixture found seven incorrectly transcribed fragment URLs in the draft controller. Correcting them from the frozen source passed the regression and full suites.",
+    "An initial integration harness incorrectly expected only cue rejections from English fixtures. The reused projection also rejects non-Russian learner fields. The corrected bounded harness preserves those expected rejections instead of weakening the production checker."
+  ],
+  "limits": [
+    "No W43 runtime authoring or independent learner review has occurred.",
+    "In-memory English/adapted fixtures exercise structural controls only and are not accepted Russian learner material.",
+    "No span exception is authorized; the independent-review pin is unset.",
+    "The author remains blocked pending the parent W41 technical-clearance or merge signal.",
+    "Actual-main adoption, the independent 60-context vocabulary proposal/application, final cue registry, manifest/progress generation, learner/technical reviews and publication remain outstanding.",
+    "Command logs and the source-integration harness are retained in the controller session; hashes identify those logs, not learner acceptance."
+  ]
+}
