@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "batch": "W37",
+  "record": "author-decisions-adjudication",
+  "sequence": 1,
+  "state": "correction-applied-pending-same-reviewer-recheck",
+  "ticket": "https://github.com/stop-cran/learning-japanese-ru/issues/217",
+  "program": "https://github.com/stop-cran/learning-japanese-ru/issues/7",
+  "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "russianBaselineCommit": "60abf67144a359d27d318ade3edbb5e24c083970",
+  "controllerScopeCommit": "c8d031f650e54abc2aabba3c33e26ef8538ef2c8",
+  "reviewedAuthorHead": "ee118424672144d8f68be91d0de0d3c85b215eef",
+  "authorDecisionsRecord": {
+    "path": "docs/translation-batches/w37-author-decisions.json",
+    "rawSha256": "c8adc87bc96bda3549c0e7169759e8d791036f7745da2b5b4b15861a29ce17e4",
+    "status": "immutable; not edited. This record adds a correction and an attribution fix and does not rewrite it."
+  },
+  "independentLearnerReview": {
+    "report": "w37-learner-review-001",
+    "bytes": 9786,
+    "rawSha256": "202959f1e4423b0f75426422c7e7f0bf527744608c641ae85040289a54cb66de",
+    "scope": "all 31 exercises, the new article and the four bounded existing-owner rebindings",
+    "findings": {
+      "F1": "moderate",
+      "optional": "O1-O8"
+    }
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "facet": "source fidelity; Russian comprehensibility",
+      "path": "articles/correction-and-contrast-connectives.md",
+      "baseLines": [
+        146,
+        147
+      ],
+      "sourceLines": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f articles/correction-and-contrast-connectives.md lines 149-153",
+      "defect": "«можно услышать оба прочтения … там, где они противопоставляются» named two interpretations, not two expressions, and «они» attached to «прочтения» or to the drawback/advantage pair. The source says both connective expressions of the 一方で／代わりに pair can occur with a drawback and an advantage, so the practice avoids that use when it contrasts the two expressions.",
+      "support": "Reviewer finding, independently confirmed by the controller against the fixed source lines.",
+      "correction": "Russian-only rewording of the closing sentence of the «Проверка» paragraph: both connective expressions of the section may be used when a drawback and an advantage are set against each other, so exercises that must tell the two expressions apart do not use that case. No Japanese token was added, removed or moved.",
+      "before": "При недостатках и достоинствах (…) можно услышать оба прочтения, поэтому в заданиях такое употребление избегается там, где они противопоставляются.",
+      "after": "Если же сопоставляются недостаток и достоинство (…), здесь могут употребляться оба связующих выражения этого раздела, поэтому в заданиях, где нужно различать эти два выражения, такое употребление не используется.",
+      "status": "applied; the same reviewer's recheck is pending, so this record does not mark it resolved"
+    }
+  ],
+  "optionalNotSelected": "O1-O8 stay optional and were not applied; this correction is bounded to F1.",
+  "changedArticle": {
+    "path": "articles/correction-and-contrast-connectives.md",
+    "beforeRawSha256": "d014f02d170f90293d587dcd5c3b4d55a22740806d78543a1c2343a27ad23750",
+    "afterRawSha256": "8ff829de80fb4ec95a3f61aa8630658b0869ec63eb3ca52f6123555767ef159c",
+    "beforeBytes": 22633,
+    "afterBytes": 22752,
+    "lineDelta": "3 lines replaced by 4 lines at 146-149; no other line changed",
+    "preserved": {
+      "japaneseRunSequence": "398 runs, identical to the reviewed head and to the source order",
+      "headingHierarchy": "identical",
+      "links": "3 local links, 8 Bunpro URLs, 5 omitted destinations unchanged",
+      "qualification": "the overlap/trade-off qualification, the worked examples and the 代わりに test are retained"
+    }
+  },
+  "unchangedLearnerBindings": {
+    "note": "The five other learner files keep the raw SHA-256 recorded in the author-decisions record; no set, cue, span, next, context or vocabulary byte changed.",
+    "ruRawSha256": {
+      "grammar/correction-contrast-connectives.json": "7af3f64b82d33fd7844634448745390e7db5e060e1fbadb4744d62e350d84acf",
+      "articles/comparison-and-role-relations.md": "0a81196b1cb7ee1dd3f0e2526c279954a7354f835a6ead928a87e05a6b62de18",
+      "articles/result-and-topic-connectives.md": "bd8964849e6c89cc60fba3a9428a3535fa5464412f0fef5814e2c6fbfb88cbfc",
+      "articles/sentence-composition-and-text-grammar.md": "7cf10e1169ccebdcd594af693315b00d91fec35d556195985edd7ce03f155f93",
+      "grammar/connected-text-grammar-intermediate.json": "d17467b9d844e1af807a3b85122dc650a0ec320d929468bd079c58dc09103c3a"
+    }
+  },
+  "attributionCorrection": {
+    "target": "docs/translation-batches/w37-author-decisions.json disclosureAudit.exercises[].shown",
+    "phrase": "Russian choice labels",
+    "correction": "The actual option labels are Japanese: 否定／言い換え, 逆／比較, 一方で／代わりに, もっとも／それに. What is Russian is the cue definitions, the evidence, the option rationales, the explanation and the glosses. The audit that phrase describes checked the Japanese labels against the Russian cue definitions and rationales.",
+    "effect": "Attribution only; it is not a learner-file change and it alters no audit conclusion."
+  },
+  "limits": [
+    "Author correction only; no independent acceptance is implied and the F1 disposition stays open until the same reviewer rechecks it.",
+    "The reviewer's illustrative wording was not adopted verbatim because it would add Japanese tokens and change the guarded Japanese-run sequence; the Russian-only referent addresses the same substantive finding.",
+    "No reader, device or native-speaker verification; no change to the accepted inventory, manifest, tracking or progress."
+  ]
+}
