@@ -56,7 +56,19 @@ OPERATIONS = {
         "kind-reading": "Определите", "material-reading": "Определите", "feature-reading": "Определите",
     },
 }
-SPAN_EXCEPTIONS = {}
+SPAN_EXCEPTIONS = {
+    SETS[1]: (
+        ("descriptive-contexts-nonmetal-lid", "remove", 5, 7, "本体"),
+        ("descriptive-contexts-nonmetal-lid", "remove", 13, 15, "ふた"),
+        ("descriptive-contexts-nonmetal-lid", "remove", 16, 17, "木"),
+        ("descriptive-contexts-reply-to-work-style-antecedent", "remove", 34, 38, "できます"),
+        ("descriptive-contexts-reply-to-work-style-already-doing", "remove", 34, 38, "できます"),
+        ("descriptive-contexts-lid-versus-body-lid", "remove", 26, 28, "不明"),
+        ("descriptive-contexts-lid-versus-body-body-too", "remove", 26, 28, "不明"),
+        ("descriptive-contexts-expression-not-motive-appearance", "remove", 23, 29, "分かりません"),
+        ("descriptive-contexts-expression-not-motive-genuine-feeling", "remove", 23, 29, "分かりません"),
+    ),
+}
 # Set only from the independently delivered acceptance, never from a self-declared receipt.
 REVIEW_PIN = None
 JAPANESE = re.compile(r"[ぁ-ゖァ-ヺ一-龯々〆ー]+")

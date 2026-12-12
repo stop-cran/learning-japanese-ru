@@ -233,6 +233,37 @@ class W43Projection(unittest.TestCase):
         self.assertTrue(invoke(self, "span_change_errors", {DESCRIPTIVE: [change]}, False))
         self.assertEqual(invoke(self, "span_change_errors", {}, False), [])
 
+    def test_reviewed_disclosure_removals_require_all_nine_exact_occurrences(self):
+        occurrences = [
+            ("descriptive-contexts-nonmetal-lid", 5, 7, "本体"),
+            ("descriptive-contexts-nonmetal-lid", 13, 15, "ふた"),
+            ("descriptive-contexts-nonmetal-lid", 16, 17, "木"),
+            ("descriptive-contexts-reply-to-work-style-antecedent", 34, 38, "できます"),
+            ("descriptive-contexts-reply-to-work-style-already-doing", 34, 38, "できます"),
+            ("descriptive-contexts-lid-versus-body-lid", 26, 28, "不明"),
+            ("descriptive-contexts-lid-versus-body-body-too", 26, 28, "不明"),
+            ("descriptive-contexts-expression-not-motive-appearance", 23, 29, "分かりません"),
+            ("descriptive-contexts-expression-not-motive-genuine-feeling", 23, 29, "分かりません"),
+        ]
+        approved = {DESCRIPTIVE: [
+            {"exerciseId": identity, "op": "remove",
+             "span": {"start": start, "end": end, "text": text}}
+            for identity, start, end, text in occurrences]}
+        self.assertEqual(invoke(self, "span_change_errors", approved, True), [])
+        for mutate in [
+            lambda changes: changes[DESCRIPTIVE].pop(),
+            lambda changes: changes[DESCRIPTIVE].append(deepcopy(changes[DESCRIPTIVE][0])),
+            lambda changes: changes[DESCRIPTIVE][0]["span"].update(start=4),
+            lambda changes: changes[DESCRIPTIVE][0]["span"].update(text="材料"),
+            lambda changes: changes[DESCRIPTIVE][0].update(op="add"),
+            lambda changes: changes[DESCRIPTIVE][0].update(exerciseId="another-context"),
+            lambda changes: changes.update({PRODUCTIVE: changes.pop(DESCRIPTIVE)}),
+        ]:
+            changed = deepcopy(approved)
+            mutate(changed)
+            with self.subTest(mutation=mutate):
+                self.assertTrue(invoke(self, "span_change_errors", changed, True))
+
 
 class W43Navigation(unittest.TestCase):
     def test_frozen_source_hrefs_are_flattened_without_losing_retained_navigation(self):

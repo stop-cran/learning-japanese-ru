@@ -1,0 +1,52 @@
+{
+  "record": "W43 initial independent review disposition 001",
+  "reviewedRevision": "f103cd34f08912462122f16a4992f11ef503d4f7",
+  "reviewedTree": "5bef3b96dcb7a1b07d64f8c6ad95bf4b90d4b023",
+  "authority": "https://github.com/stop-cran/learning-japanese-ru/issues/195#issuecomment-7570718913",
+  "findings": [
+    {
+      "id": "W43-R1",
+      "status": "unresolved",
+      "decision": "accepted for exact bounded correction",
+      "amendment": "docs/translation-batches/w43-span-amendment-001.json"
+    },
+    {
+      "id": "W43-R2",
+      "status": "unresolved",
+      "decision": "accepted for exact bounded correction",
+      "amendment": "docs/translation-batches/w43-span-amendment-001.json"
+    },
+    {
+      "id": "W43-R3",
+      "status": "unresolved",
+      "decision": "accepted for exact bounded correction",
+      "amendment": "docs/translation-batches/w43-span-amendment-001.json"
+    },
+    {
+      "id": "W43-R4",
+      "status": "unresolved",
+      "decision": "accepted for exact bounded correction",
+      "amendment": "docs/translation-batches/w43-span-amendment-001.json"
+    }
+  ],
+  "optional": [
+    {
+      "id": "W43-O1",
+      "status": "optional",
+      "decision": "not applied; already reviewed cue wording retained"
+    }
+  ],
+  "nextGate": "same author corrects nine spans; same reviewer independently accepts exact final bytes and segmentation",
+  "testsObserved": [
+    {
+      "command": "python -X utf8 -B -m unittest tools.test_w43_closure.W43Projection.test_reviewed_disclosure_removals_require_all_nine_exact_occurrences",
+      "exitCode": 1,
+      "result": "expected RED: exact reviewed removals were unregistered before SPAN_EXCEPTIONS changed"
+    },
+    {
+      "command": "python -X utf8 -B -m unittest tools.test_w43_closure",
+      "exitCode": 0,
+      "result": "16 tests passed after exact occurrence registration"
+    }
+  ]
+}
