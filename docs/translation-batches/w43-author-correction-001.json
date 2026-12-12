@@ -1,0 +1,92 @@
+{
+ "record": "W43 same-author correction and pre-integration scan 001",
+ "status": "implemented-and-mechanically-verified; independent-final-byte-acceptance-pending",
+ "authorExecutionSession": "69387973-f61e-48a6-b2b2-6b1b4753c78e",
+ "authorAppProjectSession": "ece9639b-5cab-4944-acaf-8d5ede2a1316",
+ "baseRevision": "0d06d9a3c47e98100a4ef0041197d7192ea97d90",
+ "correctedRevision": "a5c6d8e56923da4c9a553a0d0cc311f9f2f2f02b",
+ "correctedTree": "ee27f08add95bcdbe9c36ee8037727c8f840ef10",
+ "signature": "G 9D94B9D311BD26A7",
+ "integration": "Fast-forward only after incoming blob scan and independent expected-byte comparison.",
+ "registry": "docs/translation-batches/w43-span-changes.json",
+ "amendment": "docs/translation-batches/w43-span-amendment-001.json",
+ "mutationEvidence": "docs/translation-batches/w43-span-mutations-001.json",
+ "counts": {
+  "changedRuntimeFiles": 1,
+  "affectedContexts": 7,
+  "removedSpans": 9,
+  "addedLines": 0,
+  "deletedLines": 72,
+  "productiveSpans": 61,
+  "descriptiveSpans": 256,
+  "totalSpans": 317,
+  "exercises": 60
+ },
+ "files": {
+  "grammar/productive-descriptions.json": {
+   "beforeRawSha256": "634774614ef7f4ddb840ad72d968d67ed4441d6c03f4656bcdc7e691183558ab",
+   "rawSha256": "634774614ef7f4ddb840ad72d968d67ed4441d6c03f4656bcdc7e691183558ab",
+   "rawBytes": 111753,
+   "changed": false
+  },
+  "grammar/descriptive-contexts.json": {
+   "beforeRawSha256": "f1833db69b02f78c2a8ca3305d0af07b37aeadd5cbde1597ad7aa805a25807b1",
+   "rawSha256": "87b3fab5712d883494eabccf7ec102d9813c4920d25133a5e100fc15bc7bfc15",
+   "rawBytes": 159631,
+   "changed": true
+  },
+  "articles/ease-methods-and-descriptive-forms.md": {
+   "beforeRawSha256": "2be3afe74860c87aafb791d740a0329fa6bfc97e58c92c954f336eacd972bbc0",
+   "rawSha256": "2be3afe74860c87aafb791d740a0329fa6bfc97e58c92c954f336eacd972bbc0",
+   "rawBytes": 35576,
+   "changed": false
+  },
+  "articles/japanese-adjective-foundations.md": {
+   "beforeRawSha256": "7ac7a4469d61c58d480d3749c6dccfcdf2df7b203dc7e22ce9fcc7f595a5db29",
+   "rawSha256": "7ac7a4469d61c58d480d3749c6dccfcdf2df7b203dc7e22ce9fcc7f595a5db29",
+   "rawBytes": 10861,
+   "changed": false
+  }
+ },
+ "exactByteMethod": "Serialize the baseline JSON after removing only the nine registered RU occurrences, matched by ID and non-gloss fields. The four resulting raw identities match the incoming commit exactly; no other content changes are admitted.",
+ "patch": {
+  "rawBytes": 3931,
+  "rawSha256": "1243a2f2ae8467b1061847fb8d2518b3095fd39a88349ded5f3d4a7f518eeb62",
+  "command": "git diff --full-index 0d06d9a3c47e98100a4ef0041197d7192ea97d90 a5c6d8e56923da4c9a553a0d0cc311f9f2f2f02b",
+  "exitCode": 0
+ },
+ "preIntegrationScan": {
+  "commits": 1,
+  "distinctAddedOrModifiedBlobs": 1,
+  "rawBytes": 159631,
+  "hits": 0,
+  "exitCode": 0,
+  "privateRawReceiptSha256": "cc2e5a49f97be0a7f57a7f0bff44b2064d5e0194c3f5bbb6c3b0c9e97ed8f9c9"
+ },
+ "controllerClosure": {
+  "revision": "a5c6d8e56923da4c9a553a0d0cc311f9f2f2f02b",
+  "exitCode": 0,
+  "errors": [],
+  "verifiedLedger": false,
+  "privateRawReceiptSha256": "faff48256500b0e194681cf666cbfa60f5f09da49dad40c7df292550367823ce",
+  "commandWithRedactedOutputPath": "python -X utf8 -B docs\\translation-batches\\w43-closure-check.py --revision HEAD --output [local temporary path]\\session-state\\dfb0c7f5-c2f8-4566-a8fd-4a965a3b2cee\\files\\w43-correction-controller-closure-001.json"
+ },
+ "additionalControllerCommands": [
+  {
+   "command": "python -X utf8 -B tools\\validate.py",
+   "exitCode": 0,
+   "result": "0 error(s)"
+  },
+  {
+   "command": "python -X utf8 -B -m unittest tools.test_w43_closure",
+   "exitCode": 0,
+   "tests": 16,
+   "result": "OK"
+  }
+ ],
+ "limits": [
+  "No optional cue polish or reader/order/ID edits.",
+  "Mechanical equality does not replace the same-reviewer acceptance.",
+  "No vocabulary application, tracking adoption or generated-file update in this correction."
+ ]
+}

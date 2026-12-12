@@ -1,0 +1,70 @@
+{
+ "controllerRevision": "c8899f446e95ec36c3dc77f1949e16de744c36c0",
+ "publishedBaseline": "0c9efd28ecf60d8d57073b4d973fa5d33bf8357a",
+ "reviewerCandidate": "8b91311161cdfd25a13df961c41c7af254627c9c",
+ "w42RuntimeAndDecisionsRawEqual": true,
+ "entireKanjiPoolAndStrokesUnchanged": true,
+ "baseAccountingAndManifestRawEqual": true,
+ "vocabularyInventory": {
+  "records": 649,
+  "stage": "pilot",
+  "reviewed": 649,
+  "rawSha256": "5be29fdab75dcbc4f3d7c03513fc6a2e83f6aa8ffc63836a67bc79dcb9159594",
+  "bytes": 1457439,
+  "completeCoverageErrors": [],
+  "allHashesRecomputedWithoutChangingReviewProvenance": true,
+  "regenerationByteIdentical": true
+ },
+ "w42Adopted": false,
+ "closure": {
+  "base": "0c9efd28ecf60d8d57073b4d973fa5d33bf8357a",
+  "decisionsRevision": "891233a162d067826026e011ca5eb2d2b66eb12a",
+  "errors": [],
+  "omissions": {
+   "omittedOptionalLinks": {
+    "after": [
+     913,
+     562
+    ],
+    "before": [
+     862,
+     538
+    ],
+    "cohort": [
+     51,
+     24
+    ]
+   },
+   "omittedQuizExclusions": {
+    "after": [
+     119,
+     65
+    ],
+    "before": [
+     98,
+     52
+    ],
+    "cohort": [
+     21,
+     13
+    ]
+   }
+  },
+  "revision": "c8899f446e95ec36c3dc77f1949e16de744c36c0",
+  "source": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "verifiedLedger": false,
+  "objects": 100,
+  "exit": 0
+ },
+ "validator": {
+  "command": "python -X utf8 -B tools\\validate.py",
+  "output": "0 error(s)",
+  "exit": 0
+ },
+ "vocabularyCheck": {
+  "command": "python -X utf8 -B tools\\grammar_vocabulary.py check --require-complete",
+  "output": "Vocabulary coverage: 649/649 reviewed prompts; stage=pilot",
+  "exit": 0
+ },
+ "limits": "Pre-adoption main integration only: W42 remains unaccepted and unadopted. The reviewer stays on the exact unchanged W42 candidate. Existing W41 review provenance and inventory bytes are preserved, not newly reviewed. Tracking/progress/manifest still equal published main and must be regenerated after W42 learner acceptance."
+}

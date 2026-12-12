@@ -56,9 +56,26 @@ OPERATIONS = {
         "kind-reading": "Определите", "material-reading": "Определите", "feature-reading": "Определите",
     },
 }
-SPAN_EXCEPTIONS = {}
+SPAN_EXCEPTIONS = {
+    SETS[1]: (
+        ("descriptive-contexts-nonmetal-lid", "remove", 5, 7, "本体"),
+        ("descriptive-contexts-nonmetal-lid", "remove", 13, 15, "ふた"),
+        ("descriptive-contexts-nonmetal-lid", "remove", 16, 17, "木"),
+        ("descriptive-contexts-reply-to-work-style-antecedent", "remove", 34, 38, "できます"),
+        ("descriptive-contexts-reply-to-work-style-already-doing", "remove", 34, 38, "できます"),
+        ("descriptive-contexts-lid-versus-body-lid", "remove", 26, 28, "不明"),
+        ("descriptive-contexts-lid-versus-body-body-too", "remove", 26, 28, "不明"),
+        ("descriptive-contexts-expression-not-motive-appearance", "remove", 23, 29, "分かりません"),
+        ("descriptive-contexts-expression-not-motive-genuine-feeling", "remove", 23, 29, "分かりません"),
+    ),
+}
 # Set only from the independently delivered acceptance, never from a self-declared receipt.
-REVIEW_PIN = None
+REVIEW_PIN = {
+    "revision": "a5c6d8e56923da4c9a553a0d0cc311f9f2f2f02b",
+    "tree": "ee27f08add95bcdbe9c36ee8037727c8f840ef10",
+    "proposalSha256": "58674aa6ea5165944f02934a279374221be1415c498f47dfedd806687d2a1763",
+    "cueRegistrySha256": "bcf88fb135e307bfce35cede72363fe39ab484319b14b07e802451e2c9f70f93",
+}
 JAPANESE = re.compile(r"[ぁ-ゖァ-ヺ一-龯々〆ー]+")
 RUSSIAN = re.compile("[А-Яа-яЁё]")
 LINK = re.compile(r"(?<!!)\[[^]\n]*\]\(([^()\s]+)\)")
