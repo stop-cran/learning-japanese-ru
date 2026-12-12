@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
-  "acceptedRevision": "c825e09abdaa354c53bd2d24d43e80dd457180b0",
+  "acceptedRevision": "1bdc3b45f77a4a25b2ac43e254a95435d4ef5db4",
+  "decisionsRevision": "1bdc3b45f77a4a25b2ac43e254a95435d4ef5db4",
   "reviewerSessionId": "2d4a6a2c-45df-4ed5-8c54-6a4534afb860",
   "verdict": "accepted-qualified",
   "reviewedPaths": [
@@ -61,8 +62,11 @@
   "verifiedAssets": {
     "strokes/騒.json": "e52650523ffcbdafba1db9f1d4b467e1deac5ae45c0d08ec2d99c538fd1050fa"
   },
-  "report": "docs/translation-batches/w38-learner-review-001.md",
-  "coverage": "docs/translation-batches/w38-learner-coverage-001.json",
+  "report": "docs/translation-batches/w38-learner-recheck-002.md",
+  "coverage": "docs/translation-batches/w38-learner-recheck-002-coverage.json",
+  "initialReport": "docs/translation-batches/w38-learner-review-001.md",
+  "initialCoverage": "docs/translation-batches/w38-learner-coverage-001.json",
+  "supersedes": "docs/translation-batches/w38-learner-acceptance-001.json",
   "facets": {
     "correctness": "CLEAN",
     "coverage": "CLEAN",
@@ -71,27 +75,22 @@
   "findings": [
     {
       "id": "F1",
-      "severity": "low",
-      "blocking": false,
-      "facet": "Russian comprehensibility/precision",
-      "location": "kanji/気.md:52",
-      "summary": "D1 adaptation applies 'particles and verb set the meaning' to compounds as well as expressions."
+      "status": "resolved",
+      "location": "kanji/気.md:52"
     },
     {
       "id": "F2",
-      "severity": "low",
-      "blocking": false,
-      "facet": "Japanese correctness (source-bounded wording)",
-      "location": "kanji/騒.md:36",
-      "summary": "'うれい only in KANJIDIC2' is verified for the named sources but reads as universal."
+      "status": "resolved",
+      "location": "kanji/騒.md:36, kanji/騒.md:40"
     }
   ],
   "qualifications": [
-    "All 53 source-delta dispositions reviewed, including the five wrapper-only restorations, the whole new 騒 card and title, and every D1/D2/D4 adaptation; unchanged previously accepted RU prose was read for context, not re-audited.",
-    "Two Low non-blocking findings (F1, F2) and three optional style items are recorded in the report; they do not block acceptance.",
+    "Covers the exact runtime and decisions at 1bdc3b45f77a4a25b2ac43e254a95435d4ef5db4: all 53 cards plus strokes/騒.json. Review 001 covered all 53 source-delta dispositions, including the five wrapper-only restorations, the whole new 騒 card and title, and every D1/D2/D4 adaptation. Recheck 002 reviewed the F1/F2 corrections and verified the other 51 cards and the stroke by hash.",
+    "F1 and F2 are resolved; the three optional style items remain optional and untouched.",
     "CLEAN is bounded no-confirmed-defect-found, not absolute correctness, full-corpus parity, human native-speaker approval or learning-effectiveness evidence.",
-    "Inherited provenance (JMdict IDs, KANJIDIC2 and continuation snapshots) was not re-captured; strokes/騒.json was checked for raw identity only.",
-    "No media, reader-rendering, device/native-app, package, release, activation or publication approval; D7 ledger omissions and reverse quiz guards are outside this review.",
-    "Acceptance identifies the exact candidate, not the later report-only commit or future integration bytes."
+    "No qualified or UNVERIFIED claim is upgraded. Inherited provenance (JMdict IDs, KANJIDIC2 and continuation snapshots, Joyo PDF, JMdict うれい search) was not re-captured. strokes/騒.json was checked for raw identity only.",
+    "Reverse quiz guards are entirely out of W38. D7 cleanup of stale or malformed cohort-ledger omissions remains controller work.",
+    "No media, reader-rendering, device/native-app, package, release, activation or publication approval.",
+    "Acceptance identifies the exact candidate, not later report-only commits or future integration bytes."
   ]
 }
