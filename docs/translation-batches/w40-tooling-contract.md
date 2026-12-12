@@ -117,7 +117,12 @@ source-changed words: 7402 adopted / 6780 current / 622 changed / 3647 pending /
 The controller's `w40-reviewed-source.json` cites itself and independent evidence;
 it includes `sourceCommit`, actual `publishedBaseline`, `acceptanceRevision`,
 `reviewerSessionId`, and all 100 `records` with the four raw/normalized source/RU
-hashes and nonempty `W40` adaptation notes. Tracking preserves unrelated records,
+hashes and nonempty `W40` adaptation notes. Recheck 004 is preserved at
+`b48d48a1aa7d6db62fe2ccd2b277e3766654c1ef`: the receipt must bind that exact
+report commit, the original decisions revision, and the independent disposition.
+The acceptance, its report, coverage and structured evidence must keep their
+original blobs. Checkpoint, device, media, release and activation authority
+remain unset/false. Tracking preserves unrelated records,
 prior history and order, updating 52 and appending 48. Run closure with
 `--base <full-merged-main> --ledger`, validator, full tests, deterministic progress
 and manifest generation, and the archive budget **after** final manifest generation.

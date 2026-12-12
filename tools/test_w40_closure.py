@@ -113,11 +113,15 @@ class W40Closure(unittest.TestCase):
         path,asset="kanji/井.md","strokes/井.json"
         rows={p:{k:"h" for k in self.check["HASHES"]} for p in (path,asset)}
         acc={"acceptedRevision":"a"*40,"reviewerSessionId":"reviewer","reviewedPaths":[path],
-             "verifiedAssets":{asset:"h"},"verdict":"accepted-qualified"}
+             "verifiedAssets":{asset:"h"},"verdict":"accepted-qualified","decisionsRevision":"d"*40,
+             "verdicts":{"coverage":"CLEAN"},"findingDispositions":[]}
         receipt={"acceptanceRevision":"a"*40,"reviewerSessionId":"reviewer","sourceCommit":self.check["SOURCE"],
                  "publishedBaseline":"b"*40,"records":rows,
+                 "authority":{"checkpointReady":False,"checkpointAuthority":None,"deviceMediaReleaseOrOrdinaryActivationApproval":False},
+                 "reviewReportCommit":self.check["REVIEW_REPORT_COMMIT"],"decisionsRevision":"d"*40,
+                 "verdict":"accepted-qualified","learnerFacets":acc["verdicts"],"findingDispositions":[],
                  "reviewEvidence":[self.check["RECEIPT"],self.check["ACCEPTANCE"]]}
-        check=lambda a:self.check["acceptance_errors"]("b"*40,rows,receipt,a)
+        check=lambda a:self.check["acceptance_errors"]("b"*40,rows,receipt,a,acc)
         self.assertEqual(check(acc),[])
         for bad in (acc|{"verifiedAssets":{}},acc|{"reviewedPaths":[]},acc|{"acceptedRevision":"c"*40}):
             self.assertTrue(check(bad))
@@ -132,5 +136,28 @@ class W40Closure(unittest.TestCase):
         receipt={"acceptanceRevision":acc["acceptedRevision"],"reviewerSessionId":acc["reviewerSessionId"],
                  "sourceCommit":self.check["SOURCE"],"publishedBaseline":"b"*40,"records":rows,
                  "reviewEvidence":[self.check["RECEIPT"],self.check["ACCEPTANCE"]]}
-        errors=self.check["acceptance_errors"]("b"*40,rows,receipt,acc)
+        errors=self.check["acceptance_errors"]("b"*40,rows,receipt,acc,acc)
         self.assertIn("learner recheck 003 withdrew acceptance for this revision",errors)
+
+    def test_adoption_rejects_rewritten_review_004_or_its_evidence_commit(self):
+        acc=json.loads((SCRIPT.parent/"w40-learner-acceptance.json").read_bytes())
+        receipt=json.loads((SCRIPT.parent/"w40-reviewed-source.json").read_bytes())
+        check=lambda r,a:self.check["acceptance_errors"](receipt["publishedBaseline"],receipt["records"],r,a,acc)
+        self.assertEqual(check(receipt,acc),[])
+        for change in ({"decisionsRevision":"0"*40},{"verdict":"accepted","qualifications":[]},
+                       {"report":"w40-learner-recheck-002-report.md"}):
+            with self.subTest(change=change):
+                self.assertTrue(check(receipt,acc|change))
+        for change in ({"reviewReportCommit":"0"*40},{"decisionsRevision":"0"*40},{"verdict":"accepted"}):
+            with self.subTest(change=change):
+                self.assertTrue(check(receipt|change,acc))
+
+    def test_receipt_cannot_confer_release_or_checkpoint_authority(self):
+        acc=json.loads((SCRIPT.parent/"w40-learner-acceptance.json").read_bytes())
+        receipt=json.loads((SCRIPT.parent/"w40-reviewed-source.json").read_bytes())
+        for changed in ({"deviceMediaReleaseOrOrdinaryActivationApproval":True},
+                        {"checkpointReady":True},{"checkpointAuthority":"approved"}):
+            with self.subTest(change=changed):
+                candidate=receipt|{"authority":receipt["authority"]|changed}
+                self.assertTrue(self.check["acceptance_errors"](
+                    receipt["publishedBaseline"],receipt["records"],candidate,acc,acc))

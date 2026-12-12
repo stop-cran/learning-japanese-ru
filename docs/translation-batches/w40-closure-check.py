@@ -19,6 +19,7 @@ INTAKE_HASH = "9954380c27ecffce8b1d50e8adbb8db898d4fae5289adf9bdd6d020f608a60c5"
 DECISIONS = "docs/translation-batches/w40-author-decisions.json"
 RECEIPT = "docs/translation-batches/w40-reviewed-source.json"
 ACCEPTANCE = "docs/translation-batches/w40-learner-acceptance.json"
+REVIEW_REPORT_COMMIT = "b48d48a1aa7d6db62fe2ccd2b277e3766654c1ef"
 WITHDRAWN_002_REVISION = "461c6129ad50d4c35315c298819c7b0b11658d98"
 GUARD_AMENDMENTS = {
     "kanji/煮.md": {"value":"消","position":2,
@@ -114,8 +115,23 @@ def ledger_errors(base,current,rows,receipt):
     return [] if current==expected_ledger(base,rows,receipt) else ["tracking differs from exact W40-only history-preserving update"]
 
 
-def acceptance_errors(base,rows,receipt,acc):
+def acceptance_errors(base,rows,receipt,acc,independent=None):
     errors = []
+    if independent is None:
+        independent = load(REVIEW_REPORT_COMMIT,ACCEPTANCE)
+    if acc!=independent:
+        errors.append("final acceptance differs from independent recheck 004")
+    if (receipt.get("reviewReportCommit")!=REVIEW_REPORT_COMMIT
+        or receipt.get("decisionsRevision")!=independent["decisionsRevision"]
+        or receipt.get("verdict")!=independent["verdict"]
+        or receipt.get("learnerFacets")!=independent["verdicts"]
+        or receipt.get("findingDispositions")!=independent["findingDispositions"]):
+        errors.append("receipt contradicts the immutable independent review binding")
+    authority = receipt.get("authority")
+    if (not isinstance(authority,dict) or set(authority)!={"checkpointReady","checkpointAuthority","deviceMediaReleaseOrOrdinaryActivationApproval"}
+        or authority["checkpointReady"] is not False or authority["checkpointAuthority"] is not None
+        or authority["deviceMediaReleaseOrOrdinaryActivationApproval"] is not False):
+        errors.append("W40 receipt must not grant checkpoint, device, media, release or activation authority")
     if receipt.get("sourceCommit")!=SOURCE or receipt.get("publishedBaseline")!=base or RECEIPT not in receipt.get("reviewEvidence",[]):
         errors.append("receipt base, source or self-reference differs")
     if ACCEPTANCE not in receipt.get("reviewEvidence",[]):
@@ -195,7 +211,13 @@ def audit(revision, decisions_revision, base=BASE, ledger=False):
         for amendment in GUARD_AMENDMENTS.values():
             if digest(git("cat-file","blob",revision+":"+amendment["review"]))!=amendment["reviewRawSha256"]:
                 errors.append("active Russian guard is not bound to the reviewed 003 evidence")
-        errors+=acceptance_errors(base,rows,receipt,acc)
+        independent = load(REVIEW_REPORT_COMMIT,ACCEPTANCE)
+        errors+=acceptance_errors(base,rows,receipt,acc,independent)
+        if decisions_revision!=independent["decisionsRevision"]:
+            errors.append("supplied decisions revision differs from independent recheck 004")
+        for p in (ACCEPTANCE, *(f"docs/translation-batches/{independent[k]}" for k in ("report","coverage","evidence"))):
+            if p not in receipt.get("reviewEvidence",[]) or git("rev-parse",revision+":"+p)!=git("rev-parse",REVIEW_REPORT_COMMIT+":"+p):
+                errors.append(f"{p}: missing or changed independent 004 artifact")
         accepted = I["full"](acc["acceptedRevision"])
         for p in sorted(RUNTIME|{DECISIONS}):
             if git("rev-parse",accepted+":"+p)!=git("rev-parse",revision+":"+p):
