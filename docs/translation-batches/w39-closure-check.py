@@ -69,6 +69,19 @@ FORMATION = {
     "grammar/time-linking.json": {"relative-time", "overlap", "negative-forms", "concession-forms", "alternative-pairs"},
     "grammar/n5-actions-time.json": {"sequence"},
 }
+# Learner review F01 of 2787c956 (#195 comment 7570718913): these glosses supply the recurrence answer 習慣.
+SPAN_EXCEPTIONS = {
+    "grammar/n5-actions-time.json": (
+        ("n5-time-running-habit", "remove", 1, 3, "毎朝"),
+        ("n5-time-teaching-habit", "remove", 1, 3, "毎週"),
+    ),
+}
+# Learner review F02 of 2787c956: the pre-answer cue mapped 経験 to the form printed in the prompt;
+# the mapping stays only in the answer-side explanation.
+CUE_RUN_REMOVALS = {
+    "grammar/n5-actions-time.json": {identity: "たことがある" for identity in (
+        "n5-time-experience-kyoto", "n5-time-experience-sushi", "n5-time-episode-kyoto", "n5-time-episode-sushi")},
+}
 JAPANESE = re.compile(r"[ぁ-ゖァ-ヺ一-龯々〆ー]+")
 RUSSIAN = re.compile("[А-Яа-яЁё]")
 LINK = re.compile(r"(?<!!)\[[^]\n]*\]\(([^()\s]+)\)")
@@ -122,13 +135,37 @@ def cue_problems(path, source, russian):
         prefix = "Образуйте" if formation else "Определите"
         if not cue.startswith(prefix):
             errors.append(f"{identity}: cue must preserve its {prefix} operation")
-        if JAPANESE.findall(original["translation"]) != JAPANESE.findall(cue):
+        expected = JAPANESE.findall(original["translation"])
+        removed = CUE_RUN_REMOVALS.get(path, {}).get(identity)
+        if removed is not None:
+            if removed in expected:
+                expected.remove(removed)
+            else:
+                errors.append(f"{identity}: registered cue removal is absent from the source")
+            if removed not in exercise.get("explanation", ""):
+                errors.append(f"{identity}: removed cue mapping is missing from the answer-side explanation")
+        if expected != JAPANESE.findall(cue):
             errors.append(f"{identity}: cue Japanese bases, readings, labels or order differ")
         if not formation and any(o["label"] not in cue for o in original["options"] +
                                  original.get("additionalCorrectOptions", [])):
             errors.append(f"{identity}: interpretation cue omits a response label")
     if path == "grammar/time-linking.json" and partitions(source["exercises"]) != partitions(russian["exercises"]):
         errors.append("time-linking cue membership differs from the source")
+    return errors
+
+
+def span_change_errors(changes, final):
+    """Recorded span changes must be registered exceptions; adoption requires exactly all of them."""
+    errors = []
+    for path in sorted(set(changes) | set(SPAN_EXCEPTIONS)):
+        recorded = Counter((c.get("exerciseId"), c.get("op"), c.get("span", {}).get("start"),
+                            c.get("span", {}).get("end"), c.get("span", {}).get("text"))
+                           for c in changes.get(path, []))
+        allowed = Counter(SPAN_EXCEPTIONS.get(path, ()))
+        if recorded - allowed:
+            errors.append(f"{path}: unregistered span change")
+        if final and recorded != allowed:
+            errors.append(f"{path}: reviewed span exceptions are not exactly recorded")
     return errors
 
 
@@ -269,6 +306,7 @@ def snapshot(revision, ledger=False):
         errors.append("intervening baseline overlaps W39 runtime ownership")
     changes = json.loads(git("show", f"{revision}:{CHANGES}")) if CHANGES in present else {}
     errors.extend(f"{p}: unknown span change set" for p in changes.keys() - set(SETS))
+    errors.extend(span_change_errors(changes, ledger))
     cue_review = json.loads(git("show", f"{revision}:{CUES}")) if CUES in present else None
     if ledger and (cue_review is None or not cue_review.get("reviewer") or not cue_review.get("reviewEvidence")):
         errors.append("ledger adoption requires the independently reviewed exact cue registry")

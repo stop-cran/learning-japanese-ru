@@ -93,6 +93,36 @@ class W39Cues(unittest.TestCase):
         russian["exercises"][1]["translation"] += " Дополнение."
         self.assertTrue(invoke(self, "cue_problems", "grammar/time-linking.json", source, russian))
 
+    def test_only_registered_n5_cues_drop_the_exact_form_mapping_kept_answer_side(self):
+        source, russian = cue_fixture()
+        experience = {"id": "n5-time-experience-kyoto", "relationship": "experience", "answer": "experience",
+                      "translation": "Identify: 経験 (けいけん: たことがある, experience) or 出来事 (できごと, event).",
+                      "explanation": "たことがある frames experience.",
+                      "options": [{"label": "経験"}, {"label": "出来事"}]}
+        source["exercises"].append(experience)
+        russian["exercises"].append({**experience,
+                                     "translation": "Определите: 経験 (けいけん — опыт) или 出来事 (できごと — событие).",
+                                     "explanation": "Ответ. たことがある представляет опыт."})
+        path = "grammar/n5-actions-time.json"
+        self.assertEqual(invoke(self, "cue_problems", path, source, russian), [])
+        for field, old, new in [
+            ("translation", "(けいけん — опыт)", "(けいけん: たことがある — опыт)"),
+            ("translation", " или 出来事 (できごと — событие)", ""),
+            ("explanation", "たことがある", "эта форма"),
+        ]:
+            changed = deepcopy(russian)
+            changed["exercises"][-1][field] = changed["exercises"][-1][field].replace(old, new)
+            with self.subTest(field=field, old=old):
+                self.assertTrue(invoke(self, "cue_problems", path, source, changed))
+        alone = {"exercises": [source["exercises"][-1]]}, {"exercises": [russian["exercises"][-1]]}
+        self.assertEqual(invoke(self, "cue_problems", path, *alone), [])
+        for other_path, identity in [("grammar/time-linking.json", experience["id"]),
+                                     (path, "n5-time-experience-elsewhere")]:
+            moved_source, moved = deepcopy(alone)
+            moved_source["exercises"][0]["id"] = moved["exercises"][0]["id"] = identity
+            with self.subTest(other_path=other_path, identity=identity):
+                self.assertTrue(invoke(self, "cue_problems", other_path, moved_source, moved))
+
     def test_reviewed_registry_rejects_new_singleton_hash_change_duplicate_or_missing_member(self):
         _, russian = cue_fixture()
         registry = [
@@ -165,6 +195,29 @@ class W39Projection(unittest.TestCase):
         self.assertEqual(adjusted["exercises"][0]["vocabulary"]["spans"], [])
         for c in [{**change, "finding": ""}, {**change, "span": {**span, "end": 2}}]:
             self.assertTrue(invoke(self, "adjusted_source", "grammar/n5-actions-time.json", source, [c], set())[1])
+
+    def test_only_the_two_reviewed_recurrence_spans_may_be_removed_and_final_set_is_exact(self):
+        path = "grammar/n5-actions-time.json"
+
+        def change(identity, text, start=1):
+            return {"exerciseId": identity, "op": "remove", "reason": "answer-bearing", "finding": "F01",
+                    "span": {"start": start, "end": start + 2, "text": text, "reading": "-",
+                             "headword": text, "gloss": "x"}}
+        exact = {path: [change("n5-time-running-habit", "毎朝"), change("n5-time-teaching-habit", "毎週")]}
+        self.assertEqual(invoke(self, "span_change_errors", exact, True), [])
+        self.assertEqual(invoke(self, "span_change_errors", {}, False), [])
+        self.assertEqual(invoke(self, "span_change_errors", {path: exact[path][:1]}, False), [])
+        for changes, final in [
+            ({}, True),
+            ({path: exact[path][:1]}, True),
+            ({path: exact[path] + [change("n5-time-running-habit", "公園", 4)]}, False),
+            ({**exact, "grammar/time-linking.json": [
+                change("time-linking-temperature-walking-alternatives", "毎朝", 8)]}, False),
+            ({path: [{**exact[path][0], "op": "add"}, exact[path][1]]}, True),
+            ({path: exact[path] + exact[path][:1]}, True),
+        ]:
+            with self.subTest(changes=changes, final=final):
+                self.assertTrue(invoke(self, "span_change_errors", changes, final))
 
 
 class W39Scope(unittest.TestCase):
