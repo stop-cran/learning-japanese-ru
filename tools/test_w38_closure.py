@@ -3,6 +3,7 @@ from copy import deepcopy
 from pathlib import Path
 import runpy
 import unittest
+from unittest.mock import patch
 
 
 SCRIPT = Path(__file__).resolve().parents[1] / "docs/translation-batches/w38-closure-check.py"
@@ -46,6 +47,11 @@ class W38Closure(unittest.TestCase):
         self.assertTrue(check(good.replace("шум; переполох".encode(), "шум; noise".encode())))
         self.assertTrue(check(good.replace("[乱, 叫]".encode(), "[乱]".encode())))
         self.assertTrue(check(good.replace("潮。".encode(), b"")))
+        for missing in ("kanji/駐.md", "kanji/乱.md"):
+            with self.subTest(missing=missing):
+                errors = self.proof["check_new"](
+                    "kanji/騒.md", target, good, present - {missing})[0]
+                self.assertTrue(any("without present target" in error for error in errors))
 
     def test_new_presence_claim_rejected_but_old_pointer_preserved(self):
         base = word("См. японскую ономатопею\nи слова о движении.\n")
@@ -104,6 +110,8 @@ class W38Closure(unittest.TestCase):
         check = lambda value: self.proof["check_ledger"](base, value, rows, receipt)
         self.assertEqual(check(current), [])
         self.assertEqual(current["records"][0]["adaptations"], ["old-adaptation", "W38: reconciliation"])
+        self.assertEqual(current["records"][0]["reviewEvidence"],
+                         ["old-review", self.proof["RECEIPT"]])
         self.assertEqual(current["records"][-1]["path"], new_path)
         bad = deepcopy(current)
         bad["records"][0]["omittedOptionalLinks"] = ["old.md"]
@@ -112,6 +120,11 @@ class W38Closure(unittest.TestCase):
         bad["records"][1]["sourceCommit"] = "new"
         self.assertTrue(check(bad))
         self.assertTrue(check(current | {"records": list(reversed(current["records"]))}))
+        bad_receipt = deepcopy(receipt)
+        bad_receipt["records"][PATH]["adaptations"] = ["Unqualified reconciliation"]
+        bad_current = self.proof["expected_ledger"](base, rows, bad_receipt)
+        self.assertIn(f"{PATH}: W38 adaptation record missing",
+                      self.proof["check_ledger"](base, bad_current, rows, bad_receipt))
 
     def test_acceptance_binds_all_paths_identity_revision_and_hashes(self):
         row = {k: "hash" for k in self.proof["HASHES"]}
@@ -125,6 +138,41 @@ class W38Closure(unittest.TestCase):
         self.assertTrue(check(acceptance | {"acceptedRevision": "b" * 40}))
         self.assertTrue(check(acceptance | {"reviewedPaths": []}))
         self.assertTrue(check(acceptance | {"reviewerSessionId": "someone-else"}))
+        self.assertTrue(check(acceptance | {"verdict": "rejected"}))
+        for key, error in (("sourceCommit", "receipt source/base differs"),
+                           ("publishedBaseline", "receipt source/base differs"),
+                           ("reviewEvidence", "receipt does not cite itself"),
+                           ("records", "receipt runtime scope differs")):
+            with self.subTest(field=key):
+                bad = deepcopy(receipt)
+                bad.pop(key)
+                self.assertIn(error, self.proof["check_acceptance"](bad, {PATH: row}, acceptance))
+        for key in self.proof["HASHES"]:
+            with self.subTest(hash=key):
+                bad = deepcopy(receipt)
+                bad["records"][PATH][key] = "different-hash"
+                self.assertIn(f"{PATH}: acceptance receipt hashes differ",
+                              self.proof["check_acceptance"](bad, {PATH: row}, acceptance))
+        stroke = "strokes/騒.json"
+        rows = {PATH: row, stroke: row.copy()}
+        receipt["records"][stroke] = row.copy()
+        acceptance["verifiedAssets"] = {stroke: "hash"}
+        self.assertEqual(self.proof["check_acceptance"](receipt, rows, acceptance), [])
+        for assets in ({}, {stroke: "different-hash"}):
+            self.assertIn(f"{stroke}: reviewer mechanical asset identity missing",
+                          self.proof["check_acceptance"](
+                              receipt, rows, acceptance | {"verifiedAssets": assets}))
+
+    def test_audit_rejects_replaced_intake_before_source_reads(self):
+        revision = "a" * 40
+        responses = {
+            ("rev-parse", "--verify", revision + "^{commit}"): revision.encode(),
+            ("cat-file", "blob", f"{revision}:{self.proof['INTAKE']}"): b"{}\n",
+        }
+        audit = self.proof["audit"]
+        with patch.dict(audit.__globals__, git=lambda *args: responses[args]):
+            with self.assertRaisesRegex(ValueError, "candidate intake differs"):
+                audit(revision)
 
     def test_scope_check_covers_media_not_in_the_legacy_tree_reader(self):
         self.assertTrue("check_changed_paths" in self.proof, "whole-tree scope control is missing")
