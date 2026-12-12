@@ -59,7 +59,12 @@ WORD_EXCEPTIONS = {
     ),
 }
 # Populated only from the independently delivered final learner acceptance.
-REVIEW_PIN = None
+REVIEW_PIN = {
+    "revision": "d6bacdb1aafa9545d6d9fd6ce21861d9c7437470",
+    "tree": "be2c0273c37795b370780bb5cabb35be865c83ea",
+    "cueRegistrySha256": "3b2527e602fb23c7c6aa3960117ab4a6559d95bc71899c449b2bcb6e24aafd4b",
+    "proposalSha256": "4ca04372b760ac41d785ec691370a75f95863ae5861000903e73bde36e37fbfe",
+}
 JAPANESE = re.compile(r"[ぁ-ゖァ-ヺ一-龯々〆ー]+")
 RUSSIAN = re.compile("[А-Яа-яЁё]")
 LINK = re.compile(r"(?<!!)\[[^]\n]*\]\(([^()\s]+)\)")
