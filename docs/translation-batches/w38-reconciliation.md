@@ -14,9 +14,27 @@ Per-hunk reasons are in [`w38-author-decisions.json`](w38-author-decisions.json)
   52 previously adopted cards plus the new `kanji/騒.md`, and the raw copy of `strokes/騒.json`.
   No tier cut, no other runtime path, no articles (D5), and no 崩/砕 extensions (D6).
 
-Source objects were read only through immutable Git object reads at the three pinned commits.
-For every card the full Russian base and the full fixed target English were read, together with
-each exact normalized accepted-to-target source hunk; the accepted English is the target minus that delta.
+Source objects were obtained only through immutable Git object reads at the three pinned commits.
+The initial author record at `bd33e83648bdfaa30d05047c491dc718579e3c7f` treated the target plus
+accepted-to-target hunks as a substitute for reading the full accepted English. That did not
+satisfy the whole-object reading requirement.
+
+In the corrective author pass, all 52 full accepted-English blobs were read directly
+with `git cat-file blob` at the pinned accepted revision (91,600 raw bytes; 1,897 lines).
+The full 52 Russian baseline cards and all 53 target-English cards were also reread, using
+private read packs whose complete card sections were checked against the pinned Git blobs.
+The new `kanji/騒.md` has neither an accepted-English object nor a Russian baseline object;
+its complete target and Russian translation were read instead. Raw blob IDs and SHA-256 hashes
+were checked separately from LF-normalized display text.
+
+All 59 accepted-to-target hunks were recomputed from the complete source texts and matched
+the intake and the decisions' ordered ranges, including wrapper-only changes.
+The author compared those sources with every candidate-card diff and retained the runtime bytes
+from `bd33e83648bdfaa30d05047c491dc718579e3c7f`: the full reading required no additional content change.
+The correction changes only author records: this reading account, the distinction between source
+substance and navigation in hunk reasons, the description of the six word links from 騒,
+and omission-count units. It is not an independent review or a new dictionary capture.
+
 The substance for dropped article pointers
 was taken from the fixed-target articles `ki-expressions-attention-and-feelings`,
 `nouns-from-verbs-and-adjectives`, `compound-sound-changes` and `ways-arts-and-teachings`.
@@ -109,15 +127,17 @@ are already target quiz exclusions.
 
 ## Omitted optional links
 
-The cohort's `omittedOptionalLinks` total is 103 occurrences across 47 cards, matching the intake.
+The cohort's `omittedOptionalLinks` total is 103 distinct per-card omission values across 47 cards,
+covering 104 absent-link occurrences, matching the intake.
 `omittedQuizExclusions` and `omittedQuizReadings` are empty for every card.
 The six 騒 word cards have no omissions. The absent targets are:
 
-- 24 occurrences on the 23 Tier A–C cards: one of `../articles/ki-expressions-attention-and-feelings.md`,
+- 24 omission values on the 23 Tier A–C cards: one of `../articles/ki-expressions-attention-and-feelings.md`,
   `../articles/nouns-from-verbs-and-adjectives.md`, `../articles/compound-sound-changes.md` or
   `../articles/ways-arts-and-teachings.md` on each card, plus `../articles/koto-wake-and-formal-nouns.md` on 気付く.
-- 42 occurrences on 21 Tier-E cards: `../articles/japanese-onomatopoeia.md` and one onomatopoeia sub-article each.
-- 37 word or kanji partners on 27 cards: kanji 雰 (雰囲気); 安らぎ and 安泰 (安); 漂流 and 潮流 (流);
+- 42 omission values on 21 Tier-E cards: `../articles/japanese-onomatopoeia.md` and one onomatopoeia sub-article each.
+- 37 word or kanji omission values on 27 cards (38 occurrences; 安らぎ appears twice in 安):
+  kanji 雰 (雰囲気); 安らぎ and 安泰 (安); 漂流 and 潮流 (流);
   kanji 潮 (騒); kanji 粘 and 粘る (ねばねば); どきどき and ひやひや (はらはら); ひやひや (ひんやり);
   and the 26 comparison partners on the 20 «Для сравнения» cards, listed in the decisions file.
 
