@@ -1,0 +1,73 @@
+{
+ "batch": "W40",
+ "issue": 221,
+ "projectedBase": "189360b894a2237d611d6c6e5854603886f31ee1",
+ "source": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "toolingRevision": "9588ebf69e901ae73861ac53793085b22ec9e6c1",
+ "intakeRawSha256": "9954380c27ecffce8b1d50e8adbb8db898d4fae5289adf9bdd6d020f608a60c5",
+ "intakeGitBlob": "a3caf7c483bd82e7b247cbe4b1bf1a493d32ddbf",
+ "checks": [
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p test_w40_closure.py",
+   "stage": "Before checker implementation",
+   "result": "Ran 6 tests in 0.004s; FAILED (failures=6); missing W40 closure implementation",
+   "exit": 1
+  },
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p test_w40_closure.py",
+   "stage": "First implementation",
+   "result": "Ran 6 tests in 0.915s; OK",
+   "exit": 0
+  },
+  {
+   "operation": "Run the inherited W36 card check on all 52 exact Russian word replays.",
+   "stage": "Before supporting the accepted two-line layout",
+   "result": "One discrepancy: an existing correct reading in 展覧会 starts with a full-width parenthesis in column one on the next line. The W10 pair matcher expects indentation. The prior and fixed English examples and their readings are identical; both Japanese lines are present in the accepted Russian and the replay.",
+   "exit": 1
+  },
+  {
+   "operation": "Add the existing two-line layout and a changed-reading negative fixture to test_w40_closure.py; run the targeted suite before adding the W40 word-check projection.",
+   "stage": "Before pair-layout adapter",
+   "result": "Missing existing-word checker",
+   "exit": 1
+  },
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p test_w40_closure.py",
+   "stage": "Final implementation including exact unprojected hashes",
+   "result": "Ran 7 tests in 1.021s; OK",
+   "exit": 0
+  },
+  {
+   "operation": "Replay only the 53 registered wrapper sites and four obsolete sentence deletions using immutable RU word blobs. Run W40 check_word for each of the 52 simulated word candidates; recompute their unprojected raw hashes.",
+   "result": "52 word checks; 103 example/reading pairs; 0 errors",
+   "exit": 0
+  },
+  {
+   "command": "python -X utf8 -B docs\\translation-batches\\w40-intake.py --output <fresh-private-output>",
+   "result": "100 exact runtime paths; regenerated intake raw SHA-256 equal to the frozen artifact; no W38/W39 intersection. Projected omission totals: optional links 814/516 to 852/536; exclusions 69/34 to 98/52 (values/owners).",
+   "exit": 0
+  },
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p \"test_*.py\"",
+   "stage": "Final tooling tree before the signed commit",
+   "result": "Ran 606 tests in 137.057s; OK",
+   "exit": 0
+  },
+  {
+   "command": "python -X utf8 -B tools\\validate.py",
+   "stage": "Projected W38 runtime, no W40 learner files yet",
+   "result": "0 error(s)",
+   "exit": 0
+  },
+  {
+   "command": "git diff --cached --check",
+   "stage": "Before signing exactly five tooling files",
+   "exit": 0
+  }
+ ],
+ "limits": [
+  "Projected structural proof and fixture results only. Simulated word replay is not a review of the author's materialized candidate.",
+  "Raw stroke identity, inbound-owner scans, actual SHA bindings, merged-base ledger, generated artifacts and budget must be rechecked on the actual candidate in their respective phases.",
+  "These results confer no independent learner, technical, device, release or media approval."
+ ]
+}

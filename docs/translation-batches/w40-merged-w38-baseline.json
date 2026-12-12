@@ -1,0 +1,51 @@
+{
+ "batch": "W40",
+ "issue": 221,
+ "fixedSource": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "projectedW38": "189360b894a2237d611d6c6e5854603886f31ee1",
+ "actualBase": "f0b0ac6c2ce383a15ce4b10a4890f20074c094c6",
+ "mergeParents": ["badac2b66e87a56af0e934e75b61eedb5a7c759c", "bf618799c2bb88412a5b6b47e2964844a2b42587"],
+ "w38PullRequest": "https://github.com/stop-cran/learning-japanese-ru/pull/222",
+ "authorRevision": "c00f127e1ceccb5583479b9aacddcdfdcb0ce4ff",
+ "decisionsRevision": "c00f127e1ceccb5583479b9aacddcdfdcb0ce4ff",
+ "integratedRevision": "d23e36684e83078ef92d515babbae80cce18a52f",
+ "candidateUnchanged": "All 100 W40 runtime Git blobs and the author decisions blob match the signed author candidate after integration.",
+ "w38Comparison": {
+  "runtimeDifferences": [],
+  "manifestDifferent": false,
+  "tracking": "54 existing records changed only in reviewEvidence; none added/removed. Envelope unchanged.",
+  "progress": "54 existing entries changed only in reviewEvidence; none added/removed. Envelope unchanged.",
+  "otherChanges": "W38 technical provenance, review and resolution records and tests. Published W38 reviewEvidence is the baseline; never replace it with projected-base history."
+ },
+ "scope": {
+  "w38RuntimePaths": 54,
+  "w38FinalDiffPaths": 86,
+  "w40IntersectionWithW38FinalDiff": [],
+  "w40IntersectionWithW38Runtime": [],
+  "w40IntersectionWithSevenW39Paths": []
+ },
+ "checks": [
+  {
+   "command": "python -X utf8 -B docs\\translation-batches\\w40-intake.py --base f0b0ac6c2ce383a15ce4b10a4890f20074c094c6 --output <fresh-private-output>",
+   "exit": 0,
+   "rawSha256": "d15a650ffd645ae5d4ceaa9cc2e060fe4448a1b23bfed3c04a9740a0a332e81d",
+   "result": "100 records and the whole omission summary equal those in the projected freeze. The resulting JSON has the actual published base."
+  },
+  {
+   "command": "python -X utf8 -B docs\\translation-batches\\w40-closure-check.py --revision d23e36684e83078ef92d515babbae80cce18a52f --decisions-revision c00f127e1ceccb5583479b9aacddcdfdcb0ce4ff --base f0b0ac6c2ce383a15ce4b10a4890f20074c094c6 --output <fresh-private-output>",
+   "exit": 0,
+   "rawSha256": "a76b59c248752cd8215a34268c77f453c05c3f4792e8d6fa9d9f16db4d61dcf1",
+   "objects": 100,
+   "errors": [],
+   "verifiedLedger": false
+  }
+ ],
+ "omissions": {
+  "omittedOptionalLinks": {"before": [814,516], "cohort": [38,20], "projectedAfter": [852,536]},
+  "omittedQuizExclusions": {"before": [69,34], "cohort": [29,18], "projectedAfter": [98,52]}
+ },
+ "accountingColumns": ["adopted","reviewed-current","source-changed","pending","draft-reviewed-runtime-blocked"],
+ "publishedBaseline": [7354,6680,674,3695,2],
+ "projectedAfterW40Alone": [7402,6780,622,3647,2],
+ "limits": "Pre-adoption only. This record neither claims learner or technical acceptance nor supersedes a later actual base. If W39 lands first, preserve its history and regenerate shared outputs on the later merge."
+}
