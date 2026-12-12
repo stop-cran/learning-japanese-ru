@@ -1,0 +1,65 @@
+{
+  "record": "W47 authoring-timing clarification; not learner acceptance or publication approval",
+  "issue": "https://github.com/stop-cran/learning-japanese-ru/issues/234",
+  "sourceToolCallId": "toolu_018mLdK2GExUv7tAxWm5hwHQ",
+  "initialContractCommit": "dde035c46792fba9a839652115aa89ceb13baf99",
+  "initialContract": "docs/translation-batches/w47-tooling-contract.json",
+  "supersedes": "Only the instruction to leave both W45 owner files unchanged until the W45 merge. The initial contract remains a historical record.",
+  "decision": "The same W47 author may draft all nine runtime paths, including the three wrappers in two W45-owned articles, against W45's exact accepted bytes.",
+  "conditions": [
+    "W47 adopts only on actual main after the W45 merge; no W47 bytes enter the W45 pull request.",
+    "Before adoption, compare both published W45 owner files raw against the accepted W45 revision.",
+    "Equal bytes carry the wrappers unchanged. Different bytes require replay on the published baseline and changed-span recheck by the same learner reviewer.",
+    "The learner reviewer remains gated on W45 technical-review completion.",
+    "There is no authorization for extra runtime paths, media, activation, devices, release, W49 intake or archiving."
+  ],
+  "acceptedW45Revision": "e5443e42fa3193b6b44cd7ed3ed70bc1377fb2b9",
+  "authoringStackCommit": "b52f7cf29d4d0683980011c385aaad55db207c97",
+  "observedW45AdoptionCandidate": "4c0e3d164fd46a99bcd0221f5e7c0f3215ddd62b",
+  "ownerRawComparisons": {
+    "articles/benefactive-actions.md": {
+      "rawBytes": 18573,
+      "rawSha256": "d784ef6d140b07fc56739d6ab4b06a1b4996824f42d909f13eb358262a5c8950",
+      "CRLF": 0,
+      "allThreeRevisionsRawEqual": true
+    },
+    "articles/japanese-actions-states-and-time.md": {
+      "rawBytes": 25464,
+      "rawSha256": "8667d40fe7b36694d57dc4e4455a4836c70816633299f7949f02b6cdcb3afe7c",
+      "CRLF": 0,
+      "allThreeRevisionsRawEqual": true
+    }
+  },
+  "publishedW45MergeComparison": {
+    "status": "not-yet-performed",
+    "limit": "The adoption-candidate comparison above is not a comparison against a published merge."
+  },
+  "issueReadback": {
+    "rawBytes": 5817,
+    "rawSha256": "ad931a4c34851058f947435533d54df43bc3f82ac4425dd210eaaeb968fc7b67",
+    "CR": 0,
+    "rawEqualToSuppliedBody": true
+  },
+  "testEvidence": {
+    "red": {
+      "runner": "python -m unittest tools.test_w47_closure.W47ProjectionAndNavigation.test_draft_w45_wrappers_are_allowed_but_unrelated_edits_are_rejected_in_both_phases tools.test_w47_closure.W47ProjectionAndNavigation.test_w45_publication_comparison_does_not_hide_raw_newline_or_content_changes -v",
+      "exitCode": 1,
+      "tests": 2,
+      "failures": 2,
+      "causes": [
+        "The old pre-merge guard rejected the three authorized wrappers.",
+        "The raw accepted-versus-publication comparison had not been implemented."
+      ],
+      "outputLimit": "The first red return was oversized because the test helper printed its entire loaded namespace. A bounded-diagnostic rerun, with unchanged production code, returned both expected failures in full."
+    },
+    "green": {
+      "runner": "python -m unittest tools.test_w45_closure tools.test_w47_closure",
+      "exitCode": 0,
+      "tests": 32,
+      "w45Tests": 17,
+      "w47Tests": 15,
+      "summary": "Ran 32 tests in 0.171s; OK"
+    },
+    "boundary": "These controls cover drafting permissions, exact wrapper reversibility and raw comparison reporting. They do not establish learner acceptance, published-main provenance or completion of the final adoption gates."
+  }
+}
