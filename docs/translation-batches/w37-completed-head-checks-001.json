@@ -1,0 +1,233 @@
+{
+ "record": "W37 immutable completed-head controls after actual accounting integration",
+ "revision": "c42b2d28b5d2e3f3cf544132ead71df96a493af7",
+ "tree": "898f02b57c66121da556ce6d54c23b68a6db93e5",
+ "signature": "G 9D94B9D311BD26A7",
+ "commands": [
+  {
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "docs/translation-batches/w37-closure-check.py",
+    "--revision",
+    "c42b2d28b5d2e3f3cf544132ead71df96a493af7",
+    "--ledger",
+    "--output",
+    "<session files>/w37-adoption-head-closure.json"
+   ],
+   "exit": 0
+  },
+  {
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "<session files>/w37-check-candidate-controls.py",
+    "c42b2d28b5d2e3f3cf544132ead71df96a493af7",
+    "<session files>/w37-adoption-candidate-controls.json",
+    "--ledger"
+   ],
+   "exit": 0
+  }
+ ],
+ "closure": {
+  "base": "60abf67144a359d27d318ade3edbb5e24c083970",
+  "source": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "revision": "c42b2d28b5d2e3f3cf544132ead71df96a493af7",
+  "records": {
+   "articles/correction-and-contrast-connectives.md": {
+    "sourceRawSha256": "3f500ecd82d1cad7ed38559158ae323a2f914ad6d544fa935c4848d36ce6e24b",
+    "ruRawSha256": "8ff829de80fb4ec95a3f61aa8630658b0869ec63eb3ca52f6123555767ef159c"
+   },
+   "grammar/correction-contrast-connectives.json": {
+    "sourceRawSha256": "c8697062450a9983728f4dc7ea4fd9f6dfc9d9a23cb356763a1947920855a0e2",
+    "ruRawSha256": "7af3f64b82d33fd7844634448745390e7db5e060e1fbadb4744d62e350d84acf",
+    "sourceProjectionSha256": "4b3f8721ec5608a46a8f62ad94ae054804cc435e20de1c7babe4b19f75230777",
+    "russianProjectionSha256": "4b3f8721ec5608a46a8f62ad94ae054804cc435e20de1c7babe4b19f75230777",
+    "translatedFields": 404,
+    "cueGroups": 4,
+    "cueTemplates": 4,
+    "exercises": 31,
+    "spans": 221,
+    "keptNext": [
+     "correction-contrast-connectives-correction->correction-contrast-connectives-rather-or-contrary",
+     "correction-contrast-connectives-rather-or-contrary->correction-contrast-connectives-both-sides-or-instead",
+     "correction-contrast-connectives-qualify-or-add->correction-contrast-connectives-correction"
+    ],
+    "droppedNext": [
+     "correction-contrast-connectives-correction->n5-reasons-contrasts-reason-or-contrast (grammar/n5-reasons-contrasts.json)",
+     "correction-contrast-connectives-rather-or-contrary->noni-contrasts-overlap (grammar/noni-contrasts.json)",
+     "correction-contrast-connectives-both-sides-or-instead->formal-nouns-causes-instead-or-while (grammar/formal-nouns-causes.json)",
+     "correction-contrast-connectives-both-sides-or-instead->formal-nouns-causes-cause-or-tradeoff (grammar/formal-nouns-causes.json)",
+     "correction-contrast-connectives-qualify-or-add->conversation-connectors-discourse (grammar/conversation-connectors.json)"
+    ],
+    "droppedNextSets": [
+     "grammar/conversation-connectors.json",
+     "grammar/formal-nouns-causes.json",
+     "grammar/n5-reasons-contrasts.json",
+     "grammar/noni-contrasts.json"
+    ]
+   },
+   "articles/comparison-and-role-relations.md": {
+    "sourceRawSha256": "a4b38316ad53caffa1bf46967e12b35a74f384e2add6b7d74828cb1d455a9d59",
+    "ruRawSha256": "0a81196b1cb7ee1dd3f0e2526c279954a7354f835a6ead928a87e05a6b62de18",
+    "baseRawSha256": "2473f6583a3d7b8add69fc680aae7a6ef037da815107d5382102fec60c4cccc8"
+   },
+   "articles/result-and-topic-connectives.md": {
+    "sourceRawSha256": "3a816173e86327a89068e365dbe81bb4dda794be72f34947ee2a1ce0f5774cd5",
+    "ruRawSha256": "bd8964849e6c89cc60fba3a9428a3535fa5464412f0fef5814e2c6fbfb88cbfc",
+    "baseRawSha256": "3164208963f61b55dba8fba3d1f0e9fd074e8edc612fc1843aec8909eb0cffca"
+   },
+   "articles/sentence-composition-and-text-grammar.md": {
+    "sourceRawSha256": "f04e99c3fcca512281bfe866ecf9289232f11b2f60b0c798c0c57fe1c813f0a7",
+    "ruRawSha256": "7cf10e1169ccebdcd594af693315b00d91fec35d556195985edd7ce03f155f93",
+    "baseRawSha256": "1920f305bd04d9aff6e4ba0ca59592931e1dca02835449890e51c5266eacb7cd"
+   },
+   "grammar/connected-text-grammar-intermediate.json": {
+    "sourceRawSha256": "810ea83ccd22fa738f1d8405c7a0e4c6cdd91b9df327c273578c04f93b2d4f83",
+    "ruRawSha256": "d17467b9d844e1af807a3b85122dc650a0ec320d929468bd079c58dc09103c3a",
+    "baseRawSha256": "12603086df38992ae6109c7a5702079fc55497f41cbaca0647eafddb8c328889"
+   }
+  },
+  "errors": [],
+  "verifiedLedger": true
+ },
+ "candidateControls": {
+  "record": "Read-only W37 candidate controls; mutations never written to learner or tracking files",
+  "revision": "c42b2d28b5d2e3f3cf544132ead71df96a493af7",
+  "tree": "898f02b57c66121da556ce6d54c23b68a6db93e5",
+  "source": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "setRawSha256": "7af3f64b82d33fd7844634448745390e7db5e060e1fbadb4744d62e350d84acf",
+  "positive": {
+   "sourceProjectionSha256": "4b3f8721ec5608a46a8f62ad94ae054804cc435e20de1c7babe4b19f75230777",
+   "russianProjectionSha256": "4b3f8721ec5608a46a8f62ad94ae054804cc435e20de1c7babe4b19f75230777",
+   "translatedFields": 404,
+   "cueGroups": 4,
+   "cueTemplates": 4,
+   "exercises": 31,
+   "spans": 221,
+   "keptNext": [
+    "correction-contrast-connectives-correction->correction-contrast-connectives-rather-or-contrary",
+    "correction-contrast-connectives-rather-or-contrary->correction-contrast-connectives-both-sides-or-instead",
+    "correction-contrast-connectives-qualify-or-add->correction-contrast-connectives-correction"
+   ],
+   "droppedNext": [
+    "correction-contrast-connectives-correction->n5-reasons-contrasts-reason-or-contrast (grammar/n5-reasons-contrasts.json)",
+    "correction-contrast-connectives-rather-or-contrary->noni-contrasts-overlap (grammar/noni-contrasts.json)",
+    "correction-contrast-connectives-both-sides-or-instead->formal-nouns-causes-instead-or-while (grammar/formal-nouns-causes.json)",
+    "correction-contrast-connectives-both-sides-or-instead->formal-nouns-causes-cause-or-tradeoff (grammar/formal-nouns-causes.json)",
+    "correction-contrast-connectives-qualify-or-add->conversation-connectors-discourse (grammar/conversation-connectors.json)"
+   ],
+   "droppedNextSets": [
+    "grammar/conversation-connectors.json",
+    "grammar/formal-nouns-causes.json",
+    "grammar/n5-reasons-contrasts.json",
+    "grammar/noni-contrasts.json"
+   ]
+  },
+  "verifiedLedger": true,
+  "rejectedMutations": {
+   "changed-prompt": [
+    "non-learner projection differs from the adjusted source",
+    "correction-contrast-connectives-dewanakute-umbrella: vocabulary belongs to a different prompt revision"
+   ],
+   "unregistered-hint-removal": [
+    "non-learner projection differs from the adjusted source"
+   ],
+   "added-word-link": [
+    "non-learner projection differs from the adjusted source",
+    "correction-contrast-connectives-dewanakute-umbrella: word link is outside the W33 ruling"
+   ],
+   "changed-answer": [
+    "non-learner projection differs from the adjusted source"
+   ],
+   "unregistered-cue-partition": [
+    "cue text no longer serves the same exercises as the source",
+    "single-use cues differ from the empty registry: ['correction-contrast-connectives-dewanakute-umbrella']"
+   ],
+   "missing-late-japanese-cue-token": [
+    "correction-contrast-connectives-dewanakute-umbrella: full cue changes Japanese order, labels, readings or variants",
+    "correction-contrast-connectives-dewanakute-sugar-salt: full cue changes Japanese order, labels, readings or variants",
+    "correction-contrast-connectives-dewanakute-meeting-exit: full cue changes Japanese order, labels, readings or variants",
+    "correction-contrast-connectives-dewanakute-coffee-order: full cue changes Japanese order, labels, readings or variants",
+    "correction-contrast-connectives-toiuyori-cold-painful: full cue changes Japanese order, labels, readings or variants",
+    "correction-contrast-connectives-toiuyori-teacher-friend: full cue changes Japanese order, labels, readings or variants",
+    "correction-contrast-connectives-toiuyori-party-noisy: full cue changes Japanese order, labels, readings or variants",
+    "correction-contrast-connectives-toiuyori-garden-hobby: full cue changes Japanese order, labels, readings or variants"
+   ],
+   "changed-cue-operation": [
+    "correction-contrast-connectives-dewanakute-umbrella: cue does not state the registered interpretation/insertion operation",
+    "correction-contrast-connectives-dewanakute-sugar-salt: cue does not state the registered interpretation/insertion operation",
+    "correction-contrast-connectives-dewanakute-meeting-exit: cue does not state the registered interpretation/insertion operation",
+    "correction-contrast-connectives-dewanakute-coffee-order: cue does not state the registered interpretation/insertion operation",
+    "correction-contrast-connectives-toiuyori-cold-painful: cue does not state the registered interpretation/insertion operation",
+    "correction-contrast-connectives-toiuyori-teacher-friend: cue does not state the registered interpretation/insertion operation",
+    "correction-contrast-connectives-toiuyori-party-noisy: cue does not state the registered interpretation/insertion operation",
+    "correction-contrast-connectives-toiuyori-garden-hobby: cue does not state the registered interpretation/insertion operation"
+   ],
+   "unrelated-old-set-whitespace": [
+    "existing set bytes change outside the registered next entries and Russian reasons"
+   ],
+   "unrelated-old-article-whitespace": [
+    "article changes outside the exact registered link restorations"
+   ],
+   "unrelated-ledger-rebinding": [
+    "articles/japanese-listing-and-examples.md: unrelated tracking record changed"
+   ],
+   "changed-ledger-append-order": [
+    "tracking must retain row order and append only the new article and set"
+   ],
+   "historical-receipt-edit": [
+    "docs/translation-batches/w35-grammar-scope.json"
+   ]
+  },
+  "negativeCount": 12,
+  "limits": "Structural rejection controls only; no semantic, native, device, release or activation acceptance."
+ },
+ "localExport": {
+  "revision": "c42b2d28b5d2e3f3cf544132ead71df96a493af7",
+  "command": [
+   "git",
+   "archive",
+   "--format=zip",
+   "--prefix=repository/",
+   "--output",
+   "<session files>/w37-adoption-head-local-001.zip",
+   "c42b2d28b5d2e3f3cf544132ead71df96a493af7"
+  ],
+  "exit": 0,
+  "zipRawSha256": "e5c2272fdf40a70f8aeece2062be0035b7633caa413ab7a8c2c70154424141cd",
+  "zipBytes": 11391176,
+  "entries": 7370,
+  "rootFiles": [
+   ".gitattributes",
+   ".gitignore",
+   "LICENSE",
+   "NOTICE.md",
+   "README.md",
+   "UNICODE-LICENSE.txt",
+   "content-language.json",
+   "manifest.json",
+   "requirements.txt"
+  ],
+  "licensesRawSha256": {
+   "LICENSE": "633cb07c5909914e545f8ab981361bd9fbc7c4ffc37f23b6eb7fcf9da05ef49e",
+   "NOTICE.md": "e81838d24402d2eb6345755a7797c9c0e7d38dc113c0868f9838ab07b783a93c",
+   "UNICODE-LICENSE.txt": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96"
+  },
+  "manifestMatchesHead": true,
+  "allSixLearnerFilesMatchAcceptedRawBytes": true,
+  "developerPathsExcluded": true,
+  "limits": "Local Git export only; not a downloaded public archive, app download, native/reader/device test or release acceptance."
+ },
+ "privateReceiptRawSha256": {
+  "closure": "100b04ccef3174e716fe3e96e8e1dcecf52285869f5be428c4d5dcb8a26ff76a",
+  "candidateControls": "ca78cb3d1881ebca0c15915401f303be1b33e53253a444dbe6fdc7e7acec8564"
+ },
+ "precommitChecksBoundToCommittedBytes": true,
+ "sourceQualification": "Learner review and recheck accepted the declared translation boundary; native/source naturalness and source-level qualifications remain UNVERIFIED. Detailed English attention notes remain private.",
+ "limits": "Structural controls are not independent completed-head technical review. This supporting receipt is appended after the stated verified head and changes no learner or accounting bytes."
+}
