@@ -70,8 +70,8 @@ unless the row names a change. The 12 Russian-only excess links are also kept.
 
 | Path | Disposition |
 |---|---|
-| `kanji/気.md` | One plain note: common 気 phrases and compounds concern attention, concern, liking and feelings; learn each whole, since particles and verbs set the meaning. |
-| `words/気.md` | The same three-line whole-phrase note before the source line. |
+| `kanji/気.md` | One plain note: common 気 phrases and compounds concern attention, concern, liking and feelings; learn each whole word or expression. Particles and the verb help set meaning within phrases, not within every compound (F1). |
+| `words/気.md` | The three-line whole-phrase note before the source line; unchanged by F1. |
 | `words/元気.md` | Plain comparison with やる気（やるき）, 本気（ほんき）and 平気（へいき）, plus the contrast that one can feel 元気 yet not want to start a task. |
 | `words/天気.md` | Closing note: 天気, 空気（くうき）, 元気 and other 気 compounds are learned as separate words. |
 | `words/平気.md` | Plain comparison with 元気, やる気 and 本気; 平気 is about not being troubled, not about energy. |
@@ -125,6 +125,26 @@ are already target quiz exclusions.
 | `words/はらはら.md` | ひやひや comparison: shared apprehension; the difference is emphasis, not an observer/participant boundary; ひやひや has no falling sense. |
 | `words/ひんやり.md` | ひやひや comparison handled by D4. |
 
+## Learner findings F1/F2 — author correction
+
+[Learner review 001](https://github.com/stop-cran/learning-japanese-ru/blob/72021106903535da86f96dd88dd92ce85c0d179c/docs/translation-batches/w38-learner-review-001.md)
+assessed the earlier learner bytes at `c825e09abdaa354c53bd2d24d43e80dd457180b0`
+(runtime-identical to `bd33e83648bdfaa30d05047c491dc718579e3c7f`), with decisions at
+`ce5c45d7f2a6c2c3df7fc015bc8bd822266766a7`. Its report and earlier receipts are unchanged.
+
+- **F1 — resolved by the author; same-reviewer recheck pending.** In `kanji/気.md`, the whole
+  word or expression sets the meaning; particles and the verb are relevant within phrases.
+  Source context remains the fixed-target article introduction (lines 3–5) and its separate
+  nouns/compounds section (lines 183–212). No new source or article is added.
+- **F2 — resolved by the author; same-reviewer recheck pending.** In `kanji/騒.md`, both the
+  うれい table row and the explanatory paragraph now limit «только KANJIDIC2» to the sources
+  checked here. They do not assert absence from all other references. The existing source set,
+  no-example qualification, metadata and quiz readings are unchanged; this is not a new capture.
+
+Only those two learner files and the directly related author decisions and reconciliation notes
+change in this correction. All three optional style suggestions remain untouched. The earlier
+accepted-qualified verdict does not by itself accept the corrected bytes.
+
 ## Omitted optional links
 
 The cohort's `omittedOptionalLinks` total is 103 distinct per-card omission values across 47 cards,
@@ -150,7 +170,8 @@ The six 騒 word cards have no omissions. The absent targets are:
 - The rest is inherited target provenance carried with the sources it names, not a new dictionary capture.
   This covers the Joyo PDF page, the KANJIDIC2 snapshot and meanings, the JMdict search for うれい,
   the JMdict entry IDs and the Kotobank URLs.
-- The new Russian text was checked by the author against the source substance. It has had no independent review.
+- The new Russian text was checked by the author against the source substance. Learner review 001
+  covers the earlier snapshot identified above; the F1/F2 corrections await the same reviewer's recheck.
 - Structural author pre-checks used the W38 per-card closure logic on working bytes.
   The required repository validator and immutable closure check are run on the committed author head;
   their commands and exit codes go to the controller handoff and are not predicted here.
