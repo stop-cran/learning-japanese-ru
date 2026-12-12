@@ -70,6 +70,55 @@ def next_fixture(path):
     ]}
 
 
+def distress_fixture():
+    # Bounded W45-L01 fields; immutable full-file checks remain in the closure CLI.
+    source = next_fixture(TRIAL)
+    english_cue = (
+        "Labels (kana also accepted): 試行（しこう）, 準備（じゅんび）, 維持（いじ）, "
+        "完了（かんりょう）, 不本意（ふほんい）. "
+        "Which contribution of the auxiliary is foregrounded in this stated context? "
+        "Uses can overlap; do not infer an unstated emotion or purpose."
+    )
+    russian_cue = (
+        "Определите, какой смысл вспомогательного глагола выделен в контексте. Метки, также каной: "
+        "試行（しこう）, 準備（じゅんび）, 維持（いじ）, 完了（かんりょう）, 不本意（ふほんい）. "
+        "Употребления могут пересекаться; не приписывайте неуказанную эмоцию или цель."
+    )
+    distress = {"start": 0, "end": 3, "text": "困った", "reading": "こまった", "headword": "困る",
+                "gloss": "oh no; I am in trouble in this exclamation"}
+    for suffix, prompt, lexical in [
+        ("letter-discarded", "困った。大事な手紙を捨ててしまいました。→____", [
+            {"start": 4, "end": 7, "text": "大事な", "reading": "だいじな", "headword": "大事",
+             "gloss": "important (before a noun)"},
+            {"start": 7, "end": 9, "text": "手紙", "reading": "てがみ", "headword": "手紙", "gloss": "letter"},
+        ]),
+        ("meeting-asleep", "困った。会議で寝てしまいました。→____", [
+            {"start": 4, "end": 6, "text": "会議", "reading": "かいぎ", "headword": "会議", "gloss": "meeting"},
+        ]),
+    ]:
+        source["exercises"].append({
+            "id": "try-prepare-complete-" + suffix, "prompt": prompt, "relationship": "meaning",
+            "translation": english_cue, "acceptedAnswers": ["不本意", "ふほんい"],
+            "options": [{"id": "unwelcome-use", "label": "不本意"},
+                        {"id": "completion-use", "label": "完了"}],
+            "vocabulary": {"schemaVersion": 1, "promptSha256": sha256(prompt.encode()).hexdigest(),
+                           "spans": [deepcopy(distress), *lexical]},
+        })
+    russian = deepcopy(source)
+    russian["introductionGroups"][0]["next"].pop(1)
+    russian["introductionGroups"][1]["next"].pop(1)
+    for group in russian["introductionGroups"]:
+        for entry in group["next"]:
+            entry["reason"] = "Повторите следующую тему."
+    glosses = {"困った": "здесь восклицание: вот беда; у меня неприятности",
+               "大事な": "важный (перед существительным)", "手紙": "письмо", "会議": "совещание"}
+    for exercise in russian["exercises"]:
+        exercise["translation"] = russian_cue
+        for span in exercise["vocabulary"]["spans"]:
+            span["gloss"] = glosses[span["text"]]
+    return source, russian
+
+
 def provenance_fixture():
     revision, tree = "a" * 40, "b" * 40
     report = "docs/translation-batches/w45-learner-review-001.md"
@@ -221,9 +270,7 @@ class W45Cues(unittest.TestCase):
 
 class W45Projection(unittest.TestCase):
     def test_reviewed_distress_hints_require_two_exact_removals_and_retain_scene_help(self):
-        source = json.loads(CHECK["git"]("show", SOURCE + ":" + TRIAL))
-        russian = json.loads(CHECK["git"](
-            "show", "08e45ffe58350e86df5d05e6f470e0ddd8579c81:" + TRIAL))
+        source, russian = distress_fixture()
         identities = ("try-prepare-complete-letter-discarded", "try-prepare-complete-meeting-asleep")
         changes = []
         corrected = deepcopy(russian)
@@ -241,12 +288,14 @@ class W45Projection(unittest.TestCase):
         for altered in (changes[:1], changes + [changes[0]],
                         [{**changes[0], "span": {**changes[0]["span"], "start": 1}}, changes[1]]):
             self.assertTrue(invoke(self, "span_change_errors", {TRIAL: altered}, True))
-        overremoved = deepcopy(corrected)
-        meeting = next(e for e in overremoved["exercises"] if e["id"] == identities[1])
-        meeting["vocabulary"]["spans"].clear()
-        self.assertTrue(invoke(self, "check_set", TRIAL, source, overremoved, changes, available)[1])
-        self.assertEqual(next(e for e in corrected["exercises"] if e["id"] == identities[1])
-                         ["vocabulary"]["spans"][0]["text"], "会議")
+        self.assertEqual([[s["text"] for s in e["vocabulary"]["spans"]] for e in corrected["exercises"]],
+                         [["大事な", "手紙"], ["会議"]])
+        for exercise_index, exercise in enumerate(corrected["exercises"]):
+            for span_index in range(len(exercise["vocabulary"]["spans"])):
+                with self.subTest(exercise=exercise["id"], removed=span_index):
+                    overremoved = deepcopy(corrected)
+                    overremoved["exercises"][exercise_index]["vocabulary"]["spans"].pop(span_index)
+                    self.assertTrue(invoke(self, "check_set", TRIAL, source, overremoved, changes, available)[1])
 
     def test_next_omissions_require_exact_indexes_and_absent_targets(self):
         for path in (BENEFIT, TRIAL):
