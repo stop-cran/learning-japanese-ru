@@ -14,6 +14,7 @@ import subprocess
 
 BASE = "b52f7cf29d4d0683980011c385aaad55db207c97"
 SOURCE = "d63eadfadc0f2615c8266870c5c8a3d61ddf273f"
+W45_REVIEWED = "e5443e42fa3193b6b44cd7ed3ed70bc1377fb2b9"
 ARTICLES = ("articles/japanese-requests-permission-and-rules.md", "articles/ability-and-perception.md")
 SETS = ("grammar/n5-requests-rules.json", "grammar/ability-perception.json")
 NEW = ARTICLES + SETS
@@ -220,10 +221,17 @@ def owner_errors(path, source, base, final):
 
 
 def post_w45_errors(prior, russian, publication_baseline):
-    if publication_baseline:
-        return []
-    return [f"{p}: W45 owner must not change before W45 merges and the publication baseline is recorded"
-            for p in POST_W45 if russian[p] != prior[p]]
+    stage = "published W45 baseline" if publication_baseline else "accepted W45 authoring baseline"
+    return [f"{p}: {stage}: {problem}" for p in POST_W45
+            for problem in owner_errors(p, b"", prior[p], russian[p])]
+
+
+def w45_baseline_comparison(accepted, prior):
+    return {p: {
+        "acceptedRawSha256": sha256(accepted[p]).hexdigest(),
+        "baselineRawSha256": sha256(prior[p]).hexdigest(),
+        "rawEqual": accepted[p] == prior[p],
+    } for p in POST_W45}
 
 
 def check_set(path, source, russian, changes, available, registry=None):
@@ -372,6 +380,7 @@ def snapshot(revision, ledger=False):
     scope = json.loads(git("show", f"{revision}:{SCOPE}"))
     publication_base = scope.get("publicationBaselineCommit")
     base = publication_base or BASE
+    result["publicationBaselineRecorded"] = bool(publication_base)
     if ledger and not publication_base:
         errors.append("adoption requires an actual post-W45-merge publication baseline")
     if git("rev-parse", "--verify", base + "^{commit}").decode().strip() != base:
@@ -379,8 +388,9 @@ def snapshot(revision, ledger=False):
     if git("merge-base", BASE, base).decode().strip() != BASE or git("merge-base", base, revision).decode().strip() != base:
         errors.append("publication baseline must include the W45 stack and be an ancestor of the candidate")
     if (scope.get("sourceCommit") != SOURCE or scope.get("authoringStackCommit") != BASE
+            or scope.get("w45AcceptedRevision") != W45_REVIEWED
             or scope.get("runtimePaths") != list(NEW + OWNERS)):
-        errors.append("scope changed the fixed source, stack or runtime ownership")
+        errors.append("scope changed the fixed source, stack, accepted W45 revision or runtime ownership")
     w44_paths = scope.get("w44RuntimePaths", [])
     if len(w44_paths) != 100 or len(set(w44_paths)) != 100 or set(w44_paths) & set(NEW + OWNERS):
         errors.append("W44 runtime inventory is incomplete, duplicated or overlapping")
@@ -393,6 +403,13 @@ def snapshot(revision, ledger=False):
     source = {p: git("show", f"{SOURCE}:{p}") for p in NEW + OWNERS}
     russian = {p: git("show", f"{revision}:{p}") for p in NEW + OWNERS}
     prior = {p: git("show", f"{base}:{p}") for p in OWNERS}
+    accepted_w45 = {p: git("show", f"{W45_REVIEWED}:{p}") for p in POST_W45}
+    result["w45AcceptedRevision"] = W45_REVIEWED
+    result["w45OwnerBaselineComparison"] = w45_baseline_comparison(accepted_w45, prior)
+    if not publication_base:
+        errors.extend(f"{p}: authoring baseline differs from W45's accepted owner bytes"
+                      for p, comparison in result["w45OwnerBaselineComparison"].items()
+                      if not comparison["rawEqual"])
     for p in NEW + OWNERS:
         binding = scope.get("sourceBindings", {}).get(p, {})
         if (binding.get("gitBlob") != git("rev-parse", f"{SOURCE}:{p}").decode().strip()
@@ -403,8 +420,6 @@ def snapshot(revision, ledger=False):
         if scope.get("ownerBindings", {}).get(p, {}).get("ruRawSha256") != sha256(prior[p]).hexdigest():
             errors.append(f"{p}: publication baseline owner bytes changed; re-freeze required")
     errors.extend(post_w45_errors(prior, russian, publication_base))
-    if not publication_base:
-        result["pendingPostW45Restorations"] = list(POST_W45)
     changes = json.loads(git("show", f"{revision}:{CHANGES}"))
     errors.extend(span_change_errors(changes, ledger))
     cue_review = json.loads(git("show", f"{revision}:{CUES}")) if CUES in present else None
@@ -422,7 +437,7 @@ def snapshot(revision, ledger=False):
     for p in ARTICLES:
         errors.extend(f"{p}: {finding}" for finding in article_errors(p, source[p].decode(), russian[p].decode(), present))
     for p in OWNERS:
-        if p not in result["pendingPostW45Restorations"]:
+        if p not in POST_W45:
             errors.extend(f"{p}: {finding}" for finding in owner_errors(p, source[p], prior[p], russian[p]))
     for p in NEW + OWNERS:
         result["records"].setdefault(p, {}).update(
@@ -491,6 +506,7 @@ def main(argv=None):
     if args.output:
         args.output.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps({"revision": result["revision"], "errors": result["errors"],
+                      "publicationBaselineRecorded": result.get("publicationBaselineRecorded", False),
                       "pendingPostW45Restorations": result["pendingPostW45Restorations"]}, ensure_ascii=True))
     return int(bool(result["errors"]))
 

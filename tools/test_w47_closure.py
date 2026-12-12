@@ -27,7 +27,7 @@ ACCEPTED = "docs/translation-batches/w47-grammar-reviewed-source.json"
 
 
 def invoke(test, name, *args):
-    test.assertIn(name, CHECK, f"W47 {name} behavior has not been implemented")
+    test.assertTrue(name in CHECK, f"W47 {name} behavior has not been implemented")
     return CHECK[name](*args)
 
 
@@ -269,14 +269,36 @@ class W47ProjectionAndNavigation(unittest.TestCase):
                           final.replace("См.".encode(), "Читайте".encode(), 1)):
                 self.assertTrue(invoke(self, "owner_errors", path, b"", base, wrong))
 
-    def test_post_w45_owner_edits_are_forbidden_until_an_actual_merge_is_recorded(self):
-        old = {p: b"unchanged\n" for p in OWNERS}
-        staged = {**old, EASE_OWNER: b"ordinary wrapper\n"}
-        self.assertEqual(invoke(self, "post_w45_errors", old, staged, None), [])
-        for path in (BENEFIT_OWNER, STATE_OWNER):
-            changed = {**staged, path: b"premature wrapper\n"}
-            self.assertTrue(invoke(self, "post_w45_errors", old, changed, None))
-            self.assertEqual(invoke(self, "post_w45_errors", old, changed, "a" * 40), [])
+    def test_draft_w45_wrappers_are_allowed_but_unrelated_edits_are_rejected_in_both_phases(self):
+        old = {
+            BENEFIT_OWNER: "См. просьб и правил; способности и возможности.\n".encode(),
+            STATE_OWNER: "Отрицательные просьбы.\n".encode(),
+        }
+        final = {
+            BENEFIT_OWNER: ("См. [просьб и правил](japanese-requests-permission-and-rules.md); "
+                            "[способности и возможности](ability-and-perception.md).\n").encode(),
+            STATE_OWNER: "[Отрицательные просьбы](japanese-requests-permission-and-rules.md).\n".encode(),
+        }
+        for baseline in (None, "a" * 40):
+            self.assertEqual(invoke(self, "post_w45_errors", old, final, baseline), [])
+            for path in old:
+                for wrong in (old[path], final[path] + b"unrelated\n",
+                              final[path].replace(b"\n", b"\r\n")):
+                    changed = {**final, path: wrong}
+                    self.assertTrue(invoke(self, "post_w45_errors", old, changed, baseline))
+
+    def test_w45_publication_comparison_does_not_hide_raw_newline_or_content_changes(self):
+        accepted = {BENEFIT_OWNER: b"accepted\r\n", STATE_OWNER: b"unchanged\n"}
+        for replacement in (accepted[BENEFIT_OWNER], b"accepted\n", b"revised\r\n"):
+            prior = {**accepted, BENEFIT_OWNER: replacement}
+            comparison = invoke(self, "w45_baseline_comparison", accepted, prior)
+            self.assertEqual(set(comparison), {BENEFIT_OWNER, STATE_OWNER})
+            self.assertEqual(comparison[BENEFIT_OWNER], {
+                "acceptedRawSha256": sha256(b"accepted\r\n").hexdigest(),
+                "baselineRawSha256": sha256(replacement).hexdigest(),
+                "rawEqual": replacement == b"accepted\r\n",
+            })
+            self.assertTrue(comparison[STATE_OWNER]["rawEqual"])
 
     def test_empty_next_restoration_keeps_source_index_zero_and_all_other_bytes(self):
         group = "n5-adjective-foundations-forms"

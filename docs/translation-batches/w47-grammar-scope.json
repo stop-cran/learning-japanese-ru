@@ -1,12 +1,14 @@
 {
   "record": "W47 execution scope; immutable measurements and approved boundaries, not learner acceptance",
   "programIssue": "https://github.com/stop-cran/learning-japanese-ru/issues/7",
-  "issue": null,
+  "issue": "https://github.com/stop-cran/learning-japanese-ru/issues/234",
   "sourceRepository": "stop-cran/learning-japanese",
   "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
   "initialMainCommit": "8ded5ad6697db2f3cc88976502a644bb5448be63",
   "authoringStackCommit": "b52f7cf29d4d0683980011c385aaad55db207c97",
+  "w45AcceptedRevision": "e5443e42fa3193b6b44cd7ed3ed70bc1377fb2b9",
   "publicationBaselineCommit": null,
+  "timingAmendment": "docs/translation-batches/w47-timing-amendment-001.json",
   "compositionDecision": {
     "status": "approved-by-coordinating-parent",
     "date": "2026-12-13",
@@ -2844,8 +2846,8 @@
   "executionBoundaries": {
     "authorLaunch": "Only after the parent signals W45 learner acceptance; one author, retained for corrections.",
     "learnerLaunch": "Only after W45 technical reviewer is done; one independent learner reviewer, retained for recheck.",
-    "beforeW45Merge": "Author the four new files and three ordinary owner files. Both W45 owner files must stay byte-identical to the stack.",
-    "afterW45Merge": "Rebind actual main and apply the three W45-owner wrappers. They are required sequential restorations, never permanent omissions.",
+    "beforeW45Merge": "All nine runtime paths may be drafted. The three W45-owner wrappers use the exact accepted e5443e42 bytes; no W47 bytes enter the W45 PR.",
+    "afterW45Merge": "Adopt only on actual main. Compare both published W45 owner files raw against e5443e42: equal bytes carry the wrappers unchanged; changed bytes require replay on the published baseline and changed-span recheck by the same learner reviewer.",
     "vocabulary": "Independent proposal for all 60 Russian contexts; apply --require-complete, never init.",
     "cueReview": "Bind independently reviewed exact Russian cue partitions; operation guards do not establish semantic neutrality.",
     "provenance": "Corroborate actual source returns in canonical tool.execution_complete events, not requested ranges alone.",
