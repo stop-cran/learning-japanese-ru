@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "batch": "W34",
+  "issue": "https://github.com/stop-cran/learning-japanese-ru/issues/211",
+  "phase": "bounded same-reviewer recheck; qualified learner/source acceptance",
+  "reviewRevision": "fa85bf15381b1874ec05ec859ae7915ac919a38e",
+  "priorReviewRevision": "b73c6088901441a86168e3d10887505af0d55005",
+  "authorCorrection": "b470375dc4d3f75f2fecb12690e6b0e72071e25f",
+  "reviewRevisionRelation": "fa85bf15 is the controller's signed merge of a2bd2776 (byte-identical preservation of review-001 with its provenance; docs only) and the author's signed correction b470375d. Its tree differs from b470375d only by those three preservation documents.",
+  "decisionsRevision": "0449e3064b88741407e522a6c41b677d4cb04242",
+  "sourceRevision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "acceptedSourceRevision": "6af98cb717755690a9ca793e5454a96ebd7a8f9f",
+  "baseline": "775636a72d2116492462b40579d37375ddbb0815",
+  "nativeIdentity": {
+    "appSession": "ea2c8688-cb07-42de-bba7-6e3322e3bed6",
+    "projectSessionAlias": "ea82364e-e017-4e9d-a58d-d86fcc255e09",
+    "creatorAndCoordinator": "d930a562-b09c-4b86-b533-462cf7472657",
+    "sessionType": "worktree",
+    "branch": "romanko-microsoft-w34-learner-reviewer",
+    "verification": "Before accepting this report the controller called get_session with the project-session alias, which resolved to the same app session ea2c8688, and confirmed one isolated native worktree, this controller as creator and coordinating creator, and idle state. Before dispatch it had confirmed the reviewer idle with its worktree clean at b73c6088, an ancestor of the rechecked revision. Local paths are deliberately omitted.",
+    "nativeUpdatedAtWhenIdleObserved": "2026-12-12T01:58:28.334Z",
+    "idleObservedAt": "2026-12-12T02:02:35.627Z",
+    "modelFamily": "unverified; no family comparison claimed"
+  },
+  "artifacts": [
+    {
+      "path": "docs/translation-batches/w34-independent-recheck-002.md",
+      "sourceBlob": "32d1739899fab5ec64ddbe85eff48d798ea5fbd4",
+      "sourceRawBytes": 7207,
+      "sourceRawSha256": "e9e63aaa33435f02f82099f17f9838670199c23185beaa9d0e8e1f01e6e27b7e",
+      "sourceLineEndings": "25 LF; no CR; no BOM",
+      "repositoryBytes": 7207,
+      "repositorySha256": "e9e63aaa33435f02f82099f17f9838670199c23185beaa9d0e8e1f01e6e27b7e",
+      "repositoryBlob": "32d1739899fab5ec64ddbe85eff48d798ea5fbd4"
+    },
+    {
+      "path": "docs/translation-batches/w34-independent-recheck-002-coverage.json",
+      "sourceBlob": "b1410ed3bce0f519327671d773aa7d58ee5d22f1",
+      "sourceRawBytes": 7492,
+      "sourceRawSha256": "64ce8105f0826e7d2ca33abc0813d0c8ef924c29e58e8dcc7d0b5c38a6cf1fe2",
+      "sourceLineEndings": "154 LF; no CR; no BOM",
+      "repositoryBytes": 7492,
+      "repositorySha256": "64ce8105f0826e7d2ca33abc0813d0c8ef924c29e58e8dcc7d0b5c38a6cf1fe2",
+      "repositoryBlob": "b1410ed3bce0f519327671d773aa7d58ee5d22f1"
+    }
+  ],
+  "preservation": {
+    "transform": "None. Both artifacts were already UTF-8, LF-only and without BOM; the repository copies are byte-identical (same Git blob IDs). No wording, status, finding or coverage claim was changed.",
+    "verification": "The controller read each blob with git cat-file, checked the reported raw size and SHA-256, checked for CR and BOM, read both files in full and confirmed that git hash-object of each committed file returns the reviewer's blob ID.",
+    "hashDomains": "Hashes cover the reviewer's stored artifact bytes, which equal the committed bytes; not the cross-session message, tool wrappers, network transport or a reading transcript."
+  },
+  "dispositions": {
+    "F1": "resolved: 番 now says 男 has 田 above 力, matching the fixed English target",
+    "F2": "resolved: the record no longer reads JMdict 1210750 sense 3 as money; 勘定–給与 and 削る–外す are kept conservatively with exact-label necessity UNVERIFIED; the reviewer independently confirmed the newly cited 精選版 日本国語大辞典 sense ④ 「仕事の報酬としての金銭」 (1925 女工哀史 example) as limited pay-for-work evidence only",
+    "F3": "resolved: 事 states the grammatical/lexical distinction directly and 柚 states only the word's primary reading; the record's earlier presence-neutrality claims are explicitly corrected",
+    "optional": "both review-001 suggestions applied without regression (子:28 wording; restoration of 零/造/清/温 target links separated from actual English deltas in the record)"
+  },
+  "acceptance": {
+    "acceptedLearnerSourceRevision": "fa85bf15381b1874ec05ec859ae7915ac919a38e",
+    "basis": "Review-001 read all 60 cards in full at b73c6088; this recheck read every correction hunk and the four changed cards in full, confirmed the other 56 cards byte-identical and carried review-001's conclusions and limits over to them.",
+    "verdicts": {
+      "correctness": "CLEAN",
+      "coverage": "CLEAN",
+      "russianComprehensibility": "CLEAN",
+      "records": "CLEAN within the correction scope"
+    },
+    "unverified": [
+      "necessity of 勘定–給与 for the exact Russian labels",
+      "necessity of 削る–外す for the exact Russian labels",
+      "contemporary frequency or ordinary-quiz necessity inferred from the 1925 example"
+    ],
+    "notGranted": "Not ledger adoption, whole-PR technical clearance, publication, device, media, release or activation approval. Adoption and the completed-head technical review are later, separately recorded gates."
+  }
+}
