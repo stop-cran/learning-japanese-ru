@@ -1,0 +1,78 @@
+{
+ "record": "W37 actual six-object tracking rebind and deterministic generation",
+ "source": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "base": "60abf67144a359d27d318ade3edbb5e24c083970",
+ "reviewedRevision": "0a2ba0b1d5a6c96d2b21f3e38ffb42a7b770c629",
+ "acceptanceEvidence": "docs/translation-batches/w37-grammar-reviewed-source.json",
+ "acceptanceRawSha256": "742d81222259354a35f7b2f1ca843c404ffbd0da6e709ff528bf80bc140d8186",
+ "commands": [
+  {
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "tools\\build_manifest.py"
+   ],
+   "exit": 0,
+   "seconds": 131.57,
+   "stdout": "manifest.json: 7352 files incl. 3 images, 2 scene catalogs, 0 listening passages, 0 curriculum catalogs, 0 listening tasks, version 1a2b1d16bc76a43e\r\n",
+   "stderr": "",
+   "rawStdoutSha256": "b68e6946359584355a252ad203d62de3e58f8412852580b7b627bc6f8f73de9b",
+   "rawStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "tools\\translation_progress.py",
+    "report",
+    "--before",
+    "docs\\translation-batches\\w1-en-6af98cb-inventory.json",
+    "--after",
+    "docs\\translation-batches\\w1-en-d63eadf-inventory.json",
+    "--ledger",
+    "docs\\translation-tracking.json",
+    "--russian-root",
+    ".",
+    "--output",
+    "<controller progress verification>"
+   ],
+   "exit": 0,
+   "seconds": 6.6,
+   "stdout": "report: <controller progress verification>\r\n",
+   "stderr": "",
+   "rawStdoutSha256": "c71fd419f860d7991026aed9383c63a50b939c71475c0e69cd446e3a5a1e9262",
+   "rawStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+ ],
+ "tracking": {
+  "before": 7350,
+  "after": 7352,
+  "rebound": 4,
+  "appended": 2,
+  "baseRawSha256": "853d7692d9b13a6200af1cc224b9ad511e1c08cdd8bc69cc44e2395c20cf86fb",
+  "currentRawSha256": "3761ef39eaad6cec0ff93b007cc7047f7e25e935c1c9877066e3430f472f6270",
+  "unchangedEnvelopeAndUnrelatedRows": true,
+  "ledgerErrors": []
+ },
+ "progress": {
+  "statuses": {
+   "draft-reviewed-runtime-blocked": 2,
+   "pending": 3697,
+   "reviewed-current": 6626,
+   "source-changed": 726
+  },
+  "adoptedEntries": 7352,
+  "rawSha256": "4d9e0d3b50985e37fe7ad8fc934ae120afe08570e9d06697697251ba300a3f76",
+  "regenerationEquals": true
+ },
+ "manifest": {
+  "contentVersion": "1a2b1d16bc76a43e",
+  "rawSha256": "47e71c084d1a077330565761f79ce2db6f1be359f74c97bc8f799854fc846135",
+  "regenerationEquals": true
+ },
+ "limits": "Budget, final validator/tests, committed --ledger closure and completed-head technical review remain separate gates. No checkpoint, release or activation approval."
+}

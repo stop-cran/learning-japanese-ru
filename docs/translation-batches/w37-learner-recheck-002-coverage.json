@@ -1,0 +1,189 @@
+{
+  "reviewId": "w37-learner-recheck-002",
+  "reviewer": {
+    "projectSession": "b6a21297-e583-44b9-b8d6-626438a5c660",
+    "cliSession": "b3923567-4dda-4a50-9670-7ad03f906fca",
+    "mode": "Same retained native reviewer; no delegation or other sessions",
+    "modelFamily": "Unverified; Auto selection"
+  },
+  "snapshot": {
+    "head": "0a2ba0b1d5a6c96d2b21f3e38ffb42a7b770c629",
+    "tree": "f6561d90f380bd48f5a408f3ec1075b94adc95dd",
+    "parent": "ee118424672144d8f68be91d0de0d3c85b215eef",
+    "source": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+    "base": "60abf67144a359d27d318ade3edbb5e24c083970",
+    "repositoryMutation": "Only the explicitly authorized fast-forward to the exact corrected head",
+    "uncommittedChanges": "None",
+    "sourceMethod": "Immutable local Git objects; no live English main or remote archive"
+  },
+  "initialReview": {
+    "report": "w37-learner-review-001.md",
+    "reportRawSha256": "202959f1e4423b0f75426422c7e7f0bf527744608c641ae85040289a54cb66de",
+    "coverage": "w37-learner-review-001-coverage.json",
+    "coverageRawSha256": "f6bcb71706f1074635c04b6ed36438088ec3e299d4414b0ee71c61c288cb07a9",
+    "retained": "All four initial report/coverage/proposal/private-note artifact hashes verified unchanged",
+    "carriedScope": "Whole new article, all 31 exercises/221 spans/62 option rationales and set metadata, plus two next entries and three literal phrase wrappers in four bounded existing owners",
+    "qualification": "Prior complete semantic review plus changed-paragraph recheck and byte bindings; not a duplicate full review of unchanged fields"
+  },
+  "actualReturnedReads": [
+    {
+      "resource": "w37-learner-review-001.md",
+      "method": "view",
+      "returned": "Whole report, 48 lines",
+      "complete": true
+    },
+    {
+      "resource": "articles/correction-and-contrast-connectives.md",
+      "revision": "0a2ba0b1d5a6c96d2b21f3e38ffb42a7b770c629",
+      "method": "Two view calls",
+      "returnedRanges": [[107, 155], [100, 107]],
+      "union": [100, 155],
+      "completeWithinRanges": true,
+      "semanticRead": "Parent comparison heading, both connective subsections, examples, changed qualification and following presence-neutral boundary",
+      "wholeArticleReread": false
+    },
+    {
+      "resource": "articles/correction-and-contrast-connectives.md",
+      "revision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+      "method": "Read-only git show through Python, explicit UTF-8 stdout",
+      "shellId": "76",
+      "returnedRange": [111, 157],
+      "returnedLineCount": 47,
+      "completeWithinRange": true,
+      "exitCode": 0
+    },
+    {
+      "resource": "articles/correction-and-contrast-connectives.md",
+      "method": "Complete parent-to-head git diff",
+      "shellId": "75",
+      "returned": "Single hunk, with exactly the registered Russian paragraph replacement",
+      "complete": true,
+      "exitCode": 0
+    },
+    {
+      "resource": "docs/translation-batches/w37-author-decisions-adjudication-001.json",
+      "method": "view",
+      "returnedRange": [1, 82],
+      "complete": true,
+      "independence": "Corrected paragraph and fixed-source passage were read before the adjudication; verdict rests on those bytes, not the author's stated rationale"
+    },
+    {
+      "resource": "docs/translation-batches/w37-closure-check.py",
+      "method": "Targeted rg followed by view",
+      "returnedRange": [1, 90],
+      "completeWithinRange": true,
+      "purpose": "Read the actual Japanese-run projection and cue checks; no new semantic acceptance inferred from them"
+    },
+    {
+      "resource": "w37-learner-review-001-coverage.json",
+      "method": "view",
+      "returnedRange": [235, 330],
+      "completeWithinRange": true,
+      "purpose": "Recover exact initial review coverage, evidence limits and projection domains"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "status": "resolved",
+      "facets": ["source fidelity", "Russian comprehensibility"],
+      "file": "articles/correction-and-contrast-connectives.md",
+      "currentLines": [145, 148],
+      "sourceLines": [149, 153],
+      "reason": "The Russian now explicitly names both connective expressions of the section and the exercises that distinguish them. The section heading at line 103 names 一方で and 代わりに, so the reference no longer denotes two readings or the drawback/advantage pair. It retains the overlapping use and the source practice restriction without an absolute contrast or an added Japanese claim.",
+      "confidence": "high",
+      "regressionBoundary": "Single Russian paragraph replacement; all other article lines and five other learner files equal the initially reviewed snapshot"
+    }
+  ],
+  "optionalDispositions": {
+    "O1": "optional; not applied",
+    "O2": "optional; not applied",
+    "O3": "optional; not applied",
+    "O4": "optional; not applied",
+    "O5": "optional; not applied",
+    "O6": "optional; not applied",
+    "O7": "optional; not applied; no proposal-row reissue needed",
+    "O8": "optional; not applied"
+  },
+  "adjudication": {
+    "oldAuthorRecord": "Raw-byte-identical to initial reviewed head",
+    "attributionCorrection": "Confirmed: actual labels are 否定, 言い換え, 逆, 比較, 一方で, 代わりに, もっとも, それに; Russian cue definitions and feedback are distinct from those labels",
+    "pendingState": "Correct historical author-stage state; this same-reviewer recheck supplies the independent F1 resolution",
+    "locatorOnlyNote": "changedArticle.lineDelta says 146-149; actual replacement is parent 145-147 -> current 145-148. This descriptive locator does not change learner acceptance or byte bindings."
+  },
+  "bindingEvidence": {
+    "file": "w37-learner-recheck-002-bindings.json",
+    "bytes": 55591,
+    "rawSha256": "8f33a084e5e50da359fdcd8da1ea8b214398aa1eafed27d7132e920b7322f578",
+    "contents": "Six learner-file current/previous Git/raw bindings; five unchanged learner files; all prior historical bindings; source/adjudication bindings; exact line delta; Japanese/heading/link projections; all 31 per-exercise contexts, prompt/vocabulary/segmentation digests and substantive retained review notes",
+    "projectionDomainNote": "The verifier documents its regex and quote-line selector explicitly. Its 398 runs and 34 quote lines beginning directly with Japanese are not asserted to use the same counting domain as the initial report's 340/38 counts. Full nonchanged-line equality independently preserves all examples."
+  },
+  "vocabulary": {
+    "proposal": "w37-learner-review-001-vocabulary-proposal.json",
+    "rawSha256": "ef330f63558c00c65d931d0603b708b7ebea4c0224eee23709d9ce3e7e0b1ab4",
+    "bytes": 61922,
+    "disposition": "Explicitly reconfirmed and accepted for this corrected head within the qualified same-reviewer boundary; no replacement",
+    "contextFunction": "Actual unchanged tools/grammar_vocabulary.py context_hash",
+    "contextsRecomputed": 31,
+    "orderedSegmentationsReconstructed": 31,
+    "unchangedHintObjects": 221,
+    "excludedSegments": 395,
+    "distinctSubstantiveNotes": 31,
+    "notesEvidence": "Retained full per-exercise notes are included in the binding artifact; no duplicate semantic reread claimed",
+    "cuePartitions": [8, 10, 7, 6],
+    "spanMembershipChanges": 0,
+    "wordLinksAdded": 0,
+    "liveInventory": "492 records; raw-byte-identical to parent and accepted RU base",
+    "prospectiveCheck": "523 records, no coverage problems with require_complete=True, old 492 records/order/envelope preserved",
+    "prospectiveMethod": "Pure in-memory transformation following actual apply_review record construction, then actual coverage_problems; no init, apply or live inventory writes"
+  },
+  "commands": [
+    {
+      "shellId": "74",
+      "operation": "git status --porcelain; rev-parse current HEAD/tree; show corrected commit/tree/parent; diff --stat and --name-status",
+      "exitCode": 0,
+      "result": "Clean initial review head; target has the exact expected parent/tree and changes only the article plus the new adjudication"
+    },
+    {
+      "shellId": "75",
+      "operation": "Clean/head preconditions; git merge --ff-only 0a2ba0b1d5a6c96d2b21f3e38ffb42a7b770c629; rev-parse; article diff; git status --porcelain",
+      "exitCode": 0,
+      "result": "Exact authorized fast-forward and clean worktree"
+    },
+    {
+      "shellId": "76",
+      "operation": "Python -B read-only git show of fixed EN article lines 111-157, UTF-8 stdout",
+      "exitCode": 0,
+      "result": "All 47 requested source lines returned"
+    },
+    {
+      "shellId": "77",
+      "command": "python -B .\\docs\\translation-batches\\w37-closure-check.py --revision 0a2ba0b1d5a6c96d2b21f3e38ffb42a7b770c629",
+      "exitCode": 0,
+      "stdout": "{\"revision\": \"0a2ba0b1d5a6c96d2b21f3e38ffb42a7b770c629\", \"errors\": []}"
+    },
+    {
+      "shellId": "78",
+      "command": "python -B <session-files>\\w37-learner-recheck-002-verify.py",
+      "exitCode": 0,
+      "result": "All snapshot, exact-delta, old-artifact, file-binding, current-proposal, segmentation, protected-blank and prospective-inventory assertions passed; only a new session binding artifact was written",
+      "reproduction": "Run the retained script from this exact snapshot with an unused output location; its immutable-output guard intentionally refuses to overwrite the binding evidence"
+    }
+  ],
+  "verdicts": {
+    "japaneseSourceFidelity": "CLEAN within declared translation scope; Japanese facts unchanged",
+    "sourceNaturalnessAndSourceQualifications": "UNVERIFIED limits retained; details only in private owner notes",
+    "declaredScopeAndDependencies": "CLEAN",
+    "russianComprehensibility": "CLEAN after F1",
+    "learnerDisposition": "Qualified acceptance for this exact head; not publication/device/release approval"
+  },
+  "limits": [
+    "This is the same reviewer's correction recheck, not a new independent review or a repeat semantic reading of byte-identical fields.",
+    "Initial private English owner notes remain private and unchanged; no detail is copied into this public-suitable report or repository.",
+    "Bunpro pages were not fetched again; the prior levels/summary evidence retains its original limited scope.",
+    "No reader/app/device, native-speaker/proficiency or learning-effectiveness verification; source naturalness remains UNVERIFIED.",
+    "The original article-priming and authored-order limitations remain; no claim of 31 independent transfer tests.",
+    "No full unit-suite rerun; structural closure and exact bindings do not independently prove semantics.",
+    "Hashes describe stated raw or canonical-JSON domains, not UI/transcript/network bytes."
+  ]
+}

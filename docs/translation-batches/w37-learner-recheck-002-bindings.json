@@ -1,0 +1,794 @@
+{
+  "reviewId": "w37-learner-recheck-002",
+  "reviewer": "Copilot app native session b3923567-4dda-4a50-9670-7ad03f906fca (project session b6a21297-e583-44b9-b8d6-626438a5c660; independent W37 learner/source reviewer 001); Auto model selection, model family unverified",
+  "snapshot": {
+    "head": "0a2ba0b1d5a6c96d2b21f3e38ffb42a7b770c629",
+    "tree": "f6561d90f380bd48f5a408f3ec1075b94adc95dd",
+    "parent": "ee118424672144d8f68be91d0de0d3c85b215eef",
+    "source": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+    "base": "60abf67144a359d27d318ade3edbb5e24c083970"
+  },
+  "byteDomains": {
+    "rawSha256": "SHA-256 of exact Git-blob or artifact-file bytes, without newline normalization.",
+    "gitBlob": "Git object identifier, distinct from raw SHA-256.",
+    "contextSha256": "Actual grammar_vocabulary.context_hash: canonical JSON of exercise excluding vocabulary and jlpt.",
+    "promptSha256": "Actual validate_grammar_vocabulary.prompt_hash domain.",
+    "vocabularySha256AndSegmentsSha256": "grammar_vocabulary.digest canonical JSON domain, not raw file bytes."
+  },
+  "verifier": {
+    "file": "w37-learner-recheck-002-verify.py",
+    "rawSha256": "1ebb8d84842a71a6f63f9bea2ae3b09888cee29d55935c5a1b0364b14194b92b"
+  },
+  "initialArtifactsRetained": {
+    "w37-learner-review-001.md": "202959f1e4423b0f75426422c7e7f0bf527744608c641ae85040289a54cb66de",
+    "w37-learner-review-001-coverage.json": "f6bcb71706f1074635c04b6ed36438088ec3e299d4414b0ee71c61c288cb07a9",
+    "w37-learner-review-001-vocabulary-proposal.json": "ef330f63558c00c65d931d0603b708b7ebea4c0224eee23709d9ce3e7e0b1ab4",
+    "w37-learner-review-001-owner-notes.json": "72d2fba406482d6438d935cc8a8c8d72782b58bf9f411e79d39aa1be18f27497"
+  },
+  "exactDelta": [
+    "M\tarticles/correction-and-contrast-connectives.md",
+    "A\tdocs/translation-batches/w37-author-decisions-adjudication-001.json"
+  ],
+  "learnerFiles": {
+    "articles/correction-and-contrast-connectives.md": {
+      "current": {
+        "revision": "0a2ba0b1d5a6c96d2b21f3e38ffb42a7b770c629",
+        "gitBlob": "9c9a5a8d66b39cd3837d321c156c9f8432dda8ea",
+        "bytes": 22752,
+        "rawSha256": "8ff829de80fb4ec95a3f61aa8630658b0869ec63eb3ca52f6123555767ef159c",
+        "lines": 226
+      },
+      "previous": {
+        "revision": "ee118424672144d8f68be91d0de0d3c85b215eef",
+        "gitBlob": "fc1a1d68e0d55c5744d2399f02a3829b9750e3cc",
+        "bytes": 22633,
+        "rawSha256": "d014f02d170f90293d587dcd5c3b4d55a22740806d78543a1c2343a27ad23750",
+        "lines": 225
+      },
+      "equalToPrevious": false
+    },
+    "grammar/correction-contrast-connectives.json": {
+      "current": {
+        "revision": "0a2ba0b1d5a6c96d2b21f3e38ffb42a7b770c629",
+        "gitBlob": "574454f519b62ec52ccea8e6449eb20a258e68cc",
+        "bytes": 126530,
+        "rawSha256": "7af3f64b82d33fd7844634448745390e7db5e060e1fbadb4744d62e350d84acf",
+        "lines": 3143
+      },
+      "previous": {
+        "revision": "ee118424672144d8f68be91d0de0d3c85b215eef",
+        "gitBlob": "574454f519b62ec52ccea8e6449eb20a258e68cc",
+        "bytes": 126530,
+        "rawSha256": "7af3f64b82d33fd7844634448745390e7db5e060e1fbadb4744d62e350d84acf",
+        "lines": 3143
+      },
+      "equalToPrevious": true
+    },
+    "articles/comparison-and-role-relations.md": {
+      "current": {
+        "revision": "0a2ba0b1d5a6c96d2b21f3e38ffb42a7b770c629",
+        "gitBlob": "95fbbcae94f14aa723cd5c4aa68a0be626e74ff6",
+        "bytes": 18963,
+        "rawSha256": "0a81196b1cb7ee1dd3f0e2526c279954a7354f835a6ead928a87e05a6b62de18",
+        "lines": 220
+      },
+      "previous": {
+        "revision": "ee118424672144d8f68be91d0de0d3c85b215eef",
+        "gitBlob": "95fbbcae94f14aa723cd5c4aa68a0be626e74ff6",
+        "bytes": 18963,
+        "rawSha256": "0a81196b1cb7ee1dd3f0e2526c279954a7354f835a6ead928a87e05a6b62de18",
+        "lines": 220
+      },
+      "equalToPrevious": true
+    },
+    "articles/result-and-topic-connectives.md": {
+      "current": {
+        "revision": "0a2ba0b1d5a6c96d2b21f3e38ffb42a7b770c629",
+        "gitBlob": "b3ee3c7b6fa731e096050b4a535c3871f7900a09",
+        "bytes": 23928,
+        "rawSha256": "bd8964849e6c89cc60fba3a9428a3535fa5464412f0fef5814e2c6fbfb88cbfc",
+        "lines": 246
+      },
+      "previous": {
+        "revision": "ee118424672144d8f68be91d0de0d3c85b215eef",
+        "gitBlob": "b3ee3c7b6fa731e096050b4a535c3871f7900a09",
+        "bytes": 23928,
+        "rawSha256": "bd8964849e6c89cc60fba3a9428a3535fa5464412f0fef5814e2c6fbfb88cbfc",
+        "lines": 246
+      },
+      "equalToPrevious": true
+    },
+    "articles/sentence-composition-and-text-grammar.md": {
+      "current": {
+        "revision": "0a2ba0b1d5a6c96d2b21f3e38ffb42a7b770c629",
+        "gitBlob": "62f4b48db0b31758a2ab419cf839cd3a9614999c",
+        "bytes": 40019,
+        "rawSha256": "7cf10e1169ccebdcd594af693315b00d91fec35d556195985edd7ce03f155f93",
+        "lines": 371
+      },
+      "previous": {
+        "revision": "ee118424672144d8f68be91d0de0d3c85b215eef",
+        "gitBlob": "62f4b48db0b31758a2ab419cf839cd3a9614999c",
+        "bytes": 40019,
+        "rawSha256": "7cf10e1169ccebdcd594af693315b00d91fec35d556195985edd7ce03f155f93",
+        "lines": 371
+      },
+      "equalToPrevious": true
+    },
+    "grammar/connected-text-grammar-intermediate.json": {
+      "current": {
+        "revision": "0a2ba0b1d5a6c96d2b21f3e38ffb42a7b770c629",
+        "gitBlob": "32cc43be2e5fc067049d9ac4e58fcf3476932d95",
+        "bytes": 561717,
+        "rawSha256": "d17467b9d844e1af807a3b85122dc650a0ec320d929468bd079c58dc09103c3a",
+        "lines": 15164
+      },
+      "previous": {
+        "revision": "ee118424672144d8f68be91d0de0d3c85b215eef",
+        "gitBlob": "32cc43be2e5fc067049d9ac4e58fcf3476932d95",
+        "bytes": 561717,
+        "rawSha256": "d17467b9d844e1af807a3b85122dc650a0ec320d929468bd079c58dc09103c3a",
+        "lines": 15164
+      },
+      "equalToPrevious": true
+    }
+  },
+  "unchangedLearnerFiles": [
+    "grammar/correction-contrast-connectives.json",
+    "articles/comparison-and-role-relations.md",
+    "articles/result-and-topic-connectives.md",
+    "articles/sentence-composition-and-text-grammar.md",
+    "grammar/connected-text-grammar-intermediate.json"
+  ],
+  "unchangedPriorBindings": {
+    "grammar/correction-contrast-connectives.json": {
+      "revision": "0a2ba0b1d5a6c96d2b21f3e38ffb42a7b770c629",
+      "gitBlob": "574454f519b62ec52ccea8e6449eb20a258e68cc",
+      "bytes": 126530,
+      "rawSha256": "7af3f64b82d33fd7844634448745390e7db5e060e1fbadb4744d62e350d84acf",
+      "lines": 3143
+    },
+    "grammar/connected-text-grammar-intermediate.json": {
+      "revision": "0a2ba0b1d5a6c96d2b21f3e38ffb42a7b770c629",
+      "gitBlob": "32cc43be2e5fc067049d9ac4e58fcf3476932d95",
+      "bytes": 561717,
+      "rawSha256": "d17467b9d844e1af807a3b85122dc650a0ec320d929468bd079c58dc09103c3a",
+      "lines": 15164
+    },
+    "articles/comparison-and-role-relations.md": {
+      "revision": "0a2ba0b1d5a6c96d2b21f3e38ffb42a7b770c629",
+      "gitBlob": "95fbbcae94f14aa723cd5c4aa68a0be626e74ff6",
+      "bytes": 18963,
+      "rawSha256": "0a81196b1cb7ee1dd3f0e2526c279954a7354f835a6ead928a87e05a6b62de18",
+      "lines": 220
+    },
+    "articles/result-and-topic-connectives.md": {
+      "revision": "0a2ba0b1d5a6c96d2b21f3e38ffb42a7b770c629",
+      "gitBlob": "b3ee3c7b6fa731e096050b4a535c3871f7900a09",
+      "bytes": 23928,
+      "rawSha256": "bd8964849e6c89cc60fba3a9428a3535fa5464412f0fef5814e2c6fbfb88cbfc",
+      "lines": 246
+    },
+    "articles/sentence-composition-and-text-grammar.md": {
+      "revision": "0a2ba0b1d5a6c96d2b21f3e38ffb42a7b770c629",
+      "gitBlob": "62f4b48db0b31758a2ab419cf839cd3a9614999c",
+      "bytes": 40019,
+      "rawSha256": "7cf10e1169ccebdcd594af693315b00d91fec35d556195985edd7ce03f155f93",
+      "lines": 371
+    },
+    "docs/translation-batches/w37-grammar-scope.json": {
+      "revision": "0a2ba0b1d5a6c96d2b21f3e38ffb42a7b770c629",
+      "gitBlob": "d6067503abe9a5641707c531d268e21b0cd8b77f",
+      "bytes": 12574,
+      "rawSha256": "f5ada971d072d3596a042c43af1d5f638843c614841a41b0b281444d967f0203",
+      "lines": 152
+    },
+    "docs/translation-batches/w37-intake.json": {
+      "revision": "0a2ba0b1d5a6c96d2b21f3e38ffb42a7b770c629",
+      "gitBlob": "333c9f815ae30f985bd85f517de9c10f6ab127da",
+      "bytes": 25820,
+      "rawSha256": "096afaefc1206b1a817014f4637b011ca29870722971c364ae380fd4eac234c9",
+      "lines": 836
+    },
+    "docs/translation-batches/w37-span-changes.json": {
+      "revision": "0a2ba0b1d5a6c96d2b21f3e38ffb42a7b770c629",
+      "gitBlob": "9c438ea77c922e578003564dbaa94f0937bc3dc7",
+      "bytes": 56,
+      "rawSha256": "b448175572f74507d24f4160192f94a9e2bfda5912ad209ccc1a8d815af536f8",
+      "lines": 3
+    },
+    "docs/translation-batches/w37-author-decisions.json": {
+      "revision": "0a2ba0b1d5a6c96d2b21f3e38ffb42a7b770c629",
+      "gitBlob": "9b6c6ac26f8e6cac070b795ce69b6c14b74156b0",
+      "bytes": 40602,
+      "rawSha256": "c8adc87bc96bda3549c0e7169759e8d791036f7745da2b5b4b15861a29ce17e4",
+      "lines": 658
+    },
+    "docs/translation-batches/w37-controller-controls-001.json": {
+      "revision": "0a2ba0b1d5a6c96d2b21f3e38ffb42a7b770c629",
+      "gitBlob": "d0ad2be8405103ae61641d1bbeba0d46c8a7bc01",
+      "bytes": 3260,
+      "rawSha256": "1979f31b47113aae967295fdc4e16dbbfe547f5463b0eb89a542c721523a2466",
+      "lines": 110
+    },
+    "docs/translation-batches/w37-closure-check.py": {
+      "revision": "0a2ba0b1d5a6c96d2b21f3e38ffb42a7b770c629",
+      "gitBlob": "0e5f077bd6a5a7b9c3a3744fb17a9a573dda8950",
+      "bytes": 12697,
+      "rawSha256": "7334784d5ae1945b2c56654779d77a5017629fc8f21e6e5c284b834565983ea0",
+      "lines": 234
+    },
+    "tools/test_w37_closure.py": {
+      "revision": "0a2ba0b1d5a6c96d2b21f3e38ffb42a7b770c629",
+      "gitBlob": "4c4e2abc69e3f8a92f2a141c5ab317c6ce130c52",
+      "bytes": 12705,
+      "rawSha256": "aa4c6bf11bdfd2a54a70c81b4feb9fe0ed686ecc8116043ec8d64515f4d18f7f",
+      "lines": 229
+    },
+    "tools/grammar_vocabulary.py": {
+      "revision": "0a2ba0b1d5a6c96d2b21f3e38ffb42a7b770c629",
+      "gitBlob": "e546b35cb3f24aee7e32289f2cb0d79e6b214d25",
+      "bytes": 8513,
+      "rawSha256": "8f59030429fe122dcbf970c118bc5f28f46324d3aed949dd6065b3d389c8238e",
+      "lines": 183
+    },
+    "tools/validate_grammar_vocabulary.py": {
+      "revision": "0a2ba0b1d5a6c96d2b21f3e38ffb42a7b770c629",
+      "gitBlob": "4ac209c17c042d6c5b159c709a66b5fc0f6f9e4e",
+      "bytes": 2832,
+      "rawSha256": "bd2c2d661276eb3cb251e9e42a6cc505240bc879a4d67f0958056167b92cca97",
+      "lines": 56
+    },
+    "docs/grammar-vocabulary-review.json": {
+      "revision": "0a2ba0b1d5a6c96d2b21f3e38ffb42a7b770c629",
+      "gitBlob": "b254a48e9f144da6cb4157e4b9137ab29b10c8a3",
+      "bytes": 1147278,
+      "rawSha256": "2b029d7772fd43085757343224adcc16a19a51f70d119965b3975ec7dcb66085",
+      "lines": 39739
+    }
+  },
+  "sourceArticle": {
+    "revision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+    "gitBlob": "d9c782ebd348ee69a9622454f2ac63e18984d955",
+    "bytes": 15703,
+    "rawSha256": "3f500ecd82d1cad7ed38559158ae323a2f914ad6d544fa935c4848d36ce6e24b",
+    "lines": 233
+  },
+  "adjudication": {
+    "revision": "0a2ba0b1d5a6c96d2b21f3e38ffb42a7b770c629",
+    "gitBlob": "80e7192222bd5e7d7e67f97dc2fd2a3391ce2d9c",
+    "bytes": 6205,
+    "rawSha256": "c67d9d02a0180caa8aab5573ff98c72f472fefbe2c3932c9616819b4ce32826d",
+    "lines": 82
+  },
+  "article": {
+    "changedLineRanges": [
+      {
+        "operation": "replace",
+        "previousLines": [
+          145,
+          147
+        ],
+        "currentLines": [
+          145,
+          148
+        ]
+      }
+    ],
+    "allOtherLinesEqualPrevious": true,
+    "japaneseRegex": "[ぁ-ゖァ-ヺ一-龯々〆ー]+",
+    "japaneseRuns": 398,
+    "japaneseSequenceEqualsPreviousAndSource": true,
+    "japaneseQuoteLines": 34,
+    "japaneseQuoteLinesEqualPreviousAndSource": true,
+    "headingLinesEqualPrevious": true,
+    "headingCount": 16,
+    "orderedExternalUrls": [
+      "https://bunpro.jp/grammar_points/ではなくて-じゃなくて",
+      "https://bunpro.jp/grammar_points/というより",
+      "https://bunpro.jp/grammar_points/むしろ",
+      "https://bunpro.jp/grammar_points/却って",
+      "https://bunpro.jp/grammar_points/一方で",
+      "https://bunpro.jp/grammar_points/代わりに",
+      "https://bunpro.jp/grammar_points/もっとも",
+      "https://bunpro.jp/grammar_points/それに"
+    ],
+    "orderedLocalLinks": [
+      "japanese-listing-and-examples.md",
+      "result-and-topic-connectives.md",
+      "comparison-and-role-relations.md"
+    ],
+    "absentDestinations": "No link disposition changed; only lines 145-148 differ.",
+    "adjudicationLocatorNote": "lineDelta says 146-149; actual replacement is parent 145-147 -> current 145-148. Locator-only, not a learner finding."
+  },
+  "vocabulary": {
+    "proposal": "w37-learner-review-001-vocabulary-proposal.json",
+    "rawSha256": "ef330f63558c00c65d931d0603b708b7ebea4c0224eee23709d9ce3e7e0b1ab4",
+    "bytes": 61922,
+    "status": "Existing proposal reconfirmed on the corrected head; no replacement needed.",
+    "contexts": 31,
+    "hintSegments": 221,
+    "excludedSegments": 395,
+    "cuePartitions": [
+      8,
+      10,
+      7,
+      6
+    ],
+    "spanRegistry": "Unchanged and empty",
+    "perExercise": [
+      {
+        "file": "correction-contrast-connectives.json",
+        "exerciseId": "correction-contrast-connectives-dewanakute-umbrella",
+        "contextSha256": "8aa2cce8c7550914acbbe9a9dfaf6c46e9fa112a829a7750d08eabe2aaa9c9a5",
+        "promptSha256": "95250751394e7c6dd75a9f8b7dfe72f63d8afeaee507b5ad91593923a8b6d93f",
+        "vocabularySha256": "29eac08dff10eebaced928f64a47dc160942ffae3aad680f4a14dca8040cf973",
+        "segmentsSha256": "024fc03fac3d38591a9bcc06f8aedc2f7f1d3d4b4cbaa9370453fec3862d8aa3",
+        "hintSegments": 5,
+        "excludedSegments": 23,
+        "fullPromptReproduced": true,
+        "hintsEqualCurrentSnapshot": true,
+        "contextMatchesInitialProposal": true,
+        "reviewNotes": "Прочитаны prompt, общий cue, evidence, послеответное explanation с переводом и оба rationale; 5 подсказок (田中×2, かさ, 山本, 意味) лексические и не называют метку 否定/言い換え ни по отдельности, ни вместе. ではなくて в реплике и в кавычках и ____ — grammar-target; いいえ — служебный ответ (evidence на него опирается, подсказки нет); これ/さん/の/です служебные. При скрытых и показанных вариантах подсказки не решают задачу; решённое предложение есть в статье (наследовано из источника).",
+        "reviewBasis": "Initial full semantic review retained; current context/bytes/segmentation mechanically reconfirmed, not a duplicate semantic reread."
+      },
+      {
+        "file": "correction-contrast-connectives.json",
+        "exerciseId": "correction-contrast-connectives-dewanakute-sugar-salt",
+        "contextSha256": "8029a788cc4978cf5092d50f1642d82522dd74bc29ba7dc537bb664d774a4b5c",
+        "promptSha256": "bc21b465b35025e7ff80cb13302a28ebb7380c9089442f66480402b5ba30cba9",
+        "vocabularySha256": "551ccdde3f1572dbdcaf6fc434e1754e789e044c5e548e0619d91e9944cd63e1",
+        "segmentsSha256": "4844b43eda112525c4c576f27c760e937f165eab6c1e93378262d094addb9f3b",
+        "hintSegments": 4,
+        "excludedSegments": 17,
+        "fullPromptReproduced": true,
+        "hintsEqualCurrentSnapshot": true,
+        "contextMatchesInitialProposal": true,
+        "reviewNotes": "Прочитаны prompt, общий cue, evidence, послеответное explanation с переводом и оба rationale; 4 подсказки (砂糖×2, 塩, 意味): «сахар»/«соль» дают нужную ситуацию, но не метку. じゃなくて защищено в обоих местах; ううん, だ, よ служебные. Пример с решением есть в статье (как в источнике).",
+        "reviewBasis": "Initial full semantic review retained; current context/bytes/segmentation mechanically reconfirmed, not a duplicate semantic reread."
+      },
+      {
+        "file": "correction-contrast-connectives.json",
+        "exerciseId": "correction-contrast-connectives-dewanakute-meeting-exit",
+        "contextSha256": "a9d1722bac39d1327e3466b4d3192467e4c9b4d372adb7c372b45cc68954b4b6",
+        "promptSha256": "1723ab6c67dfd2538e9ecbcaeb0b40cdfe573427255713aefaf1c3b22ed00c53",
+        "vocabularySha256": "175d400d0612ea3a499de639ee8412b249f011d50421c729c3f533fa98841a22",
+        "segmentsSha256": "23f1f8de322e74e75d9e730c3de11240a0186d34c9f485049ab4224a3822a7b5",
+        "hintSegments": 7,
+        "excludedSegments": 14,
+        "fullPromptReproduced": true,
+        "hintsEqualCurrentSnapshot": true,
+        "contextMatchesInitialProposal": true,
+        "reviewNotes": "Прочитаны prompt, общий cue, evidence, послеответное explanation с переводом и оба rationale; 7 подсказок; 間違えないで «здесь — просьба не ошибаться» и ください не раскрывают функцию. ではなく защищено в обоих местах; は/の/です служебные. Близкий пример есть в статье.",
+        "reviewBasis": "Initial full semantic review retained; current context/bytes/segmentation mechanically reconfirmed, not a duplicate semantic reread."
+      },
+      {
+        "file": "correction-contrast-connectives.json",
+        "exerciseId": "correction-contrast-connectives-dewanakute-coffee-order",
+        "contextSha256": "cf9b5a992b127a347459ac9e2431bc7df2bb797ddb68d1f2633a52c4be8dcfe1",
+        "promptSha256": "4f7a7d82d8e6b504edee7403c6c7eb05bc125eb72ba23f45ec943af65a26d6a6",
+        "vocabularySha256": "46c807697547a797162ab1697ce03696c41abe31e79fe0d9c09134c432a82688",
+        "segmentsSha256": "211fd40e84d16755a5b80a6a6a0e7b76efa35cf606d81646bccacd473f61dc1b",
+        "hintSegments": 8,
+        "excludedSegments": 18,
+        "fullPromptReproduced": true,
+        "hintsEqualCurrentSnapshot": true,
+        "contextMatchesInitialProposal": true,
+        "reviewNotes": "Прочитаны prompt, общий cue, evidence, послеответное explanation с переводом и оба rationale; 8 подсказок; 店員 «продавец; работник заведения» совместим с послеответным «Официант»; 持ってきた/注文した с пометой прошедшего времени. でも, のは, だ служебные; ではなくて защищено. Метку подсказки не дают.",
+        "reviewBasis": "Initial full semantic review retained; current context/bytes/segmentation mechanically reconfirmed, not a duplicate semantic reread."
+      },
+      {
+        "file": "correction-contrast-connectives.json",
+        "exerciseId": "correction-contrast-connectives-toiuyori-cold-painful",
+        "contextSha256": "2bbed1b0246cd220e21f880492e25775639cb2a2bd01edcb289923c203a7300f",
+        "promptSha256": "304abf786ae8bd6b3a557e462345d3da4ae5fdb1706b75d649c8eecb2f3817bc",
+        "vocabularySha256": "b634410cc09521a482f02b959bf0eae27622473f76463d9867ff5e56ec1fc896",
+        "segmentsSha256": "e7e570390ff8733f6af77a54845b814067eaea6f5e5332afe0ae037b04c67408",
+        "hintSegments": 5,
+        "excludedSegments": 11,
+        "fullPromptReproduced": true,
+        "hintsEqualCurrentSnapshot": true,
+        "contextMatchesInitialProposal": true,
+        "reviewNotes": "Прочитаны prompt, общий cue, evidence, послеответное explanation с переводом и оба rationale; 5 подсказок; 冷たい «холодный (на ощупь)» и 痛かった «болезненный; здесь — прошедшее время» — лексический контекст, решение «одно ощущение или разные вещи» остаётся учащемуся. というより защищено. Решённый пример есть в статье; необязательная полировка «болезненным» в переводе не касается подсказок.",
+        "reviewBasis": "Initial full semantic review retained; current context/bytes/segmentation mechanically reconfirmed, not a duplicate semantic reread."
+      },
+      {
+        "file": "correction-contrast-connectives.json",
+        "exerciseId": "correction-contrast-connectives-toiuyori-teacher-friend",
+        "contextSha256": "f2591fd3591db43e32e1b84c590799feea2f23d3d986789e488267588e6401b3",
+        "promptSha256": "1b23ab6f10cb4dc82530697f97bfa87f82e83ac453e5779484765fb8c8c8b664",
+        "vocabularySha256": "10228989bbfd3d5d26359538526255f70dd74da0dc16087827ed7e1b0a21f0d6",
+        "segmentsSha256": "bb7d941d46a611b89b104fe847bcd5938e8e6d3afb594728e09c1c2095802a6f",
+        "hintSegments": 7,
+        "excludedSegments": 18,
+        "fullPromptReproduced": true,
+        "hintsEqualCurrentSnapshot": true,
+        "contextMatchesInitialProposal": true,
+        "reviewNotes": "Прочитаны prompt, общий cue, evidence, послеответное explanation с переводом и оба rationale; 7 подсказок (山田, 私たち, 先生×2, 友だち, 人); の+ような и だが служебные; というより защищено. Подсказки не различают 否定/言い換え; женский род Ямады только в послеответном переводе, как в источнике.",
+        "reviewBasis": "Initial full semantic review retained; current context/bytes/segmentation mechanically reconfirmed, not a duplicate semantic reread."
+      },
+      {
+        "file": "correction-contrast-connectives.json",
+        "exerciseId": "correction-contrast-connectives-toiuyori-party-noisy",
+        "contextSha256": "dd77d26613f2840d504032ea3dfd52ac6d50516e1c858c4e9c0a78e76b61a271",
+        "promptSha256": "517d0e77c19d2a32021b9107a1767a9e8af8755dfccc7ff1248f677d193dc06b",
+        "vocabularySha256": "0a69bb5802160db135ec466871b2557d363fd188bf29e6351150625fd5506e70",
+        "segmentsSha256": "d5a52f3b29cde8599eb39f32864b8819fc0a062d7656e2f5f67550ab0b0fb5af",
+        "hintSegments": 6,
+        "excludedSegments": 20,
+        "fullPromptReproduced": true,
+        "hintsEqualCurrentSnapshot": true,
+        "contextMatchesInitialProposal": true,
+        "reviewNotes": "Прочитаны prompt, общий cue, evidence, послеответное explanation с переводом и оба rationale; 6 подсказок (昨日, パーティー, にぎやか×2, うるさい, 意味); うん, だった, くらい, よ служебные; っていうより защищено в обоих местах. «шумный» — нужный контекст, не метка.",
+        "reviewBasis": "Initial full semantic review retained; current context/bytes/segmentation mechanically reconfirmed, not a duplicate semantic reread."
+      },
+      {
+        "file": "correction-contrast-connectives.json",
+        "exerciseId": "correction-contrast-connectives-toiuyori-garden-hobby",
+        "contextSha256": "4fa31e2049b6e478fe8ddb94e571b2dd78483a57ea40b7bbbe6bb744434a2824",
+        "promptSha256": "b0073885fa3a4ff91c04e0ae3a6f1ee62c9c7486e0dad2ce33a205c7713b0a3c",
+        "vocabularySha256": "d7f1ddb1c00101f5c28343fd5fd120c667298457f292cb57fd6b8eb781201427",
+        "segmentsSha256": "d76a707a4b28a63b7c0128952e8069fe52bdbd1efcd65f24359c94d4a6af4abe",
+        "hintSegments": 9,
+        "excludedSegments": 18,
+        "fullPromptReproduced": true,
+        "hintsEqualCurrentSnapshot": true,
+        "contextMatchesInitialProposal": true,
+        "reviewNotes": "Прочитаны prompt, общий cue, evidence, послеответное explanation с переводом и оба rationale; 9 подсказок; もう без подсказки как grammar-target: rationale неверного варианта 否定 ссылается на もう…ようだ как признак более удачной формулировки. の+ようだ, から, に служебные; というより защищено. 畑 «огород; возделываемое поле» соответствует контексту.",
+        "reviewBasis": "Initial full semantic review retained; current context/bytes/segmentation mechanically reconfirmed, not a duplicate semantic reread."
+      },
+      {
+        "file": "correction-contrast-connectives.json",
+        "exerciseId": "correction-contrast-connectives-mushiro-summer-winter",
+        "contextSha256": "b53f1c2276f2288de2b2850fadae39888600af201dce79917179328952f4941a",
+        "promptSha256": "fc4cc58f0fc0616f062578d13e65385cffde660c287d0e1b8851934256350796",
+        "vocabularySha256": "eceacc06baec44d1ab3c7374044aa926ddd2572193fee23db97b4f3e2bb4f073",
+        "segmentsSha256": "561f69ce259aaabcd50beb4c8e8b22642e64a8955495699b7b1aad395555c157",
+        "hintSegments": 7,
+        "excludedSegments": 17,
+        "fullPromptReproduced": true,
+        "hintsEqualCurrentSnapshot": true,
+        "contextMatchesInitialProposal": true,
+        "reviewNotes": "Прочитаны prompt, общий cue, evidence, послеответное explanation с переводом и оба rationale; 7 подсказок; ほう «сторона (в сравнении)» лексически точна и не раскрывает 比較 сверх видимого より…ほうが; なので, より, の, が, だ служебные; むしろ защищено. Решённый пример есть в статье.",
+        "reviewBasis": "Initial full semantic review retained; current context/bytes/segmentation mechanically reconfirmed, not a duplicate semantic reread."
+      },
+      {
+        "file": "correction-contrast-connectives.json",
+        "exerciseId": "correction-contrast-connectives-mushiro-quit-halfway",
+        "contextSha256": "350f8770e63d42268e53fb5c5778a30bf052efefb0c9c0f45bf91bf0c05742d1",
+        "promptSha256": "b92420a33972736db12727d9f5426845dedf29d724f3fe15e6f5ced46aab9fd0",
+        "vocabularySha256": "88bdb9d6eecfde6543bb2cec9ba5b21bb05f6fc2b8b865f3e72c131d1f55856e",
+        "segmentsSha256": "de97062698969b5a2dd00c098ec7e1a3e821cbca306562d7df95330bbdc88623",
+        "hintSegments": 7,
+        "excludedSegments": 14,
+        "fullPromptReproduced": true,
+        "hintsEqualCurrentSnapshot": true,
+        "contextMatchesInitialProposal": true,
+        "reviewNotes": "Прочитаны prompt, общий cue, evidence, послеответное explanation с переводом и оба rationale; 7 подсказок; くらいなら — служебная рамка, на которую опирается evidence; ほう/いい — лексика; むしろ защищено. Решённый пример есть в статье.",
+        "reviewBasis": "Initial full semantic review retained; current context/bytes/segmentation mechanically reconfirmed, not a duplicate semantic reread."
+      },
+      {
+        "file": "correction-contrast-connectives.json",
+        "exerciseId": "correction-contrast-connectives-mushiro-time-not-money",
+        "contextSha256": "3456e5d4ba1870543bb42b0a6bd10cc7ab7a625d8d579a686b2c38e7ef3a1640",
+        "promptSha256": "146b7215dd1d02d2b7634057a9ba0a31964c1da1378cf59ba8b057b5fcc7d154",
+        "vocabularySha256": "17d876cfdd26899a80a6a0dfddcdfb19527a3fc0c82b4aeda443a37d049ef218",
+        "segmentsSha256": "2dd9b6678b2208262fb672714473e21c22ba3359f5bca7eb15f2ddd28039c6eb",
+        "hintSegments": 6,
+        "excludedSegments": 15,
+        "fullPromptReproduced": true,
+        "hintsEqualCurrentSnapshot": true,
+        "contextMatchesInitialProposal": true,
+        "reviewNotes": "Прочитаны prompt, общий cue, evidence, послеответное explanation с переводом и оба rationale; 6 подсказок; ではなく — конструкция этого набора в рамке Aではなく、むしろB, защищена как grammar-target; な+のは, だ служебные. Подсказки не выбирают метку.",
+        "reviewBasis": "Initial full semantic review retained; current context/bytes/segmentation mechanically reconfirmed, not a duplicate semantic reread."
+      },
+      {
+        "file": "correction-contrast-connectives.json",
+        "exerciseId": "correction-contrast-connectives-mushiro-novel-diary",
+        "contextSha256": "7048978e9111600153fd4d25f0cfeeda251cbd59b644502b572e696103ee0277",
+        "promptSha256": "13312af81e76a6dcb0f049db6dbb935aca5f7d9e32e5cbeb3f8034e8abcd2320",
+        "vocabularySha256": "10e91311373a339fe9539c418349e99b7b37650ec6da249ceb6f165f9eeecd51",
+        "segmentsSha256": "73375c59a91226549450c9e738a6545ed8deda5115fa041b73c06bf1d7c39524",
+        "hintSegments": 6,
+        "excludedSegments": 13,
+        "fullPromptReproduced": true,
+        "hintsEqualCurrentSnapshot": true,
+        "contextMatchesInitialProposal": true,
+        "reviewNotes": "Прочитаны prompt, общий cue, evidence, послеответное explanation с переводом и оба rationale; 6 подсказок (この, 本, 小説, 日記, 近い, 意味); というより и むしろ защищены; は/に служебные. «роман; художественная проза» и «дневник» не называют функцию.",
+        "reviewBasis": "Initial full semantic review retained; current context/bytes/segmentation mechanically reconfirmed, not a duplicate semantic reread."
+      },
+      {
+        "file": "correction-contrast-connectives.json",
+        "exerciseId": "correction-contrast-connectives-mushiro-sunday-home",
+        "contextSha256": "40e6f3b300292bc0a99f144e139c30cef90dc0fbbdc467eac5b9b122bd69a5bd",
+        "promptSha256": "e47232d13df7fcd211bd3132d15a32b6f3c5e3d8cfc0c4157934cbe48922a43b",
+        "vocabularySha256": "19bf53f9f7a3025e76e603bed78d4112b3fd5e9f706bb1bb4bb6e20ff95ed90d",
+        "segmentsSha256": "f35f699f956e10c4fba2dffdb0f35cfb4edadf3e19bf93e304e3e69be3981a75",
+        "hintSegments": 6,
+        "excludedSegments": 13,
+        "fullPromptReproduced": true,
+        "hintsEqualCurrentSnapshot": true,
+        "contextMatchesInitialProposal": true,
+        "reviewNotes": "Прочитаны prompt, общий cue, evidence, послеответное explanation с переводом и оба rationale; 6 подсказок; したい «делать; здесь — хотеть» понятна (необязательная полировка); より служебное, むしろ защищено. Подсказки не решают выбор метки.",
+        "reviewBasis": "Initial full semantic review retained; current context/bytes/segmentation mechanically reconfirmed, not a duplicate semantic reread."
+      },
+      {
+        "file": "correction-contrast-connectives.json",
+        "exerciseId": "correction-contrast-connectives-kaette-big-room",
+        "contextSha256": "e2897430557a696e2406b0221c7bdcd17605fe695e6defebba0aac3f65a17822",
+        "promptSha256": "f1cedf593d4ce564316715b493b2177c499240e2977b7bf5e233752885b4db07",
+        "vocabularySha256": "024b7f2de83f49c90252fb469e6058c226eef0b8d43ca7c94249489c65fec356",
+        "segmentsSha256": "6d3173889438cdb1768e52dae932d0f90c8affc891d3d06b06c0e21c8a0ffe85",
+        "hintSegments": 4,
+        "excludedSegments": 11,
+        "fullPromptReproduced": true,
+        "hintsEqualCurrentSnapshot": true,
+        "contextMatchesInitialProposal": true,
+        "reviewNotes": "Прочитаны prompt, общий cue, evidence, послеответное explanation с переводом и оба rationale; 4 подсказки (大きすぎる, 部屋, 落ち着かない, 意味); は служебное; かえって защищено. «чувствовать себя спокойно; здесь — отрицание» — контекст, не метка. Решённый пример есть в статье.",
+        "reviewBasis": "Initial full semantic review retained; current context/bytes/segmentation mechanically reconfirmed, not a duplicate semantic reread."
+      },
+      {
+        "file": "correction-contrast-connectives.json",
+        "exerciseId": "correction-contrast-connectives-kaette-medicine-worse",
+        "contextSha256": "05bd7843dd3f2c7ca488f7c96476264afc7e0181b557827d431acf140c3c3ba5",
+        "promptSha256": "50f4ddcf2ba7b4ad4a4bbc36a2a35cf6eb3e117c0a18ea3ecbff136a8af94764",
+        "vocabularySha256": "7d4dd01e8bcac95f45ec42be3f8e095ef0dc8fff5554a6fb1236cae75bbf6859",
+        "segmentsSha256": "335823fd8d3b9c4f245e3aa0c1d9f2a30e389e0d0a7de0f0141621b036fb8b1a",
+        "hintSegments": 9,
+        "excludedSegments": 13,
+        "fullPromptReproduced": true,
+        "hintsEqualCurrentSnapshot": true,
+        "contextMatchesInitialProposal": true,
+        "reviewNotes": "Прочитаны prompt, общий cue, evidence, послеответное explanation с переводом и оба rationale; 9 подсказок; пометы «волевая форма», «て-форма», «когда принял», «прошедшее время» передают последовательность, не называя 逆; と/を/が служебные; かえって защищено. Решённый пример есть в статье.",
+        "reviewBasis": "Initial full semantic review retained; current context/bytes/segmentation mechanically reconfirmed, not a duplicate semantic reread."
+      },
+      {
+        "file": "correction-contrast-connectives.json",
+        "exerciseId": "correction-contrast-connectives-kaette-shortcut-late",
+        "contextSha256": "64c696cd90cbe8be098572a15f6901bcc7fbddd24120f3a19821ad7b3abbe76d",
+        "promptSha256": "58460797676da2f97b6ddf8d904e75f86f6ce4f152396f9ce83028595db7adce",
+        "vocabularySha256": "6eaa54b86d69140224967d9a701298e6146539123ab8e411d53442b2a19d15f2",
+        "segmentsSha256": "f0d35915559c4caf72181709e314eb440fd31fa0e695f7b445ae9869e64f236e",
+        "hintSegments": 9,
+        "excludedSegments": 15,
+        "fullPromptReproduced": true,
+        "hintsEqualCurrentSnapshot": true,
+        "contextMatchesInitialProposal": true,
+        "reviewNotes": "Прочитаны prompt, общий cue, evidence, послеответное explanation с переводом и оба rationale; 9 подсказок; として — служебная часть рамки ようとして; «когда вошёл», «て-форма» корректны; かえって защищено. Решённый пример есть в статье.",
+        "reviewBasis": "Initial full semantic review retained; current context/bytes/segmentation mechanically reconfirmed, not a duplicate semantic reread."
+      },
+      {
+        "file": "correction-contrast-connectives.json",
+        "exerciseId": "correction-contrast-connectives-kaette-help-cooking",
+        "contextSha256": "49b031c97089de40887b42690448ca7546413733fc8e889b89a1a731aa64ea1a",
+        "promptSha256": "11e804310b3146c934a1c02842c92ddf43ee38408bc22fcc7136494065d686ab",
+        "vocabularySha256": "e077e1c90339325da66372e34bb08923f99b3ba6ceb701d1366ff285e8229b08",
+        "segmentsSha256": "109be59d68471d3ea421f2782dc78199ddacd4ae67137a6cb5f234fd392ebabb",
+        "hintSegments": 10,
+        "excludedSegments": 18,
+        "fullPromptReproduced": true,
+        "hintsEqualCurrentSnapshot": true,
+        "contextMatchesInitialProposal": true,
+        "reviewNotes": "Прочитаны prompt, общий cue, evidence, послеответное explanation с переводом и оба rationale; 10 подсказок (母×2 и др.); つもりで — служебная рамка намерения; が, を, の служебные; かえって защищено. Подсказки не называют метку.",
+        "reviewBasis": "Initial full semantic review retained; current context/bytes/segmentation mechanically reconfirmed, not a duplicate semantic reread."
+      },
+      {
+        "file": "correction-contrast-connectives.json",
+        "exerciseId": "correction-contrast-connectives-kaette-cheap-shoes",
+        "contextSha256": "5868ef34849ab5e1ff057ebfb60b4fb178fc0197685b0302067733191f4665ba",
+        "promptSha256": "1c34bcb9f28ddb8c276b05a8381faea12d6597eb1cc45caf706779ea9fab80ee",
+        "vocabularySha256": "8b735d80c2cfb56105357c4d739230c87f9eaffd2581d59077dd8e37e779d82a",
+        "segmentsSha256": "0b76bc5997a085b6fd0c3ef16f36298f0908f60a694448824912c8ba08a66bce",
+        "hintSegments": 8,
+        "excludedSegments": 13,
+        "fullPromptReproduced": true,
+        "hintsEqualCurrentSnapshot": true,
+        "contextMatchesInitialProposal": true,
+        "reviewNotes": "Прочитаны prompt, общий cue, evidence, послеответное explanation с переводом и оба rationale; 8 подсказок; 高くついた «обходиться дороже (в итоге)» и すぐ «сразу» — нужная лексика; と/が/に служебные; かえって защищено.",
+        "reviewBasis": "Initial full semantic review retained; current context/bytes/segmentation mechanically reconfirmed, not a duplicate semantic reread."
+      },
+      {
+        "file": "correction-contrast-connectives.json",
+        "exerciseId": "correction-contrast-connectives-ippoude-sisters",
+        "contextSha256": "673771f534c30cb49018c2a7f2cae05cb17be40397163ef30ba74e80d5601644",
+        "promptSha256": "7fb5a868309d5fe872e548b3084955bddfa1afa6cdd5214a075ac671069fd6d1",
+        "vocabularySha256": "87dd921914297ac1a75c561f525aca898b3c410166d2f18fe02738928917d0c4",
+        "segmentsSha256": "b5fd7622a6df8eaaafcd3df036daea424f10d987096bb4afc67a423f168b2a7b",
+        "hintSegments": 10,
+        "excludedSegments": 15,
+        "fullPromptReproduced": true,
+        "hintsEqualCurrentSnapshot": true,
+        "contextMatchesInitialProposal": true,
+        "reviewNotes": "Прочитаны prompt, общий cue, evidence, послеответное explanation с переводом и оба rationale; 10 подсказок; な перед ____ служебное (после な-прилагательного оба варианта присоединяются через な); пропуск защищён. Cue перечисляет оба варианта и все написания; подсказки не выбирают 一方で/代わりに. Решённый пример есть в статье.",
+        "reviewBasis": "Initial full semantic review retained; current context/bytes/segmentation mechanically reconfirmed, not a duplicate semantic reread."
+      },
+      {
+        "file": "correction-contrast-connectives.json",
+        "exerciseId": "correction-contrast-connectives-ippoude-work-study",
+        "contextSha256": "9912a7349487880ed4e8eeb9643be97c22c6d7e495a03f49cc19b272bacdba77",
+        "promptSha256": "84d0981403939401f1ac1d19b3383810756c1d7e6e33bb0358af720fc094d379",
+        "vocabularySha256": "dc5881f9e169fb96bf1eb0120a99d8cce334e95bd85f411bba6e635d2cb9d831",
+        "segmentsSha256": "abf7aaf5430efb5870c39189010145ff5c9a640cbb23235fbda5ba4f17604d2a",
+        "hintSegments": 10,
+        "excludedSegments": 12,
+        "fullPromptReproduced": true,
+        "hintsEqualCurrentSnapshot": true,
+        "contextMatchesInitialProposal": true,
+        "reviewNotes": "Прочитаны prompt, общий cue, evidence, послеответное explanation с переводом и оба rationale; 10 подсказок; も в 勉強も — служебная частица, на которую опираются evidence и rationale, без подсказки; 夜 «ночь; вечер», している «процесс продолжается» корректны; пропуск защищён.",
+        "reviewBasis": "Initial full semantic review retained; current context/bytes/segmentation mechanically reconfirmed, not a duplicate semantic reread."
+      },
+      {
+        "file": "correction-contrast-connectives.json",
+        "exerciseId": "correction-contrast-connectives-ippoude-app-users",
+        "contextSha256": "e13274e7c0eb66e3c0699fe738429b51b35c94ddc3b329b9ab0e9604fab2f28d",
+        "promptSha256": "9daced5df67509780132115626c9229fedbd5cf00fa43c8bd9a8e8f79563fe6f",
+        "vocabularySha256": "5382b2c2515939e48c0d94420c4c7137119fffc8cb46ea90978cca45b332d843",
+        "segmentsSha256": "883f8186a6a5c57e68a699f6a8d02b34089c71abc15dfcabadb8982007c464ee",
+        "hintSegments": 9,
+        "excludedSegments": 8,
+        "fullPromptReproduced": true,
+        "hintsEqualCurrentSnapshot": true,
+        "contextMatchesInitialProposal": true,
+        "reviewNotes": "Прочитаны prompt, общий cue, evidence, послеответное explanation с переводом и оба rationale; 9 подсказок; という, も, が служебные; 声 «голос; мнение» и 増えている «процесс продолжается» не выбирают вариант; пропуск защищён. Решённый пример есть в статье.",
+        "reviewBasis": "Initial full semantic review retained; current context/bytes/segmentation mechanically reconfirmed, not a duplicate semantic reread."
+      },
+      {
+        "file": "correction-contrast-connectives.json",
+        "exerciseId": "correction-contrast-connectives-ippoude-serious-joking",
+        "contextSha256": "3e88676adfc3497cf4cfff8a40a43caff5bc791d24222275b5c7d4868bbf63e9",
+        "promptSha256": "dcf15cc60e03468347a671d6245f973c9de5b364df9dfa49e852cd37d3b142b8",
+        "vocabularySha256": "1f8b9be4e346eae1e9a1849c2a5195a221f4283e216e45916b978ebf146c7abc",
+        "segmentsSha256": "a70b82817bf9140ae206965004229b3a93889c6645eca1eb3a575217948ca26d",
+        "hintSegments": 8,
+        "excludedSegments": 8,
+        "fullPromptReproduced": true,
+        "hintsEqualCurrentSnapshot": true,
+        "contextMatchesInitialProposal": true,
+        "reviewNotes": "Прочитаны prompt, общий cue, evidence, послеответное explanation с переводом и оба rationale; 8 подсказок; では×2 и な перед пропуском служебные; まじめ «серьёзный», 冗談 «шутка» — контекст двух обстановок, не ответ. Пропуск защищён.",
+        "reviewBasis": "Initial full semantic review retained; current context/bytes/segmentation mechanically reconfirmed, not a duplicate semantic reread."
+      },
+      {
+        "file": "correction-contrast-connectives.json",
+        "exerciseId": "correction-contrast-connectives-kawarini-rain-movie",
+        "contextSha256": "e17df97f927f8f7692f9876010ffac83e8755e0b79b92a71c41c55df910205ee",
+        "promptSha256": "69119690fa177be8f5f2f4464c4c06ead99e964acb87a54968211e2c205f67b9",
+        "vocabularySha256": "d077ac89398e42d4a0c0e816fc15afddda01014eb74e5c9194f5333feabc722c",
+        "segmentsSha256": "7dd235cf71737708a2de01c1d923299ffdb6aa73ffebbeea8b0a0d762afe1cbf",
+        "hintSegments": 8,
+        "excludedSegments": 10,
+        "fullPromptReproduced": true,
+        "hintsEqualCurrentSnapshot": true,
+        "contextMatchesInitialProposal": true,
+        "reviewNotes": "Прочитаны prompt, общий cue, evidence, послеответное explanation с переводом и оба rationale; 8 подсказок; なので, ことに служебные; した «здесь — ことにする: решить; прошедшее время» корректна. Пропуск защищён; решённый пример есть в статье.",
+        "reviewBasis": "Initial full semantic review retained; current context/bytes/segmentation mechanically reconfirmed, not a duplicate semantic reread."
+      },
+      {
+        "file": "correction-contrast-connectives.json",
+        "exerciseId": "correction-contrast-connectives-kawarini-stairs",
+        "contextSha256": "1a2811108a8ff8d8f82749fa67b466f49d60a4ff7f65ff56251ac5091a49bee0",
+        "promptSha256": "2bd79fe143c2d94789f8ab1d803ac95386825467a6ad072cb01f02a4ea58710f",
+        "vocabularySha256": "d9e3d9b06773e43a460d4cc8b34915c8a397103efebe81425fd91fd855b726f3",
+        "segmentsSha256": "ff85e1617cfad5de559663f3856a857820c1d4e20482e01f6734aa4d442ac09d",
+        "hintSegments": 7,
+        "excludedSegments": 8,
+        "fullPromptReproduced": true,
+        "hintsEqualCurrentSnapshot": true,
+        "contextMatchesInitialProposal": true,
+        "reviewNotes": "Прочитаны prompt, общий cue, evidence, послеответное explanation с переводом и оба rationale; 7 подсказок; 止まっていた «здесь — быть остановленным, прошедшее время» допустима (лифт остановлен); の/が/に/を служебные; пропуск защищён.",
+        "reviewBasis": "Initial full semantic review retained; current context/bytes/segmentation mechanically reconfirmed, not a duplicate semantic reread."
+      },
+      {
+        "file": "correction-contrast-connectives.json",
+        "exerciseId": "correction-contrast-connectives-kawarini-moving-dinner",
+        "contextSha256": "d6054f3bfbfee3b8ba2b163095489b209e60e118ea149c6b6cef9506357bd00d",
+        "promptSha256": "ba4e602c90f984d637eee8372b9521f3a4a80fb20851d8de721b5517bc523084",
+        "vocabularySha256": "4e6ae8354ce0901160fca2e330daddfbd5588e0de816f3c4ead7251c69f3aa96",
+        "segmentsSha256": "ec8a1bbac04040c0f12db3257de018fdc8946c2aff5189c43148451e5a4f56f3",
+        "hintSegments": 6,
+        "excludedSegments": 6,
+        "fullPromptReproduced": true,
+        "hintsEqualCurrentSnapshot": true,
+        "contextMatchesInitialProposal": true,
+        "reviewNotes": "Прочитаны prompt, общий cue, evidence, послеответное explanation с переводом и оба rationale; 6 подсказок; もらった «получать (услугу)» и ごちそうした «угощать (едой)» — лексика; пропуск защищён. Решённый пример есть в статье.",
+        "reviewBasis": "Initial full semantic review retained; current context/bytes/segmentation mechanically reconfirmed, not a duplicate semantic reread."
+      },
+      {
+        "file": "correction-contrast-connectives.json",
+        "exerciseId": "correction-contrast-connectives-mottomo-room-small",
+        "contextSha256": "eb15e49c32d6811805490632450bb5cc2b64aa13e0b93e39c86557963117de99",
+        "promptSha256": "e754e216fc21d93d7de897a91a524b650080c52149b5c11c712611aa9fa72d69",
+        "vocabularySha256": "8e9d7376b0f97cf03d050807778dd4aa7646b79b9f45a112342d685525b2eb14",
+        "segmentsSha256": "b80833da47b4ffe2b64bd3e010c203da7ac09f3c9223b114a8bfdad815b3ecf8",
+        "hintSegments": 7,
+        "excludedSegments": 8,
+        "fullPromptReproduced": true,
+        "hintsEqualCurrentSnapshot": true,
+        "contextMatchesInitialProposal": true,
+        "reviewNotes": "Прочитаны prompt, общий cue, evidence, послеответное explanation с переводом и оба rationale; 7 подсказок; けれど — служебное окончание, характерное для もっとも, без подсказки; だ/から/は служебные; 狭い «тесный (о помещении)» — контекст. Общая первая фраза с soreni-room-rent — форма, не общий ответ. Решённый пример есть в статье.",
+        "reviewBasis": "Initial full semantic review retained; current context/bytes/segmentation mechanically reconfirmed, not a duplicate semantic reread."
+      },
+      {
+        "file": "correction-contrast-connectives.json",
+        "exerciseId": "correction-contrast-connectives-mottomo-crowded-mornings",
+        "contextSha256": "acb5f22757a3dcc2d793590dea9cb4ceec3b43989e65b3f36e8aeeca4107a966",
+        "promptSha256": "01e005c41462064c51300552631bc00ccb7d690bae747dfef6856cd5add08837",
+        "vocabularySha256": "3439f58e7682ecbbae315494b9cfe7cb1ebcf79c9ee01288852dfc28c83ecbaf",
+        "segmentsSha256": "0851350cd85d69a0dca3bd9f44b7f8695bff93727034a9cba0798a60fcdb1a96",
+        "hintSegments": 8,
+        "excludedSegments": 7,
+        "fullPromptReproduced": true,
+        "hintsEqualCurrentSnapshot": true,
+        "contextMatchesInitialProposal": true,
+        "reviewNotes": "Прочитаны prompt, общий cue, evidence, послеответное explanation с переводом и оба rationale; 8 подсказок; 比較的 «сравнительно; относительно» и すいている «быть малолюдным» — контекст исключения; は/の служебные; пропуск защищён.",
+        "reviewBasis": "Initial full semantic review retained; current context/bytes/segmentation mechanically reconfirmed, not a duplicate semantic reread."
+      },
+      {
+        "file": "correction-contrast-connectives.json",
+        "exerciseId": "correction-contrast-connectives-mottomo-newspaper-dictionary",
+        "contextSha256": "a836dc2c9b1027731d3e6cadac573ab8146a22c6dea6c5c72cc1c19cf956ff92",
+        "promptSha256": "34b3ccb3ff9a3a79b769180ccb5406990103e2a7bac34742c4774c45680f3df5",
+        "vocabularySha256": "b4f867069f0b789ff0921d7c319e3d12892174bcd1e7f8c89814fdf397ab127c",
+        "segmentsSha256": "895d0882b59947c71ff6de3ac68bfcc88ee8e20f07b55e79e8e5d0f985e7e59f",
+        "hintSegments": 7,
+        "excludedSegments": 11,
+        "fullPromptReproduced": true,
+        "hintsEqualCurrentSnapshot": true,
+        "contextMatchesInitialProposal": true,
+        "reviewNotes": "Прочитаны prompt, общий cue, evidence, послеответное explanation с переводом и оба rationale; 7 подсказок; まだ без подсказки как grammar-target (слово стадии, несущее ограничение); ように, と, が служебные; 読める «здесь — уметь читать» корректна; пропуск защищён.",
+        "reviewBasis": "Initial full semantic review retained; current context/bytes/segmentation mechanically reconfirmed, not a duplicate semantic reread."
+      },
+      {
+        "file": "correction-contrast-connectives.json",
+        "exerciseId": "correction-contrast-connectives-mottomo-running-rain",
+        "contextSha256": "864ed7a50e28bfb51441e1dc7ea882b9c1a624124946b6a37757b20d0ec8e256",
+        "promptSha256": "602b76da82121c3dfde39895e6e9246f94de2851c78b3201bd49cd517d731fcf",
+        "vocabularySha256": "e5e315753d87a4e0a5b80f5d510d7f8a7d0974dba0011befa60e1803e0ac77dc",
+        "segmentsSha256": "7b9726821fadbe3a98f30efd8c8a89e3a2a4db0532f8af1aacd99477c3c9b5b7",
+        "hintSegments": 6,
+        "excludedSegments": 7,
+        "fullPromptReproduced": true,
+        "hintsEqualCurrentSnapshot": true,
+        "contextMatchesInitialProposal": true,
+        "reviewNotes": "Прочитаны prompt, общий cue, evidence, послеответное explanation с переводом и оба rationale; 6 подсказок; 休んでいる «отдыхать; делать перерыв; здесь — привычное действие» — контекст; は/の служебные. Общая первая фраза с soreni-running-gym; решённый пример есть в статье.",
+        "reviewBasis": "Initial full semantic review retained; current context/bytes/segmentation mechanically reconfirmed, not a duplicate semantic reread."
+      },
+      {
+        "file": "correction-contrast-connectives.json",
+        "exerciseId": "correction-contrast-connectives-soreni-room-rent",
+        "contextSha256": "41dbd28f38a94f6d89cc3518db8c629483cb0f404522a433ced3d3419ad2595c",
+        "promptSha256": "3d217f79545a811fbf903d549bddacaf2b2d0618bd784b887e9c4f26336f6941",
+        "vocabularySha256": "b2038b9913792727097d91ed4f6ba7a54b64cdd72c4237719667eefce7fc8266",
+        "segmentsSha256": "ca4b278c979ccb0cb7afada1b04d83068f158503fb620202756e563ccbf3f78a",
+        "hintSegments": 6,
+        "excludedSegments": 7,
+        "fullPromptReproduced": true,
+        "hintsEqualCurrentSnapshot": true,
+        "contextMatchesInitialProposal": true,
+        "reviewNotes": "Прочитаны prompt, общий cue, evidence, послеответное explanation с переводом и оба rationale; 6 подсказок; も в 家賃も — служебная частица без подсказки; から/は служебные; пропуск защищён. Решённый пример есть в статье.",
+        "reviewBasis": "Initial full semantic review retained; current context/bytes/segmentation mechanically reconfirmed, not a duplicate semantic reread."
+      },
+      {
+        "file": "correction-contrast-connectives.json",
+        "exerciseId": "correction-contrast-connectives-soreni-running-gym",
+        "contextSha256": "d1ceccba2a0b8dec028ae54f1b41ecc19766c184d416b9d5b587c281ba303258",
+        "promptSha256": "bb7f65c193838bdd816c5cf6d782cfdb3b14e0382bd0d633cb68e4f4450991fe",
+        "vocabularySha256": "8aa156bc02d0d7732139febbad42d43299d3b7f5c586c1383e34f4053f6d6119",
+        "segmentsSha256": "ef17ea8637dc2ce8705935363ff54b89944946233888dda0ada59188e3892a74",
+        "hintSegments": 6,
+        "excludedSegments": 7,
+        "fullPromptReproduced": true,
+        "hintsEqualCurrentSnapshot": true,
+        "contextMatchesInitialProposal": true,
+        "reviewNotes": "Прочитаны prompt, общий cue, evidence, послеответное explanation с переводом и оба rationale; 6 подсказок; ジム «спортзал; спортклуб», 泳いでいる «здесь — привычное действие» — контекст; は/で служебные; пропуск защищён. Решённый пример есть в статье.",
+        "reviewBasis": "Initial full semantic review retained; current context/bytes/segmentation mechanically reconfirmed, not a duplicate semantic reread."
+      }
+    ],
+    "liveInventoryRecords": 492,
+    "prospectiveInventoryRecords": 523,
+    "prospectiveCoverageProblems": [],
+    "old492RecordsOrderAndEnvelopePreserved": true,
+    "prospectiveMethod": "Pure in-memory reconstruction of apply_review record transformation followed by coverage_problems(require_complete=True); no inventory or set write, no init/apply."
+  },
+  "repositoryStatusAtCompletion": "clean",
+  "scopeLimit": "Mechanical evidence supplements the same reviewer's changed-paragraph assessment and prior full review; not independent semantic proof or device evidence."
+}
