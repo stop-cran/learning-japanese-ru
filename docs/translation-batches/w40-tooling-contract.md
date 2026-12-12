@@ -112,7 +112,9 @@ learner byte or changed assumption is not automatically accepted. Without W39
 the projected optional ledger goes 814/516 → 852/536 and the exclusion ledger
 69/34 → 98/52 (values/owners). W40 adds 48 pending entries and reconciles 52
 source-changed words: 7402 adopted / 6780 current / 622 changed / 3647 pending /
-2 blocked, or 7405 / 6783 / 622 / 3644 / 2 including W39.
+2 blocked, or 7405 / 6783 / 622 / 3644 / 2 including W39. Measured on published
+W39 (`c57f4cba08d9147d98b50a210c740602c3b70fa2`), the optional ledger goes
+821/517 → 859/537; the exclusion ledger and all 100 W40 rows are unchanged.
 
 The controller's `w40-reviewed-source.json` cites itself and independent evidence;
 it includes `sourceCommit`, actual `publishedBaseline`, `acceptanceRevision`,
