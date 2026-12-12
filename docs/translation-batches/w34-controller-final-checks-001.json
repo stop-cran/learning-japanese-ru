@@ -1,0 +1,195 @@
+{
+ "kind": "W34 controller final-candidate checks; not an independent review or release approval",
+ "measuredRevision": "c1b9efd055c1db8c7fb01fc8472854184e767e43",
+ "results": {
+  "manifest-first": {
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "tools\\build_manifest.py"
+   ],
+   "exit": 0,
+   "seconds": 2.233,
+   "output": "manifest.json: 7348 files incl. 3 images, 2 scene catalogs, 0 listening passages, 0 curriculum catalogs, 0 listening tasks, version 20f1ae5d5ef17e0f",
+   "rawOutputSha256": "f9a312ef02c317ea4d5d6b1410e2894d3d372dcc8f1deb1646a8d7d1b32dc3db"
+  },
+  "manifest-second": {
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "tools\\build_manifest.py"
+   ],
+   "exit": 0,
+   "seconds": 2.102,
+   "output": "manifest.json: 7348 files incl. 3 images, 2 scene catalogs, 0 listening passages, 0 curriculum catalogs, 0 listening tasks, version 20f1ae5d5ef17e0f",
+   "rawOutputSha256": "f9a312ef02c317ea4d5d6b1410e2894d3d372dcc8f1deb1646a8d7d1b32dc3db"
+  },
+  "manifest-unchanged": {
+   "command": [
+    "git",
+    "diff",
+    "--exit-code",
+    "manifest.json"
+   ],
+   "exit": 0,
+   "seconds": 0.087,
+   "output": "",
+   "rawOutputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "validator": {
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "tools\\validate.py"
+   ],
+   "exit": 0,
+   "seconds": 27.962,
+   "output": "0 error(s)",
+   "rawOutputSha256": "c87d0897e6616b01474906213df2ff35e9e0eeb5e6e86eaa0367145b271abcc5"
+  },
+  "tests": {
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tools",
+    "-p",
+    "test_*.py"
+   ],
+   "exit": 0,
+   "seconds": 82.641,
+   "output": "...............................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................\r\n----------------------------------------------------------------------\r\nRan 559 tests in 81.554s\r\n\r\nOK",
+   "rawOutputSha256": "31503b3ee852cb027dec53d0b396da24f5865e1b90d8e7ce101dd41eed1717e6",
+   "tests": 559
+  },
+  "w34-tests": {
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "-m",
+    "unittest",
+    "tools.test_w34_closure"
+   ],
+   "exit": 0,
+   "seconds": 0.949,
+   "output": ".....\r\n----------------------------------------------------------------------\r\nRan 5 tests in 0.176s\r\n\r\nOK",
+   "rawOutputSha256": "5652ce10ae68d1c46bf78914bdd8e7cedbd31034f48fe0d9fbcded6d2dd34906"
+  },
+  "closure": {
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "docs\\translation-batches\\w34-closure-check.py",
+    "--revision",
+    "c1b9efd055c1db8c7fb01fc8472854184e767e43",
+    "--decisions-revision",
+    "0449e3064b88741407e522a6c41b677d4cb04242",
+    "--ledger",
+    "--output",
+    "<private output directory>\\closure-1797041222.json"
+   ],
+   "exit": 0,
+   "seconds": 12.422,
+   "output": "{\"revision\": \"c1b9efd055c1db8c7fb01fc8472854184e767e43\", \"base\": \"775636a72d2116492462b40579d37375ddbb0815\", \"source\": \"d63eadfadc0f2615c8266870c5c8a3d61ddf273f\", \"decisionsRevision\": \"0449e3064b88741407e522a6c41b677d4cb04242\", \"receipt\": true, \"verifiedLedger\": true, \"errors\": [], \"cards\": 60, \"changed\": 60, \"overridden\": 0}",
+   "rawOutputSha256": "8f22ce624d430536258b4575797e11e66a98228e213fb79858bf555543fdcc7b"
+  },
+  "progress": {
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "tools\\translation_progress.py",
+    "report",
+    "--before",
+    "docs\\translation-batches\\w1-en-6af98cb-inventory.json",
+    "--after",
+    "docs\\translation-batches\\w1-en-d63eadf-inventory.json",
+    "--ledger",
+    "docs\\translation-tracking.json",
+    "--russian-root",
+    ".",
+    "--output",
+    "<private output directory>\\progress-1797041222.json"
+   ],
+   "exit": 0,
+   "seconds": 131.446,
+   "output": "report: <private output directory>\\progress-1797041222.json",
+   "rawOutputSha256": "afc554a3276f069e8a8023d9aaaa1a82d2751e4365d4456a326f5814d298c860",
+   "byteIdenticalToCommittedReport": true
+  },
+  "budget": {
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "tools\\check_content_budget.py"
+   ],
+   "exit": 0,
+   "seconds": 5.107,
+   "output": "{'files': 7357, 'entries': 7366, 'retainedBytes': 24348551, 'inflatedBytes': 24366715, 'localZipBytes': 11187964, 'listeningTaskMediaBytes': 0}",
+   "rawOutputSha256": "86894e2ca9c9a00f012eef1bd934b7029cb7f4d941bfd79c0759f6048aef6617",
+   "metrics": {
+    "files": 7357,
+    "entries": 7366,
+    "retainedBytes": 24348551,
+    "inflatedBytes": 24366715,
+    "localZipBytes": 11187964,
+    "listeningTaskMediaBytes": 0
+   }
+  },
+  "diff-check": {
+   "command": [
+    "git",
+    "diff",
+    "--check"
+   ],
+   "exit": 0,
+   "seconds": 0.067,
+   "output": "",
+   "rawOutputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "diff-check-pr-range": {
+   "command": [
+    "git",
+    "diff",
+    "--check",
+    "775636a72d2116492462b40579d37375ddbb0815",
+    "c1b9efd055c1db8c7fb01fc8472854184e767e43"
+   ],
+   "exit": 0,
+   "seconds": 0.366,
+   "output": "",
+   "rawOutputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+ },
+ "bindings": {
+  "manifest.json": "0885e101eea7ebd772ab3a00b5693828a03ba741949614c80501d98e0814771a",
+  "docs/translation-tracking.json": "c37ec6e281525ff7f4b4eba0a5ac255912020a5749f0f2c7f8176ec75f0ba358",
+  "docs/translation-progress.json": "33740621c6fefc8317b8a73ca2bb2c73100ae12ff04002629705ebc1efd51ae5",
+  "docs/translation-batches/w34-reviewed-source.json": "3a1b57186afdef0c6c64326e2973e9a42f4d7bcafed2c97af9401086627144f8"
+ },
+ "contentVersion": "20f1ae5d5ef17e0f",
+ "manifestCounts": {
+  "files": 7343,
+  "images": 3,
+  "scenes": 2
+ },
+ "cleanAfter": true
+}
