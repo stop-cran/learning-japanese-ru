@@ -1,0 +1,182 @@
+{
+ "record": "W35 completed working-tree gates before integration commit",
+ "headBeforeIntegration": "e437ccad45ae25a68bc37da83481546fae8e5cfe",
+ "acceptedLearnerRevision": "16dd34dc87ce022cc4931f5327b54cf113924685",
+ "source": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "base": "6c2e392cb2ab4bd6dc97b6897920f731948c9eb9",
+ "commands": [
+  {
+   "label": "unittest",
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tools",
+    "-p",
+    "test_*.py"
+   ],
+   "exit": 0,
+   "seconds": 82.889,
+   "stdout": "",
+   "stderr": "...........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................\r\n----------------------------------------------------------------------\r\nRan 571 tests in 81.448s\r\n\r\nOK\r\n",
+   "rawStdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "rawStderrSha256": "8421003414c8e91f84a92c5586cc9d4b00aeda4ff297821cce7b3dfc36222756"
+  },
+  {
+   "label": "validator",
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "tools\\validate.py"
+   ],
+   "exit": 0,
+   "seconds": 29.502,
+   "stdout": "0 error(s)\r\n",
+   "stderr": "",
+   "rawStdoutSha256": "c87d0897e6616b01474906213df2ff35e9e0eeb5e6e86eaa0367145b271abcc5",
+   "rawStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "label": "vocabulary",
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "tools\\grammar_vocabulary.py",
+    "check",
+    "--require-complete"
+   ],
+   "exit": 0,
+   "seconds": 0.225,
+   "stdout": "Vocabulary coverage: 492/492 reviewed prompts; stage=pilot\r\n",
+   "stderr": "",
+   "rawStdoutSha256": "87d324b9d953b54f0b207008bfce8dfd033f5ef61c68b5c17f7facf103fc4ad8",
+   "rawStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "label": "progress",
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "tools\\translation_progress.py",
+    "report",
+    "--before",
+    "docs\\translation-batches\\w1-en-6af98cb-inventory.json",
+    "--after",
+    "docs\\translation-batches\\w1-en-d63eadf-inventory.json",
+    "--ledger",
+    "docs\\translation-tracking.json",
+    "--russian-root",
+    ".",
+    "--output",
+    "<controller session files>\\w35-progress-final-verification-001.json"
+   ],
+   "exit": 0,
+   "seconds": 6.564,
+   "stdout": "report: <controller session files>\\w35-progress-final-verification-001.json\r\n",
+   "stderr": "",
+   "rawStdoutSha256": "f7410560ea19ce2ec63cda99730e3db7cab95d18738fd06f72729e6f91f3f9ed",
+   "rawStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "label": "budget",
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "tools\\check_content_budget.py"
+   ],
+   "exit": 0,
+   "seconds": 5.988,
+   "stdout": "{'files': 7359, 'entries': 7368, 'retainedBytes': 24551497, 'inflatedBytes': 24569661, 'localZipBytes': 11223546, 'listeningTaskMediaBytes': 0}\r\n",
+   "stderr": "",
+   "rawStdoutSha256": "0ad70d049afdd6dfe23fe141a6f11c483fc8ded09b1d35d1c96944afd81f2745",
+   "rawStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "label": "whitespace",
+   "command": [
+    "git",
+    "-c",
+    "core.whitespace=-blank-at-eol",
+    "diff",
+    "--check"
+   ],
+   "exit": 0,
+   "seconds": 0.385,
+   "stdout": "",
+   "stderr": "",
+   "rawStdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "rawStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+ ],
+ "freshGeneratorChecks": {
+  "manifest": "Existing build_manifest(ROOT) regenerated the complete object; canonical UTF-8/LF bytes equal manifest.json.",
+  "contentVersion": "46ca8bb086b17842",
+  "progress": "A separate actual report CLI run recomputed current RU bytes and exactly matched the adopted generated report.",
+  "budgetOrder": "Budget ran after manifest generation and byte-for-byte regeneration verification."
+ },
+ "tracking": {
+  "before": 7348,
+  "after": 7350,
+  "ledgerErrors": [],
+  "unchangedEnvelopeAndUnrelatedRows": true
+ },
+ "progress": {
+  "adoptedEntries": 7350,
+  "runtimeEntries": 11051,
+  "statuses": {
+   "draft-reviewed-runtime-blocked": 2,
+   "pending": 3699,
+   "reviewed-current": 6574,
+   "source-changed": 776
+  },
+  "checkpointAuthority": null,
+  "checkpointReady": false,
+  "russianContentVersion": "46ca8bb086b17842"
+ },
+ "verifiedRawSha256": {
+  "articles/result-and-topic-connectives.md": "3164208963f61b55dba8fba3d1f0e9fd074e8edc612fc1843aec8909eb0cffca",
+  "articles/sentence-composition-and-text-grammar.md": "1920f305bd04d9aff6e4ba0ca59592931e1dca02835449890e51c5266eacb7cd",
+  "docs/grammar-vocabulary-review.json": "2b029d7772fd43085757343224adcc16a19a51f70d119965b3975ec7dcb66085",
+  "docs/translation-batches/w35-author-decisions-adjudication-001.json": "b38626e0dececbb021bd8d5f9685c135eee823db00977db293c861f5aad408b6",
+  "docs/translation-batches/w35-author-decisions.json": "6faabb8dbcb1a5d061864e5f46f030575c2e6c66b22e651b7c0dac9fdd08ffff",
+  "docs/translation-batches/w35-closure-check.py": "f7fc01491c4fbe934f7ecfe53a959fef6365f9e7f93482648f455ef5a3f64c90",
+  "docs/translation-batches/w35-grammar-reviewed-source.json": "4663d4d79b755f6b298917d39e8cb837c7f645af322aecc97b8513345fbd697a",
+  "docs/translation-batches/w35-grammar-scope.json": "fdc504ee4ebcaa62c6196f7f32b3d68ef8c600c8d6d4ba7e2e2ec260e18eb356",
+  "docs/translation-batches/w35-intake.json": "f82d8f73c53a9d4101de15669cc827ade6235c77e7a776f97cf90dcc4125487b",
+  "docs/translation-batches/w35-learner-review-001-coverage.json": "ef0bd9fbb1bacb84b980a93464eb9ef867e7f29979259e362de37b57494f5058",
+  "docs/translation-batches/w35-learner-review-001.md": "0d82f0e2ea72a777f005b82f4b7b44b4d817d8ecc8881d4558138bbb0c8860f8",
+  "docs/translation-batches/w35-learner-review-002-coverage.json": "4c0764208cebff560b460cecf5fa791e65645f120404237940acf7e385f8050d",
+  "docs/translation-batches/w35-learner-review-002-verification.json": "2a8b89a9d2b78fd19f4fc976aba6382b7cddb33e42c29341ceaef86503d315a7",
+  "docs/translation-batches/w35-learner-review-002.md": "5edc425053825135bd3da4f41a929e96c11cb678ca2e524698dfb3257e7f5f3f",
+  "docs/translation-batches/w35-native-review-chronology.json": "97ffd7f8404b45df363519f8007f22a0c571562fe308671eb9ed480365380f75",
+  "docs/translation-batches/w35-review-provenance-001.json": "f30c3affe08e9ccd1fee7e17e3b3def467888029093774257ef0eb8343a4322c",
+  "docs/translation-batches/w35-review-provenance-002.json": "55d3082676e62247cac9c5ad08ac15f95919868208ecd1901fded25f05e13080",
+  "docs/translation-batches/w35-vocabulary-application-002.json": "44c9bc72d1d954505d52b3b2482da2cebec2f874ccd083080809bd301187bc83",
+  "docs/translation-progress.json": "650427142041ea68c1d66f7cb2140f25cf850f964b1df1112b164a2e65a22760",
+  "docs/translation-tracking.json": "c87855742991b451c9ddebb7d748765204276623a79dceced23c5fe6e5753a7d",
+  "grammar/connected-text-grammar-intermediate.json": "12603086df38992ae6109c7a5702079fc55497f41cbaca0647eafddb8c328889",
+  "grammar/result-topic-connectives.json": "3290b3e3110b23cdd6442d91ea39a53a85c39a556a581b3cd41fb59985712705",
+  "manifest.json": "ca153d984c44be00c1290b97681c4fe0268d3c411e0a0e70b422f2d17d7602bc",
+  "tools/test_w35_closure.py": "b134b638aae85d5ddc7aa1a401745cf5233934aedb718b52e4aaf891c7935503"
+ },
+ "integrationGuardCorrections": [
+  "The private integration script's pre-write format assertion initially expected indent=2 (exit 1). A byte comparison established the existing tracking serializer as indent=1, sorted keys, UTF-8/LF; corrected helper then passed. No production tool changed.",
+  "The private progress-adoption guard initially used shorthand reviewed-runtime-blocked and stopped with KeyError (exit 1) before writing. The generated report's actual key is draft-reviewed-runtime-blocked; the corrected exact status-map assertion passed."
+ ],
+ "whitespaceBoundary": "The source's 46 intentional Japanese Markdown hard-break lines were independently compared earlier; the final diff check disables only blank-at-eol. No source line was silently normalized to remove the breaks.",
+ "sourceQualification": "Source-inherited acceptance of すなわち in three つまり contexts remains UNVERIFIED; Russian preserves source grading and formality wording; an owner note is retained privately.",
+ "limits": "Fresh structural working-tree evidence, not completed-head technical acceptance or publication. Raw output hashes cover the saved subprocess streams before public path redaction, not these serialized strings or tool transport. Local immutable EN objects, not an independently downloaded source archive. No checkpoint/device/media/release/activation authority."
+}

@@ -1,0 +1,200 @@
+{
+ "record": "W35 immutable completed-head controls after actual accounting integration",
+ "revision": "094b538c885d87d162ef0107fcabae1637f787f2",
+ "tree": "d8efc42d30f4d935128330a32bfe7bdbe72ae943",
+ "signature": "G 9D94B9D311BD26A7",
+ "commands": [
+  {
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "docs/translation-batches/w35-closure-check.py",
+    "--revision",
+    "094b538c885d87d162ef0107fcabae1637f787f2",
+    "--ledger",
+    "--output",
+    "<session files>/w35-completed-head-closure-001.json"
+   ],
+   "exit": 0
+  },
+  {
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "<session files>/w35-check-candidate-controls.py",
+    "094b538c885d87d162ef0107fcabae1637f787f2",
+    "<session files>/w35-candidate-controls-003.json"
+   ],
+   "exit": 0
+  }
+ ],
+ "closure": {
+  "base": "6c2e392cb2ab4bd6dc97b6897920f731948c9eb9",
+  "source": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "revision": "094b538c885d87d162ef0107fcabae1637f787f2",
+  "records": {
+   "articles/result-and-topic-connectives.md": {
+    "sourceRawSha256": "3a816173e86327a89068e365dbe81bb4dda794be72f34947ee2a1ce0f5774cd5",
+    "ruRawSha256": "3164208963f61b55dba8fba3d1f0e9fd074e8edc612fc1843aec8909eb0cffca"
+   },
+   "grammar/result-topic-connectives.json": {
+    "sourceRawSha256": "8ab6aac8ab69cba9363e51a47322a73cdfa18cc59d415903553bbd553c780769",
+    "ruRawSha256": "3290b3e3110b23cdd6442d91ea39a53a85c39a556a581b3cd41fb59985712705",
+    "sourceProjectionSha256": "d4f8fcf16df2e05d5ab2047ee564b2c194c39cb2e27c1cce3c1babf47a8685aa",
+    "russianProjectionSha256": "d4f8fcf16df2e05d5ab2047ee564b2c194c39cb2e27c1cce3c1babf47a8685aa",
+    "translatedFields": 592,
+    "cueGroups": 6,
+    "cueTemplates": 4,
+    "exercises": 43,
+    "spans": 301,
+    "keptNext": [
+     "result-topic-connectives-result->result-topic-connectives-tokoro-pair",
+     "result-topic-connectives-tokoro-pair->result-topic-connectives-topic-moves",
+     "result-topic-connectives-tokoro-pair->result-topic-connectives-result",
+     "result-topic-connectives-topic-moves->result-topic-connectives-restate",
+     "result-topic-connectives-restate->result-topic-connectives-add-or-alternative",
+     "result-topic-connectives-restate->result-topic-connectives-former-latter",
+     "result-topic-connectives-add-or-alternative->result-topic-connectives-restate",
+     "result-topic-connectives-former-latter->result-topic-connectives-restate"
+    ],
+    "droppedNext": [
+     "result-topic-connectives-result->conversation-connectors-discourse (grammar/conversation-connectors.json)",
+     "result-topic-connectives-topic-moves->conversation-connectors-prefaces (grammar/conversation-connectors.json)",
+     "result-topic-connectives-add-or-alternative->time-linking-alternative-pairs (grammar/time-linking.json)"
+    ],
+    "droppedNextSets": [
+     "grammar/conversation-connectors.json",
+     "grammar/time-linking.json"
+    ]
+   },
+   "articles/sentence-composition-and-text-grammar.md": {
+    "sourceRawSha256": "f04e99c3fcca512281bfe866ecf9289232f11b2f60b0c798c0c57fe1c813f0a7",
+    "ruRawSha256": "1920f305bd04d9aff6e4ba0ca59592931e1dca02835449890e51c5266eacb7cd",
+    "baseRawSha256": "343e506ee41fd092b1edaf7bb05131882ae0db6bd678f4a90194d40c40c4f325"
+   },
+   "grammar/connected-text-grammar-intermediate.json": {
+    "sourceRawSha256": "810ea83ccd22fa738f1d8405c7a0e4c6cdd91b9df327c273578c04f93b2d4f83",
+    "ruRawSha256": "12603086df38992ae6109c7a5702079fc55497f41cbaca0647eafddb8c328889",
+    "baseRawSha256": "b55f16f91bc59dffaf47783f8a8ea5ca4e9e92e0df87daad09324f10fc71a763"
+   }
+  },
+  "errors": [],
+  "verifiedLedger": true
+ },
+ "candidateControls": {
+  "kind": "Read-only structural controls using actual candidate bytes and in-memory mutations",
+  "revision": "094b538c885d87d162ef0107fcabae1637f787f2",
+  "source": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "russianSetRawSha256": "3290b3e3110b23cdd6442d91ea39a53a85c39a556a581b3cd41fb59985712705",
+  "positive": {
+   "sourceProjectionSha256": "d4f8fcf16df2e05d5ab2047ee564b2c194c39cb2e27c1cce3c1babf47a8685aa",
+   "russianProjectionSha256": "d4f8fcf16df2e05d5ab2047ee564b2c194c39cb2e27c1cce3c1babf47a8685aa",
+   "translatedFields": 592,
+   "cueGroups": 6,
+   "cueTemplates": 4,
+   "exercises": 43,
+   "spans": 301,
+   "keptNext": [
+    "result-topic-connectives-result->result-topic-connectives-tokoro-pair",
+    "result-topic-connectives-tokoro-pair->result-topic-connectives-topic-moves",
+    "result-topic-connectives-tokoro-pair->result-topic-connectives-result",
+    "result-topic-connectives-topic-moves->result-topic-connectives-restate",
+    "result-topic-connectives-restate->result-topic-connectives-add-or-alternative",
+    "result-topic-connectives-restate->result-topic-connectives-former-latter",
+    "result-topic-connectives-add-or-alternative->result-topic-connectives-restate",
+    "result-topic-connectives-former-latter->result-topic-connectives-restate"
+   ],
+   "droppedNext": [
+    "result-topic-connectives-result->conversation-connectors-discourse (grammar/conversation-connectors.json)",
+    "result-topic-connectives-topic-moves->conversation-connectors-prefaces (grammar/conversation-connectors.json)",
+    "result-topic-connectives-add-or-alternative->time-linking-alternative-pairs (grammar/time-linking.json)"
+   ],
+   "droppedNextSets": [
+    "grammar/conversation-connectors.json",
+    "grammar/time-linking.json"
+   ]
+  },
+  "rejectedMutations": {
+   "changed-prompt": [
+    "non-learner projection differs from the adjusted source",
+    "result-topic-connectives-suruto-walk-rain: vocabulary belongs to a different prompt revision"
+   ],
+   "unregistered-hint-omission": [
+    "non-learner projection differs from the adjusted source"
+   ],
+   "added-word-link": [
+    "non-learner projection differs from the adjusted source",
+    "result-topic-connectives-suruto-walk-rain: word link is outside the W33 ruling"
+   ],
+   "changed-answer": [
+    "non-learner projection differs from the adjusted source"
+   ],
+   "unregistered-singleton-cue": [
+    "cue text no longer serves the same exercises as the source",
+    "single-use cues differ from the empty registry: ['result-topic-connectives-suruto-walk-rain']"
+   ],
+   "removed-additional-correct-option": [
+    "non-learner projection differs from the adjusted source"
+   ],
+   "changed-internal-next-importance": [
+    "non-learner projection differs from the adjusted source"
+   ],
+   "unregistered-article-link": [
+    "article links differ after registered omissions",
+    "control-absent.md: linked article is unavailable"
+   ],
+   "unrelated-accepted-owner-edit": [
+    "existing set changes outside the registered next entries and Russian reasons"
+   ]
+  },
+  "negativeCount": 9,
+  "limits": "Not semantic acceptance. Mutations are synthetic and were never written to learner files. Any later candidate needs its own exact-byte checks."
+ },
+ "localExport": {
+  "revision": "094b538c885d87d162ef0107fcabae1637f787f2",
+  "command": [
+   "git",
+   "archive",
+   "--format=zip",
+   "--prefix=repository/",
+   "--output",
+   "<session-files>/w35-completed-head-local-001.zip",
+   "094b538c885d87d162ef0107fcabae1637f787f2"
+  ],
+  "exit": 0,
+  "zipRawSha256": "2a549033c92be0b746f3f2f96fd22b0bee46d889e888e14e8a3b4911c64e706f",
+  "zipBytes": 11356158,
+  "entries": 7368,
+  "rootFiles": [
+   ".gitattributes",
+   ".gitignore",
+   "LICENSE",
+   "NOTICE.md",
+   "README.md",
+   "UNICODE-LICENSE.txt",
+   "content-language.json",
+   "manifest.json",
+   "requirements.txt"
+  ],
+  "licensesRawSha256": {
+   "LICENSE": "633cb07c5909914e545f8ab981361bd9fbc7c4ffc37f23b6eb7fcf9da05ef49e",
+   "NOTICE.md": "e81838d24402d2eb6345755a7797c9c0e7d38dc113c0868f9838ab07b783a93c",
+   "UNICODE-LICENSE.txt": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96"
+  },
+  "manifestMatchesHead": true,
+  "developerPathsExcluded": true,
+  "limits": "Local Git export at the specified completed head, not a downloaded public archive, app download, reader/device verification or release acceptance."
+ },
+ "privateReceiptRawSha256": {
+  "closure": "3948682b8ed65a3f9a632bdfe3977a10107abb60ac1ed5455b517937180250a1",
+  "candidateControls": "e664c1ef6248383edfea5193b26ddb7ccc477285ecefc383a7dd95b5a925660b",
+  "localExport": "b88457edc82f87fedc822de53d9ec47c01e83df1dd2e25d3c595ee9213446757"
+ },
+ "precommitChecksBoundToCommittedBytes": true,
+ "sourceQualification": "Source-inherited acceptance of すなわち in three つまり contexts remains UNVERIFIED; Russian preserves source grading and formality wording; an owner note is retained privately.",
+ "limits": "Structural gates and the qualified learner acceptance do not substitute for independent completed-head technical review. Export is local, not a public/app archive. This supporting receipt is appended after the stated verified head and changes no learner or accounting bytes."
+}
