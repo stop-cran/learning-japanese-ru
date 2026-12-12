@@ -22,6 +22,15 @@ DECISIONS = "docs/translation-batches/w44-author-decisions.json"
 RECEIPT = "docs/translation-batches/w44-reviewed-source.json"
 ACCEPTANCE = "docs/translation-batches/w44-learner-acceptance.json"
 REVIEW_REPORT_COMMIT = None
+# Exact coordinator-approved Russian-only guards: path -> [{value, position, review, reviewRawSha256, reason}].
+GUARD_AMENDMENTS = {}
+
+
+def guard_evidence_errors(read, digest=digest):
+    reviews = {(a["review"], a["reviewRawSha256"]) for values in GUARD_AMENDMENTS.values() for a in values}
+    return [f"{review}: Russian guard evidence differs from the approved publication bytes"
+            for review, expected in sorted(reviews)
+            if (data := read(review)) is None or digest(data) != expected]
 
 
 def word_replay(path, base, sites):
@@ -66,6 +75,16 @@ def new_card(path, source, data, present):
     if "quiz_exclusions" in expected:
         expected["quiz_exclusions"] = [v for v in expected["quiz_exclusions"]
                                         if v not in row["omittedQuizExclusions"]]
+    amendments = GUARD_AMENDMENTS.get(path, [])
+    for amendment in amendments:
+        guards, value = expected.get("quiz_exclusions", []), amendment["value"]
+        if (len(guards) != amendment["position"] or value in guards
+                or f"kanji/{value}.md" not in present or value in expected.get("distractors", [])):
+            errors.append(f"{path}: Russian guard {value} no longer fits its approved position or target")
+        else:
+            expected["quiz_exclusions"] = [*guards, value]
+    if amendments:
+        row["activeRussianGuardAmendments"] = amendments
     for field, omitted in row["omittedQuizReadings"].items():
         expected[field] = [v for v in expected[field] if v not in omitted]
     if actual != expected:
@@ -182,6 +201,9 @@ def audit(revision, decisions_revision, base=BASE, ledger=False):
                                           decisions["cards"][path], path in KANJI)
         rows[path] = row
         errors += checks
+    errors += guard_evidence_errors(
+        lambda review: git("cat-file", "blob", f"{revision}:{review}") if review in git(
+            "ls-tree", "-r", "--name-only", revision, "--", review).decode().splitlines() else None)
     if ledger:
         if REVIEW_REPORT_COMMIT is None:
             raise ValueError("independent learner report is not pinned; adoption is not authorized by this proof")

@@ -126,6 +126,31 @@ class W44Closure(unittest.TestCase):
         self.assertTrue(check(good + "Карточка 允 пока недоступна.\n".encode())[0])
         self.assertTrue(self.check["new_card"]("kanji/丹.md", source, good, present - {"kanji/舟.md"})[0])
 
+    def test_registered_guard_requires_exact_position_present_target_and_bound_evidence(self):
+        source = ("---\nkanji: 旦\ntitle: dawn\nquiz_exclusions: [朝, 允, 日]\n"
+                  "distractors: [且, 但]\n---\n旦\n").encode()
+        good = source.replace(b"title: dawn", "title: рассвет".encode()).replace(
+            "[朝, 允, 日]".encode(), "[朝, 日, 明]".encode())
+        present = {f"kanji/{c}.md" for c in "旦朝日明且但星"}
+        review = {"review": "docs/translation-batches/review.json", "reviewRawSha256": "e" * 64}
+        self.check["GUARD_AMENDMENTS"]["kanji/旦.md"] = [
+            review | {"value": "明", "position": 2, "reason": "Risk: рассвет fits 明ける."}]
+        check = lambda raw, inventory=present, target=source: self.check["new_card"](
+            "kanji/旦.md", target, raw, inventory)
+        errors, row = check(good)
+        self.assertEqual(errors, [])
+        self.assertEqual(row["omittedQuizExclusions"], ["允"])
+        self.assertEqual([a["value"] for a in row["activeRussianGuardAmendments"]], ["明"])
+        for guards in ("[朝, 日]", "[明, 朝, 日]", "[朝, 日, 明, 明]", "[朝, 日, 明, 星]"):
+            self.assertTrue(check(good.replace("[朝, 日, 明]".encode(), guards.encode()))[0])
+        self.assertTrue(check(good, present - {"kanji/明.md"})[0])
+        conflict = ("distractors: [且, 但]".encode(), "distractors: [且, 明]".encode())
+        self.assertTrue(check(good.replace(*conflict), present, source.replace(*conflict))[0])
+        evidence = self.check["guard_evidence_errors"]
+        self.assertEqual(evidence(lambda path: b"x" if path == review["review"] else None,
+                                  digest=lambda data: "e" * 64), [])
+        self.assertTrue(evidence(lambda path: b"x", digest=lambda data: "f" * 64))
+
     def test_reading_totals_count_values_not_fields_or_consumed_iterators(self):
         records = iter([{"omittedQuizReadings": {"quizKunyomi": ["ひた.す", "ひた.る"]}}, {},
                         {"omittedQuizReadings": {"quizOnyomi": ["タン"]}}])
