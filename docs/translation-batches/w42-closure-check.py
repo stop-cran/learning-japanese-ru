@@ -22,7 +22,7 @@ INTAKE_HASH = "6daadccd7184042cf937ac105352b1084fa0a1fb641a41db7f944fbcbc937f34"
 DECISIONS = "docs/translation-batches/w42-author-decisions.json"
 RECEIPT = "docs/translation-batches/w42-reviewed-source.json"
 ACCEPTANCE = "docs/translation-batches/w42-learner-acceptance.json"
-REVIEW_REPORT_COMMIT = None
+REVIEW_REPORT_COMMIT = "8026bfa4d11f3497fc89fcd4d2a84e51809fd03c"
 GUARD_REVIEW = {
     "review": "docs/translation-batches/w42-learner-recheck-002-result.json",
     "reviewRawSha256": "359eb6da33b45b916b7bb1d881347c8f971c1df85fb8b108313c99592ffc4d44",

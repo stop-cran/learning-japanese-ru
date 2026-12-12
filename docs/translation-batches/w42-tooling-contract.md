@@ -176,8 +176,23 @@ The projected gain is 60 new records plus 40 reconciled records. After W40+W42:
 including W41: 7468 / 6886 / 582 / 3581 / 2.
 
 Optional omissions become 910/561 (values/owners), or 913/562 including W41;
-exclusion omissions become 119/65. Regenerate progress and manifest, verify
+exclusion omissions become 119/65. Regenerate the manifest before progress:
+the progress reader rejects a stale manifest. Verify
 closure with `--ledger`, validator, full tests and budget after the final manifest.
 One technical review and final-delta clearance precede serialized publication
 by the program coordinator. No assessment block, checkpoint/device/media/release
 or ordinary-activation authority is created. W43 is outside this assignment.
+
+## Final independent acceptance binding
+
+The retained reviewer's qualified acceptance binds candidate and decisions
+`67b4c96c8c3555eadc218578fb2d6939106226ab`. Its exact independently prepared
+LF artifacts are pinned at `8026bfa4d11f3497fc89fcd4d2a84e51809fd03c`.
+That is the controller's publication commit of unchanged reviewer bytes, not a
+reviewer-authored commit or a merge of the preserved private reviewer branch.
+The actual adoption baseline is `0c9efd28ecf60d8d57073b4d973fa5d33bf8357a`;
+the initial intake and author-decision anchor remain `de78cd6a7a8e0515dd30f58ca49d7fea9f07b30f`.
+Recheck 003 supplies the final dispositions. Earlier NEEDS FIX results and
+pending-review author wording remain historical evidence, not current status.
+All retained qualifications and the no-device/no-activation/no-release boundary
+continue to apply.
