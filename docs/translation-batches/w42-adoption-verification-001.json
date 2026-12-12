@@ -1,0 +1,385 @@
+{
+  "batch": "W42",
+  "role": "Controller adoption verification, not independent technical review or publication authority",
+  "verifiedRevision": "3b77d9baa59649fa330df694a529ac0ed620207f",
+  "publishedBaseline": "0c9efd28ecf60d8d57073b4d973fa5d33bf8357a",
+  "acceptedRuntimeAndDecisionsRevision": "67b4c96c8c3555eadc218578fb2d6939106226ab",
+  "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "independentArtifactPublicationCommit": "8026bfa4d11f3497fc89fcd4d2a84e51809fd03c",
+  "precommitWorkingTreeBinding": {
+    "baseCommit": "0c9efd28ecf60d8d57073b4d973fa5d33bf8357a",
+    "committedHead": "8026bfa4d11f3497fc89fcd4d2a84e51809fd03c",
+    "worktreeDelta": {
+      "docs/translation-batches/w42-closure-check.py": {
+        "bytes": 16764,
+        "rawSha256": "f57ae743ebd45ba8668b1914c9b60121a111520b8ca5beabaf2fbdc315a6db16"
+      },
+      "docs/translation-batches/w42-tooling-contract.md": {
+        "bytes": 11010,
+        "rawSha256": "b26156c037551f734246f4d1f0d3665466a6274cbc7fa96c6b55f4808de2246b"
+      },
+      "docs/translation-batches/w42-reviewed-source.json": {
+        "bytes": 163780,
+        "rawSha256": "be5fe8e2124b20ea595925146665c3ce76f4af54ffe00572852d36ac0ad842fd"
+      },
+      "docs/translation-tracking.json": {
+        "bytes": 16749672,
+        "rawSha256": "681cdf33e624f84619f8cfb0b0d54768c4cfbd55ad179de5d80dd8cbf8110647"
+      },
+      "docs/translation-progress.json": {
+        "bytes": 11355219,
+        "rawSha256": "d1249d35d06d9d9ba6f05f1e611d08448613ee9c347cdcc5d890370fb75c1b8c"
+      },
+      "manifest.json": {
+        "bytes": 670131,
+        "rawSha256": "8084bb18e09ad71fa9a6484b98081d198c7db4efebf855879f6f1ebd09aa32db"
+      }
+    },
+    "runtimeAcceptedRevision": "67b4c96c8c3555eadc218578fb2d6939106226ab",
+    "manifestExactRegeneration": true,
+    "method": "Recomputed build_manifest(root) and the generator's exact LF serialization without rewriting a file while validation reads the tree."
+  },
+  "runtimeBoundary": {
+    "base": "0c9efd28ecf60d8d57073b4d973fa5d33bf8357a",
+    "acceptedRuntimeRevision": "67b4c96c8c3555eadc218578fb2d6939106226ab",
+    "workingTreeHead": "8026bfa4d11f3497fc89fcd4d2a84e51809fd03c",
+    "runtimeObjectsChecked": 100,
+    "runtimeWholeBytesEqualAccepted": true,
+    "receiptRawHashesEqualWorkingRuntime": true,
+    "decisionsWholeBytesEqualAccepted": true,
+    "progressChangedRows": 100,
+    "progressUnrelatedRowsIdentical": 10951,
+    "progressOnlyExpectedTopLevelChanges": true,
+    "blockedDraftRowsAndRawSpansUnchanged": true,
+    "workingTreeChangedPaths": [
+      "docs/translation-batches/w42-closure-check.py",
+      "docs/translation-batches/w42-reviewed-source.json",
+      "docs/translation-batches/w42-tooling-contract.md",
+      "docs/translation-progress.json",
+      "docs/translation-tracking.json",
+      "manifest.json"
+    ]
+  },
+  "commandsAndResults": [
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_*.py"
+      ],
+      "headAtStart": "8026bfa4d11f3497fc89fcd4d2a84e51809fd03c",
+      "workingTreeValidation": true,
+      "startedAt": "2026-12-12T20:52:18.546096+00:00",
+      "completedAt": "2026-12-12T20:54:23.609614+00:00",
+      "exitCode": 0,
+      "stdout": {
+        "file": "unit.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "file": "unit.stderr",
+        "bytes": 764,
+        "sha256": "f4eefe055020bb0d49873f8d85501da00a13fc7db8fd80bd8a274bdef2afb317"
+      },
+      "name": "unit",
+      "selectedResultLines": [
+        "Ran 657 tests in 122.876s",
+        "OK"
+      ],
+      "outputDomain": "Stream hashes identify exact private captured bytes; selectedResultLines excludes line terminators, not whole output."
+    },
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "-B",
+        "tools\\validate.py"
+      ],
+      "headAtStart": "8026bfa4d11f3497fc89fcd4d2a84e51809fd03c",
+      "workingTreeValidation": true,
+      "startedAt": "2026-12-12T20:52:18.589211+00:00",
+      "completedAt": "2026-12-12T20:53:02.152742+00:00",
+      "exitCode": 0,
+      "stdout": {
+        "file": "validator.stdout",
+        "bytes": 12,
+        "sha256": "c87d0897e6616b01474906213df2ff35e9e0eeb5e6e86eaa0367145b271abcc5"
+      },
+      "stderr": {
+        "file": "validator.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "name": "validator",
+      "selectedResultLines": [
+        "0 error(s)"
+      ],
+      "outputDomain": "Stream hashes identify exact private captured bytes; selectedResultLines excludes line terminators, not whole output."
+    },
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "-B",
+        "tools\\check_content_budget.py"
+      ],
+      "headAtStart": "8026bfa4d11f3497fc89fcd4d2a84e51809fd03c",
+      "workingTreeValidation": true,
+      "startedAt": "2026-12-12T20:52:18.558412+00:00",
+      "completedAt": "2026-12-12T20:52:28.007650+00:00",
+      "exitCode": 0,
+      "stdout": {
+        "file": "budget.stdout",
+        "bytes": 145,
+        "sha256": "dd0e1277357fbf0910e5c887336b455067b0d00114c94942ee5c6ebdb2139bfe"
+      },
+      "stderr": {
+        "file": "budget.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "name": "budget",
+      "selectedResultLines": [
+        "{'files': 7477, 'entries': 7486, 'retainedBytes': 25846634, 'inflatedBytes': 25864798, 'localZipBytes': 11578112, 'listeningTaskMediaBytes': 0}"
+      ],
+      "outputDomain": "Stream hashes identify exact private captured bytes; selectedResultLines excludes line terminators, not whole output."
+    }
+  ],
+  "focusedTests": {
+    "command": [
+      "python",
+      "-X",
+      "utf8",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tools",
+      "-p",
+      "test_w42_closure.py"
+    ],
+    "tests": 14,
+    "exitCode": 0
+  },
+  "regeneration": {
+    "manifestCommand": [
+      "python",
+      "-X",
+      "utf8",
+      "-B",
+      "tools\\build_manifest.py"
+    ],
+    "manifestExitCode": 0,
+    "manifestInMemoryExactNoOp": true,
+    "progressCommandPublicRedacted": [
+      "python",
+      "-X",
+      "utf8",
+      "-B",
+      "tools\\translation_progress.py",
+      "report",
+      "--before",
+      "docs\\translation-batches\\w1-en-6af98cb-inventory.json",
+      "--after",
+      "docs\\translation-batches\\w1-en-d63eadf-inventory.json",
+      "--ledger",
+      "docs\\translation-tracking.json",
+      "--russian-root",
+      ".",
+      "--output",
+      "[private output file]"
+    ],
+    "progressExitCodes": [
+      0,
+      0
+    ],
+    "progressExactSecondRunNoOp": true
+  },
+  "progress": {
+    "counts": {
+      "pending": 3581,
+      "reviewed-current": 6886,
+      "source-changed": 582,
+      "draft-reviewed-runtime-blocked": 2
+    },
+    "adoptedEntries": 7468,
+    "runtimeVersion": "7047aab8d3255483",
+    "progressRawSha256": "d1249d35d06d9d9ba6f05f1e611d08448613ee9c347cdcc5d890370fb75c1b8c",
+    "progressBytes": 11355219,
+    "manifestRawSha256": "8084bb18e09ad71fa9a6484b98081d198c7db4efebf855879f6f1ebd09aa32db",
+    "manifestBytes": 670131,
+    "progressTopLevelScalars": {
+      "adoptedEntries": 7468,
+      "baselineCommit": "6af98cb717755690a9ca793e5454a96ebd7a8f9f",
+      "checkpointAuthority": null,
+      "checkpointReady": false,
+      "runtimeEntries": 11051,
+      "russianContentVersion": "7047aab8d3255483",
+      "schemaVersion": 1,
+      "targetChangedDuringBatch": true,
+      "targetCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f"
+    },
+    "initialAttempt": {
+      "shellId": "183",
+      "exitCode": 1,
+      "error": "ValueError: Russian manifest is stale or not a Russian edition",
+      "cause": "Progress was invoked before rebuilding the changed runtime manifest. No output report was created.",
+      "source": "tools/translation_progress.py:82-84"
+    },
+    "correctedSequence": {
+      "manifestShellId": "184",
+      "manifestExitCode": 0,
+      "progressShellId": "187",
+      "progressExitCode": 0
+    },
+    "privateAssertionCorrection": {
+      "initialShellId": "188",
+      "initialExitCode": 1,
+      "cause": "The private assertion used human shorthand blocked instead of the actual draft-reviewed-runtime-blocked status. Both generated and baseline reports use the existing schema; no report or production code was changed to resolve this assertion.",
+      "schemaSource": "tools/translation_progress.py:237-240,284-287",
+      "rawBlockedRowsUnchanged": true
+    }
+  },
+  "vocabulary": {
+    "batch": "W42",
+    "candidate": "67b4c96c8c3555eadc218578fb2d6939106226ab",
+    "baseline": "0c9efd28ecf60d8d57073b4d973fa5d33bf8357a",
+    "records": 649,
+    "reviewed": 649,
+    "stage": "pilot",
+    "bytes": 1457439,
+    "rawSha256": "5be29fdab75dcbc4f3d7c03513fc6a2e83f6aa8ffc63836a67bc79dcb9159594",
+    "allThreeHashesRecomputedAndEqual": true,
+    "allOtherFieldsPreserved": true,
+    "byteIdenticalNoOp": true,
+    "newVocabularyAcceptance": false,
+    "checkCommand": [
+      "python",
+      "-X",
+      "utf8",
+      "-B",
+      "tools\\grammar_vocabulary.py",
+      "check",
+      "--require-complete"
+    ],
+    "exitCode": 0
+  },
+  "immutableClosure": {
+    "artifact": "w42-adoption-closure-001.json",
+    "commandPublicRedacted": [
+      "python",
+      "-X",
+      "utf8",
+      "-B",
+      "docs\\translation-batches\\w42-closure-check.py",
+      "--base",
+      "0c9efd28ecf60d8d57073b4d973fa5d33bf8357a",
+      "--revision",
+      "3b77d9baa59649fa330df694a529ac0ed620207f",
+      "--decisions-revision",
+      "67b4c96c8c3555eadc218578fb2d6939106226ab",
+      "--ledger",
+      "--output",
+      "[private output file]"
+    ],
+    "exitCode": 0,
+    "objects": 100,
+    "verifiedLedger": true,
+    "errors": [],
+    "omissions": {
+      "omittedOptionalLinks": {
+        "after": [
+          913,
+          562
+        ],
+        "before": [
+          862,
+          538
+        ],
+        "cohort": [
+          51,
+          24
+        ]
+      },
+      "omittedQuizExclusions": {
+        "after": [
+          119,
+          65
+        ],
+        "before": [
+          98,
+          52
+        ],
+        "cohort": [
+          21,
+          13
+        ]
+      }
+    }
+  },
+  "historyHygiene": {
+    "base": "0c9efd28ecf60d8d57073b4d973fa5d33bf8357a",
+    "revision": "3b77d9baa59649fa330df694a529ac0ed620207f",
+    "commits": 19,
+    "newBlobVersions": 159,
+    "rawBlobBytes": 31317779,
+    "flaggedBlobLines": 0,
+    "osUsernameTokenChecked": true,
+    "exitCode": 0,
+    "privateReportRawSha256": "261606cd6b106f9efbbb70f36d1f95dc4ad7fe133e76f6f0d90ec2ef4ec8c9c2",
+    "privateScannerRawSha256": "a902ae9e19575ff13b3293d3468d6e39bc9c7cd0ec3f112afa0c2157895788d9",
+    "scope": "Every blob newly reachable in base..revision, including superseded and non-tip versions. Objects already reachable from the published baseline are excluded. Private refs are not traversal roots.",
+    "preservedPrivateReportCommitsNotAncestors": true
+  },
+  "localArchive": {
+    "artifact": "w42-adoption-local-archive-001.json",
+    "archiveCommandPublicRedacted": [
+      "git",
+      "archive",
+      "--format=zip",
+      "--prefix=repository/",
+      "--output=[private archive file]",
+      "3b77d9baa59649fa330df694a529ac0ed620207f"
+    ],
+    "archiveAndVerifierExitCodes": [
+      0,
+      0
+    ],
+    "notPublicDownloadProof": true
+  },
+  "artifacts": {
+    "w42-adoption-closure-001.json": {
+      "bytes": 73501,
+      "rawSha256": "b0b106da43cb3c642030d43d1de792616da4d58186fb77c696ed3efd7b5b8c44"
+    },
+    "w42-adoption-local-archive-001.json": {
+      "bytes": 8186,
+      "rawSha256": "bdfd192ded902777f2044c7e6c9c68c19a98b4d4699d44dd4c3a4b04bf871b43"
+    }
+  },
+  "authority": {
+    "checkpointReady": false,
+    "checkpointAuthority": null,
+    "deviceMediaReleaseOrOrdinaryActivationApproval": false
+  },
+  "limits": [
+    "Learner acceptance is qualified; retained source/frequency/ordinary-necessity gaps remain as recorded in recheck003.",
+    "The full suite and validator ran on the named six-file working-tree delta above publication8026bfa4. Each staged Git blob was required equal before signed adoption3b77d9baa.",
+    "The immutable ledger closure and local archive check ran after adoption3b77d9baa. A local export is not evidence of GitHub or client download bytes.",
+    "Command output destinations are neutral placeholders in this publication projection. Exact private commands and raw captures remain in the session evidence.",
+    "The two nonpassing setup/assertion probes and their corrections are preserved in progress.initialAttempt and progress.privateAssertionCorrection. No production fallback was introduced.",
+    "Technical review and parent-controlled publication remain pending."
+  ]
+}
