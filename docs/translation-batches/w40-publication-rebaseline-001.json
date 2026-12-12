@@ -1,0 +1,30 @@
+{
+ "record": "W40 publication baseline move after W39",
+ "issue": "https://github.com/stop-cran/learning-japanese-ru/issues/221",
+ "previousPublicationBaseline": "f0b0ac6c2ce383a15ce4b10a4890f20074c094c6",
+ "publicationBaseline": "c57f4cba08d9147d98b50a210c740602c3b70fa2",
+ "intervening": "W39 grammar lane, PR https://github.com/stop-cran/learning-japanese-ru/pull/224, merged as c57f4cba08d9147d98b50a210c740602c3b70fa2",
+ "previouslyClearedHead": "b72c8589e2814d4b8ec1d9b725d221df08f9be74",
+ "integration": "Signed merge dca7f06969acd8e88a1743fd73bcc2e8ae00e118 of main into the W40 branch (parents b72c8589 and c57f4cba). The three shared generated files take main's bytes there. A merge, not a rebase, keeps the reviewed and evidence commits f52d6b16, b48d48a1 and 3a5d8e34 as ancestors. Signed commit 311cc97250dfd602794ed8920446b0f88e3735d7 regenerates them on c57f4cba.",
+ "disjointness": {
+  "w39ChangedPaths": 48,
+  "w40ChangedPathsBeforeRebaseline": 145,
+  "sharedPaths": [
+   "docs/translation-progress.json",
+   "docs/translation-tracking.json",
+   "manifest.json"
+  ],
+  "sharedRuntimePaths": [],
+  "method": "git diff --no-renames --name-only between f0b0ac6c and each side; the shared paths are generated accounting only."
+ },
+ "carryForward": "All 100 W40 runtime blobs, the author decisions and the final 004 acceptance are unchanged. All 100 measured closure rows are identical on c57f4cba. The receipt changes only publishedBaseline. The 100 W40 tracking, progress and manifest entries are identical to those on b72c8589. Every other entry equals c57f4cba in its original order.",
+ "accounting": {
+  "before": "7357 adopted / 6683 reviewed-current / 674 source-changed / 3692 pending / 2 blocked",
+  "after": "7405 / 6783 / 622 / 3644 / 2",
+  "omittedOptionalLinks": "821/517 -> 859/537 (values/owners)",
+  "omittedQuizExclusions": "69/34 -> 98/52 (values/owners)",
+  "manifestContentVersion": "fcc6c8c638891ea8"
+ },
+ "vocabularyInventory": "W40 changes no grammar; docs/grammar-vocabulary-review.json keeps the published W39 bytes. tools/grammar_vocabulary.py check --require-complete: 585/585 reviewed prompts, exit 0.",
+ "limits": "Local checks only; not GitHub CI, device testing, old-client behaviour, activation or release."
+}
