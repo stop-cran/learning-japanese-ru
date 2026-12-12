@@ -1,0 +1,71 @@
+{
+ "schemaVersion": 1,
+ "batch": "W38",
+ "correctionCommit": "c37ea0cd444322f0bb2ce3a44ff19743fc3c875f",
+ "learnerAcceptedRevision": "1bdc3b45f77a4a25b2ac43e254a95435d4ef5db4",
+ "technicalReviewCommit": "971cba8eb1b5f53ffb8527156213eb919fdbfe3c",
+ "checks": [
+  {
+   "command": "python -X utf8 -B <private-mutation-script>",
+   "exit": 0,
+   "result": "All ten T3 controls disabled individually in memory were caught by assertion failures; no test errors. No checker file was edited.",
+   "evidence": "docs/translation-batches/w38-controller-mutations-001.json"
+  },
+  {
+   "command": "python -X utf8 -B -m unittest tools.test_w38_closure tools.test_w36_closure tools.test_w34_closure",
+   "exit": 0,
+   "result": "Ran 23 tests in 1.806s; OK"
+  },
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p \"test_*.py\"",
+   "exit": 0,
+   "result": "Ran 600 tests in 132.473s; OK"
+  },
+  {
+   "command": "python -X utf8 -B tools\\validate.py",
+   "exit": 0,
+   "result": "0 error(s)"
+  },
+  {
+   "command": "python -X utf8 -B tools\\build_manifest.py && git diff --exit-code -- manifest.json",
+   "exit": 0,
+   "result": "Unchanged manifest; contentVersion 3d58516fb45cb19d"
+  },
+  {
+   "command": "python -X utf8 -B tools\\translation_progress.py report --before docs\\translation-batches\\w1-en-6af98cb-inventory.json --after docs\\translation-batches\\w1-en-d63eadf-inventory.json --ledger docs\\translation-tracking.json --russian-root . --output <fresh-private-output>",
+   "exit": 0,
+   "result": "Fresh regeneration byte-identical to corrected committed progress; 54 evidence-only changes; all accounting and other fields unchanged"
+  },
+  {
+   "command": "python -X utf8 -B tools\\check_content_budget.py",
+   "exit": 0,
+   "result": "After unchanged manifest regeneration",
+   "budget": {
+    "files": 7363,
+    "entries": 7372,
+    "retainedBytes": 24748544,
+    "inflatedBytes": 24766708,
+    "localZipBytes": 11267403,
+    "listeningTaskMediaBytes": 0
+   }
+  },
+  {
+   "command": "python -X utf8 -B docs\\translation-batches\\w38-closure-check.py --revision c37ea0cd444322f0bb2ce3a44ff19743fc3c875f --decisions-revision 1bdc3b45f77a4a25b2ac43e254a95435d4ef5db4 --ledger --output docs\\translation-batches\\w38-final-closure-002.json",
+   "exit": 0,
+   "result": "54 objects; verifiedLedger true; errors []"
+  },
+  {
+   "command": "git diff --exit-code 1bdc3b45f77a4a25b2ac43e254a95435d4ef5db4 HEAD -- kanji words strokes docs\\translation-batches\\w38-author-decisions.json",
+   "exit": 0,
+   "result": "No learner or author-decision byte changes"
+  }
+ ],
+ "snapshots": "Tests, validator, generators and budget ran on the correction working tree subsequently committed unchanged as c37ea0cd. Closure and learner-byte equality ran on that full committed head.",
+ "limits": [
+  "Original historical receipts are retained. New T3 assertions do not retroactively establish coverage in the earlier nine-test suite.",
+  "The first new mutation pass still missed the scope diagnostic because another diagnostic rejected the same input. The corrected targeted assertion caught the isolated mutation.",
+  "T2 is resolved by an explicit erratum, not by rewriting the historical contract.",
+  "Learner acceptance and all qualifications are unchanged; this is controller evidence, not independent technical final-delta clearance.",
+  "Private script/output paths are redacted. No device, media, release, ordinary activation or W39 work."
+ ]
+}
