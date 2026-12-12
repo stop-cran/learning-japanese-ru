@@ -99,8 +99,11 @@ class W40Closure(unittest.TestCase):
         acc={"acceptedRevision":"a"*40,"reviewerSessionId":"reviewer","reviewedPaths":[path],
              "verifiedAssets":{asset:"h"},"verdict":"accepted-qualified"}
         receipt={"acceptanceRevision":"a"*40,"reviewerSessionId":"reviewer","sourceCommit":self.check["SOURCE"],
-                 "publishedBaseline":"b"*40,"records":rows,"reviewEvidence":[self.check["RECEIPT"]]}
+                 "publishedBaseline":"b"*40,"records":rows,
+                 "reviewEvidence":[self.check["RECEIPT"],self.check["ACCEPTANCE"]]}
         check=lambda a:self.check["acceptance_errors"]("b"*40,rows,receipt,a)
         self.assertEqual(check(acc),[])
         for bad in (acc|{"verifiedAssets":{}},acc|{"reviewedPaths":[]},acc|{"acceptedRevision":"c"*40}):
             self.assertTrue(check(bad))
+        receipt["reviewEvidence"].remove(self.check["ACCEPTANCE"])
+        self.assertIn("receipt does not cite independent learner acceptance",check(acc))

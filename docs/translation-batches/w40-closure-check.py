@@ -101,6 +101,8 @@ def acceptance_errors(base,rows,receipt,acc):
     errors = []
     if receipt.get("sourceCommit")!=SOURCE or receipt.get("publishedBaseline")!=base or RECEIPT not in receipt.get("reviewEvidence",[]):
         errors.append("receipt base, source or self-reference differs")
+    if ACCEPTANCE not in receipt.get("reviewEvidence",[]):
+        errors.append("receipt does not cite independent learner acceptance")
     if not acc.get("reviewerSessionId") or receipt.get("reviewerSessionId")!=acc["reviewerSessionId"]:
         errors.append("reviewer identity differs")
     revision = acc.get("acceptedRevision","")
