@@ -1,0 +1,63 @@
+{
+ "batch": "W42",
+ "issue": 226,
+ "stage": "pre-authoring controls, not learner acceptance",
+ "publishedBaseline": "de78cd6a7a8e0515dd30f58ca49d7fea9f07b30f",
+ "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "intakeRawSha256": "6daadccd7184042cf937ac105352b1084fa0a1fb641a41db7f944fbcbc937f34",
+ "runtimePaths": 100,
+ "newLessons": 30,
+ "rawStrokes": 30,
+ "existingWordOwners": 40,
+ "wrapperOccurrences": 41,
+ "disjointness": {
+  "W40": [],
+  "W41": []
+ },
+ "checks": [
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p test_w40_closure.py -q",
+   "exitCode": 0,
+   "result": "Ran 11 tests in 1.596s; OK",
+   "purpose": "Existing tooling baseline; W40 checker not changed."
+  },
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p test_w42_closure.py -v",
+   "exitCode": 1,
+   "result": "Ran 12 tests in 0.007s; FAILED (failures=12)",
+   "purpose": "Initial test-first run rejected the absent W42 implementation."
+  },
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p test_w42_closure.py -k actual_accepted_revision -v",
+   "exitCode": 1,
+   "result": "Ran 1 test in 0.267s; FAILED (failures=1)",
+   "purpose": "Reproduced the incorrect assumption that all 40 accepted source revisions were 6af98cb."
+  },
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p test_w42_closure.py -q",
+   "exitCode": 0,
+   "result": "Ran 13 tests in 2.261s; OK",
+   "purpose": "Exact wrappers, metadata and reading omissions, raw CRLF strokes, historical hash domains, actual accepted revisions, history-preserving ledgers and independent acceptance controls."
+  },
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p test_validate.py -k curated_readings_allow_empty_or_linked_exact_subsets -v",
+   "exitCode": 0,
+   "result": "Ran 1 test in 0.053s; OK",
+   "purpose": "Existing validator supports both selected reading lists empty without deleting full readings."
+  },
+  {
+   "command": "python -X utf8 -B docs\\translation-batches\\w42-intake.py --output docs\\translation-batches\\w42-intake.json",
+   "exitCode": 0,
+   "result": "100 paths; optional omissions 910/561; exclusion omissions 119/65; empty W40/W41 intersections."
+  }
+ ],
+ "historicalSourceQualification": {
+  "path": "words/微笑む.md",
+  "actualAcceptedCommit": "5f460b85b391404e7da01be0a0cded78243b7538",
+  "identicalEarlierBytesAt": "6af98cb717755690a9ca793e5454a96ebd7a8f9f",
+  "rawSha256": "6be0c98191c2ca42ddeb5698276d827c746436754093a4344d1e9f9fe4cd741e",
+  "disposition": "Preserve the actual historical revision; byte equality does not re-pin historical acceptance. The fixed translation target remains d63eadf."
+ },
+ "readingCompatibility": "docs/translation-batches/w42-reading-compatibility-001.md",
+ "limits": "Preparation controls only. No W42 runtime content exists at this stage. Full corpus checks, independent reviews, adoption, publication and final archive budget remain future work. App evidence is source inspection, not an executed Android or device test."
+}
