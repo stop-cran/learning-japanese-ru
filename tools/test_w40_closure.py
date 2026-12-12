@@ -75,6 +75,21 @@ class W40Closure(unittest.TestCase):
         for bad in (b'{"a":1}\n',target.replace(b"\n",b"\r\n"),b""):
             self.assertTrue(check("strokes/井.json", target, bad)[0])
 
+    def test_only_the_authorized_active_russian_guard_is_appended(self):
+        source="---\nkanji: 煮\ntitle: simmer\nquiz_exclusions: [沸, 炊, 熟]\n---\n煮。\n".encode()
+        present={"kanji/"+k+".md" for k in "煮沸炊消火"}
+        def verify(path, guards, inventory=present):
+            candidate=source.replace(b"simmer","тушить продукты".encode()).replace("[沸, 炊, 熟]".encode(),guards.encode())
+            return self.check["new_card"](path,source,candidate,inventory)
+        errors,row=verify("kanji/煮.md","[沸, 炊, 消]")
+        self.assertEqual(errors,[])
+        self.assertEqual(row["omittedQuizExclusions"],["熟"])
+        for bad in ("[沸, 炊]","[沸, 消, 炊]","[炊, 沸, 消]","[沸, 炊, 消, 消]","[沸, 炊, 消, 火]","[沸, 炊, 熟, 消]"):
+            with self.subTest(guards=bad):
+                self.assertTrue(verify("kanji/煮.md",bad)[0])
+        self.assertTrue(verify("kanji/消.md","[沸, 炊, 煮]")[0])
+        self.assertTrue(verify("kanji/煮.md","[沸, 炊, 消]",present-{"kanji/消.md"})[0])
+
     def test_adoption_changes_only_exact_rows_and_preserves_omission_history(self):
         proof = self.check
         path = "kanji/砕.md"

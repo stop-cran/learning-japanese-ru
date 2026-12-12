@@ -86,6 +86,16 @@ Full read claims require returned range evidence, not just filenames or hashes.
 on `461c6129ad50d4c35315c298819c7b0b11658d98`. That historical record cannot be
 used as the final acceptance, even though its path and asset identities match.
 
+The subsequent coordinator amendment permits exactly one added, active Russian
+guard: `kanji/煮.md` appends `消` after `沸, 炊`, at zero-based position 2. This
+prevents the existing `消` option «тушить; стирать» from competing with a `煮`
+prompt. `消` itself is unchanged; there is no reverse or transitive addition.
+`熟` remains an absent source exclusion, not an active one. The protected
+order on every other owner, both omission ledgers and the 100-path freeze
+remain unchanged. The checker’s `GUARD_AMENDMENTS` records the owner, value,
+position, reason and exact digest of the 003 result; authorization to author
+this delta is not independent learner acceptance of the changed card.
+
 ## Publication baseline and accounting
 
 Before adoption, obtain the actual merged `main` and integrate it. Compare all

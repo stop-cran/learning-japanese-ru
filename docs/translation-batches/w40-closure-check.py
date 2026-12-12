@@ -20,6 +20,12 @@ DECISIONS = "docs/translation-batches/w40-author-decisions.json"
 RECEIPT = "docs/translation-batches/w40-reviewed-source.json"
 ACCEPTANCE = "docs/translation-batches/w40-learner-acceptance.json"
 WITHDRAWN_002_REVISION = "461c6129ad50d4c35315c298819c7b0b11658d98"
+GUARD_AMENDMENTS = {
+    "kanji/煮.md": {"value":"消","position":2,
+                   "reason":"The bare Russian 消 option «тушить; стирать» includes cooking when 煮 is the prompt.",
+                   "review":"docs/translation-batches/w40-learner-recheck-003-result.json",
+                   "reviewRawSha256":"930d2d79c48b6f5a4c7f372b9e435e246d6914bb885202b768fe770af07d81bb"}
+}
 HASHES, expected_ledger = W38["HASHES"], W38["expected_ledger"]
 JAPANESE = r"々ぁ-ヿ㐀-鿿"
 PROTECTED = re.compile(r"!?\[[^\]\n]*\]\([^)\n]*\)|`[^`\n]*`")
@@ -71,6 +77,16 @@ def new_card(path, source, data, present):
         errors.append(f"{path}: expected a Russian title")
     if "quiz_exclusions" in expected:
         expected["quiz_exclusions"] = [v for v in expected["quiz_exclusions"] if v not in row["omittedQuizExclusions"]]
+    if path in GUARD_AMENDMENTS:
+        amendment = GUARD_AMENDMENTS[path]
+        guards = expected.get("quiz_exclusions",[])
+        value = amendment["value"]
+        if (len(guards)!=amendment["position"] or value in guards or f"kanji/{value}.md" not in present
+            or value in expected.get("distractors",[])):
+            errors.append(f"{path}: active Russian guard no longer fits the approved append position or target")
+        else:
+            expected["quiz_exclusions"] = [*guards,value]
+        row["activeRussianGuardAmendment"] = amendment
     if actual != expected:
         errors.append(f"{path}: metadata differs from ordered presence-filtered target")
     if row["omittedQuizReadings"] or any(f"kanji/{v}.md" not in present for v in actual.get("distractors",[])):
@@ -176,6 +192,9 @@ def audit(revision, decisions_revision, base=BASE, ledger=False):
         errors+=errs
     if ledger:
         receipt,acc = load(revision,RECEIPT),load(revision,ACCEPTANCE)
+        for amendment in GUARD_AMENDMENTS.values():
+            if digest(git("cat-file","blob",revision+":"+amendment["review"]))!=amendment["reviewRawSha256"]:
+                errors.append("active Russian guard is not bound to the reviewed 003 evidence")
         errors+=acceptance_errors(base,rows,receipt,acc)
         accepted = I["full"](acc["acceptedRevision"])
         for p in sorted(RUNTIME|{DECISIONS}):
