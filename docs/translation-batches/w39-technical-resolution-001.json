@@ -20,10 +20,17 @@
  "T02": {
   "confirmedBy": "The coverage capture named two private reviewer notes, private capture and preflight directories, and private manifest, read-record and subdirectory names (lines 12, 16, 31-91, 99, 290-291 at 979dab13).",
   "change": "Two documented redaction passes replace every such name with a role label; public repository paths are kept. docs/translation-batches/w39-review-provenance-003.json records the delivered, first-public, intermediate and successor hash domains and both replacement lists by role and SHA-256, without repeating the identifiers. Provenance 001 is unchanged.",
-  "historyLimit": "Earlier branch commits retain the first public capture; history is not rewritten, so the signed reviewed lineage is kept.",
-  "disposition": "Redaction, not an accepted disposition. The W37 precedent the reviewer cites is not changed here."
+  "historyLimit": "Commits 8e191d42 through 979dab13 retain the first public capture and 75c5fe09 the intermediate one. History is not rewritten. The names first entered in 8e191d42 (parent 2b0ed67c), so a rewrite would keep both author commits, but would replace 8e191d42 and every descendant, including merge 050ab507 and the reviewed head 979dab13, whose IDs the W39 records and technical reports cite.",
+  "disposition": "Redaction, not an accepted disposition. The W37 precedent the reviewer cites is not changed here.",
+  "residualDecision": "The controller accepts the history residual within its delegated scope. The strings are non-identifying private file and directory names, and the technical reviewer rated them low and non-blocking. The residual is reported to the coordinator with the publication request."
  },
  "unchanged": "No learner byte, vocabulary inventory, tracking, progress or manifest change, and no historical checker edit.",
- "next": "The same technical reviewer's final-delta clearance of the corrected head.",
- "reviewRevision": "2 (d1d0c4a3…); the decision covers both the superseded draft and revision 2"
+ "next": "The same technical reviewer's clearance of the T03 delta.",
+ "reviewRevision": "2 (d1d0c4a3…); the decision covers both the superseded draft and revision 2",
+ "T03": {
+  "finding": "Low record accuracy, from the same reviewer's final-delta recheck 002 of 235e00eb: two sentences misstated the rewrite boundary.",
+  "confirmedBy": "git log -S for the removed names finds the first occurrence in 8e191d42, whose parent is 2b0ed67c; nothing in badac2b6..2b0ed67c.",
+  "change": "Both sentences were corrected in place before publication: provenance 003 historyLimit and this record's T02 historyLimit. No other byte changed in either record.",
+  "recheck": "docs/translation-batches/w39-technical-recheck-002.md"
+ }
 }
