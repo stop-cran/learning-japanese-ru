@@ -1,0 +1,365 @@
+{
+  "captures": [
+    {
+      "bytes": 73501,
+      "file": "w42-closure-independent-001.json",
+      "sha256": "881a3a7b66f29877343417f1da563dd480a0a1a1d030378218cb716448bf5e81"
+    },
+    {
+      "bytes": 35755,
+      "file": "w42-history-hygiene-independent-001.json",
+      "sha256": "cf97e4bbd17c51f658e1c298404980b5fd7417e0aef5c734210995fa89dc3407"
+    },
+    {
+      "bytes": 11712848,
+      "file": "w42-local-archive-independent-001.zip",
+      "sha256": "6919fda36cd3023c753442f868f3dc0a6c5a67ba24250fa2b1c155537073f9f9"
+    }
+  ],
+  "checks": [
+    {
+      "command": "python -X utf8 -B docs\\translation-batches\\w42-closure-check.py --base 0c9efd28ecf60d8d57073b4d973fa5d33bf8357a --revision 35d96694cb6ae77aa7589891a8f6c3f768981654 --decisions-revision 67b4c96c8c3555eadc218578fb2d6939106226ab --ledger --output <session-private>\\w42-closure-independent-001.json",
+      "errors": [],
+      "exitCode": 0,
+      "name": "W42 immutable closure",
+      "objects": 100
+    },
+    {
+      "command": "python -X utf8 -B -m unittest discover -s tools -p 'test_w42_closure.py'",
+      "exitCode": 0,
+      "name": "Focused W42 tests",
+      "tests": 14
+    },
+    {
+      "command": "python -X utf8 -B tools\\validate.py",
+      "exitCode": 0,
+      "name": "Content validator",
+      "result": "0 error(s)"
+    },
+    {
+      "command": "python -X utf8 -B tools\\grammar_vocabulary.py check --require-complete",
+      "exitCode": 0,
+      "name": "Grammar vocabulary integrity",
+      "result": "649/649; existing pilot stage; no new vocabulary acceptance"
+    },
+    {
+      "command": "python -X utf8 -B -m unittest discover -s tools -p 'test_*.py'",
+      "exitCode": 0,
+      "name": "Full tools unit suite",
+      "result": "OK",
+      "tests": 657
+    },
+    {
+      "command": "python -X utf8 -B tools\\check_content_budget.py",
+      "exitCode": 0,
+      "name": "Content budget",
+      "result": {
+        "entries": 7486,
+        "files": 7477,
+        "inflatedBytes": 25864798,
+        "listeningTaskMediaBytes": 0,
+        "localZipBytes": 11578112,
+        "retainedBytes": 25846634
+      }
+    },
+    {
+      "command": "Python -B in-memory calls to build_manifest.build_manifest(root) and translation_progress.current_report(before, after, ledger, root), serialized with production UTF-8/indent=1/sorted-key serializers",
+      "exitCode": 0,
+      "manifest": {
+        "bytes": 670131,
+        "contentVersion": "7047aab8d3255483",
+        "exact": true,
+        "sha256": "8084bb18e09ad71fa9a6484b98081d198c7db4efebf855879f6f1ebd09aa32db"
+      },
+      "name": "Manifest and progress deterministic comparison",
+      "progress": {
+        "adopted": 7468,
+        "bytes": 11355219,
+        "exact": true,
+        "sha256": "d1249d35d06d9d9ba6f05f1e611d08448613ee9c347cdcc5d890370fb75c1b8c",
+        "statuses": {
+          "draft-reviewed-runtime-blocked": 2,
+          "pending": 3581,
+          "reviewed-current": 6886,
+          "source-changed": 582
+        }
+      },
+      "repositoryRewritten": false
+    },
+    {
+      "blobBytes": 31412534,
+      "blobs": 162,
+      "command": "python -X utf8 -B <controller-private>\\w42-publication-hygiene.py --base 0c9efd28ecf60d8d57073b4d973fa5d33bf8357a --revision 35d96694cb6ae77aa7589891a8f6c3f768981654 --output <session-private>\\w42-history-hygiene-independent-001.json",
+      "commits": 20,
+      "exitCode": 0,
+      "flaggedBlobLines": 0,
+      "name": "Newly reachable blob hygiene",
+      "osUsernameTokenChecked": true
+    },
+    {
+      "command": "python -X utf8 -B <controller-private>\\test_w42_publication_hygiene.py",
+      "exitCode": 0,
+      "name": "Hygiene scanner regression fixtures",
+      "tests": 2
+    },
+    {
+      "allExportedFilesRawEqualGit": true,
+      "archiveBytes": 11712848,
+      "archiveSha256": "6919fda36cd3023c753442f868f3dc0a6c5a67ba24250fa2b1c155537073f9f9",
+      "command": "git archive --format=zip --prefix=repository/ --output=<session-private>\\w42-local-archive-independent-001.zip 35d96694cb6ae77aa7589891a8f6c3f768981654; compare all exported bytes against candidate Git blobs",
+      "entries": 7486,
+      "exitCode": 0,
+      "files": 7477,
+      "name": "Candidate local archive raw verification",
+      "publicDownloadProof": false,
+      "requiredLicensesPresent": [
+        "LICENSE",
+        "NOTICE.md",
+        "UNICODE-LICENSE.txt"
+      ],
+      "w42StrokeRawEqualSource": 30,
+      "企StrokeRawSha256": "326a596dec6ad695e45b9594d34887fe0afd49533f3441df08892b3f5fa8a89b"
+    },
+    {
+      "changedHistoricalCheckers": 0,
+      "command": "git diff --exit-code <baseline> <candidate> -- historical W36/W38/W40 checker and intake paths; scan all historical lane checker paths",
+      "exitCode": 0,
+      "name": "Historical checker immutability"
+    },
+    {
+      "candidateAdditions": 3,
+      "command": "git diff-tree --no-commit-id --name-status -r <candidate>; git diff --quiet <parent> <candidate> -- kanji words strokes manifest.json docs/translation-tracking.json docs/translation-progress.json",
+      "exitCode": 0,
+      "name": "Parent/runtime delta",
+      "runtimeTrackingProgressManifestDelta": false
+    },
+    {
+      "command": "git merge-base --is-ancestor <designated-private-review-commit> <candidate> (two checks)",
+      "exitCodes": [
+        1,
+        1
+      ],
+      "name": "Private review-commit ancestry",
+      "result": "neither designated commit is an ancestor"
+    }
+  ],
+  "finalArtifacts": {
+    "evidence": {
+      "encoding": "UTF-8",
+      "file": "w42-technical-evidence-001.json",
+      "newlines": "LF",
+      "selfHash": "reported to controller, not embedded"
+    },
+    "report": {
+      "bytes": 4530,
+      "encoding": "UTF-8",
+      "file": "w42-technical-review-001.md",
+      "newlines": "LF",
+      "sha256": "ce2bc012e6d683dac35f29a38a37b29f85975090fc8aeb0c879bcdcbad94fbd6"
+    }
+  },
+  "limitations": [
+    "No public GitHub archive or app/client download check.",
+    "No device, app, media, activation, checkpoint or release action/authority.",
+    "Learner acceptance and all semantic limits are carried forward from the pinned qualified review; not independently re-adjudicated.",
+    "No W43 work or general corpus audit."
+  ],
+  "review": "W42 technical consistency; read-only; exact candidate only",
+  "schemaVersion": 1,
+  "scope": {
+    "guards": {
+      "allReasonConfidenceQualificationFieldsMatchPinnedProposals": true,
+      "count": 18,
+      "mismatches": 0,
+      "negativeControls": {
+        "correctedHarnessExit": 0,
+        "focusedTests": 14,
+        "gitObjectWritten": false,
+        "initialHarnessExit": 1,
+        "initialHarnessIssue": "runpy namespace mutation did not reach function globals",
+        "oneExtraLfRejected": true
+      },
+      "ownerValuesAndPositions": {
+        "kanji/企.md": {
+          "positions": [
+            0,
+            1,
+            2
+          ],
+          "values": [
+            "計",
+            "図",
+            "想"
+          ]
+        },
+        "kanji/博.md": {
+          "positions": [
+            4,
+            5
+          ],
+          "values": [
+            "度",
+            "程"
+          ]
+        },
+        "kanji/奏.md": {
+          "positions": [
+            7,
+            8
+          ],
+          "values": [
+            "執",
+            "履"
+          ]
+        },
+        "kanji/姿.md": {
+          "positions": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "values": [
+            "景",
+            "装",
+            "服",
+            "衣",
+            "様",
+            "種",
+            "類"
+          ]
+        },
+        "kanji/宗.md": {
+          "positions": [
+            5,
+            6
+          ],
+          "values": [
+            "校",
+            "理"
+          ]
+        },
+        "kanji/志.md": {
+          "positions": [
+            8
+          ],
+          "values": [
+            "断"
+          ]
+        },
+        "kanji/驚.md": {
+          "positions": [
+            2
+          ],
+          "values": [
+            "唇"
+          ]
+        }
+      },
+      "reviewRawSha256": "359eb6da33b45b916b7bb1d881347c8f971c1df85fb8b108313c99592ffc4d44"
+    },
+    "learnerAcceptance": {
+      "O1": "optional",
+      "acceptanceRawSha256": "2df3949b03f8295a66f7749d269295f07c4af35f04a8028a74a22310fed5cc91",
+      "acceptedRevision": "67b4c96c8c3555eadc218578fb2d6939106226ab",
+      "decisionsRevision": "67b4c96c8c3555eadc218578fb2d6939106226ab",
+      "facets": {
+        "correctness": "CLEAN",
+        "coverage": "CLEAN",
+        "russianComprehensibility": "CLEAN"
+      },
+      "findingIdsResolved": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8",
+        "N1",
+        "N2",
+        "N3",
+        "N4"
+      ],
+      "qualification": "Fresh Jitsu/frequency/ordinary guard necessity remains UNVERIFIED; conservative subtype/種/類/志–断 protection retained. No semantic re-review.",
+      "resultRawSha256": "cb3569817f5c2782fa54081589630703e52927404fae6aba4b7a2cd7321a9b20",
+      "verdict": "accepted-qualified",
+      "志–思": "unsubstantiated"
+    },
+    "ledgerAndProgress": {
+      "adopted": 7468,
+      "earlierOmittedGuardsRestored": 0,
+      "omittedOptionalLinks": {
+        "after": [
+          913,
+          562
+        ],
+        "before": [
+          862,
+          538
+        ],
+        "cohort": [
+          51,
+          24
+        ]
+      },
+      "omittedQuizExclusions": {
+        "after": [
+          119,
+          65
+        ],
+        "before": [
+          98,
+          52
+        ],
+        "cohort": [
+          21,
+          13
+        ]
+      },
+      "statuses": {
+        "draft-reviewed-runtime-blocked": 2,
+        "pending": 3581,
+        "reviewed-current": 6886,
+        "source-changed": 582
+      }
+    },
+    "runtime": {
+      "allW42StrokeRawHashesEqualSource": true,
+      "approvedWrapperSites": 41,
+      "closureErrors": [],
+      "closureObjectCount": 100,
+      "existingWords": 40,
+      "frozenIntakeSha256": "6daadccd7184042cf937ac105352b1084fa0a1fb641a41db7f944fbcbc937f34",
+      "newKanji": 30,
+      "sourceRawStrokes": 30,
+      "verifiedLedger": true
+    }
+  },
+  "snapshot": {
+    "acceptancePublicationCommit": "8026bfa4d11f3497fc89fcd4d2a84e51809fd03c",
+    "acceptedRuntimeAndDecisionsRevision": "67b4c96c8c3555eadc218578fb2d6939106226ab",
+    "candidate": "35d96694cb6ae77aa7589891a8f6c3f768981654",
+    "candidateParentDelta": [
+      "docs/translation-batches/w42-adoption-closure-001.json",
+      "docs/translation-batches/w42-adoption-local-archive-001.json",
+      "docs/translation-batches/w42-adoption-verification-001.json"
+    ],
+    "fixedEnglishSource": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+    "frozenIntakeDecisionAnchor": "de78cd6a7a8e0515dd30f58ca49d7fea9f07b30f",
+    "initialAndFinalWorktreeStatus": "clean",
+    "originMain": "0c9efd28ecf60d8d57073b4d973fa5d33bf8357a",
+    "parent": "3b77d9baa59649fa330df694a529ac0ed620207f",
+    "publicationBaseline": "0c9efd28ecf60d8d57073b4d973fa5d33bf8357a",
+    "workspaceBranchLabelChangedByRequiredSetup": true
+  },
+  "technicalVerdict": {
+    "findings": [],
+    "scope": "exact candidate only; technical consistency",
+    "status": "CLEAR"
+  }
+}
