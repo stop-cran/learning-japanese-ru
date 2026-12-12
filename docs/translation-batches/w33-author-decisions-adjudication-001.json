@@ -1,0 +1,400 @@
+{
+ "schemaVersion": 1,
+ "batch": "W33",
+ "record": "author adjudication",
+ "id": "w33-author-decisions-adjudication-001",
+ "date": "2026-12-11",
+ "state": "author correction; awaiting the same learner reviewer's targeted recheck; not a review sign-off",
+ "adjudicates": {
+  "path": "docs/translation-batches/w33-author-decisions.json",
+  "commit": "3035ee2f5357199f5dcdd4a120e56f19b18c47f8",
+  "gitBlob": "9e5c5f2593bb4051d644e5540a95226919c74965",
+  "rawSha256": "60c2e272d2a29ad459e8c04b11daa7ebb1c086d09615c20a1202008c79d564ba",
+  "rawBytes": 104666,
+  "note": "The adjudicated record is signed and is not edited. The fields listed in supersededFields are superseded by this record; all other fields stand."
+ },
+ "request": "Controller session a08aeb74-eb56-49fb-9b08-b5ee569ad85f, 2026-12-11: route the independent learner reviewer's F1-F3 and controller finding C1 through the original author line; fix only these bounded items; keep the original audit immutable; return a signed successor and this append-only adjudication.",
+ "review": {
+  "snapshot": "3035ee2f5357199f5dcdd4a120e56f19b18c47f8",
+  "reportGitBlob": "cf07cfe53c70d42137da52b5ca3353994b1437d4",
+  "reportRawBytes": 7629,
+  "reportRawSha256": "9f35411bf1b9f130c72348dd959e7c3edbd0d6569e842fc6d6c570b31f760735",
+  "reportLineEndings": "CRLF",
+  "coverageGitBlob": "f871c9ca56698e57290de506c5c5b0f8318e329d",
+  "coverageRawBytes": 11927,
+  "coverageRawSha256": "5fa86b40189f2e60949a711a27421632bb8cbdec5cf9c76d3068fc336051a806",
+  "verdicts": "correctness NEEDS FIX; coverage CLEAN within scope; Russian comprehensibility NEEDS FIX; acceptance withheld; no vocabulary proposal",
+  "note": "Read by the author with git cat-file; hashes computed on the raw blob bytes. The reviewer accepted the singleton, alternative-answer, next/link and restoration treatment within its stated limits and requested no broader edits."
+ },
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "high",
+   "source": "independent learner reviewer",
+   "summary": "The Russian gloss «сказать иначе; здесь — 言いかえれば: иначе говоря» on the printed 言いかえれば in library-rules-a, library-rules-c, weekend-survey-a and weekend-survey-b names the つまり relation of the partner slot (library-rules-b, weekend-survey-c), forward in authored order and out of order; «[…]» in explanations did not remove it. The audit also wrongly said the W27 ruling permits only own-item removals.",
+   "author": "Agreed. The W27 ruling (https://github.com/stop-cran/learning-japanese-ru/issues/195#issuecomment-7570718913, read by the author) lets later units remove 'an answer-bearing span' under the same recording and checker conditions, with no own-item restriction. The four whole spans are removed and registered in w33-span-changes.json.",
+   "status": "resolved by the author; pending reviewer recheck"
+  },
+  {
+   "id": "F2",
+   "severity": "medium",
+   "source": "independent learner reviewer",
+   "summary": "言っていました [44,51) in trip-email-a/b (天気予報では三日とも雨だと言っていました) was glossed «говорить; здесь — длительное действие в прошлом», asserting a duration the reported forecast does not establish.",
+   "author": "Agreed: now «говорить; здесь — прошедшее время: в прогнозе говорили» (past reported speech, no duration).",
+   "status": "resolved by the author; pending reviewer recheck"
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "source": "independent learner reviewer",
+   "summary": "多く in bakery-afternoon-a/b (もっと多くの方) and library-rules-a/b/c (これまでより多くの本) was glossed «многие; большинство», which reads a comparative quantity as a majority.",
+   "author": "Agreed: now «много; здесь — больше (людей)» for bakery and «много; здесь — больше (книг)» for library. The four non-comparative 町の人の多く / 若い人の多く occurrences in old-cinema-a/b and empty-houses-a/b keep «многие; большинство», as the report advises.",
+   "status": "resolved by the author; pending reviewer recheck"
+  },
+  {
+   "id": "C1",
+   "severity": "record",
+   "source": "controller",
+   "summary": "cueDecision.howItMeetsDecision[3] said each printed candidate and its kana spelling are in acceptedAnswers; bakery-afternoon-a prints そこで, which acceptedAnswers deliberately omit.",
+   "author": "Agreed; the record claim is corrected below. The learner cue does not change.",
+   "status": "record corrected"
+  }
+ ],
+ "changes": {
+  "path": "grammar/connected-text-grammar-intermediate.json",
+  "spanRemovals": [
+   {
+    "exercise": "library-rules-a",
+    "start": 83,
+    "end": 89,
+    "text": "言いかえれば",
+    "russianGlossRemoved": "сказать иначе; здесь — 言いかえれば: иначе говоря",
+    "finding": "F1"
+   },
+   {
+    "exercise": "library-rules-c",
+    "start": 82,
+    "end": 88,
+    "text": "言いかえれば",
+    "russianGlossRemoved": "сказать иначе; здесь — 言いかえれば: иначе говоря",
+    "finding": "F1"
+   },
+   {
+    "exercise": "weekend-survey-a",
+    "start": 139,
+    "end": 145,
+    "text": "言いかえれば",
+    "russianGlossRemoved": "сказать иначе; здесь — 言いかえれば: иначе говоря",
+    "finding": "F1"
+   },
+   {
+    "exercise": "weekend-survey-b",
+    "start": 141,
+    "end": 147,
+    "text": "言いかえれば",
+    "russianGlossRemoved": "сказать иначе; здесь — 言いかえれば: иначе говоря",
+    "finding": "F1"
+   }
+  ],
+  "spanChangesFile": {
+   "path": "docs/translation-batches/w33-span-changes.json",
+   "rawSha256": "c58a6d90a76583a85560369a4e1c588e23d897bf040e8c4563c56fd4e1ef9ec7",
+   "entries": 4,
+   "note": "Each entry holds the exerciseId, op remove, the complete fixed-source span object (English gloss), the reason and the finding; w33-closure-check.py applies exactly these to the source projection."
+  },
+  "glossCorrections": [
+   {
+    "exercise": "bakery-afternoon-a",
+    "start": 171,
+    "end": 173,
+    "text": "多く",
+    "before": "многие; большинство",
+    "after": "много; здесь — больше (людей)",
+    "finding": "F3"
+   },
+   {
+    "exercise": "bakery-afternoon-b",
+    "start": 171,
+    "end": 173,
+    "text": "多く",
+    "before": "многие; большинство",
+    "after": "много; здесь — больше (людей)",
+    "finding": "F3"
+   },
+   {
+    "exercise": "trip-email-a",
+    "start": 44,
+    "end": 51,
+    "text": "言っていました",
+    "before": "говорить; здесь — длительное действие в прошлом",
+    "after": "говорить; здесь — прошедшее время: в прогнозе говорили",
+    "finding": "F2"
+   },
+   {
+    "exercise": "trip-email-b",
+    "start": 44,
+    "end": 51,
+    "text": "言っていました",
+    "before": "говорить; здесь — длительное действие в прошлом",
+    "after": "говорить; здесь — прошедшее время: в прогнозе говорили",
+    "finding": "F2"
+   },
+   {
+    "exercise": "library-rules-a",
+    "start": 96,
+    "end": 98,
+    "text": "多く",
+    "before": "многие; большинство",
+    "after": "много; здесь — больше (книг)",
+    "finding": "F3"
+   },
+   {
+    "exercise": "library-rules-b",
+    "start": 93,
+    "end": 95,
+    "text": "多く",
+    "before": "многие; большинство",
+    "after": "много; здесь — больше (книг)",
+    "finding": "F3"
+   },
+   {
+    "exercise": "library-rules-c",
+    "start": 95,
+    "end": 97,
+    "text": "多く",
+    "before": "многие; большинство",
+    "after": "много; здесь — больше (книг)",
+    "finding": "F3"
+   }
+  ],
+  "unchanged": "Every Japanese prompt, promptSha256, id, jlpt, key, option and additionalCorrectOptions id/label/membership, acceptedAnswers, every other span (offsets, text, reading, headword, gloss), all other learner strings, the five article restorations and next entries are byte-identical to the original candidate."
+ },
+ "counts": {
+  "vocabularySpans": {
+   "before": 1613,
+   "after": 1609
+  },
+  "translatedStrings": {
+   "before": 1933,
+   "after": 1929,
+   "glossesBefore": 1613,
+   "glossesAfter": 1609
+  },
+  "spanChanges": {
+   "before": 0,
+   "after": 4
+  },
+  "glossCorrections": 7
+ },
+ "supersededFields": {
+  "set.vocabularySpans": 1609,
+  "set.translatedStrings.spans.gloss": 1609,
+  "set.translatedStrings.total": 1929,
+  "learnerFields.cyrillic": "All 1929 translated strings contain Cyrillic; none contains a Latin word (author scan of the successor).",
+  "spanChanges": {
+   "count": 4,
+   "file": "docs/translation-batches/w33-span-changes.json",
+   "note": "Four whole 言いかえれば spans are removed under the W27 later-unit mechanism (F1). No span is added. Every other span keeps start, end, text, reading and headword."
+  },
+  "cueDecision.howItMeetsDecision[3]": "The typing instruction describes how to type an answer; it does not say every printed candidate is correct. Measured on the set: every acceptedAnswers entry is a correct candidate (the key or an additionalCorrectOption: すると in bakery-afternoon-a and street-lights-a, 開いていた in classroom-windows, ついていた in late-inn) as printed or another accepted form of it; every correct candidate is accepted as printed, and every correct candidate with kanji also has an all-kana accepted form. Distractors are printed in the cue but never accepted (for example そこで in bakery-afternoon-a and street-lights-a, 開けておいた in classroom-windows, つけておいた in late-inn). So the instruction stays true for every correct answer typed as printed or in kana, and a distractor typed the same way is marked wrong, as intended. 40 exercises accept forms other than the printed correct candidates; in 37 of them some accepted form goes beyond the printed and all-kana spellings (alternative kanji such as 其の結果 or 点けてあった, contracted or variant forms such as 開けといた or そうすると, the other reading ひらいていた, or だ for である); these are leniency, not cue claims. Six exercises (trip-email-a/b, cooking-class-a/b, hobby-speech, cleanup-notice) accept only the printed key.",
+  "immutablePromptLimitations[0]": "Pre-answer glosses on printed partner-slot words. The four 言いかえれば spans (library-rules-a, library-rules-c, weekend-survey-a, weekend-survey-b) are removed (F1); the printed Japanese remains. Retained glosses: forward in authored order, 話 «разговор; тема» + 変わります «меняться» in trip-email-a (partner key ところで) and 結局 «в конце концов; в итоге» in sweater-wash-a (partner key やはり); out of order only, その後 (bakery-afternoon-b), 見ると (kitten-garden-b), 一方 (weekend-survey-b/c), おかげで (street-lights-b). The original statement that the W27 ruling allows removal only of the item's own answer-bearing spans was wrong (F1) and is withdrawn.",
+  "disclosureAudit.classes": "Class 1: none. Class 2: none found for any item's own key. Class 3: the F1 cross-item glosses are removed; residual cross-item carryover from printed Japanese, from the two retained forward glosses (residualLimits) and from fixed order remains.",
+  "disclosureAudit.distinctionsChecked.connectives": "No gloss renders a blank. 言いかえれば is no longer glossed anywhere in the set. Glosses on other printed partner-slot words are listed in immutablePromptLimitations[0] (superseded text) and residualLimits.",
+  "disclosureAudit.distinctionsChecked.stageAndAspect": "Five «длительное действие в прошлом» notes are now corrected where the Japanese is a state, a prior thought or reported speech: 思っていた, 聞いていた, 混んでいた, 困っていた (original) and 言っていました (F2). None is a tested form.",
+  "disclosureAudit.pairs": [
+   {
+    "pairIndex": 11,
+    "first": "library-rules-a",
+    "second": "library-rules-b",
+    "supersedes": "finding and authoredOrder, which checked feedback only and did not cover pre-answer glosses on the printed partner word",
+    "correction": "forward: a's gloss «иначе говоря» on 言いかえれば at b's slot (F1), now removed"
+   },
+   {
+    "pairIndex": 9,
+    "first": "library-rules-b",
+    "second": "library-rules-c",
+    "supersedes": "finding and authoredOrder, which checked feedback only and did not cover pre-answer glosses on the printed partner word",
+    "correction": "reverse: c's gloss on 言いかえれば at b's slot (F1), now removed"
+   },
+   {
+    "pairIndex": 6,
+    "first": "weekend-survey-a",
+    "second": "weekend-survey-c",
+    "supersedes": "finding and authoredOrder, which checked feedback only and did not cover pre-answer glosses on the printed partner word",
+    "correction": "forward: a's gloss on 言いかえれば at c's slot (F1), now removed"
+   },
+   {
+    "pairIndex": 2,
+    "first": "weekend-survey-b",
+    "second": "weekend-survey-c",
+    "supersedes": "finding and authoredOrder, which checked feedback only and did not cover pre-answer glosses on the printed partner word",
+    "correction": "forward: b's gloss on 言いかえれば at c's slot (F1), now removed"
+   },
+   {
+    "pairIndex": 12,
+    "first": "trip-email-a",
+    "second": "trip-email-b",
+    "supersedes": "finding and authoredOrder, which checked feedback only and did not cover pre-answer glosses on the printed partner word",
+    "correction": "forward: a's lexical glosses 話 «разговор; тема» + 変わります «меняться» on 話は変わりますが at b's slot are retained (residualLimits)"
+   },
+   {
+    "pairIndex": 1,
+    "first": "sweater-wash-a",
+    "second": "sweater-wash-b",
+    "supersedes": "finding and authoredOrder, which checked feedback only and did not cover pre-answer glosses on the printed partner word",
+    "correction": "forward: a's gloss 結局 «в конце концов; в итоге» at b's slot is retained (residualLimits)"
+   }
+  ],
+  "disclosureAudit.exercises": [
+   {
+    "index": 0,
+    "id": "connected-text-grammar-intermediate-bakery-afternoon-a",
+    "glossSpans": {
+     "before": 40,
+     "after": 40
+    },
+    "contextualGlossNotes": {
+     "before": 7,
+     "after": 8
+    },
+    "hintsInspected": "As in the original entry, plus 多く [171,173) now «много; здесь — больше (людей)» (F3; was «многие; большинство», which read もっと多くの方 as a majority).",
+    "verdict": "unchanged: no pre-answer disclosure found by the author; the F3 correction is lexical accuracy, not a disclosure fix"
+   },
+   {
+    "index": 1,
+    "id": "connected-text-grammar-intermediate-bakery-afternoon-b",
+    "glossSpans": {
+     "before": 41,
+     "after": 41
+    },
+    "contextualGlossNotes": {
+     "before": 7,
+     "after": 8
+    },
+    "hintsInspected": "As in the original entry, plus 多く [171,173) now «много; здесь — больше (людей)» (F3).",
+    "verdict": "unchanged: no pre-answer disclosure found by the author"
+   },
+   {
+    "index": 6,
+    "id": "connected-text-grammar-intermediate-trip-email-a",
+    "glossSpans": {
+     "before": 37,
+     "after": 37
+    },
+    "contextualGlossNotes": {
+     "before": 7,
+     "after": 7
+    },
+    "hintsInspected": "言っていました [44,51) now «говорить; здесь — прошедшее время: в прогнозе говорили» (F2; was «длительное действие в прошлом», an unsupported duration); 着いてみる, 晴れて, 見えました as before. Retained: 話 «разговор; тема» and 変わります «меняться» gloss 話は変わりますが, printed where trip-email-b has its blank (key ところで) — see residualLimits.",
+    "verdict": "no pre-answer disclosure of this item's own key found; the retained 話／変わります glosses are recorded as a residual cross-item limit (residualLimits), superseding the original's unqualified 'no disclosure' for the pair"
+   },
+   {
+    "index": 7,
+    "id": "connected-text-grammar-intermediate-trip-email-b",
+    "glossSpans": {
+     "before": 35,
+     "after": 35
+    },
+    "contextualGlossNotes": {
+     "before": 7,
+     "after": 7
+    },
+    "hintsInspected": "言っていました [44,51) now «говорить; здесь — прошедшее время: в прогнозе говорили» (F2); 出してくれました, 来られ, 会いたがっています as before.",
+    "verdict": "unchanged: no pre-answer disclosure found by the author"
+   },
+   {
+    "index": 10,
+    "id": "connected-text-grammar-intermediate-library-rules-a",
+    "glossSpans": {
+     "before": 35,
+     "after": 34
+    },
+    "contextualGlossNotes": {
+     "before": 6,
+     "after": 6
+    },
+    "glossSpansNote": "35 → 34: the 言いかえれば span [83,89) is removed (F1, w33-span-changes.json).",
+    "hintsInspected": "借りられる, 延びる as before; 多く [96,98) now «много; здесь — больше (книг)» (F3). 言いかえれば, printed where library-rules-b has its blank, is no longer glossed.",
+    "combinedHints": "No Russian hint now renders the restatement at library-rules-b's slot; the printed Japanese 言いかえれば remains (residualLimits).",
+    "verdict": "superseded: the original 'no pre-answer disclosure' missed the cross-item gloss «иначе говоря» (F1); resolved by span removal; printed-Japanese carryover retained as a limit"
+   },
+   {
+    "index": 11,
+    "id": "connected-text-grammar-intermediate-library-rules-b",
+    "glossSpans": {
+     "before": 34,
+     "after": 34
+    },
+    "contextualGlossNotes": {
+     "before": 5,
+     "after": 6
+    },
+    "hintsInspected": "As in the original entry, plus 多く [93,95) now «много; здесь — больше (книг)» (F3).",
+    "verdict": "unchanged for its own hints; the forward carryover from library-rules-a and the out-of-order one from library-rules-c are now limited to printed Japanese (F1 removals)"
+   },
+   {
+    "index": 12,
+    "id": "connected-text-grammar-intermediate-library-rules-c",
+    "glossSpans": {
+     "before": 35,
+     "after": 34
+    },
+    "contextualGlossNotes": {
+     "before": 6,
+     "after": 6
+    },
+    "glossSpansNote": "35 → 34: the 言いかえれば span [82,88) is removed (F1).",
+    "hintsInspected": "どちらか kept as before; 多く [95,97) now «много; здесь — больше (книг)» (F3). 言いかえれば, printed where library-rules-b has its blank, is no longer glossed.",
+    "combinedHints": "No Russian hint restates library-rules-b's key relation.",
+    "verdict": "superseded: the original listed the 言いかえれば gloss only as an immutable-prompt limit; it was removable Russian assistance (F1), now removed"
+   },
+   {
+    "index": 13,
+    "id": "connected-text-grammar-intermediate-weekend-survey-a",
+    "glossSpans": {
+     "before": 35,
+     "after": 34
+    },
+    "contextualGlossNotes": {
+     "before": 5,
+     "after": 4
+    },
+    "glossSpansNote": "35 → 34: the 言いかえれば span [139,145) is removed (F1).",
+    "hintsInspected": "多かった, いなかった, 答えた as before; 言いかえれば, printed where weekend-survey-c has its blank (key つまり), is no longer glossed.",
+    "combinedHints": "No Russian hint renders weekend-survey-c's restatement relation.",
+    "verdict": "superseded: the original 'no pre-answer disclosure' missed the forward cross-item gloss (F1); resolved by span removal"
+   },
+   {
+    "index": 14,
+    "id": "connected-text-grammar-intermediate-weekend-survey-b",
+    "glossSpans": {
+     "before": 36,
+     "after": 35
+    },
+    "contextualGlossNotes": {
+     "before": 5,
+     "after": 4
+    },
+    "glossSpansNote": "36 → 35: the 言いかえれば span [141,147) is removed (F1).",
+    "hintsInspected": "書いて, 出す, 送る, 一方 as before; 言いかえれば, printed where weekend-survey-c has its blank, is no longer glossed.",
+    "combinedHints": "No Russian hint renders weekend-survey-c's restatement relation.",
+    "verdict": "superseded: as weekend-survey-a (F1); resolved by span removal"
+   }
+  ],
+  "plannedAdaptations (addition)": [
+   "Span removals: the four 言いかえれば spans (F1, w33-span-changes.json).",
+   "Gloss corrections: 言っていました ×2 (F2) and comparative 多く ×5 (F3)."
+  ],
+  "authorChecks": "Superseded for the successor. A record cannot name the commit that contains it, so the successor's check outputs (closure checker with this span registry, validate.py, validate_grammar.py, validate_grammar_vocabulary.py, tools.test_w33_closure, check_content_budget.py) are not embedded here; the author runs them on the signed successor commit and reports the exact outputs to the controller."
+ },
+ "residualLimits": [
+  "trip-email-a → trip-email-b (forward): 話は変わりますが is printed where trip-email-b has its blank (key ところで); a's lexical glosses 話 «разговор; тема» and 変わります «меняться» together render 'the topic changes'. The reviewer did not raise it and the controller bounded this correction to F1-F3/C1, so it is unchanged; the author flags it to the controller as possibly the same class as F1 (removal would need the same W27 recording).",
+  "sweater-wash-a → sweater-wash-b (forward): 結局 is printed where sweater-wash-b has its blank (key やはり, against かえって); a's gloss «в конце концов; в итоге» is a lexical gloss of a near-synonym. Unchanged for the same reason; flagged to the controller.",
+  "Printed Japanese near-synonyms at partner slots (言いかえれば, だから, でも, それに, か, その後, 見ると, そのおかげで, 結局, 一方, 話は変わりますが) remain in the immutable prompts, and shared passages keep their fixed order; the 17 pairs are not independent transfer contexts."
+ ],
+ "limits": [
+  "This is the author's correction record, not a review sign-off; the same learner reviewer's targeted recheck is pending.",
+  "Vocabulary coverage records, tracking, progress and publication remain controller gates.",
+  "Validator runs are author checks in this worktree, not CI."
+ ]
+}

@@ -1,0 +1,2126 @@
+{
+ "schemaVersion": 1,
+ "batch": "W33",
+ "record": "author decisions",
+ "state": "author draft; not reviewed",
+ "stateNote": "Author record for W33 (issue 209), written in the author's worktree before any independent review. It holds the author's content judgments for the set and the five article restorations. Intake, scope, closure tooling, review dispatch, vocabulary records, tracking, progress, final validation and publication are the controller's. Nothing here is a review sign-off, a CI result or a tracking claim. Local paths are written as [local temporary path].",
+ "ticket": "https://github.com/stop-cran/learning-japanese-ru/issues/209",
+ "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "authorBase": "40becb7395f878423bd832492fbed8d83c3f22e4",
+ "scope": [
+  "docs/translation-batches/w33-grammar-scope.json",
+  "docs/translation-batches/w33-intake.json",
+  "docs/translation-batches/w33-scope-adjudication-001.json (controller commit 8908278a9bb8a347fcae2f7a97406ca06fe3e3c1; read with git show): classroom-windows and late-inn answer id is arranged-result, not the scope table's 'arranged-state'; source keys are unchanged here"
+ ],
+ "files": {
+  "grammar/connected-text-grammar-intermediate.json": {
+   "rawSha256": "adda0ddc94e0114ba863721f0d3c241549576131bfadd058725e1d9a4082fe57",
+   "rawBytes": 562758,
+   "lines": 15203,
+   "lineEndings": "LF",
+   "sourceRawSha256": "810ea83ccd22fa738f1d8405c7a0e4c6cdd91b9df327c273578c04f93b2d4f83",
+   "sourceRawBytes": 478993
+  },
+  "articles/sentence-composition-and-text-grammar.md": {
+   "rawSha256": "343e506ee41fd092b1edaf7bb05131882ae0db6bd678f4a90194d40c40c4f325",
+   "rawBytes": 39907,
+   "lines": 371,
+   "lineEndings": "LF",
+   "baseRawSha256": "684a25e7969a63ccab3785f16b1398c97368192a9596df3d7aa29ce98fe3e0eb",
+   "baseLines": 367
+  }
+ },
+ "set": {
+  "exercises": 46,
+  "jlpt": {
+   "3": 32,
+   "4": 14
+  },
+  "constructions": 23,
+  "relationships": 10,
+  "introductionGroups": 10,
+  "vocabularySpans": 1613,
+  "wordLinks": 0,
+  "authoredOrder": "array order equals introductionGroups member order",
+  "translatedStrings": {
+   "title": 1,
+   "constructions.label": 23,
+   "relationships.label": 10,
+   "introductionGroups.label": 10,
+   "facets.label": 23,
+   "next.reason": 10,
+   "translation (cue)": 46,
+   "evidence": 46,
+   "explanation": 46,
+   "options.rationale": 101,
+   "additionalCorrectOptions.rationale": 4,
+   "spans.gloss": 1613,
+   "total": 1933
+  }
+ },
+ "learnerFields": {
+  "translated": [
+   "title",
+   "constructions[].label",
+   "relationships[].label",
+   "introductionGroups[].label",
+   "introductionGroups[].facets[].label",
+   "introductionGroups[].next[].reason (kept entries)",
+   "exercises[].translation",
+   "exercises[].evidence",
+   "exercises[].explanation",
+   "exercises[].options[].rationale",
+   "exercises[].additionalCorrectOptions[].rationale",
+   "exercises[].vocabulary.spans[].gloss"
+  ],
+  "kept": "Every other value equals the source in meaning and order: prompts, ids, jlpt, answer, acceptedAnswers, option and additionalCorrectOptions ids/labels/membership, promptSha256, span start/end/text/reading/headword, groups, facets, members, exampleKeys, importance, requires (w33-closure-check.py projection).",
+  "serialization": "json.dumps(ensure_ascii=False, indent=2) plus a final newline; LF line endings.",
+  "cyrillic": "All 1933 translated strings contain Cyrillic; none contains a Latin word (author scan)."
+ },
+ "cueDecision": {
+  "template": "Прочитайте весь текст, включая предложения после пропуска, и заполните пропуск одним из вариантов: {candidates}. Введите один вариант так, как он напечатан, или его запись каной, без знаков препинания.",
+  "sourceTemplate": "Read the whole passage, including the sentences after the blank, and fill the blank with one of: {candidates}. Type one candidate as printed (or in kana), without punctuation.",
+  "howItMeetsDecision": [
+   "One Russian wording for all 46 cues; only {candidates} varies.",
+   "{candidates} is the source list copied byte for byte, in source order, with ' / ' separators; no candidate is rendered, glossed, reordered, narrowed or widened.",
+   "«включая предложения после пропуска» keeps the instruction to read after the blank.",
+   "The typing instruction is true for every accepted string: each candidate as printed and its kana spelling are in acceptedAnswers, including the alternative correct answers すると (bakery-afternoon-a, street-lights-a), 開いていた (classroom-windows) and ついていた (late-inn); further accepted forms are leniency.",
+   "No item-specific wording; the 18 distinct lists keep the source partition, so the nine single-use cues are exactly the registered ones."
+  ],
+  "singletons": [
+   {
+    "exercise": "bakery-afternoon-b",
+    "candidates": "すると / そこで",
+    "keyPosition": 2
+   },
+   {
+    "exercise": "meeting-plan",
+    "candidates": "注意された / 注意させた",
+    "keyPosition": 1
+   },
+   {
+    "exercise": "dog-walk",
+    "candidates": "連れて行かれる / 連れて行かせる",
+    "keyPosition": 2
+   },
+   {
+    "exercise": "window-wind",
+    "candidates": "開いていた / 開けてあった",
+    "keyPosition": 1
+   },
+   {
+    "exercise": "classroom-windows",
+    "candidates": "開いていた / 開けてあった / 開けておいた",
+    "keyPosition": 2
+   },
+   {
+    "exercise": "kitchen-light",
+    "candidates": "ついていた / つけてあった",
+    "keyPosition": 1
+   },
+   {
+    "exercise": "late-inn",
+    "candidates": "ついていた / つけてあった / つけておいた",
+    "keyPosition": 2
+   },
+   {
+    "exercise": "guest-room",
+    "candidates": "あいていた / 開けておいた",
+    "keyPosition": 2
+   },
+   {
+    "exercise": "cold-drinks",
+    "candidates": "冷えていた / 冷やしておいた",
+    "keyPosition": 2
+   }
+  ],
+  "singletonJudgment": "Each of the nine was read in its passage with choices hidden and shown: the Russian cue adds nothing beyond the printed candidate list, which choice mode shows anyway; the key position follows the source (first in 3, second in 6). No global repeated-cue waiver is claimed; the per-exercise verdicts are in disclosureAudit.exercises."
+ },
+ "disclosureAudit": {
+  "auditedBefore": "first independent review",
+  "order": "authored order; array order equals introductionGroups member order",
+  "exercisesAudited": 46,
+  "method": "Every exercise was read in authored order with options hidden and shown: Japanese prompt, cue, evidence, every gloss (with all contextual «здесь — …» notes listed and checked one by one and in combination against the tested distinction), explanation and every option and additionalCorrectOptions rationale, checked against the shared-context partners in both directions. Mechanical support (author scripts, [local temporary path]): Cyrillic/Latin scan of all 1933 strings; candidate-label occurrence in each prompt outside the blank (none); printed word at each partner slot for all 34 directed pairs; prompt length and last-sentence blank counts; longest Japanese overlap between article examples and prompts.",
+  "classes": "Class 1 (cue selects the answer): none; the cue is one template with the full list. Class 2 (pre-answer Russian solves the distinction): none found after the gloss adaptations below. Class 3 (feedback or immutable prompt answers another item): earlier members' «Перевод» use «[…]» where the printed partner word is a near-synonym of the partner key; the immutable-prompt and out-of-order cases are listed in immutablePromptLimitations.",
+  "distinctionsChecked": {
+   "connectives": "すると/その結果/そこで, ところが/ところで, つまり/また/あるいは, かえって/やはり, 一方で/代わりに, なぜなら/そのため: no gloss renders a slot; connective glosses on printed words (なお, 結局, 一方, その後, 見ると, 言いかえれば, おかげで) are lexical and listed as immutable-prompt limits where they gloss a partner slot.",
+   "register": "である/です: no gloss carries 'polite', 'humble' or 'plain' notes in any of the 46 items (8 register glosses neutralized).",
+   "voice": "Passive/causative: 言われた «то, что было сказано», 言われる «мне говорят», 声をかけられた and つけられた «страдательный залог» occur only in items where voice is not tested or as printed context; no gloss in the four voice items names the actor of the blank.",
+   "benefit": "あげた/もらった: くれた glosses carry no beneficiary ('for me') note; 助かりました, お礼, おかげで are kept as the printed clues.",
+   "state": "ていた/てあった/ておいた: no gloss says 'on purpose', 'in advance', 'by itself' or 'left on'; 聞いていた lost «заранее»; 書いてあった «было написано», 消し忘れた, 準備, 朝のうちに are printed clues.",
+   "stageAndAspect": "Four «длительное действие в прошлом» notes were corrected where the Japanese is a state or a prior thought (思っていた, 聞いていた, 混んでいた, 困っていた); none is the tested form.",
+   "necessity": "行かなければならない «придётся ехать» and 必要 occur only where necessity is not tested."
+  },
+  "leakChecks": {
+   "candidateInOwnPrompt": 0,
+   "latinWords": 0,
+   "stringsWithoutCyrillic": 0
+  },
+  "pairs": [
+   {
+    "first": "early-train-a",
+    "second": "early-train-b",
+    "keys": [
+     "かえって",
+     "やはり"
+    ],
+    "firstPrintsAtSecondSlot": null,
+    "secondPrintsAtFirstSlot": null,
+    "printedOutsideOwnOptions": true,
+    "authoredOrder": "nothing is printed at the second slot in the first prompt; the «Перевод» follows the printed frame; no evidence line or rationale of the first refers to the second slot or names what it holds.",
+    "reverse": "Out of order, the second's «Перевод» renders its own printed word at the first slot (nothing printed there); it never prints the first key.",
+    "finding": "no disclosure found"
+   },
+   {
+    "first": "sweater-wash-a",
+    "second": "sweater-wash-b",
+    "keys": [
+     "かえって",
+     "やはり"
+    ],
+    "firstPrintsAtSecondSlot": "結局",
+    "secondPrintsAtFirstSlot": null,
+    "printedOutsideOwnOptions": true,
+    "authoredOrder": "first's «Перевод» renders the printed partner word «[…]»; no evidence line or rationale of the first refers to the second slot or names what it holds.",
+    "reverse": "Out of order, the second's «Перевод» renders its own printed word at the first slot (nothing printed there); it never prints the first key.",
+    "finding": "adapted"
+   },
+   {
+    "first": "weekend-survey-b",
+    "second": "weekend-survey-c",
+    "keys": [
+     "あるいは",
+     "つまり"
+    ],
+    "firstPrintsAtSecondSlot": "言いかえれば",
+    "secondPrintsAtFirstSlot": null,
+    "printedOutsideOwnOptions": true,
+    "authoredOrder": "first's «Перевод» renders the printed partner word «[…]»; no evidence line or rationale of the first refers to the second slot or names what it holds.",
+    "reverse": "Out of order, the second's «Перевод» renders its own printed word at the first slot (nothing printed there); it never prints the first key.",
+    "finding": "adapted"
+   },
+   {
+    "first": "bike-station-a",
+    "second": "bike-station-b",
+    "keys": [
+     "そのため",
+     "なぜなら"
+    ],
+    "firstPrintsAtSecondSlot": null,
+    "secondPrintsAtFirstSlot": "だから",
+    "printedOutsideOwnOptions": true,
+    "authoredOrder": "nothing is printed at the second slot in the first prompt; the «Перевод» follows the printed frame; no evidence line or rationale of the first refers to the second slot or names what it holds.",
+    "reverse": "Out of order, the second's «Перевод» renders its own printed word at the first slot (だから); it never prints the first key.",
+    "finding": "no disclosure found"
+   },
+   {
+    "first": "bakery-afternoon-a",
+    "second": "bakery-afternoon-b",
+    "keys": [
+     "その結果",
+     "そこで"
+    ],
+    "firstPrintsAtSecondSlot": "だから",
+    "secondPrintsAtFirstSlot": "その後",
+    "printedOutsideOwnOptions": true,
+    "authoredOrder": "first's «Перевод» renders the printed partner word «[…]»; no evidence line or rationale of the first refers to the second slot or names what it holds.",
+    "reverse": "Out of order, the second's «Перевод» renders its own printed word at the first slot (その後); it never prints the first key.",
+    "finding": "adapted"
+   },
+   {
+    "first": "weekend-survey-a",
+    "second": "weekend-survey-b",
+    "keys": [
+     "また",
+     "あるいは"
+    ],
+    "firstPrintsAtSecondSlot": null,
+    "secondPrintsAtFirstSlot": "一方",
+    "printedOutsideOwnOptions": true,
+    "authoredOrder": "nothing is printed at the second slot in the first prompt; the «Перевод» follows the printed frame; no evidence line or rationale of the first refers to the second slot or names what it holds.",
+    "reverse": "Out of order, the second's «Перевод» renders its own printed word at the first slot (一方); it never prints the first key.",
+    "finding": "no disclosure found"
+   },
+   {
+    "first": "weekend-survey-a",
+    "second": "weekend-survey-c",
+    "keys": [
+     "また",
+     "つまり"
+    ],
+    "firstPrintsAtSecondSlot": "言いかえれば",
+    "secondPrintsAtFirstSlot": "一方",
+    "printedOutsideOwnOptions": true,
+    "authoredOrder": "first's «Перевод» renders the printed partner word «[…]»; no evidence line or rationale of the first refers to the second slot or names what it holds.",
+    "reverse": "Out of order, the second's «Перевод» renders its own printed word at the first slot (一方); it never prints the first key.",
+    "finding": "adapted"
+   },
+   {
+    "first": "empty-houses-a",
+    "second": "empty-houses-b",
+    "keys": [
+     "なぜなら",
+     "そのため"
+    ],
+    "firstPrintsAtSecondSlot": "そこで",
+    "secondPrintsAtFirstSlot": null,
+    "printedOutsideOwnOptions": true,
+    "authoredOrder": "first's «Перевод» renders the printed partner word «[…]»; no evidence line or rationale of the first refers to the second slot or names what it holds.",
+    "reverse": "Out of order, the second's «Перевод» renders its own printed word at the first slot (nothing printed there); it never prints the first key.",
+    "finding": "adapted"
+   },
+   {
+    "first": "cooking-class-a",
+    "second": "cooking-class-b",
+    "keys": [
+     "ところが",
+     "ところで"
+    ],
+    "firstPrintsAtSecondSlot": "そういえば",
+    "secondPrintsAtFirstSlot": "でも",
+    "printedOutsideOwnOptions": true,
+    "authoredOrder": "first's «Перевод» renders the printed partner word «[…]»; no evidence line or rationale of the first refers to the second slot or names what it holds.",
+    "reverse": "Out of order, the second's «Перевод» renders its own printed word at the first slot (でも); it never prints the first key.",
+    "finding": "adapted"
+   },
+   {
+    "first": "library-rules-b",
+    "second": "library-rules-c",
+    "keys": [
+     "つまり",
+     "あるいは"
+    ],
+    "firstPrintsAtSecondSlot": "か",
+    "secondPrintsAtFirstSlot": "言いかえれば",
+    "printedOutsideOwnOptions": true,
+    "authoredOrder": "first's «Перевод» renders the printed partner word «[…]»; no evidence line or rationale of the first refers to the second slot or names what it holds.",
+    "reverse": "Out of order, the second's «Перевод» renders its own printed word at the first slot (言いかえれば); it never prints the first key.",
+    "finding": "adapted"
+   },
+   {
+    "first": "library-rules-a",
+    "second": "library-rules-c",
+    "keys": [
+     "また",
+     "あるいは"
+    ],
+    "firstPrintsAtSecondSlot": "か",
+    "secondPrintsAtFirstSlot": "それに",
+    "printedOutsideOwnOptions": true,
+    "authoredOrder": "first's «Перевод» renders the printed partner word «[…]»; no evidence line or rationale of the first refers to the second slot or names what it holds.",
+    "reverse": "Out of order, the second's «Перевод» renders its own printed word at the first slot (それに); it never prints the first key.",
+    "finding": "adapted"
+   },
+   {
+    "first": "library-rules-a",
+    "second": "library-rules-b",
+    "keys": [
+     "また",
+     "つまり"
+    ],
+    "firstPrintsAtSecondSlot": "言いかえれば",
+    "secondPrintsAtFirstSlot": "それに",
+    "printedOutsideOwnOptions": true,
+    "authoredOrder": "first's «Перевод» renders the printed partner word «[…]»; no evidence line or rationale of the first refers to the second slot or names what it holds.",
+    "reverse": "Out of order, the second's «Перевод» renders its own printed word at the first slot (それに); it never prints the first key.",
+    "finding": "adapted"
+   },
+   {
+    "first": "trip-email-a",
+    "second": "trip-email-b",
+    "keys": [
+     "ところが",
+     "ところで"
+    ],
+    "firstPrintsAtSecondSlot": "話は変わりますが",
+    "secondPrintsAtFirstSlot": "でも",
+    "printedOutsideOwnOptions": true,
+    "authoredOrder": "first's «Перевод» renders the printed partner word «[…]»; no evidence line or rationale of the first refers to the second slot or names what it holds.",
+    "reverse": "Out of order, the second's «Перевод» renders its own printed word at the first slot (でも); it never prints the first key.",
+    "finding": "adapted"
+   },
+   {
+    "first": "street-lights-a",
+    "second": "street-lights-b",
+    "keys": [
+     "その結果",
+     "すると"
+    ],
+    "firstPrintsAtSecondSlot": "驚いたことに",
+    "secondPrintsAtFirstSlot": "そのおかげで",
+    "printedOutsideOwnOptions": true,
+    "authoredOrder": "first's «Перевод» renders the printed partner word as printed (not a near-synonym of the second key); no evidence line or rationale of the first refers to the second slot or names what it holds.",
+    "reverse": "Out of order, the second's «Перевод» renders its own printed word at the first slot (そのおかげで); it never prints the first key.",
+    "finding": "no disclosure found"
+   },
+   {
+    "first": "kitten-garden-a",
+    "second": "kitten-garden-b",
+    "keys": [
+     "すると",
+     "そこで"
+    ],
+    "firstPrintsAtSecondSlot": "だから",
+    "secondPrintsAtFirstSlot": "見ると",
+    "printedOutsideOwnOptions": true,
+    "authoredOrder": "first's «Перевод» renders the printed partner word «[…]»; no evidence line or rationale of the first refers to the second slot or names what it holds.",
+    "reverse": "Out of order, the second's «Перевод» renders its own printed word at the first slot (見ると); it never prints the first key.",
+    "finding": "adapted"
+   },
+   {
+    "first": "old-cinema-a",
+    "second": "old-cinema-b",
+    "keys": [
+     "一方で",
+     "代わりに"
+    ],
+    "firstPrintsAtSecondSlot": "のではなく",
+    "secondPrintsAtFirstSlot": "が",
+    "printedOutsideOwnOptions": true,
+    "authoredOrder": "first's «Перевод» renders the printed partner word «[…]»; no evidence line or rationale of the first refers to the second slot or names what it holds.",
+    "reverse": "Out of order, the second's «Перевод» renders its own printed word at the first slot (が); it never prints the first key.",
+    "finding": "adapted"
+   },
+   {
+    "first": "sisters-study-a",
+    "second": "sisters-study-b",
+    "keys": [
+     "一方で",
+     "代わりに"
+    ],
+    "firstPrintsAtSecondSlot": "のではなく",
+    "secondPrintsAtFirstSlot": "が",
+    "printedOutsideOwnOptions": true,
+    "authoredOrder": "first's «Перевод» renders the printed partner word «[…]»; no evidence line or rationale of the first refers to the second slot or names what it holds.",
+    "reverse": "Out of order, the second's «Перевод» renders its own printed word at the first slot (が); it never prints the first key.",
+    "finding": "adapted"
+   }
+  ],
+  "exercises": [
+   {
+    "index": 0,
+    "id": "connected-text-grammar-intermediate-bakery-afternoon-a",
+    "relationship": "what-follows",
+    "jlpt": 3,
+    "key": {
+     "id": "outcome",
+     "label": "その結果"
+    },
+    "additionalCorrect": [
+     "すると"
+    ],
+    "cue": {
+     "candidates": "すると / その結果 / そこで",
+     "uses": 5,
+     "singleton": false,
+     "keyPosition": 2
+    },
+    "glossSpans": 40,
+    "contextualGlossNotes": 7,
+    "hintsInspected": "試し «проба (試しに — на пробу)», 安く «здесь — 安くする: сделать дешевле», 増え «здесь — соединительная форма», 減りました «здесь — прошедшее время» give the printed facts only; no gloss names a result, a sequence or a chosen step.",
+    "combinedHints": "Together the glosses say that a trial price cut was made and customers rose; that is the passage itself and does not choose between その結果/すると (both accepted) and そこで.",
+    "sharedContextPartners": [
+     "bakery-afternoon-b"
+    ],
+    "alternateAnswerFeedback": "すると (additionalCorrectOptions) has «Тоже верно: …»; the explanation names it as accepted; the evidence line is neutral between the two correct answers, so feedback reached from either is true.",
+    "adaptations": [
+     "Partner slot (b) is printed だから in this prompt; the «Перевод» renders it «[…]»."
+    ],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 1,
+    "id": "connected-text-grammar-intermediate-bakery-afternoon-b",
+    "relationship": "what-follows",
+    "jlpt": 3,
+    "key": {
+     "id": "response-step",
+     "label": "そこで"
+    },
+    "additionalCorrect": [],
+    "cue": {
+     "candidates": "すると / そこで",
+     "uses": 1,
+     "singleton": true,
+     "keyPosition": 2
+    },
+    "glossSpans": 41,
+    "contextualGlossNotes": 7,
+    "hintsInspected": "その後 «после этого» glosses a word printed at partner a's slot (immutable prompt); 来月, 午後, 三時, 安く, 思います «думать», 多く, 方 «человек; люди» are lexical; 方 lost its honorific note (register is not tested here, but no gloss marks style).",
+    "combinedHints": "No gloss says the next sentence is a decision or a plan; 思います is translated «думать» only.",
+    "sharedContextPartners": [
+     "bakery-afternoon-a"
+    ],
+    "alternateAnswerFeedback": "One correct answer; both rationales are about this passage.",
+    "adaptations": [
+     "Singleton cue «すると / そこで» (key second); identical Russian template."
+    ],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 2,
+    "id": "connected-text-grammar-intermediate-kitten-garden-a",
+    "relationship": "what-follows",
+    "jlpt": 3,
+    "key": {
+     "id": "next-event",
+     "label": "すると"
+    },
+    "additionalCorrect": [],
+    "cue": {
+     "candidates": "すると / その結果 / そこで",
+     "uses": 5,
+     "singleton": false,
+     "keyPosition": 1
+    },
+    "glossSpans": 35,
+    "contextualGlossNotes": 9,
+    "hintsInspected": "開けてみた «здесь — попробовать открыть (прошедшее время)», 震えていた «здесь — длительное действие в прошлом», 子猫, 一匹 are lexical/aspectual; no gloss says 'found' or 'saw'.",
+    "combinedHints": "The glosses do not encode discovery; the sentence after the blank does (as in the Japanese).",
+    "sharedContextPartners": [
+     "kitten-garden-b"
+    ],
+    "alternateAnswerFeedback": "One correct answer.",
+    "adaptations": [
+     "Partner slot (b) is printed だから; the «Перевод» renders it «[…]».",
+     "Article l193 prints 古い箱のふたを開けてみた。すると、… (partial priming, articlePriming)."
+    ],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 3,
+    "id": "connected-text-grammar-intermediate-kitten-garden-b",
+    "relationship": "what-follows",
+    "jlpt": 3,
+    "key": {
+     "id": "response-step",
+     "label": "そこで"
+    },
+    "additionalCorrect": [],
+    "cue": {
+     "candidates": "すると / その結果 / そこで",
+     "uses": 5,
+     "singleton": false,
+     "keyPosition": 3
+    },
+    "glossSpans": 36,
+    "contextualGlossNotes": 10,
+    "hintsInspected": "見ると «здесь — 見ると: посмотрев» glosses the word printed at partner a's slot (immutable prompt); 病気, なって «здесь — て-форма», 包んで, 入れた are lexical.",
+    "combinedHints": "No gloss says the narrator decided or acted in response; the conditional 'if left, it may fall ill' is printed Japanese.",
+    "sharedContextPartners": [
+     "kitten-garden-a"
+    ],
+    "alternateAnswerFeedback": "One correct answer.",
+    "adaptations": [],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 4,
+    "id": "connected-text-grammar-intermediate-street-lights-a",
+    "relationship": "what-follows",
+    "jlpt": 3,
+    "key": {
+     "id": "outcome",
+     "label": "その結果"
+    },
+    "additionalCorrect": [
+     "すると"
+    ],
+    "cue": {
+     "candidates": "すると / その結果 / そこで",
+     "uses": 5,
+     "singleton": false,
+     "keyPosition": 2
+    },
+    "glossSpans": 45,
+    "contextualGlossNotes": 9,
+    "hintsInspected": "つけられた «здесь — страдательный залог, прошедшее время» (voice is not tested in this item); 増え, なった tense notes; 驚いた «удивляться» belongs to the printed 驚いたことに at partner b's slot.",
+    "combinedHints": "No gloss names a result or a deliberate step.",
+    "sharedContextPartners": [
+     "street-lights-b"
+    ],
+    "alternateAnswerFeedback": "すると (additionalCorrectOptions) has «Тоже верно: …» and the explanation accepts it; feedback from either answer is true. Partner b's key is also すると; a's feedback affirms すると only for a's own slot (source membership, preserved).",
+    "adaptations": [
+     "Partner slot (b) is printed 驚いたことに (stance adverbial, not a near-synonym of any candidate); kept as «К моему удивлению»."
+    ],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 5,
+    "id": "connected-text-grammar-intermediate-street-lights-b",
+    "relationship": "what-follows",
+    "jlpt": 3,
+    "key": {
+     "id": "next-event",
+     "label": "すると"
+    },
+    "additionalCorrect": [],
+    "cue": {
+     "candidates": "すると / その結果 / そこで",
+     "uses": 5,
+     "singleton": false,
+     "keyPosition": 1
+    },
+    "glossSpans": 45,
+    "contextualGlossNotes": 8,
+    "hintsInspected": "歩いてみた «здесь — попробовать пройти (прошедшее время)», 思っていた «здесь — думал до этого (прошедшее время)», ずっと, 明るく are lexical; そのおかげで at partner a's slot is printed Japanese.",
+    "combinedHints": "No gloss says the narrator found or noticed something.",
+    "sharedContextPartners": [
+     "street-lights-a"
+    ],
+    "alternateAnswerFeedback": "One correct answer.",
+    "adaptations": [
+     "Gloss 思っていた changed from «длительное действие в прошлом» to «думал до этого (прошедшее время)» for accuracy (every occurrence in this set)."
+    ],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 6,
+    "id": "connected-text-grammar-intermediate-trip-email-a",
+    "relationship": "expectation-or-topic",
+    "jlpt": 3,
+    "key": {
+     "id": "contrary-outcome",
+     "label": "ところが"
+    },
+    "additionalCorrect": [],
+    "cue": {
+     "candidates": "ところが / ところで",
+     "uses": 4,
+     "singleton": false,
+     "keyPosition": 1
+    },
+    "glossSpans": 37,
+    "contextualGlossNotes": 7,
+    "hintsInspected": "言っていました «здесь — длительное действие в прошлом», 着いてみる «здесь — 着いてみると: когда приехали», 晴れて, 見えました are lexical/aspectual.",
+    "combinedHints": "No gloss says 'however' or 'contrary to the forecast'.",
+    "sharedContextPartners": [
+     "trip-email-b"
+    ],
+    "alternateAnswerFeedback": "One correct answer.",
+    "adaptations": [
+     "Partner slot (b) is printed 話は変わりますが; the «Перевод» renders it «[…]»."
+    ],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 7,
+    "id": "connected-text-grammar-intermediate-trip-email-b",
+    "relationship": "expectation-or-topic",
+    "jlpt": 3,
+    "key": {
+     "id": "topic-change",
+     "label": "ところで"
+    },
+    "additionalCorrect": [],
+    "cue": {
+     "candidates": "ところが / ところで",
+     "uses": 4,
+     "singleton": false,
+     "keyPosition": 2
+    },
+    "glossSpans": 35,
+    "contextualGlossNotes": 7,
+    "hintsInspected": "出してくれました «подавать (блюдо); здесь — прошедшее время» carries no beneficiary note; 来られ «здесь — мочь прийти», 会いたがっています «здесь — хотят увидеть»; でも at partner a's slot is printed Japanese.",
+    "combinedHints": "No gloss marks a topic change.",
+    "sharedContextPartners": [
+     "trip-email-a"
+    ],
+    "alternateAnswerFeedback": "One correct answer.",
+    "adaptations": [],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 8,
+    "id": "connected-text-grammar-intermediate-cooking-class-a",
+    "relationship": "expectation-or-topic",
+    "jlpt": 3,
+    "key": {
+     "id": "contrary-outcome",
+     "label": "ところが"
+    },
+    "additionalCorrect": [],
+    "cue": {
+     "candidates": "ところが / ところで",
+     "uses": 4,
+     "singleton": false,
+     "keyPosition": 1
+    },
+    "glossSpans": 29,
+    "contextualGlossNotes": 8,
+    "hintsInspected": "聞いていた «слышать; здесь — прошедшее время»; 初心者, 向け, 簡単な, 速くて, 大変, 焼けた are lexical.",
+    "combinedHints": "The glosses give the printed facts ('easy class', 'fast explanation', 'hard'); the expectation/outcome contrast is in the Japanese.",
+    "sharedContextPartners": [
+     "cooking-class-b"
+    ],
+    "alternateAnswerFeedback": "One correct answer.",
+    "adaptations": [
+     "Partner slot (b) is printed そういえば; the «Перевод» renders it «[…]».",
+     "Gloss 聞いていた: «длительное действие в прошлом» → «прошедшее время» (inaccurate aspect; a draft «слышал заранее» was rejected because «заранее» would prime ておいた in cold-drinks).",
+     "Article l212 prints 簡単な試験だと聞いていた。ところが、… (partial priming, articlePriming)."
+    ],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 9,
+    "id": "connected-text-grammar-intermediate-cooking-class-b",
+    "relationship": "expectation-or-topic",
+    "jlpt": 3,
+    "key": {
+     "id": "topic-change",
+     "label": "ところで"
+    },
+    "additionalCorrect": [],
+    "cue": {
+     "candidates": "ところが / ところで",
+     "uses": 4,
+     "singleton": false,
+     "keyPosition": 2
+    },
+    "glossSpans": 29,
+    "contextualGlossNotes": 8,
+    "hintsInspected": "悪くなかった «здесь — отрицание, прошедшее время», 何時, 待ち合わせる are lexical; でも at partner a's slot is printed Japanese.",
+    "combinedHints": "No gloss marks a topic change.",
+    "sharedContextPartners": [
+     "cooking-class-a"
+    ],
+    "alternateAnswerFeedback": "One correct answer.",
+    "adaptations": [
+     "The dialogue «Перевод» is rendered «„…“ — „…?“ — „…“» (glossaryNotes)."
+    ],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 10,
+    "id": "connected-text-grammar-intermediate-library-rules-a",
+    "relationship": "restate-add-or",
+    "jlpt": 3,
+    "key": {
+     "id": "addition",
+     "label": "また"
+    },
+    "additionalCorrect": [],
+    "cue": {
+     "candidates": "つまり / また / あるいは",
+     "uses": 6,
+     "singleton": false,
+     "keyPosition": 2
+    },
+    "glossSpans": 35,
+    "contextualGlossNotes": 6,
+    "hintsInspected": "借りられる «здесь — можно брать», 延びる; 言いかえれば «здесь — 言いかえれば: иначе говоря» glosses the word printed at partner b's slot (immutable prompt, immutablePromptLimitations).",
+    "combinedHints": "No gloss in a's own sentence says 'also' or 'in addition'.",
+    "sharedContextPartners": [
+     "library-rules-c",
+     "library-rules-b"
+    ],
+    "alternateAnswerFeedback": "One correct answer.",
+    "adaptations": [
+     "Partner slots: b printed 言いかえれば and c printed か; both rendered «[…]» in the «Перевод».",
+     "The つまり rationale drops the source's 'the summary comes next'; the evidence drops 'the next sentence sums both up' (partner reference)."
+    ],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 11,
+    "id": "connected-text-grammar-intermediate-library-rules-b",
+    "relationship": "restate-add-or",
+    "jlpt": 3,
+    "key": {
+     "id": "restatement",
+     "label": "つまり"
+    },
+    "additionalCorrect": [],
+    "cue": {
+     "candidates": "つまり / また / あるいは",
+     "uses": 6,
+     "singleton": false,
+     "keyPosition": 1
+    },
+    "glossSpans": 34,
+    "contextualGlossNotes": 5,
+    "hintsInspected": "なお «обратите внимание; к сведению» (a draft «кроме того» would have primed また); 置いておける «здесь — можно держать»; それに at partner a's slot is printed Japanese.",
+    "combinedHints": "No gloss says 'in other words'.",
+    "sharedContextPartners": [
+     "library-rules-c",
+     "library-rules-a"
+    ],
+    "alternateAnswerFeedback": "One correct answer.",
+    "adaptations": [
+     "Partner slot (c) is printed か; the «Перевод» renders it «[…]»."
+    ],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 12,
+    "id": "connected-text-grammar-intermediate-library-rules-c",
+    "relationship": "restate-add-or",
+    "jlpt": 3,
+    "key": {
+     "id": "alternative",
+     "label": "あるいは"
+    },
+    "additionalCorrect": [],
+    "cue": {
+     "candidates": "つまり / また / あるいは",
+     "uses": 6,
+     "singleton": false,
+     "keyPosition": 3
+    },
+    "glossSpans": 35,
+    "contextualGlossNotes": 6,
+    "hintsInspected": "どちらか «одно из двух» is kept: it glosses the printed context word the learner must read; it is not the tested connective and the Japanese どちらか carries the same meaning. 言いかえれば at partner b's slot is printed Japanese.",
+    "combinedHints": "Kept as context evidence; no gloss renders the blank.",
+    "sharedContextPartners": [
+     "library-rules-b",
+     "library-rules-a"
+    ],
+    "alternateAnswerFeedback": "One correct answer.",
+    "adaptations": [],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 13,
+    "id": "connected-text-grammar-intermediate-weekend-survey-a",
+    "relationship": "restate-add-or",
+    "jlpt": 3,
+    "key": {
+     "id": "addition",
+     "label": "また"
+    },
+    "additionalCorrect": [],
+    "cue": {
+     "candidates": "つまり / また / あるいは",
+     "uses": 6,
+     "singleton": false,
+     "keyPosition": 2
+    },
+    "glossSpans": 35,
+    "contextualGlossNotes": 5,
+    "hintsInspected": "多かった, いなかった, 答えた tense notes; 言いかえれば «иначе говоря» glosses the word printed at partner c's slot (immutable prompt).",
+    "combinedHints": "No gloss in a's own sentence says 'also'.",
+    "sharedContextPartners": [
+     "weekend-survey-b",
+     "weekend-survey-c"
+    ],
+    "alternateAnswerFeedback": "One correct answer.",
+    "adaptations": [
+     "Partner c printed 言いかえれば → «[…]». Partner b's slot is empty in a's prompt; «либо … либо» renders the printed か…か frame faithfully (the frame is also printed in b and is b's evidence)."
+    ],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 14,
+    "id": "connected-text-grammar-intermediate-weekend-survey-b",
+    "relationship": "restate-add-or",
+    "jlpt": 3,
+    "key": {
+     "id": "alternative",
+     "label": "あるいは"
+    },
+    "additionalCorrect": [],
+    "cue": {
+     "candidates": "つまり / また / あるいは",
+     "uses": 6,
+     "singleton": false,
+     "keyPosition": 3
+    },
+    "glossSpans": 36,
+    "contextualGlossNotes": 5,
+    "hintsInspected": "書いて «здесь — て-форма», 出す «сдавать; подавать», 送る are lexical; 一方 at partner a's slot is printed Japanese.",
+    "combinedHints": "No gloss renders か as 'or' (か is not a span).",
+    "sharedContextPartners": [
+     "weekend-survey-c",
+     "weekend-survey-a"
+    ],
+    "alternateAnswerFeedback": "One correct answer.",
+    "adaptations": [
+     "Partner c printed 言いかえれば → «[…]».",
+     "Article l232 prints 〜か、あるいは〜かして (partial priming)."
+    ],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 15,
+    "id": "connected-text-grammar-intermediate-weekend-survey-c",
+    "relationship": "restate-add-or",
+    "jlpt": 3,
+    "key": {
+     "id": "restatement",
+     "label": "つまり"
+    },
+    "additionalCorrect": [],
+    "cue": {
+     "candidates": "つまり / また / あるいは",
+     "uses": 6,
+     "singleton": false,
+     "keyPosition": 1
+    },
+    "glossSpans": 35,
+    "contextualGlossNotes": 4,
+    "hintsInspected": "二人, 残り, 八人, 答えた, 過ごしている are lexical; 一方 at partner a's slot is printed Japanese.",
+    "combinedHints": "No gloss says 'in other words'.",
+    "sharedContextPartners": [
+     "weekend-survey-b",
+     "weekend-survey-a"
+    ],
+    "alternateAnswerFeedback": "One correct answer.",
+    "adaptations": [],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 16,
+    "id": "connected-text-grammar-intermediate-early-train-a",
+    "relationship": "contrary-or-confirmed",
+    "jlpt": 3,
+    "key": {
+     "id": "contrary-result",
+     "label": "かえって"
+    },
+    "additionalCorrect": [],
+    "cue": {
+     "candidates": "かえって / やはり",
+     "uses": 4,
+     "singleton": false,
+     "keyPosition": 1
+    },
+    "glossSpans": 32,
+    "contextualGlossNotes": 8,
+    "hintsInspected": "出てみた «здесь — попробовать выйти (прошедшее время)», 座れる «здесь — мочь сесть», 思った, 混んでいて, 結局 «в конце концов; в итоге» (printed in the shared text, not at a slot).",
+    "combinedHints": "No gloss says 'on the contrary' or 'as expected'.",
+    "sharedContextPartners": [
+     "early-train-b"
+    ],
+    "alternateAnswerFeedback": "One correct answer.",
+    "adaptations": [
+     "Partner b's slot is empty in a's prompt; «как обычно» renders the printed いつものように."
+    ],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 17,
+    "id": "connected-text-grammar-intermediate-early-train-b",
+    "relationship": "contrary-or-confirmed",
+    "jlpt": 3,
+    "key": {
+     "id": "confirmed-expectation",
+     "label": "やはり"
+    },
+    "additionalCorrect": [],
+    "cue": {
+     "candidates": "かえって / やはり",
+     "uses": 4,
+     "singleton": false,
+     "keyPosition": 2
+    },
+    "glossSpans": 32,
+    "contextualGlossNotes": 8,
+    "hintsInspected": "いつも «всегда; обычно» glosses printed いつものように, the item's evidence; 混んでいた «здесь — прошедшее время» (was «длительное действие в прошлом»), 元 «прежний».",
+    "combinedHints": "Lexical evidence kept; no gloss renders the blank or 'as expected'.",
+    "sharedContextPartners": [
+     "early-train-a"
+    ],
+    "alternateAnswerFeedback": "One correct answer.",
+    "adaptations": [
+     "Gloss 混んでいた: «длительное действие в прошлом» → «прошедшее время» (a state, not an action)."
+    ],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 18,
+    "id": "connected-text-grammar-intermediate-sweater-wash-a",
+    "relationship": "contrary-or-confirmed",
+    "jlpt": 3,
+    "key": {
+     "id": "contrary-result",
+     "label": "かえって"
+    },
+    "additionalCorrect": [],
+    "cue": {
+     "candidates": "かえって / やはり",
+     "uses": 4,
+     "singleton": false,
+     "keyPosition": 1
+    },
+    "glossSpans": 35,
+    "contextualGlossNotes": 11,
+    "hintsInspected": "洗ってみた, 入れれば «здесь — если положить», 残っていて, 見える, なって; 書いてあった «здесь — было написано» is a non-tested てあった.",
+    "combinedHints": "No gloss says 'on the contrary'.",
+    "sharedContextPartners": [
+     "sweater-wash-b"
+    ],
+    "alternateAnswerFeedback": "One correct answer.",
+    "adaptations": [
+     "Partner slot (b) is printed 結局; the «Перевод» renders it «[…]»."
+    ],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 19,
+    "id": "connected-text-grammar-intermediate-sweater-wash-b",
+    "relationship": "contrary-or-confirmed",
+    "jlpt": 3,
+    "key": {
+     "id": "confirmed-expectation",
+     "label": "やはり"
+    },
+    "additionalCorrect": [],
+    "cue": {
+     "candidates": "かえって / やはり",
+     "uses": 4,
+     "singleton": false,
+     "keyPosition": 2
+    },
+    "glossSpans": 34,
+    "contextualGlossNotes": 11,
+    "hintsInspected": "決まった «здесь — установленный», とおり «как; так, как», 一番 are lexical.",
+    "combinedHints": "No gloss says 'after all' or 'as expected'.",
+    "sharedContextPartners": [
+     "sweater-wash-a"
+    ],
+    "alternateAnswerFeedback": "One correct answer.",
+    "adaptations": [],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 20,
+    "id": "connected-text-grammar-intermediate-old-cinema-a",
+    "relationship": "both-sides-or-instead",
+    "jlpt": 3,
+    "key": {
+     "id": "parallel-side",
+     "label": "一方で"
+    },
+    "additionalCorrect": [],
+    "cue": {
+     "candidates": "一方で / 代わりに",
+     "uses": 4,
+     "singleton": false,
+     "keyPosition": 1
+    },
+    "glossSpans": 38,
+    "contextualGlossNotes": 4,
+    "hintsInspected": "残念がっている, 楽しみ «то, чего с радостью ждут», 建て直す; 行かなければならない «здесь — придётся ехать» keeps necessity, which is not tested here.",
+    "combinedHints": "No gloss says 'while' or 'instead'.",
+    "sharedContextPartners": [
+     "old-cinema-b"
+    ],
+    "alternateAnswerFeedback": "One correct answer.",
+    "adaptations": [
+     "Partner slot (b) is printed のではなく; the «Перевод» renders the frame «восстанавливать кинотеатр […] на том же месте …»."
+    ],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 21,
+    "id": "connected-text-grammar-intermediate-old-cinema-b",
+    "relationship": "both-sides-or-instead",
+    "jlpt": 3,
+    "key": {
+     "id": "replacement",
+     "label": "代わりに"
+    },
+    "additionalCorrect": [],
+    "cue": {
+     "candidates": "一方で / 代わりに",
+     "uses": 4,
+     "singleton": false,
+     "keyPosition": 2
+    },
+    "glossSpans": 38,
+    "contextualGlossNotes": 4,
+    "hintsInspected": "建て直す «перестраивать; восстанавливать (здание)», 同じ, 場所, 作る are lexical; が at partner a's slot is printed Japanese.",
+    "combinedHints": "No gloss says 'instead'.",
+    "sharedContextPartners": [
+     "old-cinema-a"
+    ],
+    "alternateAnswerFeedback": "One correct answer.",
+    "adaptations": [],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 22,
+    "id": "connected-text-grammar-intermediate-sisters-study-a",
+    "relationship": "both-sides-or-instead",
+    "jlpt": 3,
+    "key": {
+     "id": "parallel-side",
+     "label": "一方で"
+    },
+    "additionalCorrect": [],
+    "cue": {
+     "candidates": "一方で / 代わりに",
+     "uses": 4,
+     "singleton": false,
+     "keyPosition": 1
+    },
+    "glossSpans": 40,
+    "contextualGlossNotes": 5,
+    "hintsInspected": "起きて «вставать; не ложиться», 苦手, 書いている «здесь — процесс продолжается», 言われる «здесь — мне говорят» (voice is not tested here).",
+    "combinedHints": "No gloss says 'while' or 'instead'.",
+    "sharedContextPartners": [
+     "sisters-study-b"
+    ],
+    "alternateAnswerFeedback": "One correct answer.",
+    "adaptations": [
+     "Partner slot (b) is printed のではなく; the «Перевод» renders «Ходить на занятия до обеда […] …».",
+     "Russian: «тогда как я же обычно» → «тогда как я обычно» (redundant «же»; also in b's «а я обычно»)."
+    ],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 23,
+    "id": "connected-text-grammar-intermediate-sisters-study-b",
+    "relationship": "both-sides-or-instead",
+    "jlpt": 3,
+    "key": {
+     "id": "replacement",
+     "label": "代わりに"
+    },
+    "additionalCorrect": [],
+    "cue": {
+     "candidates": "一方で / 代わりに",
+     "uses": 4,
+     "singleton": false,
+     "keyPosition": 2
+    },
+    "glossSpans": 40,
+    "contextualGlossNotes": 5,
+    "hintsInspected": "午前中, 授業, 出る «выходить; присутствовать» are lexical; が at partner a's slot is printed Japanese.",
+    "combinedHints": "No gloss says 'instead'.",
+    "sharedContextPartners": [
+     "sisters-study-a"
+    ],
+    "alternateAnswerFeedback": "One correct answer.",
+    "adaptations": [],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 24,
+    "id": "connected-text-grammar-intermediate-bike-station-a",
+    "relationship": "opening-and-closing",
+    "jlpt": 3,
+    "key": {
+     "id": "consequence-opener",
+     "label": "そのため"
+    },
+    "additionalCorrect": [],
+    "cue": {
+     "candidates": "なぜなら / そのため",
+     "uses": 4,
+     "singleton": false,
+     "keyPosition": 2
+    },
+    "glossSpans": 33,
+    "contextualGlossNotes": 2,
+    "hintsInspected": "かかる «занимать (о времени)», 行っている «здесь — регулярно ездить», 着く are lexical.",
+    "combinedHints": "No gloss says 'therefore'.",
+    "sharedContextPartners": [
+     "bike-station-b"
+    ],
+    "alternateAnswerFeedback": "One correct answer.",
+    "adaptations": [
+     "Partner b's slot is empty in a's prompt; «Это потому, что …» renders the printed 〜からだ."
+    ],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 25,
+    "id": "connected-text-grammar-intermediate-bike-station-b",
+    "relationship": "opening-and-closing",
+    "jlpt": 3,
+    "key": {
+     "id": "reason-opener",
+     "label": "なぜなら"
+    },
+    "additionalCorrect": [],
+    "cue": {
+     "candidates": "なぜなら / そのため",
+     "uses": 4,
+     "singleton": false,
+     "keyPosition": 1
+    },
+    "glossSpans": 33,
+    "contextualGlossNotes": 2,
+    "hintsInspected": "ただ «только; однако», 持った «здесь — держа в руках», 危ない are lexical; だから at partner a's slot is printed Japanese.",
+    "combinedHints": "No gloss says 'because'; からだ is not a span.",
+    "sharedContextPartners": [
+     "bike-station-a"
+    ],
+    "alternateAnswerFeedback": "One correct answer.",
+    "adaptations": [],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 26,
+    "id": "connected-text-grammar-intermediate-empty-houses-a",
+    "relationship": "opening-and-closing",
+    "jlpt": 3,
+    "key": {
+     "id": "reason-opener",
+     "label": "なぜなら"
+    },
+    "additionalCorrect": [],
+    "cue": {
+     "candidates": "なぜなら / そのため",
+     "uses": 4,
+     "singleton": false,
+     "keyPosition": 1
+    },
+    "glossSpans": 35,
+    "contextualGlossNotes": 7,
+    "hintsInspected": "増えている «здесь — процесс продолжается», 求めて, 引っ越していった «здесь — уехать (прошедшее время)» are lexical/aspectual.",
+    "combinedHints": "No gloss says 'because'; からである is not a span.",
+    "sharedContextPartners": [
+     "empty-houses-b"
+    ],
+    "alternateAnswerFeedback": "One correct answer.",
+    "adaptations": [
+     "Partner slot (b) is printed そこで; the «Перевод» renders it «[…]»."
+    ],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 27,
+    "id": "connected-text-grammar-intermediate-empty-houses-b",
+    "relationship": "opening-and-closing",
+    "jlpt": 3,
+    "key": {
+     "id": "consequence-opener",
+     "label": "そのため"
+    },
+    "additionalCorrect": [],
+    "cue": {
+     "candidates": "なぜなら / そのため",
+     "uses": 4,
+     "singleton": false,
+     "keyPosition": 2
+    },
+    "glossSpans": 35,
+    "contextualGlossNotes": 7,
+    "hintsInspected": "寂しく, 火事, 心配, 貸し出す, 始めた are lexical.",
+    "combinedHints": "No gloss says 'therefore'.",
+    "sharedContextPartners": [
+     "empty-houses-a"
+    ],
+    "alternateAnswerFeedback": "One correct answer.",
+    "adaptations": [],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 28,
+    "id": "connected-text-grammar-intermediate-hobby-speech",
+    "relationship": "register-unity",
+    "jlpt": 3,
+    "key": {
+     "id": "polite-style",
+     "label": "です"
+    },
+    "additionalCorrect": [],
+    "cue": {
+     "candidates": "である / です",
+     "uses": 4,
+     "singleton": false,
+     "keyPosition": 2
+    },
+    "glossSpans": 36,
+    "contextualGlossNotes": 6,
+    "hintsInspected": "入ってみます «входить; здесь — попробовать войти», 歩きました/飲みました «здесь — прошедшее время»: no gloss names politeness or style.",
+    "combinedHints": "Register is decided by the printed endings, not by any gloss.",
+    "sharedContextPartners": [],
+    "alternateAnswerFeedback": "One correct answer.",
+    "adaptations": [
+     "Register glosses neutralized: 方 «человек; люди», 入ってみます, なります «становиться», 行います «проводить (мероприятие)», お配りします «раздавать», お電話 «телефонный звонок», 皆さん «все; вы все», 混みます «быть многолюдным» (no 'polite'/'humble' notes in this relationship)."
+    ],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 29,
+    "id": "connected-text-grammar-intermediate-goal-essay",
+    "relationship": "register-unity",
+    "jlpt": 3,
+    "key": {
+     "id": "plain-style",
+     "label": "である"
+    },
+    "additionalCorrect": [],
+    "cue": {
+     "candidates": "である / です",
+     "uses": 4,
+     "singleton": false,
+     "keyPosition": 1
+    },
+    "glossSpans": 36,
+    "contextualGlossNotes": 2,
+    "hintsInspected": "作ってきた «здесь — делать всё это время», 出したい «здесь — хотеть подавать», 必要 «необходимый; нужный» (necessity is not tested): no style notes.",
+    "combinedHints": "No gloss marks register.",
+    "sharedContextPartners": [],
+    "alternateAnswerFeedback": "One correct answer.",
+    "adaptations": [],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 30,
+    "id": "connected-text-grammar-intermediate-reading-survey",
+    "relationship": "register-unity",
+    "jlpt": 3,
+    "key": {
+     "id": "plain-style",
+     "label": "である"
+    },
+    "additionalCorrect": [],
+    "cue": {
+     "candidates": "である / です",
+     "uses": 4,
+     "singleton": false,
+     "keyPosition": 1
+    },
+    "glossSpans": 36,
+    "contextualGlossNotes": 5,
+    "hintsInspected": "増えた, 中でも, 目立つ, 並べ始めた, 注目したい: no style notes.",
+    "combinedHints": "No gloss marks register.",
+    "sharedContextPartners": [],
+    "alternateAnswerFeedback": "One correct answer.",
+    "adaptations": [],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 31,
+    "id": "connected-text-grammar-intermediate-cleanup-notice",
+    "relationship": "register-unity",
+    "jlpt": 3,
+    "key": {
+     "id": "polite-style",
+     "label": "です"
+    },
+    "additionalCorrect": [],
+    "cue": {
+     "candidates": "である / です",
+     "uses": 4,
+     "singleton": false,
+     "keyPosition": 2
+    },
+    "glossSpans": 33,
+    "contextualGlossNotes": 4,
+    "hintsInspected": "行います «проводить (мероприятие)», お配りします «раздавать», かまいません «здесь — かまいません: ничего страшного, можно», 参加したい: no polite/humble notes.",
+    "combinedHints": "No gloss marks register.",
+    "sharedContextPartners": [],
+    "alternateAnswerFeedback": "One correct answer.",
+    "adaptations": [],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 32,
+    "id": "connected-text-grammar-intermediate-diary-sister",
+    "relationship": "voice-in-text",
+    "jlpt": 4,
+    "key": {
+     "id": "passive-in-text",
+     "label": "読まれた"
+    },
+    "additionalCorrect": [],
+    "cue": {
+     "candidates": "読まれた / 読ませた",
+     "uses": 2,
+     "singleton": false,
+     "keyPosition": 1
+    },
+    "glossSpans": 29,
+    "contextualGlossNotes": 6,
+    "hintsInspected": "開いた «здесь — открытый», なっていた «здесь — оказаться (в таком состоянии)», 笑った, 恥ずかしくて «здесь — было стыдно», 口をきかなかった.",
+    "combinedHints": "恥ずかしくて and 口をきかなかった are kept as the text's own evidence (the narrator's reaction); no gloss names who read or the voice.",
+    "sharedContextPartners": [],
+    "alternateAnswerFeedback": "One correct answer.",
+    "adaptations": [],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 33,
+    "id": "connected-text-grammar-intermediate-picture-books",
+    "relationship": "voice-in-text",
+    "jlpt": 4,
+    "key": {
+     "id": "causative-in-text",
+     "label": "読ませた"
+    },
+    "additionalCorrect": [],
+    "cue": {
+     "candidates": "読まれた / 読ませた",
+     "uses": 2,
+     "singleton": false,
+     "keyPosition": 2
+    },
+    "glossSpans": 37,
+    "contextualGlossNotes": 6,
+    "hintsInspected": "声に出して «вслух», 読める «здесь — уметь читать», 読んでいる «здесь — теперь регулярно», うれしい «здесь — рад».",
+    "combinedHints": "No gloss names who read or that the narrator had someone read.",
+    "sharedContextPartners": [],
+    "alternateAnswerFeedback": "One correct answer.",
+    "adaptations": [],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 34,
+    "id": "connected-text-grammar-intermediate-meeting-plan",
+    "relationship": "voice-in-text",
+    "jlpt": 4,
+    "key": {
+     "id": "passive-in-text",
+     "label": "注意された"
+    },
+    "additionalCorrect": [],
+    "cue": {
+     "candidates": "注意された / 注意させた",
+     "uses": 1,
+     "singleton": true,
+     "keyPosition": 1
+    },
+    "glossSpans": 32,
+    "contextualGlossNotes": 7,
+    "hintsInspected": "言われた «говорить; здесь — то, что было сказано» (neutral, no 'to me'); 考えていない «здесь — отрицание», なれなかった, 直していく.",
+    "combinedHints": "The glosses do not say who warned whom; 部長に is printed Japanese and fits both options.",
+    "sharedContextPartners": [],
+    "alternateAnswerFeedback": "One correct answer.",
+    "adaptations": [
+     "Singleton cue «注意された / 注意させた» (key first); identical Russian template."
+    ],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 35,
+    "id": "connected-text-grammar-intermediate-dog-walk",
+    "relationship": "voice-in-text",
+    "jlpt": 4,
+    "key": {
+     "id": "causative-in-text",
+     "label": "連れて行かせる"
+    },
+    "additionalCorrect": [],
+    "cue": {
+     "candidates": "連れて行かれる / 連れて行かせる",
+     "uses": 1,
+     "singleton": true,
+     "keyPosition": 2
+    },
+    "glossSpans": 35,
+    "contextualGlossNotes": 6,
+    "hintsInspected": "面倒 «хлопотный; утомительный» kept as context evidence (the brother's attitude is printed Japanese); 歩けなく «здесь — перестать мочь», 楽しそう «здесь — довольный на вид», 安心した.",
+    "combinedHints": "No gloss says who made whom go; voice is not glossed.",
+    "sharedContextPartners": [],
+    "alternateAnswerFeedback": "One correct answer.",
+    "adaptations": [
+     "Singleton cue «連れて行かれる / 連れて行かせる» (key second); identical Russian template."
+    ],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 36,
+    "id": "connected-text-grammar-intermediate-hotel-directions",
+    "relationship": "benefit-direction",
+    "jlpt": 4,
+    "key": {
+     "id": "gave-favor",
+     "label": "あげた"
+    },
+    "additionalCorrect": [],
+    "cue": {
+     "candidates": "あげた / もらった",
+     "uses": 4,
+     "singleton": false,
+     "keyPosition": 1
+    },
+    "glossSpans": 32,
+    "contextualGlossNotes": 5,
+    "hintsInspected": "声をかけられた «здесь — страдательный залог, прошедшее время» (not tested here); 案内して «провожать; показывать дорогу»; 助かりました «получать помощь; спасаться; здесь — прошедшее время» kept as the speaker's printed thanks.",
+    "combinedHints": "No gloss names the beneficiary or a direction of the favour; 助かりました is lexical evidence the Japanese prints.",
+    "sharedContextPartners": [],
+    "alternateAnswerFeedback": "One correct answer.",
+    "adaptations": [],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 37,
+    "id": "connected-text-grammar-intermediate-new-neighbor",
+    "relationship": "benefit-direction",
+    "jlpt": 4,
+    "key": {
+     "id": "received-favor",
+     "label": "もらった"
+    },
+    "additionalCorrect": [],
+    "cue": {
+     "candidates": "あげた / もらった",
+     "uses": 4,
+     "singleton": false,
+     "keyPosition": 2
+    },
+    "glossSpans": 28,
+    "contextualGlossNotes": 4,
+    "hintsInspected": "教えて «рассказывать; учить» (no direction), おかげで «благодаря этому» (printed evidence), 困る.",
+    "combinedHints": "No gloss names who did the favour for whom.",
+    "sharedContextPartners": [],
+    "alternateAnswerFeedback": "One correct answer.",
+    "adaptations": [],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 38,
+    "id": "connected-text-grammar-intermediate-suitcase-sister",
+    "relationship": "benefit-direction",
+    "jlpt": 4,
+    "key": {
+     "id": "gave-favor",
+     "label": "あげた"
+    },
+    "additionalCorrect": [],
+    "cue": {
+     "candidates": "あげた / もらった",
+     "uses": 4,
+     "singleton": false,
+     "keyPosition": 1
+    },
+    "glossSpans": 27,
+    "contextualGlossNotes": 7,
+    "hintsInspected": "貸して «давать на время; одалживать», まだ «ещё; пока (с отрицанием — ещё не)» (about the suitcase being nearly unused, not the tested form), 喜んでいた, 安心して.",
+    "combinedHints": "No gloss names the beneficiary.",
+    "sharedContextPartners": [],
+    "alternateAnswerFeedback": "One correct answer.",
+    "adaptations": [],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 39,
+    "id": "connected-text-grammar-intermediate-bike-repair",
+    "relationship": "benefit-direction",
+    "jlpt": 4,
+    "key": {
+     "id": "received-favor",
+     "label": "もらった"
+    },
+    "additionalCorrect": [],
+    "cue": {
+     "candidates": "あげた / もらった",
+     "uses": 4,
+     "singleton": false,
+     "keyPosition": 2
+    },
+    "glossSpans": 30,
+    "contextualGlossNotes": 10,
+    "hintsInspected": "直して «чинить; ремонтировать», 直してくれて «здесь — て-форма» (no 'for me'), いらない, お礼 «благодарность; подарок в знак благодарности» kept as printed evidence, 持っていこう «здесь — волевая форма».",
+    "combinedHints": "No gloss names the beneficiary; お礼 is the text's own clue.",
+    "sharedContextPartners": [],
+    "alternateAnswerFeedback": "One correct answer.",
+    "adaptations": [
+     "Article l312 prints 先輩に、作文の間違いを直してもらった (partial priming, same verb)."
+    ],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 40,
+    "id": "connected-text-grammar-intermediate-window-wind",
+    "relationship": "state-in-narration",
+    "jlpt": 4,
+    "key": {
+     "id": "natural-state",
+     "label": "開いていた"
+    },
+    "additionalCorrect": [],
+    "cue": {
+     "candidates": "開いていた / 開けてあった",
+     "uses": 1,
+     "singleton": true,
+     "keyPosition": 1
+    },
+    "glossSpans": 37,
+    "contextualGlossNotes": 7,
+    "hintsInspected": "閉めた, 驚いた, 開いてしまった «открываться; здесь — прошедшее время» (the printed intransitive verb; the deciding clue is 風で), 落ちていた «здесь — нападали и лежали».",
+    "combinedHints": "No gloss says 'by itself' or 'on purpose'.",
+    "sharedContextPartners": [],
+    "alternateAnswerFeedback": "One correct answer.",
+    "adaptations": [
+     "Singleton cue «開いていた / 開けてあった» (key first)."
+    ],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 41,
+    "id": "connected-text-grammar-intermediate-classroom-windows",
+    "relationship": "state-in-narration",
+    "jlpt": 4,
+    "key": {
+     "id": "arranged-result",
+     "label": "開けてあった"
+    },
+    "additionalCorrect": [
+     "開いていた"
+    ],
+    "cue": {
+     "candidates": "開いていた / 開けてあった / 開けておいた",
+     "uses": 1,
+     "singleton": true,
+     "keyPosition": 2
+    },
+    "glossSpans": 40,
+    "contextualGlossNotes": 8,
+    "hintsInspected": "開ける (door), まだ «ещё; пока (с отрицанием — ещё не)» (nobody is there yet; not the tested form), 入れかえています «空気を入れかえる — проветривать», 閉めないで «здесь — просьба не делать», 書いてあった «здесь — было написано» (printed non-tested てあった).",
+    "combinedHints": "No gloss says who opened the windows or why.",
+    "sharedContextPartners": [],
+    "alternateAnswerFeedback": "開いていた (additionalCorrectOptions) has «Тоже верно: …» and the explanation accepts it; the key and evidence do not contradict it. Answer id is arranged-result (w33-scope-adjudication-001).",
+    "adaptations": [
+     "Singleton cue «開いていた / 開けてあった / 開けておいた» (key second; the first candidate is the accepted alternative)."
+    ],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 42,
+    "id": "connected-text-grammar-intermediate-kitchen-light",
+    "relationship": "state-in-narration",
+    "jlpt": 4,
+    "key": {
+     "id": "natural-state",
+     "label": "ついていた"
+    },
+    "additionalCorrect": [],
+    "cue": {
+     "candidates": "ついていた / つけてあった",
+     "uses": 1,
+     "singleton": true,
+     "keyPosition": 1
+    },
+    "glossSpans": 37,
+    "contextualGlossNotes": 8,
+    "hintsInspected": "怖く, 開けてみた, いなかった, 出かけた, 消し忘れた «забыть выключить; здесь — прошедшее время» kept as the text's printed clue.",
+    "combinedHints": "No gloss says 'on purpose' or 'left on'.",
+    "sharedContextPartners": [],
+    "alternateAnswerFeedback": "One correct answer.",
+    "adaptations": [
+     "Singleton cue «ついていた / つけてあった» (key first)."
+    ],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 43,
+    "id": "connected-text-grammar-intermediate-late-inn",
+    "relationship": "state-in-narration",
+    "jlpt": 4,
+    "key": {
+     "id": "arranged-result",
+     "label": "つけてあった"
+    },
+    "additionalCorrect": [
+     "ついていた"
+    ],
+    "cue": {
+     "candidates": "ついていた / つけてあった / つけておいた",
+     "uses": 1,
+     "singleton": true,
+     "keyPosition": 2
+    },
+    "glossSpans": 33,
+    "contextualGlossNotes": 7,
+    "hintsInspected": "思っていた «здесь — думал до этого (прошедшее время)», 迎えてくれた «встречать; здесь — прошедшее время» (no beneficiary), 寝ないで «здесь — не ложась», 待っていてくれた «ждать; здесь — длительное действие в прошлом» (no beneficiary), お疲れさま.",
+    "combinedHints": "The waiting staff is printed Japanese evidence; no gloss says the light was left on for the guest.",
+    "sharedContextPartners": [],
+    "alternateAnswerFeedback": "ついていた (additionalCorrectOptions) has «Тоже верно: …» and the explanation accepts it. Answer id is arranged-result (w33-scope-adjudication-001).",
+    "adaptations": [
+     "Singleton cue «ついていた / つけてあった / つけておいた» (key second; the first candidate is the accepted alternative).",
+     "Article l212 also contains 〜ていた。ところが、 (generic overlap only)."
+    ],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 44,
+    "id": "connected-text-grammar-intermediate-guest-room",
+    "relationship": "state-in-narration",
+    "jlpt": 4,
+    "key": {
+     "id": "prepared-action",
+     "label": "開けておいた"
+    },
+    "additionalCorrect": [],
+    "cue": {
+     "candidates": "あいていた / 開けておいた",
+     "uses": 1,
+     "singleton": true,
+     "keyPosition": 2
+    },
+    "glossSpans": 35,
+    "contextualGlossNotes": 7,
+    "hintsInspected": "掃除して, 入れかわる «空気が入れかわる — проветриваться», 準備 «подготовка» (printed last-sentence evidence), 言ってくれた «говорить; здесь — прошедшее время» (no beneficiary), よかった.",
+    "combinedHints": "準備 is kept: the Japanese prints 準備をして; the gloss adds nothing the text does not say.",
+    "sharedContextPartners": [],
+    "alternateAnswerFeedback": "One correct answer.",
+    "adaptations": [
+     "Singleton cue «あいていた / 開けておいた» (key second)."
+    ],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   },
+   {
+    "index": 45,
+    "id": "connected-text-grammar-intermediate-cold-drinks",
+    "relationship": "state-in-narration",
+    "jlpt": 4,
+    "key": {
+     "id": "prepared-action",
+     "label": "冷やしておいた"
+    },
+    "additionalCorrect": [],
+    "cue": {
+     "candidates": "冷えていた / 冷やしておいた",
+     "uses": 1,
+     "singleton": true,
+     "keyPosition": 2
+    },
+    "glossSpans": 33,
+    "contextualGlossNotes": 8,
+    "hintsInspected": "聞いていた «слышать; здесь — прошедшее время», うち «пока; 朝のうちに — пока ещё утро» (printed evidence), かいていて «汗をかく — потеть; здесь — длительное состояние», おいしそう.",
+    "combinedHints": "No gloss says 'in advance'; «заранее» appears only in the post-answer «Перевод».",
+    "sharedContextPartners": [],
+    "alternateAnswerFeedback": "One correct answer.",
+    "adaptations": [
+     "Singleton cue «冷えていた / 冷やしておいた» (key second).",
+     "Gloss 聞いていた neutralized (no «заранее»)."
+    ],
+    "verdict": "no pre-answer disclosure found by the author (choices hidden and shown); immutable-prompt, fixed-order, facet-label and article-priming limits are recorded separately"
+   }
+  ]
+ },
+ "immutablePromptLimitations": [
+  "Pre-answer glosses translate printed words at a partner slot that are near-synonyms of the partner key: 言いかえれば (library-rules-a, library-rules-c, weekend-survey-a, weekend-survey-b: つまり), その後 (bakery-afternoon-b: すると), 見ると (kitten-garden-b: すると), 結局 (in sweater-wash-a only as printed partner word), 一方 (weekend-survey-b/c), おかげで/そのおかげで (street-lights-b; also printed context in new-neighbor and cold-drinks). The Japanese prints them; a span change cannot remove a printed word, and the W27 ruling allows span changes only for answer-bearing spans of the item itself, so the glosses stay lexical.",
+  "Out of order: a later member's «Перевод» renders its own printed word at the earlier slot (for example «Но» for でも in cooking-class-b and trip-email-b, «Поэтому» for だから in bike-station-b, «Благодаря этому» for そのおかげで in street-lights-b, «но» for が in old-cinema-b, «а» for が in sisters-study-b, «Я посмотрел:» for 見ると in kitten-garden-b, «После этого» for その後 in bakery-afternoon-b, «К тому же» for それに in library-rules-b/c). These are near-synonyms of the earlier key; the translation follows the printed Japanese.",
+  "weekend-survey-a/c: the partner b slot is empty and the printed か…か frame itself means 'either … or'; «либо … либо» is its faithful rendering.",
+  "street-lights-a/b and bakery-afternoon-a: すると is an additionalCorrectOption of the a-items and the key of street-lights-b; a-feedback affirms すると for a's own slot only (source membership, preserved)."
+ ],
+ "fixedOrderLimitations": [
+  "Shared passages are authored first-then-second (or a-b-c); once an earlier key is known, the remaining candidates narrow for the later member. This is the source design.",
+  "Facet labels equal construction labels and name the relation of the key (as the source does). If a client shows an item's facet before the answer, the label gives the answer (UNVERIFIED for the client)."
+ ],
+ "spanChanges": {
+  "count": 0,
+  "file": "docs/translation-batches/w33-span-changes.json is not created",
+  "note": "No span is added or removed; every span keeps start, end, text, reading and headword. Disclosure was resolved by Russian gloss wording only."
+ },
+ "plannedAdaptations": [
+  "Cue: one Russian template for all 46 (cueDecision).",
+  "Explanation: «Перевод: «…». » + the Japanese-grounded rule (W21-W31 practice); option rationales start «Подходит:», «Не подходит к этому тексту:», alternative-answer rationales «Тоже верно:».",
+  "Shared passages: an earlier member's «Перевод» replaces a printed partner word that is a near-synonym of a candidate with «[…]»: bakery-a だから, kitten-a だから, trip-a 話は変わりますが, cooking-a そういえば, library-a 言いかえれば and か, library-b か, weekend-a and weekend-b 言いかえれば, sweater-a 結局, old-cinema-a and sisters-a のではなく, empty-houses-a そこで. street-lights-a's 驚いたことに is translated (stance adverbial).",
+  "library-rules-a feedback: partner references removed from the つまり rationale and the evidence line.",
+  "Gloss neutralizations (Russian only): 方, 入ってみます, なります, 行います, お配りします, お電話, 皆さん, 混みます (register); 直してくれて, 迎えてくれた, 言ってくれた, 出してくれました, 待っていてくれた (no beneficiary); 言われた (meeting-plan) and 言われる (sisters-study); 書いてあった «было написано»; 開いてしまった «открываться; здесь — прошедшее время»; なお «обратите внимание; к сведению»; 落ちていた «нападали и лежали»; 聞いていた «прошедшее время».",
+  "Aspect accuracy: 思っていた, 聞いていた, 混んでいた, 困っていた no longer say «длительное действие в прошлом».",
+  "Kept as context evidence (judged, not neutralized): 助かりました, どちらか, 消し忘れた, 寝ないで, 待っていてくれた, 行かなければならない, 面倒, お礼, 準備, 恥ずかしくて, おかげで, 朝のうちに.",
+  "Next: ten internal reasons translated; nine external entries dropped (nextDecisions).",
+  "Article: five restorations only (restorations)."
+ ],
+ "restorations": [
+  {
+   "item": 1,
+   "baseLines": "6-8",
+   "finalLines": "6-8",
+   "base": [
+    "В упражнениях к этой статье — 16 заданий на составление предложения и 12 заданий на итоговую фразу по шести коротким текстам,",
+    "а также 36 заданий на порядок фрагментов с конструкциями N3, которые разобраны в разделе «Порядок фрагментов в предложениях с конструкциями N3».",
+    "Как заполнять пропуск в связном тексте, разобрано в разделе «Прочитайте весь текст, прежде чем заполнять пропуск»."
+   ],
+   "final": [
+    "В упражнениях к этой статье — 16 заданий на составление предложения и 12 заданий на итоговую фразу по шести коротким текстам,",
+    "36 заданий на порядок фрагментов с конструкциями N3, которые разобраны в разделе «Порядок фрагментов в предложениях с конструкциями N3»,",
+    "а также 46 заданий на заполнение пропуска в тексте к разделу «Прочитайте весь текст, прежде чем заполнять пропуск»."
+   ],
+   "decision": "Applies the adjudicated text (w31-author-decisions-adjudication-001 restorationText) word for word; the three lines are rewrapped within themselves so that each section name stays on one line. Both section names stay plain text; no link or fragment is added.",
+   "claims": [
+    {
+     "claim": "46 заданий на заполнение пропуска в тексте",
+     "verified": "46 exercises in the RU set (one blank each)."
+    },
+    {
+     "claim": "16, 12 and 36",
+     "verified": "Unchanged accepted W31 counts; not reopened."
+    }
+   ]
+  },
+  {
+   "item": 2,
+   "baseLines": "182-183",
+   "finalLines": "182-187",
+   "base": [
+    "Решающие сведения в связном тексте могут стоять и после пропуска. Поэтому дочитайте текст до конца,",
+    "прежде чем выбирать."
+   ],
+   "final": [
+    "В наборе связных текстов среднего уровня тексты короткие, примерно 130–200 знаков, и в каждом один пропуск. Если в тексте",
+    "нужно принять несколько решений, из него делают несколько заданий. В каждом из них другое такое место либо напечатано словами,",
+    "которых нет среди вариантов, либо оставлено без связующего слова, поэтому вариант нельзя отбросить лишь потому, что он уже",
+    "встречается в тексте. Большинство пропусков стоит внутри текста, а не в его последнем предложении. Если решающие сведения стоят",
+    "после пропуска, дочитайте текст до конца, прежде чем выбирать. В режиме ввода варианты скрыты, поэтому в строке задания всегда",
+    "перечислены все варианты."
+   ],
+   "decision": "Restores the set description with «среднего уровня» instead of the provisional «уровня N3» (32 N3 + 14 N4 items). Two wording changes from the register, made because measurement contradicted it: the other decision spot is «либо напечатано словами, которых нет среди вариантов, либо оставлено без связующего слова» (register: always printed with a non-candidate), and «в его последнем предложении» (register: «последней строке»; 44 of 46 prompts are one line, so 'last line' would mean the whole text).",
+   "claims": [
+    {
+     "claim": "примерно 130–200 знаков",
+     "verified": "Prompt lengths 128–197 characters with ____; 131–197 with the key filled in."
+    },
+    {
+     "claim": "в каждом один пропуск",
+     "verified": "Every prompt contains ____ exactly once."
+    },
+    {
+     "claim": "несколько решений → несколько заданий",
+     "verified": "13 passages yield 2 or 3 exercises (17 shared-context pairs, intake)."
+    },
+    {
+     "claim": "другое место напечатано словами вне вариантов либо без связующего слова",
+     "verified": "Of 34 directed member pairs, 25 print a word outside the exercise's own option set at the partner slot and 9 print nothing (sharedContextPairs). No candidate label occurs anywhere else in its own prompt."
+    },
+    {
+     "claim": "большинство пропусков не в последнем предложении",
+     "verified": "5 of 46 blanks are in the last sentence (street-lights-b, library-rules-c, weekend-survey-c, sweater-wash-b, bike-station-b)."
+    },
+    {
+     "claim": "решающие сведения после пропуска",
+     "verified": "General advice kept from the accepted base."
+    },
+    {
+     "claim": "в режиме ввода в строке задания перечислены все варианты",
+     "verified": "Every cue prints the complete source candidate list, including additionalCorrectOptions labels (w33-closure-check.py)."
+    }
+   ]
+  },
+  {
+   "item": 3,
+   "baseLines": "284",
+   "finalLines": "288",
+   "base": [
+    "Здесь снова встречаются формы уровня N4, но выбор между ними всё равно требует всего текста."
+   ],
+   "final": [
+    "Некоторые задания снова используют формы уровня N4. Их уровень указан с учётом этого, но выбор всё равно требует всего текста."
+   ],
+   "decision": "Register text unchanged.",
+   "claims": [
+    {
+     "claim": "уровень указан с учётом форм N4",
+     "verified": "The 14 jlpt 4 items are exactly voice-in-text (4), benefit-direction (4) and state-in-narration (6), the relationships that reuse N4 forms; the other 32 are jlpt 3."
+    }
+   ]
+  },
+  {
+   "item": "4-5",
+   "baseLines": "347-351",
+   "finalLines": "351-355",
+   "base": [
+    "Раздел о связных текстах уровня N3 объясняет, как выбрать связующее выражение по остальному тексту (すると, その結果, そこで,",
+    "ところが, ところで, つまり, また, あるいは, かえって, やはり, 一方で, 代わりに, なぜなら〜からだ и そのため),",
+    "как выдержать один стиль во всём тексте (である против です) и как по всему рассказу решить противопоставления уровня N4: страдательный",
+    "залог против побудительного, てあげた против てもらった и ていた, てあった и ておいた. Уровни — редакционная оценка,",
+    "потому что JLPT не публикует официального списка грамматики. В числе источников —"
+   ],
+   "final": [
+    "Раздел о связных текстах среднего уровня отрабатывает выбор связующего выражения по остальному тексту (すると, その結果, そこで,",
+    "ところが, ところで, つまり, また, あるいは, かえって, やはり, 一方で, 代わりに, なぜなら〜からだ и そのため),",
+    "выдерживание одного стиля во всём тексте (である против です) и противопоставления уровня N4, которые решает весь рассказ: страдательный",
+    "залог против побудительного, てあげた против てもらった и ていた, てあった и ておいた. Уровни — редакционная оценка, потому что",
+    "JLPT не публикует официального списка грамматики; задания, где решающая форма относится к N4, помечены уровнем N4. В числе источников —"
+   ],
+   "decision": "Item 4: «уровня N3» → «среднего уровня» (controller note on base l347); «объясняет, как …» → «отрабатывает …» as the register proposes; the connective list (l348) is byte-identical. Item 5: the N4-label clause is restored. The JLPT sentence keeps «редакционная оценка» distinct from any official list. Lines rewrapped inside the range; the source links on l356 onward are unchanged.",
+   "claims": [
+    {
+     "claim": "отрабатывает выбор связующего выражения …",
+     "verified": "The set's 7 jlpt 3 relationships cover exactly the listed connectives and である/です."
+    },
+    {
+     "claim": "противопоставления уровня N4 …",
+     "verified": "voice (passive/causative), benefit (てあげた/てもらった), state (ていた/てあった/ておいた) are the 3 jlpt 4 relationships."
+    },
+    {
+     "claim": "задания, где решающая форма относится к N4, помечены уровнем N4",
+     "verified": "True of the 14 N4 items; the level of the connective items is the source's editorial estimate (limits)."
+    }
+   ]
+  }
+ ],
+ "articlePriming": {
+  "scope": "Only the relations the new set or the restorations introduce; W31's accepted article text is not reopened. The restorations add no Japanese example.",
+  "completed": [],
+  "partial": [
+   {
+    "exercise": "kitten-garden-a",
+    "articleLine": 193,
+    "detail": "古い箱のふたを開けてみた。すると、… — same frame (〜を開けてみた。すると) with other content"
+   },
+   {
+    "exercise": "cooking-class-a",
+    "articleLine": 212,
+    "detail": "簡単な試験だと聞いていた。ところが、… — same frame (easy by hearsay → ところが)"
+   },
+   {
+    "exercise": "weekend-survey-b",
+    "articleLine": 232,
+    "detail": "〜か、あるいは〜かして — same frame"
+   },
+   {
+    "exercise": "bike-repair",
+    "articleLine": 312,
+    "detail": "先輩に、作文の間違いを直してもらった — same verb 直して with もらった"
+   },
+   {
+    "exercise": "hotel-directions",
+    "articleLine": 307,
+    "detail": "説明してあげた — another verb with あげた"
+   },
+   {
+    "exercise": "window-wind, classroom-windows, kitchen-light, late-inn, guest-room, cold-drinks",
+    "articleLines": [
+     319,
+     324,
+     330
+    ],
+    "detail": "折れていた / 並べてあった / コピーしておいた illustrate the three forms with other verbs"
+   }
+  ],
+  "judgment": "These are the lesson's rule examples; none prints an exercise's passage or its accepted answer in that passage. They are recorded, not changed (outside the five ranges)."
+ },
+ "nextDecisions": {
+  "kept": [
+   {
+    "owner": "what-follows",
+    "target": "expectation-or-topic",
+    "importance": 2,
+    "sourceReason": "Continue with ところが and ところで across a passage.",
+    "russianReason": "Продолжите с ところが и ところで в тексте."
+   },
+   {
+    "owner": "expectation-or-topic",
+    "target": "restate-add-or",
+    "importance": 2,
+    "sourceReason": "Continue with つまり, また and あるいは in a passage.",
+    "russianReason": "Продолжите с つまり, また и あるいは в тексте."
+   },
+   {
+    "owner": "restate-add-or",
+    "target": "contrary-or-confirmed",
+    "importance": 2,
+    "sourceReason": "Continue with かえって and やはり.",
+    "russianReason": "Продолжите с かえって и やはり."
+   },
+   {
+    "owner": "contrary-or-confirmed",
+    "target": "both-sides-or-instead",
+    "importance": 2,
+    "sourceReason": "Continue with 一方で and 代わりに in a passage.",
+    "russianReason": "Продолжите с 一方で и 代わりに в тексте."
+   },
+   {
+    "owner": "both-sides-or-instead",
+    "target": "opening-and-closing",
+    "importance": 2,
+    "sourceReason": "Continue with sentence openings that must match their endings.",
+    "russianReason": "Продолжите с началами предложений, которые должны согласовываться с их концом."
+   },
+   {
+    "owner": "opening-and-closing",
+    "target": "register-unity",
+    "importance": 2,
+    "sourceReason": "Continue with keeping one style through a text.",
+    "russianReason": "Продолжите с тем, как выдерживать один стиль во всём тексте."
+   },
+   {
+    "owner": "register-unity",
+    "target": "voice-in-text",
+    "importance": 1,
+    "sourceReason": "Continue with grammar choices decided by the rest of a narrative.",
+    "russianReason": "Продолжите с выбором грамматики, который решает остальной рассказ."
+   },
+   {
+    "owner": "voice-in-text",
+    "target": "benefit-direction",
+    "importance": 2,
+    "sourceReason": "Continue with who did the favour in a narrative.",
+    "russianReason": "Продолжите с тем, кто оказал услугу в рассказе."
+   },
+   {
+    "owner": "benefit-direction",
+    "target": "state-in-narration",
+    "importance": 2,
+    "sourceReason": "Continue with states found or arranged in a narrative.",
+    "russianReason": "Продолжите с состояниями, которые застали или подготовили, в рассказе."
+   },
+   {
+    "owner": "state-in-narration",
+    "target": "what-follows",
+    "importance": 1,
+    "sourceReason": "Return to connectives across a passage.",
+    "russianReason": "Вернитесь к связующим выражениям в тексте."
+   }
+  ],
+  "dropped": [
+   {
+    "owner": "what-follows",
+    "target": "result-topic-connectives-result",
+    "importance": 1,
+    "reason": "destination set absent in RU"
+   },
+   {
+    "owner": "expectation-or-topic",
+    "target": "result-topic-connectives-tokoro-pair",
+    "importance": 1,
+    "reason": "destination set absent in RU"
+   },
+   {
+    "owner": "restate-add-or",
+    "target": "result-topic-connectives-restate",
+    "importance": 1,
+    "reason": "destination set absent in RU"
+   },
+   {
+    "owner": "contrary-or-confirmed",
+    "target": "correction-contrast-connectives-rather-or-contrary",
+    "importance": 1,
+    "reason": "destination set absent in RU"
+   },
+   {
+    "owner": "both-sides-or-instead",
+    "target": "correction-contrast-connectives-both-sides-or-instead",
+    "importance": 1,
+    "reason": "destination set absent in RU"
+   },
+   {
+    "owner": "voice-in-text",
+    "target": "passive-participants-roles",
+    "importance": 1,
+    "reason": "destination set absent in RU"
+   },
+   {
+    "owner": "voice-in-text",
+    "target": "causative-perspective-causative-roles",
+    "importance": 1,
+    "reason": "destination set absent in RU"
+   },
+   {
+    "owner": "benefit-direction",
+    "target": "benefactive-requests-roles",
+    "importance": 1,
+    "reason": "destination set absent in RU"
+   },
+   {
+    "owner": "state-in-narration",
+    "target": "transitivity-results-context",
+    "importance": 1,
+    "reason": "destination set absent in RU"
+   }
+  ],
+  "note": "Nine external entries point to six sets absent in RU (result-topic-connectives, correction-contrast-connectives, passive-participants, causative-perspective, benefactive-requests, transitivity-results); they are dropped without prose mention. The ten internal entries, including the last-to-first loop, keep target, importance and order. No new dependency set or inbound closure is added."
+ },
+ "glossary": [
+  [
+   "passage",
+   "текст"
+  ],
+  [
+   "blank",
+   "пропуск"
+  ],
+  [
+   "candidate",
+   "вариант"
+  ],
+  [
+   "connective",
+   "связующее выражение"
+  ],
+  [
+   "intermediate (set)",
+   "средний уровень / среднего уровня"
+  ],
+  [
+   "narrator",
+   "рассказчик"
+  ],
+  [
+   "plain style (だ／である)",
+   "простой (письменный) стиль"
+  ],
+  [
+   "polite style (です／ます)",
+   "вежливый стиль"
+  ],
+  [
+   "passive",
+   "страдательный залог"
+  ],
+  [
+   "causative",
+   "побудительный залог"
+  ],
+  [
+   "favor",
+   "услуга"
+  ],
+  [
+   "state found (ていた)",
+   "состояние, каким его застали"
+  ],
+  [
+   "arranged result (てあった)",
+   "состояние, созданное намеренно"
+  ],
+  [
+   "preparation (ておいた)",
+   "собственное заранее сделанное действие того, кто готовит"
+  ],
+  [
+   "highlights",
+   "выдвигает на первый план"
+  ],
+  [
+   "restatement",
+   "пересказ"
+  ],
+  [
+   "translation (post-answer)",
+   "Перевод"
+  ]
+ ],
+ "glossaryReused": {
+  "связующее выражение": "W27, W31 article",
+  "простой стиль だ／である; вежливый стиль です／ます": "W31 article l273-285",
+  "страдательный / побудительный залог": "W31 article l286-337",
+  "connective renderings Однако, Кстати, То есть, Кроме того, всё-таки, вместо": "W31 article l189-271 examples",
+  "gloss notes «здесь — прошедшее время», «здесь — て-форма», «здесь — отрицание», «здесь — страдательный залог», «здесь — волевая форма»": "W19-W31 sets"
+ },
+ "glossaryNotes": [
+  "No Japanese form is equated with a Russian case or preposition; «благодаря», «вместо того чтобы», «тогда как» render whole clauses in context.",
+  "Connective renderings in «Перевод»: その結果 «В результате»; すると «И тут оказалось, что…»; printed 見ると «Я посмотрел:»; printed その後 «После этого»; printed そのおかげで «Благодаря этому»; そこで «Поэтому»; ところが «Однако»; ところで «Кстати»; また «Кроме того»; それに «К тому же»; つまり «То есть»; 言いかえれば «Иначе говоря»; なお «Обратите внимание:»; かえって «наоборот»; やはり «как и следовало ожидать» / «всё-таки»; 一方で «тогда как»; 代わりに «вместо того чтобы»; なぜなら «Дело в том, что»; そのため «По этой причине»; printed だから «Поэтому». だから and そこで share «Поэтому»; where a printed partner word would read like the partner key, the earlier member's «Перевод» uses «[…]» instead.",
+  "Ungendered narrators and speakers take masculine past forms (W31 precedent); sisters-study and diary-sister keep the Japanese family roles.",
+  "Inner quotations use „…“ inside «…»; the cooking-class dialogue is «„…“ — „…?“ — „…“».",
+  "«Тоже верно:» opens the four additionalCorrectOptions rationales."
+ ],
+ "englishContentNotes": [
+  "Source article (target l182-187): 'the other spot is printed with wording that is not one of the candidates' is not true of 9 of 34 directed member pairs, where nothing is printed at the partner slot (early-train a/b both ways, sweater-wash-b, weekend-survey-a/c at b's slot, bike-station-a, empty-houses-b). The RU restoration states both cases.",
+  "Source article: 'not in its last line' — 44 of 46 prompts are one line (only cooking-class a/b have three); 'last sentence' is meant (5 of 46 blanks are there).",
+  "Source design: several printed partner words are near-synonyms of the partner key (だから, 結局, 言いかえれば, でも, その後, 見ると, そのおかげで, か, それに), so out-of-order review narrows the earlier answer.",
+  "Source facet labels repeat the construction label and therefore name the key relation.",
+  "Source gloss 'was ...ing' style notes for 思っていた, 聞いていた, 混んでいた, 困っていた describe states or prior thoughts, not ongoing actions.",
+  "The scope table's 'arranged-state' typo is a controller record matter (w33-scope-adjudication-001), not source content."
+ ],
+ "limits": [
+  "No independent review has run; every judgment here is the author's.",
+  "Russian naturalness is the author's judgment; no native-speaker review is claimed.",
+  "Whether the client shows an item's facet before the answer was not checked (UNVERIFIED).",
+  "The level of the 32 connective/register items is the source's editorial estimate; some lists place individual connectives (for example また, すると) at N4.",
+  "Vocabulary coverage records for the 46 exercises are not on this branch; tools/grammar_vocabulary.py check lists them as having no coverage record (controller).",
+  "Leak scans match exact strings; semantic disclosure was judged by reading.",
+  "Validator runs are author checks in this worktree, not CI."
+ ],
+ "authorChecks": {
+  "note": "Run by the author in this worktree on signed checkpoint 2f6688d78e4ccac13019e1682543ab6edfa66701, whose learner bytes (set, article, manifest) are identical to the commit that adds this record; not CI.",
+  "tools/build_manifest.py": "exit 0; 'manifest.json: 7348 files incl. 3 images, 2 scene catalogs, 0 listening passages, 0 curriculum catalogs, 0 listening tasks, version 5d098cc49f3ec1bc'",
+  "docs/translation-batches/w33-closure-check.py --revision HEAD": "exit 0; '{\"revision\": \"2f6688d78e4ccac13019e1682543ab6edfa66701\", \"errors\": []}'",
+  "tools/validate.py": "exit 0; '0 error(s)'",
+  "tools/validate_grammar.py": "exit 0; no output",
+  "tools/validate_grammar_vocabulary.py": "exit 0; no output",
+  "python -m unittest tools.test_w33_closure": "exit 0; 'Ran 11 tests', 'OK'",
+  "tools/grammar_vocabulary.py check": "exit 1; 46 'no coverage record' lines, one per new exercise, then 'Vocabulary coverage: 403/403 reviewed prompts; stage=pilot' (expected before the controller's vocabulary records)",
+  "tools/check_content_budget.py": "exit 0; files 7357, entries 7366, retainedBytes 24319703"
+ }
+}
