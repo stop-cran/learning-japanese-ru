@@ -1,0 +1,52 @@
+{
+ "record": "W39 completed-head technical review 001 capture",
+ "issue": "https://github.com/stop-cran/learning-japanese-ru/issues/220",
+ "reviewedRevision": "979dab13303a2dffc2f42072e070d0ab2f8ca086",
+ "reviewedTree": "c58445f017579521c3e949fd3a21921fe01f2bdf",
+ "publicationBase": "f0b0ac6c2ce383a15ce4b10a4890f20074c094c6",
+ "qualifiedLearnerHead": "2b0ed67ce312eb3b43b53f7cdda2e2f782f31b18",
+ "source": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "reviewer": {
+  "session": "584f9501-eb40-4802-b9f2-4786ec3eb3cc",
+  "projectSession": "8fb7ad8b-c556-4f78-ab0f-22247ec5f275",
+  "creatorAndCoordinator": "d8dfdc1c-09b8-467e-a616-09d9a0dc5d15",
+  "createdAt": "2026-12-12T14:50:19.582Z",
+  "modelFamily": "unverified (Auto mode; the report notes it may differ between passes)",
+  "scope": "One technical reviewer, independent of the author and learner reviewer, in an isolated worktree stacked on the controller branch. No delegation, repository edits or remote writes.",
+  "processDisclosure": "In an earlier pass the reviewer renamed its own worktree's local branch ref with the app tool. That ref was not pushed, and no commit or tracked file changed. The report records this as a breach of the read-only boundary."
+ },
+ "artifacts": [
+  {
+   "path": "docs/translation-batches/w39-final-technical-review-001.md",
+   "operation": "exact",
+   "revision": "2 (supersedes the reviewer's earlier draft)",
+   "deliveredRawBytes": 9970,
+   "deliveredRawSha256": "d1d0c4a329addae1f623b65684559828a2fc0a2dcba376bebee9350b0c198027",
+   "publishedRawBytes": 9970,
+   "publishedRawSha256": "d1d0c4a329addae1f623b65684559828a2fc0a2dcba376bebee9350b0c198027",
+   "encoding": "UTF-8, LF, no BOM"
+  }
+ ],
+ "privateEvidence": "The reviewer's evidence index, read-only audit harness, generation/export outputs and privacy scan remain in its session files and are not committed.",
+ "chronology": [
+  "The reviewer reported T01/T02 by message while generation and export checks were still running; the controller reproduced both on real objects.",
+  "A first complete report (the superseded draft) arrived with its hash. The controller matched it, captured it and committed the T01/T02 correction as 75c5fe09.",
+  "Revision 2 then superseded that draft. The controller matched its delivered size and hash before replacing the capture, and applied revision 2's additional T02 locators."
+ ],
+ "verdict": {
+  "overall": "NEEDS FIX",
+  "correctness": "CLEAN",
+  "coverage": "CLEAN",
+  "technicalConsistency": "NEEDS FIX",
+  "T01": "medium: ledger mode bound the acceptance record by name only and the cue registry to current bytes only",
+  "T02": "low: private reviewer file and directory names in a public review capture"
+ },
+ "disposition": "docs/translation-batches/w39-technical-resolution-001.json",
+ "successorBoundary": "This report and its capture stay immutable. Resolution status is recorded only by the same reviewer's final-delta clearance of the corrected head.",
+ "supersededDraft": {
+  "rawBytes": 10716,
+  "rawSha256": "9a5c185d1a1204093818c4fa87f3d4cb1b10b25f2a3fae9cb84526026e7cabd0",
+  "committedIn": "75c5fe09",
+  "status": "The reviewer replaced this draft with revision 2. It was captured once at 75c5fe09, before revision 2 arrived, and is replaced at the same path. Same findings; revision 2 rates T02 low and adds the process disclosure and the W37 precedents."
+ }
+}

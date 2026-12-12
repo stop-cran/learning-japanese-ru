@@ -82,6 +82,9 @@ CUE_RUN_REMOVALS = {
     "grammar/n5-actions-time.json": {identity: "たことがある" for identity in (
         "n5-time-experience-kyoto", "n5-time-experience-sushi", "n5-time-episode-kyoto", "n5-time-episode-sushi")},
 }
+# The same learner reviewer's recheck accepted exactly this head and delivered exactly this cue registry.
+REVIEWED_HEAD = ("2b0ed67ce312eb3b43b53f7cdda2e2f782f31b18", "216951139f9988df202d74c82722e99eee01094f")
+CUE_REGISTRY_SHA256 = "7b4bda970dd7839c3b429372b7cf8d9560243dde942aa591a9d4637dacf992ca"
 JAPANESE = re.compile(r"[ぁ-ゖァ-ヺ一-龯々〆ー]+")
 RUSSIAN = re.compile("[А-Яа-яЁё]")
 LINK = re.compile(r"(?<!!)\[[^]\n]*\]\(([^()\s]+)\)")
@@ -280,6 +283,76 @@ def ledger_errors(old, new, inputs):
     return errors
 
 
+def acceptance_errors(revision, present, source, russian, prior, omissions, cue_review):
+    """Bind the acceptance record and the cue-registry provenance to the snapshot's actual objects."""
+    if ACCEPTED not in present:
+        return [f"{ACCEPTED}: ledger adoption requires the committed acceptance record"]
+    accepted = json.loads(git("show", f"{revision}:{ACCEPTED}"))
+    errors = [f"acceptance {key} must be {value}" for key, value in {
+        "status": "accepted-for-qualified-source-progress", "sourceCommit": SOURCE,
+        "intakeBaseline": BASE, "cueReview": CUES}.items() if accepted.get(key) != value]
+    evidence = accepted.get("reviewEvidence") or []
+    proposal = accepted.get("proposal") or {}
+    if not evidence:
+        errors.append("acceptance reviewEvidence must name committed records")
+    errors.extend(f"acceptance evidence {p!r} is not in the candidate tree"
+                  for p in (*evidence, accepted.get("controllerResolution"), proposal.get("path")) if p not in present)
+    if proposal.get("path") in present:
+        data = git("show", f"{revision}:{proposal['path']}")
+        if len(data) != proposal.get("rawBytes") or sha256(data).hexdigest() != proposal.get("rawSha256"):
+            errors.append("acceptance proposal bytes differ from the recorded proposal hash")
+    reviewed = accepted.get("reviewedRevision")
+    if (reviewed, accepted.get("reviewedTree")) != REVIEWED_HEAD:
+        errors.append("acceptance must name the independently rechecked learner head and tree")
+    try:
+        resolved = git("rev-parse", "--verify", f"{reviewed}^{{commit}}").decode().strip()
+        tree = git("rev-parse", "--verify", f"{reviewed}^{{tree}}").decode().strip()
+        ancestor = git("merge-base", reviewed, revision).decode().strip()
+        reviewed_bytes = {p: git("show", f"{reviewed}:{p}") for p in source}
+    except Exception:
+        return errors + ["acceptance reviewedRevision is not a readable commit with all seven learner paths"]
+    if resolved != reviewed:
+        errors.append("acceptance reviewedRevision must be a full commit ID")
+    if tree != accepted.get("reviewedTree"):
+        errors.append("acceptance reviewedTree does not match its reviewed commit")
+    if ancestor != reviewed:
+        errors.append("acceptance reviewedRevision must be an ancestor of the candidate")
+    records = accepted.get("records") or {}
+    if set(records) != set(source):
+        errors.append("acceptance records must cover exactly the seven W39 learner paths")
+    for p in sorted(set(records) & set(source)):
+        record = records[p]
+        expected = {
+            "sourceCommit": SOURCE, "sourceRawSha256": sha256(source[p]).hexdigest(),
+            "sourceSha256": sha256(source[p].replace(b"\r\n", b"\n")).hexdigest(),
+            "ruRawSha256": sha256(russian[p]).hexdigest(), "ruGitRawSha256": sha256(russian[p]).hexdigest(),
+            "ruSha256": sha256(russian[p].replace(b"\r\n", b"\n")).hexdigest(),
+            "baseReviewedRawSha256": sha256(prior[p]).hexdigest() if p in prior else None,
+        }
+        errors.extend(f"{p}: acceptance {key} does not match the snapshot"
+                      for key, value in expected.items() if record.get(key) != value)
+        if record.get("omittedOptionalLinks", []) != omissions[p]:
+            errors.append(f"{p}: acceptance omittedOptionalLinks differ from the registered omissions")
+        if reviewed_bytes[p] != russian[p]:
+            errors.append(f"{p}: candidate learner bytes differ from the reviewed revision")
+    if cue_review is None:
+        return errors + ["ledger adoption requires the reviewed cue registry"]
+    if cue_review.get("reviewedRevision") != reviewed:
+        errors.append("cue review must name the accepted reviewed revision")
+    cue_evidence = cue_review.get("reviewEvidence") or []
+    errors.extend(f"cue review evidence {p!r} is not in the candidate tree" for p in cue_evidence if p not in present)
+    derived = cue_review.get("derivedFrom") or {}
+    if derived.get("path") not in present or derived.get("path") not in cue_evidence:
+        errors.append("cue review must derive from a committed reviewer registry named in its evidence")
+    else:
+        data = git("show", f"{revision}:{derived['path']}")
+        if derived.get("rawSha256") != CUE_REGISTRY_SHA256 or sha256(data).hexdigest() != CUE_REGISTRY_SHA256:
+            errors.append("cue review must derive from the exact registry delivered by the learner reviewer")
+        elif json.loads(data).get("sets") != cue_review.get("sets"):
+            errors.append("cue review sets differ from the committed reviewer registry")
+    return errors
+
+
 def snapshot(revision, ledger=False):
     revision = git("rev-parse", "--verify", revision + "^{commit}").decode().strip()
     present = set(git("ls-tree", "-r", "--name-only", "-z", revision).decode().split("\0"))
@@ -345,6 +418,7 @@ def snapshot(revision, ledger=False):
             omissions[p] = [url for url in old_rows[p].get("omittedOptionalLinks", [])
                             if url != "japanese-actions-states-and-time.md"]
         errors.extend(ledger_errors(old, new, {p: (source[p], russian[p], omissions[p]) for p in source}))
+        errors.extend(acceptance_errors(revision, present, source, russian, prior, omissions, cue_review))
         result["verifiedLedger"] = not errors
     return result
 
