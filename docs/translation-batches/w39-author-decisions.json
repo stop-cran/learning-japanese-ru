@@ -1,0 +1,116 @@
+{
+  "record": "W39 learner-author draft decisions; not independent acceptance or accounting adoption",
+  "schemaVersion": 1,
+  "issue": "https://github.com/stop-cran/learning-japanese-ru/issues/220",
+  "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "intakeBaselineCommit": "badac2b66e87a56af0e934e75b61eedb5a7c759c",
+  "authorBaseCommit": "6980e2f978300ee61eb60963b929ab1a01f19544",
+  "scope": "docs/translation-batches/w39-grammar-scope.json",
+  "reviewStatus": "pending-independent-learner-review",
+  "authoredScope": {
+    "grammar/time-linking.json": {
+      "exercises": 38,
+      "spans": 145,
+      "constructions": 19,
+      "relationships": 9,
+      "introductionGroups": 11,
+      "cuePartitions": 26,
+      "formationSingletons": 20
+    },
+    "grammar/n5-actions-time.json": {
+      "exercises": 24,
+      "spans": 46,
+      "constructions": 12,
+      "relationships": 4,
+      "introductionGroups": 4,
+      "proposedCuePartitions": 9,
+      "formationSingletons": 6,
+      "proposedRepeatedMembership": {
+        "aspect": [
+          "n5-time-reading-now",
+          "n5-time-cooking-now",
+          "n5-time-window-open",
+          "n5-time-gate-closed",
+          "n5-time-running-habit",
+          "n5-time-teaching-habit"
+        ],
+        "timeline": [
+          "n5-time-already-lunch",
+          "n5-time-already-homework",
+          "n5-time-still-reading",
+          "n5-time-still-waiting",
+          "n5-time-not-yet-lunch",
+          "n5-time-not-yet-homework",
+          "n5-time-no-longer-working",
+          "n5-time-no-longer-living"
+        ],
+        "experience": [
+          "n5-time-experience-kyoto",
+          "n5-time-experience-sushi",
+          "n5-time-episode-kyoto",
+          "n5-time-episode-sushi"
+        ]
+      },
+      "proposedSingletonMembership": [
+        "n5-time-bed-before",
+        "n5-time-medicine-before",
+        "n5-time-wash-then",
+        "n5-time-eat-then",
+        "n5-time-bus-until",
+        "n5-time-teacher-until"
+      ],
+      "membershipLimit": "These are author proposals only. The independent reviewer must accept the final complete contexts and bind exact IDs and cue hashes."
+    },
+    "articles/japanese-actions-states-and-time.md": {
+      "coverage": "whole-source-article",
+      "visibleJapaneseRuns": 280,
+      "retainedExternalUrls": 16,
+      "retainedLocalOccurrences": 4,
+      "retainedLocalTargets": 3,
+      "noAnchorSubstitutions": 3,
+      "omittedNavigationOccurrences": 17,
+      "omittedNavigationTargets": 9,
+      "lineEndingPolicy": "Russian output is LF. The English source raw CRLF and LF-normalized hash domains remain separate in the scope binding."
+    }
+  },
+  "decisions": [
+    "Translate every field in the scope's learnerFieldMask. Keep all Japanese prompts, IDs, options, accepted forms, levels, order, memberships and four effective prerequisites unchanged.",
+    "Keep all 191 source vocabulary spans, including their offsets, readings and headwords. Translate glosses and add no word links. There are no author span exceptions or independently accepted span changes.",
+    "Formation instructions begin with Образуйте; interpretation and deadline instructions begin with Определите. Preserve the ordered Japanese runs in every cue, including bases, readings, response labels and spelling guidance.",
+    "Keep the 26 source time-linking cue partitions exactly, including all 20 formation singletons. Do not insert assembled option answers into formation instructions.",
+    "Move all 18 N5 solved scene renderings to answer-side explanations. Use the three proposed common operation instructions before answering. Preserve six separate formation instructions with their supplied bases and named constructions.",
+    "Replace the English progressive comparison by the supported distinction between action in progress, resulting state and repeated activity; do not require English knowledge or equate Japanese aspect mechanically with Russian tense or aspect.",
+    "Retain nine outgoing recommendations and translate their reasons. Omit only the seven registered unavailable recommendations.",
+    "Preserve the article's heading hierarchy, ordered visible Japanese runs and 16 external URLs. Retain the four local occurrences into present articles, dropping exactly the three registered fragments.",
+    "Strip the 17 unavailable article navigation occurrences. Preserve substantive contrasts as presence-neutral Russian topics; do not promise unavailable lessons, add absence disclaimers or expand the lesson.",
+    "Restore exactly three Действия, состояния и время link wraps across the two article owners, preserving surrounding quotation marks and other bytes.",
+    "Restore n5-verb-foundations-te -> n5-actions-time-aspect at index 0 and importance 1 with a Russian reason.",
+    "Restore result-topic-connectives-add-or-alternative -> time-linking-alternative-pairs at index 0 and importance 2, leaving the following restatement entry unchanged."
+  ],
+  "authorSelfReview": {
+    "method": "Read all 62 draft contexts in 13 relationship-grouped extracts containing prompts, accepted forms, options and every rationale, cue, evidence, explanation, and every vocabulary span. Exact repeated prose was displayed once and referenced within the same extract. Read the whole translated article and the four bounded owner contexts. Considered hidden/shown options, isolated/combined hints, article examples and sequential pairs as text.",
+    "corrections": [
+      "Removed an unsupported Russian inference that a non-brought umbrella had been forgotten.",
+      "Reworded four alternative-pair foil rationales to avoid describing invalid attachment as ordinary.",
+      "Restored the article's original order of the visible Japanese runs に then とき."
+    ],
+    "correctionReadback": "All seven corrected grammar strings were printed and read after regeneration; the complete article was read after its Japanese-run correction.",
+    "limits": [
+      "Author self-review is not independent learner acceptance.",
+      "No reader UI, Android device, native-speaker or learning-effectiveness verification was performed.",
+      "Independent review must assess all 191 spans and final N5 cue membership; structural equality does not establish cue safety or semantic equivalence.",
+      "Private source concerns are retained outside the repository."
+    ]
+  },
+  "accountingBoundary": {
+    "modified": false,
+    "untouched": [
+      "docs/translation-tracking.json",
+      "docs/translation-progress.json",
+      "docs/grammar-vocabulary-review.json",
+      "manifest.json"
+    ],
+    "vocabularyCheck": "All 62 new exercises lack coverage records pending independent review and controller adoption. The existing inventory reports 523/523 reviewed prompts at pilot stage; that is not coverage of the new 585-exercise working tree.",
+    "publication": "No push, PR, issue/comment mutation, activation, device/media action or release by the author."
+  }
+}

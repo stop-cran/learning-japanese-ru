@@ -1,0 +1,205 @@
+{
+ "record": "W39 committed-head gates after the technical-review 001 correction",
+ "checkedHead": "66b4b832df3852aa1b67e304aca864aaa389ff85",
+ "acceptedLearnerRevision": "2b0ed67ce312eb3b43b53f7cdda2e2f782f31b18",
+ "source": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "publicationBase": "f0b0ac6c2ce383a15ce4b10a4890f20074c094c6",
+ "commands": [
+  {
+   "label": "manifest",
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "tools\\build_manifest.py"
+   ],
+   "startedAt": "2026-12-12T15:25:59.214096+00:00",
+   "exit": 0,
+   "seconds": 2.818,
+   "stdout": "manifest.json: 7357 files incl. 3 images, 2 scene catalogs, 0 listening passages, 0 curriculum catalogs, 0 listening tasks, version 664516e86a5410be\r\n",
+   "stderr": "",
+   "rawStdoutSha256": "677b38b822c95deba765602b0bc15c3fd45dddf14e6f2caefc5c5d7da9616628",
+   "rawStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "label": "progress",
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "tools\\translation_progress.py",
+    "report",
+    "--before",
+    "docs\\translation-batches\\w1-en-6af98cb-inventory.json",
+    "--after",
+    "docs\\translation-batches\\w1-en-d63eadf-inventory.json",
+    "--ledger",
+    "docs\\translation-tracking.json",
+    "--russian-root",
+    ".",
+    "--output",
+    "<controller verification>"
+   ],
+   "startedAt": "2026-12-12T15:26:02.035751+00:00",
+   "exit": 0,
+   "seconds": 7.347,
+   "stdout": "report: <controller verification>\r\n",
+   "stderr": "",
+   "rawStdoutSha256": "7fde093504f0f1a1954875c11c19d2b19146d5f055402935b0f3376269cb59db",
+   "rawStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stdoutRedaction": "The local output path printed by the generator was replaced; rawStdoutSha256 binds the unredacted printed bytes."
+  },
+  {
+   "label": "budget",
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "tools\\check_content_budget.py"
+   ],
+   "startedAt": "2026-12-12T15:26:09.496175+00:00",
+   "exit": 0,
+   "seconds": 5.503,
+   "stdout": "{'files': 7366, 'entries': 7375, 'retainedBytes': 25001916, 'inflatedBytes': 25020080, 'localZipBytes': 11302069, 'listeningTaskMediaBytes': 0}\r\n",
+   "stderr": "",
+   "rawStdoutSha256": "fb5938f192a87ed8238a7fd82a7c38b012dbb3681f06cb7e8ab1c8273bb5d87c",
+   "rawStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "label": "validate",
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "tools\\validate.py"
+   ],
+   "startedAt": "2026-12-12T15:26:14.999600+00:00",
+   "exit": 0,
+   "seconds": 29.071,
+   "stdout": "0 error(s)\r\n",
+   "stderr": "",
+   "rawStdoutSha256": "c87d0897e6616b01474906213df2ff35e9e0eeb5e6e86eaa0367145b271abcc5",
+   "rawStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "label": "vocabulary",
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "tools\\grammar_vocabulary.py",
+    "check",
+    "--require-complete"
+   ],
+   "startedAt": "2026-12-12T15:26:44.070600+00:00",
+   "exit": 0,
+   "seconds": 0.273,
+   "stdout": "Vocabulary coverage: 585/585 reviewed prompts; stage=pilot\r\n",
+   "stderr": "",
+   "rawStdoutSha256": "e71fa267804878490e4cc1746de418e033d47db6f7f36354c8aa920e29bed26b",
+   "rawStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "label": "unittest",
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tools",
+    "-p",
+    "test_*.py"
+   ],
+   "startedAt": "2026-12-12T15:26:44.344179+00:00",
+   "exit": 0,
+   "seconds": 88.293,
+   "stdout": "",
+   "stderr": ".......................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................\r\n----------------------------------------------------------------------\r\nRan 615 tests in 87.412s\r\n\r\nOK\r\n",
+   "rawStdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "rawStderrSha256": "cb0b7f22be99ec4d2e0b78406f53851f938f63c4ba40febdb1cbe78b7e837473"
+  },
+  {
+   "label": "closure",
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "docs\\translation-batches\\w39-closure-check.py",
+    "--revision",
+    "HEAD",
+    "--ledger"
+   ],
+   "startedAt": "2026-12-12T15:28:12.637817+00:00",
+   "exit": 0,
+   "seconds": 5.067,
+   "stdout": "{\"revision\": \"66b4b832df3852aa1b67e304aca864aaa389ff85\", \"errors\": []}\r\n",
+   "stderr": "",
+   "rawStdoutSha256": "7a649997a8304d6a001cda09e5f8cb248ec5d3495c8b98f33a382f925146c3cd",
+   "rawStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "label": "whitespace",
+   "command": [
+    "git",
+    "-c",
+    "core.whitespace=-blank-at-eol",
+    "diff",
+    "--check",
+    "f0b0ac6c2ce383a15ce4b10a4890f20074c094c6"
+   ],
+   "startedAt": "2026-12-12T15:28:17.704862+00:00",
+   "exit": 0,
+   "seconds": 0.349,
+   "stdout": "",
+   "stderr": "",
+   "rawStdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "rawStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+ ],
+ "freshGeneratorChecks": {
+  "manifestRegenerationByteEqual": true,
+  "contentVersion": "664516e86a5410be",
+  "progressRegenerationObjectEqual": true,
+  "budgetOrder": "The budget ran after the manifest CLI and the progress regeneration check on the committed tree."
+ },
+ "ledgerClosure": {
+  "errors": [],
+  "verifiedLedger": true
+ },
+ "progress": {
+  "adoptedEntries": 7357,
+  "runtimeEntries": 11051,
+  "statuses": {
+   "draft-reviewed-runtime-blocked": 2,
+   "pending": 3692,
+   "reviewed-current": 6683,
+   "source-changed": 674
+  },
+  "checkpointAuthority": null,
+  "checkpointReady": false
+ },
+ "runtimeCounts": {
+  "grammarSets": 17,
+  "grammarExercises": 585,
+  "articles": 12
+ },
+ "privacyScan": {
+  "changedFiles": 43,
+  "patternCount": 14,
+  "patternsSha256": "46be0c00b495ccb07b76cc8aa3fc1dfed29fbd5e26d606f974e761887028dffa",
+  "matchCount": 0,
+  "note": "Absolute-path, session-folder and private reviewer/controller locator patterns; listed only privately."
+ },
+ "learnerBytesEqualQualifiedReviewedHead": true,
+ "limits": "Actual current-byte structural gates, not new semantic, native, reader or device acceptance. The completed-head technical review, final-delta clearance and publication remain separate gates."
+}

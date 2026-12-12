@@ -1,0 +1,70 @@
+{
+ "record": "W39 actual controller application of the independent head-matched proposal",
+ "preApplicationRevision": "c9e6a8e3707a493241c7da2c43cd9206bf8bce9a",
+ "reviewedRevision": "2b0ed67ce312eb3b43b53f7cdda2e2f782f31b18",
+ "reviewer": "Copilot app native session 991545bd-e19e-40c7-bea5-cd2fb766b71f (project session af7603dc-18f2-4f1f-9c8e-a9154476ef1b; independent W39 learner reviewer); model family unverified",
+ "proposal": {
+  "path": "docs/translation-batches/w39-learner-recheck-002-vocabulary-proposal.json",
+  "rawBytes": 80054,
+  "rawSha256": "f11b2af0f4f2e083580bc4ebd500c19b9fc309786a0ff7c1158ef1d28a260d51",
+  "exercises": 62,
+  "hintOccurrences": 189,
+  "distinctIndividualNotes": 62,
+  "scopeAndAnnotationsExactlyMatchReviewedBytes": true,
+  "applicationEvidence": "docs/translation-batches/w39-vocabulary-application-001.json",
+  "actualApplication": "Existing CLI apply and a separate complete check exited 0 with 585/585 reviewed prompts, stage pilot; all learner bytes unchanged by apply.",
+  "gitBlob": "cfebc05be956f13adfee46409c772fdfa2ab5d94"
+ },
+ "command": [
+  "python",
+  "-X",
+  "utf8",
+  "-B",
+  "tools\\grammar_vocabulary.py",
+  "apply",
+  "--proposal",
+  "docs/translation-batches/w39-learner-recheck-002-vocabulary-proposal.json",
+  "--require-complete"
+ ],
+ "exit": 0,
+ "seconds": 0.34,
+ "stdout": "Vocabulary coverage: 585/585 reviewed prompts; stage=pilot\r\n",
+ "stderr": "",
+ "rawStdoutSha256": "e71fa267804878490e4cc1746de418e033d47db6f7f36354c8aa920e29bed26b",
+ "rawStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "separateCheck": {
+  "command": [
+   "python",
+   "-X",
+   "utf8",
+   "-B",
+   "tools\\grammar_vocabulary.py",
+   "check",
+   "--require-complete"
+  ],
+  "exit": 0,
+  "stdout": "Vocabulary coverage: 585/585 reviewed prompts; stage=pilot\r\n",
+  "stderr": ""
+ },
+ "inventoryBefore": {
+  "records": 523,
+  "rawSha256": "42e38474cef0cfa2f052f8efa2523cfb979dd44f402e0a120765f7e746d9d708"
+ },
+ "inventoryAfter": {
+  "records": 585,
+  "rawSha256": "92f99ac68bf928a346f74d69a4e966f6fc798fc88450756a2c28d221f4f5a0d6"
+ },
+ "stage": "pilot",
+ "allPriorRecordsRelativeOrderAndEnvelopePreserved": true,
+ "learnerRawSha256UnchangedByApply": {
+  "articles/japanese-actions-states-and-time.md": "726afea34241bf8a07c85d4ecbd68ebe48e3a30d47681b2cfa529e36467a3da2",
+  "grammar/n5-actions-time.json": "5a3c8847596c17db61aaaab38596a3e465885b21520e55505b34c5fc52d94295",
+  "grammar/time-linking.json": "2ed2bb6de203d3e2b9ae06875148dd75950bbcee24ea9426965457c7f20c2a2c",
+  "articles/japanese-verb-foundations.md": "58797119707098b31221b9168488f74e9972ee6791feed127596832455c72dac",
+  "articles/sentence-composition-and-text-grammar.md": "91a7e9cbbfede8d7fc00a505964fd72627e8820e8feed3f2455b1a51a9840cfc",
+  "grammar/n5-verb-foundations.json": "cbeb60efa582491dd64eaf5bfc41da316eccd7f6d70a6383ff58cc4c804183dd",
+  "grammar/result-topic-connectives.json": "1799c12447cff4b1250566b6a37ab977bfa12db54e006433e31d55ead3d8da16"
+ },
+ "otherGrammarFilesUnchanged": "Every other grammar/*.json raw SHA-256 was asserted equal before and after apply.",
+ "limits": "Actual CLI adoption and exact-byte structural verification; no new semantic, device, release or activation acceptance."
+}

@@ -1,0 +1,127 @@
+{
+  "reviewer": "Copilot W39 learner reviewer; session af7603dc-18f2-4f1f-9c8e-a9154476ef1b",
+  "revision": "2787c95633473eb445a1be4b138de82920077d35",
+  "overallLearnerVerdict": "NEEDS FIX",
+  "independence": "All assigned Russian content was read and the first-pass note sealed before author decisions were retrieved. External follow-up and adjudication followed that first pass.",
+  "findings": [
+    {
+      "id": "F01",
+      "severity": "major for the two exercises' assessment validity",
+      "facet": "pre-answer vocabulary disclosure",
+      "status": "unresolved",
+      "file": "grammar/n5-actions-time.json",
+      "occurrences": [
+        {
+          "exerciseId": "n5-time-running-habit",
+          "promptLine": 308,
+          "cueLine": 309,
+          "spanLines": [338, 344],
+          "span": {"start": 1, "end": 3, "text": "毎朝", "reading": "まいあさ", "headword": "毎朝", "gloss": "каждое утро"}
+        },
+        {
+          "exerciseId": "n5-time-teaching-habit",
+          "promptLine": 362,
+          "cueLine": 363,
+          "spanLines": [392, 398],
+          "span": {"start": 1, "end": 3, "text": "毎週", "reading": "まいしゅう", "headword": "毎週", "gloss": "каждую неделю"}
+        }
+      ],
+      "defect": "The cue defines 習慣 as a repeated action. Each whole-span Russian recurrence gloss independently supplies that category without interpreting the Japanese predicate.",
+      "reproduction": "disclosure-reproductions.json: two cases predict the actual 習慣 keys from the isolated Russian gloss and cue, without Japanese-prompt interpretation or option buttons.",
+      "correction": "Remove exactly these two whole vocabulary spans and protect the unchanged prompt surfaces as grammar-target in the complete segmentation. Preserve every other Japanese field and answer-side explanation.",
+      "boundedAuthority": "https://github.com/stop-cran/learning-japanese-ru/issues/195#issuecomment-7570718913",
+      "exceptionArtifact": "proposed-span-exceptions-001.json",
+      "nonGeneralization": "Keep 毎朝 in time-linking-temperature-walking-alternatives: that operation tests adjective-pair formation rather than recurrence.",
+      "confidence": "high; exact cue/gloss/key comparison and static reproduction",
+      "limits": "This demonstrates a text-level shortcut, not measured learner behavior or a rendered Android interaction."
+    },
+    {
+      "id": "F02",
+      "severity": "major for the four exercises' assessment validity",
+      "facet": "pre-answer instruction disclosure and preservation-contract conflict",
+      "status": "unresolved",
+      "file": "grammar/n5-actions-time.json",
+      "occurrences": [
+        {"exerciseId": "n5-time-experience-kyoto", "cueLine": 1229},
+        {"exerciseId": "n5-time-experience-sushi", "cueLine": 1270},
+        {"exerciseId": "n5-time-episode-kyoto", "cueLine": 1311},
+        {"exerciseId": "n5-time-episode-sushi", "cueLine": 1360}
+      ],
+      "cue": "Определите, как событие представлено грамматически: 経験 (けいけん: たことがある — наличие опыта) или 出来事 (できごと — обычное сообщение о прошлом событии с конечным сказуемым).",
+      "defect": "The instruction prints the very construction-to-answer mapping being classified. Recognizing its visible prefix predicts the two experience keys; the complementary choice predicts both episode keys.",
+      "reproduction": "disclosure-reproductions.json: use the cue's たことがある minus the final る as a visible たことがあ prefix; all four labels are predicted without interpreting the construction or opening option buttons.",
+      "correction": "Keep the semantic response definitions and readings, but move the construction-to-answer mapping to post-answer explanation. Recheck the complete changed Russian contexts and regenerate their context hashes.",
+      "contractConflict": {
+        "file": "docs/translation-batches/w39-closure-check.py",
+        "function": "cue_problems",
+        "guard": "Exact ordered JAPANESE.findall(original translation) equals JAPANESE.findall(Russian translation)",
+        "effect": "Removing only the answer-mapping run たことがある currently fails the cue Japanese-preservation guard.",
+        "resolutionRequired": "A narrowly recorded controller exception for the four exact IDs and mapping run, preserving all other cue labels/readings and all grading fields. The reviewer has not changed or bypassed the checker."
+      },
+      "cueAcceptance": "Withheld for all four current cues; the partial registry must fail exact complete-coverage acceptance.",
+      "confidence": "high; exact cue/prompt/key comparisons, four static reproductions and direct guard inspection",
+      "limits": "No live reader or human proficiency experiment was performed. This is a Russian-context finding, not a new public English work item."
+    }
+  ],
+  "optional": [
+    {
+      "topic": "Neutral lexical support for protected N5 predicates",
+      "status": "optional; not a new gate or accepted vocabulary addition",
+      "observation": "After solved translations are removed, several protected predicates lack a separate neutral base-reading aid.",
+      "examples": ["開く", "閉まる", "教える", "働く", "住む"],
+      "constraint": "Any future aid needs occurrence-specific review. It must not translate the tested aspect/polarity/construction or leak a category, and no extra word-card links are accepted here."
+    }
+  ],
+  "externalEvidence": [
+    {
+      "url": "https://www.tofugu.com/japanese-grammar/verb-continuous-form-teiru/",
+      "actualRead": "Complete converted response over offsets 0 and 14000, in the recorded pre-compaction tool returns.",
+      "sectionsUsed": ["continuous and resulting states", "habitual actions including the 毎朝 example", "住む", "もう and まだ"],
+      "supports": "Aspect depends on predicate and context; recurring actions are an established use. This supports the bounded semantic classification and the article's rejection of a one-to-one Russian tense/aspect formula.",
+      "limits": "Secondary teaching source; no independent frequency, native-speaker or learner-performance claim."
+    },
+    {
+      "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/093.html",
+      "actualRead": "Complete returned explanatory page.",
+      "sectionsUsed": ["verb completion before/after the とき reference event", "optional に", "state predicates with past main clauses"],
+      "supports": "The relative-time viewpoint is not obtained mechanically from calendar tense or the main clause's past tense.",
+      "limits": "Used for the stated relative-time rule, not as proof of every authored example's contemporary frequency."
+    },
+    {
+      "url": "https://www.tofugu.com/japanese-grammar/toki/",
+      "actualRead": "Complete converted response over offsets 0 and 16000, in the recorded pre-compaction tool returns.",
+      "sectionsUsed": ["viewpoint", "noun and adjective attachment", "optional に", "料理をしている/していたとき with a past event"],
+      "supports": "Attachment and temporal viewpoint qualifications retained in the shared article and formation tasks.",
+      "limits": "The two different Japanese forms in appropriate contexts are not an unconditional equivalence."
+    },
+    {
+      "url": "https://bunpro.jp/grammar_points/たことがある",
+      "actualRead": "Complete returned page, using the explanation and examples rather than advertising or user comments as evidence.",
+      "sectionsUsed": ["past verb plus ことがある/ない", "past-experience examples"],
+      "supports": "The construction denotes past experience. F02 concerns printing this correct mapping before the classification answer, not a false dictionary meaning.",
+      "limits": "The page does not validate this Russian cue's assessment design."
+    },
+    {
+      "url": "https://www.jpf.go.jp/j/project/japanese/teach/tsushin/grammar/201609.html",
+      "actualRead": "The initial fetch was too large and returned only a preview. Subsequently read saved returned text ranges 1-95, 96-190 and 191-285; these include the complete article prose through its author line, plus some navigation.",
+      "sectionsUsed": ["1: completion within a time/period", "2: continuation throughout a time/period"],
+      "authorAsShown": "市川保子／日本語国際センター客員講師",
+      "supports": "Bounded contrasts between an interval, an endpoint/deadline and persistence during a period, with the source's contextual qualifications.",
+      "limits": "Did not inspect rendered figures. Converted tables omit row-label context, so no claim is made from their positional layout. Footer navigation beyond the read ranges was not reviewed."
+    }
+  ],
+  "nonfindingsAndLimits": [
+    "The same-subject ながら tasks and the different-subject interval tasks preserve distinct operations.",
+    "Quoted negative-account tasks preserve the requested speaker rather than transferring the narrator's explanation to the friend.",
+    "Actual deadline misses are distinguished from nonoccurrence; the returned book/submitted paper still occurs.",
+    "Concession formation preserves requested subordinate polarity separately from the main predicate.",
+    "Parallel work schedules need not be simultaneous; Russian text does not force them into one overlapping interval.",
+    "The window scenario does not add an unsupported measured-temperature assertion.",
+    "No extra defect was established in the complete shared article or four bounded owner deltas.",
+    "Article examples and adjacent pair reuse were reviewed as teaching/practice exposure, not certified independent transfer or mastery.",
+    "Source-preserved tolerated answer forms are not, by preservation alone, certified as normative dictionary spellings.",
+    "Exact source preservation and structural success do not prove native naturalness, UI behavior or learner acceptance."
+  ],
+  "mutations": "None in the repository or inventory; only private session reports and proposed artifacts were written.",
+  "networkHashClaim": "No hash of transport bytes is claimed for the web evidence."
+}

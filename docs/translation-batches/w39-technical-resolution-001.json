@@ -1,0 +1,37 @@
+{
+ "record": "W39 controller resolution of completed-head technical review 001",
+ "issue": "https://github.com/stop-cran/learning-japanese-ru/issues/220",
+ "review": "docs/translation-batches/w39-final-technical-review-001.md",
+ "reviewedRevision": "979dab13303a2dffc2f42072e070d0ab2f8ca086",
+ "decision": "Accept T01 and T02 as stated. The controller read the cited code and bytes and reproduced both before changing anything.",
+ "T01": {
+  "confirmedBy": "w39-closure-check.py only matched the acceptance pathname inside tracking reviewEvidence and only checked the cue review for truthiness. Real-object overlays with the acceptance record hidden, or with one accepted learner hash changed, returned verifiedLedger true and no errors.",
+  "change": [
+   "New acceptance_errors(), called by snapshot() in ledger mode, reads the committed acceptance record. It requires the fixed status, source, intake baseline and cue-review path, and checks that every evidence, resolution and proposal path is in the candidate tree. The proposal must match its recorded size and raw SHA-256.",
+   "The reviewed revision must resolve to a full commit whose tree equals reviewedTree and which is an ancestor of the candidate. It must equal the pinned rechecked learner head 2b0ed67c and tree 21695113.",
+   "Records must cover exactly the seven learner paths. Their source/Russian raw, Git and LF hashes, base reviewed hash and registered omissions must match the snapshot's actual objects, and each candidate learner blob must equal its blob at the reviewed revision.",
+   "The cue review must name the same reviewed revision, and its evidence must be committed. derivedFrom must be one of those evidence paths, its bytes must equal the pinned raw SHA-256 7b4bda97… of the registry delivered by the learner reviewer, and its sets must equal the controller registry."
+  ],
+  "tests": "tools/test_w39_closure.py adds W39Acceptance: 25 unit mutations of acceptance and cue provenance, including three coherent rewrites, and a snapshot-level test covering bound, absent, changed-hash, coherent unreviewed-bytes and coherent registry-rewrite cases. 15 W39 tests.",
+  "redGreen": "Before implementation, the snapshot test reproduced the defect: the absent and changed-hash cases returned verifiedLedger true with errors []. After implementation all 15 pass. With the two pins temporarily removed, exactly the three coherent-rewrite subtests failed; the checker was then restored byte-identical.",
+  "realObjectControls": "The actual snapshot passes, with verifiedLedger true. Overlays of real Git responses are rejected for: hidden acceptance; a changed learner hash; a stale or nonexistent reviewed revision; stale or nonexistent cue provenance; a stale cue reviewed revision; an unreviewed explanation with recomputed tracking and acceptance hashes; and an unreviewed cue with recomputed hashes, whether or not the reviewer registry is also rewritten.",
+  "inheritedPattern": "The accepted W37 checker has the same string-only pattern (w37-closure-check.py:160). Historical checkers stay unchanged; only W39 ledger mode is strengthened."
+ },
+ "T02": {
+  "confirmedBy": "The coverage capture named two private reviewer notes, private capture and preflight directories, and private manifest, read-record and subdirectory names (lines 12, 16, 31-91, 99, 290-291 at 979dab13).",
+  "change": "Two documented redaction passes replace every such name with a role label; public repository paths are kept. docs/translation-batches/w39-review-provenance-003.json records the delivered, first-public, intermediate and successor hash domains and both replacement lists by role and SHA-256, without repeating the identifiers. Provenance 001 is unchanged.",
+  "historyLimit": "Commits 8e191d42 through 979dab13 retain the first public capture and 75c5fe09 the intermediate one. History is not rewritten. The names first entered in 8e191d42 (parent 2b0ed67c), so a rewrite would keep both author commits, but would replace 8e191d42 and every descendant, including merge 050ab507 and the reviewed head 979dab13, whose IDs the W39 records and technical reports cite.",
+  "disposition": "Redaction, not an accepted disposition. The W37 precedent the reviewer cites is not changed here.",
+  "residualDecision": "The controller accepts the history residual within its delegated scope. The strings are non-identifying private file and directory names, and the technical reviewer rated them low and non-blocking. The residual is reported to the coordinator with the publication request."
+ },
+ "unchanged": "No learner byte, vocabulary inventory, tracking, progress or manifest change, and no historical checker edit.",
+ "next": "The same technical reviewer's confirmation of the exact publication head, then publication by the coordinator.",
+ "reviewRevision": "2 (d1d0c4a3…); the decision covers both the superseded draft and revision 2",
+ "T03": {
+  "finding": "Low record accuracy, from the same reviewer's final-delta recheck 002 of 235e00eb: two sentences misstated the rewrite boundary.",
+  "confirmedBy": "git log -S for the removed names finds the first occurrence in 8e191d42, whose parent is 2b0ed67c; nothing in badac2b6..2b0ed67c.",
+  "change": "Both sentences were corrected in place before publication: provenance 003 historyLimit and this record's T02 historyLimit. No other pre-existing field changed in either record.",
+  "recheck": "docs/translation-batches/w39-technical-recheck-002.md",
+  "clearance": "docs/translation-batches/w39-technical-clearance-003.md"
+ }
+}
