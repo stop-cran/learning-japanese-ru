@@ -1,0 +1,1052 @@
+{
+ "schemaVersion": 1,
+ "batch": "W38",
+ "kind": "independent completed-head technical review",
+ "report": "docs/translation-batches/w38-technical-review-001.md",
+ "issue": 219,
+ "reviewerSessionId": "3e56523f-33e3-4e29-a19e-bd763751b185",
+ "model": "Auto mode selection; the underlying model is not established; no model family is credited.",
+ "snapshot": {
+  "completedHead": "189360b894a2237d611d6c6e5854603886f31ee1",
+  "publishedBaseline": "badac2b66e87a56af0e934e75b61eedb5a7c759c",
+  "fixedSource": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "acceptedSource": "6af98cb717755690a9ca793e5454a96ebd7a8f9f",
+  "learnerAcceptedRuntimeAndDecisions": "1bdc3b45f77a4a25b2ac43e254a95435d4ef5db4",
+  "recheckReportCommit": "83c2787b66dfe3063d14830f1bc92d843c5be9cf",
+  "adoptionCommit": "b5eef94fb740d5d2133c078ad8f37883d5184746",
+  "toolingRevision": "70fe89698b2b16c64622f41a0b0926594cdbafbe",
+  "intakeRawSha256": "aee0980109dd5a1da2c707220dcdc1ea7d27b536cf14f9a8179b88d5f0859106",
+  "cleanOnEntry": true,
+  "python": "3.13.14"
+ },
+ "verdicts": {
+  "technicalCorrectness": "CLEAN (runtime bytes, bindings and accounting)",
+  "scopedTechnicalCoverage": "CLEAN",
+  "evidenceAndControlRecords": "NEEDS FIX (Low, non-blocking: T1, T3); T2 erratum recorded in the report",
+  "semantics": "Not re-audited; learner acceptance at 1bdc3b45f77a4a25b2ac43e254a95435d4ef5db4 remains accepted-qualified with its seven qualifications."
+ },
+ "findings": [
+  {
+   "id": "T1",
+   "severity": "Low",
+   "facet": "evidence-chain completeness",
+   "blocking": false,
+   "location": "docs/translation-batches/w38-reviewed-source.json:1201-1212",
+   "observation": "Receipt reviewEvidence (11 paths) omits the recheck provenance and the native chronology, both added in the adoption commit; self-citation (the only contract requirement) is met.",
+   "missing": [
+    "docs/translation-batches/w38-review-provenance-002.json",
+    "docs/translation-batches/w38-native-review-chronology.json"
+   ],
+   "precedent": {
+    "w34": [
+     "docs/translation-batches/w34-review-provenance-001.json",
+     "docs/translation-batches/w34-review-provenance-002.json",
+     "docs/translation-batches/w34-native-review-chronology.json"
+    ],
+    "w36": [
+     "docs/translation-batches/w36-review-provenance-001.json",
+     "docs/translation-batches/w36-native-review-chronology.json"
+    ]
+   },
+   "citationsAtHead": {
+    "w38-review-provenance-002.json": [
+     "docs/translation-batches/w38-controller-checks-001.json"
+    ],
+    "w38-native-review-chronology.json": []
+   },
+   "propagation": "expected_ledger appends the receipt list to every cohort record, so none of the 54 tracking records or progress entries cites either file.",
+   "remedy": "Add both paths (intake and contract optional) to the receipt, regenerate the history-preserving tracking update and progress, and rerun closure --ledger, validator, generators, budget and the full suite; or record an explicit exclusion rationale."
+  },
+  {
+   "id": "T2",
+   "severity": "Low",
+   "facet": "documentation",
+   "blocking": false,
+   "location": "docs/translation-batches/w38-tooling-contract.md:31",
+   "observation": "'Their 44 omissions' attributes 44 values to the 21 accepted two-line pointers.",
+   "recomputed": {
+    "pointerArticleLinkValues": 42,
+    "pointerArticleLinkValuesByArticle": {
+     "japanese-onomatopoeia.md": 21,
+     "onomatopoeia-motion-and-sound.md": 7,
+     "onomatopoeia-sound-patterns.md": 5,
+     "onomatopoeia-sound-and-movement.md": 3,
+     "onomatopoeia-texture-and-warmth.md": 6
+    },
+    "pointerCardsAcceptedSourceAbsentValues": 43,
+    "pointerCardsNonArticleValue": [
+     [
+      "words/はらはら.md",
+      "どきどき.md"
+     ]
+    ],
+    "allReconciledCardsAcceptedSourceAbsentValues": 44,
+    "nonPointerValue": [
+     [
+      "words/気付く.md",
+      "../articles/koto-wake-and-formal-nouns.md"
+     ]
+    ],
+    "ofThe44InBaseLedger": 0,
+    "pointerCardValuesAtHead": {
+     "total": 70,
+     "articleLinks": 42,
+     "wordLinks": 28
+    }
+   },
+   "remedy": "Erratum in this report; no checker uses 44 and no bytes change; the historical contract is not rewritten."
+  },
+  {
+   "id": "T3",
+   "severity": "Low",
+   "facet": "control-evidence precision",
+   "blocking": false,
+   "location": [
+    "tools/test_w38_closure.py:89-127",
+    "docs/translation-batches/w38-controller-controls-001.json:64"
+   ],
+   "observation": "Of 23 single-control neutralizations of the checker, the W38 unit tests catch 13 and miss 10, including per-path receipt hashes despite the test name and the controls-001 claim. CI (.github/workflows/validate.yml) runs only the unit suite, validator, budget and manifest check.",
+   "realObjectEnforcement": "All 10 missed controls are enforced by the checker on real objects (see checkerMutants.realObjectEnforcement).",
+   "remedy": "Add negative assertions to the existing synthetic tests (test-only, allowlisted path), or qualify the coverage claim in a new controller record."
+  }
+ ],
+ "optional": [
+  {
+   "id": "O1",
+   "location": "docs/translation-batches/w38-closure-check.py:53",
+   "note": "Presence regex misses e.g. 'cards', 'article(s)', 'карточек', 'статей', 'статьёй'; a wider scan of all changed/added lines of the 53 cards found 0 hits."
+  },
+  {
+   "id": "O2",
+   "location": "docs/translation-batches/w38-closure-check.py:121-143",
+   "note": "Closure does not read acceptance qualifications, receipt limits, manifest or progress (B01-B04 exit 0); W38 covers them by reviewer-commit blob identity, receipt limits = 7 qualifications verbatim + 4 controller limits, and byte-reproducing generators."
+  },
+  {
+   "id": "O3",
+   "location": "docs/translation-batches/w38-reviewed-source.json:120",
+   "note": "kanji/騒.md baseRawSha256 is SHA-256 of empty input for the absent base; not carried into tracking."
+  },
+  {
+   "id": "O4",
+   "location": "docs/translation-batches/w38-controller-controls-001.json:10-24",
+   "note": "The two 7-test stages are pre-commit; committed c2a995c969a41c4f48a4517cc6a8f8f7397c8948 has 8 W38 tests (598 total), 70fe89698b2b16c64622f41a0b0926594cdbafbe has 9 (599)."
+  }
+ ],
+ "commands": [
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p \"test_*.py\"",
+   "exit": 0,
+   "observed": "Ran 599 tests, OK"
+  },
+  {
+   "command": "python -X utf8 -B -m unittest -v tools.test_w38_closure tools.test_w36_closure tools.test_w34_closure",
+   "exit": 0,
+   "observed": "22 tests (9/8/5), OK"
+  },
+  {
+   "command": "python -X utf8 -B docs\\translation-batches\\w38-intake.py --output <private>",
+   "exit": 0,
+   "observed": "errors []; raw SHA-256 aee0980109dd5a1da2c707220dcdc1ea7d27b536cf14f9a8179b88d5f0859106 = pin = committed"
+  },
+  {
+   "command": "python -X utf8 -B docs\\translation-batches\\w38-closure-check.py --revision b5eef94fb740d5d2133c078ad8f37883d5184746 --decisions-revision 1bdc3b45f77a4a25b2ac43e254a95435d4ef5db4 --ledger --output <private>",
+   "exit": 0,
+   "observed": "54 objects; verifiedLedger true; errors []; output SHA-256 5d3947331cd975caf2eaf371766a0ae5144cab5685bccce2bea35e64aaeaef04 = w38-final-closure-001.json"
+  },
+  {
+   "command": "python -X utf8 -B docs\\translation-batches\\w38-closure-check.py --revision 189360b894a2237d611d6c6e5854603886f31ee1 --decisions-revision 1bdc3b45f77a4a25b2ac43e254a95435d4ef5db4 --ledger --output <private>",
+   "exit": 0,
+   "observed": "54 objects; verifiedLedger true; errors []"
+  },
+  {
+   "command": "python -X utf8 -B tools\\validate.py",
+   "exit": 0,
+   "observed": "0 error(s)"
+  },
+  {
+   "command": "python -X utf8 -B tools\\build_manifest.py; git diff --exit-code -- manifest.json",
+   "exit": [
+    0,
+    0
+   ],
+   "observed": "7354 files; version 3d58516fb45cb19d; no diff"
+  },
+  {
+   "command": "python -X utf8 -B tools\\translation_progress.py report --before docs\\translation-batches\\w1-en-6af98cb-inventory.json --after docs\\translation-batches\\w1-en-d63eadf-inventory.json --ledger docs\\translation-tracking.json --russian-root . --output <private>",
+   "exit": 0,
+   "observed": "SHA-256 1ddebf40916fadfc3bfffcc716fa5b732d2630c4451dcb24d6adc6b3832b7599 = committed docs/translation-progress.json"
+  },
+  {
+   "command": "python -X utf8 -B tools\\check_content_budget.py",
+   "exit": 0,
+   "observed": "files 7363; entries 7372; retainedBytes 24748544; inflatedBytes 24766708; localZipBytes 11267403; listeningTaskMediaBytes 0"
+  },
+  {
+   "command": "git diff --check badac2b66e87a56af0e934e75b61eedb5a7c759c 189360b894a2237d611d6c6e5854603886f31ee1",
+   "exit": 0,
+   "observed": "no whitespace errors"
+  },
+  {
+   "command": "private reviewer verifier at 189360b894a2237d611d6c6e5854603886f31ee1",
+   "exit": 0,
+   "observed": "problems []"
+  },
+  {
+   "command": "private real-object mutation harness (closure --ledger --decisions-revision 1bdc3b45f77a4a25b2ac43e254a95435d4ef5db4)",
+   "exit": 0,
+   "observed": "all cases as expected; see realObjectMutants and boundaryProbes"
+  },
+  {
+   "command": "private checker-mutation harness (python -X utf8 -B -m unittest tools.test_w38_closure per mutant)",
+   "exit": 0,
+   "observed": "13 caught, 10 missed; checker restored; git diff --exit-code exit 0"
+  }
+ ],
+ "unsuccessfulProbes": [
+  "Verifier first run crashed reading kanji/騒.md at the base, where it is absent (script fix).",
+  "Verifier second run exited 1 only because its receipt comparison rejected the extra ruGitRawSha256 key; the corrected comparison asserts ruGitRawSha256 == ruRawSha256 and exits 0.",
+  "Mutation harness first pass reported 35/39 because the checker prints ASCII-escaped JSON and the matcher searched raw text; parsed-error matching confirmed M02, M06, M23 and M25 (rerun 6/6).",
+  "Session-store queries returned no event payloads; local native event logs were used instead.",
+  "One pointer-recount probe used a wrong intake key (exit 1) before the corrected run."
+ ],
+ "recomputation": {
+  "tiers": {
+   "A": 10,
+   "B": 7,
+   "C": 6,
+   "D": 7,
+   "E": 23
+  },
+  "changedPaths": {
+   "total": 78,
+   "runtime": 54,
+   "outsideAllowlist": [],
+   "w38Docs": 20
+  },
+  "addedRuntime": [
+   "kanji/騒.md",
+   "strokes/騒.json"
+  ],
+  "acceptedBytesEqualAdoptedAndHead": true,
+  "stroke": {
+   "enBlob": "451c5df97dc8b4245abab3193b27f450002c8030",
+   "ruBlob": "451c5df97dc8b4245abab3193b27f450002c8030",
+   "rawSha256": "e52650523ffcbdafba1db9f1d4b467e1deac5ae45c0d08ec2d99c538fd1050fa",
+   "enHasCR": false,
+   "workingTreeRawSha256": "e52650523ffcbdafba1db9f1d4b467e1deac5ae45c0d08ec2d99c538fd1050fa"
+  },
+  "crlf": {
+   "enTargetsWithCRLF": 20,
+   "ruCardsWithCR": [],
+   "matchesIntake": true
+  },
+  "ledger": {
+   "baseRecords": 7352,
+   "headRecords": 7354,
+   "cohortUpdates": 52,
+   "appended": [
+    "kanji/騒.md",
+    "strokes/騒.json"
+   ],
+   "outOfCohortChanged": 0
+  },
+  "hashesVerifiedAgainstGitBytes": 54,
+  "receiptEqualsClosureRowsPlusAdaptations": true,
+  "omittedOptionalLinks": {
+   "absentTargetOccurrences": 104,
+   "absentByTier": {
+    "A": 12,
+    "B": 10,
+    "C": 8,
+    "D": 1,
+    "E": 73
+   },
+   "cohortValues": [
+    103,
+    47
+   ],
+   "ledgerBefore": [
+    714,
+    471
+   ],
+   "ledgerAfter": [
+    814,
+    516
+   ],
+   "cohortBefore": [
+    3,
+    2
+   ]
+  },
+  "d7DroppedOldValues": {
+   "words/元気.md": [
+    "体力.md",
+    "../kanji/元.md"
+   ],
+   "kanji/流.md": [
+    "流れる.md"
+   ]
+  },
+  "ruOnlyExclusions": [
+   74,
+   27
+  ],
+  "links": {
+   "ruOnlyExcessOccurrencesPreserved": 12,
+   "restorations": 6,
+   "restorationDestinations": {
+    "kanji/騒.md": 6
+   },
+   "countMismatches": []
+  },
+  "japanese": {
+   "incomingRuns": 71,
+   "incomingMissingAtHead": [],
+   "newCardTargetRunsMissing": []
+  },
+  "pointers": {
+   "count": 21,
+   "changed": [],
+   "omissionValuesOnPointerCards": 70,
+   "tiers": {
+    "E": 21
+   }
+  },
+  "newCard": {
+   "title": "шуметь; переполох",
+   "enTitle": "make noise; uproar",
+   "otherMetadataEqual": true
+  },
+  "widePresenceScanAddedLines": [],
+  "progress": {
+   "changedEntries": 54,
+   "equalsRuntime": true,
+   "transitions": {
+    "source-changed->reviewed-current": 52,
+    "pending->reviewed-current": 2
+   },
+   "envelopeChanged": {
+    "adoptedEntries": [
+     7352,
+     7354
+    ],
+    "russianContentVersion": [
+     "1a2b1d16bc76a43e",
+     "3d58516fb45cb19d"
+    ],
+    "statuses": [
+     {
+      "draft-reviewed-runtime-blocked": 2,
+      "pending": 3697,
+      "reviewed-current": 6626,
+      "source-changed": 726
+     },
+     {
+      "draft-reviewed-runtime-blocked": 2,
+      "pending": 3695,
+      "reviewed-current": 6680,
+      "source-changed": 674
+     }
+    ]
+   },
+   "entryMismatches": []
+  },
+  "manifest": {
+   "changed": 52,
+   "added": [
+    "kanji/騒.md",
+    "strokes/騒.json"
+   ],
+   "removed": [],
+   "otherKeysChanged": [
+    "contentVersion"
+   ],
+   "contentVersion": [
+    "1a2b1d16bc76a43e",
+    "3d58516fb45cb19d"
+   ],
+   "hashMismatches": [],
+   "changedEqualsReconciled": true
+  },
+  "problems": []
+ },
+ "receiptLimitsVersusQualifications": {
+  "acceptanceQualifications": 7,
+  "receiptLimits": 11,
+  "qualificationsRetainedVerbatimInOrder": true,
+  "controllerAddedLimits": 4,
+  "acceptanceLastChangedIn": "83c2787b66dfe3063d14830f1bc92d843c5be9cf"
+ },
+ "nativeProvenance": {
+  "source": "local native session event logs of the learner, author and controller sessions",
+  "reviewProvenance002Returns": "4/4",
+  "reviewProvenance001Packets": "25/25 (one uncredited attempt present)",
+  "authorPackReturns": "23/23",
+  "authorAcceptedSourceReturns": "52/52 identity; 52/52 raw hash and size equal Git",
+  "chronologyRows": "15/15 (event id, toolCallId, timestamp, eventOrder and result status fields)",
+  "serialization": [
+   "author idle (eventOrder 2425) before learner creation (2462)",
+   "learner idle (2820) before the author correction message (2837)",
+   "author idle (3087) and learner idle (3135) before the learner recheck message (3152)",
+   "learner idle (3424) before adoption"
+  ],
+  "integrationTiming": "Integration merge c825e09abdaa354c53bd2d24d43e80dd457180b0 was committed about 1.6 s before the author's native idle timestamp; the next author commit 9d1853241705235c2ca8bab23a2c90f22c030b06 has parent ce5c45d7f2a6c2c3df7fc015bc8bd822266766a7.",
+  "learnerToolUse": {
+   "powershell": 54,
+   "view": 33,
+   "web_fetch": 23,
+   "grep": 7,
+   "create": 4,
+   "edit": 3,
+   "read_powershell": 3,
+   "send_session_message": 2,
+   "task_complete": 2,
+   "glob": 1,
+   "rename_branch": 1,
+   "task": 0,
+   "create_session": 0
+  },
+  "reviewerArtifacts": "review-provenance-001 artifact hashes equal Git at 72021106903535da86f96dd88dd92ce85c0d179c; reviewer-owned files are unchanged since reviewer commits 72021106903535da86f96dd88dd92ce85c0d179c and 83c2787b66dfe3063d14830f1bc92d843c5be9cf.",
+  "limit": "Hash and order identity on this machine, not OS-wide process accounting or human comprehension."
+ },
+ "realObjectMutants": [
+  {
+   "case": "C00 unmodified completed head",
+   "exit": 0,
+   "targetedError": null,
+   "asExpected": true,
+   "firstErrors": []
+  },
+  {
+   "case": "M01 stroke CRLF (normalized-equal, raw-different)",
+   "exit": 1,
+   "targetedError": "stroke differs from fixed-source raw bytes",
+   "asExpected": true,
+   "firstErrors": [
+    "stroke differs from fixed-source raw bytes",
+    "strokes/騒.json: acceptance receipt hashes differ",
+    "strokes/騒.json: reviewer mechanical asset identity missing"
+   ]
+  },
+  {
+   "case": "M02 out-of-cohort runtime card edit",
+   "exit": 1,
+   "targetedError": "words/音.md: outside W38 scope",
+   "asExpected": true,
+   "firstErrors": [
+    "words/音.md: outside W38 scope"
+   ]
+  },
+  {
+   "case": "M03 media addition outside legacy tree reader",
+   "exit": 1,
+   "targetedError": "images/w38-mutant.webp: outside W38 scope",
+   "asExpected": true,
+   "firstErrors": [
+    "images/w38-mutant.webp: outside W38 scope"
+   ]
+  },
+  {
+   "case": "M04 reused W36 helper edited in candidate",
+   "exit": 1,
+   "targetedError": "w36-intake.py: outside W38 scope",
+   "asExpected": true,
+   "firstErrors": [
+    "docs/translation-batches/w36-intake.py: outside W38 scope"
+   ]
+  },
+  {
+   "case": "M05 presence wording added to existing card",
+   "exit": 1,
+   "targetedError": "newly added card/article wording needs presence-neutral handling",
+   "asExpected": true,
+   "firstErrors": [
+    "words/くよくよ.md: newly added card/article wording needs presence-neutral handling",
+    "words/くよくよ.md: acceptance receipt hashes differ",
+    "words/くよくよ.md: differs from learner-accepted bytes"
+   ]
+  },
+  {
+   "case": "M06 presence wording added to new card",
+   "exit": 1,
+   "targetedError": "kanji/騒.md: newly added card/article wording",
+   "asExpected": true,
+   "firstErrors": [
+    "kanji/騒.md: newly added card/article wording needs presence-neutral handling",
+    "kanji/騒.md: acceptance receipt hashes differ",
+    "kanji/騒.md: differs from learner-accepted bytes"
+   ]
+  },
+  {
+   "case": "M07 accepted two-line pointer changed",
+   "exit": 1,
+   "targetedError": "accepted two-line pointer changed",
+   "asExpected": true,
+   "firstErrors": [
+    "words/ぎゅうぎゅう.md: accepted two-line pointer changed",
+    "words/ぎゅうぎゅう.md: acceptance receipt hashes differ",
+    "words/ぎゅうぎゅう.md: differs from learner-accepted bytes"
+   ]
+  },
+  {
+   "case": "M08 物騒 obsolete absent-kanji sentence restored",
+   "exit": 1,
+   "targetedError": "obsolete absent-kanji sentence remains",
+   "asExpected": true,
+   "firstErrors": [
+    "words/物騒.md: obsolete absent-kanji sentence remains",
+    "words/物騒.md: acceptance receipt hashes differ",
+    "words/物騒.md: differs from learner-accepted bytes"
+   ]
+  },
+  {
+   "case": "M09 one inbound 騒 restoration removed",
+   "exit": 1,
+   "targetedError": "link counts [actual, expected] differ",
+   "asExpected": true,
+   "firstErrors": [
+    "words/騒ぐ.md: link counts [actual, expected] differ: {'kanji/騒.md': [0, 1]}",
+    "words/騒ぐ.md: acceptance receipt hashes differ",
+    "words/騒ぐ.md: differs from learner-accepted bytes"
+   ]
+  },
+  {
+   "case": "M10 RU-only exclusion あふれる dropped from words/ぎゅうぎゅう.md",
+   "exit": 1,
+   "targetedError": "metadata differs",
+   "asExpected": true,
+   "firstErrors": [
+    "words/ぎゅうぎゅう.md: metadata differs",
+    "words/ぎゅうぎゅう.md: acceptance receipt hashes differ",
+    "words/ぎゅうぎゅう.md: differs from learner-accepted bytes"
+   ]
+  },
+  {
+   "case": "M11 incoming Japanese run removed (words/泳ぎ.md)",
+   "exit": 1,
+   "targetedError": "target Japanese runs missing",
+   "asExpected": true,
+   "firstErrors": [
+    "words/泳ぎ.md: target Japanese runs missing: ['泳ぐのが好きです']",
+    "words/泳ぎ.md: acceptance receipt hashes differ",
+    "words/泳ぎ.md: differs from learner-accepted bytes"
+   ]
+  },
+  {
+   "case": "M12 RU-only excess link unwrapped (kanji/気.md -> ../words/人気.md)",
+   "exit": 1,
+   "targetedError": "link counts [actual, expected] differ",
+   "asExpected": true,
+   "firstErrors": [
+    "kanji/気.md: link counts [actual, expected] differ: {'words/人気.md': [0, 1]}",
+    "kanji/気.md: acceptance receipt hashes differ",
+    "kanji/気.md: differs from learner-accepted bytes"
+   ]
+  },
+  {
+   "case": "M13 CRLF in reconciled card",
+   "exit": 1,
+   "targetedError": "candidate must keep LF line endings",
+   "asExpected": true,
+   "firstErrors": [
+    "words/元気.md: candidate must keep LF line endings",
+    "words/元気.md: acceptance receipt hashes differ",
+    "words/元気.md: differs from learner-accepted bytes"
+   ]
+  },
+  {
+   "case": "M14 title changed in reconciled card",
+   "exit": 1,
+   "targetedError": "metadata differs",
+   "asExpected": true,
+   "firstErrors": [
+    "words/元気.md: metadata differs",
+    "words/元気.md: acceptance receipt hashes differ",
+    "words/元気.md: differs from learner-accepted bytes"
+   ]
+  },
+  {
+   "case": "M15 new-card title with Latin",
+   "exit": 1,
+   "targetedError": "new title must be Russian",
+   "asExpected": true,
+   "firstErrors": [
+    "kanji/騒.md: new title must be Russian",
+    "kanji/騒.md: acceptance receipt hashes differ",
+    "kanji/騒.md: differs from learner-accepted bytes"
+   ]
+  },
+  {
+   "case": "M16 new-card guard order changed",
+   "exit": 1,
+   "targetedError": "only the new card title may localize metadata",
+   "asExpected": true,
+   "firstErrors": [
+    "kanji/騒.md: only the new card title may localize metadata",
+    "kanji/騒.md: acceptance receipt hashes differ",
+    "kanji/騒.md: differs from learner-accepted bytes"
+   ]
+  },
+  {
+   "case": "M17 out-of-cohort ledger record edited",
+   "exit": 1,
+   "targetedError": "ledger differs from exact history-preserving update",
+   "asExpected": true,
+   "firstErrors": [
+    "ledger differs from exact history-preserving update and append"
+   ]
+  },
+  {
+   "case": "M18 D7 stale value re-added (元気 体力.md)",
+   "exit": 1,
+   "targetedError": "whole-ledger omission totals differ: [815, 516]",
+   "asExpected": true,
+   "firstErrors": [
+    "ledger differs from exact history-preserving update and append",
+    "whole-ledger omission totals differ: [815, 516]"
+   ]
+  },
+  {
+   "case": "M19 ledger record order swapped",
+   "exit": 1,
+   "targetedError": "ledger differs from exact history-preserving update",
+   "asExpected": true,
+   "firstErrors": [
+    "ledger differs from exact history-preserving update and append"
+   ]
+  },
+  {
+   "case": "M20 cohort ledger history entry dropped",
+   "exit": 1,
+   "targetedError": "ledger differs from exact history-preserving update",
+   "asExpected": true,
+   "firstErrors": [
+    "ledger differs from exact history-preserving update and append"
+   ]
+  },
+  {
+   "case": "M21 appended stroke record missing",
+   "exit": 1,
+   "targetedError": "ledger differs from exact history-preserving update",
+   "asExpected": true,
+   "firstErrors": [
+    "ledger differs from exact history-preserving update and append"
+   ]
+  },
+  {
+   "case": "M22 tracking envelope changed",
+   "exit": 1,
+   "targetedError": "ledger differs from exact history-preserving update",
+   "asExpected": true,
+   "firstErrors": [
+    "ledger differs from exact history-preserving update and append"
+   ]
+  },
+  {
+   "case": "M23 receipt adaptation lacks W38 prefix",
+   "exit": 1,
+   "targetedError": "words/元気.md: W38 adaptation record missing",
+   "asExpected": true,
+   "firstErrors": [
+    "words/元気.md: W38 adaptation record missing"
+   ]
+  },
+  {
+   "case": "M24 receipt acceptance revision moved to author commit with identical bytes",
+   "exit": 1,
+   "targetedError": "independent acceptance revision differs",
+   "asExpected": true,
+   "firstErrors": [
+    "independent acceptance revision differs"
+   ]
+  },
+  {
+   "case": "M25 receipt per-path hash changed",
+   "exit": 1,
+   "targetedError": "words/元気.md: acceptance receipt hashes differ",
+   "asExpected": true,
+   "firstErrors": [
+    "words/元気.md: acceptance receipt hashes differ"
+   ]
+  },
+  {
+   "case": "M26 receipt does not cite itself",
+   "exit": 1,
+   "targetedError": "receipt does not cite itself",
+   "asExpected": true,
+   "firstErrors": [
+    "receipt does not cite itself",
+    "ledger differs from exact history-preserving update and append"
+   ]
+  },
+  {
+   "case": "M27 acceptance card scope short by one",
+   "exit": 1,
+   "targetedError": "independent learner card scope differs",
+   "asExpected": true,
+   "firstErrors": [
+    "independent learner card scope differs"
+   ]
+  },
+  {
+   "case": "M28 acceptance stroke identity changed",
+   "exit": 1,
+   "targetedError": "reviewer mechanical asset identity missing",
+   "asExpected": true,
+   "firstErrors": [
+    "strokes/騒.json: reviewer mechanical asset identity missing"
+   ]
+  },
+  {
+   "case": "M29 acceptance reviewer replaced by author identity",
+   "exit": 1,
+   "targetedError": "independent reviewer identity differs",
+   "asExpected": true,
+   "firstErrors": [
+    "independent reviewer identity differs"
+   ]
+  },
+  {
+   "case": "M30 acceptance verdict invalid",
+   "exit": 1,
+   "targetedError": "independent learner acceptance missing",
+   "asExpected": true,
+   "firstErrors": [
+    "independent learner acceptance missing"
+   ]
+  },
+  {
+   "case": "M31 intake bytes changed",
+   "exit": 2,
+   "targetedError": "candidate intake differs from pinned W38 intake",
+   "asExpected": true,
+   "firstErrors": [
+    "W38 proof failed: 'candidate intake differs from pinned W38 intake'"
+   ]
+  },
+  {
+   "case": "M32 candidate decisions differ from bound revision",
+   "exit": 2,
+   "targetedError": "candidate author decisions differ from bound revision",
+   "asExpected": true,
+   "firstErrors": [
+    "W38 proof failed: 'candidate author decisions differ from bound revision'"
+   ]
+  },
+  {
+   "case": "M33 non-cohort runtime deletion",
+   "exit": 1,
+   "targetedError": "runtime inventory differs from the two approved additions",
+   "asExpected": true,
+   "firstErrors": [
+    "runtime inventory differs from the two approved additions",
+    "words/騒音.md: link counts [actual, expected] differ: {'words/音.md': [1, 0]}",
+    "words/騒音.md: broken outgoing link"
+   ]
+  },
+  {
+   "case": "M34 abbreviated decisions revision",
+   "exit": 2,
+   "targetedError": "decisions revision must be a full commit ID",
+   "asExpected": true,
+   "firstErrors": [
+    "W38 proof failed: 'decisions revision must be a full commit ID'"
+   ]
+  },
+  {
+   "case": "M35 receipt sourceCommit moved to accepted EN",
+   "exit": 1,
+   "targetedError": "receipt source/base differs",
+   "asExpected": true,
+   "firstErrors": [
+    "receipt source/base differs"
+   ]
+  },
+  {
+   "case": "M36 receipt stroke record removed",
+   "exit": 1,
+   "targetedError": "receipt runtime scope differs",
+   "asExpected": true,
+   "firstErrors": [
+    "receipt runtime scope differs",
+    "strokes/騒.json: acceptance receipt hashes differ",
+    "strokes/騒.json: W38 adaptation record missing"
+   ]
+  },
+  {
+   "case": "M37 new-card guard names absent kanji 崩",
+   "exit": 1,
+   "targetedError": "kanji/騒.md: quiz_exclusions without present target",
+   "asExpected": true,
+   "firstErrors": [
+    "kanji/騒.md: only the new card title may localize metadata",
+    "kanji/騒.md: quiz_exclusions without present target",
+    "kanji/騒.md: acceptance receipt hashes differ"
+   ]
+  }
+ ],
+ "boundaryProbes": [
+  {
+   "case": "B01 acceptance qualifications removed (boundary)",
+   "exit": 0,
+   "targetedError": null,
+   "asExpected": true,
+   "firstErrors": []
+  },
+  {
+   "case": "B02 receipt limits removed (boundary)",
+   "exit": 0,
+   "targetedError": null,
+   "asExpected": true,
+   "firstErrors": []
+  },
+  {
+   "case": "B03 manifest contentVersion mutated (boundary)",
+   "exit": 0,
+   "targetedError": null,
+   "asExpected": true,
+   "firstErrors": []
+  },
+  {
+   "case": "B04 progress total mutated (boundary)",
+   "exit": 0,
+   "targetedError": null,
+   "asExpected": true,
+   "firstErrors": []
+  }
+ ],
+ "checkerMutants": [
+  {
+   "case": "K00 unmodified checker",
+   "exit": 0,
+   "testsRun": 9
+  },
+  {
+   "case": "K01",
+   "exit": 1,
+   "testsRun": 9,
+   "control": "check_new: presence alarm call removed",
+   "caughtByUnitTests": true,
+   "failedTests": [
+    "test_new_card_cannot_bypass_presence_wording_alarm"
+   ]
+  },
+  {
+   "case": "K02",
+   "exit": 1,
+   "testsRun": 9,
+   "control": "check_stroke: always accept",
+   "caughtByUnitTests": true,
+   "failedTests": [
+    "test_stroke_requires_raw_identity_not_normalized_equality"
+   ]
+  },
+  {
+   "case": "K03",
+   "exit": 1,
+   "testsRun": 9,
+   "control": "check_changed_paths: allowlist disabled",
+   "caughtByUnitTests": true,
+   "failedTests": [
+    "test_scope_check_covers_media_not_in_the_legacy_tree_reader"
+   ]
+  },
+  {
+   "case": "K04",
+   "exit": 1,
+   "testsRun": 9,
+   "control": "check_presence: accepted pointer check disabled",
+   "caughtByUnitTests": true,
+   "failedTests": [
+    "test_new_presence_claim_rejected_but_old_pointer_preserved"
+   ]
+  },
+  {
+   "case": "K05",
+   "exit": 1,
+   "testsRun": 9,
+   "control": "check_presence: obsolete 物騒 sentence check disabled",
+   "caughtByUnitTests": true,
+   "failedTests": [
+    "test_new_presence_claim_rejected_but_old_pointer_preserved"
+   ]
+  },
+  {
+   "case": "K06",
+   "exit": 1,
+   "testsRun": 9,
+   "control": "check_presence: 物騒 qualification-loss check disabled",
+   "caughtByUnitTests": true,
+   "failedTests": [
+    "test_new_presence_claim_rejected_but_old_pointer_preserved"
+   ]
+  },
+  {
+   "case": "K07",
+   "exit": 1,
+   "testsRun": 9,
+   "control": "check_disposition: exact hunk enumeration disabled",
+   "caughtByUnitTests": true,
+   "failedTests": [
+    "test_source_disposition_cannot_skip_hunks_or_presence_adaptation"
+   ]
+  },
+  {
+   "case": "K08",
+   "exit": 1,
+   "testsRun": 9,
+   "control": "check_new: Russian-title check disabled",
+   "caughtByUnitTests": true,
+   "failedTests": [
+    "test_new_kanji_localizes_only_title_and_preserves_every_guard"
+   ]
+  },
+  {
+   "case": "K09",
+   "exit": 1,
+   "testsRun": 9,
+   "control": "check_new: non-title metadata equality disabled",
+   "caughtByUnitTests": true,
+   "failedTests": [
+    "test_new_kanji_localizes_only_title_and_preserves_every_guard"
+   ]
+  },
+  {
+   "case": "K10",
+   "exit": 0,
+   "testsRun": 9,
+   "control": "check_new: guard-target presence disabled",
+   "caughtByUnitTests": false,
+   "failedTests": [],
+   "realObjectEnforcement": "M37"
+  },
+  {
+   "case": "K11",
+   "exit": 1,
+   "testsRun": 9,
+   "control": "expected_ledger: adaptation history dropped",
+   "caughtByUnitTests": true,
+   "failedTests": [
+    "test_ledger_preserves_history_and_unrelated_rows_and_appends_new_records"
+   ]
+  },
+  {
+   "case": "K12",
+   "exit": 0,
+   "testsRun": 9,
+   "control": "expected_ledger: reviewEvidence history dropped",
+   "caughtByUnitTests": false,
+   "failedTests": [],
+   "realObjectEnforcement": "K12 mutant rejects the unmodified real head: ledger differs"
+  },
+  {
+   "case": "K13",
+   "exit": 0,
+   "testsRun": 9,
+   "control": "check_ledger: W38 adaptation-prefix check disabled",
+   "caughtByUnitTests": false,
+   "failedTests": [],
+   "realObjectEnforcement": "M23"
+  },
+  {
+   "case": "K14",
+   "exit": 0,
+   "testsRun": 9,
+   "control": "check_acceptance: receipt source/base check disabled",
+   "caughtByUnitTests": false,
+   "failedTests": [],
+   "realObjectEnforcement": "M35"
+  },
+  {
+   "case": "K15",
+   "exit": 0,
+   "testsRun": 9,
+   "control": "check_acceptance: receipt runtime scope check disabled",
+   "caughtByUnitTests": false,
+   "failedTests": [],
+   "realObjectEnforcement": "M36"
+  },
+  {
+   "case": "K16",
+   "exit": 0,
+   "testsRun": 9,
+   "control": "check_acceptance: receipt self-citation check disabled",
+   "caughtByUnitTests": false,
+   "failedTests": [],
+   "realObjectEnforcement": "M26"
+  },
+  {
+   "case": "K17",
+   "exit": 1,
+   "testsRun": 9,
+   "control": "check_acceptance: acceptance revision check disabled",
+   "caughtByUnitTests": true,
+   "failedTests": [
+    "test_acceptance_binds_all_paths_identity_revision_and_hashes"
+   ]
+  },
+  {
+   "case": "K18",
+   "exit": 1,
+   "testsRun": 9,
+   "control": "check_acceptance: reviewer identity check disabled",
+   "caughtByUnitTests": true,
+   "failedTests": [
+    "test_acceptance_binds_all_paths_identity_revision_and_hashes"
+   ]
+  },
+  {
+   "case": "K19",
+   "exit": 1,
+   "testsRun": 9,
+   "control": "check_acceptance: learner card scope check disabled",
+   "caughtByUnitTests": true,
+   "failedTests": [
+    "test_acceptance_binds_all_paths_identity_revision_and_hashes"
+   ]
+  },
+  {
+   "case": "K20",
+   "exit": 0,
+   "testsRun": 9,
+   "control": "check_acceptance: verdict check disabled",
+   "caughtByUnitTests": false,
+   "failedTests": [],
+   "realObjectEnforcement": "M30"
+  },
+  {
+   "case": "K21",
+   "exit": 0,
+   "testsRun": 9,
+   "control": "check_acceptance: per-path receipt hash check disabled",
+   "caughtByUnitTests": false,
+   "failedTests": [],
+   "realObjectEnforcement": "M25"
+  },
+  {
+   "case": "K22",
+   "exit": 0,
+   "testsRun": 9,
+   "control": "check_acceptance: stroke verifiedAssets check disabled",
+   "caughtByUnitTests": false,
+   "failedTests": [],
+   "realObjectEnforcement": "M28"
+  },
+  {
+   "case": "K23",
+   "exit": 0,
+   "testsRun": 9,
+   "control": "audit: pinned intake digest check disabled",
+   "caughtByUnitTests": false,
+   "failedTests": [],
+   "realObjectEnforcement": "M31"
+  }
+ ],
+ "limits": [
+  "CLEAN means no confirmed actionable technical defect in this scope, not absolute correctness.",
+  "Japanese and Russian semantics, inherited provenance and qualifications were not re-audited or upgraded.",
+  "Presence, link and Japanese-run checks are mechanical aids, not semantic proof.",
+  "Not run: CI Python 3.12, hosted archive download, reader rendering, media, device or native-app checks, activation, release or W39 work.",
+  "Clearance covers only the completed head plus this report-only commit; it is not acceptance of a future integration or publication head and pre-approves no bytes."
+ ]
+}
