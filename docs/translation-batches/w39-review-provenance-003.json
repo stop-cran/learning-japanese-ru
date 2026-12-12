@@ -1,0 +1,58 @@
+{
+ "record": "W39 public-capture privacy redaction successor",
+ "issue": "https://github.com/stop-cran/learning-japanese-ru/issues/220",
+ "predecessor": "docs/translation-batches/w39-review-provenance-001.json",
+ "trigger": "Completed-head technical review of 979dab13303a2dffc2f42072e070d0ab2f8ca086 (native session 584f9501-eb40-4802-b9f2-4786ec3eb3cc): the first public coverage capture still named two private reviewer notes and two private reviewer capture directories.",
+ "artifact": {
+  "path": "docs/translation-batches/w39-learner-review-001-coverage.json",
+  "operation": "redact-private-locators",
+  "hashDomains": {
+   "delivered": {
+    "rawBytes": 100735,
+    "rawSha256": "bec4d286f80bb89283ecac458a6636c9746105d2f2d0cbe35b784d6101f59ba7",
+    "holder": "reviewer session files; not committed"
+   },
+   "firstPublic": {
+    "rawBytes": 100127,
+    "rawSha256": "15b86d605825e28ed25ab83c971932a0c2b7a3a705a3fe0e7f19c1698f603981",
+    "committedIn": "8e191d42",
+    "recordedBy": "docs/translation-batches/w39-review-provenance-001.json"
+   },
+   "successorPublic": {
+    "rawBytes": 99926,
+    "rawSha256": "bf4feed5d3259a4a3ba02728f839b17f54796384fcb14d8d2213077369e7cfdd"
+   }
+  },
+  "replacements": [
+   {
+    "removedRole": "private first-pass note filename",
+    "removedSha256": "1d0b8c3b797f80dc9bd4dd5cfd02eda860c599f4ac95a6152241c7991763d034",
+    "to": "\"firstPassNote\": \"<reviewer-private-note>\"",
+    "occurrences": 1
+   },
+   {
+    "removedRole": "private filename of the author-decisions copy read after the first pass",
+    "removedSha256": "890b744c86effc04b707f43603341794368d283d8d3ab635d73967597786ea14",
+    "to": "\"file\": \"<reviewer-private-note>\"",
+    "occurrences": 1
+   },
+   {
+    "removedRole": "private review-capture directory prefix",
+    "removedSha256": "5824b78297c1f8c460c54ff208d994167be14a8540c5a2bea1b150ee7bb01b34",
+    "to": "<reviewer-private-capture>/",
+    "occurrences": 7
+   },
+   {
+    "removedRole": "private source-preflight directory prefix",
+    "removedSha256": "7a99268fbfd2a6b3f78ffaab793ed8c16d8fbf9edb68ae3588ff0293a57747a6",
+    "to": "<reviewer-private-capture>/",
+    "occurrences": 2
+   }
+  ],
+  "invariants": "Applying exactly these replacements to the first public capture reproduces the successor bytes; no other byte changed. The raw SHA-256 commitments of both private notes, every binding, revision, Git blob, hash and the repository-relative capture suffixes are kept. Line endings remain LF.",
+  "replacementNote": "Each removed string is identified by role and by the SHA-256 of its exact UTF-8 bytes, so this record does not repeat the private identifiers. The first public capture in commit 8e191d42 allows exact replay."
+ },
+ "predecessorStatus": "Provenance 001 is not rewritten; its publishedRawSha256 identifies the first public capture, and this record supersedes only that one coverage hash. The other nine captured files are unchanged.",
+ "historyLimit": "Branch history is not rewritten, so commits 8e191d42 through 979dab13 retain the first public capture. Rewriting would replace the signed reviewed author commits 2787c956 and 2b0ed67c in this lineage, and the merge of main f0b0ac6c. The exposed strings are private file and directory names, not credentials, absolute local paths or note contents.",
+ "limits": "Privacy redaction only; no learner byte, review judgment, accounting or acceptance status changes."
+}
