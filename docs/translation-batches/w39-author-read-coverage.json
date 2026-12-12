@@ -1,0 +1,117 @@
+{
+  "record": "W39 author source-read coverage report; not independent corroboration or learner acceptance",
+  "schemaVersion": 1,
+  "authorBaseCommit": "6980e2f978300ee61eb60963b929ab1a01f19544",
+  "sourceRepository": "stop-cran/learning-japanese",
+  "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "scopeBinding": "docs/translation-batches/w39-grammar-scope.json",
+  "issueGate": {
+    "initialSearch": "gh issue list --repo stop-cran/learning-japanese-ru --state all --search \"W39 in:title\" --limit 5 --json number,title,url",
+    "initialStdout": "[]",
+    "initialExit": 0,
+    "readback": "gh issue view 220 --repo stop-cran/learning-japanese-ru --json number,title,url,state,body",
+    "readbackExit": 0,
+    "shellIds": "Not retained in the compacted record; no shell ID is inferred.",
+    "bodyScope": "Verified OPEN issue #220 against the 62-exercise, 191-span, seven-learner-path handoff before repository edits."
+  },
+  "earlierPass": {
+    "status": "recovered-author-receipt-with-corroboration-limit",
+    "limit": "The controller reported finding all claimed view requests in postToolUse hooks, but the first pass's returned text was elided from persisted events. Success and return-length metadata are not independent proof of the returned source bytes. The old receipt was not rewritten.",
+    "freshPassReason": "The following source captures were read again as needed to author and compare the actual Russian content, not to claim recovery of the elided first-pass returns."
+  },
+  "freshSourceReads": [
+    {
+      "path": "grammar/time-linking.json",
+      "gitBlob": "3b2d35c4b1df524b06055db6953a44e75712c357",
+      "rawSha256": "4ecad713abcdb8a6c35aaaabc6d14e1f05cd67922ac181759206fd57f3bf8421",
+      "lfSha256": "4ecad713abcdb8a6c35aaaabc6d14e1f05cd67922ac181759206fd57f3bf8421",
+      "sourceLines": 3144,
+      "tool": "functions.view",
+      "requestedRanges": [[1, 400], [401, 800], [801, 1200], [1201, 1600], [1601, 2000], [2001, 2400], [2401, 2800], [2801, 3144]],
+      "authorObservedReturnedRanges": [[1, 400], [401, 800], [801, 1200], [1201, 1600], [1601, 2000], [2001, 2400], [2401, 2800], [2801, 3144]],
+      "truncationObserved": false
+    },
+    {
+      "path": "grammar/n5-actions-time.json",
+      "gitBlob": "1ce9b0ae8f58654df879dc3dd580fd6d6d553e38",
+      "rawSha256": "0c49e60327c0409c72ef18e0570351d9b6da872ebb04ee29eddf14c05fc5ae9d",
+      "lfSha256": "0c49e60327c0409c72ef18e0570351d9b6da872ebb04ee29eddf14c05fc5ae9d",
+      "sourceLines": 1628,
+      "tool": "functions.view",
+      "requestedRanges": [[1, 400], [401, 800], [801, 1200], [1201, 1628]],
+      "authorObservedReturnedRanges": [[1, 400], [401, 800], [801, 1200], [1201, 1628]],
+      "truncationObserved": false
+    },
+    {
+      "path": "articles/japanese-actions-states-and-time.md",
+      "gitBlob": "0cb2c36ed1c5f4fc780e18e0fffc5beaab9bfb4f",
+      "rawSha256": "a14a575c384291f6eacb87e5eb725e7e53412708ee1e46ee4c12779373654a5f",
+      "lfSha256": "44260fecac7392baa1b4c924c11837436827828bc376ac337652d3b84b002939",
+      "sourceLines": 253,
+      "tool": "functions.view",
+      "requestedRanges": [[1, 130], [131, 253]],
+      "authorObservedReturnedRanges": [[1, 130], [131, 253]],
+      "truncationObserved": false
+    }
+  ],
+  "freshOwnerSourceReads": [
+    {
+      "path": "articles/japanese-verb-foundations.md",
+      "gitBlob": "5d11733009d19ba3f8e829d998f67886e5cd719f",
+      "rawSha256": "82d2ad78d287b473e5a4c6a1eed29af20a986758cdf9af884bea0901d3c600f0",
+      "requestedAndAuthorObservedReturned": [[1, 132]]
+    },
+    {
+      "path": "articles/sentence-composition-and-text-grammar.md",
+      "gitBlob": "f7a813918fca485798ec88dfdfac55bcb37588b1",
+      "rawSha256": "f04e99c3fcca512281bfe866ecf9289232f11b2f60b0c798c0c57fe1c813f0a7",
+      "requestedAndAuthorObservedReturned": [[168, 182]]
+    },
+    {
+      "path": "grammar/n5-verb-foundations.json",
+      "gitBlob": "15907d95976abcc98103354395bfb73d6b3a903d",
+      "rawSha256": "1c711995daa0fda6e47f1b20c008495507037aa7e51896c4849cc277bd524b27",
+      "requestedAndAuthorObservedReturned": [[2465, 2611]]
+    },
+    {
+      "path": "grammar/result-topic-connectives.json",
+      "gitBlob": "144e7fea3f8a789e69188283da5077a243f97a48",
+      "rawSha256": "8ab6aac8ab69cba9363e51a47322a73cdfa18cc59d415903553bbd553c780769",
+      "requestedAndAuthorObservedReturned": [[4410, 4475]]
+    }
+  ],
+  "freshRussianBaselineReads": {
+    "revision": "6980e2f978300ee61eb60963b929ab1a01f19544",
+    "ranges": {
+      "articles/japanese-verb-foundations.md": [[1, 134]],
+      "articles/sentence-composition-and-text-grammar.md": [[161, 185]],
+      "grammar/n5-verb-foundations.json": [[2465, 2605]],
+      "grammar/result-topic-connectives.json": [[4400, 4460]]
+    },
+    "truncationObserved": false
+  },
+  "instructionsAndContract": {
+    "alreadySupplied": "Repository-wide Russian authoring instructions were present in the session context.",
+    "contentStructure": {
+      "path": ".github/instructions/content-structure.instructions.md",
+      "firstRequestedRange": [1, 294],
+      "firstReturnedRange": [1, 140],
+      "firstReturnTruncated": true,
+      "continuationRequestedRanges": [[141, 250], [251, 295]],
+      "continuationObservation": "Both continuations returned without truncation; the second reached the end of the file."
+    },
+    "scope": {
+      "earlierReceipt": "Recorded a full 1-3535 bounded read, subject to the earlier-pass evidence limit.",
+      "freshCoverageUnion": [[1, 400], [3011, 3535]],
+      "freshScopeLimit": "This union records fresh coverage, not a reconstruction of individual requests. The fresh pass did not reread the entire scope; source sets were read in full separately. Lines 1-145 were reread when checking the author evidence against the exact bindings."
+    },
+    "closureChecker": "Read lines 1-250 and 250 through EOF in a 250-400 request without truncation; later read 1-250 and 251 through EOF in a 251-400 request."
+  },
+  "evidenceLimits": [
+    "The view tool did not expose exact tool-call IDs to the author. Paths, request ranges and observed return ranges identify the calls for controller-side correlation; no call ID is invented.",
+    "Author-observed full returns are not themselves independent corroboration. The controller must separately assess available execution records and any elision.",
+    "Capture hashes prove source byte identity, not that the text was read or understood.",
+    "Owner reads cover the assigned delta contexts, not a new audit of their entire exercise inventories.",
+    "No independent Japanese-source research, native-speaker review, reader/device run or learner acceptance is claimed."
+  ]
+}
