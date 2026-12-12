@@ -1,0 +1,92 @@
+{
+ "schemaVersion": 1,
+ "batch": "W34",
+ "record": "controller corrective adjudication of the technical provenance record",
+ "id": "w34-technical-provenance-adjudication-001",
+ "date": "2026-12-12",
+ "state": "Controller correction of T1-T3. It awaits the same technical reviewer's bounded recheck of this successor and is not a review sign-off.",
+ "adjudicates": [
+  {
+   "path": "docs/translation-batches/w34-final-technical-provenance-001.json",
+   "commit": "ff44beb9cb6289d5bdf6b41f2c161e86619264e4",
+   "gitBlob": "38e51d79efc399191dd8885c8eef6b2c6892bdc0",
+   "rawBytes": 5881,
+   "rawSha256": "d2274b1f078e6982ba1ef1f350a01bd0d7a06218217da84d21867308532a8503",
+   "note": "Controller provenance record; signed; not edited."
+  }
+ ],
+ "precedence": "This record supersedes only the fields listed in supersededFields and adds remedyAttribution. Everything else in the original provenance record stands. The preserved whole-PR report w34-final-technical-review-001.md remains the evidence for ec8b59f18eaeb51c983c948c4839fc0b1b6e3ad7; correction receipt 003 (T1) qualifies its O4 parenthetical.",
+ "reviewerReports": [
+  {
+   "id": "final-delta recheck 002",
+   "path": "docs/translation-batches/w34-final-technical-recheck-002.md",
+   "snapshot": "ff44beb9cb6289d5bdf6b41f2c161e86619264e4",
+   "gitBlob": "592793160c012ac4d45213abb8be85a5b65a18c2",
+   "rawBytes": 8571,
+   "rawSha256": "3b8ef2ad244dec558af3dcb9a26c12e9450942f95d60bfd84f1969092237329a",
+   "status": "Withdrawn by the same reviewer and superseded by correction receipt 003. Preserved verbatim as history. Its CLEAN verdict and exact-head clearance are void. Its extra test and control claims are not relied on here; correction receipt 003 states that they are not fresh evidence and cannot retroactively expand E12."
+  },
+  {
+   "id": "correction receipt 003",
+   "path": "docs/translation-batches/w34-final-technical-correction-003.md",
+   "snapshot": "ff44beb9cb6289d5bdf6b41f2c161e86619264e4",
+   "gitBlob": "0e1f71fd137acf381eb8825b7ec2ffee4751216c",
+   "rawBytes": 10436,
+   "rawSha256": "0073bb069017e768beac7dd09596cf55fc5f28436554a9b28b49e3be845a9f5d",
+   "status": "Current technical result for ff44beb9cb6289d5bdf6b41f2c161e86619264e4: NEEDS FIX for provenance accuracy and qualification fidelity (T1-T3). It confirms runtime/package and report-byte preservation and grants no exact-head clearance."
+  }
+ ],
+ "reportDomain": "Each preserved report is exact UTF-8 without BOM, LF only, with one trailing LF. Each covers the report body only, not message framing or tool/network wrappers. The controller verified cat-file type, size and SHA-256, re-hashed the bytes to the same blob IDs and read both reports in full.",
+ "nativeIdentity": {
+  "appSession": "ea841e49-b9c5-4e47-ad5c-37686dd66673",
+  "projectSessionAlias": "334f24a4-ef93-4922-9b21-81adf430c46c",
+  "creatorAndCoordinator": "d930a562-b09c-4b86-b533-462cf7472657",
+  "sessionType": "worktree",
+  "branch": "romanko-microsoft-w34-technical-reviewer",
+  "verification": "Same native reviewer as the whole-PR review. Before dispatching the recheck the controller resolved its app ID through get_session (idle). After each report arrived it resolved both the app ID and the project-session alias to that same session, before acting on the report.",
+  "idleObservedAt": "2026-12-12T02:55:57.157Z",
+  "nativeUpdatedAtWhenIdleObserved": "2026-12-12T02:54:26.228Z",
+  "modelFamily": "unverified; no comparison claimed"
+ },
+ "serializedHandoff": {
+  "allThreeIdleObservedBeforeDispatch": "2026-12-12T02:41:21.371Z",
+  "nativeUpdatedAtAtThatObservation": {
+   "author": "2026-12-12T01:45:31.210Z",
+   "learnerReviewer": "2026-12-12T01:58:28.334Z",
+   "technicalReviewer": "2026-12-12T02:30:03.443Z"
+  },
+  "dispatchCompletedAt": "2026-12-12T02:42:02.594Z",
+  "recheck002DeliveredAfter": "2026-12-12T02:49:02.525Z",
+  "busyObservedAfterRecheck002": "2026-12-12T02:49:29.409Z",
+  "withdrawalDelivered": "between 2026-12-12T02:49:29.409Z and 2026-12-12T02:55:03.016Z; no exact clock read",
+  "correction003DeliveredAfter": "2026-12-12T02:55:03.016Z",
+  "otherSessions": "The author and the learner reviewer were assigned no work after the observation above.",
+  "timeDomain": "UTC external-tool request/completion records and separately named native state. Delivered-after times are the end of the controller wait that preceded the turn boundary at which the message arrived. Native updated_at is not asserted to be an exact process-exit timestamp."
+ },
+ "supersededFields": {
+  "evidenceBoundary": {
+   "finding": "T2",
+   "original": "The report separates the reviewer's fresh executions (E1-E12) from controller-recorded results. Fresh runs covered commit signatures and graph, scope and byte/secret screening, intake regeneration against its pin, the W34 tests (also in a Git-less tree) and full 559-test discovery, ledger-bound closure, learner-integration byte equality, tracking and receipt recomputation, progress and manifest regeneration from a byte-exact materialization, validator, budget, final-record equality and disposable negative controls. Identity and timing fields were checked only for commit-side consistency, not re-observed.",
+   "replacement": "The report separates the reviewer's fresh executions (E1-E12) from controller-recorded results. Fresh runs covered commit signatures and graph, scope and byte/secret screening, intake regeneration against its pin, the W34 tests (also in a Git-less tree) and full 559-test discovery, ledger-bound closure, learner-integration byte equality, tracking and receipt recomputation, progress and manifest regeneration from a byte-exact materialization, validator, budget, final-record equality, and disposable negative controls of the card, ledger, receipt and decisions-binding checks (E12). The reading was bounded. Read in full: the intake, the checker, the W34 tests, the named W10/W13 helper functions they call, the decisions file, both review provenance files, the chronology, the controller final checks and the receipt envelope. Checked mechanically: the 60 receipt records, the tracking and progress deltas and the final closure. Not re-reviewed linguistically: card prose, the reconciliation record beyond its counts, and the learner reports beyond their Snapshot and Verdicts. English objects were read from the reviewer's local clone object store; no independent remote source verification was made. Identity and timing fields were checked only for commit-side consistency, not re-observed."
+  },
+  "optionalItemDispositions.O4": {
+   "finding": "T1",
+   "original": "Not applied in W34: the reviewer's disposable controls exercised the receipt, decisions-binding and audit/pin paths (E12). Carry forward: unit tests for those paths in any reused checker.",
+   "replacement": "Not applied in W34. The whole-PR review's disposable negative controls (E12) covered the card, ledger, receipt and decisions-binding checks. There the audit intake-pin, scope and inventory paths ran only on correct inputs (E3, E5); no negative control for them is part of E12. Correction receipt 003 (T1) narrows the original O4 parenthetical \"only my controls exercise them\" to the controls actually evidenced in E12. The withdrawn recheck 002 reported further disposable controls for those three paths (its D7). Correction receipt 003 does not treat them as fresh evidence, and they cannot retroactively expand E12. Controller proposal for any reuse of the checker: unit tests for the receipt, decisions-binding and audit paths."
+  },
+  "optionalItemDispositions.O5": {
+   "finding": "T3",
+   "original": "Clarification recorded here without changing the committed final-checks record. rawOutputSha256 is SHA-256 of the child's raw stdout plus stderr bytes as emitted on Windows; the controller recomputed it as SHA-256 of the recorded output text plus CRLF for all non-empty outputs except progress (manifest-first, manifest-second, validator, tests, w34-tests, closure, budget). The output field keeps inner line endings, strips only outer whitespace and redacts the private output directory, so the progress hash cannot be recomputed from the record. manifestCounts.files (7343) counts only the manifest files array; images (3) and scene catalogs (2) are separate arrays, and build_manifest reports the 7348 total.",
+   "replacement": "Clarification recorded here without changing the committed final-checks record. The controller's session-private runner recorded rawOutputSha256 as SHA-256 of the child's raw stdout bytes followed by its stderr bytes, as emitted on Windows; this implementation is controller-recorded and was not available to the reviewer. Reconstruction: for all seven non-empty outputs other than progress (manifest-first, manifest-second, validator, tests, w34-tests, closure, budget), the hash equals SHA-256 of the recorded output text plus one trailing CRLF. The three empty outputs reproduce the empty-byte hash. The output field keeps inner line endings, strips only outer whitespace, redacts the private output directory and keeps at most the last 1500 characters (no recorded output reached that limit), so the path-redacted progress hash cannot be recomputed from the record. In manifest.json, files, images and scenes are JSON objects mapping paths to hashes, with 7343, 3 and 2 entries; manifestCounts.files counts only the entries of the files object, and build_manifest reports the 7348 total."
+  },
+  "limits": {
+   "finding": "T2",
+   "original": "Not a second linguistic certification; semantic acceptance rests on learner review-001 and recheck-002 of fa85bf15381b1874ec05ec859ae7915ac919a38e. The reviewer did not re-observe app identities, idle times or model families. Runs used local Python 3.13 on Windows; CI (Python 3.12 on Ubuntu), the PR and the merge were not inspected by the reviewer. No device, reader, media, release or ordinary-activation approval. No new reviewer or review delegation.",
+   "replacement": "No linguistic, Japanese-fact or Russian-quality judgment of the 60 cards beyond mechanical rules, and not a second linguistic certification. Card prose, the reconciliation record beyond its counts and the learner reports beyond their Snapshot and Verdicts were not re-reviewed linguistically. Semantic acceptance rests on learner review-001 and recheck-002 of fa85bf15381b1874ec05ec859ae7915ac919a38e. English objects were read from the reviewer's local clone object store; no independent remote source verification was made. The reviewer did not re-observe app identities, idle times or model families (only commit-side consistency). Runs used local Python 3.13 on Windows; CI (Python 3.12 on Ubuntu), the PR and the merge were not inspected by the reviewer. No device, reader, media, release or ordinary-activation approval. No new reviewer or review delegation."
+  }
+ },
+ "remedyAttribution": "The carry-forward remedies in optionalItemDispositions have mixed origins. O1 restates the reviewer's stated fix (require key absence; compare path order), and the controller extended it to key order. The O2 remedy (bind the acceptance revision to the provenance identity) and the O3 remedy (count-sensitive run comparison) are controller proposals, not reviewer recommendations or tested designs. So is the O4 unit-test suggestion. Correction receipt 003 labels count-sensitive run comparison a controller proposal to be evaluated separately before any reuse. The withdrawn recheck 002 (its P3) noted that it would not catch Russian-only readings such as 金へん（かねへん） and could reject legitimate differences in how often Russian prose repeats a reading.",
+ "unchanged": "This successor adds only the two preserved reports and this adjudication, under docs/translation-batches/, which is export-ignored. No runtime card, manifest, tracking, progress, acceptance receipt, checker, test, export rule or earlier record changes. w34-final-technical-review-001.md and w34-final-technical-provenance-001.json keep their committed bytes.",
+ "successorGate": "The same native technical reviewer must recheck this successor, bounded to T1-T3 and the three added records, before publication or merge. Its exact-head receipt is to be preserved on #211 without changing the reviewed tree again.",
+ "limits": "Controller record, not a reviewer report or sign-off. It corrects only the provenance narrative. It adds no evidence to E12, re-runs none of the whole-PR checks and changes no verdict of a preserved report. No device, media, release or ordinary-activation approval."
+}

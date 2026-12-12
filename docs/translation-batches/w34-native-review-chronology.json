@@ -1,0 +1,74 @@
+{
+ "batch": "W34",
+ "issue": "https://github.com/stop-cran/learning-japanese-ru/issues/211",
+ "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "baseline": "775636a72d2116492462b40579d37375ddbb0815",
+ "controller": "d930a562-b09c-4b86-b533-462cf7472657",
+ "controllerAlias": "42c9b6dc-ee9c-4f0f-9ed9-19c29e375cbf",
+ "identities": {
+  "author": {
+   "appSession": "bcbd0109-f4c9-4f14-a3fa-a4526c60d888",
+   "projectSessionAlias": "ad3a7680-0f61-4a96-a939-a2a6fcdc4a39",
+   "branch": "romanko-microsoft-w34-learner-author"
+  },
+  "learnerReviewer": {
+   "appSession": "ea2c8688-cb07-42de-bba7-6e3322e3bed6",
+   "projectSessionAlias": "ea82364e-e017-4e9d-a58d-d86fcc255e09",
+   "branch": "romanko-microsoft-w34-learner-reviewer",
+   "branchNote": "The app renamed the branch after creation (created as romanko-microsoft-animated-train); worktree and app ID unchanged."
+  }
+ },
+ "identityMethod": "Native get_session resolves each actual app ID and its project-session alias to one distinct isolated worktree with this controller as creator and coordinating creator. A project-session alias is not a second worker; the controller's own alias 42c9b6dc is likewise only a project/creation alias. Local worktree paths are omitted. No runtime worker or subagent ID substitutes for a native session.",
+ "observedHandoffs": [
+  {
+   "role": "author",
+   "phase": "whole-card authoring of the 60-card cohort",
+   "baseRevision": "97d3e6d2bed5475af5d28574fda6a3b6826d8996",
+   "nativeCreatedAt": "2026-12-12T00:49:45.610Z",
+   "busyObservedAt": "2026-12-12T00:51:57.369Z",
+   "reportedRevisions": [
+    "0449e3064b88741407e522a6c41b677d4cb04242",
+    "d5b200565cb1acb343e2e099880038d75695ab21"
+   ],
+   "idleObservedAt": "2026-12-12T01:15:36.307Z",
+   "nativeUpdatedAtWhenIdleObserved": "2026-12-12T01:15:27.533Z",
+   "acceptance": "Author self-checks only. The first report (0449e306) was superseded by the author's own presence-wording correction d5b20056 before any review dispatch; the controller's interim integration of 0449e306 was never reviewed."
+  },
+  {
+   "role": "learnerReviewer",
+   "phase": "full initial learner/source review",
+   "reviewedRevision": "b73c6088901441a86168e3d10887505af0d55005",
+   "authorIdleObservedAt": "2026-12-12T01:15:36.307Z",
+   "nativeCreatedAt": "2026-12-12T01:17:20.806Z",
+   "busyObservedAt": "2026-12-12T01:17:41.592Z",
+   "idleObservedAt": "2026-12-12T01:38:15.010Z",
+   "nativeUpdatedAtWhenIdleObserved": "2026-12-12T01:31:23.557Z",
+   "acceptance": "Three findings (F1-F3); no learner acceptance."
+  },
+  {
+   "role": "author",
+   "phase": "correction of F1-F3 and record clarification",
+   "reviewerIdleObservedAt": "2026-12-12T01:38:15.010Z",
+   "idleVerifiedBeforeDispatchAt": "2026-12-12T01:39:44.742Z",
+   "dispatchCompletedNoLaterThan": "2026-12-12T01:40:43.154Z",
+   "reportedRevision": "b470375dc4d3f75f2fecb12690e6b0e72071e25f",
+   "idleObservedAt": "2026-12-12T01:50:35.110Z",
+   "nativeUpdatedAtWhenIdleObserved": "2026-12-12T01:45:31.210Z",
+   "acceptance": "Author dispositions only; integrated by the controller as fa85bf15 for the same-reviewer recheck."
+  },
+  {
+   "role": "learnerReviewer",
+   "phase": "bounded same-reviewer recheck",
+   "reviewedRevision": "fa85bf15381b1874ec05ec859ae7915ac919a38e",
+   "authorIdleObservedAt": "2026-12-12T01:50:35.110Z",
+   "idleVerifiedBeforeDispatchAt": "2026-12-12T01:52:01.185Z",
+   "dispatchCompletedNoLaterThan": "2026-12-12T01:53:25.781Z",
+   "idleObservedAt": "2026-12-12T02:02:35.627Z",
+   "nativeUpdatedAtWhenIdleObserved": "2026-12-12T01:58:28.334Z",
+   "acceptance": "F1-F3 resolved; the actual report (blob 32d1739899fab5ec64ddbe85eff48d798ea5fbd4) accepts this exact learner/source revision with its recorded limits. Fresh native identity, worktree, coordinator and idle verification preceded controller acceptance and adoption."
+  }
+ ],
+ "serialization": "At most one independent reviewer was active at any time. The learner reviewer was the only reviewer before learner acceptance; it was dispatched only while the author was observed idle, and the author was dispatched for corrections only after the reviewer was observed idle. No technical reviewer existed before learner acceptance.",
+ "timeDomain": "UTC. nativeCreatedAt and nativeUpdatedAtWhenIdleObserved are native session fields; busy/idle observations are controller get_session results with a controller clock read in the same tool batch; dispatchCompletedNoLaterThan is a controller clock read taken immediately after send_session_message returned. Report delivery happens at the controller's next turn boundary and is not recorded as an exact send time. Native updated_at is not asserted to be an exact process-exit time.",
+ "scopeLimit": "This chronology ends at qualified learner/source acceptance. Adoption, final controller checks, the completed-head technical review and publication are later, revision-bound gates recorded in their own records and in the issue/PR closeout. It is not proof of semantic correctness or a child-process trace."
+}

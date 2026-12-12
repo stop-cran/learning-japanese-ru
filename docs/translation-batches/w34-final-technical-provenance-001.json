@@ -1,0 +1,48 @@
+{
+ "batch": "W34",
+ "phase": "completed-head whole-PR technical review",
+ "reviewedRevision": "ec8b59f18eaeb51c983c948c4839fc0b1b6e3ad7",
+ "baseRevision": "775636a72d2116492462b40579d37375ddbb0815",
+ "sourceRevision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "acceptedLearnerRevision": "fa85bf15381b1874ec05ec859ae7915ac919a38e",
+ "nativeIdentity": {
+  "appSession": "ea841e49-b9c5-4e47-ad5c-37686dd66673",
+  "projectSessionAlias": "334f24a4-ef93-4922-9b21-81adf430c46c",
+  "creatorAndCoordinator": "d930a562-b09c-4b86-b533-462cf7472657",
+  "sessionType": "worktree",
+  "branch": "romanko-microsoft-w34-technical-reviewer",
+  "branchNote": "The app renamed the branch from romanko-microsoft-urban-broccoli at session start; the worktree did not change.",
+  "verification": "The controller resolved the app ID through get_session right after creation (busy) and, after the report arrived and before accepting it, resolved both the app ID and the self-reported project-session alias to the same idle session with an isolated native worktree and this controller as creator and coordinating creator. Local paths are omitted.",
+  "idleObservedAt": "2026-12-12T02:34:24.958Z",
+  "nativeUpdatedAtWhenIdleObserved": "2026-12-12T02:30:03.443Z",
+  "modelFamily": "unverified; no comparison claimed"
+ },
+ "serializedHandoff": {
+  "authorIdleNativeUpdatedAt": "2026-12-12T01:45:31.210Z",
+  "precedingLearnerRecheckIdleNativeUpdatedAt": "2026-12-12T01:58:28.334Z",
+  "bothOthersFreshlyObservedIdleBeforeCreation": true,
+  "bothOthersIdleObservedAt": "2026-12-12T02:12:50.491Z",
+  "nativeCreatedAt": "2026-12-12T02:13:19.280Z",
+  "busyObservedAt": "2026-12-12T02:13:40.072Z",
+  "assignmentDelivery": "The whole-PR assignment was the creation kickoff; no other review was assigned to any session while it ran.",
+  "timeDomain": "UTC external-tool request/completion records and separately named native state. Creation and busy observation are not an exact review-process start, and native updated_at is not asserted to be an exact process-exit timestamp."
+ },
+ "report": {
+  "path": "docs/translation-batches/w34-final-technical-review-001.md",
+  "gitBlob": "9baea4179273a76a012918cfc7c216a7933b6a19",
+  "rawBytes": 8985,
+  "rawSha256": "d2effe8c808dedc6ec9f8999d131f0aca594c544a0eb7989a85c7c4f0c7c609e",
+  "domain": "Exact UTF-8 without BOM, LF only, one trailing LF; report body only, not the cross-session message framing or tool/network wrapper. Controller verified cat-file type, size and SHA-256, re-hashed the bytes to the same blob ID and read the complete report."
+ },
+ "verdict": "CLEAN for technical correctness, integration/provenance and coverage of the bounded W34 contract at the exact reviewed revision; no findings. Five optional non-blocking items (O1-O5) do not affect this head.",
+ "evidenceBoundary": "The report separates the reviewer's fresh executions (E1-E12) from controller-recorded results. Fresh runs covered commit signatures and graph, scope and byte/secret screening, intake regeneration against its pin, the W34 tests (also in a Git-less tree) and full 559-test discovery, ledger-bound closure, learner-integration byte equality, tracking and receipt recomputation, progress and manifest regeneration from a byte-exact materialization, validator, budget, final-record equality and disposable negative controls. Identity and timing fields were checked only for commit-side consistency, not re-observed.",
+ "optionalItemDispositions": {
+  "O1": "Not applied in W34: the reviewer verified at this head that no cohort record has a null or empty omission key and that record order is unchanged (E7). Carry forward to any reuse of the checker: require key absence for emptied omissions and compare record and key order.",
+  "O2": "Not applied in W34: the receipt names fa85bf15381b1874ec05ec859ae7915ac919a38e, the accepted learner revision in w34-review-provenance-002.json; the checker itself binds only by cohort byte equality. Carry forward: bind the acceptance revision to the provenance identity.",
+  "O3": "Not applied in W34: text fidelity of the 60 cards rests on the full learner review and recheck; the Japanese-run check is a set/substring aid, not a text-fidelity proof. Carry forward: count-sensitive run comparison.",
+  "O4": "Not applied in W34: the reviewer's disposable controls exercised the receipt, decisions-binding and audit/pin paths (E12). Carry forward: unit tests for those paths in any reused checker.",
+  "O5": "Clarification recorded here without changing the committed final-checks record. rawOutputSha256 is SHA-256 of the child's raw stdout plus stderr bytes as emitted on Windows; the controller recomputed it as SHA-256 of the recorded output text plus CRLF for all non-empty outputs except progress (manifest-first, manifest-second, validator, tests, w34-tests, closure, budget). The output field keeps inner line endings, strips only outer whitespace and redacts the private output directory, so the progress hash cannot be recomputed from the record. manifestCounts.files (7343) counts only the manifest files array; images (3) and scene catalogs (2) are separate arrays, and build_manifest reports the 7348 total."
+ },
+ "successorGate": "This report-capture successor requires the same native reviewer's bounded final-delta recheck before publication or merge. Its exact-head receipt is to be preserved on #211 without changing the reviewed tree again.",
+ "limits": "Not a second linguistic certification; semantic acceptance rests on learner review-001 and recheck-002 of fa85bf15381b1874ec05ec859ae7915ac919a38e. The reviewer did not re-observe app identities, idle times or model families. Runs used local Python 3.13 on Windows; CI (Python 3.12 on Ubuntu), the PR and the merge were not inspected by the reviewer. No device, reader, media, release or ordinary-activation approval. No new reviewer or review delegation."
+}
