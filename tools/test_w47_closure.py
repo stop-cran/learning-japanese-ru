@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import runpy
 import unittest
+from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -319,6 +320,28 @@ class W47ProjectionAndNavigation(unittest.TestCase):
 
 
 class W47Adoption(unittest.TestCase):
+    def test_missing_publication_baseline_returns_a_rejection_before_reading_draft_ledger_rows(self):
+        revision = "a" * 40
+        scope = json.loads((ROOT / CHECK["SCOPE"]).read_text(encoding="utf-8"))
+        scope["publicationBaselineCommit"] = None
+        replies = {
+            ("rev-parse", "--verify", revision + "^{commit}"): (revision + "\n").encode(),
+            ("ls-tree", "-r", "--name-only", "-z", revision):
+                ("\0".join((*NEW, *OWNERS, CHECK["SCOPE"], CHECK["CHANGES"])) + "\0").encode(),
+            ("show", f"{revision}:{CHECK['SCOPE']}"): encoded(scope),
+        }
+
+        def snapshot_input(*args):
+            if args not in replies:
+                self.fail(f"Snapshot accessed {args!r} after detecting the missing publication baseline")
+            return replies[args]
+
+        with patch.dict(CHECK["snapshot"].__globals__, {"git": snapshot_input}):
+            result = invoke(self, "snapshot", revision, True)
+        self.assertEqual(result["errors"], ["adoption requires an actual post-W45-merge publication baseline"])
+        self.assertFalse(result["verifiedLedger"])
+        self.assertFalse(result["publicationBaselineRecorded"])
+
     def test_scope_cannot_expand_to_cards_other_waves_or_historical_tools(self):
         allowed = [*NEW, *OWNERS, "docs/translation-batches/w47-cue-review.json", "tools/test_w47_closure.py"]
         forbidden = ["kanji/丹.md", "words/条件.md", "grammar/try-prepare-complete.json",

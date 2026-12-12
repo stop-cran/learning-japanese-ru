@@ -383,6 +383,7 @@ def snapshot(revision, ledger=False):
     result["publicationBaselineRecorded"] = bool(publication_base)
     if ledger and not publication_base:
         errors.append("adoption requires an actual post-W45-merge publication baseline")
+        return result
     if git("rev-parse", "--verify", base + "^{commit}").decode().strip() != base:
         errors.append("publication baseline must be an immutable full commit ID")
     if git("merge-base", BASE, base).decode().strip() != BASE or git("merge-base", base, revision).decode().strip() != base:
