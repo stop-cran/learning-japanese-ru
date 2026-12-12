@@ -68,7 +68,8 @@ def provenance_fixture():
     }
     russian = {"grammar/conditionals-core.json": b"reviewed learner bytes\n"}
     reviewed = {"revision": head, "tree": tree, "ancestor": True, "files": deepcopy(russian)}
-    pin = {"revision": head, "tree": tree, "cueRegistrySha256": sha256(registry_raw).hexdigest()}
+    pin = {"revision": head, "tree": tree, "cueRegistrySha256": sha256(registry_raw).hexdigest(),
+           "proposalSha256": sha256(proposal).hexdigest()}
     return receipt, cue_review, artifacts, reviewed, russian, pin
 
 
@@ -345,6 +346,16 @@ class W41Adoption(unittest.TestCase):
         changed[2][registry_path] = raw
         changed[1]["derivedFrom"]["rawSha256"] = sha256(raw).hexdigest()
         changed[1]["sets"] = {"different": []}
+        self.assertTrue(invoke(self, "provenance_errors", *changed))
+
+    def test_proposal_cannot_be_replaced_by_self_consistent_receipt_hashes(self):
+        args = provenance_fixture()
+        self.assertEqual(invoke(self, "provenance_errors", *args), [])
+        changed = list(deepcopy(args))
+        raw = b'{"reviewer":"replacement","exercises":[]}\n'
+        proposal = changed[0]["proposal"]
+        changed[2][proposal["path"]] = raw
+        proposal.update(rawBytes=len(raw), rawSha256=sha256(raw).hexdigest())
         self.assertTrue(invoke(self, "provenance_errors", *changed))
 
 

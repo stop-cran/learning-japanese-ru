@@ -251,6 +251,8 @@ def provenance_errors(receipt, cue_review, artifacts, reviewed, russian, pin):
     raw = artifacts.get(proposal.get("path"))
     if raw is not None and (len(raw) != proposal.get("rawBytes") or sha256(raw).hexdigest() != proposal.get("rawSha256")):
         errors.append("acceptance proposal bytes differ from its recorded size/hash")
+    if raw is not None and sha256(raw).hexdigest() != pin.get("proposalSha256"):
+        errors.append("acceptance proposal differs from the independently delivered proposal")
     if (reviewed.get("revision") != pin["revision"] or reviewed.get("tree") != pin["tree"]
             or not reviewed.get("ancestor")):
         errors.append("reviewed commit/tree must match the independent pin and be an ancestor of the candidate")

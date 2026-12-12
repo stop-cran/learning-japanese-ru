@@ -1,0 +1,30 @@
+{
+ "schemaVersion": 1,
+ "kind": "controller-proposal-origin-regression",
+ "baseRevision": "00bae481d35198acbec18f62e0276ab692858379",
+ "observation": "The receipt's proposal size and hash could be updated together with replacement proposal bytes while provenance_errors still returned an empty error list. The independent review pin protected the cue registry and learner snapshot, but did not separately bind the vocabulary proposal.",
+ "change": "Require the committed proposal raw SHA-256 to equal proposalSha256 in the independent review pin. A missing proposal digest also fails this comparison. REVIEW_PIN remains null until the real learner delivery.",
+ "checks": [
+  {
+   "command": "python -X utf8 -B -m unittest tools.test_w41_closure.W41Adoption.test_proposal_cannot_be_replaced_by_self_consistent_receipt_hashes",
+   "phase": "before-production-change",
+   "exitCode": 1,
+   "tests": 1,
+   "failures": 1,
+   "reason": "The valid fixture passed, but the self-consistent replacement still returned no provenance errors."
+  },
+  {
+   "command": "python -X utf8 -B -m unittest tools.test_w39_closure tools.test_w41_closure",
+   "phase": "after-production-change",
+   "exitCode": 0,
+   "tests": 31,
+   "failures": 0
+  },
+  {
+   "command": "git diff --check",
+   "phase": "after-production-change",
+   "exitCode": 0
+  }
+ ],
+ "boundary": "Only the W41 checker and its tests changed. Historical checkers and all learner bytes remain unchanged. This fixture proves proposal-origin rejection, not independent semantic review or adoption. Full final-adoption validation remains outstanding."
+}
