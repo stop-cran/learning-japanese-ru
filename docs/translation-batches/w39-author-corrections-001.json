@@ -1,0 +1,62 @@
+{
+  "record": "W39 author correction round 1; same-reviewer recheck pending",
+  "schemaVersion": 1,
+  "issue": "https://github.com/stop-cran/learning-japanese-ru/issues/220",
+  "reviewedRevision": "2787c95633473eb445a1be4b138de82920077d35",
+  "authorCorrectionBase": "20a749f1f11919fff7914a69e79fec70471d6388",
+  "controllerResolution": "docs/translation-batches/w39-controller-resolution-001.json",
+  "path": "grammar/n5-actions-time.json",
+  "beforeRawSha256": "ee1da0fccf17b99fe5487286616d29839f9bfbda4de7620ae07f3eda7c4d7abd",
+  "afterRawSha256": "5a3c8847596c17db61aaaab38596a3e465885b21520e55505b34c5fc52d94295",
+  "rawHashDomain": "UTF-8 file bytes, including LF line endings; no normalization",
+  "findings": [
+    {
+      "id": "F01",
+      "status": "author-corrected; same-reviewer recheck pending",
+      "operation": "Remove only the two accepted answer-bearing vocabulary spans.",
+      "stringDomain": "Exact serialized span text removed from the file, including indentation, trailing comma and LF. Empty after-string means the whole span is absent, not an empty gloss.",
+      "changes": [
+        {
+          "exerciseId": "n5-time-running-habit",
+          "field": "vocabulary.spans[0]",
+          "text": "毎朝",
+          "range": [1, 3],
+          "before": "          {\n            \"start\": 1,\n            \"end\": 3,\n            \"text\": \"毎朝\",\n            \"reading\": \"まいあさ\",\n            \"headword\": \"毎朝\",\n            \"gloss\": \"каждое утро\"\n          },\n",
+          "after": ""
+        },
+        {
+          "exerciseId": "n5-time-teaching-habit",
+          "field": "vocabulary.spans[0]",
+          "text": "毎週",
+          "range": [1, 3],
+          "before": "          {\n            \"start\": 1,\n            \"end\": 3,\n            \"text\": \"毎週\",\n            \"reading\": \"まいしゅう\",\n            \"headword\": \"毎週\",\n            \"gloss\": \"каждую неделю\"\n          },\n",
+          "after": ""
+        }
+      ],
+      "n5SpansBefore": 46,
+      "n5SpansAfter": 44,
+      "w39SpansBefore": 191,
+      "w39SpansAfter": 189,
+      "preserved": "Prompts, promptSha256, all other spans and text are unchanged. The 毎朝 span in time-linking-temperature-walking-alternatives is unchanged."
+    },
+    {
+      "id": "F02",
+      "status": "author-corrected; same-reviewer recheck pending",
+      "exerciseIds": [
+        "n5-time-experience-kyoto",
+        "n5-time-experience-sushi",
+        "n5-time-episode-kyoto",
+        "n5-time-episode-sushi"
+      ],
+      "field": "translation",
+      "stringDomain": "Exact decoded cue string, shared by all four listed exercises.",
+      "before": "Определите, как событие представлено грамматически: 経験 (けいけん: たことがある — наличие опыта) или 出来事 (できごと — обычное сообщение о прошлом событии с конечным сказуемым).",
+      "after": "Определите, как событие представлено грамматически: 経験 (けいけん — наличие опыта) или 出来事 (できごと — обычное сообщение о прошлом событии с конечным сказуемым).",
+      "removedSubstring": ": たことがある",
+      "preserved": "Both labels, readings, Russian definitions, the Определите operation and remaining Japanese runs retain their order. All four cues remain byte-identical. Each unchanged answer-side explanation still contains たことがある.",
+      "n5CuePartitionsBefore": 9,
+      "n5CuePartitionsAfter": 9
+    }
+  ],
+  "scopeBoundary": "Only grammar/n5-actions-time.json and this new correction record are author changes after the controller fast-forward. w39-author-decisions.json and every other learner file remain unchanged. This record does not claim independent acceptance or accounting adoption."
+}
