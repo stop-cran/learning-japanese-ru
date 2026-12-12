@@ -1,0 +1,22 @@
+{
+ "record": "W39 publication baseline move after W38",
+ "issue": "https://github.com/stop-cran/learning-japanese-ru/issues/220",
+ "intakeBaseline": "badac2b66e87a56af0e934e75b61eedb5a7c759c",
+ "previousPublicationBaseline": "badac2b66e87a56af0e934e75b61eedb5a7c759c",
+ "publicationBaseline": "f0b0ac6c2ce383a15ce4b10a4890f20074c094c6",
+ "intervening": "W38 card lane, PR https://github.com/stop-cran/learning-japanese-ru/pull/222, merged as f0b0ac6c2ce383a15ce4b10a4890f20074c094c6",
+ "integration": "Signed merge 050ab507acfd9d06e7cc8dce4b541e9760a0cc42 of main into the W39 branch (parents 8e191d42 and f0b0ac6c). A merge, not a rebase, keeps the reviewed commits 2787c956 and 2b0ed67c as ancestors of the publication head.",
+ "disjointness": {
+  "w38ChangedPaths": 86,
+  "w39ChangedPathsBeforeAdoption": 22,
+  "sharedPaths": [],
+  "w38SharedAccountingTouched": [
+   "docs/translation-progress.json",
+   "docs/translation-tracking.json",
+   "manifest.json"
+  ],
+  "method": "git diff --no-renames --name-only between the intake baseline and each side."
+ },
+ "learnerAcceptance": "The seven W39 learner files are byte-identical before and after the merge, so the learner reviewer's acceptance of 2b0ed67c applies unchanged. Shared accounting is regenerated on the merged tree, not merged by hand.",
+ "checkerBinding": "w39-closure-check.py reads publicationBaselineCommit, requires it to descend from the intake baseline and be an ancestor of the candidate, rejects intervening changes to W39 new or owner paths, and requires owner bytes unchanged since intake."
+}

@@ -1,0 +1,39 @@
+{
+ "schemaVersion": 1,
+ "wave": "W39",
+ "issue": "https://github.com/stop-cran/learning-japanese-ru/issues/220",
+ "reviewedRevision": "2787c95633473eb445a1be4b138de82920077d35",
+ "source": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "status": "accepted by the controller; author correction and same-reviewer recheck pending",
+ "scopeNote": "Russian learner-context decisions only. They do not change Japanese prompts, keys, options, accepted answers, levels, order, prerequisites or the English source.",
+ "findings": [
+  {
+   "id": "F01",
+   "facet": "learner disclosure",
+   "path": "grammar/n5-actions-time.json",
+   "exerciseIds": [
+    "n5-time-running-habit",
+    "n5-time-teaching-habit"
+   ],
+   "finding": "The vocabulary glosses of 毎朝 [1,3) and 毎週 [1,3) state the regular recurrence that the interpretation exercise asks the learner to infer, so they supply the 習慣 key before answering.",
+   "decision": "Remove exactly these two source spans under the #195 hint-exception rule and protect each full surface as grammar-target in the reviewed vocabulary context. The 毎朝 span in time-linking-temperature-walking-alternatives stays because recurrence is not tested there. W39 spans become 189 (n5-actions-time 44, time-linking 145).",
+   "authority": "https://github.com/stop-cran/learning-japanese-ru/issues/195#issuecomment-7570718913",
+   "record": "docs/translation-batches/w39-span-changes.json",
+   "enforcement": "w39-closure-check.py SPAN_EXCEPTIONS and span_change_errors: any other recorded change fails; ledger adoption requires exactly these two."
+  },
+  {
+   "id": "F02",
+   "facet": "learner disclosure",
+   "path": "grammar/n5-actions-time.json",
+   "exerciseIds": [
+    "n5-time-experience-kyoto",
+    "n5-time-experience-sushi",
+    "n5-time-episode-kyoto",
+    "n5-time-episode-sushi"
+   ],
+   "finding": "The shared pre-answer cue mapped 経験 to たことがある, the form printed in the two experience prompts, so a static string match reproduces all four keys without interpreting the construction.",
+   "decision": "Remove only the たことがある run from these four cues, keeping both response labels with their readings and Russian meaning definitions before answering. The mapping stays in each answer-side explanation, which already contains it.",
+   "enforcement": "w39-closure-check.py CUE_RUN_REMOVALS in cue_problems: only these four IDs may omit exactly that run; every other Japanese cue run and its order stays equal to the source, and each explanation must still contain たことがある."
+  }
+ ]
+}

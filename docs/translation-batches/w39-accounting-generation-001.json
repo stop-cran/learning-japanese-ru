@@ -1,0 +1,80 @@
+{
+ "record": "W39 actual tracking append/rebind and deterministic generation on the W38-merged tree",
+ "source": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "intakeBase": "badac2b66e87a56af0e934e75b61eedb5a7c759c",
+ "publicationBase": "f0b0ac6c2ce383a15ce4b10a4890f20074c094c6",
+ "reviewedRevision": "2b0ed67ce312eb3b43b53f7cdda2e2f782f31b18",
+ "acceptanceEvidence": "docs/translation-batches/w39-grammar-reviewed-source.json",
+ "acceptanceRawSha256": "eb48040434c20361027ab21c6d91c666be3162ab0b092d1c6bc6f5b6452898ef",
+ "commands": [
+  {
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "tools\\build_manifest.py"
+   ],
+   "exit": 0,
+   "seconds": 220.78,
+   "stdout": "manifest.json: 7357 files incl. 3 images, 2 scene catalogs, 0 listening passages, 0 curriculum catalogs, 0 listening tasks, version 664516e86a5410be\r\n",
+   "stderr": "",
+   "rawStdoutSha256": "677b38b822c95deba765602b0bc15c3fd45dddf14e6f2caefc5c5d7da9616628",
+   "rawStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "tools\\translation_progress.py",
+    "report",
+    "--before",
+    "docs\\translation-batches\\w1-en-6af98cb-inventory.json",
+    "--after",
+    "docs\\translation-batches\\w1-en-d63eadf-inventory.json",
+    "--ledger",
+    "docs\\translation-tracking.json",
+    "--russian-root",
+    ".",
+    "--output",
+    "<controller generation output, copied to docs/translation-progress.json>"
+   ],
+   "exit": 0,
+   "seconds": 8.792,
+   "stdout": "report: <controller generation output>\r\n",
+   "stderr": ""
+  }
+ ],
+ "tracking": {
+  "before": 7354,
+  "after": 7357,
+  "rebound": 4,
+  "appended": 3,
+  "baseRawSha256": "08d80da7062cc8e6d8d5140684041957aad6fd6967c320622a4941cea681659f",
+  "currentRawSha256": "9d9999348eddfee019dcde0d60b759bf8b0dd5303e026101c981a81cb49a4b4f",
+  "unchangedEnvelopeAndUnrelatedRows": true
+ },
+ "progress": {
+  "statuses": {
+   "draft-reviewed-runtime-blocked": 2,
+   "pending": 3692,
+   "reviewed-current": 6683,
+   "source-changed": 674
+  },
+  "adoptedEntries": 7357,
+  "rawSha256": "2e792bc0fba325a5527cca32c2414c764978826f21e3a3846d3497438ccb8b8f"
+ },
+ "omittedOptionalLinks": {
+  "before": 814,
+  "after": 821,
+  "rowsBefore": 516,
+  "rowsAfter": 517
+ },
+ "manifest": {
+  "contentVersion": "664516e86a5410be",
+  "rawSha256": "fdae2602dd312dfd52286e3b326382988107a9e6b02950bcd0ad6b44ed462a24"
+ },
+ "limits": "Regeneration equality, budget, final validator/tests, committed --ledger closure and completed-head technical review are separate gates recorded in w39-controller-final-checks-001.json. No checkpoint, release or activation approval."
+}
