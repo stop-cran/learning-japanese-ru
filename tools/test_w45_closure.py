@@ -220,6 +220,34 @@ class W45Cues(unittest.TestCase):
 
 
 class W45Projection(unittest.TestCase):
+    def test_reviewed_distress_hints_require_two_exact_removals_and_retain_scene_help(self):
+        source = json.loads(CHECK["git"]("show", SOURCE + ":" + TRIAL))
+        russian = json.loads(CHECK["git"](
+            "show", "08e45ffe58350e86df5d05e6f470e0ddd8579c81:" + TRIAL))
+        identities = ("try-prepare-complete-letter-discarded", "try-prepare-complete-meeting-asleep")
+        changes = []
+        corrected = deepcopy(russian)
+        for identity in identities:
+            original = next(e for e in source["exercises"] if e["id"] == identity)
+            span = next(s for s in original["vocabulary"]["spans"] if s["text"] == "困った")
+            changes.append({"exerciseId": identity, "op": "remove", "span": span,
+                            "finding": "W45-L01", "reason": "Distress gloss selects the unwanted-outcome label."})
+            target = next(e for e in corrected["exercises"] if e["id"] == identity)
+            target["vocabulary"]["spans"] = [s for s in target["vocabulary"]["spans"] if s["text"] != "困った"]
+        self.assertEqual(invoke(self, "span_change_errors", {BENEFIT: [], TRIAL: changes}, True), [])
+        available = {g["id"] for g in source["introductionGroups"]}
+        self.assertEqual(invoke(self, "check_set", TRIAL, source, corrected, changes, available)[1], [])
+        self.assertTrue(invoke(self, "check_set", TRIAL, source, russian, changes, available)[1])
+        for altered in (changes[:1], changes + [changes[0]],
+                        [{**changes[0], "span": {**changes[0]["span"], "start": 1}}, changes[1]]):
+            self.assertTrue(invoke(self, "span_change_errors", {TRIAL: altered}, True))
+        overremoved = deepcopy(corrected)
+        meeting = next(e for e in overremoved["exercises"] if e["id"] == identities[1])
+        meeting["vocabulary"]["spans"].clear()
+        self.assertTrue(invoke(self, "check_set", TRIAL, source, overremoved, changes, available)[1])
+        self.assertEqual(next(e for e in corrected["exercises"] if e["id"] == identities[1])
+                         ["vocabulary"]["spans"][0]["text"], "会議")
+
     def test_next_omissions_require_exact_indexes_and_absent_targets(self):
         for path in (BENEFIT, TRIAL):
             source = next_fixture(path)

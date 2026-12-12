@@ -60,7 +60,12 @@ OMITTED_ARTICLES = {
         "compound-verb-endings.md": 1,
     },
 }
-SPAN_EXCEPTIONS = {}
+SPAN_EXCEPTIONS = {
+    SETS[1]: (
+        ("try-prepare-complete-letter-discarded", "remove", 0, 3, "困った"),
+        ("try-prepare-complete-meeting-asleep", "remove", 0, 3, "困った"),
+    ),
+}
 # Set only from the independently delivered acceptance, never from a self-declared receipt.
 REVIEW_PIN = None
 JAPANESE = re.compile(r"[ぁ-ゖァ-ヺ一-龯々〆ー]+")
