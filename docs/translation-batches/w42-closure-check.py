@@ -23,6 +23,65 @@ DECISIONS = "docs/translation-batches/w42-author-decisions.json"
 RECEIPT = "docs/translation-batches/w42-reviewed-source.json"
 ACCEPTANCE = "docs/translation-batches/w42-learner-acceptance.json"
 REVIEW_REPORT_COMMIT = None
+GUARD_REVIEW = {
+    "review": "docs/translation-batches/w42-learner-recheck-002-result.json",
+    "reviewRawSha256": "359eb6da33b45b916b7bb1d881347c8f971c1df85fb8b108313c99592ffc4d44",
+    "qualification": "Conservative Russian bare-answer protection, not Japanese equivalence; frequency and ordinary quiz incidence not measured.",
+    "protectionScope": "Exact direct Russian answers only; no reverse or transitive expansion.",
+}
+GUARD_AMENDMENTS = {
+    "kanji/姿.md": [
+        {**GUARD_REVIEW, "value": "景", "position": 8, "confidence": "high",
+         "reason": "Risk: bare вид fits the retained visible form/appearance of 姿."},
+        {**GUARD_REVIEW, "value": "装", "position": 9, "confidence": "high",
+         "reason": "Risk: наряд fits standalone 姿's independent dress/guise sense, not only 旅姿."},
+        {**GUARD_REVIEW, "value": "服", "position": 10, "confidence": "high",
+         "reason": "Risk: одежда fits the independently documented dress/guise noun sense of 姿."},
+        {**GUARD_REVIEW, "value": "衣", "position": 11, "confidence": "high",
+         "reason": "Risk: одежда/одеяние fits the independently documented dress/guise noun sense of 姿."},
+        {**GUARD_REVIEW, "value": "様", "position": 12, "confidence": "high",
+         "reason": "Risk: bare вид fits the retained appearance of 姿."},
+        {**GUARD_REVIEW, "value": "種", "position": 13, "confidence": "qualified-medium",
+         "reason": "Risk: Russian bare вид can name appearance; no Japanese appearance/category equivalence asserted."},
+        {**GUARD_REVIEW, "value": "類", "position": 14, "confidence": "qualified-medium",
+         "reason": "Risk: Russian bare вид can name appearance; no Japanese appearance/category equivalence asserted."},
+    ],
+    "kanji/驚.md": [
+        {**GUARD_REVIEW, "value": "唇", "position": 2, "confidence": "qualified-medium",
+         "reason": "Risk: удивляться matches the qualified inherited Jitsu sign sense おどろく.",
+         "qualification": "Accepted inherited Jitsu attribution only; no fresh Jitsu entry. Contemporary frequency and ordinary guard necessity UNVERIFIED."},
+    ],
+    "kanji/博.md": [
+        {**GUARD_REVIEW, "value": "度", "position": 4, "confidence": "qualified-medium",
+         "reason": "Risk: bare степень can name the retained doctorate."},
+        {**GUARD_REVIEW, "value": "程", "position": 5, "confidence": "qualified-medium",
+         "reason": "Risk: bare степень can name the retained doctorate."},
+    ],
+    "kanji/奏.md": [
+        {**GUARD_REVIEW, "value": "執", "position": 7, "confidence": "qualified-medium",
+         "reason": "Risk: bare исполнять can name playing music."},
+        {**GUARD_REVIEW, "value": "履", "position": 8, "confidence": "qualified-medium",
+         "reason": "Risk: bare исполнять can name playing music."},
+    ],
+    "kanji/宗.md": [
+        {**GUARD_REVIEW, "value": "校", "position": 5, "confidence": "qualified-medium",
+         "reason": "Risk: bare школа fits the retained school of teaching/followers."},
+        {**GUARD_REVIEW, "value": "理", "position": 6, "confidence": "high",
+         "reason": "Risk: принцип fits the independently documented unrestricted 宗/むね sense; 旨-only later senses excluded."},
+    ],
+    "kanji/企.md": [
+        {**GUARD_REVIEW, "value": "計", "position": 0, "confidence": "high",
+         "reason": "Risk: планировать fits the retained planning sense of 企てる."},
+        {**GUARD_REVIEW, "value": "図", "position": 1, "confidence": "qualified-medium",
+         "reason": "Risk: план names the retained planned undertaking; separately documented noun 企て confirms plan/content."},
+        {**GUARD_REVIEW, "value": "想", "position": 2, "confidence": "qualified-medium",
+         "reason": "Risk: замысел names the retained conceived plan of 企; not inferred from splitting a compound."},
+    ],
+    "kanji/志.md": [
+        {**GUARD_REVIEW, "value": "断", "position": 8, "confidence": "qualified-medium",
+         "reason": "Risk: решимость can describe the sign's separately documented decisiveness; Kanjipedia sense ③ 思いきって, not only compound 決断."},
+    ],
+}
 
 
 def new_card(path, source, data, present):
@@ -35,6 +94,17 @@ def new_card(path, source, data, present):
     if "quiz_exclusions" in expected:
         expected["quiz_exclusions"] = [v for v in expected["quiz_exclusions"]
                                         if v not in row["omittedQuizExclusions"]]
+    amendments = GUARD_AMENDMENTS.get(path, [])
+    for amendment in amendments:
+        guards = expected.get("quiz_exclusions", [])
+        value = amendment["value"]
+        if (len(guards) != amendment["position"] or value in guards
+                or f"kanji/{value}.md" not in present or value in expected.get("distractors", [])):
+            errors.append(f"{path}: Russian guard {value} no longer fits its approved position or target")
+        else:
+            expected["quiz_exclusions"] = [*guards, value]
+    if amendments:
+        row["activeRussianGuardAmendments"] = amendments
     for field, omitted in row["omittedQuizReadings"].items():
         expected[field] = [v for v in expected[field] if v not in omitted]
     if actual != expected:
@@ -144,6 +214,11 @@ def audit(revision, decisions_revision, base=BASE, ledger=False):
                 path, measured["records"][path]["sourceHunks"], decisions["cards"][path], path in KANJI)
         rows[path] = row
         errors += checks
+    reviews = {(amendment["review"], amendment["reviewRawSha256"])
+               for amendments in GUARD_AMENDMENTS.values() for amendment in amendments}
+    for review, expected_hash in sorted(reviews):
+        if digest(git("cat-file", "blob", revision + ":" + review)) != expected_hash:
+            errors.append(f"{review}: Russian guard evidence differs from the approved publication bytes")
     if ledger:
         if REVIEW_REPORT_COMMIT is None:
             raise ValueError("independent learner report is not pinned; adoption is not authorized by this proof")

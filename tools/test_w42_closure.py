@@ -72,9 +72,10 @@ class W42Closure(unittest.TestCase):
                   "| キ | on | [企業](../words/企業.md) きぎょう |\n"
                   "| くわだ.てる | kun | [企てる](../words/企てる.md) くわだてる |\n").encode()
         good = source.replace(b"title: plan", "title: замышлять".encode()).replace(
-            "quizKunyomi: [くわだ.てる]".encode(), b"quizKunyomi: []").replace(
+            "quizKunyomi: [くわだ.てる]".encode(),
+            "quizKunyomi: []\nquiz_exclusions: [計, 図, 想]".encode()).replace(
             "[企てる](../words/企てる.md)".encode(), "企てる".encode())
-        present = {"kanji/企.md", "words/企業.md"}
+        present = {"kanji/企.md", "words/企業.md", "kanji/計.md", "kanji/図.md", "kanji/想.md"}
         errors, row = self.check["new_card"]("kanji/企.md", source, good, present)
         self.assertEqual(errors, [])
         self.assertEqual(row["omittedQuizReadings"], {"quizKunyomi": ["くわだ.てる"]})
@@ -99,6 +100,43 @@ class W42Closure(unittest.TestCase):
             self.assertTrue(check(good.replace(before.encode(), after.encode()))[0])
         self.assertTrue(check(good + "Карточка 秘 пока недоступна.\n".encode())[0])
         self.assertTrue(check(good.replace(b"\n", b"\r\n"))[0])
+
+    def test_exact_guard_amendments_require_each_value_after_filtered_source_guards(self):
+        cases = (
+            ("姿", "形体状象容態構像", "景装服衣様種類"),
+            ("驚", "怖恐", "唇"),
+            ("博", "広普識医", "度程"),
+            ("奏", "演弾楽遊申報告", "執履"),
+            ("宗", "信仏派主祖", "校理"),
+            ("企", "", "計図想"),
+            ("志", "意望希願欲祈決定", "断"),
+        )
+        for owner, original, additions in cases:
+            with self.subTest(owner=owner):
+                def card(title, guards):
+                    guard_line = "" if guards is None else f"quiz_exclusions: [{', '.join(guards)}]\n"
+                    return (f"---\nkanji: {owner}\ntitle: {title}\n{guard_line}"
+                            f"distractors: [白, 拍]\n---\n{owner}\n").encode()
+
+                source = card("source", ["未", *original] if original else None)
+                expected = [*original, *additions]
+                good = card("значение", expected)
+                present = {f"kanji/{value}.md" for value in owner + original + additions + "白拍語"}
+                check = lambda data, inventory=present, target=source: self.check["new_card"](
+                    f"kanji/{owner}.md", target, data, inventory)
+                errors, row = check(good)
+                self.assertEqual(errors, [])
+                self.assertEqual(row["omittedQuizExclusions"], ["未"] if original else [])
+                for offset, value in enumerate(additions, len(original)):
+                    with self.subTest(value=value):
+                        self.assertTrue(check(card("значение", expected[:offset] + expected[offset + 1:]))[0])
+                        self.assertTrue(check(good, present - {f"kanji/{value}.md"})[0])
+                        before = "distractors: [白, 拍]".encode()
+                        after = f"distractors: [白, {value}]".encode()
+                        self.assertTrue(check(good.replace(before, after), present, source.replace(before, after))[0])
+                self.assertTrue(check(card("значение", [*expected, "語"]))[0])
+                self.assertTrue(check(card("значение", [*expected, additions[0]]))[0])
+                self.assertTrue(check(card("значение", list(reversed(expected))))[0])
 
     def test_raw_stroke_keeps_source_crlf_and_rejects_equivalent_normalized_json(self):
         source = '{"kanji":"企","strokes":[]}\r\n'.encode()

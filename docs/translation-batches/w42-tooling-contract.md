@@ -43,7 +43,8 @@ or compare a worktree raw hash as though it named a Git blob.
 ## Metadata, links and readings
 
 All new metadata is source-identical except the Russian `title`, the exact
-presence-filtered source exclusions and four selected-reading omissions.
+presence-filtered source exclusions, four selected-reading omissions and the
+eighteen individually approved Russian-only guards below.
 Keep source order, full `onyomi`/`kunyomi`, tags, radicals, stroke counts and
 distractors. All required distractors are present in the post-W42 tree,
 including 泣 for 酔.
@@ -74,9 +75,43 @@ the [30-card pre-screen](w42-title-prescreen.json) gives pointers, not decisions
 Pay special attention to 姿/вид (景, 様, 種, 類), 康/благополучие (福),
 弾/奏 and bare «играть», 飽/«полный», 滞/«стоять; оставаться».
 These are pointers, not findings or prescribed titles. Prefer precise title
-wording to new guards. No new Russian-only kanji guard is authorized: one
-would require the coordinator's explicit exact-value amendment, source-based
-reason and its own negative fixture. Do not pre-adjudicate reviewer residuals.
+wording to new guards. The initial no-new-guard boundary was amended only after
+the same reviewer's final recheck 002. Further additions still require the
+coordinator's explicit exact-value approval, source-based reason and a negative
+fixture. Do not pre-adjudicate reviewer residuals.
+
+### Approved direct Russian-answer guards
+
+The coordinator approved exactly these eighteen values, owned by the new cards.
+Positions are zero-based, after the presence-filtered source prefix.
+
+| Owner | Appended values in order | Positions |
+|---|---|---|
+| 姿 | 景, 装, 服, 衣, 様, 種, 類 | 8–14 |
+| 驚 | 唇 | 2 |
+| 博 | 度, 程 | 4–5 |
+| 奏 | 執, 履 | 7–8 |
+| 宗 | 校, 理 | 5–6 |
+| 企 | 計, 図, 想 | 0–2; new field |
+| 志 | 断 | 8 |
+
+Each value has its own `GUARD_AMENDMENTS` entry and required-value, target-presence
+and distractor-conflict mutations. No reverse pair or transitive expansion is
+authorized. Existing source order and omission totals remain unchanged.
+The entries preserve the exact reasons, confidence and qualifications from
+[recheck 002](w42-learner-recheck-002-result.json), bound to raw SHA-256
+`359eb6da33b45b916b7bb1d881347c8f971c1df85fb8b108313c99592ffc4d44`.
+These are Russian-answer protections, not Japanese equivalences. 驚–唇 retains
+the inherited-attribution/fresh-Jitsu gap; 種/類, subtype protections and 志–断
+remain explicitly conservative. The same author applies the metadata; the same
+reviewer checks changed bytes before acceptance.
+
+The [publication note](w42-recheck-002-publication-note.json) binds the original
+private report hashes and redacted line numbers. The unredacted commits remain
+private, outside publication ancestry. Check every newly reachable blob version
+before integrating a child commit and before publication, not only the final tree;
+preexisting main records and approved neutral placeholders are outside this
+identifying-path check.
 
 ## Presence-neutral learner prose
 
