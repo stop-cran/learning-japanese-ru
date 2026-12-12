@@ -1,0 +1,100 @@
+{
+ "batch": "W40",
+ "publishedBaseline": "f0b0ac6c2ce383a15ce4b10a4890f20074c094c6",
+ "checkedRevision": "ed38f4b52c8f339c1df1be31fc2839bc223cc7a3",
+ "acceptedRevision": "f52d6b1669cf482861b5f385698842cef6bc54ac",
+ "decisionsRevision": "c00f127e1ceccb5583479b9aacddcdfdcb0ce4ff",
+ "checks": [
+  {
+   "command": "git status --porcelain",
+   "exit": 0
+  },
+  {
+   "command": "python -X utf8 -B tools\\validate.py",
+   "exit": 0,
+   "result": "0 error(s)"
+  },
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p test_*.py",
+   "exit": 0,
+   "result": "Ran 609 tests in 98.000s; OK"
+  },
+  {
+   "command": "python -X utf8 -B tools\\build_manifest.py",
+   "exit": 0,
+   "contentVersion": "cd9f27ce9e69016b",
+   "byteIdentical": true
+  },
+  {
+   "command": "python -X utf8 -B tools\\translation_progress.py report --before docs\\translation-batches\\w1-en-6af98cb-inventory.json --after docs\\translation-batches\\w1-en-d63eadf-inventory.json --ledger docs\\translation-tracking.json --russian-root . --output <fresh-private-progress.json>",
+   "exit": 0,
+   "sha256": "2c985ce6dc5e82a2a72b11dd73f17d9f35a4ca041c21e68a648d595f84e8193f",
+   "byteIdentical": true
+  },
+  {
+   "command": "python -X utf8 -B tools\\check_content_budget.py",
+   "exit": 0,
+   "output": [
+    "{'files': 7411, 'entries': 7420, 'retainedBytes': 24970741, 'inflatedBytes': 24988905, 'localZipBytes': 11364386, 'listeningTaskMediaBytes': 0}"
+   ]
+  },
+  {
+   "command": "python -X utf8 -B docs\\translation-batches\\w40-closure-check.py --base f0b0ac6c2ce383a15ce4b10a4890f20074c094c6 --revision ed38f4b52c8f339c1df1be31fc2839bc223cc7a3 --decisions-revision c00f127e1ceccb5583479b9aacddcdfdcb0ce4ff --ledger --output w40-final-closure-001.json",
+   "exit": 0,
+   "verifiedLedger": true,
+   "objects": 100,
+   "errors": []
+  },
+  {
+   "command": "python -X utf8 -B <private W40 publication delta checker> --base f0b0ac6c2ce383a15ce4b10a4890f20074c094c6 --revision ed38f4b52c8f339c1df1be31fc2839bc223cc7a3 --output w40-publication-delta-001.json",
+   "exit": 0,
+   "before": {
+    "adopted": 7354,
+    "statuses": {
+     "draft-reviewed-runtime-blocked": 2,
+     "pending": 3695,
+     "reviewed-current": 6680,
+     "source-changed": 674
+    }
+   },
+   "after": {
+    "adopted": 7402,
+    "statuses": {
+     "draft-reviewed-runtime-blocked": 2,
+     "pending": 3647,
+     "reviewed-current": 6780,
+     "source-changed": 622
+    }
+   },
+   "ledger": {
+    "omittedOptionalLinks": [
+     [
+      814,
+      516
+     ],
+     [
+      852,
+      536
+     ]
+    ],
+    "omittedQuizExclusions": [
+     [
+      69,
+      34
+     ],
+     [
+      98,
+      52
+     ]
+    ]
+   },
+   "errors": [],
+   "citationDifferences": {}
+  },
+  {
+   "command": "git status --porcelain",
+   "exit": 0
+  }
+ ],
+ "limits": "Local checks on the specified worktree/committed revision, not GitHub CI, device testing, activation or release. No independent learner qualification is upgraded."
+}

@@ -1,0 +1,448 @@
+{
+ "kind": "w40-independent-technical-recheck-002",
+ "revision": "3a5d8e345ef93a8240e2b595ff3eb4af6a6d4417",
+ "fixRevision": "ff2a79323155acc0646186ea5cd999d0424d0737",
+ "publishedBaseline": "f0b0ac6c2ce383a15ce4b10a4890f20074c094c6",
+ "previousTechnicalRevision": "3757dbd8f99e47cd451dc8649f6d5ac225b65e2d",
+ "reviewerSessionId": "b85f7428-e304-4c51-b3b0-e866718c4e7f",
+ "disposition": "technically-clear-within-scope",
+ "technicallyClear": true,
+ "findingDispositions": {
+  "T1": "resolved",
+  "T2": "resolved"
+ },
+ "checks": [
+  {
+   "check": "review-worktree-unchanged",
+   "passed": true,
+   "detail": {
+    "worktreeHead": "3757dbd8f99e47cd451dc8649f6d5ac225b65e2d",
+    "auditedRevision": "3a5d8e345ef93a8240e2b595ff3eb4af6a6d4417"
+   }
+  },
+  {
+   "check": "bounded-tooling-delta",
+   "passed": true,
+   "detail": [
+    "docs/translation-batches/w40-closure-check.py",
+    "docs/translation-batches/w40-controller-checks-002.json",
+    "docs/translation-batches/w40-final-closure-002.json",
+    "docs/translation-batches/w40-native-review-chronology-002.json",
+    "docs/translation-batches/w40-publication-delta-002.json",
+    "docs/translation-batches/w40-technical-evidence-001.json",
+    "docs/translation-batches/w40-technical-resolution-001.md",
+    "docs/translation-batches/w40-technical-review-001.md",
+    "docs/translation-batches/w40-tooling-contract.md",
+    "tools/test_w40_closure.py"
+   ]
+  },
+  {
+   "check": "four-report-only-head-files",
+   "passed": true,
+   "detail": [
+    "docs/translation-batches/w40-controller-checks-002.json",
+    "docs/translation-batches/w40-final-closure-002.json",
+    "docs/translation-batches/w40-native-review-chronology-002.json",
+    "docs/translation-batches/w40-publication-delta-002.json"
+   ]
+  },
+  {
+   "check": "preserved-w40-technical-review-001.md",
+   "passed": true,
+   "detail": {
+    "sha256": "aa0387f62a626321e0e144e98822365b62da9282fedb3ab0195b14b08ba1343e",
+    "bytes": 8651
+   }
+  },
+  {
+   "check": "preserved-w40-technical-evidence-001.json",
+   "passed": true,
+   "detail": {
+    "sha256": "ea70fd5083eee5b391d6a4a7f358fd4a52e3a6179e0bd7e976007e9a6e3960cc",
+    "bytes": 25260
+   }
+  },
+  {
+   "check": "local-commit-signatures",
+   "passed": true,
+   "detail": {
+    "command": [
+     "git",
+     "--no-pager",
+     "log",
+     "-3",
+     "--format=%H %G? %GK",
+     "3a5d8e345ef93a8240e2b595ff3eb4af6a6d4417"
+    ],
+    "exit": 0,
+    "stdout": "3a5d8e345ef93a8240e2b595ff3eb4af6a6d4417 G 9D94B9D311BD26A7\nff2a79323155acc0646186ea5cd999d0424d0737 G 9D94B9D311BD26A7\n31a49eb79110ab2b5f2d81d77c2577802c33adc9 G 9D94B9D311BD26A7\n"
+   }
+  },
+  {
+   "check": "unchanged-imports-and-fixtures",
+   "passed": true,
+   "detail": {
+    "method": "Execute the exact Git checker/test blobs with their original __file__ paths. All imports and file-based fixtures remain byte-identical; no checkout or file rewrite."
+   }
+  },
+  {
+   "check": "genuine-100-object-control",
+   "passed": true,
+   "detail": {
+    "objects": 100,
+    "errors": [],
+    "verifiedLedger": true
+   }
+  },
+  {
+   "check": "targeted-regression-suite",
+   "passed": true,
+   "detail": {
+    "tests": 11,
+    "failures": 0,
+    "errors": 0
+   }
+  },
+  {
+   "check": "all-original-and-boundary-mutations",
+   "passed": true,
+   "detail": {
+    "control": 1,
+    "rejected": 29,
+    "originalReportedFive": [
+     {
+      "name": "unauthorized-receipt-release-approval",
+      "mutatedPaths": [
+       "docs/translation-batches/w40-reviewed-source.json"
+      ],
+      "expectedRejection": true,
+      "rejected": true,
+      "verifiedLedger": false,
+      "errors": [
+       "W40 receipt must not grant checkpoint, device, media, release or activation authority"
+      ],
+      "exception": null
+     },
+     {
+      "name": "acceptance-qualification-erased",
+      "mutatedPaths": [
+       "docs/translation-batches/w40-learner-acceptance.json"
+      ],
+      "expectedRejection": true,
+      "rejected": true,
+      "verifiedLedger": false,
+      "errors": [
+       "final acceptance differs from independent recheck 004",
+       "docs/translation-batches/w40-learner-acceptance.json: missing or changed independent 004 artifact"
+      ],
+      "exception": null
+     },
+     {
+      "name": "acceptance-decision-binding-altered",
+      "mutatedPaths": [
+       "docs/translation-batches/w40-learner-acceptance.json"
+      ],
+      "expectedRejection": true,
+      "rejected": true,
+      "verifiedLedger": false,
+      "errors": [
+       "final acceptance differs from independent recheck 004",
+       "docs/translation-batches/w40-learner-acceptance.json: missing or changed independent 004 artifact"
+      ],
+      "exception": null
+     },
+     {
+      "name": "acceptance-points-at-withdrawn-report",
+      "mutatedPaths": [
+       "docs/translation-batches/w40-learner-acceptance.json"
+      ],
+      "expectedRejection": true,
+      "rejected": true,
+      "verifiedLedger": false,
+      "errors": [
+       "final acceptance differs from independent recheck 004",
+       "docs/translation-batches/w40-learner-acceptance.json: missing or changed independent 004 artifact"
+      ],
+      "exception": null
+     },
+     {
+      "name": "receipt-independent-report-commit-altered",
+      "mutatedPaths": [
+       "docs/translation-batches/w40-reviewed-source.json"
+      ],
+      "expectedRejection": true,
+      "rejected": true,
+      "verifiedLedger": false,
+      "errors": [
+       "receipt contradicts the immutable independent review binding"
+      ],
+      "exception": null
+     }
+    ]
+   }
+  },
+  {
+   "check": "unchanged-100-runtime-blobs",
+   "passed": true,
+   "detail": {
+    "objects": 100
+   }
+  },
+  {
+   "check": "immutable-accounting-and-acceptance",
+   "passed": true,
+   "detail": {
+    "docs/translation-tracking.json": {
+     "sha256": "67e5084a440b91b40ce82b759c16116bcdb70410b9b5045fb640276d6a6daf1d",
+     "bytes": 16470698
+    },
+    "docs/translation-progress.json": {
+     "sha256": "2c985ce6dc5e82a2a72b11dd73f17d9f35a4ca041c21e68a648d595f84e8193f",
+     "bytes": 11187817
+    },
+    "manifest.json": {
+     "sha256": "1ca83830e93e6c330e1acee6fc4ea7988b7dc24bd9eec0793f9df64cbb7489cf",
+     "bytes": 664213
+    },
+    "docs/translation-batches/w40-author-decisions.json": {
+     "sha256": "436d2e5d2b969f07cb45ec6ddf6b76a78269364bc300bb1acdbec49c2d4054cb",
+     "bytes": 52307
+    },
+    "docs/translation-batches/w40-learner-acceptance.json": {
+     "sha256": "b02b0158fd2f52bf5c19ff18f2f12b01af2bb5598673d786b614887adcf15c6e",
+     "bytes": 60506
+    },
+    "docs/translation-batches/w40-reviewed-source.json": {
+     "sha256": "bc8a98ca378da827797473359d47fc517e84ac554e9025c09e06712298423e40",
+     "bytes": 95177
+    }
+   }
+  },
+  {
+   "check": "independent-004-binding",
+   "passed": true,
+   "detail": {
+    "immutableEvidenceRevision": "b48d48a1aa7d6db62fe2ccd2b277e3766654c1ef",
+    "boundFiles": {
+     "docs/translation-batches/w40-learner-acceptance.json": "b02b0158fd2f52bf5c19ff18f2f12b01af2bb5598673d786b614887adcf15c6e",
+     "docs/translation-batches/w40-learner-recheck-004-report.md": "4c0d7aae3287e58ef1a405ed66f4b11e1c96b13b3f20e5c3e17a5e68bc32aeee",
+     "docs/translation-batches/w40-learner-recheck-004-coverage.json": "525f94d07a7386bb18df18cbd66f9aa71cacb508c583e7ac65230dd333b43198",
+     "docs/translation-batches/w40-recheck-004-evidence.json": "7c5525ac07f902f37aaf9cce8574bb922e080c3c1108ffd1cc954b7b222f61e1"
+    },
+    "decisionsRevision": "c00f127e1ceccb5583479b9aacddcdfdcb0ce4ff",
+    "verdict": "accepted-qualified",
+    "qualifications": [
+     "F1 is resolved under the documented compatible-client contract; old clients ignore the field.",
+     "No device execution, live quiz draw, grading observation or draw-frequency estimate is claimed.",
+     "24 whole new lessons retain combined 001/003 semantic coverage; 004 checks only the authorized guard delta and its direct pair.",
+     "4 word content edits and 48 wrapper-only words retain contextual scope; no whole-file word re-audit.",
+     "F2-F5 resolved dispositions carry from 003 by identity, including all non-guard bytes of 煮.",
+     "F4 illustrates a whole idiom; an exhaustive standalone literal gloss is not supplied.",
+     "O1-O7 remain optional, unchanged and not reopened; the 002 acceptance remains withdrawn.",
+     "24 assets are mechanically raw-verified only; no stroke geometry/order inspection.",
+     "No new dictionary recapture, whole-corpus ambiguity audit, human-native review, effectiveness claim, signature verification, publication or release approval.",
+     "Original decisions remain unchanged; the direct-guard amendment is justified by F1 and 004, not attributed retroactively to those decisions."
+    ],
+    "authority": {
+     "checkpointAuthority": null,
+     "checkpointReady": false,
+     "deviceMediaReleaseOrOrdinaryActivationApproval": false
+    }
+   }
+  },
+  {
+   "check": "fresh-closure-evidence-equivalence",
+   "passed": true,
+   "detail": {
+    "freshRevision": "3a5d8e345ef93a8240e2b595ff3eb4af6a6d4417",
+    "controllerRevision": "ff2a79323155acc0646186ea5cd999d0424d0737",
+    "objects": 100
+   }
+  },
+  {
+   "check": "unchanged-publication-delta-evidence",
+   "passed": true,
+   "detail": {
+    "before": {
+     "adopted": 7354,
+     "statuses": {
+      "draft-reviewed-runtime-blocked": 2,
+      "pending": 3695,
+      "reviewed-current": 6680,
+      "source-changed": 674
+     }
+    },
+    "after": {
+     "adopted": 7402,
+     "statuses": {
+      "draft-reviewed-runtime-blocked": 2,
+      "pending": 3647,
+      "reviewed-current": 6780,
+      "source-changed": 622
+     }
+    },
+    "ledger": {
+     "omittedOptionalLinks": [
+      [
+       814,
+       516
+      ],
+      [
+       852,
+       536
+      ]
+     ],
+     "omittedQuizExclusions": [
+      [
+       69,
+       34
+      ],
+      [
+       98,
+       52
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "check": "controller-command-codes-and-identities",
+   "passed": true,
+   "detail": {
+    "commandCount": 9,
+    "checkedRevision": "ff2a79323155acc0646186ea5cd999d0424d0737",
+    "recordedFullSuite": {
+     "command": "python -X utf8 -B -m unittest discover -s tools -p test_*.py",
+     "exit": 0,
+     "result": "Ran 611 tests in 116.214s; OK"
+    },
+    "limit": "Controller's full-suite result is recorded evidence, not an independently rerun full suite in this bounded recheck."
+   }
+  },
+  {
+   "check": "controller-unchanged-generated-check-3",
+   "passed": true,
+   "detail": {
+    "command": "python -X utf8 -B tools\\build_manifest.py",
+    "exit": 0,
+    "contentVersion": "cd9f27ce9e69016b",
+    "byteIdentical": true
+   }
+  },
+  {
+   "check": "controller-unchanged-generated-check-4",
+   "passed": true,
+   "detail": {
+    "command": "python -X utf8 -B tools\\translation_progress.py report --before docs\\translation-batches\\w1-en-6af98cb-inventory.json --after docs\\translation-batches\\w1-en-d63eadf-inventory.json --ledger docs\\translation-tracking.json --russian-root . --output <fresh-private-progress.json>",
+    "exit": 0,
+    "sha256": "2c985ce6dc5e82a2a72b11dd73f17d9f35a4ca041c21e68a648d595f84e8193f",
+    "byteIdentical": true
+   }
+  },
+  {
+   "check": "controller-unchanged-generated-check-5",
+   "passed": true,
+   "detail": {
+    "command": "python -X utf8 -B tools\\check_content_budget.py",
+    "exit": 0,
+    "output": [
+     "{'files': 7411, 'entries': 7420, 'retainedBytes': 24970741, 'inflatedBytes': 24988905, 'localZipBytes': 11364386, 'listeningTaskMediaBytes': 0}"
+    ]
+   }
+  },
+  {
+   "check": "append-only-chronology",
+   "passed": true,
+   "detail": {
+    "originalEvents": 30,
+    "addedEvents": 5,
+    "addedNativeSessionId": "5b3371ec-392b-4ceb-91fd-6e6ab4fe3d88",
+    "appProjectSessionId": "b85f7428-e304-4c51-b3b0-e866718c4e7f",
+    "limit": "Timed observations only; not a process-termination assertion."
+   }
+  },
+  {
+   "check": "unchanged-progress-reproduction",
+   "passed": true,
+   "detail": {
+    "adoptedEntries": 7402,
+    "statuses": {
+     "draft-reviewed-runtime-blocked": 2,
+     "pending": 3647,
+     "reviewed-current": 6780,
+     "source-changed": 622
+    },
+    "checkpointReady": false,
+    "checkpointAuthority": null
+   }
+  },
+  {
+   "check": "diff-whitespace",
+   "passed": true,
+   "detail": {
+    "exit": 0,
+    "output": ""
+   }
+  },
+  {
+   "check": "final-worktree-clean",
+   "passed": true,
+   "detail": {
+    "workspaceUnchanged": true,
+    "auditedRevision": "3a5d8e345ef93a8240e2b595ff3eb4af6a6d4417"
+   }
+  }
+ ],
+ "commands": [
+  {
+   "check": "exact-head-closure-cli-main",
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "docs\\translation-batches\\w40-closure-check.py",
+    "--revision",
+    "3a5d8e345ef93a8240e2b595ff3eb4af6a6d4417",
+    "--decisions-revision",
+    "c00f127e1ceccb5583479b9aacddcdfdcb0ce4ff",
+    "--base",
+    "f0b0ac6c2ce383a15ce4b10a4890f20074c094c6",
+    "--ledger",
+    "--output",
+    "<new-session-file>"
+   ],
+   "exit": 0,
+   "output": "{\"base\": \"f0b0ac6c2ce383a15ce4b10a4890f20074c094c6\", \"revision\": \"3a5d8e345ef93a8240e2b595ff3eb4af6a6d4417\", \"decisionsRevision\": \"c00f127e1ceccb5583479b9aacddcdfdcb0ce4ff\", \"source\": \"d63eadfadc0f2615c8266870c5c8a3d61ddf273f\", \"omissions\": {\"omittedOptionalLinks\": {\"before\": [814, 516], \"cohort\": [38, 20], \"after\": [852, 536]}, \"omittedQuizExclusions\": {\"before\": [69, 34], \"cohort\": [29, 18], \"after\": [98, 52]}}, \"verifiedLedger\": true, \"errors\": [], \"objects\": 100}\n",
+   "execution": "Exact Git blob's __main__ in process, standard argv; unchanged imports from clean worktree."
+  },
+  {
+   "check": "exact-head-w40-tests",
+   "command": "unittest loadTestsFromModule(exact Git test blob)",
+   "exit": 0,
+   "testsRun": 11,
+   "elapsedSeconds": 1.495,
+   "output": "test_adoption_changes_only_exact_rows_and_preserves_omission_history (w40_exact_recheck_tests.W40Closure.test_adoption_changes_only_exact_rows_and_preserves_omission_history) ... ok\ntest_adoption_rejects_rewritten_review_004_or_its_evidence_commit (w40_exact_recheck_tests.W40Closure.test_adoption_rejects_rewritten_review_004_or_its_evidence_commit) ... ok\ntest_exact_word_replay_preserves_other_links_and_chooses_explanation (w40_exact_recheck_tests.W40Closure.test_exact_word_replay_preserves_other_links_and_chooses_explanation) ... ok\ntest_existing_unindented_reading_is_checked_without_changing_accepted_bytes (w40_exact_recheck_tests.W40Closure.test_existing_unindented_reading_is_checked_without_changing_accepted_bytes) ... ok\ntest_new_card_filters_only_absent_guards_without_reordering (w40_exact_recheck_tests.W40Closure.test_new_card_filters_only_absent_guards_without_reordering) ... ok\ntest_only_the_authorized_active_russian_guard_is_appended (w40_exact_recheck_tests.W40Closure.test_only_the_authorized_active_russian_guard_is_appended) ... ok\ntest_raw_copy_does_not_accept_equivalent_json_or_crlf (w40_exact_recheck_tests.W40Closure.test_raw_copy_does_not_accept_equivalent_json_or_crlf) ... ok\ntest_receipt_cannot_confer_release_or_checkpoint_authority (w40_exact_recheck_tests.W40Closure.test_receipt_cannot_confer_release_or_checkpoint_authority) ... ok\ntest_scope_and_acceptance_require_the_approved_assets_and_decisions (w40_exact_recheck_tests.W40Closure.test_scope_and_acceptance_require_the_approved_assets_and_decisions) ... ok\ntest_status_deletion_is_exact_including_adjacent_qualifications (w40_exact_recheck_tests.W40Closure.test_status_deletion_is_exact_including_adjacent_qualifications) ... ok\ntest_withdrawn_002_cannot_be_reused_as_final_acceptance (w40_exact_recheck_tests.W40Closure.test_withdrawn_002_cannot_be_reused_as_final_acceptance) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 1.495s\n\nOK\n"
+  },
+  {
+   "check": "full-audit-mutations",
+   "command": "original immutable-input overlay harness on exact revised audit() plus seven related boundary cases",
+   "exit": 0,
+   "output": "{\"name\": \"unchanged-real-candidate-control\", \"verifiedLedger\": true, \"rejected\": false, \"errorCount\": 0, \"exception\": null}\n{\"name\": \"stroke-equivalent-json-extra-whitespace\", \"verifiedLedger\": false, \"rejected\": true, \"errorCount\": 5, \"exception\": null}\n{\"name\": \"stroke-crlf\", \"verifiedLedger\": false, \"rejected\": true, \"errorCount\": 5, \"exception\": null}\n{\"name\": \"wrapper-moved-into-word\", \"verifiedLedger\": false, \"rejected\": true, \"errorCount\": 4, \"exception\": null}\n{\"name\": \"unapproved-positive-presence-replacement\", \"verifiedLedger\": false, \"rejected\": true, \"errorCount\": 4, \"exception\": null}\n{\"name\": \"guard-removal\", \"verifiedLedger\": false, \"rejected\": true, \"errorCount\": 4, \"exception\": null}\n{\"name\": \"guard-reorder\", \"verifiedLedger\": false, \"rejected\": true, \"errorCount\": 4, \"exception\": null}\n{\"name\": \"guard-duplicate\", \"verifiedLedger\": false, \"rejected\": true, \"errorCount\": 4, \"exception\": null}\n{\"name\": \"guard-extra-unapproved-target\", \"verifiedLedger\": false, \"rejected\": true, \"errorCount\": 4, \"exception\": null}\n{\"name\": \"guard-restore-absent-target\", \"verifiedLedger\": false, \"rejected\": true, \"errorCount\": 4, \"exception\": null}\n{\"name\": \"unauthorized-reverse-guard\", \"verifiedLedger\": false, \"rejected\": true, \"errorCount\": 1, \"exception\": null}\n{\"name\": \"unbound-author-decisions\", \"verifiedLedger\": false, \"rejected\": true, \"errorCount\": 0, \"exception\": \"candidate author decisions differ from bound bytes\"}\n{\"name\": \"guard-evidence-altered\", \"verifiedLedger\": false, \"rejected\": true, \"errorCount\": 1, \"exception\": null}\n{\"name\": \"receipt-hash-mismatch\", \"verifiedLedger\": false, \"rejected\": true, \"errorCount\": 1, \"exception\": null}\n{\"name\": \"asset-coverage-incomplete\", \"verifiedLedger\": false, \"rejected\": true, \"errorCount\": 3, \"exception\": null}\n{\"name\": \"card-coverage-incomplete\", \"verifiedLedger\": false, \"rejected\": true, \"errorCount\": 3, \"exception\": null}\n{\"name\": \"withdrawn-002-reuse\", \"verifiedLedger\": false, \"rejected\": true, \"errorCount\": 4, \"exception\": null}\n{\"name\": \"rejected-initial-candidate-reuse\", \"verifiedLedger\": false, \"rejected\": true, \"errorCount\": 6, \"exception\": null}\n{\"name\": \"unauthorized-receipt-release-approval\", \"verifiedLedger\": false, \"rejected\": true, \"errorCount\": 1, \"exception\": null}\n{\"name\": \"acceptance-qualification-erased\", \"verifiedLedger\": false, \"rejected\": true, \"errorCount\": 2, \"exception\": null}\n{\"name\": \"acceptance-decision-binding-altered\", \"verifiedLedger\": false, \"rejected\": true, \"errorCount\": 2, \"exception\": null}\n{\"name\": \"acceptance-points-at-withdrawn-report\", \"verifiedLedger\": false, \"rejected\": true, \"errorCount\": 2, \"exception\": null}\n{\"name\": \"receipt-independent-report-commit-altered\", \"verifiedLedger\": false, \"rejected\": true, \"errorCount\": 1, \"exception\": null}\n{\"cases\": 23, \"unexpectedAcceptances\": []}\n{\"name\": \"checkpoint-ready-elevation\", \"verifiedLedger\": false, \"rejected\": true, \"errorCount\": 1, \"exception\": null}\n{\"name\": \"checkpoint-authority-elevation\", \"verifiedLedger\": false, \"rejected\": true, \"errorCount\": 1, \"exception\": null}\n{\"name\": \"authority-truthy-integer\", \"verifiedLedger\": false, \"rejected\": true, \"errorCount\": 1, \"exception\": null}\n{\"name\": \"changed-004-report-bytes\", \"verifiedLedger\": false, \"rejected\": true, \"errorCount\": 1, \"exception\": null}\n{\"name\": \"changed-004-coverage-bytes\", \"verifiedLedger\": false, \"rejected\": true, \"errorCount\": 1, \"exception\": null}\n{\"name\": \"changed-004-evidence-bytes\", \"verifiedLedger\": false, \"rejected\": true, \"errorCount\": 1, \"exception\": null}\n{\"name\": \"missing-004-report-citation\", \"verifiedLedger\": false, \"rejected\": true, \"errorCount\": 2, \"exception\": null}\n",
+   "originalHarnessSha256": "26eb6ec1e398e5082429d361786110e2dc65a9abf14258b6628de28b5d3ce260",
+   "method": "In-memory reads only, not new Git commits or claimed negative CLI processes."
+  }
+ ],
+ "authority": {
+  "checkpointAuthority": null,
+  "checkpointReady": false,
+  "deviceMediaReleaseOrOrdinaryActivationApproval": false
+ },
+ "mutationCount": 30,
+ "limits": [
+  "No renewed linguistic audit or device, media, activation or release authority.",
+  "Clean worktree remains at the original head; new checker/test bytes were executed directly from immutable Git objects with unchanged imports.",
+  "11 focused tests rerun independently. Full-suite 611 result belongs to controller evidence.",
+  "Unchanged runtime/accounting retains the original technical checks by exact identity, not a new whole-corpus audit."
+ ]
+}
