@@ -176,6 +176,37 @@ class W41Projection(unittest.TestCase):
         self.assertTrue(invoke(self, "exception_errors", {}, {"grammar/conditionals-core.json": [change]}, False))
         self.assertEqual(invoke(self, "exception_errors", {}, {}, False), [])
 
+    def test_reviewed_word_omissions_require_exact_occurrences_and_keep_neighboring_links(self):
+        core, contexts = "grammar/conditionals-core.json", "grammar/conditionals-contexts.json"
+        words = {
+            core: [
+                {"exerciseId": "cond-form-baai-rain", "span": {
+                    "start": 11, "end": 16, "text": "中止します", "word": "中止"}},
+                {"exerciseId": "cond-premise-future-visit", "span": {
+                    "start": 10, "end": 12, "text": "予定", "word": "予定"}},
+            ],
+            contexts: [
+                {"exerciseId": "cond2-device-press", "span": {
+                    "start": 7, "end": 10, "text": "ボタン", "word": "ボタン"}},
+                {"exerciseId": "cond2-device-press", "span": {
+                    "start": 22, "end": 25, "text": "ボタン", "word": "ボタン"}},
+                {"exerciseId": "cond2-trigger-arrival", "span": {
+                    "start": 3, "end": 5, "text": "到着", "word": "到着"}},
+                {"exerciseId": "cond2-device-not-press", "span": {
+                    "start": 20, "end": 23, "text": "ボタン", "word": "ボタン"}},
+            ],
+        }
+        self.assertEqual(invoke(self, "exception_errors", {}, words, True), [])
+        for mutate in [
+            lambda w: w[core][1].update(exerciseId="cond-positive-time"),
+            lambda w: w[contexts][0]["span"].update(end=11),
+            lambda w: w[contexts].pop(),
+            lambda w: w[core].append(deepcopy(w[core][0])),
+        ]:
+            changed = deepcopy(words)
+            mutate(changed)
+            self.assertTrue(invoke(self, "exception_errors", {}, changed, True))
+
 
 class W41Navigation(unittest.TestCase):
     def test_article_keeps_ordered_links_and_visible_japanese_after_exact_omissions(self):

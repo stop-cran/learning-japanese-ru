@@ -46,7 +46,18 @@ OPERATIONS = {
     "Choose ": "Выберите", "Restate ": "Выберите", "Retell ": "Выберите",
 }
 SPAN_EXCEPTIONS = {}
-WORD_EXCEPTIONS = {}
+WORD_EXCEPTIONS = {
+    "grammar/conditionals-core.json": (
+        ("cond-form-baai-rain", "remove-word", 11, 16, "中止します", "中止"),
+        ("cond-premise-future-visit", "remove-word", 10, 12, "予定", "予定"),
+    ),
+    "grammar/conditionals-contexts.json": (
+        ("cond2-trigger-arrival", "remove-word", 3, 5, "到着", "到着"),
+        ("cond2-device-press", "remove-word", 7, 10, "ボタン", "ボタン"),
+        ("cond2-device-press", "remove-word", 22, 25, "ボタン", "ボタン"),
+        ("cond2-device-not-press", "remove-word", 20, 23, "ボタン", "ボタン"),
+    ),
+}
 # Populated only from the independently delivered final learner acceptance.
 REVIEW_PIN = None
 JAPANESE = re.compile(r"[ぁ-ゖァ-ヺ一-龯々〆ー]+")
