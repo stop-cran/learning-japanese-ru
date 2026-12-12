@@ -1,5 +1,6 @@
 # W44 card lane: 34 N1 kanji and exact inbound closure
 
+Tracker: [W44 #229](https://github.com/stop-cran/learning-japanese-ru/issues/229).
 Program: [RU #7](https://github.com/stop-cran/learning-japanese-ru/issues/7).
 The controller's execution handoff freezes 100 runtime paths and 100 prospective
 reviewed-current gains under
@@ -55,6 +56,14 @@ paths or OS user names into repository artifacts. Before publication, scan every
 blob in every commit in the actual main-to-head range and record the exact
 command and exit status. The approved `[local temporary path]` redaction is
 not an unredacted path.
+
+The parent's confirmed baseline disposition records, but does not block on,
+inherited byte-identical blobs already in the merge base. The blocking criterion
+is **zero flagged introduced blobs** in the actual main-to-head range, plus
+the pre-integration scan of each child commit. Preserve the original exit-1
+whole-tree scan and its baseline qualification; do not rewrite old receipts
+or call that scan clean. Report both inherited and introduced counts in the
+publication request.
 
 `word_replay(path, base, sites)` in the [checker](w44-closure-check.py) defines
 the exact permitted word bytes. Every site binds the original line, one-based
