@@ -1,0 +1,74 @@
+{
+ "batch": "W38",
+ "base": "badac2b66e87a56af0e934e75b61eedb5a7c759c",
+ "source": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "controller": "9346f373-68f1-477e-8529-40e61a0065b2",
+ "toolingRevision": "70fe89698b2b16c64622f41a0b0926594cdbafbe",
+ "intakeRawSha256": "aee0980109dd5a1da2c707220dcdc1ea7d27b536cf14f9a8179b88d5f0859106",
+ "intakeDeterministic": true,
+ "checks": [
+  {
+   "command": "python -X utf8 -B -m unittest tools.test_w38_closure",
+   "stage": "Before initial W38 implementation",
+   "exitCode": 1,
+   "tests": 7,
+   "failures": 7,
+   "observation": "The explicit missing-checker assertion failed before the checker was written."
+  },
+  {
+   "command": "python -X utf8 -B -m unittest tools.test_w38_closure",
+   "stage": "Initial implementation",
+   "exitCode": 0,
+   "tests": 7,
+   "failures": 0
+  },
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p 'test_*.py'",
+   "stage": "Before commit c2a995c969a41c4f48a4517cc6a8f8f7397c8948",
+   "exitCode": 0,
+   "tests": 598,
+   "failures": 0
+  },
+  {
+   "command": "python -X utf8 -B -m unittest tools.test_w38_closure.W38Closure.test_new_card_cannot_bypass_presence_wording_alarm",
+   "stage": "New-card presence regression, before fix",
+   "exitCode": 1,
+   "tests": 1,
+   "failures": 1,
+   "observation": "check_new accepted an inserted English 'its card focuses' sentence because only existing cards invoked the presence alarm."
+  },
+  {
+   "command": "python -X utf8 -B -m unittest tools.test_w38_closure tools.test_w36_closure tools.test_w34_closure",
+   "stage": "After new-card presence fix",
+   "exitCode": 0,
+   "tests": 22,
+   "failures": 0
+  },
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p 'test_*.py'",
+   "stage": "Committed tooling revision 70fe89698b2b16c64622f41a0b0926594cdbafbe",
+   "exitCode": 0,
+   "tests": 599,
+   "failures": 0
+  }
+ ],
+ "coveredControls": [
+  "Expected present-target wrapper counts and Russian-only excess links",
+  "Metadata arrays, quiz guards, their order and tags",
+  "New Russian title and all other new-card source metadata",
+  "Japanese source runs and inherited example-reading checks",
+  "Changed presence wording on existing and new cards; preserved accepted pointers",
+  "Raw stroke identity, distinct from normalized equality",
+  "All source-hunk dispositions and required presence dispositions",
+  "Exact history-preserving tracking updates and appended new records",
+  "Acceptance revision, reviewer identity, card scope and per-path hashes",
+  "Whole-tree changed-path scope, including media outside the legacy tree reader"
+ ],
+ "limits": [
+  "This is controller-authored structural evidence, not independent learner or technical acceptance.",
+  "The presence alarm is a bounded wording scan, not proof of semantic equivalence.",
+  "Unit fixtures are synthetic and do not require English Git objects in CI.",
+  "These results bind the stated tooling revision, not later adoption or publication bytes.",
+  "No device, media-generation, ordinary activation, package or release acceptance."
+ ]
+}
