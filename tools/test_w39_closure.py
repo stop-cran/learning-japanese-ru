@@ -1,0 +1,222 @@
+"""W39 paired-set availability, operation-specific cues and exact adoption guards."""
+
+from copy import deepcopy
+from hashlib import sha256
+import json
+from pathlib import Path
+import runpy
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = ROOT / "docs/translation-batches/w39-closure-check.py"
+CHECK = runpy.run_path(str(SCRIPT)) if SCRIPT.exists() else {}
+
+
+def invoke(test, name, *args):
+    test.assertIn(name, CHECK, f"W39 {name} behavior has not been implemented")
+    return CHECK[name](*args)
+
+
+def encoded(value):
+    return (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode()
+
+
+def cue_fixture():
+    source = {"exercises": [
+        {"id": "formation", "relationship": "sequence", "translation": "Use 洗う（あらう） and てから.",
+         "answer": "then", "options": [{"label": "洗ってから"}, {"label": "洗う前に"}]},
+        {"id": "reading", "relationship": "aspect", "translation": "Reading now. Interpret 進行（しんこう） or 状態（じょうたい）.",
+         "answer": "ongoing", "options": [{"label": "進行"}, {"label": "状態"}]},
+        {"id": "window", "relationship": "aspect", "translation": "Already open. Interpret 進行（しんこう） or 状態（じょうたい）.",
+         "answer": "result", "options": [{"label": "進行"}, {"label": "状態"}]},
+    ]}
+    russian = deepcopy(source)
+    russian["exercises"][0]["translation"] = "Образуйте выражение: 洗う（あらう） и てから."
+    for e in russian["exercises"][1:]:
+        e["translation"] = "Определите значение: 進行（しんこう） или 状態（じょうたい）."
+    return source, russian
+
+
+class W39Next(unittest.TestCase):
+    def test_pair_and_existing_targets_are_kept_but_registered_absent_target_is_removed(self):
+        path = "grammar/time-linking.json"
+        source = {"exercises": [], "introductionGroups": [
+            {"id": "time-linking-overlap", "next": [
+                {"groupId": "n5-actions-time-aspect", "importance": 2, "reason": "Reuse."},
+                {"groupId": "n4-existing-intervals", "importance": 2, "reason": "Later."}]},
+            {"id": "time-linking-te-cause", "next": [
+                {"groupId": "n5-foundation-connections-linking", "importance": 2, "reason": "Reuse."},
+                {"groupId": "time-linking-te-means", "importance": 2, "reason": "Continue."}]},
+        ]}
+        available = {"n5-actions-time-aspect", "n5-foundation-connections-linking", "time-linking-te-means"}
+        expected = deepcopy(source)
+        expected["introductionGroups"][0]["next"].pop()
+        adjusted, errors = invoke(self, "adjusted_source", path, source, [], available)
+        self.assertEqual(errors, [])
+        self.assertEqual(adjusted, expected)
+        self.assertEqual(len(source["introductionGroups"][0]["next"]), 2)
+        for known in [available - {"n5-actions-time-aspect"}, available | {"n4-existing-intervals"}]:
+            with self.subTest(known=known):
+                self.assertTrue(invoke(self, "adjusted_source", path, source, [], known)[1])
+
+    def test_unregistered_external_target_is_not_silently_omitted(self):
+        source = {"exercises": [], "introductionGroups": [
+            {"id": "time-linking-deadlines", "next": [
+                {"groupId": "unknown", "importance": 1, "reason": "Later."}]}]}
+        adjusted, errors = invoke(self, "adjusted_source", "grammar/time-linking.json", source, [], set())
+        self.assertTrue(errors)
+        self.assertEqual(adjusted, source)
+
+
+class W39Cues(unittest.TestCase):
+    def test_formation_does_not_print_assembled_answers_and_n5_scenes_can_share_neutral_cue(self):
+        self.assertEqual(invoke(self, "cue_problems", "grammar/n5-actions-time.json", *cue_fixture()), [])
+
+    def test_operation_reading_and_candidate_order_are_protected(self):
+        source, russian = cue_fixture()
+        for index, old, new in [
+            (0, "Образуйте", "Определите"), (1, "Определите", "Образуйте"),
+            (0, "（あらう）", ""), (1, "進行（しんこう） или 状態（じょうたい）", "状態（じょうたい） или 進行（しんこう）"),
+        ]:
+            changed = deepcopy(russian)
+            changed["exercises"][index]["translation"] = changed["exercises"][index]["translation"].replace(old, new)
+            with self.subTest(index=index, old=old):
+                self.assertTrue(invoke(self, "cue_problems", "grammar/n5-actions-time.json", source, changed))
+
+    def test_time_linking_preserves_full_source_partition_membership(self):
+        source, russian = cue_fixture()
+        for data in (source, russian):
+            data["exercises"][0]["relationship"] = "overlap"
+        source["exercises"][2]["translation"] = source["exercises"][1]["translation"]
+        self.assertEqual(invoke(self, "cue_problems", "grammar/time-linking.json", source, russian), [])
+        russian["exercises"][1]["translation"] += " Дополнение."
+        self.assertTrue(invoke(self, "cue_problems", "grammar/time-linking.json", source, russian))
+
+    def test_reviewed_registry_rejects_new_singleton_hash_change_duplicate_or_missing_member(self):
+        _, russian = cue_fixture()
+        registry = [
+            {"exerciseIds": ["formation"], "cueSha256": sha256(russian["exercises"][0]["translation"].encode()).hexdigest()},
+            {"exerciseIds": ["reading", "window"], "cueSha256": sha256(russian["exercises"][1]["translation"].encode()).hexdigest()},
+        ]
+        self.assertEqual(invoke(self, "accepted_cue_errors", russian, registry), [])
+        altered = deepcopy(russian)
+        altered["exercises"][1]["translation"] += " Подсказка."
+        self.assertTrue(invoke(self, "accepted_cue_errors", altered, registry))
+        for mutate in [
+            lambda r: r[0].update(cueSha256="bad"),
+            lambda r: r[1]["exerciseIds"].pop(),
+            lambda r: r[1]["exerciseIds"].append("formation"),
+        ]:
+            changed = deepcopy(registry)
+            mutate(changed)
+            with self.subTest(mutate=mutate):
+                self.assertTrue(invoke(self, "accepted_cue_errors", russian, changed))
+
+
+class W39Article(unittest.TestCase):
+    def test_exact_anchor_substitutions_and_omissions_keep_ordered_other_links(self):
+        source = ("# Lesson\r\n読む\r\n"
+                  "[base](japanese-verb-foundations.md)\r\n"
+                  "[te](japanese-listing-and-examples.md#て-くて-and-で-connecting-is-not-always-listing-examples)\r\n"
+                  "[later](absent.md#part)\r\n[Source](https://example.com/)\r\n")
+        russian = ("# Урок\n読む\n[основы](japanese-verb-foundations.md)\n"
+                   "[соединение](japanese-listing-and-examples.md)\nПозже.\n[Источник](https://example.com/)\n")
+        args = ({"absent.md#part": 1}, {"articles/japanese-verb-foundations.md", "articles/japanese-listing-and-examples.md"})
+        self.assertEqual(invoke(self, "article_errors", source, russian, *args), [])
+        for old, new in [
+            ("japanese-verb-foundations.md", "other.md"), ("https://example.com/", "https://elsewhere.com/"),
+            ("読む", "書く"), ("# Урок", "## Урок"),
+            ("japanese-listing-and-examples.md)", "japanese-listing-and-examples.md#other)"),
+        ]:
+            with self.subTest(old=old):
+                self.assertTrue(invoke(self, "article_errors", source, russian.replace(old, new), *args))
+        self.assertTrue(invoke(self, "article_errors", source, russian, args[0], args[1] | {"articles/absent.md"}))
+
+
+class W39Projection(unittest.TestCase):
+    def test_nonlearner_projection_protects_prerequisites_and_grading_but_accepts_russian_text(self):
+        source = {"title": "English", "foundationRequirements": {"requires": {"g": ["parent"]}},
+                  "exercises": [{"id": "one", "translation": "Interpret", "answer": "a",
+                                 "acceptedAnswers": ["あ"], "prompt": "____",
+                                 "options": [{"label": "あ", "rationale": "Yes"}]}]}
+        russian = deepcopy(source)
+        russian["title"] = "Русский"
+        russian["exercises"][0].update(translation="Определите")
+        russian["exercises"][0]["options"][0]["rationale"] = "Верно"
+        self.assertEqual(invoke(self, "projection_errors", source, russian), [])
+        for mutate in [
+            lambda r: r["foundationRequirements"]["requires"]["g"].clear(),
+            lambda r: r["exercises"][0].update(answer="b"),
+            lambda r: r["exercises"][0]["acceptedAnswers"].append("い"),
+            lambda r: r["exercises"][0]["options"][0].update(label="い"),
+        ]:
+            changed = deepcopy(russian)
+            mutate(changed)
+            with self.subTest(mutate=mutate):
+                self.assertTrue(invoke(self, "projection_errors", source, changed))
+
+    def test_span_exception_must_name_exact_source_object_and_review_finding(self):
+        span = {"start": 0, "end": 1, "text": "本", "reading": "ほん", "headword": "本", "gloss": "book"}
+        source = {"exercises": [{"id": "x", "vocabulary": {"spans": [span]}}], "introductionGroups": []}
+        change = {"exerciseId": "x", "op": "remove", "span": span, "reason": "answer-bearing", "finding": "F1"}
+        adjusted, errors = invoke(self, "adjusted_source", "grammar/n5-actions-time.json", source, [change], set())
+        self.assertEqual(errors, [])
+        self.assertEqual(adjusted["exercises"][0]["vocabulary"]["spans"], [])
+        for c in [{**change, "finding": ""}, {**change, "span": {**span, "end": 2}}]:
+            self.assertTrue(invoke(self, "adjusted_source", "grammar/n5-actions-time.json", source, [c], set())[1])
+
+
+class W39Scope(unittest.TestCase):
+    def test_no_cards_other_grammar_or_historical_checker_edits(self):
+        allowed = ["grammar/time-linking.json", "grammar/n5-actions-time.json",
+                   "articles/japanese-actions-states-and-time.md", "grammar/n5-verb-foundations.json",
+                   "grammar/result-topic-connectives.json", "articles/japanese-verb-foundations.md",
+                   "articles/sentence-composition-and-text-grammar.md",
+                   "docs/translation-batches/w39-cue-review.json", "tools/test_w39_closure.py"]
+        other = ["words/気.md", "strokes/騒.json", "grammar/conditionals-core.json",
+                 "docs/translation-batches/w37-closure-check.py", "curriculum/grammar.json"]
+        self.assertEqual(invoke(self, "outside_scope", allowed + other), sorted(other))
+
+
+class W39Ledger(unittest.TestCase):
+    def test_only_three_new_rows_and_four_rebindings_preserve_history_and_hash_domains(self):
+        self.assertIn("ledger_errors", CHECK, "W39 ledger guard has not been implemented")
+        source, russian = b"source\r\n", "текст\n".encode()
+        fields = {"coverage": "complete", "reviewStatus": "accepted", "sourceCommit": CHECK["SOURCE"],
+                  "sourceRawSha256": sha256(source).hexdigest(),
+                  "sourceSha256": sha256(b"source\n").hexdigest()}
+        old = {"checkpoint": None, "records": [{"path": "words/本.md", "reviewStatus": "accepted"}]}
+        for path in CHECK["OWNERS"]:
+            old["records"].append({**fields, "path": path, "adaptations": ["old"], "reviewEvidence": ["old"],
+                                   "omittedOptionalLinks": ["keep.md"] if path.endswith(".md") else []})
+        new = deepcopy(old)
+        for row in new["records"][1:]:
+            row["adaptations"].append("W39 restoration")
+            row["reviewEvidence"].append(CHECK["ACCEPTED"])
+        for path in CHECK["NEW"]:
+            new["records"].append({**fields, "path": path, "adaptations": ["W39"], "reviewEvidence": [CHECK["ACCEPTED"]],
+                                   "omittedOptionalLinks": ["later.md"] if path.endswith(".md") else []})
+        inputs = {}
+        for row in new["records"][1:]:
+            row.update(ruRawSha256=sha256(russian).hexdigest(), ruGitRawSha256=sha256(russian).hexdigest(),
+                       ruSha256=sha256(russian).hexdigest())
+            inputs[row["path"]] = (source, russian, row["omittedOptionalLinks"])
+        self.assertEqual(CHECK["ledger_errors"](old, new, inputs), [])
+        for mutate in [
+            lambda x: x.update(checkpoint="approved"),
+            lambda x: x["records"][0].update(reviewStatus="pending"),
+            lambda x: x["records"].reverse(),
+            lambda x: x["records"][1].update(sourceCommit="changed"),
+            lambda x: x["records"][2].update(reviewEvidence=[CHECK["ACCEPTED"]]),
+            lambda x: x["records"][-1].update(sourceRawSha256=sha256(b"source\n").hexdigest()),
+            lambda x: x["records"][-1].update(ruRawSha256="bad"),
+        ]:
+            changed = deepcopy(new)
+            mutate(changed)
+            with self.subTest(mutate=mutate):
+                self.assertTrue(CHECK["ledger_errors"](old, changed, inputs))
+
+
+if __name__ == "__main__":
+    unittest.main()
