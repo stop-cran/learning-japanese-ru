@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "batch": "W35",
+  "record": "author-adjudication",
+  "id": "w35-author-decisions-adjudication-001",
+  "date": "2026-12-12",
+  "state": "two gloss corrections authored; pending same-reviewer recheck",
+  "parentCommit": "d3df0753818fc72de8a77311bf449bdb40b3887e",
+  "parentTree": "be4f2b819e834d56a3f49b15b031831d740f60a9",
+  "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "ticket": "https://github.com/stop-cran/learning-japanese-ru/issues/213",
+  "adjudicates": {
+    "path": "docs/translation-batches/w35-author-decisions.json",
+    "rawSha256": "6faabb8dbcb1a5d061864e5f46f030575c2e6c66b22e651b7c0dac9fdd08ffff",
+    "preservation": "The original signed author record remains byte-for-byte unchanged. This additive record supersedes only the affected current-byte bindings and author judgments identified below."
+  },
+  "review": {
+    "report": "w35-learner-review-001.md",
+    "nativeSession": "23d4ac45-d275-4af5-b649-bb4a93f6a82c",
+    "snapshot": "c995a8e8cc14e341564b10e942fd2b2109c16922",
+    "tree": "5f277f993192baffea86cbb3520f06656b6c13b3",
+    "bytes": 9247,
+    "rawSha256": "0d82f0e2ea72a777f005b82f4b7b44b4d817d8ecc8881d4558138bbb0c8860f8",
+    "bindingCheck": "All five reviewed learner/author-record blobs equal the parent author commit. The complete report was read and its byte count and raw hash checked.",
+    "resolutionBoundary": "The controller requested F1 and F2 only. These edits are not an independent resolved verdict; the same reviewer must recheck the corrected bytes."
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "exerciseId": "result-topic-connectives-sate-letter-business",
+      "path": "grammar/result-topic-connectives.json",
+      "spanIdentity": {
+        "start": 31,
+        "end": 34,
+        "text": "この度",
+        "reading": "このたび",
+        "headword": "この度"
+      },
+      "priorGloss": "по этому случаю; на этот раз (формально)",
+      "currentGloss": "на этот раз; теперь (формально)",
+      "reason": "The prior Russian phrase can be understood as «в связи с этим», a causal/occasion relation rather than the temporal meaning intended here. The replacement keeps the temporal reading and the existing formality qualification without importing the set's そこで relation into the letter-opening hint.",
+      "basis": "The verified learner finding cites the temporal JMdict sense of 此の度. This correction applies the controller's exact approved wording; it does not claim a new independent dictionary review.",
+      "affectedAudit": [
+        "/disclosureAudit/exercises/18/individualHints/6/russianGloss",
+        "/disclosureAudit/exercises/18/individualHints/6/authorCheck",
+        "/disclosureAudit/exercises/18/combinedHints",
+        "/disclosureAudit/exercises/18/optionsHidden"
+      ],
+      "auditDisposition": "Replace the historical quoted gloss when describing current bytes. The original positive lexical-support judgment for this particular occurrence is superseded: it did not account for the causal reading of the Russian calque. All other hints and the rest of this context's audit remain unchanged.",
+      "status": "author correction applied; independent recheck pending"
+    },
+    {
+      "id": "F2",
+      "exerciseId": "result-topic-connectives-sate-old-woman-river",
+      "path": "grammar/result-topic-connectives.json",
+      "spanIdentity": {
+        "start": 41,
+        "end": 46,
+        "text": "していると",
+        "reading": "していると",
+        "headword": "する"
+      },
+      "priorGloss": "делать; здесь — когда делал",
+      "currentGloss": "делать; здесь — когда (она) делала",
+      "reason": "The printed subject is おばあさん. The contextual «здесь» note must agree with that explicitly female subject rather than use a masculine past form. This does not assign a role that the Japanese left unspecified or change the connective contrast.",
+      "basis": "The complete unchanged prompt explicitly names おばあさん, and its unchanged post-answer explanation already says «когда старуха стирала».",
+      "affectedAudit": [
+        "/disclosureAudit/exercises/20/individualHints/8/russianGloss",
+        "/disclosureAudit/exercises/20/individualHints/8/authorCheck",
+        "/disclosureAudit/exercises/20/combinedHints",
+        "/disclosureAudit/exercises/20/optionsHidden",
+        "/terminology/notes/1"
+      ],
+      "auditDisposition": "Replace the historical quoted gloss when describing current bytes. The original positive contextual-support judgment is superseded only for its masculine mismatch. The general infinitive convention is unchanged; this specific contextual note now explicitly agrees with the source's female subject.",
+      "status": "author correction applied; independent recheck pending"
+    }
+  ],
+  "correctionBindings": {
+    "path": "grammar/result-topic-connectives.json",
+    "priorRawSha256": "b795b699abaf46bfdca526a28251f279c76b55504cbf830487c7b45cf94505b6",
+    "currentRawSha256": "3290b3e3110b23cdd6442d91ea39a53a85c39a556a581b3cd41fb59985712705",
+    "historicalFileBindingSupersededForCurrentBytes": "/files/grammar~1result-topic-connectives.json/ruRawSha256",
+    "exactDelta": "Two literal gloss-value replacements only. Replacing those two new strings with their prior strings reconstructs every byte of the parent grammar file.",
+    "unchangedPriorDeliverables": [
+      {
+        "path": "articles/result-and-topic-connectives.md",
+        "rawSha256": "3164208963f61b55dba8fba3d1f0e9fd074e8edc612fc1843aec8909eb0cffca"
+      },
+      {
+        "path": "articles/sentence-composition-and-text-grammar.md",
+        "rawSha256": "1920f305bd04d9aff6e4ba0ca59592931e1dca02835449890e51c5266eacb7cd"
+      },
+      {
+        "path": "grammar/connected-text-grammar-intermediate.json",
+        "rawSha256": "12603086df38992ae6109c7a5702079fc55497f41cbaca0647eafddb8c328889"
+      },
+      {
+        "path": "docs/translation-batches/w35-author-decisions.json",
+        "rawSha256": "6faabb8dbcb1a5d061864e5f46f030575c2e6c66b22e651b7c0dac9fdd08ffff"
+      }
+    ]
+  },
+  "unchangedScope": {
+    "exercises": 43,
+    "spans": 301,
+    "wordLinks": 0,
+    "membershipExceptions": 0,
+    "registryChange": false,
+    "preserved": "All Japanese prompts and examples, prompt hashes, IDs, levels, answer classes, accepted forms, option membership/order, every ordinary/extra-correct rationale, cues, formality qualification, span offsets/readings/headwords and all unrelated glosses.",
+    "optionalFindings": "O1–O5 remain unapplied.",
+    "sharedFiles": "No inventory/proposal, tracking, progress, manifest, tooling or historic receipt edits. No new agents, self-review, remote writes or publication."
+  },
+  "checksBeforeCommit": [
+    {
+      "check": "Exact-delta assertion against the parent author commit",
+      "beforeEditExit": 1,
+      "beforeEditResult": "Expected failure: learner bytes did not yet contain the exact two-gloss correction.",
+      "afterEditExit": 0,
+      "afterEditResult": "Exact two-gloss raw-byte and parsed-object delta; other four deliverables unchanged; 301 spans and zero word links; shared state unchanged; historical audit pointers verified."
+    },
+    {
+      "command": "python -X utf8 -B tools\\validate.py",
+      "exit": 0,
+      "result": "0 error(s)"
+    },
+    {
+      "command": "git --no-pager diff --check",
+      "exit": 0,
+      "result": "No whitespace errors in the learner correction."
+    }
+  ],
+  "limits": [
+    "F1/F2 are author-applied corrections pending the same independent reviewer's recheck, not an acceptance claim.",
+    "The controller's qualified source-conforming RU acceptance boundary is retained; L1 remains explicitly UNVERIFIED. No new source-naturalness claim, RU-only disclaimer or source-answer edit is introduced.",
+    "The original signed author record is historical, not a current-byte receipt after this correction; read its affected entries with this additive adjudication.",
+    "The controller's structural closure will be run against the exact committed correction head and reported separately; structural checks are not semantic acceptance.",
+    "Independent vocabulary review and integration remain with the controller and reviewer. No private source notes or disputed source attribution are reproduced here."
+  ]
+}
