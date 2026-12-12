@@ -1,0 +1,102 @@
+{
+ "schemaVersion": 1,
+ "batch": "W38",
+ "issue": 219,
+ "base": "badac2b66e87a56af0e934e75b61eedb5a7c759c",
+ "source": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "learnerAcceptedRevision": "1bdc3b45f77a4a25b2ac43e254a95435d4ef5db4",
+ "reviewReportCommit": "83c2787b66dfe3063d14830f1bc92d843c5be9cf",
+ "adoptionCommit": "b5eef94fb740d5d2133c078ad8f37883d5184746",
+ "checks": [
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p \"test_*.py\"",
+   "snapshot": "Adopted working-tree runtime, tooling, tracking, progress and manifest bytes subsequently committed unchanged as b5eef94fb740d5d2133c078ad8f37883d5184746",
+   "exit": 0,
+   "result": "Ran 599 tests in 128.028s; OK"
+  },
+  {
+   "command": "python -X utf8 -B tools\\validate.py",
+   "snapshot": "The same adopted working tree, after manifest generation and before b5eef94f",
+   "exit": 0,
+   "result": "0 error(s)"
+  },
+  {
+   "command": "python -X utf8 -B tools\\check_content_budget.py",
+   "snapshot": "The same adopted working tree, after manifest generation and before b5eef94f",
+   "exit": 0,
+   "budget": {
+    "files": 7363,
+    "entries": 7372,
+    "retainedBytes": 24748544,
+    "inflatedBytes": 24766708,
+    "localZipBytes": 11267403,
+    "listeningTaskMediaBytes": 0
+   }
+  },
+  {
+   "command": "git diff --check",
+   "snapshot": "The adopted working tree before b5eef94f",
+   "exit": 0,
+   "result": "No whitespace errors"
+  },
+  {
+   "command": "python -X utf8 -B docs\\translation-batches\\w38-closure-check.py --revision b5eef94fb740d5d2133c078ad8f37883d5184746 --decisions-revision 1bdc3b45f77a4a25b2ac43e254a95435d4ef5db4 --ledger --output docs\\translation-batches\\w38-final-closure-001.json",
+   "snapshot": "b5eef94fb740d5d2133c078ad8f37883d5184746",
+   "exit": 0,
+   "result": "54 objects; verifiedLedger true; errors []",
+   "artifact": "docs/translation-batches/w38-final-closure-001.json"
+  },
+  {
+   "command": "python -X utf8 -B tools\\build_manifest.py && git diff --exit-code -- manifest.json",
+   "snapshot": "b5eef94fb740d5d2133c078ad8f37883d5184746",
+   "exit": 0,
+   "result": "manifest unchanged; contentVersion 3d58516fb45cb19d"
+  },
+  {
+   "command": "python -X utf8 -B tools\\translation_progress.py report --before docs\\translation-batches\\w1-en-6af98cb-inventory.json --after docs\\translation-batches\\w1-en-d63eadf-inventory.json --ledger docs\\translation-tracking.json --russian-root . --output <fresh-private-output>",
+   "snapshot": "b5eef94fb740d5d2133c078ad8f37883d5184746",
+   "exit": 0,
+   "result": "Regenerated progress byte-identical to committed docs/translation-progress.json",
+   "commandNote": "Only the actual private output destination is redacted."
+  }
+ ],
+ "adoption": {
+  "reconciledPreviouslyAdoptedCards": 52,
+  "newCards": 1,
+  "newStrokes": 1,
+  "reviewedObjects": 54,
+  "changedRuntimeObjects": 54,
+  "manifestChangedEntries": 54,
+  "manifestAddedEntries": 2,
+  "manifestRemovedEntries": 0,
+  "manifestChangedMaps": ["files"],
+  "manifestChangedScalarFields": ["contentVersion"],
+  "progressChangedPathsEqualExactCohort": true,
+  "adoptedEntries": 7354,
+  "statuses": {
+   "reviewed-current": 6680,
+   "source-changed": 674,
+   "pending": 3695,
+   "draft-reviewed-runtime-blocked": 2
+  },
+  "omittedOptionalLinks": {
+   "beforeValues": 714,
+   "beforeRecords": 471,
+   "afterValues": 814,
+   "afterRecords": 516
+  },
+  "checkpointReady": false
+ },
+ "observedCorrections": [
+  "The first post-correction closure invocation used HEAD for --decisions-revision and exited 2 because the checker requires a full commit ID. The immediate full-ID invocation passed; no failed result was treated as acceptance.",
+  "The first recheck-return substring comparison rejected an omitted final blank context line. The qualified comparison trims only trailing diff whitespace and verifies all substantive lines; details and separate hash domains are in w38-review-provenance-002.json.",
+  "Learner F1/F2 were corrected by the same author and accepted by the same reviewer at the exact corrected head. The initial reports and initial acceptance bytes are preserved."
+ ],
+ "limits": [
+  "Commands and exits belong to their stated snapshots. Compound-command success is not an independently timed process-exit observation for every component.",
+  "The budget measures the local package after manifest generation, not a hosted archive or a device download.",
+  "Structural checks do not replace the bounded learner review; inherited qualifications and UNVERIFIED limits remain.",
+  "Technical review, exact final-delta clearance, exact-head CI and publication remain later gates at this capture.",
+  "No device, media generation, release or ordinary Russian activation approval. This controller has performed no W39 work."
+ ]
+}

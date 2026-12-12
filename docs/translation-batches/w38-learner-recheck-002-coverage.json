@@ -1,0 +1,624 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "w38-learner-recheck-002",
+  "reviewer": {
+    "nativeSessionId": "2d4a6a2c-45df-4ed5-8c54-6a4534afb860",
+    "sameAsReview001": true,
+    "model": "Auto mode; concrete model not established"
+  },
+  "snapshot": {
+    "head": "1bdc3b45f77a4a25b2ac43e254a95435d4ef5db4",
+    "tree": "271ea5fc8be276d8c25a26ab6ec323195c73f034",
+    "parents": [
+      "9562829f2bb8c11bef4ec13b3176b108b78fdf3d",
+      "9d1853241705235c2ca8bab23a2c90f22c030b06"
+    ],
+    "authorCorrection": "9d1853241705235c2ca8bab23a2c90f22c030b06",
+    "decisionsRevision": "1bdc3b45f77a4a25b2ac43e254a95435d4ef5db4",
+    "enTarget": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+    "ruBase": "badac2b66e87a56af0e934e75b61eedb5a7c759c",
+    "uncommittedChangesIncluded": false,
+    "reviewerWorktree": "ff-only from 72021106903535da86f96dd88dd92ce85c0d179c; clean"
+  },
+  "initialReview": {
+    "report": "docs/translation-batches/w38-learner-review-001.md",
+    "coverage": "docs/translation-batches/w38-learner-coverage-001.json",
+    "acceptance": "docs/translation-batches/w38-learner-acceptance-001.json",
+    "reviewedRevision": "c825e09abdaa354c53bd2d24d43e80dd457180b0",
+    "decisionsRevision": "ce5c45d7f2a6c2c3df7fc015bc8bd822266766a7",
+    "reportCommit": "72021106903535da86f96dd88dd92ce85c0d179c",
+    "unchanged": true
+  },
+  "actualReturnedReads": [
+    "git diff c825e09..1bdc3b45 -- kanji/気.md kanji/騒.md (complete)",
+    "1bdc3b45 kanji/気.md lines 50-52; kanji/騒.md lines 33-40 (and same ranges at c825e09)",
+    "git diff ce5c45d7..9d185324 -- w38-author-decisions.json w38-reconciliation.md (complete)",
+    "d63eadf articles/ki-expressions-attention-and-feelings.md lines 1-6, 183-186, 210-212 (LF-normalized)",
+    "1bdc3b45 words/気.md lines 56-64"
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "status": "resolved",
+      "severity001": "low",
+      "facet": "Russian comprehensibility/precision",
+      "locations": [
+        "kanji/気.md:52"
+      ],
+      "confidence": "high",
+      "note": "Whole word/expression sets meaning; particles and verb tied to expressions only. Optional: repeated «целиком», no action required."
+    },
+    {
+      "id": "F2",
+      "status": "resolved",
+      "severity001": "low",
+      "facet": "Japanese correctness (source-bounded wording)",
+      "locations": [
+        "kanji/騒.md:36",
+        "kanji/騒.md:40"
+      ],
+      "confidence": "high",
+      "note": "Row and paragraph bound 'only KANJIDIC2' to the sources checked here; no source, example, metadata or quiz reading changed. Erratum: 001 cited only :36 while quoting :40."
+    }
+  ],
+  "optionalDispositions": [
+    {
+      "location": "kanji/騒.md:21",
+      "status": "optional, untouched, not reassessed"
+    },
+    {
+      "location": "words/気付く.md:76",
+      "status": "optional, untouched, not reassessed"
+    },
+    {
+      "location": "words/雰囲気.md:46",
+      "status": "optional, untouched, not reassessed"
+    }
+  ],
+  "authorRecords": {
+    "w38-author-decisions.json": "kanji/気.md disposition + F1 adaptation; kanji/騒.md hunk reason + F2 adaptation; consistent with bytes; no new source claimed",
+    "w38-reconciliation.md": "気 and words/気 rows, F1/F2 section, review-status line; cited article lines 3-5 and 183-212 verified; no new source claimed",
+    "identicalAtHeadAndCorrection": true
+  },
+  "regression": {
+    "runtimeChangedLines": [
+      "kanji/気.md:52",
+      "kanji/騒.md:36",
+      "kanji/騒.md:40"
+    ],
+    "lineCounts": {
+      "kanji/気.md": 54,
+      "kanji/騒.md": 62
+    },
+    "crlf": false,
+    "nonDocsPathsChangedSinceReviewed": [
+      "kanji/気.md",
+      "kanji/騒.md"
+    ]
+  },
+  "bindingEvidence": {
+    "comparedObjects": 54,
+    "identical": 52,
+    "changed": [
+      "kanji/気.md",
+      "kanji/騒.md"
+    ],
+    "allEqualAuthorCorrection": true,
+    "rows": [
+      {
+        "path": "kanji/気.md",
+        "oldBlob": "b04fbab95b085dc78a9676ca219b2c0594beab92",
+        "newBlob": "c6f8b9667b9f2d5ac275034246d526402e5cfbd2",
+        "newRawSha256": "dbcae374056a10716a2dc22ebcdbc55a93024b5348934aca7c8535a28560f31b",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": false,
+        "oldRawSha256": "d9510d35ac834044dd11f837837ffb09eea0aad03050b0e6799c0fc97d8c8576"
+      },
+      {
+        "path": "words/気.md",
+        "oldBlob": "e45290030a7f02736a3ad1ea2c1fbb7c968b3664",
+        "newBlob": "e45290030a7f02736a3ad1ea2c1fbb7c968b3664",
+        "newRawSha256": "b4b8625e3f2067babe56820ed9078b684851f34d3e35369ac3daf748aeb6c948",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/元気.md",
+        "oldBlob": "8ed8fb62c2797838290fc15f9990aa156bb40cab",
+        "newBlob": "8ed8fb62c2797838290fc15f9990aa156bb40cab",
+        "newRawSha256": "1c39e248901b681382337b11bbf581f52f7be733a2cbb4a2e9ed1d8184ff5a36",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/天気.md",
+        "oldBlob": "f2eaca77181e5e2c3a613abf51caae32a8d04cb1",
+        "newBlob": "f2eaca77181e5e2c3a613abf51caae32a8d04cb1",
+        "newRawSha256": "a5ca2f49d32203d9a14b472cbffa52de1a8a5b1137f8abda4541d76898a3ecd3",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/平気.md",
+        "oldBlob": "cf2866b995b2d93ada1926de6dbf8b059752da95",
+        "newBlob": "cf2866b995b2d93ada1926de6dbf8b059752da95",
+        "newRawSha256": "40a49923b5a87b99095c5d6970213b8432b5e49b521c696f8e77d887b3f0bae4",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/空気.md",
+        "oldBlob": "a102c09a6b782681f0fb31d03ebb4223a9e068db",
+        "newBlob": "a102c09a6b782681f0fb31d03ebb4223a9e068db",
+        "newRawSha256": "0569b631d8a9693d4101d2779aaa3700a35736acdbcc3823dcdbbcc496a1c0c0",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/気に入る.md",
+        "oldBlob": "e50b699cb8729c4129d3274add91afc88b40f0ad",
+        "newBlob": "e50b699cb8729c4129d3274add91afc88b40f0ad",
+        "newRawSha256": "ffac1f822cf4d7403f35f07e016fa826a7bbea621d5110d556b2b183ea76daae",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/気を付ける.md",
+        "oldBlob": "dc700dd9171be20ff9d4457f39ea40cf93315254",
+        "newBlob": "dc700dd9171be20ff9d4457f39ea40cf93315254",
+        "newRawSha256": "2cdfeeec3b0ea2b74631f733362a8865311e02abe60c3932d67e81b80bc0dc2f",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/気付く.md",
+        "oldBlob": "850da4c5b5a0c277b43a0f835b5f5d2336953f30",
+        "newBlob": "850da4c5b5a0c277b43a0f835b5f5d2336953f30",
+        "newRawSha256": "6d0488123e6325ac3f8dce0d0ca85f6110735d12ddaa4d412d556c49bae211bb",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/雰囲気.md",
+        "oldBlob": "c49becab576f376eee90b57a209a3dba2f11ac1d",
+        "newBlob": "c49becab576f376eee90b57a209a3dba2f11ac1d",
+        "newRawSha256": "e63fa707905617458a2e95946232afb0e9a506f9bd6ac1bf615c1101d5d392c0",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "kanji/安.md",
+        "oldBlob": "a708d7d826e3d729ff3400911ea0290febc4b0a3",
+        "newBlob": "a708d7d826e3d729ff3400911ea0290febc4b0a3",
+        "newRawSha256": "d411494d044235858422234ea3704c8e5c73a9f081f19e6ed01a335df66053c5",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/休み.md",
+        "oldBlob": "68257b0954ff1e7b5f5979383f9e10fdac62b4e6",
+        "newBlob": "68257b0954ff1e7b5f5979383f9e10fdac62b4e6",
+        "newRawSha256": "be1787892d0de47a4ba4f08812e96cb5d8c7f7144d8a6f39233da058e4ee20f7",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/帰り.md",
+        "oldBlob": "d708bcdfd214ea83ee074d2691d64caaf61b73ec",
+        "newBlob": "d708bcdfd214ea83ee074d2691d64caaf61b73ec",
+        "newRawSha256": "fb3a2f880bcc898562c3103ab8df1837578fcc8942eb7fb04e1f08622c90699f",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/広さ.md",
+        "oldBlob": "e1b94d3243636cf318796e26e292599698f3e8df",
+        "newBlob": "e1b94d3243636cf318796e26e292599698f3e8df",
+        "newRawSha256": "d57312e4a8eb2e64eb1be295a0f510b6c8ef156426a0712448ba1ea03459fc9b",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/泳ぎ.md",
+        "oldBlob": "e4d5f76779be927d785a2cda871289fb75db5b0f",
+        "newBlob": "e4d5f76779be927d785a2cda871289fb75db5b0f",
+        "newRawSha256": "825371acac6bdb5ef3a980c68466587872631f9a30ca3097eb811e50bb87fc37",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/考え.md",
+        "oldBlob": "d13cb8fd971ab8dada6dcee935f39ba07e368a15",
+        "newBlob": "d13cb8fd971ab8dada6dcee935f39ba07e368a15",
+        "newRawSha256": "2b2f63c2efc671612c38217f129413b3886c3c398794d9c7960c8ee8804f6d61",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/読み.md",
+        "oldBlob": "3ea5814df063c3b4fdae7d999964803a7c395bb1",
+        "newBlob": "3ea5814df063c3b4fdae7d999964803a7c395bb1",
+        "newRawSha256": "1c5338efdffea0817e106c1c8b1a9d4d6fab7972beff1d5abf293fb7757fa8a3",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/失敗.md",
+        "oldBlob": "733dc4a95d98e07a7fd37da13e3c8dceee777c30",
+        "newBlob": "733dc4a95d98e07a7fd37da13e3c8dceee777c30",
+        "newRawSha256": "73d1d7bef2de591e4edf6e60773357ae000365d38d9ac38569b9f95554225969",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/学校.md",
+        "oldBlob": "c1bd247ef974fcf4c589b059c9c145de41766599",
+        "newBlob": "c1bd247ef974fcf4c589b059c9c145de41766599",
+        "newRawSha256": "a30e6ccc7e312b348d50334a121c7e4ce1a80534a49f9c2b6909edcc61b8b91d",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/花火.md",
+        "oldBlob": "15717ae2fd19a5c6f18c21f640b4466cfff20a6a",
+        "newBlob": "15717ae2fd19a5c6f18c21f640b4466cfff20a6a",
+        "newRawSha256": "50cca64144feaa375109cd5c51bcb542883822d6aa96692d86ad5495528047d4",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "kanji/流.md",
+        "oldBlob": "02244e40ab86848319bec574cf5c69651750d421",
+        "newBlob": "02244e40ab86848319bec574cf5c69651750d421",
+        "newRawSha256": "983f886e88b620632b19c9b402a225cf4e39bcedd0f81f68e5ba8157a43e6843",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "kanji/術.md",
+        "oldBlob": "7b147b3d1eec87cdf5f9687f2533fe25683a9c13",
+        "newBlob": "7b147b3d1eec87cdf5f9687f2533fe25683a9c13",
+        "newRawSha256": "806b07b998d61a969bd361873e2c8f666b70d5447e8a9a6ca1ddac925e70f4b0",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/医学.md",
+        "oldBlob": "ed178d88d7bcd0a15744955e1f58455e86f82138",
+        "newBlob": "ed178d88d7bcd0a15744955e1f58455e86f82138",
+        "newRawSha256": "e0e459c1009c10f20a3f9fb929783411989d5225b7bc72aa3dd0579549420428",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "kanji/騒.md",
+        "oldBlob": "46e9682faa9988efd57ddb363613ab278d052de1",
+        "newBlob": "5d08c489380504c365d38067917c6d665f983866",
+        "newRawSha256": "a4bf5b31843a25db1e5f637256d6f9f6d70a9bea3f81336c32b6712b3d92f57d",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": false,
+        "oldRawSha256": "1e27b9dda028e21e960349338479f113b8bb6ce9afdcf3e3d243b61ad9b7c89f"
+      },
+      {
+        "path": "words/物騒.md",
+        "oldBlob": "297dbe4918e865f57cdb3b4229c7f0b99dd5531e",
+        "newBlob": "297dbe4918e865f57cdb3b4229c7f0b99dd5531e",
+        "newRawSha256": "aa7988223a838dcf6dde4cfa03c75f6c405665fb6fed616ab8a9354208451976",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/騒ぐ.md",
+        "oldBlob": "f8c8fb1a80974dcb13cb9ae4780c5974afbb29c3",
+        "newBlob": "f8c8fb1a80974dcb13cb9ae4780c5974afbb29c3",
+        "newRawSha256": "23d3524a351b3c2d588f53c7cce21210c5a7b2f6541e4b50b4afbf85ecd6f002",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/騒音.md",
+        "oldBlob": "f2ac5cf27383a055f03b0a95a694ca5b9d1d81d9",
+        "newBlob": "f2ac5cf27383a055f03b0a95a694ca5b9d1d81d9",
+        "newRawSha256": "bbf0a751408fd9e56f50a65bb6279f805b4452d1f8c9435d05b344ce59022494",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/騒ぎ.md",
+        "oldBlob": "7d8bb1b28fd058c7f01e4b7199b746973e9f50ae",
+        "newBlob": "7d8bb1b28fd058c7f01e4b7199b746973e9f50ae",
+        "newRawSha256": "351f2e0c496c4b2805da612d67a9fbd358cd575284054cd34fdb83b8434a07b3",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/騒がしい.md",
+        "oldBlob": "7f32a42637c63103e9840eb655fe0f4960947ef9",
+        "newBlob": "7f32a42637c63103e9840eb655fe0f4960947ef9",
+        "newRawSha256": "943253fe7be6756ecf68668b120a89de6e5bdecf48568766e88871dd5b6f7b61",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/騒々しい.md",
+        "oldBlob": "b8363ca0a69626311902f95021be39267da82a6f",
+        "newBlob": "b8363ca0a69626311902f95021be39267da82a6f",
+        "newRawSha256": "23da94950979d99d0702df0d2d8bb61a0b8bac3223fae9622842d83128e059f2",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/ぎゅうぎゅう.md",
+        "oldBlob": "d4fa2bfbef71c42c5691ac05fd91bb54e99891cc",
+        "newBlob": "d4fa2bfbef71c42c5691ac05fd91bb54e99891cc",
+        "newRawSha256": "238137745eda740ac56f85f0e775284d8873d3ab5b63d0dc76e2ffcd224336c6",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/くよくよ.md",
+        "oldBlob": "a40a25a6ccb43fce7ac43f469784e99538433abf",
+        "newBlob": "a40a25a6ccb43fce7ac43f469784e99538433abf",
+        "newRawSha256": "2717a2ec47e8ba293d326aa429bd90ae621f7270f8e4918bf5964472a1880273",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/ぐしゃぐしゃ.md",
+        "oldBlob": "eefe05e0e77249248ce2ed384249b8bb28d28f9c",
+        "newBlob": "eefe05e0e77249248ce2ed384249b8bb28d28f9c",
+        "newRawSha256": "d8a742ad64912c7094644006d0fa1109daa820a6c84c289fd9807e17a08030fd",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/ぐずぐず.md",
+        "oldBlob": "0d6323db89b65e20bd624b6c10907721c3e49d22",
+        "newBlob": "0d6323db89b65e20bd624b6c10907721c3e49d22",
+        "newRawSha256": "27f9733e8dcf1814dcac1fc52e1c23e216e209412537d06204b3a1a77b84457d",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/ぐったり.md",
+        "oldBlob": "ebc95bee71a9b3122c9a524c317292db8008b129",
+        "newBlob": "ebc95bee71a9b3122c9a524c317292db8008b129",
+        "newRawSha256": "4556b20e531db15db4375aac71517720d2abf4b33340fcc80e5e80abbe2dc37e",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/ころころ.md",
+        "oldBlob": "a41033e898ec3225ab0e27aa9b58933ecbd9758b",
+        "newBlob": "a41033e898ec3225ab0e27aa9b58933ecbd9758b",
+        "newRawSha256": "742c777bd4fb7359526f4d017bd23d7cd0e5ca5bfbc67c45eaad9e3ae9ef8f75",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/しっかり.md",
+        "oldBlob": "a573cd8bbf38c745540f510e65cf588ad47bc3d3",
+        "newBlob": "a573cd8bbf38c745540f510e65cf588ad47bc3d3",
+        "newRawSha256": "f29ce45199200c9a7e2b022a38f494305988ae8cce27830d57705880cb0bbbdd",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/すいすい.md",
+        "oldBlob": "7ac96ed22371c5f0a96cd3efcb9a2d63ed153c59",
+        "newBlob": "7ac96ed22371c5f0a96cd3efcb9a2d63ed153c59",
+        "newRawSha256": "ac9e30f1cba1a67d1785bea5ccaf19793e4919f3ccea2a4f139c19af853ff690",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/ちらちら.md",
+        "oldBlob": "c454a4089ccd98f6ebe0e6304b37c263e3a3c7be",
+        "newBlob": "c454a4089ccd98f6ebe0e6304b37c263e3a3c7be",
+        "newRawSha256": "3fab98527674135559e4239f91c5c47dad5aa9b7c83d0ac97aeee43b36aa7b98",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/にやにや.md",
+        "oldBlob": "5e8159a437e77a24973f307fe401bfa10792d16c",
+        "newBlob": "5e8159a437e77a24973f307fe401bfa10792d16c",
+        "newRawSha256": "6f0e7e497ec5492d02b44e0110f57564c1be5235a747f7cc42ec563692034e22",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/ねばねば.md",
+        "oldBlob": "3e5ecf152d36f72e05d3de13ef7100b678af4e93",
+        "newBlob": "3e5ecf152d36f72e05d3de13ef7100b678af4e93",
+        "newRawSha256": "7cac9442299cce9b9dcae2b16814a1f7a05e9edfaa7a433aa6c046f5f4363d29",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/はらはら.md",
+        "oldBlob": "f3c4642869e0a638341b03962d6404161a76a1cb",
+        "newBlob": "f3c4642869e0a638341b03962d6404161a76a1cb",
+        "newRawSha256": "e6dc7e08013e9c723d9bc899524192613cb73e8a0a4588ece51b5759de14ec0e",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/ひょいと.md",
+        "oldBlob": "1b99fd874a7d87e4be9533335e8752277a1464ea",
+        "newBlob": "1b99fd874a7d87e4be9533335e8752277a1464ea",
+        "newRawSha256": "d06f98c37e00c5346cded2da3ac657a8967e9c36556f8bbcfec635eafa0776e9",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/ひんやり.md",
+        "oldBlob": "5af6af0aeaad674c49f9bd8a88b4aca25ab6e486",
+        "newBlob": "5af6af0aeaad674c49f9bd8a88b4aca25ab6e486",
+        "newRawSha256": "ab619667646a4f4ff06ca7887defdd7f9aba7b5364c64f0a88cc28a48953be73",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/びしょびしょ.md",
+        "oldBlob": "fc52efd462238f00f676564290189af18e1b248c",
+        "newBlob": "fc52efd462238f00f676564290189af18e1b248c",
+        "newRawSha256": "6d04d9fe45b4267886ed661de3355bdd80f8c6ffe19f7b0c23430fdc1f9cc9b9",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/ふらふら.md",
+        "oldBlob": "2f9dd81ad802e7f458dd2a3b8503497da44a576d",
+        "newBlob": "2f9dd81ad802e7f458dd2a3b8503497da44a576d",
+        "newRawSha256": "9eae6b1a448c98e652a1167c213fb76063f44cf37e21f5cc32ca5e2d3545ea08",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/ふわふわ.md",
+        "oldBlob": "e2cf92114371bf64a21008f5952eb2b065c0cefd",
+        "newBlob": "e2cf92114371bf64a21008f5952eb2b065c0cefd",
+        "newRawSha256": "4b37c5b9fea93267c61c58dd06bae036016432ed2f422d460050fb6a51e48738",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/ぶかぶか.md",
+        "oldBlob": "cc97bffb6d248705f1b46b75aa59e3f89718cc63",
+        "newBlob": "cc97bffb6d248705f1b46b75aa59e3f89718cc63",
+        "newRawSha256": "4e9f52491b2ca5cba4fd0b582524cc40db8ff4adc98ac6cbf74c42775d28412d",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/ぷにぷに.md",
+        "oldBlob": "f4bd1b75b6faab38e44bd6a58ed4f5d4a68dc771",
+        "newBlob": "f4bd1b75b6faab38e44bd6a58ed4f5d4a68dc771",
+        "newRawSha256": "252ea831e2cd3926e53059de7baf1cfbbd2e16f7828565d159217926b8230cc4",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/べたべた.md",
+        "oldBlob": "00a58ed078c1d3c5b2818db5021d5061ee2d353b",
+        "newBlob": "00a58ed078c1d3c5b2818db5021d5061ee2d353b",
+        "newRawSha256": "2d0c36351c82969705f5007ee51582f79ac932b310fcea5728108285748564ce",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/ぼろぼろ.md",
+        "oldBlob": "8f68eacbd00468fafba046057152388784d6fb88",
+        "newBlob": "8f68eacbd00468fafba046057152388784d6fb88",
+        "newRawSha256": "2b65855069c1d2d6aab305f7eb10148b08cbf132f6f433690b0f45523f75f3a1",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/ぎっしり.md",
+        "oldBlob": "87ff4b48c384a01af2cda2573c0e8b8ca43b3b4c",
+        "newBlob": "87ff4b48c384a01af2cda2573c0e8b8ca43b3b4c",
+        "newRawSha256": "6ede09710feee210c1769f941ff3d82576c7dbbae1432e0576f7c3f060a728c3",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "words/ぴったり.md",
+        "oldBlob": "12675e73437b7cd0b9b5c94d5e62f857ada1a1b4",
+        "newBlob": "12675e73437b7cd0b9b5c94d5e62f857ada1a1b4",
+        "newRawSha256": "b49c3e47e35657c56bdbab075b5442d130391ffdfb263bd21d7cfd8878c93d51",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      },
+      {
+        "path": "strokes/騒.json",
+        "oldBlob": "451c5df97dc8b4245abab3193b27f450002c8030",
+        "newBlob": "451c5df97dc8b4245abab3193b27f450002c8030",
+        "newRawSha256": "e52650523ffcbdafba1db9f1d4b467e1deac5ae45c0d08ec2d99c538fd1050fa",
+        "crlf": false,
+        "equalsCorrectionCommit": true,
+        "unchanged": true
+      }
+    ]
+  },
+  "commands": [
+    {
+      "command": "python -X utf8 -B docs/translation-batches/w38-closure-check.py --revision 1bdc3b45f77a4a25b2ac43e254a95435d4ef5db4 --decisions-revision 1bdc3b45f77a4a25b2ac43e254a95435d4ef5db4 --output <private>",
+      "exitCode": 0,
+      "result": "errors [], objects 54, verifiedLedger false"
+    },
+    {
+      "command": "python -X utf8 -B tools/validate.py (clean head 1bdc3b45)",
+      "exitCode": 0,
+      "result": "0 error(s)"
+    }
+  ],
+  "verdicts": {
+    "correctness": "CLEAN",
+    "coverage": "CLEAN",
+    "russianComprehensibility": "CLEAN",
+    "acceptance": "accepted-qualified"
+  },
+  "scopeCorrection": "Reverse quiz guards are entirely out of W38 (neither reviewed nor W38 controller work); D7 stale/malformed cohort-ledger omission cleanup remains controller work.",
+  "limits": [
+    "Bounded correction recheck; byte-identical objects verified by hash, not semantically re-reviewed; review 001 remains their basis.",
+    "CLEAN is bounded no-confirmed-defect-found, not absolute correctness, full-corpus parity, native-speaker approval or learning effectiveness.",
+    "No qualified or UNVERIFIED claim upgraded; inherited card qualifications (騒 mnemonic, 物騒 non-derivation, editorial JLPT, source-bounded うれい) retained.",
+    "Inherited provenance (JMdict IDs, KANJIDIC2 and continuation snapshots, Joyo PDF, JMdict うれい search) not re-captured; 001 dictionary lookups not repeated.",
+    "Stroke data raw identity only; no media, reader, device, package, activation or release approval."
+  ]
+}
