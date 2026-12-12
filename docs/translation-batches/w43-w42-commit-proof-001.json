@@ -1,0 +1,44 @@
+{
+ "record": "W43 post-W42 committed reconciliation binding 001",
+ "revision": "5fc5a77f3a9088b63631fed3e5d225820db716ab",
+ "tree": "a5a662dfcc0237339cd1c31f49439f2091fc22f0",
+ "parents": [
+  "65b01c747fbcc11494b7bc12792102c19d408c69",
+  "e71a8c324b87ff1c83b401e0859630f5f22b2fed"
+ ],
+ "signature": "G 9D94B9D311BD26A7",
+ "testedInputFilesRawEqualToCommit": 148,
+ "verification": "docs/translation-batches/w43-w42-verification-001.json",
+ "closure": {
+  "command": "python -X utf8 -B docs\\translation-batches\\w43-closure-check.py --revision HEAD --ledger --output docs\\translation-batches\\w43-w42-closure-001.json",
+  "exitCode": 0,
+  "path": "docs/translation-batches/w43-w42-closure-001.json",
+  "rawBytes": 4905,
+  "rawSha256": "d8f2ad6bc907641e8e7181b45bd939ece5b4b44a2e3fefdfd7fd3b09e368034c",
+  "verifiedLedger": true
+ },
+ "historicalPathScan": {
+  "command": "python -X utf8 -B - --base e71a8c324b87ff1c83b401e0859630f5f22b2fed --head 5fc5a77f3a9088b63631fed3e5d225820db716ab",
+  "base": "e71a8c324b87ff1c83b401e0859630f5f22b2fed",
+  "head": "5fc5a77f3a9088b63631fed3e5d225820db716ab",
+  "commits": 12,
+  "uniqueBlobs": 193,
+  "rawBytesScanned": 62854160,
+  "exitCode": 0,
+  "privateReceiptRawSha256": "a7cfb614d2790c477afb15782027cded75325a8525817611d71dff4847074b90"
+ },
+ "initialTechnicalReportStdout": {
+  "reportRawSha256": "3c18af47593b951bbf9a070dd2801c099938670268e3e5d87777ae4386273b25",
+  "executionSession": "94a2578d-ed73-4027-9fd2-f3826e009ba0",
+  "appProjectSession": "4d108056-246d-45a1-8919-ccd6ae656b94",
+  "actualReportStdoutReturns": [
+   {
+    "toolCallId": "call_wbsxeLTcumWzyYEt5Hs1M7I7",
+    "decodedContentBytes": 10335,
+    "decodedContentSha256": "aecc4028495d33f7903800fd4e92d349d82326aff3e297189e593a8c0b2806e2"
+   }
+  ],
+  "hashDomain": "UTF-8 decoded returned content, not raw network or transcript bytes."
+ },
+ "limits": "Tests and generated-output checks are bound to this integration commit by exact bytes. The initial technical verdict predates W42 integration; same-reviewer regenerated-head clearance remains separate. No publication or device/activation claim."
+}
