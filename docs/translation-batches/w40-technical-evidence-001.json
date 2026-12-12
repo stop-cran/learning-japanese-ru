@@ -1,0 +1,885 @@
+{
+ "kind": "w40-independent-technical-review",
+ "revision": "3757dbd8f99e47cd451dc8649f6d5ac225b65e2d",
+ "adoptionRevision": "ed38f4b52c8f339c1df1be31fc2839bc223cc7a3",
+ "publishedBaseline": "f0b0ac6c2ce383a15ce4b10a4890f20074c094c6",
+ "acceptedRevision": "f52d6b1669cf482861b5f385698842cef6bc54ac",
+ "decisionsRevision": "c00f127e1ceccb5583479b9aacddcdfdcb0ce4ff",
+ "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "priorSourceCommit": "6af98cb717755690a9ca793e5454a96ebd7a8f9f",
+ "reviewerSessionId": "b85f7428-e304-4c51-b3b0-e866718c4e7f",
+ "disposition": "needs-fix",
+ "technicallyClear": false,
+ "runtimeAndAccountingCorroborated": true,
+ "authority": {
+  "checkpointReady": false,
+  "checkpointAuthority": null,
+  "deviceMediaReleaseOrOrdinaryActivationApproval": false
+ },
+ "findings": [
+  {
+   "id": "T1",
+   "severity": "Moderate",
+   "facet": "independent evidence and decision binding",
+   "status": "unresolved",
+   "confidence": "high",
+   "locations": [
+    "docs/translation-batches/w40-closure-check.py:117-138",
+    "docs/translation-batches/w40-closure-check.py:193-205",
+    "tools/test_w40_closure.py:109-136"
+   ],
+   "cases": [
+    "acceptance-qualification-erased",
+    "acceptance-decision-binding-altered",
+    "acceptance-points-at-withdrawn-report",
+    "receipt-independent-report-commit-altered"
+   ],
+   "fix": "Bind final acceptance/report to immutable independent evidence; validate decision revision and preserve accepted-qualified limitations. Add real-record regression cases."
+  },
+  {
+   "id": "T2",
+   "severity": "Moderate",
+   "facet": "receipt authorization state",
+   "status": "unresolved",
+   "confidence": "high",
+   "locations": [
+    "docs/translation-batches/w40-closure-check.py:117-138",
+    "docs/translation-batches/w40-closure-check.py:193-210",
+    "docs/translation-batches/w40-reviewed-source.json:3-6"
+   ],
+   "cases": [
+    "unauthorized-receipt-release-approval"
+   ],
+   "fix": "Reject elevation of the W40 receipt's explicit non-authorizing state and add a focused regression test."
+  }
+ ],
+ "optional": [],
+ "executedChecks": [
+  {
+   "check": "validator",
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "tools\\validate.py"
+   ],
+   "exit": 0,
+   "elapsedSeconds": 192.62,
+   "log": "w40-check-validator.log",
+   "logLfSha256": "d76219a16ae024518727cd88255c3c11316194b0b7181b95aa3bb3d46a6472db",
+   "output": "0 error(s)\n"
+  },
+  {
+   "check": "closure",
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "docs\\translation-batches\\w40-closure-check.py",
+    "--revision",
+    "3757dbd8f99e47cd451dc8649f6d5ac225b65e2d",
+    "--decisions-revision",
+    "c00f127e1ceccb5583479b9aacddcdfdcb0ce4ff",
+    "--base",
+    "f0b0ac6c2ce383a15ce4b10a4890f20074c094c6",
+    "--ledger",
+    "--output",
+    "<session-files>\\w40-fresh-closure.json"
+   ],
+   "exit": 0,
+   "elapsedSeconds": 39.296,
+   "log": "w40-check-closure.log",
+   "logLfSha256": "3173c1546322a10251c27100698e1972601aa197abcfb312c0ac1aca7ad3ab9c",
+   "output": "{\"base\": \"f0b0ac6c2ce383a15ce4b10a4890f20074c094c6\", \"revision\": \"3757dbd8f99e47cd451dc8649f6d5ac225b65e2d\", \"decisionsRevision\": \"c00f127e1ceccb5583479b9aacddcdfdcb0ce4ff\", \"source\": \"d63eadfadc0f2615c8266870c5c8a3d61ddf273f\", \"omissions\": {\"omittedOptionalLinks\": {\"before\": [814, 516], \"cohort\": [38, 20], \"after\": [852, 536]}, \"omittedQuizExclusions\": {\"before\": [69, 34], \"cohort\": [29, 18], \"after\": [98, 52]}}, \"verifiedLedger\": true, \"errors\": [], \"objects\": 100}\n"
+  },
+  {
+   "check": "intake",
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "docs\\translation-batches\\w40-intake.py",
+    "--base",
+    "f0b0ac6c2ce383a15ce4b10a4890f20074c094c6",
+    "--output",
+    "<session-files>\\w40-fresh-intake.json"
+   ],
+   "exit": 0,
+   "elapsedSeconds": 15.077,
+   "log": "w40-check-intake.log",
+   "logLfSha256": "7bcbe05b91945d2c5194f99643480ed658f7ed0690091b8e4075bc7e45fc1979",
+   "output": "{\"base\": \"f0b0ac6c2ce383a15ce4b10a4890f20074c094c6\", \"paths\": 100, \"omissions\": {\"omittedOptionalLinks\": {\"before\": [814, 516], \"cohort\": [38, 20], \"after\": [852, 536]}, \"omittedQuizExclusions\": {\"before\": [69, 34], \"cohort\": [29, 18], \"after\": [98, 52]}}}\n"
+  },
+  {
+   "check": "prior-inventory",
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "tools\\translation_progress.py",
+    "inventory",
+    "--upstream",
+    ".",
+    "--revision",
+    "6af98cb717755690a9ca793e5454a96ebd7a8f9f",
+    "--output",
+    "<session-files>\\w40-prior-inventory.json"
+   ],
+   "exit": 0,
+   "elapsedSeconds": 3.36,
+   "log": "w40-check-prior-inventory.log",
+   "logLfSha256": "78c28493d3f908d9ff5b08f3e719a16e0188d17c18319e024b1bab57e1c0eb5b",
+   "output": "inventory: <session-files>\\w40-prior-inventory.json\n"
+  },
+  {
+   "check": "target-inventory",
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "tools\\translation_progress.py",
+    "inventory",
+    "--upstream",
+    ".",
+    "--revision",
+    "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+    "--output",
+    "<session-files>\\w40-target-inventory.json"
+   ],
+   "exit": 0,
+   "elapsedSeconds": 5.264,
+   "log": "w40-check-target-inventory.log",
+   "logLfSha256": "c56883a52149a280c7f6476bc1525a560705493f5bb88ea0f9d8d114afae313b",
+   "output": "inventory: <session-files>\\w40-target-inventory.json\n"
+  },
+  {
+   "check": "progress",
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "tools\\translation_progress.py",
+    "report",
+    "--before",
+    "<session-files>\\w40-prior-inventory.json",
+    "--after",
+    "<session-files>\\w40-target-inventory.json",
+    "--ledger",
+    "docs\\translation-tracking.json",
+    "--russian-root",
+    ".",
+    "--output",
+    "<session-files>\\w40-fresh-progress.json"
+   ],
+   "exit": 0,
+   "elapsedSeconds": 9.636,
+   "log": "w40-check-progress.log",
+   "logLfSha256": "4559065d96ce8b7fb5027c356ea57ddd9b5a878e7243b02037bb9ad50c2a6394",
+   "output": "report: <session-files>\\w40-fresh-progress.json\n"
+  },
+  {
+   "check": "manifest",
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "-c",
+    "import sys,json,hashlib;from pathlib import Path;sys.path.insert(0,'tools');from build_manifest import build_manifest;fresh=(json.dumps(build_manifest(Path('.')),ensure_ascii=False,indent=1,sort_keys=True)+'\\n').encode();actual=Path('manifest.json').read_bytes();print(json.dumps({'sameRawBytes':fresh==actual,'sha256':hashlib.sha256(fresh).hexdigest(),'bytes':len(fresh)},sort_keys=True));assert fresh==actual"
+   ],
+   "exit": 0,
+   "elapsedSeconds": 3.498,
+   "log": "w40-check-manifest.log",
+   "logLfSha256": "948583fc0510e85fa83ee0aa72b03082fd11837eccf3bdb3b7a1c550a410dc30",
+   "output": "{\"bytes\": 664213, \"sameRawBytes\": true, \"sha256\": \"1ca83830e93e6c330e1acee6fc4ea7988b7dc24bd9eec0793f9df64cbb7489cf\"}\n"
+  },
+  {
+   "check": "archive-budget",
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "tools\\check_content_budget.py"
+   ],
+   "exit": 0,
+   "elapsedSeconds": 7.674,
+   "log": "w40-check-archive-budget.log",
+   "logLfSha256": "e942c42505dec6acf88e6d1ee7dd5932fcfbf74ba70c052a201796639ba80a78",
+   "output": "{'files': 7411, 'entries': 7420, 'retainedBytes': 24970741, 'inflatedBytes': 24988905, 'localZipBytes': 11364386, 'listeningTaskMediaBytes': 0}\n"
+  },
+  {
+   "check": "full-tests",
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tools",
+    "-p",
+    "test_*.py"
+   ],
+   "exit": 0,
+   "elapsedSeconds": 150.962,
+   "log": "w40-check-full-tests.log",
+   "logLfSha256": "dcd6af13ac12f9be531b2f9a20ac14cfc53ce384bb8a0ddfb6c72837acba9e03",
+   "output": ".................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................\n----------------------------------------------------------------------\nRan 609 tests in 148.625s\n\nOK\n"
+  },
+  {
+   "check": "diff-check",
+   "command": [
+    "git",
+    "diff",
+    "--check",
+    "f0b0ac6c2ce383a15ce4b10a4890f20074c094c6",
+    "3757dbd8f99e47cd451dc8649f6d5ac225b65e2d"
+   ],
+   "exit": 0,
+   "elapsedSeconds": 0.425,
+   "log": "w40-check-diff-check.log",
+   "logLfSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "output": ""
+  },
+  {
+   "check": "final-status",
+   "command": [
+    "git",
+    "status",
+    "--porcelain"
+   ],
+   "exit": 0,
+   "elapsedSeconds": 0.42,
+   "log": "w40-check-final-status.log",
+   "logLfSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "output": ""
+  }
+ ],
+ "commandNormalization": "Resolved local Python executable is represented as python; new output paths are represented as <session-files>. No repository input paths or revision arguments changed.",
+ "corroboration": {
+  "count": 50,
+  "failed": [],
+  "checks": [
+   {
+    "check": "snapshot-clean",
+    "passed": true
+   },
+   {
+    "check": "runtime-classification",
+    "passed": true
+   },
+   {
+    "check": "runtime-inventory",
+    "passed": true
+   },
+   {
+    "check": "accepted-bytes",
+    "passed": true
+   },
+   {
+    "check": "adoption-to-review-head",
+    "passed": true
+   },
+   {
+    "check": "word-replay",
+    "passed": true
+   },
+   {
+    "check": "stroke-raw-copies",
+    "passed": true
+   },
+   {
+    "check": "working-runtime-bytes",
+    "passed": true
+   },
+   {
+    "check": "historical-ru-only-preserved",
+    "passed": true
+   },
+   {
+    "check": "new-card-link-occurrences",
+    "passed": true
+   },
+   {
+    "check": "required-source-citations",
+    "passed": true
+   },
+   {
+    "check": "sole-active-guard-amendment",
+    "passed": true
+   },
+   {
+    "check": "guard-beforeIdentity",
+    "passed": true
+   },
+   {
+    "check": "guard-afterIdentity",
+    "passed": true
+   },
+   {
+    "check": "guard-sourceIdentity",
+    "passed": true
+   },
+   {
+    "check": "guard-unchangedTargetIdentity",
+    "passed": true
+   },
+   {
+    "check": "published-w38-baseline",
+    "passed": true
+   },
+   {
+    "check": "lane-intersections",
+    "passed": true
+   },
+   {
+    "check": "projected-published-records",
+    "passed": true
+   },
+   {
+    "check": "projected-published-entries",
+    "passed": true
+   },
+   {
+    "check": "manifest-delta",
+    "passed": true
+   },
+   {
+    "check": "manifest-controller-map",
+    "passed": true
+   },
+   {
+    "check": "tracking-delta",
+    "passed": true
+   },
+   {
+    "check": "tracking-controller-map",
+    "passed": true
+   },
+   {
+    "check": "progress-delta",
+    "passed": true
+   },
+   {
+    "check": "progress-controller-map",
+    "passed": true
+   },
+   {
+    "check": "tracking-order-envelope",
+    "passed": true
+   },
+   {
+    "check": "progress-order",
+    "passed": true
+   },
+   {
+    "check": "progress-transitions",
+    "passed": true
+   },
+   {
+    "check": "fresh-progress-reproducibility",
+    "passed": true
+   },
+   {
+    "check": "current-counts-and-authority",
+    "passed": true
+   },
+   {
+    "check": "accepted-decision-identity",
+    "passed": true
+   },
+   {
+    "check": "review-binding",
+    "passed": true
+   },
+   {
+    "check": "reviewed-card-identities",
+    "passed": true
+   },
+   {
+    "check": "review-qualifications",
+    "passed": true
+   },
+   {
+    "check": "review-evidence-paths",
+    "passed": true
+   },
+   {
+    "check": "published-review-artifact-hashes",
+    "passed": true
+   },
+   {
+    "check": "withdrawal-history",
+    "passed": true
+   },
+   {
+    "check": "recorded-whole-lesson-range-union",
+    "passed": true
+   },
+   {
+    "check": "review-excerpt-identities-ranges",
+    "passed": true
+   },
+   {
+    "check": "round004-carry-forward",
+    "passed": true
+   },
+   {
+    "check": "closure-controller-map",
+    "passed": true
+   },
+   {
+    "check": "receipt-all-mechanical-row-fields",
+    "passed": true
+   },
+   {
+    "check": "merged-intake-reproducibility",
+    "passed": true
+   },
+   {
+    "check": "manifest-outside-sections",
+    "passed": true
+   },
+   {
+    "check": "progress-outside-envelope",
+    "passed": true
+   },
+   {
+    "check": "author-recorded-range-coverage",
+    "passed": true
+   },
+   {
+    "check": "recorded-wrapper-site-coverage",
+    "passed": true
+   },
+   {
+    "check": "recorded-presence-section-coverage",
+    "passed": true
+   },
+   {
+    "check": "live-published-w38",
+    "passed": true
+   }
+  ]
+ },
+ "mutations": {
+  "revision": "3757dbd8f99e47cd451dc8649f6d5ac225b65e2d",
+  "method": "In-memory candidate overlays on actual immutable Git objects; no repository or Git-object writes. The same audit() executes; baseline trees, source trees and read-only Git results are cached.",
+  "cases": [
+   {
+    "name": "unchanged-real-candidate-control",
+    "mutatedPaths": [],
+    "expectedRejection": false,
+    "rejected": false,
+    "verifiedLedger": true,
+    "errors": [],
+    "exception": null
+   },
+   {
+    "name": "stroke-equivalent-json-extra-whitespace",
+    "mutatedPaths": [
+     "strokes/井.json"
+    ],
+    "expectedRejection": true,
+    "rejected": true,
+    "verifiedLedger": false,
+    "errors": [
+     "strokes/井.json: raw stroke differs",
+     "76-card review or exact mechanical asset coverage differs",
+     "receipt runtime hashes or path set differ",
+     "strokes/井.json: differs from independently accepted bytes",
+     "tracking differs from exact W40-only history-preserving update"
+    ],
+    "exception": null
+   },
+   {
+    "name": "stroke-crlf",
+    "mutatedPaths": [
+     "strokes/井.json"
+    ],
+    "expectedRejection": true,
+    "rejected": true,
+    "verifiedLedger": false,
+    "errors": [
+     "strokes/井.json: raw stroke differs",
+     "76-card review or exact mechanical asset coverage differs",
+     "receipt runtime hashes or path set differ",
+     "strokes/井.json: differs from independently accepted bytes",
+     "tracking differs from exact W40-only history-preserving update"
+    ],
+    "exception": null
+   },
+   {
+    "name": "wrapper-moved-into-word",
+    "mutatedPaths": [
+     "words/眺める.md"
+    ],
+    "expectedRejection": true,
+    "rejected": true,
+    "verifiedLedger": false,
+    "errors": [
+     "words/眺める.md: differs from exact lexical wrapper/status replay",
+     "receipt runtime hashes or path set differ",
+     "words/眺める.md: differs from independently accepted bytes",
+     "tracking differs from exact W40-only history-preserving update"
+    ],
+    "exception": null
+   },
+   {
+    "name": "unapproved-positive-presence-replacement",
+    "mutatedPaths": [
+     "words/崩れる.md"
+    ],
+    "expectedRejection": true,
+    "rejected": true,
+    "verifiedLedger": false,
+    "errors": [
+     "words/崩れる.md: differs from exact lexical wrapper/status replay",
+     "receipt runtime hashes or path set differ",
+     "words/崩れる.md: differs from independently accepted bytes",
+     "tracking differs from exact W40-only history-preserving update"
+    ],
+    "exception": null
+   },
+   {
+    "name": "guard-removal",
+    "mutatedPaths": [
+     "kanji/煮.md"
+    ],
+    "expectedRejection": true,
+    "rejected": true,
+    "verifiedLedger": false,
+    "errors": [
+     "kanji/煮.md: metadata differs from ordered presence-filtered target",
+     "receipt runtime hashes or path set differ",
+     "kanji/煮.md: differs from independently accepted bytes",
+     "tracking differs from exact W40-only history-preserving update"
+    ],
+    "exception": null
+   },
+   {
+    "name": "guard-reorder",
+    "mutatedPaths": [
+     "kanji/煮.md"
+    ],
+    "expectedRejection": true,
+    "rejected": true,
+    "verifiedLedger": false,
+    "errors": [
+     "kanji/煮.md: metadata differs from ordered presence-filtered target",
+     "receipt runtime hashes or path set differ",
+     "kanji/煮.md: differs from independently accepted bytes",
+     "tracking differs from exact W40-only history-preserving update"
+    ],
+    "exception": null
+   },
+   {
+    "name": "guard-duplicate",
+    "mutatedPaths": [
+     "kanji/煮.md"
+    ],
+    "expectedRejection": true,
+    "rejected": true,
+    "verifiedLedger": false,
+    "errors": [
+     "kanji/煮.md: metadata differs from ordered presence-filtered target",
+     "receipt runtime hashes or path set differ",
+     "kanji/煮.md: differs from independently accepted bytes",
+     "tracking differs from exact W40-only history-preserving update"
+    ],
+    "exception": null
+   },
+   {
+    "name": "guard-extra-unapproved-target",
+    "mutatedPaths": [
+     "kanji/煮.md"
+    ],
+    "expectedRejection": true,
+    "rejected": true,
+    "verifiedLedger": false,
+    "errors": [
+     "kanji/煮.md: metadata differs from ordered presence-filtered target",
+     "receipt runtime hashes or path set differ",
+     "kanji/煮.md: differs from independently accepted bytes",
+     "tracking differs from exact W40-only history-preserving update"
+    ],
+    "exception": null
+   },
+   {
+    "name": "guard-restore-absent-target",
+    "mutatedPaths": [
+     "kanji/煮.md"
+    ],
+    "expectedRejection": true,
+    "rejected": true,
+    "verifiedLedger": false,
+    "errors": [
+     "kanji/煮.md: metadata differs from ordered presence-filtered target",
+     "receipt runtime hashes or path set differ",
+     "kanji/煮.md: differs from independently accepted bytes",
+     "tracking differs from exact W40-only history-preserving update"
+    ],
+    "exception": null
+   },
+   {
+    "name": "unauthorized-reverse-guard",
+    "mutatedPaths": [
+     "kanji/消.md"
+    ],
+    "expectedRejection": true,
+    "rejected": true,
+    "verifiedLedger": false,
+    "errors": [
+     "kanji/消.md: out of scope"
+    ],
+    "exception": null
+   },
+   {
+    "name": "unbound-author-decisions",
+    "mutatedPaths": [
+     "docs/translation-batches/w40-author-decisions.json"
+    ],
+    "expectedRejection": true,
+    "rejected": true,
+    "verifiedLedger": false,
+    "errors": [],
+    "exception": "candidate author decisions differ from bound bytes"
+   },
+   {
+    "name": "guard-evidence-altered",
+    "mutatedPaths": [
+     "docs/translation-batches/w40-learner-recheck-003-result.json"
+    ],
+    "expectedRejection": true,
+    "rejected": true,
+    "verifiedLedger": false,
+    "errors": [
+     "active Russian guard is not bound to the reviewed 003 evidence"
+    ],
+    "exception": null
+   },
+   {
+    "name": "receipt-hash-mismatch",
+    "mutatedPaths": [
+     "docs/translation-batches/w40-reviewed-source.json"
+    ],
+    "expectedRejection": true,
+    "rejected": true,
+    "verifiedLedger": false,
+    "errors": [
+     "receipt runtime hashes or path set differ"
+    ],
+    "exception": null
+   },
+   {
+    "name": "asset-coverage-incomplete",
+    "mutatedPaths": [
+     "docs/translation-batches/w40-learner-acceptance.json"
+    ],
+    "expectedRejection": true,
+    "rejected": true,
+    "verifiedLedger": false,
+    "errors": [
+     "76-card review or exact mechanical asset coverage differs"
+    ],
+    "exception": null
+   },
+   {
+    "name": "card-coverage-incomplete",
+    "mutatedPaths": [
+     "docs/translation-batches/w40-learner-acceptance.json"
+    ],
+    "expectedRejection": true,
+    "rejected": true,
+    "verifiedLedger": false,
+    "errors": [
+     "76-card review or exact mechanical asset coverage differs"
+    ],
+    "exception": null
+   },
+   {
+    "name": "withdrawn-002-reuse",
+    "mutatedPaths": [
+     "docs/translation-batches/w40-learner-acceptance.json",
+     "docs/translation-batches/w40-reviewed-source.json"
+    ],
+    "expectedRejection": true,
+    "rejected": true,
+    "verifiedLedger": false,
+    "errors": [
+     "learner recheck 003 withdrew acceptance for this revision",
+     "kanji/煮.md: differs from independently accepted bytes"
+    ],
+    "exception": null
+   },
+   {
+    "name": "rejected-initial-candidate-reuse",
+    "mutatedPaths": [
+     "docs/translation-batches/w40-learner-acceptance.json",
+     "docs/translation-batches/w40-reviewed-source.json"
+    ],
+    "expectedRejection": true,
+    "rejected": true,
+    "verifiedLedger": false,
+    "errors": [
+     "kanji/展.md: differs from independently accepted bytes",
+     "kanji/敵.md: differs from independently accepted bytes",
+     "kanji/煮.md: differs from independently accepted bytes",
+     "kanji/眺.md: differs from independently accepted bytes"
+    ],
+    "exception": null
+   },
+   {
+    "name": "unauthorized-receipt-release-approval",
+    "mutatedPaths": [
+     "docs/translation-batches/w40-reviewed-source.json"
+    ],
+    "expectedRejection": true,
+    "rejected": false,
+    "verifiedLedger": true,
+    "errors": [],
+    "exception": null
+   },
+   {
+    "name": "acceptance-qualification-erased",
+    "mutatedPaths": [
+     "docs/translation-batches/w40-learner-acceptance.json"
+    ],
+    "expectedRejection": true,
+    "rejected": false,
+    "verifiedLedger": true,
+    "errors": [],
+    "exception": null
+   },
+   {
+    "name": "acceptance-decision-binding-altered",
+    "mutatedPaths": [
+     "docs/translation-batches/w40-learner-acceptance.json"
+    ],
+    "expectedRejection": true,
+    "rejected": false,
+    "verifiedLedger": true,
+    "errors": [],
+    "exception": null
+   },
+   {
+    "name": "acceptance-points-at-withdrawn-report",
+    "mutatedPaths": [
+     "docs/translation-batches/w40-learner-acceptance.json"
+    ],
+    "expectedRejection": true,
+    "rejected": false,
+    "verifiedLedger": true,
+    "errors": [],
+    "exception": null
+   },
+   {
+    "name": "receipt-independent-report-commit-altered",
+    "mutatedPaths": [
+     "docs/translation-batches/w40-reviewed-source.json"
+    ],
+    "expectedRejection": true,
+    "rejected": false,
+    "verifiedLedger": true,
+    "errors": [],
+    "exception": null
+   }
+  ]
+ },
+ "independentDirectConfirmation": {
+  "method": "Direct acceptance_errors() with actual 100 closure rows and cloned receipts; no Git overlay",
+  "results": [
+   {
+    "case": "control",
+    "acceptanceErrors": []
+   },
+   {
+    "case": "authority-true",
+    "acceptanceErrors": []
+   },
+   {
+    "case": "wrong-decisions",
+    "acceptanceErrors": []
+   },
+   {
+    "case": "qualified-upgraded",
+    "acceptanceErrors": []
+   },
+   {
+    "case": "withdrawn-report",
+    "acceptanceErrors": []
+   },
+   {
+    "case": "wrong-report-commit",
+    "acceptanceErrors": []
+   }
+  ]
+ },
+ "supportingFiles": {
+  "w40-corroboration.json": {
+   "rawSha256": "5d15832fa6f9149294b3e6ae037db5d149b78a98a47acb0a890fd374a82eef97",
+   "bytes": 32642
+  },
+  "w40-mutation-evidence.json": {
+   "rawSha256": "9df62a670a9cfb0a9cfc6d469b8280f97575ccebce60b505b2d6b78b312d9b55",
+   "bytes": 8954
+  },
+  "w40-direct-binding-check.json": {
+   "rawSha256": "641386e6b9b24a93391164cd87b9312ff7ae208682851fdf7f1f4c1fd4f8c874",
+   "bytes": 515
+  },
+  "w40-fresh-closure.json": {
+   "rawSha256": "898b86045bfcd4410242b13352f90fcc8bffeaafaa923afd45694a86799f6c93",
+   "bytes": 62988
+  },
+  "w40-corroborate.py": {
+   "rawSha256": "b361a30d2fd609ac2263202b70948131c6d057d326cc940c23e0b7ea271cb836",
+   "bytes": 21544
+  },
+  "w40-mutations.py": {
+   "rawSha256": "26eb6ec1e398e5082429d361786110e2dc65a9abf14258b6628de28b5d3ce260",
+   "bytes": 7059
+  }
+ },
+ "report": {
+  "file": "w40-technical-review-001.md",
+  "rawSha256": "aa0387f62a626321e0e144e98822365b62da9282fedb3ab0195b14b08ba1343e",
+  "bytes": 8651,
+  "encoding": "UTF-8 LF"
+ },
+ "limits": [
+  "No learner re-audit; earlier accepted scope carried only by exact identity.",
+  "Committed returned-range records and immutable text were corroborated, not independently retrieved private transcripts or tool/network return bytes.",
+  "No process-termination claim follows from the historical chronology's idle/completion observations.",
+  "Mutation checks call audit() with in-memory Git read overlays and make no Git-object or repository writes. CLI negative exit codes are not claimed.",
+  "Manifest was regenerated in memory with native code/serialization and compared byte-for-byte; progress was generated to a new session file.",
+  "No device/client, live draw, old-client, stroke geometry/order, release, media or ordinary-activation work.",
+  "Local archive budget is not evidence about downloaded published archive bytes."
+ ],
+ "reviewHarnessAttempts": [
+  {
+   "stage": "initial corroboration script",
+   "exit": 1,
+   "reason": "Non-ASCII character in Python bytes regex; corrected to decoded-string matching before the successful run."
+  },
+  {
+   "stage": "early corroboration execution",
+   "exit": 1,
+   "reason": "Fresh progress output had not yet been produced; final run waited for the prerequisite output."
+  },
+  {
+   "stage": "initial mutation fixture",
+   "exit": 1,
+   "reason": "Misplaced-wrapper fixture also invalidated front matter; replaced by a body-only mutation. Final 23-case count excludes this aborted run."
+  }
+ ]
+}
