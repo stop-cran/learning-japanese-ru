@@ -1,5 +1,6 @@
 """W40 controls use small independent fixtures (no upstream checkout required)."""
 from copy import deepcopy
+import json
 from pathlib import Path
 import runpy
 import unittest
@@ -107,3 +108,14 @@ class W40Closure(unittest.TestCase):
             self.assertTrue(check(bad))
         receipt["reviewEvidence"].remove(self.check["ACCEPTANCE"])
         self.assertIn("receipt does not cite independent learner acceptance",check(acc))
+
+    def test_withdrawn_002_cannot_be_reused_as_final_acceptance(self):
+        acc=json.loads((SCRIPT.parent/"w40-learner-recheck-002-acceptance.json").read_bytes())
+        rows={p:{k:"test" for k in self.check["HASHES"]} for p in acc["reviewedPaths"]+list(acc["verifiedAssets"])}
+        for p,h in acc["verifiedAssets"].items():
+            rows[p]["ruRawSha256"]=h
+        receipt={"acceptanceRevision":acc["acceptedRevision"],"reviewerSessionId":acc["reviewerSessionId"],
+                 "sourceCommit":self.check["SOURCE"],"publishedBaseline":"b"*40,"records":rows,
+                 "reviewEvidence":[self.check["RECEIPT"],self.check["ACCEPTANCE"]]}
+        errors=self.check["acceptance_errors"]("b"*40,rows,receipt,acc)
+        self.assertIn("learner recheck 003 withdrew acceptance for this revision",errors)

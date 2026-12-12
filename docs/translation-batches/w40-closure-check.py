@@ -19,6 +19,7 @@ INTAKE_HASH = "9954380c27ecffce8b1d50e8adbb8db898d4fae5289adf9bdd6d020f608a60c5"
 DECISIONS = "docs/translation-batches/w40-author-decisions.json"
 RECEIPT = "docs/translation-batches/w40-reviewed-source.json"
 ACCEPTANCE = "docs/translation-batches/w40-learner-acceptance.json"
+WITHDRAWN_002_REVISION = "461c6129ad50d4c35315c298819c7b0b11658d98"
 HASHES, expected_ledger = W38["HASHES"], W38["expected_ledger"]
 JAPANESE = r"々ぁ-ヿ㐀-鿿"
 PROTECTED = re.compile(r"!?\[[^\]\n]*\]\([^)\n]*\)|`[^`\n]*`")
@@ -106,6 +107,8 @@ def acceptance_errors(base,rows,receipt,acc):
     if not acc.get("reviewerSessionId") or receipt.get("reviewerSessionId")!=acc["reviewerSessionId"]:
         errors.append("reviewer identity differs")
     revision = acc.get("acceptedRevision","")
+    if revision==WITHDRAWN_002_REVISION:
+        errors.append("learner recheck 003 withdrew acceptance for this revision")
     if not re.fullmatch(r"[a-f0-9]{40}",revision) or receipt.get("acceptanceRevision")!=revision:
         errors.append("learner-accepted revision differs")
     if (acc.get("verdict") not in ("accepted","accepted-qualified")

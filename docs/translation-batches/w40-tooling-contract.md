@@ -82,6 +82,10 @@ findings and qualifications. Bind the independent final acceptance to an immutab
 `verifiedAssets` (path → raw hash) and `verdict: accepted` or `accepted-qualified`.
 Full read claims require returned range evidence, not just filenames or hashes.
 
+[Recheck 003](w40-learner-recheck-003-report.md) withdrew the [002 disposition](w40-learner-recheck-002-acceptance.json)
+on `461c6129ad50d4c35315c298819c7b0b11658d98`. That historical record cannot be
+used as the final acceptance, even though its path and asset identities match.
+
 ## Publication baseline and accounting
 
 Before adoption, obtain the actual merged `main` and integrate it. Compare all
