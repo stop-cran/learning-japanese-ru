@@ -1,0 +1,87 @@
+{
+ "schemaVersion": 1,
+ "batch": "W36",
+ "issue": 215,
+ "base": "b9ff8355ac1d3c788acecf71037f1450c1a18ddb",
+ "source": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "learnerAcceptedRevision": "6e859e2c394f2096774328ff32e83d764a3c8912",
+ "reviewReportCommit": "8babca7c8f00614f6206e62d6779372762c2b299",
+ "adoptionCommit": "1bf1696ef619f44b1ec1c07435adb92a23729ded",
+ "checks": [
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p 'test_*.py'",
+   "snapshot": "6e859e2c394f2096774328ff32e83d764a3c8912",
+   "exit": 0,
+   "result": "Ran 579 tests in 87.690s; OK",
+   "capturedLogRawSha256": "374352750822852c2866fdadb7a32e2d5487876ff27ccd15558a22735055fced"
+  },
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p 'test_*.py'",
+   "snapshot": "Adopted working-tree bytes based on 8babca7c8f00614f6206e62d6779372762c2b299, subsequently committed unchanged as 1bf1696ef619f44b1ec1c07435adb92a23729ded",
+   "exit": 0,
+   "result": "Ran 579 tests in 86.989s; OK"
+  },
+  {
+   "command": "python -X utf8 -B tools\\validate.py && python -X utf8 -B tools\\check_content_budget.py && git diff --check",
+   "snapshot": "The same adopted working tree, after manifest generation and before commit 1bf1696ef619f44b1ec1c07435adb92a23729ded",
+   "exit": 0,
+   "validatorOutput": "0 error(s)",
+   "budget": {
+    "files": 7359,
+    "entries": 7368,
+    "retainedBytes": 24574602,
+    "inflatedBytes": 24592766,
+    "localZipBytes": 11232084,
+    "listeningTaskMediaBytes": 0
+   }
+  },
+  {
+   "command": "python -X utf8 -B docs\\translation-batches\\w36-closure-check.py --decisions-revision 84cf815bc6a322738356f6bbe9d9af3e218f3699 --ledger --output <private-output>",
+   "snapshot": "1bf1696ef619f44b1ec1c07435adb92a23729ded",
+   "exit": 0,
+   "result": "50 objects; 40 changed; receipt true; verifiedLedger true; errors []",
+   "artifact": "docs/translation-batches/w36-final-closure-001.json",
+   "commandNote": "The actual invocation omitted --revision, using its HEAD default, which resolved to the full adoption commit printed here. Only the output destination is redacted."
+  },
+  {
+   "command": "python -X utf8 -B tools\\build_manifest.py && git diff --exit-code -- manifest.json",
+   "snapshot": "1bf1696ef619f44b1ec1c07435adb92a23729ded",
+   "exit": 0,
+   "result": "manifest unchanged; contentVersion b5341be2c4a5fe50"
+  },
+  {
+   "command": "python -X utf8 -B tools\\translation_progress.py report --before docs\\translation-batches\\w1-en-6af98cb-inventory.json --after docs\\translation-batches\\w1-en-d63eadf-inventory.json --ledger docs\\translation-tracking.json --russian-root . --output <fresh-private-output>",
+   "snapshot": "1bf1696ef619f44b1ec1c07435adb92a23729ded",
+   "exit": 0,
+   "result": "Regenerated progress byte-identical to the committed file"
+  }
+ ],
+ "adoption": {
+  "reboundObjects": 50,
+  "changedLearnerObjects": 40,
+  "unchangedLearnerObjects": 10,
+  "runtimeInventoryAddedOrRemoved": 0,
+  "manifestChangedEntries": 40,
+  "manifestChangedMaps": ["files"],
+  "manifestChangedScalarFields": ["contentVersion"],
+  "statuses": {
+   "reviewed-current": 6624,
+   "source-changed": 726,
+   "pending": 3699,
+   "draft-reviewed-runtime-blocked": 2
+  }
+ },
+ "toolingControls": [
+  "Eight focused W36 tests were first observed failing before implementation; the real unreconciled pre-author tree was rejected with 74 errors.",
+  "A process-local disabled-duplicate-ID validator exposed a weakness in the new test fixture. The test-only correction 49f786874a39aeac5324320858dcbdd2241b5a60 uses valid Russian fields and requires the duplicate-ID diagnostic; the injected fault then failed the test as intended.",
+  "The controller initially compared tier-list order with the reviewer's records-map order. That over-strict assertion was corrected to the documented exact unique scope requirement; all 50 paths and candidate line counts agree. No reviewer artifact was changed.",
+  "The one-shot private adoption helper initially attempted dictionary access on a freeform tool argument. It stopped before any writes; filtering for view calls before reading their structured arguments resolved the issue. All 25 canonical returned packets were then verified byte-identical before adoption."
+ ],
+ "limits": [
+  "Commands and numerical exits belong to their stated snapshots. Compound command success is not a separately timed process-exit observation for every component.",
+  "Output destinations are redacted in public records. Captured-log hashes cover actual stored file bytes, not terminal wrappers or network bytes.",
+  "The budget is a local generated-package measurement after manifest generation, not a hosted-archive or device-download observation.",
+  "Learner acceptance and native provenance are separate from structural checks; existing UNVERIFIED limitations remain.",
+  "Completed-head technical review, exact final-delta clearance, PR CI and publication remain later gates at this capture. No device, media, release or ordinary Russian activation approval. W37 was not started."
+ ]
+}
