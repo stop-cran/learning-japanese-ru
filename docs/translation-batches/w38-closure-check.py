@@ -33,6 +33,7 @@ def check_existing(path, accepted, target, base, candidate, present):
 
 def check_new(path, target, candidate, present):
     errors, row = W36["check_markdown"](path, b"", target, b"", candidate, present, {})
+    errors += check_presence(path, b"", candidate)
     expected, actual = W10["metadata"](target), W10["metadata"](candidate)
     title = actual.get("title", "")
     if not isinstance(title, str) or not re.search(r"[А-Яа-яЁё]", title) or re.search(r"[A-Za-z]", title):

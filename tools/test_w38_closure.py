@@ -61,6 +61,15 @@ class W38Closure(unittest.TestCase):
         self.assertTrue(check("words/物騒.md", original, original))
         self.assertTrue(check("words/物騒.md", original, word("Другой текст.\n")))
 
+    def test_new_card_cannot_bypass_presence_wording_alarm(self):
+        target = "---\nkanji: 騒\ntitle: noise\n---\n騒。\n".encode()
+        candidate = target.replace(b"title: noise", "title: шум".encode())
+        check = lambda data: self.proof["check_new"](
+            "kanji/騒.md", target, data, {"kanji/騒.md"})[0]
+        self.assertEqual(check(candidate), [])
+        self.assertTrue(check(candidate + b"its card focuses on noise.\n"))
+        self.assertTrue(check(candidate + "В его карточке описан шум.\n".encode()))
+
     def test_stroke_requires_raw_identity_not_normalized_equality(self):
         check = self.proof["check_stroke"]
         data = b'{"strokes":[]}\n'
