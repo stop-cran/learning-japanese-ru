@@ -2,7 +2,7 @@
  "record": "W39 public-capture privacy redaction successor",
  "issue": "https://github.com/stop-cran/learning-japanese-ru/issues/220",
  "predecessor": "docs/translation-batches/w39-review-provenance-001.json",
- "trigger": "Completed-head technical review of 979dab13303a2dffc2f42072e070d0ab2f8ca086 (native session 584f9501-eb40-4802-b9f2-4786ec3eb3cc): the first public coverage capture still named two private reviewer notes and two private reviewer capture directories.",
+ "trigger": "Completed-head technical review 001 of 979dab13303a2dffc2f42072e070d0ab2f8ca086 (finding T02; native session 584f9501-eb40-4802-b9f2-4786ec3eb3cc): the first public coverage capture still named private reviewer notes, capture directories and files.",
  "artifact": {
   "path": "docs/translation-batches/w39-learner-review-001-coverage.json",
   "operation": "redact-private-locators",
@@ -18,9 +18,15 @@
     "committedIn": "8e191d42",
     "recordedBy": "docs/translation-batches/w39-review-provenance-001.json"
    },
-   "successorPublic": {
+   "intermediatePublic": {
     "rawBytes": 99926,
-    "rawSha256": "bf4feed5d3259a4a3ba02728f839b17f54796384fcb14d8d2213077369e7cfdd"
+    "rawSha256": "bf4feed5d3259a4a3ba02728f839b17f54796384fcb14d8d2213077369e7cfdd",
+    "committedIn": "75c5fe09",
+    "note": "First redaction pass of this correction cycle. The same technical reviewer's revision-2 report showed that private file and subdirectory names remained after the role prefix."
+   },
+   "successorPublic": {
+    "rawBytes": 99845,
+    "rawSha256": "d63c2bfde402a63750402e7b3ec1c8e29fc312344505c04b338b182d3ec55cb3"
    }
   },
   "replacements": [
@@ -49,10 +55,36 @@
     "occurrences": 2
    }
   ],
-  "invariants": "Applying exactly these replacements to the first public capture reproduces the successor bytes; no other byte changed. The raw SHA-256 commitments of both private notes, every binding, revision, Git blob, hash and the repository-relative capture suffixes are kept. Line endings remain LF.",
-  "replacementNote": "Each removed string is identified by role and by the SHA-256 of its exact UTF-8 bytes, so this record does not repeat the private identifiers. The first public capture in commit 8e191d42 allows exact replay."
+  "invariants": "No other byte changed. Kept: the raw SHA-256 commitments of both private notes; every binding, revision, Git blob and hash; the public repository paths inside capture locators; LF line endings.",
+  "replacementNote": "Each removed string is identified by role and by the SHA-256 of its exact UTF-8 bytes, so this record does not repeat the private identifiers. Applying replacements, then secondPassReplacements, to the first public capture in commit 8e191d42 reproduces the successor bytes exactly.",
+  "secondPassReplacements": [
+   {
+    "removedRole": "private binding-manifest filename",
+    "removedSha256": "5db05f7edc342ffe2d7820afda142b71fa18d9890f51b1232b52cdc3590c03aa",
+    "to": "\"bindingManifest\": \"<reviewer-private-binding-manifest>\"",
+    "occurrences": 1
+   },
+   {
+    "removedRole": "private binding-manifest filename after the capture prefix",
+    "removedSha256": "75e8aa9f41862ab0d44033ae41d0f6212e37d22f097a8598bc1125b670791f1a",
+    "to": "\"<reviewer-private-binding-manifest>\"",
+    "occurrences": 1
+   },
+   {
+    "removedRole": "private read-record filename after the capture prefix",
+    "removedSha256": "37c9539d981cd2a0069ec95ce3e9080d212d4c7e87f96ad9713ff46c20d9865f",
+    "to": "\"<reviewer-private-read-record>\"",
+    "occurrences": 1
+   },
+   {
+    "removedRole": "private capture subdirectory",
+    "removedSha256": "ab4289d75a32ef2597fabce8588b76ef9afaab9062b957150f82488bea56156e",
+    "to": "\"<reviewer-private-capture>/",
+    "occurrences": 7
+   }
+  ]
  },
  "predecessorStatus": "Provenance 001 is not rewritten; its publishedRawSha256 identifies the first public capture, and this record supersedes only that one coverage hash. The other nine captured files are unchanged.",
- "historyLimit": "Branch history is not rewritten, so commits 8e191d42 through 979dab13 retain the first public capture. Rewriting would replace the signed reviewed author commits 2787c956 and 2b0ed67c in this lineage, and the merge of main f0b0ac6c. The exposed strings are private file and directory names, not credentials, absolute local paths or note contents.",
+ "historyLimit": "Branch history is not rewritten, so commits 8e191d42 through 979dab13 retain the first public capture and 75c5fe09 retains the intermediate one. Rewriting would replace the signed reviewed author commits 2787c956 and 2b0ed67c in this lineage, and the merge of main f0b0ac6c. The exposed strings are private file and directory names, not credentials, absolute local paths or note contents.",
  "limits": "Privacy redaction only; no learner byte, review judgment, accounting or acceptance status changes."
 }

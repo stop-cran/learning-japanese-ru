@@ -14,13 +14,16 @@
   ],
   "tests": "tools/test_w39_closure.py adds W39Acceptance: 25 unit mutations of acceptance and cue provenance, including three coherent rewrites, and a snapshot-level test covering bound, absent, changed-hash, coherent unreviewed-bytes and coherent registry-rewrite cases. 15 W39 tests.",
   "redGreen": "Before implementation, the snapshot test reproduced the defect: the absent and changed-hash cases returned verifiedLedger true with errors []. After implementation all 15 pass. With the two pins temporarily removed, exactly the three coherent-rewrite subtests failed; the checker was then restored byte-identical.",
-  "realObjectControls": "The actual snapshot passes, with verifiedLedger true. Overlays of real Git responses are rejected for: hidden acceptance; a changed learner hash; a stale or nonexistent reviewed revision; stale or nonexistent cue provenance; a stale cue reviewed revision; an unreviewed explanation with recomputed tracking and acceptance hashes; and an unreviewed cue with recomputed hashes, whether or not the reviewer registry is also rewritten."
+  "realObjectControls": "The actual snapshot passes, with verifiedLedger true. Overlays of real Git responses are rejected for: hidden acceptance; a changed learner hash; a stale or nonexistent reviewed revision; stale or nonexistent cue provenance; a stale cue reviewed revision; an unreviewed explanation with recomputed tracking and acceptance hashes; and an unreviewed cue with recomputed hashes, whether or not the reviewer registry is also rewritten.",
+  "inheritedPattern": "The accepted W37 checker has the same string-only pattern (w37-closure-check.py:160). Historical checkers stay unchanged; only W39 ledger mode is strengthened."
  },
  "T02": {
-  "confirmedBy": "The coverage capture named two private reviewer notes and two private capture directories.",
-  "change": "docs/translation-batches/w39-review-provenance-003.json records the redaction successor. It keeps the delivered, first-public and successor-public hash domains, and lists replacements by role and SHA-256 without repeating the identifiers. Provenance 001 is unchanged.",
-  "historyLimit": "Earlier branch commits retain the first public capture; history is not rewritten, so the signed reviewed lineage is kept."
+  "confirmedBy": "The coverage capture named two private reviewer notes, private capture and preflight directories, and private manifest, read-record and subdirectory names (lines 12, 16, 31-91, 99, 290-291 at 979dab13).",
+  "change": "Two documented redaction passes replace every such name with a role label; public repository paths are kept. docs/translation-batches/w39-review-provenance-003.json records the delivered, first-public, intermediate and successor hash domains and both replacement lists by role and SHA-256, without repeating the identifiers. Provenance 001 is unchanged.",
+  "historyLimit": "Earlier branch commits retain the first public capture; history is not rewritten, so the signed reviewed lineage is kept.",
+  "disposition": "Redaction, not an accepted disposition. The W37 precedent the reviewer cites is not changed here."
  },
  "unchanged": "No learner byte, vocabulary inventory, tracking, progress or manifest change, and no historical checker edit.",
- "next": "The same technical reviewer's final-delta clearance of the corrected head."
+ "next": "The same technical reviewer's final-delta clearance of the corrected head.",
+ "reviewRevision": "2 (d1d0c4a3…); the decision covers both the superseded draft and revision 2"
 }
