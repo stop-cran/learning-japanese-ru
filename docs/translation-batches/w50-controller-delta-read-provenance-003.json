@@ -1,0 +1,395 @@
+{
+  "schemaVersion": 1,
+  "batch": "W50",
+  "issue": 243,
+  "role": "Identity supplement to the unchanged historical delta receipt 002. It explicitly binds the author correction and the learner recheck execution records to the same canonical author and reviewer sessions that the initial receipts name, following the W48 T1 resolution before any W50 technical review. It records evidence only; it is not a finding resolution and grants no acceptance.",
+  "precedent": {
+    "path": "docs/translation-batches/w48-technical-resolution-001.json",
+    "introducedOnMainBy": "fe6e9ec910d869ca59e5bd0bcbac36abac343004",
+    "unchangedAt": "89d2d3992c8d819f88fc499d391eee00b786cff3",
+    "rawSha256": "77978654f44ceda87152324bb260af70dec5a8f697f7706bc0253ba32c557b70",
+    "finding": "W48 T1: delta receipt lacked an explicit binding to the original author session."
+  },
+  "controllerSessionId": "4e75bd7c-ce18-4940-898e-59abfca22bd3",
+  "historicalDeltaReceipt": {
+    "path": "docs/translation-batches/w50-controller-delta-read-provenance-002.json",
+    "rawSha256": "00231119dde9ea8cc4bd5032e68fe10ce5833cde3b2d0977dabcaaf0500a5bec",
+    "changed": false,
+    "candidateAndDecisionsRevision": "ff6f67262d73630d208c5ecde75e6333fae1250e",
+    "independentAcceptanceCommit": "9a82188f082373b29faade26c982a24c840fabb9"
+  },
+  "author": {
+    "authorSessionId": "1f58ba81-a13e-4bfb-ba08-28277404f673",
+    "canonicalSessionIdentity": {
+      "eventType": "session.start",
+      "eventId": "9b30d194-966d-4b29-a2f0-e7206929c780",
+      "sessionId": "1f58ba81-a13e-4bfb-ba08-28277404f673",
+      "timestamp": "2026-12-13T04:26:13.578Z",
+      "sessionStartEventsInSnapshot": 1,
+      "sessionStartIsFirstEvent": true
+    },
+    "initialAuthorReceipt": {
+      "path": "docs/translation-batches/w50-controller-read-provenance-001.json",
+      "rawSha256": "b3cf1a6332410676eabf9b136093832f0b45bcd8760d29dc5bbc5af0a5cdd246",
+      "authorSessionId": "1f58ba81-a13e-4bfb-ba08-28277404f673",
+      "initialCandidate": "0009f4b56a4501d63e51def3d323e96c39d40acc",
+      "initialIdleSnapshotBytes": 3915207,
+      "initialIdleSnapshotRawSha256": "d80c2e5516d7f116b60f9d5e55e83d3d1744df4f14f42f1878949b0c8c9d7726",
+      "snapshotBytes": 4189551,
+      "snapshotRawSha256": "0e0ce5919296894a269a0a4deacba28efb297624ce5e4e2585c643b8ee65b86b"
+    },
+    "correctionSnapshot": {
+      "rawSha256": "61b41caca825faab4c9e06c8c1d7491833a75354fd3999124e78daab0febfa0f",
+      "bytes": 4978354,
+      "completeLinePrefixBytes": 4978354,
+      "completeLinePrefixRawSha256": "61b41caca825faab4c9e06c8c1d7491833a75354fd3999124e78daab0febfa0f",
+      "unparsedTrailingBytes": 0,
+      "domain": "Raw preserved event-log snapshot and its complete-line prefix; not transport bytes."
+    },
+    "snapshotContinuity": {
+      "chain": [
+        {
+          "bytes": 3915207,
+          "rawSha256": "d80c2e5516d7f116b60f9d5e55e83d3d1744df4f14f42f1878949b0c8c9d7726"
+        },
+        {
+          "bytes": 4189551,
+          "rawSha256": "0e0ce5919296894a269a0a4deacba28efb297624ce5e4e2585c643b8ee65b86b"
+        },
+        {
+          "bytes": 4978354,
+          "rawSha256": "61b41caca825faab4c9e06c8c1d7491833a75354fd3999124e78daab0febfa0f"
+        }
+      ],
+      "boundBy": [
+        "initialAuthorReceipt.initialIdleSnapshot",
+        "initialAuthorReceipt.eventsSnapshot and historicalDeltaReceipt.authorCorrection.priorIdleSnapshot",
+        "historicalDeltaReceipt.authorCorrection.snapshot"
+      ],
+      "eachSnapshotIsExactBytePrefixOfNext": true,
+      "sessionStartIdenticalInEverySnapshot": true,
+      "resumeWitnesses": [
+        {
+          "eventId": "53b690f6-2ccf-4356-b433-159b2edc8120",
+          "timestamp": "2026-12-13T05:02:56.852Z",
+          "byteOffset": 3924681,
+          "recordedEventsFileSizeBytes": 3924681,
+          "precedingEvents": 1040,
+          "recordedEventCount": 1040
+        },
+        {
+          "eventId": "bb850c1f-85c7-48f2-afd1-e615cb2c6736",
+          "timestamp": "2026-12-13T05:53:29.344Z",
+          "byteOffset": 4198753,
+          "recordedEventsFileSizeBytes": 4198753,
+          "precedingEvents": 1101,
+          "recordedEventCount": 1101
+        }
+      ],
+      "resumeWitnessInterpretation": "Each later session.resume event carries no session ID, but its runtime-recorded eventsFileSizeBytes and eventCount equal its exact byte offset and preceding event count in this log. This is consistent with the runtime resuming this same append-only file; it is a continuity witness, not a standalone identity proof.",
+      "interpretation": "The original authoring and the correction execution records occur in one preserved canonical session log whose only session.start names this author session. The binding is not inferred from a Git author string or the shared signing key."
+    },
+    "originalAuthorCommitReturn": {
+      "callId": "call_ca429068a1954192ae0e49ec0e5f510a",
+      "toolName": "powershell",
+      "startEventId": "441c4bfe-b12f-4b79-a783-e998462e33da",
+      "completionEventId": "dd9a935a-dca1-4f6e-8970-5558a4660683",
+      "timestamp": "2026-12-13T04:46:54.825Z",
+      "successful": true,
+      "returnedTextUtf8Sha256": "dac6f7a809496cc920368afc7395442579b37cee6285aff20e1fb5b16d8b2c85",
+      "completionEventByteRange": [
+        3763143,
+        3764360
+      ],
+      "withinPriorSnapshotPrefix": true,
+      "commit": "0009f4b56a4501d63e51def3d323e96c39d40acc",
+      "returnedCommitIdForm": "full",
+      "returnedTextLines": [
+        "0009f4b56a4501d63e51def3d323e96c39d40acc",
+        "a9ec2e9f5ee92e05bdc36635138d49d788e1e132",
+        "G 9D94B9D311BD26A7",
+        "Translate W50 kanji and word lessons into Russian",
+        "",
+        "Bind the 48 new lessons, stroke copies and 22 existing owners to the frozen source and record the scoped translation decisions.",
+        "",
+        "Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>",
+        "",
+        "## romanko-microsoft-w50-card-author",
+        "<shellId: 46 completed with exit code 0>"
+      ],
+      "returnedTextLinesReproduceHash": true
+    },
+    "correctionMutationReturn": {
+      "callId": "custom_call_4d52b503ffb544e0a17ac1d3cc18a2ae",
+      "toolName": "apply_patch",
+      "startEventId": "e98c5679-b519-4e05-bc95-af034248f160",
+      "completionEventId": "e1be9d73-5c76-456c-949c-06e71ffb0494",
+      "timestamp": "2026-12-13T05:55:12.537Z",
+      "successful": true,
+      "returnedTextUtf8Sha256": "2d78f77bddbdeb26f34fabf0d40ad9d83070a98713c1c6d094d970629b06ef9c",
+      "completionEventByteRange": [
+        4677036,
+        4688057
+      ],
+      "withinPriorSnapshotPrefix": false,
+      "relativePaths": [
+        "kanji/弐.md",
+        "kanji/嗣.md",
+        "kanji/煩.md",
+        "kanji/趣.md",
+        "kanji/坪.md",
+        "words/叙情.md",
+        "words/壇.md",
+        "docs/translation-batches/w50-author-decisions.json",
+        "docs/translation-batches/w50-reconciliation.md"
+      ],
+      "gitChangedPathsEqualReturnedPaths": true,
+      "qualification": "Actual successful apply_patch result names these nine paths. Identifying workspace prefixes are omitted from this public record, not from the hashed canonical return."
+    },
+    "correctionCommitReturn": {
+      "callId": "call_44fce7a787d44433b00b74344deeab62",
+      "toolName": "powershell",
+      "startEventId": "3027e911-2180-49c0-b280-a126fef81608",
+      "completionEventId": "72c15f99-b659-488e-ba71-83d840cfce9e",
+      "timestamp": "2026-12-13T05:56:21.123Z",
+      "successful": true,
+      "returnedTextUtf8Sha256": "b3d5dbcc5feac5a53307a708e4f1fb810db65828ec1debba6b3bcafa01ff9924",
+      "completionEventByteRange": [
+        4842528,
+        4843618
+      ],
+      "withinPriorSnapshotPrefix": false,
+      "commit": "ff6f67262d73630d208c5ecde75e6333fae1250e",
+      "returnedCommitIdForm": "full",
+      "returnedTextLines": [
+        "ff6f67262d73630d208c5ecde75e6333fae1250e",
+        "1f247bb3dc51eb60bb93ab3921506ad00ee5e40d",
+        "G 9D94B9D311BD26A7",
+        "W50: apply eight parent-approved Russian answer guards",
+        "",
+        "Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>",
+        "",
+        "## romanko-microsoft-w50-card-author",
+        "<shellId: 65 completed with exit code 0>"
+      ],
+      "returnedTextLinesReproduceHash": true
+    },
+    "deltaReceiptCitedReturns": {
+      "citedCallIds": 1,
+      "citedEventIds": 1,
+      "allSuccessfulInThisSessionLog": true,
+      "allAfterPriorSnapshotPrefix": true,
+      "presentInOtherSessionLog": 0
+    }
+  },
+  "reviewer": {
+    "reviewerSessionId": "3d3ca115-f97c-4a4d-9c22-a9b45fc71383",
+    "reviewerProjectSessionId": "d361818a-f5a0-430a-862c-852df547abb5",
+    "canonicalSessionIdentity": {
+      "eventType": "session.start",
+      "eventId": "3f9195c1-80ab-43c1-9323-c0ad9cd0c121",
+      "sessionId": "3d3ca115-f97c-4a4d-9c22-a9b45fc71383",
+      "timestamp": "2026-12-13T05:17:34.807Z",
+      "sessionStartEventsInSnapshot": 1,
+      "sessionStartIsFirstEvent": true
+    },
+    "initialLearnerReceipt": {
+      "path": "docs/translation-batches/w50-controller-learner-read-provenance-001.json",
+      "rawSha256": "8adb339612dba59c2a9e4fc37ab98a6ff899d1e26e6c8a09b951dba0d938723d",
+      "reviewerSessionId": "3d3ca115-f97c-4a4d-9c22-a9b45fc71383",
+      "reviewReportCommit": "039e6c3586c9dc807f8019ed5315b216db2cf7b9",
+      "snapshotBytes": 2879290,
+      "snapshotRawSha256": "bf5bb6f461c97891541543af82a526525b41bc67f8d6453e6a78e6acbccb20fc"
+    },
+    "recheckSnapshot": {
+      "rawSha256": "83ebb7a89d5ebab1fd0e59d711e22224f8a8438bc7923fec3188f02d33bc9f4e",
+      "bytes": 5072865,
+      "completeLinePrefixBytes": 5072865,
+      "completeLinePrefixRawSha256": "83ebb7a89d5ebab1fd0e59d711e22224f8a8438bc7923fec3188f02d33bc9f4e",
+      "unparsedTrailingBytes": 0,
+      "domain": "Raw preserved event-log snapshot and its complete-line prefix; not transport bytes."
+    },
+    "snapshotContinuity": {
+      "chain": [
+        {
+          "bytes": 2879290,
+          "rawSha256": "bf5bb6f461c97891541543af82a526525b41bc67f8d6453e6a78e6acbccb20fc"
+        },
+        {
+          "bytes": 5072865,
+          "rawSha256": "83ebb7a89d5ebab1fd0e59d711e22224f8a8438bc7923fec3188f02d33bc9f4e"
+        }
+      ],
+      "boundBy": [
+        "initialLearnerReceipt.eventsSnapshot and historicalDeltaReceipt.learnerRecheck.priorIdleSnapshot",
+        "historicalDeltaReceipt.learnerRecheck.snapshot"
+      ],
+      "eachSnapshotIsExactBytePrefixOfNext": true,
+      "sessionStartIdenticalInEverySnapshot": true,
+      "resumeWitnesses": [
+        {
+          "eventId": "00b19c9a-c3b2-4298-b3a3-8d7f8d6f8777",
+          "timestamp": "2026-12-13T06:07:24.421Z",
+          "byteOffset": 2884472,
+          "recordedEventsFileSizeBytes": 2884472,
+          "precedingEvents": 1002,
+          "recordedEventCount": 1002
+        }
+      ],
+      "resumeWitnessInterpretation": "Each later session.resume event carries no session ID, but its runtime-recorded eventsFileSizeBytes and eventCount equal its exact byte offset and preceding event count in this log. This is consistent with the runtime resuming this same append-only file; it is a continuity witness, not a standalone identity proof.",
+      "interpretation": "The initial review and the bounded recheck execution records occur in one preserved canonical session log whose only session.start names this reviewer session."
+    },
+    "originalReviewCommitReturn": {
+      "callId": "call_b03274283c754611935e17337f343ab9",
+      "toolName": "powershell",
+      "startEventId": "9944fd94-ed0f-4d26-88c1-72da7658b81e",
+      "completionEventId": "ae1acbbd-89b8-4391-b00d-a6abdcbdd0fc",
+      "timestamp": "2026-12-13T05:31:02.325Z",
+      "successful": true,
+      "returnedTextUtf8Sha256": "ba45026c30db6235dcdadf5280cf6c8ea2b37e4e16c51197bea7a3efc8917692",
+      "completionEventByteRange": [
+        2778863,
+        2780369
+      ],
+      "withinPriorSnapshotPrefix": true,
+      "commit": "039e6c3586c9dc807f8019ed5315b216db2cf7b9",
+      "returnedCommitIdForm": "full",
+      "returnedTextLines": [
+        "[romanko-microsoft-w50-learner-reviewer 039e6c358] Record W50 independent learner review",
+        " 3 files changed, 3025 insertions(+)",
+        " create mode 100644 docs/translation-batches/w50-learner-coverage-001.json",
+        " create mode 100644 docs/translation-batches/w50-learner-result-001.json",
+        " create mode 100644 docs/translation-batches/w50-learner-review-001.md",
+        "039e6c3586c9dc807f8019ed5315b216db2cf7b9",
+        "G 9D94B9D311BD26A7",
+        "Record W50 independent learner review",
+        "",
+        "Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>",
+        "",
+        "docs/translation-batches/w50-learner-coverage-001.json",
+        "docs/translation-batches/w50-learner-result-001.json",
+        "docs/translation-batches/w50-learner-review-001.md",
+        "<shellId: 76 completed with exit code 0>"
+      ],
+      "returnedTextLinesReproduceHash": true
+    },
+    "recheckCommitReturn": {
+      "callId": "call_d4d91c9263d44fc590083a74a61f4e83",
+      "toolName": "powershell",
+      "startEventId": "2f74e3bf-9948-4fe5-8f06-e5883f5fd649",
+      "completionEventId": "f1fae7c3-42df-4db5-a998-0dc927a3b75b",
+      "timestamp": "2026-12-13T06:17:17.324Z",
+      "successful": true,
+      "returnedTextUtf8Sha256": "1e37496ce0f7d02d6022d7c95ec545b251a4b3b895b543879318bff6799f73b6",
+      "completionEventByteRange": [
+        4899910,
+        4901164
+      ],
+      "withinPriorSnapshotPrefix": false,
+      "commit": "9a82188f082373b29faade26c982a24c840fabb9",
+      "returnedCommitIdForm": "abbreviated summary",
+      "returnedTextLines": [
+        "[romanko-microsoft-w50-learner-reviewer 9a82188f0] Complete W50 bounded learner recheck",
+        " 4 files changed, 1377 insertions(+)",
+        " create mode 100644 docs/translation-batches/w50-learner-acceptance.json",
+        " create mode 100644 docs/translation-batches/w50-learner-recheck-002-coverage.json",
+        " create mode 100644 docs/translation-batches/w50-learner-recheck-002-result.json",
+        " create mode 100644 docs/translation-batches/w50-learner-recheck-002.md",
+        "<shellId: 112 completed with exit code 0>"
+      ],
+      "returnedTextLinesReproduceHash": true
+    },
+    "recheckCommitSignatureReturn": {
+      "callId": "call_2f84c47a878649d5a29e0a6af6eb7aa3",
+      "toolName": "powershell",
+      "startEventId": "14e5c03f-8165-47d8-8d20-e1b52300e127",
+      "completionEventId": "66ac9019-f6fb-4178-8bab-64317a6714b5",
+      "timestamp": "2026-12-13T06:17:23.433Z",
+      "successful": true,
+      "returnedTextUtf8Sha256": "0e00a1f92a21fa318c4fe0d48bb6e89c5f0b7b0c104d0d11f24f730613ad74ba",
+      "completionEventByteRange": [
+        4929059,
+        4930347
+      ],
+      "withinPriorSnapshotPrefix": false,
+      "commit": "9a82188f082373b29faade26c982a24c840fabb9",
+      "returnedCommitIdForm": "full",
+      "returnedTextLines": [
+        "commit=9a82188f082373b29faade26c982a24c840fabb9",
+        "signature=G",
+        "subject=Complete W50 bounded learner recheck",
+        "Complete W50 bounded learner recheck",
+        "",
+        "Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>",
+        "",
+        "files:",
+        "docs/translation-batches/w50-learner-acceptance.json",
+        "docs/translation-batches/w50-learner-recheck-002-coverage.json",
+        "docs/translation-batches/w50-learner-recheck-002-result.json",
+        "docs/translation-batches/w50-learner-recheck-002.md",
+        "status:",
+        "<shellId: 113 completed with exit code 0>"
+      ],
+      "returnedTextLinesReproduceHash": true
+    },
+    "deltaReceiptCitedReturns": {
+      "citedCallIds": 2,
+      "citedEventIds": 2,
+      "allSuccessfulInThisSessionLog": true,
+      "allAfterPriorSnapshotPrefix": true,
+      "presentInOtherSessionLog": 0
+    }
+  },
+  "gitCrossCheck": [
+    {
+      "commit": "0009f4b56a4501d63e51def3d323e96c39d40acc",
+      "parents": [
+        "a9ec2e9f5ee92e05bdc36635138d49d788e1e132"
+      ],
+      "signatureStatus": "G",
+      "signingKey": "9D94B9D311BD26A7",
+      "subject": "Translate W50 kanji and word lessons into Russian",
+      "ancestorOfThisRecord": true
+    },
+    {
+      "commit": "ff6f67262d73630d208c5ecde75e6333fae1250e",
+      "parents": [
+        "1f247bb3dc51eb60bb93ab3921506ad00ee5e40d"
+      ],
+      "signatureStatus": "G",
+      "signingKey": "9D94B9D311BD26A7",
+      "subject": "W50: apply eight parent-approved Russian answer guards",
+      "ancestorOfThisRecord": true
+    },
+    {
+      "commit": "039e6c3586c9dc807f8019ed5315b216db2cf7b9",
+      "parents": [
+        "ad65cc4b058b699829e1d204009971978491e944"
+      ],
+      "signatureStatus": "G",
+      "signingKey": "9D94B9D311BD26A7",
+      "subject": "Record W50 independent learner review",
+      "ancestorOfThisRecord": true
+    },
+    {
+      "commit": "9a82188f082373b29faade26c982a24c840fabb9",
+      "parents": [
+        "ff6f67262d73630d208c5ecde75e6333fae1250e"
+      ],
+      "signatureStatus": "G",
+      "signingKey": "9D94B9D311BD26A7",
+      "subject": "Complete W50 bounded learner recheck",
+      "ancestorOfThisRecord": true
+    }
+  ],
+  "limits": [
+    "This supplement binds recorded tool execution to the same canonical author and reviewer sessions; it is not independent linguistic acceptance or proof of a human identity.",
+    "No private event-log path, full event arguments or identifying workspace prefix is published. Returned-text hashes cover actual logged UTF-8 result.content, not transport bytes; byte ranges locate completion events inside the bound raw snapshots.",
+    "Receipts 001 and 002 remain unchanged historical records; this later evidence states their implicit session binding explicitly without claiming that receipt 002 contained it."
+  ],
+  "authority": {
+    "checkpointReady": false,
+    "checkpointAuthority": null,
+    "deviceMediaReleaseOrOrdinaryActivationApproval": false
+  }
+}
