@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "batch": "W54",
+  "date": "2026-12-13",
+  "kind": "metadata reviewer-identity and archive-attribution erratum; originals unchanged",
+  "snapshot": "439af0dbbc4d5ed3c66173ba061453e1a00b5d86",
+  "canonicalReviewerAgentId": "b60b910b-d2bd-4bf5-8918-b3d542fa261c",
+  "controllerSessionFileContainerId": "94d44104-cbb5-47bb-a75c-fed6f2276cd7",
+  "correction": {
+    "originalFields": [
+      "w54-technical-review-001.md: reviewer identity in header",
+      "w54-technical-evidence-001.json#/reviewerSessionId"
+    ],
+    "originalValue": "94d44104-cbb5-47bb-a75c-fed6f2276cd7",
+    "canonicalReviewerValue": "b60b910b-d2bd-4bf5-8918-b3d542fa261c",
+    "meaning": "The original value identifies the controller/session-file container, not the assigned independent reviewer agent.",
+    "authority": "Controller-supplied clarification citing native task and read_agent results",
+    "nativeResultsIndependentlyRefetched": false,
+    "originalFieldsRewritten": false
+  },
+  "originalArtifacts": [
+    {
+      "filename": "w54-technical-review-001.md",
+      "rawSha256": "89991a36e64ed131296b6c014b3e7f61258acfa361eeeab1d4c053607f3ebc6c",
+      "hashVerified": true,
+      "modified": false
+    },
+    {
+      "filename": "w54-technical-evidence-001.json",
+      "rawSha256": "9c0a36ceb2290f15508c385080f22c2a79b6a0fe723bdf997fb5d18ffd76926e",
+      "hashVerified": true,
+      "modified": false
+    }
+  ],
+  "archiveAttributionCorrections": {
+    "originalArtifact": "w54-technical-evidence-001.json",
+    "fields": [
+      {
+        "jsonPointer": "/publicCandidateArchive/source",
+        "originalValue": "user-supplied existing bytes; no independent redownload",
+        "correctedValue": "controller-supplied existing bytes; no independent redownload",
+        "clarification": "The controller downloaded the ZIP and supplied it through write_agent. The owner did not supply the ZIP."
+      },
+      {
+        "jsonPointer": "/publicCandidateArchive/backupRefAtExactHead",
+        "originalValue": "user/coordinator observation only; no remote query",
+        "correctedValue": "controller remote-ref observation only; no independent remote query by the reviewer",
+        "clarification": "Attribute the remote-ref observation to the controller, not the owner."
+      }
+    ],
+    "authority": "Controller's same-task attribution clarification",
+    "originalFieldsRewritten": false,
+    "additionalArchiveVerification": false,
+    "archiveFindingsAndLimitsChanged": false
+  },
+  "artifactIdentityCheck": {
+    "command": "python -X utf8 -B -",
+    "method": "Read the two original artifacts and compare SHA256 to controller-supplied digests; confirm the two requested addendum filenames do not already exist.",
+    "exitCode": 0,
+    "result": "Both original hashes match; addendum names available.",
+    "domain": "artifact identity only, not a review or test pass"
+  },
+  "disposition": {
+    "originalTechnicalDisposition": "CLEAN within the original bounded scope",
+    "technicalDispositionChanged": false,
+    "originalCoverageLimitsAndNineLearnerQualificationsUnchanged": true,
+    "optionalO1Unchanged": true,
+    "publicationMergeReleaseCheckpointDeviceMediaOrOrdinaryActivationApproval": false
+  },
+  "controllerO1Confirmation": {
+    "attribution": "Controller reports independent confirmation of learner-result line 96 versus actual 人 additions.",
+    "plannedTreatmentAsReported": "Separate appended controller clarification, not rewriting historical learner evidence or reopening semantic review.",
+    "newIndependentVerificationByThisErratum": false,
+    "controllerClarificationCreatedByThisErratum": false
+  },
+  "scope": {
+    "runtimeOrCodeChanges": false,
+    "repositoryMutations": false,
+    "reviewRerun": false,
+    "additionalArchiveVerification": false,
+    "semanticReviewRerun": false,
+    "testsRun": false,
+    "newReviewOrTestPassClaimed": false,
+    "originalOutputsModified": false,
+    "createdArtifacts": [
+      "w54-technical-recheck-002.md",
+      "w54-technical-recheck-002-evidence.json"
+    ],
+    "filenameQualification": "recheck-002 denotes a metadata-only erratum, not a new technical review.",
+    "verificationLimit": "Only original artifact hashes and addendum serialization; no new repository correctness evidence."
+  }
+}
