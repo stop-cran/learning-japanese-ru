@@ -1,0 +1,67 @@
+{
+  "record": "W47 tooling freeze; no learner or publication acceptance",
+  "utc": "2026-12-12T23:17:02.542390+00:00",
+  "stackCommit": "b52f7cf29d4d0683980011c385aaad55db207c97",
+  "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "inheritedBaseline": {
+    "command": "python -B -m unittest discover -s tools -p test_w45_closure.py -q",
+    "exitCode": 0,
+    "tests": 17
+  },
+  "red": {
+    "command": "python -B -m unittest discover -s tools -p test_w47_closure.py -q",
+    "exitCode": 1,
+    "tests": 14,
+    "failures": 14,
+    "reason": "W47 checker functions did not exist yet",
+    "privateLogRawSha256": "87f8464b2a0e65aff274c61ea9146bc3d5a967b976ffb4989d01fadb17cad360"
+  },
+  "green": {
+    "command": "python -B -m unittest tools.test_w45_closure tools.test_w47_closure -q",
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 31 tests in 0.254s\n\nOK\n"
+  },
+  "pathHygiene": {
+    "scannedPaths": [
+      "docs/translation-batches/w47-closure-check.py",
+      "docs/translation-batches/w47-grammar-scope.json",
+      "docs/translation-batches/w47-span-changes.json",
+      "tools/test_w47_closure.py"
+    ],
+    "introducedFlags": [],
+    "limit": "Bounded path-pattern scan, not a security audit"
+  },
+  "bindings": {
+    "docs/translation-batches/w47-closure-check.py": {
+      "rawBytes": 29000,
+      "rawSha256": "0f35402e7187655a467fea6d093d259fb4048d2ccd5454e496199c6cf9ffccca"
+    },
+    "docs/translation-batches/w47-grammar-scope.json": {
+      "rawBytes": 105634,
+      "rawSha256": "a7826f2fb526e32e5ce116e45637ff4d0ebd80e4d40996017476902544b2ff07"
+    },
+    "docs/translation-batches/w47-span-changes.json": {
+      "rawBytes": 84,
+      "rawSha256": "58a5658ab8f35a71ea5124ccab40d05096bd8025cd3167a43d8e7e1f17bcb57f"
+    },
+    "tools/test_w47_closure.py": {
+      "rawBytes": 27281,
+      "rawSha256": "769d8fdf99d75f416231072514d9d39e7f3fc2da35eb5e5745b25272b280f2d8"
+    }
+  },
+  "authorGate": {
+    "status": "released-by-coordinating-parent",
+    "acceptedW45LearnerRevision": "e5443e42fa3193b6b44cd7ed3ed70bc1377fb2b9",
+    "sourceToolCallId": "toolu_01G622EJUnPKcRACiGpoUpRo"
+  },
+  "learnerGate": "awaiting-W45-technical-review-completion",
+  "runtimeFilesAuthored": 0,
+  "spanExceptionsApproved": 0,
+  "limits": [
+    "Partial-authoring checks report both pending W45 owners and cannot pass ledger adoption.",
+    "The two W45-owned wrapper edits still await merge or explicit clarification of the latest timing gate.",
+    "No independent W47 learner or technical review has occurred.",
+    "No historical checker was edited."
+  ]
+}
