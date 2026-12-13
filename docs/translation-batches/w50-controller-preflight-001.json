@@ -1,0 +1,134 @@
+{
+  "batch": "W50",
+  "phase": "controller tooling preparation; no authored runtime or review acceptance",
+  "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "acceptedOwnerSource": "6af98cb717755690a9ca793e5454a96ebd7a8f9f",
+  "initialRussianMain": "23fda3a4b326b9522a62fcea1fbe6067792ab452",
+  "projectedW48RuntimeHead": "279f3f7837bd1376ee96b3b878a8dd16ed9cc296",
+  "intake": {
+    "path": "docs/translation-batches/w50-intake.json",
+    "bytes": 111276,
+    "rawSha256": "f809180597bc63d779f2be34fc3ee66c58b65dacc9fa340674f2ccdb8cbe15b5",
+    "runtimeObjects": 100,
+    "newKanji": 30,
+    "newWords": 18,
+    "rawStrokes": 30,
+    "proseOwners": 11,
+    "presenceEditOwners": 1,
+    "linkOnlyOwners": 10,
+    "linkOnlyWrappers": 9,
+    "prospectiveReviewedCurrentGain": 100,
+    "substantiveProseObjects": 60
+  },
+  "commands": [
+    {
+      "command": "python -X utf8 -B -m unittest discover -s tools -p test_w50_closure.py",
+      "exitCode": 1,
+      "tests": 15,
+      "purpose": "RED before implementation",
+      "failure": "all 15 tests failed with missing W50 closure implementation"
+    },
+    {
+      "command": "python -X utf8 -B -m unittest discover -s tools -p test_w50_closure.py",
+      "exitCode": 0,
+      "tests": 15,
+      "purpose": "GREEN after implementation"
+    },
+    {
+      "command": "python -X utf8 -B -m unittest discover -s tools -p 'test_w4[046]_closure.py'",
+      "exitCode": 0,
+      "tests": 41,
+      "purpose": "related published W40/W44/W46 regression controls"
+    },
+    {
+      "command": "python -X utf8 -B tools\\validate.py",
+      "exitCode": 0,
+      "purpose": "initial main validator",
+      "result": "0 error(s)"
+    },
+    {
+      "command": "python -X utf8 -B docs\\translation-batches\\w50-intake.py --output [local temporary path]",
+      "exitCode": 0,
+      "purpose": "regenerate the immutable-source freeze and compare bytes",
+      "result": "byte-identical to the committed freeze"
+    },
+    {
+      "command": "python -X utf8 -B [local temporary path]",
+      "exitCode": 0,
+      "purpose": "in-memory probe: nine link-only replays, twelve synthetic owner candidates and 48 adapted fixed-source lessons",
+      "result": "no structural errors; no runtime file written"
+    },
+    {
+      "command": "python -X utf8 -B [local temporary path]",
+      "exitCode": 0,
+      "purpose": "full audit dry run on dangling synthetic W46+W48 base and W50 candidate commits",
+      "result": "100 records, no errors; four mutants rejected for their intended reasons; no branch changed"
+    }
+  ],
+  "additionalObservedChecks": {
+    "freezeRegenerationByteIdentical": true,
+    "mutationReasonsInspected": true,
+    "linkOnlyWrapperSites": 9,
+    "byteExactRebind": "words/およそ.md",
+    "unrecordedLinkRestoration": {
+      "owner": "kanji/勇.md",
+      "target": "words/勇ましい.md",
+      "acceptedSourceOccurrences": 1,
+      "targetSourceOccurrences": 1,
+      "baseOccurrences": 0,
+      "expectedOccurrences": 1,
+      "ledgerEntryRemoved": false
+    },
+    "staleLedgerCleanup": {
+      "owner": "words/うるさい.md",
+      "field": "omittedOptionalLinks",
+      "dropped": "静か.md",
+      "reason": "the Russian base already links words/静か.md"
+    },
+    "falsePresenceSentences": [
+      "words/宴会.md:29",
+      "words/往復.md:31"
+    ],
+    "w10FalseEnglishExampleParses": 0,
+    "exactTitleRepeats": {
+      "russianKanji": 0,
+      "englishKanji": 0,
+      "russianWordTitleGroups": 50,
+      "appEvidence": "app 2919dd40: QuizBuilder.kt:24,31 and Words.kt:190-201 keep same-title options apart; DrawScreen.kt:130 shows the kanji title as the drawing prompt"
+    },
+    "preparedFilesAndIssueBodyLF": true,
+    "runtimeIntersections": {
+      "W46": [],
+      "W48": [],
+      "W49": [],
+      "W51": [],
+      "formalNoun": []
+    }
+  },
+  "rawDomainQualification": {
+    "path": "words/おばあさん.md",
+    "actualGitRawSha256": "76dec6539ede232b28e7721ee09604262b81b2a4e91b9205229d1972436fe8e2",
+    "historicalRawSha256": "653f1b192f1fc340c9ed86d48fb1083712ea926db3ce9805d40fd2b36f08c994",
+    "relation": "historical raw equals exact CRLF replay of current LF Git bytes",
+    "historyPolicy": "preserve immutable receipts and prior evidence/adaptations; bind the new delta to actual Git bytes"
+  },
+  "fixedSourceCrlfTargets": [
+    "kanji/匁.md",
+    "kanji/弐.md",
+    "kanji/母.md",
+    "words/匁.md"
+  ],
+  "laneGates": {
+    "authorRelease": "parent W48 learner-acceptance signal and final W48 title pool",
+    "learnerRelease": "await W48 technical reviewer completion",
+    "adoptionRelease": "actual main after W48 merge plus W50 independent learner acceptance"
+  },
+  "limits": [
+    "Preparation and rejecting structural controls are not acceptance of authored Russian lessons.",
+    "The W48 projection is not acceptance or publication of W48; refresh its accepted titles and guards before authoring.",
+    "No new RU-only guard has been approved.",
+    "Full validator, corpus tests, ledger proof and final-manifest budget follow authored acceptance and adoption.",
+    "Exact subprocess logs remain private; the public command spelling redacts local executable and temporary-file paths.",
+    "No checkpoint, device, paid media, ordinary RU activation or release authority."
+  ]
+}

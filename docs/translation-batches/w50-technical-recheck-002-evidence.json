@@ -1,0 +1,1419 @@
+{
+ "schemaVersion": 1,
+ "batch": "W50",
+ "issue": 243,
+ "programTracker": 7,
+ "kind": "same-reviewer bounded final-delta technical recheck",
+ "reviewerSessionId": "20fab8e7-bd89-47b8-9853-0e63c6bc9213",
+ "controllerSessionId": "4e75bd7c-ce18-4940-898e-59abfca22bd3",
+ "snapshot": {
+  "priorTechnicalReviewCommit": "b363c309c29ef22725777b141ea6daed363e99d1",
+  "priorReviewedHead": "229f8c7ff97fa2e9fffc82b88d06bd35f0b2919f",
+  "deltaHead": "b13d8053ca7ae5e83c51a65925dd3d44b111fe45",
+  "deltaCommits": [
+   {
+    "commit": "b51295c3699db84c5b7cb117b4b05329a831aa89",
+    "parents": [
+     "b363c309c29ef22725777b141ea6daed363e99d1"
+    ],
+    "signature": "G 9D94B9D311BD26A7",
+    "paths": [
+     "docs/translation-batches/w50-closure-check.py",
+     "tools/test_w50_closure.py"
+    ]
+   },
+   {
+    "commit": "06ac8e6af3b9f30a746de2fd836eb711bd4b3c28",
+    "parents": [
+     "b51295c3699db84c5b7cb117b4b05329a831aa89",
+     "b6329de4c0f024fee0f26ffdb5787c43ef8ae842"
+    ],
+    "signature": "G 9D94B9D311BD26A7",
+    "kind": "merge of published main (W53)"
+   },
+   {
+    "commit": "a3f4f85744eb03d16feb4e325c0e8a40146c65e2",
+    "signature": "G 9D94B9D311BD26A7",
+    "paths": [
+     "docs/translation-batches/w50-adoption-verification-002.json"
+    ]
+   },
+   {
+    "commit": "b13d8053ca7ae5e83c51a65925dd3d44b111fe45",
+    "signature": "G 9D94B9D311BD26A7",
+    "paths": [
+     "docs/translation-batches/w50-technical-resolution-001.json"
+    ]
+   }
+  ],
+  "publishedBaseline": "b6329de4c0f024fee0f26ffdb5787c43ef8ae842",
+  "previousBaseline": "89d2d3992c8d819f88fc499d391eee00b786cff3",
+  "acceptedRuntimeAndDecisions": "ff6f67262d73630d208c5ecde75e6333fae1250e",
+  "independentLearnerReportCommit": "9a82188f082373b29faade26c982a24c840fabb9",
+  "fixedSource": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "originMainAtRecheck": "b6329de4c0f024fee0f26ffdb5787c43ef8ae842",
+  "deltaOnRemote": false,
+  "uncommittedChangesIncluded": "none"
+ },
+ "scope": {
+  "checked": [
+   "Checker delta b363c309..b13d8053 (guard_finding_errors, report_pin_errors, audit call sites, ARTIFACTS entry)",
+   "Test delta (4 new tests and 4 extended tests; 17 -> 21)",
+   "Merge 06ac8e6a: path set, per-path blobs, tracking, progress, manifest, receipt, runtime and learner-artifact identity",
+   "w50-adoption-verification-002.json and w50-technical-resolution-001.json claims",
+   "Gates at the delta head and introduced-blob hygiene"
+  ],
+  "notRechecked": "Learner semantics and previously cleared areas not touched by the delta (runtime bytes are verified only as identical to the accepted revision)."
+ },
+ "verdicts": {
+  "T1": "resolved",
+  "T2": "resolved",
+  "O1": "optional-not-applied; accepted (the contract is cited review evidence; the actual totals are recorded in verification 001/002 and every closure output)",
+  "reconciliation": "CLEAN",
+  "newRecords": "CLEAN",
+  "correctness": "CLEAN",
+  "coverage": "CLEAN for the assigned delta",
+  "privateEventLogs": "UNVERIFIED (unchanged limit from review 001)"
+ },
+ "newObservations": [
+  {
+   "id": "O2",
+   "severity": "optional",
+   "confidence": "high",
+   "location": "docs/translation-batches/w50-closure-check.py: audit() call sites of guard_finding_errors and report_pin_errors; guard_finding_errors owner/location comparison",
+   "observation": "The unit suite exercises the new rules as functions, not their audit() wiring: removing either call from audit() leaves all 21 tests green (W1, W2) and lets the ledger closure pass with the drift present (A2, A6), and the owner/card-path half of guard_finding_errors survives a mutant (R2Xa). Current wiring is proven by A1 and A5, and a moved registry entry is still rejected by the runtime metadata checks without the owner/location comparison (A3, A4). The controller's resolution already records the wiring limit.",
+   "consequence": "No defect; regression protection for the wiring rests on running the ledger closure.",
+   "fix": "None required. Optionally a hermetic audit fixture or a registry-move unit case."
+  }
+ ],
+ "mutationTesting": {
+  "method": "Disposable shared clone outside the repository checked out at the delta head; each mutant is a single exact-text replacement (asserted to occur once) in the checker or intake, compile-checked, then the W50 suite is run. originalSuite = b363c309 checker, intake and test file (17 tests); resolvedSuite = head checker, intake and test file (21 tests). Files restored and clone verified clean after the run.",
+  "controls": {
+   "original": {
+    "exit": 0,
+    "ran": 17,
+    "failing": []
+   },
+   "resolved": {
+    "exit": 0,
+    "ran": 21,
+    "failing": []
+   }
+  },
+  "independentMutants": [
+   {
+    "id": "R01a",
+    "mapsTo": "M01",
+    "file": "docs/translation-batches/w50-closure-check.py",
+    "description": "disable whole 70-lesson/30-asset scope rule",
+    "originalSuite": "survived",
+    "resolvedSuite": "killed",
+    "killingTests": [
+     "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+    ],
+    "edit": {
+     "from": "    if (sorted(independent.get(\"reviewedPaths\", []))",
+     "to": "    if False and (sorted(independent.get(\"reviewedPaths\", []))"
+    }
+   },
+   {
+    "id": "R01b",
+    "mapsTo": "M01",
+    "file": "docs/translation-batches/w50-closure-check.py",
+    "description": "ignore independent reviewedPaths half",
+    "originalSuite": "survived",
+    "resolvedSuite": "killed",
+    "killingTests": [
+     "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+    ],
+    "edit": {
+     "from": "sorted(independent.get(\"reviewedPaths\", [])) != ",
+     "to": "sorted(path for path in rows if path.endswith(\".md\")) != "
+    }
+   },
+   {
+    "id": "R01c",
+    "mapsTo": "M01",
+    "file": "docs/translation-batches/w50-closure-check.py",
+    "description": "ignore independent verifiedAssets half",
+    "originalSuite": "survived",
+    "resolvedSuite": "killed",
+    "killingTests": [
+     "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+    ],
+    "edit": {
+     "from": "or independent.get(\"verifiedAssets\") != {",
+     "to": "or False and {"
+    }
+   },
+   {
+    "id": "R02a",
+    "mapsTo": "M02",
+    "file": "docs/translation-batches/w50-closure-check.py",
+    "description": "disable receipt source/baseline rule",
+    "originalSuite": "survived",
+    "resolvedSuite": "killed",
+    "killingTests": [
+     "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+    ],
+    "edit": {
+     "from": "if receipt.get(\"sourceCommit\") != SOURCE or receipt.get(\"publishedBaseline\") != base:",
+     "to": "if False:"
+    }
+   },
+   {
+    "id": "R02b",
+    "mapsTo": "M02",
+    "file": "docs/translation-batches/w50-closure-check.py",
+    "description": "ignore publishedBaseline",
+    "originalSuite": "survived",
+    "resolvedSuite": "killed",
+    "killingTests": [
+     "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+    ],
+    "edit": {
+     "from": "if receipt.get(\"sourceCommit\") != SOURCE or receipt.get(\"publishedBaseline\") != base:",
+     "to": "if receipt.get(\"sourceCommit\") != SOURCE:"
+    }
+   },
+   {
+    "id": "R02c",
+    "mapsTo": "M02",
+    "file": "docs/translation-batches/w50-closure-check.py",
+    "description": "ignore sourceCommit",
+    "originalSuite": "survived",
+    "resolvedSuite": "killed",
+    "killingTests": [
+     "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+    ],
+    "edit": {
+     "from": "if receipt.get(\"sourceCommit\") != SOURCE or receipt.get(\"publishedBaseline\") != base:",
+     "to": "if receipt.get(\"publishedBaseline\") != base:"
+    }
+   },
+   {
+    "id": "R03a",
+    "mapsTo": "M03",
+    "file": "docs/translation-batches/w50-closure-check.py",
+    "description": "acceptance citation no longer required",
+    "originalSuite": "survived",
+    "resolvedSuite": "killed",
+    "killingTests": [
+     "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+    ],
+    "edit": {
+     "from": "if not {RECEIPT, ACCEPTANCE} <= set(",
+     "to": "if not {RECEIPT} <= set("
+    }
+   },
+   {
+    "id": "R03b",
+    "mapsTo": "M03",
+    "file": "docs/translation-batches/w50-closure-check.py",
+    "description": "receipt self-citation no longer required",
+    "originalSuite": "survived",
+    "resolvedSuite": "killed",
+    "killingTests": [
+     "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+    ],
+    "edit": {
+     "from": "if not {RECEIPT, ACCEPTANCE} <= set(",
+     "to": "if not {ACCEPTANCE} <= set("
+    }
+   },
+   {
+    "id": "R04a",
+    "mapsTo": "M04",
+    "file": "docs/translation-batches/w50-closure-check.py",
+    "description": "disable receipt-versus-independent field loop",
+    "originalSuite": "survived",
+    "resolvedSuite": "killed",
+    "killingTests": [
+     "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+    ],
+    "edit": {
+     "from": "        if receipt.get(receipt_key) != independent.get(key):",
+     "to": "        if False:"
+    }
+   },
+   {
+    "id": "R04b",
+    "mapsTo": "M04",
+    "file": "docs/translation-batches/w50-closure-check.py",
+    "description": "loop omits reviewerSessionId",
+    "originalSuite": "survived",
+    "resolvedSuite": "killed",
+    "killingTests": [
+     "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+    ],
+    "edit": {
+     "from": "((\"reviewerSessionId\", \"reviewerSessionId\"), ",
+     "to": "("
+    }
+   },
+   {
+    "id": "R04c",
+    "mapsTo": "M04",
+    "file": "docs/translation-batches/w50-closure-check.py",
+    "description": "loop omits verdict",
+    "originalSuite": "survived",
+    "resolvedSuite": "killed",
+    "killingTests": [
+     "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+    ],
+    "edit": {
+     "from": "(\"verdict\", \"verdict\"),",
+     "to": ""
+    }
+   },
+   {
+    "id": "R04d",
+    "mapsTo": "M04",
+    "file": "docs/translation-batches/w50-closure-check.py",
+    "description": "loop omits learnerFacets",
+    "originalSuite": "survived",
+    "resolvedSuite": "killed",
+    "killingTests": [
+     "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+    ],
+    "edit": {
+     "from": "(\"verdicts\", \"learnerFacets\"), ",
+     "to": ""
+    }
+   },
+   {
+    "id": "R04e",
+    "mapsTo": "M04",
+    "file": "docs/translation-batches/w50-closure-check.py",
+    "description": "loop omits findingDispositions",
+    "originalSuite": "survived",
+    "resolvedSuite": "killed",
+    "killingTests": [
+     "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+    ],
+    "edit": {
+     "from": "(\"findingDispositions\", \"findingDispositions\"),",
+     "to": ""
+    }
+   },
+   {
+    "id": "R04f",
+    "mapsTo": "M04",
+    "file": "docs/translation-batches/w50-closure-check.py",
+    "description": "loop omits qualifications",
+    "originalSuite": "survived",
+    "resolvedSuite": "killed",
+    "killingTests": [
+     "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+    ],
+    "edit": {
+     "from": "(\"qualifications\", \"qualifications\")):",
+     "to": "):"
+    }
+   },
+   {
+    "id": "R05a",
+    "mapsTo": "M05",
+    "file": "docs/translation-batches/w50-closure-check.py",
+    "description": "disable independent reviewer/verdict rule",
+    "originalSuite": "survived",
+    "resolvedSuite": "killed",
+    "killingTests": [
+     "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+    ],
+    "edit": {
+     "from": "if not independent.get(\"reviewerSessionId\") or independent.get(\"verdict\") not in (\"accepted\", \"accepted-qualified\"):",
+     "to": "if False:"
+    }
+   },
+   {
+    "id": "R05b",
+    "mapsTo": "M05",
+    "file": "docs/translation-batches/w50-closure-check.py",
+    "description": "ignore missing independent reviewer",
+    "originalSuite": "survived",
+    "resolvedSuite": "killed",
+    "killingTests": [
+     "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+    ],
+    "edit": {
+     "from": "if not independent.get(\"reviewerSessionId\") or independent.get(\"verdict\") not in (\"accepted\", \"accepted-qualified\"):",
+     "to": "if independent.get(\"verdict\") not in (\"accepted\", \"accepted-qualified\"):"
+    }
+   },
+   {
+    "id": "R05c",
+    "mapsTo": "M05",
+    "file": "docs/translation-batches/w50-closure-check.py",
+    "description": "ignore non-accepting independent verdict",
+    "originalSuite": "survived",
+    "resolvedSuite": "killed",
+    "killingTests": [
+     "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+    ],
+    "edit": {
+     "from": "if not independent.get(\"reviewerSessionId\") or independent.get(\"verdict\") not in (\"accepted\", \"accepted-qualified\"):",
+     "to": "if not independent.get(\"reviewerSessionId\"):"
+    }
+   },
+   {
+    "id": "R06a",
+    "mapsTo": "M06b",
+    "file": "docs/translation-batches/w50-closure-check.py",
+    "description": "disable receipt runtime identity rule",
+    "originalSuite": "survived",
+    "resolvedSuite": "killed",
+    "killingTests": [
+     "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+    ],
+    "edit": {
+     "from": "if set(records) != set(rows) or any(",
+     "to": "if False and any("
+    }
+   },
+   {
+    "id": "R06b",
+    "mapsTo": "M06b",
+    "file": "docs/translation-batches/w50-closure-check.py",
+    "description": "ignore receipt record path-set drift",
+    "originalSuite": "survived",
+    "resolvedSuite": "killed",
+    "killingTests": [
+     "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+    ],
+    "edit": {
+     "from": "if set(records) != set(rows) or any(",
+     "to": "if any("
+    }
+   },
+   {
+    "id": "R06c",
+    "mapsTo": "M06b",
+    "file": "docs/translation-batches/w50-closure-check.py",
+    "description": "ignore receipt record hash drift",
+    "originalSuite": "survived",
+    "resolvedSuite": "killed",
+    "killingTests": [
+     "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+    ],
+    "edit": {
+     "from": "or any(records.get(path, {}).get(key) != row[key]",
+     "to": "or False and any(records.get(path, {}).get(key) != row[key]"
+    }
+   },
+   {
+    "id": "R08",
+    "mapsTo": "M08",
+    "file": "docs/translation-batches/w50-closure-check.py",
+    "description": "drop registered guard position check",
+    "originalSuite": "survived",
+    "resolvedSuite": "killed",
+    "killingTests": [
+     "test_registered_guard_index_follows_retained_guards_and_value_is_never_a_distractor"
+    ],
+    "edit": {
+     "from": "if (len(guards) != amendment[\"position\"] or value in guards",
+     "to": "if (value in guards"
+    }
+   },
+   {
+    "id": "R10",
+    "mapsTo": "M10",
+    "file": "docs/translation-batches/w50-closure-check.py",
+    "description": "guard-not-a-distractor check reads a wrong key",
+    "originalSuite": "survived",
+    "resolvedSuite": "killed",
+    "killingTests": [
+     "test_registered_guard_index_follows_retained_guards_and_value_is_never_a_distractor"
+    ],
+    "edit": {
+     "from": "value in expected.get(\"distractors\", [])):",
+     "to": "value in expected.get(\"distractor\", [])):"
+    }
+   },
+   {
+    "id": "R12a",
+    "mapsTo": "M12",
+    "file": "docs/translation-batches/w50-closure-check.py",
+    "description": "weaken W50 adaptation prefix to any W lane",
+    "originalSuite": "survived",
+    "resolvedSuite": "killed",
+    "killingTests": [
+     "test_ledger_preserves_other_lanes_history_and_drops_the_stale_omission"
+    ],
+    "edit": {
+     "from": "not note.startswith(\"W50\")",
+     "to": "not note.startswith(\"W\")"
+    }
+   },
+   {
+    "id": "R12b",
+    "mapsTo": "M12",
+    "file": "docs/translation-batches/w50-closure-check.py",
+    "description": "accept an empty adaptation list",
+    "originalSuite": "survived",
+    "resolvedSuite": "killed",
+    "killingTests": [
+     "test_ledger_preserves_other_lanes_history_and_drops_the_stale_omission"
+    ],
+    "edit": {
+     "from": "if not isinstance(notes, list) or not notes or any(",
+     "to": "if not isinstance(notes, list) or any("
+    }
+   },
+   {
+    "id": "R21a",
+    "mapsTo": "M21",
+    "file": "docs/translation-batches/w50-closure-check.py",
+    "description": "guard_finding_errors looks up by owner/value, not the registered finding ID",
+    "originalSuite": "not-applicable (rule absent)",
+    "resolvedSuite": "killed",
+    "killingTests": [
+     "test_approved_guards_require_the_unchanged_independent_finding"
+    ],
+    "edit": {
+     "from": "row = findings.get((entry[\"review\"], entry.get(\"finding\")), {})",
+     "to": "row = next((r for (rv, _), r in findings.items() if rv == entry[\"review\"] and r.get(\"value\") == entry[\"value\"] and r.get(\"owner\") == path.split(\"/\", 1)[1][:-3]), {})"
+    }
+   },
+   {
+    "id": "R22a",
+    "mapsTo": "M22",
+    "file": "docs/translation-batches/w50-closure-check.py",
+    "description": "guard_finding_errors no longer compares confidence",
+    "originalSuite": "not-applicable (rule absent)",
+    "resolvedSuite": "killed",
+    "killingTests": [
+     "test_approved_guards_require_the_unchanged_independent_finding"
+    ],
+    "edit": {
+     "from": ", row.get(\"confidence\"))",
+     "to": ", entry.get(\"confidence\"))"
+    }
+   },
+   {
+    "id": "R2Xa",
+    "mapsTo": "M21/M22 (owner/location)",
+    "file": "docs/translation-batches/w50-closure-check.py",
+    "description": "informational: guard_finding_errors ignores owner and location",
+    "originalSuite": "not-applicable (rule absent)",
+    "resolvedSuite": "survived",
+    "edit": {
+     "from": "(row.get(\"owner\"), row.get(\"value\"), str(row.get(\"location\", \"\")).split(\":\")[0], row.get(\"confidence\"))",
+     "to": "(path.split(\"/\", 1)[1][:-3], row.get(\"value\"), path, row.get(\"confidence\"))"
+    }
+   },
+   {
+    "id": "R21d",
+    "mapsTo": "M21",
+    "file": "docs/translation-batches/w50-closure-check.py",
+    "description": "registry finding ID of 煩→悔 drifts F3→F4",
+    "originalSuite": "survived",
+    "resolvedSuite": "killed",
+    "killingTests": [
+     "test_approved_guards_require_the_unchanged_independent_finding"
+    ],
+    "edit": {
+     "from": "\"kanji/煩.md\": [_guard(\"悔\", 4, \"F3\", \"medium\",",
+     "to": "\"kanji/煩.md\": [_guard(\"悔\", 4, \"F4\", \"medium\","
+    }
+   },
+   {
+    "id": "R22d",
+    "mapsTo": "M22",
+    "file": "docs/translation-batches/w50-closure-check.py",
+    "description": "registry confidence of 坪→畝 drifts medium→medium-high",
+    "originalSuite": "survived",
+    "resolvedSuite": "killed",
+    "killingTests": [
+     "test_approved_guards_require_the_unchanged_independent_finding"
+    ],
+    "edit": {
+     "from": "\"kanji/坪.md\": [_guard(\"畝\", 0, \"F6\", \"medium\",",
+     "to": "\"kanji/坪.md\": [_guard(\"畝\", 0, \"F6\", \"medium-high\","
+    }
+   },
+   {
+    "id": "R23",
+    "mapsTo": "M23",
+    "file": "docs/translation-batches/w50-intake.py",
+    "description": "no-CR qualification condition weakened to no CRCR",
+    "originalSuite": "survived",
+    "resolvedSuite": "killed",
+    "killingTests": [
+     "test_historical_crlf_binding_is_path_and_byte_specific"
+    ],
+    "edit": {
+     "from": "b\"\\r\" not in base",
+     "to": "b\"\\r\\r\" not in base"
+    }
+   },
+   {
+    "id": "R26",
+    "mapsTo": "M26",
+    "file": "docs/translation-batches/w50-closure-check.py",
+    "description": "disable untranslated prose owner rule",
+    "originalSuite": "survived",
+    "resolvedSuite": "killed",
+    "killingTests": [
+     "test_prose_owner_with_a_prose_only_source_delta_must_change"
+    ],
+    "edit": {
+     "from": "    if data == base:\n",
+     "to": "    if data == base and False:\n"
+    }
+   },
+   {
+    "id": "R27a",
+    "mapsTo": "M27",
+    "file": "docs/translation-batches/w50-closure-check.py",
+    "description": "report pin moved to the accepted runtime commit",
+    "originalSuite": "survived",
+    "resolvedSuite": "killed",
+    "killingTests": [
+     "test_adopted_receipt_binds_the_pinned_independent_report_commit"
+    ],
+    "edit": {
+     "from": "REVIEW_REPORT_COMMIT = \"9a82188f082373b29faade26c982a24c840fabb9\"",
+     "to": "REVIEW_REPORT_COMMIT = \"ff6f67262d73630d208c5ecde75e6333fae1250e\""
+    }
+   },
+   {
+    "id": "R27b",
+    "mapsTo": "M27",
+    "file": "docs/translation-batches/w50-closure-check.py",
+    "description": "report pin comparison accepts a missing receipt pin",
+    "originalSuite": "survived",
+    "resolvedSuite": "killed",
+    "killingTests": [
+     "test_adopted_receipt_binds_the_pinned_independent_report_commit"
+    ],
+    "edits": {
+     "original": {
+      "from": "if receipt.get(\"reviewReportCommit\") != REVIEW_REPORT_COMMIT:",
+      "to": "if receipt.get(\"reviewReportCommit\") not in (REVIEW_REPORT_COMMIT, None):"
+     },
+     "resolved": {
+      "from": "return [] if receipt.get(\"reviewReportCommit\") == REVIEW_REPORT_COMMIT else [",
+      "to": "return [] if receipt.get(\"reviewReportCommit\") in (REVIEW_REPORT_COMMIT, None) else ["
+     }
+    }
+   },
+   {
+    "id": "R39a",
+    "mapsTo": "M39",
+    "file": "docs/translation-batches/w50-closure-check.py",
+    "description": "sourceHunks comparison ignores op",
+    "originalSuite": "survived",
+    "resolvedSuite": "killed",
+    "killingTests": [
+     "test_russian_delta_map_and_dispositions_are_exact"
+    ],
+    "edit": {
+     "from": "if [{key: hunk.get(key) for key in (\"op\", \"acceptedRange\", \"targetRange\")} for hunk in rows] != hunks:",
+     "to": "if [{key: hunk.get(key) for key in (\"acceptedRange\", \"targetRange\")} for hunk in rows] != [{key: hunk.get(key) for key in (\"acceptedRange\", \"targetRange\")} for hunk in hunks]:"
+    }
+   },
+   {
+    "id": "R39b",
+    "mapsTo": "M39",
+    "file": "docs/translation-batches/w50-closure-check.py",
+    "description": "sourceHunks comparison checks only the first hunk",
+    "originalSuite": "survived",
+    "resolvedSuite": "killed",
+    "killingTests": [
+     "test_russian_delta_map_and_dispositions_are_exact"
+    ],
+    "edit": {
+     "from": "for hunk in rows] != hunks:",
+     "to": "for hunk in rows][:1] != hunks[:1]:"
+    }
+   },
+   {
+    "id": "R39c",
+    "mapsTo": "M39",
+    "file": "docs/translation-batches/w50-closure-check.py",
+    "description": "disable sourceHunks rule",
+    "originalSuite": "survived",
+    "resolvedSuite": "killed",
+    "killingTests": [
+     "test_russian_delta_map_and_dispositions_are_exact"
+    ],
+    "edit": {
+     "from": "if [{key: hunk.get(key) for key in (\"op\", \"acceptedRange\", \"targetRange\")} for hunk in rows] != hunks:",
+     "to": "if False:"
+    }
+   }
+  ],
+  "independentSummary": {
+   "ruleMutants": 35,
+   "survivedOriginalOrRuleAbsent": 35,
+   "killedResolved": 35,
+   "informationalSurvivors": [
+    "R2Xa"
+   ]
+  },
+  "controllerMutantReplay": {
+   "method": "The 20 recorded from/to edits in w50-technical-resolution-001.json replayed exactly. M21c and M27b target rules that exist only in the head checker, so the controller's originalSuite result was reproduced by running the original 17 tests against the mutated head checker; the other 18 also reproduce against the original checker.",
+   "allMatchClaims": true,
+   "rows": [
+    {
+     "id": "M01",
+     "claimed": {
+      "originalSuite": "survived",
+      "resolvedSuite": "killed",
+      "killingTests": [
+       "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+      ]
+     },
+     "originalTestsOnOriginalChecker": "survived",
+     "originalTestsOnHeadChecker": "survived",
+     "resolvedTestsOnHeadChecker": "killed",
+     "resolvedKillingTests": [
+      "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+     ],
+     "matchesClaim": true
+    },
+    {
+     "id": "M02",
+     "claimed": {
+      "originalSuite": "survived",
+      "resolvedSuite": "killed",
+      "killingTests": [
+       "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+      ]
+     },
+     "originalTestsOnOriginalChecker": "survived",
+     "originalTestsOnHeadChecker": "survived",
+     "resolvedTestsOnHeadChecker": "killed",
+     "resolvedKillingTests": [
+      "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+     ],
+     "matchesClaim": true
+    },
+    {
+     "id": "M03",
+     "claimed": {
+      "originalSuite": "survived",
+      "resolvedSuite": "killed",
+      "killingTests": [
+       "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+      ]
+     },
+     "originalTestsOnOriginalChecker": "survived",
+     "originalTestsOnHeadChecker": "survived",
+     "resolvedTestsOnHeadChecker": "killed",
+     "resolvedKillingTests": [
+      "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+     ],
+     "matchesClaim": true
+    },
+    {
+     "id": "M04",
+     "claimed": {
+      "originalSuite": "survived",
+      "resolvedSuite": "killed",
+      "killingTests": [
+       "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+      ]
+     },
+     "originalTestsOnOriginalChecker": "survived",
+     "originalTestsOnHeadChecker": "survived",
+     "resolvedTestsOnHeadChecker": "killed",
+     "resolvedKillingTests": [
+      "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+     ],
+     "matchesClaim": true
+    },
+    {
+     "id": "M05",
+     "claimed": {
+      "originalSuite": "survived",
+      "resolvedSuite": "killed",
+      "killingTests": [
+       "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+      ]
+     },
+     "originalTestsOnOriginalChecker": "survived",
+     "originalTestsOnHeadChecker": "survived",
+     "resolvedTestsOnHeadChecker": "killed",
+     "resolvedKillingTests": [
+      "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+     ],
+     "matchesClaim": true
+    },
+    {
+     "id": "M06b",
+     "claimed": {
+      "originalSuite": "survived",
+      "resolvedSuite": "killed",
+      "killingTests": [
+       "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+      ]
+     },
+     "originalTestsOnOriginalChecker": "survived",
+     "originalTestsOnHeadChecker": "survived",
+     "resolvedTestsOnHeadChecker": "killed",
+     "resolvedKillingTests": [
+      "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+     ],
+     "matchesClaim": true
+    },
+    {
+     "id": "M08",
+     "claimed": {
+      "originalSuite": "survived",
+      "resolvedSuite": "killed",
+      "killingTests": [
+       "test_registered_guard_index_follows_retained_guards_and_value_is_never_a_distractor"
+      ]
+     },
+     "originalTestsOnOriginalChecker": "survived",
+     "originalTestsOnHeadChecker": "survived",
+     "resolvedTestsOnHeadChecker": "killed",
+     "resolvedKillingTests": [
+      "test_registered_guard_index_follows_retained_guards_and_value_is_never_a_distractor"
+     ],
+     "matchesClaim": true
+    },
+    {
+     "id": "M10",
+     "claimed": {
+      "originalSuite": "survived",
+      "resolvedSuite": "killed",
+      "killingTests": [
+       "test_registered_guard_index_follows_retained_guards_and_value_is_never_a_distractor"
+      ]
+     },
+     "originalTestsOnOriginalChecker": "survived",
+     "originalTestsOnHeadChecker": "survived",
+     "resolvedTestsOnHeadChecker": "killed",
+     "resolvedKillingTests": [
+      "test_registered_guard_index_follows_retained_guards_and_value_is_never_a_distractor"
+     ],
+     "matchesClaim": true
+    },
+    {
+     "id": "M12",
+     "claimed": {
+      "originalSuite": "survived",
+      "resolvedSuite": "killed",
+      "killingTests": [
+       "test_ledger_preserves_other_lanes_history_and_drops_the_stale_omission"
+      ]
+     },
+     "originalTestsOnOriginalChecker": "survived",
+     "originalTestsOnHeadChecker": "survived",
+     "resolvedTestsOnHeadChecker": "killed",
+     "resolvedKillingTests": [
+      "test_ledger_preserves_other_lanes_history_and_drops_the_stale_omission"
+     ],
+     "matchesClaim": true
+    },
+    {
+     "id": "M12b",
+     "claimed": {
+      "originalSuite": "survived",
+      "resolvedSuite": "killed",
+      "killingTests": [
+       "test_ledger_preserves_other_lanes_history_and_drops_the_stale_omission"
+      ]
+     },
+     "originalTestsOnOriginalChecker": "survived",
+     "originalTestsOnHeadChecker": "survived",
+     "resolvedTestsOnHeadChecker": "killed",
+     "resolvedKillingTests": [
+      "test_ledger_preserves_other_lanes_history_and_drops_the_stale_omission"
+     ],
+     "matchesClaim": true
+    },
+    {
+     "id": "M21",
+     "claimed": {
+      "originalSuite": "survived",
+      "resolvedSuite": "killed",
+      "killingTests": [
+       "test_approved_guards_require_the_unchanged_independent_finding"
+      ]
+     },
+     "originalTestsOnOriginalChecker": "survived",
+     "originalTestsOnHeadChecker": "survived",
+     "resolvedTestsOnHeadChecker": "killed",
+     "resolvedKillingTests": [
+      "test_approved_guards_require_the_unchanged_independent_finding"
+     ],
+     "matchesClaim": true
+    },
+    {
+     "id": "M21b",
+     "claimed": {
+      "originalSuite": "survived",
+      "resolvedSuite": "killed",
+      "killingTests": [
+       "test_approved_guards_require_the_unchanged_independent_finding"
+      ]
+     },
+     "originalTestsOnOriginalChecker": "survived",
+     "originalTestsOnHeadChecker": "survived",
+     "resolvedTestsOnHeadChecker": "killed",
+     "resolvedKillingTests": [
+      "test_approved_guards_require_the_unchanged_independent_finding"
+     ],
+     "matchesClaim": true
+    },
+    {
+     "id": "M21c",
+     "claimed": {
+      "originalSuite": "survived",
+      "resolvedSuite": "killed",
+      "killingTests": [
+       "test_approved_guards_require_the_unchanged_independent_finding"
+      ]
+     },
+     "originalTestsOnOriginalChecker": "from-text occurs 0 times",
+     "originalTestsOnHeadChecker": "survived",
+     "resolvedTestsOnHeadChecker": "killed",
+     "resolvedKillingTests": [
+      "test_approved_guards_require_the_unchanged_independent_finding"
+     ],
+     "matchesClaim": true
+    },
+    {
+     "id": "M22",
+     "claimed": {
+      "originalSuite": "survived",
+      "resolvedSuite": "killed",
+      "killingTests": [
+       "test_approved_guards_require_the_unchanged_independent_finding"
+      ]
+     },
+     "originalTestsOnOriginalChecker": "survived",
+     "originalTestsOnHeadChecker": "survived",
+     "resolvedTestsOnHeadChecker": "killed",
+     "resolvedKillingTests": [
+      "test_approved_guards_require_the_unchanged_independent_finding"
+     ],
+     "matchesClaim": true
+    },
+    {
+     "id": "M22b",
+     "claimed": {
+      "originalSuite": "survived",
+      "resolvedSuite": "killed",
+      "killingTests": [
+       "test_approved_guards_require_the_unchanged_independent_finding"
+      ]
+     },
+     "originalTestsOnOriginalChecker": "survived",
+     "originalTestsOnHeadChecker": "survived",
+     "resolvedTestsOnHeadChecker": "killed",
+     "resolvedKillingTests": [
+      "test_approved_guards_require_the_unchanged_independent_finding"
+     ],
+     "matchesClaim": true
+    },
+    {
+     "id": "M23",
+     "claimed": {
+      "originalSuite": "survived",
+      "resolvedSuite": "killed",
+      "killingTests": [
+       "test_historical_crlf_binding_is_path_and_byte_specific"
+      ]
+     },
+     "originalTestsOnOriginalChecker": "survived",
+     "originalTestsOnHeadChecker": "survived",
+     "resolvedTestsOnHeadChecker": "killed",
+     "resolvedKillingTests": [
+      "test_historical_crlf_binding_is_path_and_byte_specific"
+     ],
+     "matchesClaim": true
+    },
+    {
+     "id": "M26",
+     "claimed": {
+      "originalSuite": "survived",
+      "resolvedSuite": "killed",
+      "killingTests": [
+       "test_prose_owner_with_a_prose_only_source_delta_must_change"
+      ]
+     },
+     "originalTestsOnOriginalChecker": "survived",
+     "originalTestsOnHeadChecker": "survived",
+     "resolvedTestsOnHeadChecker": "killed",
+     "resolvedKillingTests": [
+      "test_prose_owner_with_a_prose_only_source_delta_must_change"
+     ],
+     "matchesClaim": true
+    },
+    {
+     "id": "M27",
+     "claimed": {
+      "originalSuite": "survived",
+      "resolvedSuite": "killed",
+      "killingTests": [
+       "test_adopted_receipt_binds_the_pinned_independent_report_commit"
+      ]
+     },
+     "originalTestsOnOriginalChecker": "survived",
+     "originalTestsOnHeadChecker": "survived",
+     "resolvedTestsOnHeadChecker": "killed",
+     "resolvedKillingTests": [
+      "test_adopted_receipt_binds_the_pinned_independent_report_commit"
+     ],
+     "matchesClaim": true
+    },
+    {
+     "id": "M27b",
+     "claimed": {
+      "originalSuite": "survived",
+      "resolvedSuite": "killed",
+      "killingTests": [
+       "test_adopted_receipt_binds_the_pinned_independent_report_commit"
+      ]
+     },
+     "originalTestsOnOriginalChecker": "from-text occurs 0 times",
+     "originalTestsOnHeadChecker": "survived",
+     "resolvedTestsOnHeadChecker": "killed",
+     "resolvedKillingTests": [
+      "test_adopted_receipt_binds_the_pinned_independent_report_commit"
+     ],
+     "matchesClaim": true
+    },
+    {
+     "id": "M39",
+     "claimed": {
+      "originalSuite": "survived",
+      "resolvedSuite": "killed",
+      "killingTests": [
+       "test_russian_delta_map_and_dispositions_are_exact"
+      ]
+     },
+     "originalTestsOnOriginalChecker": "survived",
+     "originalTestsOnHeadChecker": "survived",
+     "resolvedTestsOnHeadChecker": "killed",
+     "resolvedKillingTests": [
+      "test_russian_delta_map_and_dispositions_are_exact"
+     ],
+     "matchesClaim": true
+    }
+   ]
+  },
+  "definitionCheck": "My review-001 evidence recorded mutant IDs and rule descriptions, not edit texts. The controller's reconstructions target the same rules as the descriptions (M01-M06b, M26, M39 drop the rule; M08, M10, M12 drop the named condition; M21/M22 drift registry finding/confidence; M23 drops the no-CR condition; M27 moves the pin). My independent variants use different textual forms, including half-condition and per-key loop mutants."
+ },
+ "auditProbes": {
+  "method": "Mutated copies of the checker run as full ledger closures (--revision delta head or a temporary probe commit, --decisions-revision ff6f67262d73630d208c5ecde75e6333fae1250e, --base b6329de4c0f024fee0f26ffdb5787c43ef8ae842, --ledger) inside the disposable clone; copies and the probe commit deleted afterwards.",
+  "probes": [
+   {
+    "id": "A1",
+    "probe": "A1-confidence-drift",
+    "checkerEdits": [
+     [
+      "\"kanji/坪.md\": [_guard(\"畝\", 0, \"F6\", \"medium\",",
+      "\"kanji/坪.md\": [_guard(\"畝\", 0, \"F6\", \"medium-high\","
+     ]
+    ],
+    "exitCode": 1,
+    "verifiedLedger": false,
+    "objects": 100,
+    "errors": [
+     "kanji/坪.md: Russian guard 畝 finding or confidence differs from independent review"
+    ]
+   },
+   {
+    "id": "A2",
+    "probe": "A2-confidence-drift-wiring-removed",
+    "checkerEdits": [
+     [
+      "\"kanji/坪.md\": [_guard(\"畝\", 0, \"F6\", \"medium\",",
+      "\"kanji/坪.md\": [_guard(\"畝\", 0, \"F6\", \"medium-high\","
+     ],
+     [
+      "errors += guard_evidence_errors(read_review) + guard_finding_errors(read_review)",
+      "errors += guard_evidence_errors(read_review)"
+     ]
+    ],
+    "exitCode": 0,
+    "verifiedLedger": true,
+    "objects": 100,
+    "errors": []
+   },
+   {
+    "id": "A3",
+    "probe": "A3-entry-moved-to-other-card",
+    "checkerEdits": [
+     [
+      "\"kanji/坪.md\": [_guard(",
+      "\"kanji/俵.md\": [_guard("
+     ]
+    ],
+    "exitCode": 1,
+    "verifiedLedger": false,
+    "objects": 100,
+    "errors": [
+     "kanji/俵.md: Russian guard 畝 no longer fits its approved position or target",
+     "kanji/坪.md: metadata differs from ordered presence-filtered target",
+     "kanji/俵.md: Russian guard 畝 finding or confidence differs from independent review"
+    ]
+   },
+   {
+    "id": "A4",
+    "probe": "A4-entry-moved-owner-location-unbound",
+    "checkerEdits": [
+     [
+      "\"kanji/坪.md\": [_guard(",
+      "\"kanji/俵.md\": [_guard("
+     ],
+     [
+      "(row.get(\"owner\"), row.get(\"value\"), str(row.get(\"location\", \"\")).split(\":\")[0], row.get(\"confidence\"))",
+      "(path.split(\"/\", 1)[1][:-3], row.get(\"value\"), path, row.get(\"confidence\"))"
+     ]
+    ],
+    "exitCode": 1,
+    "verifiedLedger": false,
+    "objects": 100,
+    "errors": [
+     "kanji/俵.md: Russian guard 畝 no longer fits its approved position or target",
+     "kanji/坪.md: metadata differs from ordered presence-filtered target"
+    ]
+   },
+   {
+    "id": "A5",
+    "probe": "A5-receipt-pin-mismatch",
+    "revision": "temporary unsigned commit in a disposable clone: receipt reviewReportCommit set to 40 zeros",
+    "checkerEdits": [],
+    "exitCode": 1,
+    "verifiedLedger": false,
+    "objects": 100,
+    "errors": [
+     "receipt independent report commit differs"
+    ]
+   },
+   {
+    "id": "A6",
+    "probe": "A6-receipt-pin-mismatch-wiring-removed",
+    "revision": "same temporary commit as A5",
+    "checkerEdits": [
+     [
+      "errors += acceptance_errors(base, rows, receipt, acceptance, independent) + report_pin_errors(receipt)",
+      "errors += acceptance_errors(base, rows, receipt, acceptance, independent)"
+     ]
+    ],
+    "exitCode": 0,
+    "verifiedLedger": true,
+    "objects": 100,
+    "errors": []
+   }
+  ],
+  "unitSuiteWithWiringRemoved": [
+   {
+    "id": "W1",
+    "edit": [
+     "errors += guard_evidence_errors(read_review) + guard_finding_errors(read_review)",
+     "errors += guard_evidence_errors(read_review)"
+    ],
+    "command": "python -X utf8 -B -m unittest discover -s tools -p test_w50_closure.py",
+    "exitCode": 0,
+    "result": "OK; 21 tests"
+   },
+   {
+    "id": "W2",
+    "edit": [
+     "errors += acceptance_errors(base, rows, receipt, acceptance, independent) + report_pin_errors(receipt)",
+     "errors += acceptance_errors(base, rows, receipt, acceptance, independent)"
+    ],
+    "command": "python -X utf8 -B -m unittest discover -s tools -p test_w50_closure.py",
+    "exitCode": 0,
+    "result": "OK; 21 tests"
+   }
+  ],
+  "cloneCleanAfter": true
+ },
+ "reconciliation": {
+  "pathSet": "git diff --name-only 89d2d399..b363c309 and b6329de4..06ac8e6a are the same 126 paths",
+  "pathsDifferingFromReviewedB363c309": [
+   "docs/translation-batches/w50-closure-check.py",
+   "docs/translation-batches/w50-reviewed-source.json",
+   "docs/translation-progress.json",
+   "docs/translation-tracking.json",
+   "manifest.json",
+   "tools/test_w50_closure.py"
+  ],
+  "mainDeltaSinceOldBaseline": {
+   "paths": 42,
+   "cardOrStrokePaths": 0,
+   "overlapWithW50Paths": [
+    "docs/translation-progress.json",
+    "docs/translation-tracking.json",
+    "manifest.json"
+   ],
+   "runtimeRoots": {
+    "articles": 4,
+    "grammar": 3
+   }
+  },
+  "checkerChangeInMerge": "ARTIFACTS += adoption-verification-002.json only; W48 precedent 47eab7f5 likewise added one ARTIFACTS line",
+  "receiptChange": {
+   "publishedBaseline": [
+    "89d2d3992c8d819f88fc499d391eee00b786cff3",
+    "b6329de4c0f024fee0f26ffdb5787c43ef8ae842"
+   ],
+   "otherKeysChanged": 0,
+   "reviewEvidencePaths": 15,
+   "allEvidencePathsExist": true,
+   "reviewReportCommit": "9a82188f082373b29faade26c982a24c840fabb9"
+  },
+  "tracking": {
+   "mainRecords": 7694,
+   "headRecords": 7772,
+   "appended": 78,
+   "appendedSorted": true,
+   "updated": 22,
+   "w50EqualPriorAdoption": 100,
+   "otherEqualMain": 7672,
+   "order": "main order followed by the 78 appended records",
+   "topLevelEqualMain": true,
+   "serialization": "json indent 1, ensure_ascii false, trailing LF (same as main)",
+   "w50RecordsCiteNeitherBase": true,
+   "rawSha256": "49e5717a0167ef420ffc7c830a737c9493d3c8ed2eb8b6d30465aecc3f0247e9"
+  },
+  "progress": {
+   "entries": 11051,
+   "orderEqualMain": true,
+   "w50EqualPriorAdoption": 100,
+   "otherEqualMain": 10951,
+   "changedTopLevelKeys": [
+    "adoptedEntries",
+    "russianContentVersion",
+    "statuses"
+   ],
+   "statuses": {
+    "main": {
+     "adopted": 7694,
+     "reviewed-current": 7208,
+     "source-changed": 486,
+     "pending": 3355,
+     "draft-reviewed-runtime-blocked": 2
+    },
+    "head": {
+     "adopted": 7772,
+     "reviewed-current": 7308,
+     "source-changed": 464,
+     "pending": 3277,
+     "draft-reviewed-runtime-blocked": 2
+    }
+   },
+   "rawSha256": "bf4ee88bb466163274b5fabbc1606f641dade276554049603e8c012f20e1a618"
+  },
+  "manifest": {
+   "mainFiles": 7689,
+   "headFiles": 7767,
+   "added": 78,
+   "changed": 21,
+   "removed": 0,
+   "unchangedRuntime": [
+    "words/およそ.md"
+   ],
+   "otherEqualMain": true,
+   "imagesScenesAndOtherTopLevelEqualMain": true,
+   "contentVersion": "f96bb52e72930051",
+   "progressRussianContentVersionMatches": true,
+   "rawSha256": "fd8ee31a0ee019fa2b31a5940aca24342c96ae7bb17b1c16bf9a43657f451918"
+  },
+  "omissionTotals": {
+   "oldBaseline": {
+    "omittedOptionalLinks": [
+     1094,
+     646
+    ],
+    "omittedQuizExclusions": [
+     248,
+     132
+    ],
+    "omittedQuizReadings": [
+     14,
+     12
+    ]
+   },
+   "main": {
+    "omittedOptionalLinks": [
+     1094,
+     646
+    ],
+    "omittedQuizExclusions": [
+     248,
+     132
+    ],
+    "omittedQuizReadings": [
+     14,
+     12
+    ]
+   },
+   "head": {
+    "omittedOptionalLinks": [
+     1108,
+     654
+    ],
+    "omittedQuizExclusions": [
+     257,
+     138
+    ],
+    "omittedQuizReadings": [
+     18,
+     14
+    ]
+   }
+  },
+  "identity": {
+   "runtimeRawEqualAccepted": [
+    100,
+    100
+   ],
+   "decisionsEqualAccepted": true,
+   "learnerArtifactsEqualReportCommit": [
+    7,
+    7
+   ]
+  },
+  "intakeRemeasuredOnMain": {
+   "recordsEqualFrozen": 100,
+   "classes": {
+    "copy": 30,
+    "link-only": 10,
+    "new": 48,
+    "presence-edit": 1,
+    "prose": 11
+   },
+   "disjointness": {
+    "W46": [],
+    "W48": [],
+    "W49": [],
+    "W51": [],
+    "formalNoun": []
+   },
+   "otherDifferences": [
+    "base",
+    "base-relative omission totals",
+    "projection (null on an actual base)"
+   ]
+  }
+ },
+ "newRecords": {
+  "w50-adoption-verification-002.json": {
+   "bytes": 9050,
+   "rawSha256": "0e813ca211d788abfe84bd29a9828080c03c8890afb13efbcc059f1322edb4d1",
+   "lf": true,
+   "verified": [
+    "4 artifactIdentities (git blob, raw sha256, crlf false) at 06ac8e6a",
+    "accounting before/after and 78/22/100/7672",
+    "omission before/cohort/removed/after",
+    "budget figures (reproduced twice at the delta head)",
+    "supersedes 001 raw 54921a48 unchanged",
+    "reconciliation path, manifest, progress and tracking counts",
+    "introducedBlobCount 146 (rev-list --objects 06ac8e6a ^b6329de4; 0 local-path flags)"
+   ]
+  },
+  "w50-technical-resolution-001.json": {
+   "bytes": 19437,
+   "rawSha256": "139253dc3d61b213756f18d762f625311c211538659d032e3a6db00c03150633",
+   "lf": true,
+   "verified": [
+    "measuredFiles hashes (checker, intake, test) at the delta head",
+    "originalSuite raw 72e8d9a2 = b363c309 test file",
+    "review-001 report and evidence raw hashes unchanged at the delta head",
+    "verification-002 raw hash",
+    "20 mutant claims replayed exactly (controllerMutantReplay)",
+    "killing-test names exist and are the tests that kill my independent variants"
+   ]
+  }
+ },
+ "checks": [
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p test_w50_closure.py",
+   "revision": "b13d8053ca7ae5e83c51a65925dd3d44b111fe45",
+   "exitCode": 0,
+   "result": "OK; 21 tests"
+  },
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p test_*.py",
+   "revision": "b13d8053ca7ae5e83c51a65925dd3d44b111fe45",
+   "exitCode": 0,
+   "result": "OK; 842 tests (171 s)"
+  },
+  {
+   "command": "python -X utf8 -B tools\\validate.py",
+   "revision": "b13d8053ca7ae5e83c51a65925dd3d44b111fe45",
+   "exitCode": 0,
+   "result": "0 error(s)"
+  },
+  {
+   "command": "python -X utf8 -B docs\\translation-batches\\w50-closure-check.py --revision b13d8053ca7ae5e83c51a65925dd3d44b111fe45 --decisions-revision ff6f67262d73630d208c5ecde75e6333fae1250e --base b6329de4c0f024fee0f26ffdb5787c43ef8ae842 --ledger --output [local temporary path]",
+   "exitCode": 0,
+   "objects": 100,
+   "verifiedLedger": true,
+   "errors": []
+  },
+  {
+   "command": "python -X utf8 -B docs\\translation-batches\\w50-intake.py --base b6329de4c0f024fee0f26ffdb5787c43ef8ae842 --output [local temporary path]",
+   "exitCode": 0,
+   "result": "records equal the frozen intake; disjointness empty"
+  },
+  {
+   "command": "python -X utf8 -B tools\\build_manifest.py",
+   "revision": "b13d8053ca7ae5e83c51a65925dd3d44b111fe45",
+   "exitCode": 0,
+   "result": "7772 files incl. 3 images, 2 scene catalogs; version f96bb52e72930051; git diff --quiet manifest.json exit 0"
+  },
+  {
+   "command": "python -X utf8 -B tools\\translation_progress.py report --before docs\\translation-batches\\w1-en-6af98cb-inventory.json --after docs\\translation-batches\\w1-en-d63eadf-inventory.json --ledger docs\\translation-tracking.json --russian-root . --output [local temporary path]",
+   "exitCode": 0,
+   "result": "raw sha256 bf4ee88b... equals committed docs/translation-progress.json"
+  },
+  {
+   "command": "python -X utf8 -B tools\\check_content_budget.py (twice)",
+   "revision": "b13d8053ca7ae5e83c51a65925dd3d44b111fe45",
+   "exitCode": 0,
+   "result": {
+    "files": 7781,
+    "entries": 7790,
+    "retainedBytes": 28666205,
+    "inflatedBytes": 28684369,
+    "localZipBytes": 12322693,
+    "listeningTaskMediaBytes": 0,
+    "identicalRuns": true
+   }
+  },
+  {
+   "command": "git diff --check b6329de4c0f024fee0f26ffdb5787c43ef8ae842 b13d8053ca7ae5e83c51a65925dd3d44b111fe45",
+   "exitCode": 0
+  },
+  {
+   "command": "git log --format='%H %G? %GK' b363c309..b13d8053 (W50 commits)",
+   "result": "4 commits, all G 9D94B9D311BD26A7"
+  },
+  {
+   "command": "git branch -r --contains 06ac8e6a / b13d8053",
+   "result": "none (unpublished)"
+  }
+ ],
+ "hygiene": {
+  "introducedBlobs": {
+   "06ac8e6a": 146,
+   "b13d8053": 148
+  },
+  "method": "rev-list --objects <rev> ^b6329de4c0f024fee0f26ffdb5787c43ef8ae842",
+  "localPathFlags": 0,
+  "placeholderOccurrences": {
+   "06ac8e6a": 12,
+   "b13d8053": 15
+  },
+  "note": "Branch names such as romanko-microsoft-w50-card-author in quoted command returns are not local paths."
+ },
+ "limits": [
+  "Bounded to the delta; learner semantics and unchanged review-001 areas were not re-reviewed.",
+  "Mutation testing covers only the listed single-text mutants; it is evidence of test sensitivity, not proof of completeness.",
+  "Audit-level wiring is evidenced by ledger-closure probes in a disposable clone, not by the unit suite (O2).",
+  "Private event-log contents remain UNVERIFIED as in review 001.",
+  "No device, media, activation, checkpoint or release authority."
+ ]
+}

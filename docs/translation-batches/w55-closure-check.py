@@ -68,7 +68,13 @@ GLOSS_SPANS = {
     },
     "tendency-noun-suffixes-gatai-undeniable-fact": ADDED_SPAN,
 }
-REVIEW_PIN = None
+REVIEW_PIN = {
+    "reviewer": "dcaab69a-82ec-4bf6-9d2d-eaf9d809163a",
+    "revision": "ffc8a04eb027f6f712aaa34214aa3f0387dbffad",
+    "tree": "23f8a636340c85d9f1a596a3e2f62f89856b2bf0",
+    "proposalSha256": "9bf5612e222d2c6f39386603581315e2fea63e193617e96ef39f1663b335f7a7",
+    "cueRegistrySha256": "d17d43c1192765d6f5182ffd6342fa7afe2d81b7e036250b7fb8976a3b2d2580",
+}
 JAPANESE = re.compile(r"[ぁ-ゖァ-ヺ一-龯々〆ー]+")
 RUSSIAN = re.compile("[А-Яа-яЁё]")
 LINK = re.compile(r"(?<!!)\[([^]]*)\]\(([^()\s]+)\)")
