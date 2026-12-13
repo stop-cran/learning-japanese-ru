@@ -551,7 +551,7 @@ class W49Adoption(unittest.TestCase):
         report = "docs/translation-batches/w49-learner-review-001.md"
         registry_path = "docs/translation-batches/w49-reviewer-cues-001.json"
         proposal_path = "docs/translation-batches/w49-vocabulary-proposal-001.json"
-        registry = {"reviewedRevision": revision, "sets": {PASSIVE: [
+        registry = {"reviewer": "independent", "reviewedRevision": revision, "reviewedTree": tree, "sets": {PASSIVE: [
             {"exerciseIds": ["one"], "cueSha256": sha256("Определите.".encode()).hexdigest()}]}}
         registry_raw, proposal_raw = encoded(registry), b'{"reviewer":"independent","exercises":[]}\n'
         artifacts = {report: b"bounded review\n", registry_path: registry_raw, proposal_path: proposal_raw}
@@ -560,15 +560,26 @@ class W49Adoption(unittest.TestCase):
                    "reviewedTree": tree, "reviewEvidence": [report], "controllerResolution": report,
                    "proposal": {"path": proposal_path, "rawBytes": len(proposal_raw),
                                 "rawSha256": sha256(proposal_raw).hexdigest()}}
-        cues = {"reviewer": "independent", "reviewedRevision": revision, "reviewEvidence": [report, registry_path],
+        cues = {"reviewer": "independent", "reviewedRevision": revision, "reviewedTree": tree,
+                "reviewEvidence": [report, registry_path],
                 "derivedFrom": {"path": registry_path, "rawSha256": sha256(registry_raw).hexdigest()},
                 "sets": deepcopy(registry["sets"])}
         russian = {p: b"reviewed\n" for p in NEW + OWNERS}
         reviewed = {"revision": revision, "tree": tree, "ancestor": True, "files": deepcopy(russian)}
-        pin = {"revision": revision, "tree": tree, "proposalSha256": sha256(proposal_raw).hexdigest(),
+        pin = {"reviewer": "independent", "revision": revision, "tree": tree,
+               "proposalSha256": sha256(proposal_raw).hexdigest(),
                "cueRegistrySha256": sha256(registry_raw).hexdigest()}
         args = [receipt, cues, artifacts, reviewed, russian, pin]
         self.assertEqual(invoke(self, "provenance_errors", *args), [])
+        for field, value in (("reviewer", "other-reviewer"), ("reviewer", None),
+                             ("reviewedTree", "c" * 40), ("reviewedTree", None)):
+            changed = deepcopy(args)
+            if value is None:
+                changed[1].pop(field)
+            else:
+                changed[1][field] = value
+            with self.subTest(field=field, value=value):
+                self.assertTrue(invoke(self, "provenance_errors", *changed))
         for mutate in (lambda a: a.__setitem__(5, None), lambda a: a[3].update(ancestor=False),
                        lambda a: a[4].update({OWNERS[-1]: b"unreviewed reason\n"}),
                        lambda a: a[0].update(reviewEvidence=[]), lambda a: a[2].clear()):

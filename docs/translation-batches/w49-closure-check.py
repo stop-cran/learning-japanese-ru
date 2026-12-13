@@ -82,7 +82,13 @@ SPAN_EXCEPTIONS = {
     ),
 }
 W47_REVIEWED = "d96a019756ffe154d33a52aa62ef58977ebdd6f1"
-REVIEW_PIN = None
+REVIEW_PIN = {
+    "revision": "ba51a7ca1f8d9a3a61d066e3a01f1524ce61dc4e",
+    "tree": "728977276a71b0c29276a876a79817587e3e2578",
+    "reviewer": "366acb7a-6464-4557-92c3-450fa210d33c",
+    "proposalSha256": "f51d008e81eb227ed81ac273340fddac7532b212459592734e778db112773c6c",
+    "cueRegistrySha256": "434e2713bcb7140e39d8ce92e8801ddab1f049ae44f4c40cbb9a67c0df464253",
+}
 JAPANESE = re.compile(r"[ぁ-ゖァ-ヺ一-龯々〆ー]+")
 RUSSIAN = re.compile("[А-Яа-яЁё]")
 LINK = re.compile(r"(?<!!)\[[^]\n]*\]\(([^()\s]+)\)")
@@ -395,8 +401,10 @@ def provenance_errors(receipt, cue_review, artifacts, reviewed, russian, pin):
         errors.append("candidate learner bytes differ from the independent review snapshot")
     if cue_review is None:
         return errors + ["missing independent cue registry provenance"]
-    if not cue_review.get("reviewer") or cue_review.get("reviewedRevision") != pin["revision"]:
-        errors.append("cue review must name the independent reviewer and accepted revision")
+    if (cue_review.get("reviewer") != pin["reviewer"]
+            or cue_review.get("reviewedRevision") != pin["revision"]
+            or cue_review.get("reviewedTree") != pin["tree"]):
+        errors.append("cue review must match the independent reviewer, accepted revision and tree")
     cue_evidence = cue_review.get("reviewEvidence") or []
     errors.extend(f"cue review evidence {p!r} is not committed" for p in cue_evidence if p not in artifacts)
     derived = cue_review.get("derivedFrom") or {}
