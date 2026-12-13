@@ -23,7 +23,17 @@ RECEIPT = "docs/translation-batches/w46-reviewed-source.json"
 ACCEPTANCE = "docs/translation-batches/w46-learner-acceptance.json"
 REVIEW_REPORT_COMMIT = None
 # Exact parent-approved values only; each entry binds position and independent evidence.
-GUARD_AMENDMENTS = {}
+GUARD_AMENDMENTS = {
+    "kanji/秀.md": [{
+        "value": "勝",
+        "position": 8,
+        "review": "docs/translation-batches/w46-learner-result-001.json",
+        "reviewRawSha256": "c148c1828c6f218c4f3d41683f531c6c2699ab47b903c8d89e228d2e71e74ee6",
+        "reason": "Risk: превосходить in the accepted title of 勝 fits the taught 秀でる surpass/superior sense; 秀 has the title выдающийся; превосходный.",
+        "confidence": "medium",
+        "qualification": "Parent-approved conservative direct answer protection, not Japanese equivalence; ordinary quiz incidence and runtime presentation were not tested.",
+    }],
+}
 
 
 def guard_evidence_errors(read):

@@ -169,6 +169,25 @@ evidence path and raw hash, with rejecting mutation controls. No transitive
 guard closure is authorized. Android treats exclusions symmetrically; the
 direction stored in a card is still an exact approved owner/value.
 
+### Exact post-review amendment
+
+After independent finding F1 at `0bc0c6a4d81f776d0f20b95f570275ca3d0489a3`,
+the parent approved only `kanji/秀.md: quiz_exclusions` → `勝`, appended at
+zero-based index 8 after `優, 傑, 英, 凌, 超, 越, 才, 最`. The original eight
+values remain ordered; `kanji/勝.md` remains untouched. Neither member is
+a fixed distractor of the other.
+
+The registry binds [the original independent result](w46-learner-result-001.json)
+with raw SHA-256
+`c148c1828c6f218c4f3d41683f531c6c2699ab47b903c8d89e228d2e71e74ee6`.
+The direct taught `秀でる` / `勝る` surpass-superior overlap supports conservative
+Russian answer protection; the adjective/verb distinction limits confidence.
+This is not Japanese equivalence or an observed runtime collision. Ordinary
+quiz incidence remains unverified. No other proposed guards were approved.
+The same author applies the metadata and disposition change, and the same
+learner reviewer rechecks only changed or still-unverified material before
+issuing acceptance.
+
 ## Bounded implementation plan and lane gates
 
 1. Prepare the immutable intake, checker, mutation tests and this contract;

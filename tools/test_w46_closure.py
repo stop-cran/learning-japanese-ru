@@ -131,6 +131,38 @@ class W46Closure(unittest.TestCase):
         self.assertTrue(evidence(lambda path: b"changed"))
         self.assertTrue(evidence(lambda path: None))
 
+    def test_approved_shu_guard_requires_only_katsu_after_the_eight_retained_values(self):
+        source = ("---\nkanji: 秀\ntitle: excel; outstanding\n"
+                  "quiz_exclusions: [優, 傑, 英, 卓, 凌, 超, 越, 才, 最]\n"
+                  "distractors: [木, 私, 秒]\n---\n秀\n").encode()
+        guards = "[優, 傑, 英, 凌, 超, 越, 才, 最, 勝]"
+        good = source.replace(b"title: excel; outstanding", "title: выдающийся; превосходный".encode()).replace(
+            "[優, 傑, 英, 卓, 凌, 超, 越, 才, 最]".encode(), guards.encode())
+        present = {f"kanji/{char}.md" for char in "秀優傑英凌超越才最勝木私秒少"}
+        check = lambda raw, inventory=present: self.check["new_card"]("kanji/秀.md", source, raw, inventory)
+        errors, row = check(good)
+        self.assertEqual(errors, [])
+        self.assertEqual(row["omittedQuizExclusions"], ["卓"])
+        for bad in (
+                "[優, 傑, 英, 凌, 超, 越, 才, 最]",
+                "[優, 傑, 英, 凌, 超, 越, 才, 勝, 最]",
+                "[優, 傑, 英, 凌, 超, 越, 才, 最, 勝, 勝]",
+                "[優, 傑, 英, 凌, 超, 越, 才, 最, 勝, 少]",
+                "[優, 傑, 英, 凌, 超, 越, 才, 最, 少]",
+                "[優, 傑, 英, 卓, 凌, 超, 越, 才, 最, 勝]"):
+            with self.subTest(guards=bad):
+                self.assertTrue(check(good.replace(guards.encode(), bad.encode()))[0])
+        self.assertTrue(check(good, present - {"kanji/勝.md"})[0])
+        self.assertFalse(self.check["allowed"]("kanji/勝.md", True))
+
+    def test_approved_shu_guard_requires_the_unchanged_independent_finding(self):
+        path = "docs/translation-batches/w46-learner-result-001.json"
+        raw = (SCRIPT.parents[2] / path).read_bytes()
+        evidence = self.check["guard_evidence_errors"]
+        self.assertEqual(evidence(lambda requested: raw if requested == path else None), [])
+        self.assertTrue(evidence(lambda requested: raw + b"\n" if requested == path else None))
+        self.assertTrue(evidence(lambda requested: None))
+
     def test_exact_word_proof_preserves_labeled_reading_layout_and_rejects_changed_readings(self):
         accepted = ("---\nword: 紺\ntitle: navy blue\n---\n"
                     "- 紺色です。\n  こんいろです。\n紺 is the character.\n").encode()
