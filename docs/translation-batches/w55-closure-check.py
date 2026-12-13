@@ -35,7 +35,39 @@ SCOPE = "docs/translation-batches/w55-grammar-scope.json"
 CHANGES = "docs/translation-batches/w55-span-changes.json"
 CUES = "docs/translation-batches/w55-cue-review.json"
 ACCEPTED = "docs/translation-batches/w55-grammar-reviewed-source.json"
-SPAN_EXCEPTIONS = {}
+SPAN_EXCEPTIONS = {
+    SET: (
+        ("tendency-noun-suffixes-gachi-sickly-child", "remove", 12, 14, "よく"),
+        ("tendency-noun-suffixes-gachi-father-away", "remove", 5, 8, "多くて"),
+        ("tendency-noun-suffixes-gimi-hoarse", "remove", 4, 6, "少し"),
+        ("tendency-noun-suffixes-gimi-tired", "remove", 15, 17, "少し"),
+        ("tendency-noun-suffixes-gimi-weight", "remove", 13, 15, "少し"),
+        ("tendency-noun-suffixes-gimi-nervous", "remove", 14, 16, "少し"),
+        ("tendency-noun-suffixes-ppanashi-standing", "remove", 12, 15, "ずっと"),
+        ("tendency-noun-suffixes-sa-lake-depth", "remove", 17, 19, "ある"),
+        ("tendency-noun-suffixes-sa-parcel-weight", "remove", 8, 11, "量って"),
+        ("tendency-noun-suffixes-teki-japanese-style", "remove", 5, 8, "とても"),
+        ("tendency-noun-suffixes-muke-kids-show", "remove", 9, 13, "作られた"),
+        ("tendency-noun-suffixes-muke-export", "remove", 21, 26, "輸出される"),
+        ("tendency-noun-suffixes-muke-overseas-subtitles", "remove", 14, 16, "字幕"),
+        ("tendency-noun-suffixes-muke-overseas-subtitles", "remove", 17, 20, "付けて"),
+        ("tendency-noun-suffixes-muke-briefing", "remove", 22, 29, "参加できません"),
+        ("tendency-noun-suffixes-gatai-undeniable-fact", "add", 16, 18, "いた"),
+    ),
+}
+ADDED_SPAN = {"start": 16, "end": 18, "text": "いた", "reading": "いた",
+              "headword": "いる", "gloss": "находиться (здесь — прошедшее время)"}
+GLOSS_SPANS = {
+    "tendency-noun-suffixes-gata-blood-type": {
+        "start": 8, "end": 12, "text": "もらった", "reading": "もらった", "headword": "もらう",
+        "gloss": "получать (услугу); здесь — прошедшее время",
+    },
+    "tendency-noun-suffixes-mi-painkiller": {
+        "start": 14, "end": 18, "text": "もらった", "reading": "もらった", "headword": "もらう",
+        "gloss": "получить",
+    },
+    "tendency-noun-suffixes-gatai-undeniable-fact": ADDED_SPAN,
+}
 REVIEW_PIN = None
 JAPANESE = re.compile(r"[ぁ-ゖァ-ヺ一-龯々〆ー]+")
 RUSSIAN = re.compile("[А-Яа-яЁё]")
@@ -57,6 +89,9 @@ def span_change_errors(changes, final):
             errors.append(f"{path}: unregistered span change")
         if final and actual != allowed:
             errors.append(f"{path}: reviewed span exceptions are not exactly recorded")
+        errors.extend(f"{change.get('exerciseId')}: added lexical span fields differ from the approved occurrence"
+                      for change in changes.get(path, [])
+                      if change.get("op") == "add" and change.get("span") != ADDED_SPAN)
     return errors
 
 
@@ -170,6 +205,9 @@ def check_set(path, source, russian, changes, available, registry=None):
                       for problem in COMMON["vocabulary_problems"](exercise, COMMON["ROOT"]))
         if any("word" in span for span in exercise.get("vocabulary", {}).get("spans", [])):
             errors.append(f"{exercise['id']}: word links are outside W55")
+        expected = GLOSS_SPANS.get(exercise["id"])
+        if expected is not None and expected not in exercise.get("vocabulary", {}).get("spans", []):
+            errors.append(f"{exercise['id']}: occurrence-specific reviewed gloss or retained span differs")
     before = COMMON["canonical"](COMMON["projection"](adjusted, (), []))
     after = COMMON["canonical"](COMMON["projection"](russian, (), []))
     partitions = REUSE["partitions"](russian["exercises"])

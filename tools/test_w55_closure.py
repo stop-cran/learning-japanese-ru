@@ -177,7 +177,84 @@ class W55ImmutableScope(unittest.TestCase):
                   "span": {"start": 0, "end": 1, "text": "私"}}
         self.assertTrue(invoke(self, "span_change_errors", {SET: [change]}, False))
         self.assertTrue(invoke(self, "span_change_errors", {"grammar/other.json": []}, False))
-        self.assertEqual(invoke(self, "span_change_errors", {SET: []}, True), [])
+        self.assertTrue(invoke(self, "span_change_errors", {SET: []}, True))
+
+    def test_answer_bearing_removal_is_exact_and_does_not_remove_other_occurrences(self):
+        span = {"start": 12, "end": 14, "text": "よく", "reading": "よく",
+                "headword": "よく", "gloss": "often"}
+        identity = "tendency-noun-suffixes-gachi-sickly-child"
+        source = {"exercises": [
+            {"id": identity, "vocabulary": {"spans": [deepcopy(span)]}},
+            {"id": "retaining-control", "vocabulary": {"spans": [deepcopy(span)]}},
+        ]}
+        original = deepcopy(source)
+        change = {"exerciseId": identity, "op": "remove", "span": deepcopy(span),
+                  "reason": "Frequency gives the tested distinction.", "finding": "W55-F1"}
+        adjusted, errors = invoke(self, "adjusted_source", SET, source, [change], set())
+        self.assertEqual(errors, [])
+        self.assertEqual(adjusted["exercises"][0]["vocabulary"]["spans"], [])
+        self.assertEqual(adjusted["exercises"][1]["vocabulary"]["spans"], [span])
+        self.assertEqual(source, original)
+        self.assertTrue(invoke(self, "span_change_errors", {SET: [change]}, True))
+        for field, value in (("exerciseId", "retaining-control"), ("reason", ""), ("finding", "")):
+            altered = deepcopy(change)
+            altered[field] = value
+            with self.subTest(field=field):
+                self.assertTrue(invoke(self, "adjusted_source", SET, source, [altered], set())[1])
+        for field, value in (("gloss", "часто"), ("reading", "よい"), ("end", 15)):
+            altered = deepcopy(change)
+            altered["span"][field] = value
+            with self.subTest(spanField=field):
+                self.assertTrue(invoke(self, "adjusted_source", SET, source, [altered], set())[1])
+        self.assertTrue(invoke(self, "adjusted_source", SET, source, [change, change], set())[1])
+
+    def test_added_lexical_hint_requires_the_exact_reviewed_fields_without_a_button(self):
+        identity = "tendency-noun-suffixes-gatai-undeniable-fact"
+        kept = {"start": 0, "end": 2, "text": "現場", "reading": "げんば",
+                "headword": "現場", "gloss": "scene"}
+        added = {"start": 16, "end": 18, "text": "いた", "reading": "いた",
+                 "headword": "いる", "gloss": "находиться (здесь — прошедшее время)"}
+        source = {"exercises": [{"id": identity, "vocabulary": {"spans": [kept]}}]}
+        change = {"exerciseId": identity, "op": "add", "span": deepcopy(added),
+                  "reason": "Missing lexical presence verb.", "finding": "W55-F3"}
+        adjusted, errors = invoke(self, "adjusted_source", SET, source, [change], set())
+        self.assertEqual(errors, [])
+        self.assertEqual(adjusted["exercises"][0]["vocabulary"]["spans"], [kept, added])
+        for field, value in (("reading", "いった"), ("headword", "行く"), ("gloss", "находилась"),
+                             ("word", "いる"), ("start", 15), ("end", 19)):
+            altered = deepcopy(change)
+            altered["span"][field] = value
+            with self.subTest(field=field):
+                self.assertTrue(invoke(self, "adjusted_source", SET, source, [altered], set())[1])
+
+    def test_auxiliary_gloss_is_corrected_without_changing_lexical_receipt(self):
+        source, russian = grammar_fixture()
+        source_template, russian_template = source["exercises"][0], russian["exercises"][0]
+        source["exercises"], russian["exercises"] = [], []
+        examples = [
+            ("tendency-noun-suffixes-gata-blood-type", "____を調べてもらった。", 8, 12,
+             "получать (услугу); здесь — прошедшее время"),
+            ("tendency-noun-suffixes-mi-painkiller", "歯医者で、____止めの薬をもらった。", 14, 18, "получить"),
+        ]
+        for identity, prompt, start, end, gloss in examples:
+            for data, template, text in ((source, source_template, "receive"), (russian, russian_template, gloss)):
+                exercise = deepcopy(template)
+                exercise.update(id=identity, prompt=prompt, vocabulary={
+                    "schemaVersion": 1, "promptSha256": sha256(prompt.encode()).hexdigest(),
+                    "spans": [{"start": start, "end": end, "text": "もらった", "reading": "もらった",
+                               "headword": "もらう", "gloss": text}],
+                })
+                data["exercises"].append(exercise)
+        available = {"tendency-noun-suffixes-tendency"}
+        self.assertEqual(invoke(self, "check_set", SET, source, russian, [], available)[1], [])
+        for index, gloss in ((0, "получить"), (1, examples[0][-1])):
+            altered = deepcopy(russian)
+            altered["exercises"][index]["vocabulary"]["spans"][0]["gloss"] = gloss
+            with self.subTest(index=index):
+                self.assertTrue(invoke(self, "check_set", SET, source, altered, [], available)[1])
+        altered = deepcopy(russian)
+        altered["exercises"][0]["vocabulary"]["spans"] = []
+        self.assertTrue(invoke(self, "check_set", SET, source, altered, [], available)[1])
 
     def test_reviewed_cue_bytes_and_exact_membership_are_bound(self):
         source, russian = grammar_fixture()
