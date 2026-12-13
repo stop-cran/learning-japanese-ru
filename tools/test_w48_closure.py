@@ -299,6 +299,15 @@ class W48Closure(unittest.TestCase):
                            ("deviceMediaReleaseOrOrdinaryActivationApproval", True)):
             self.assertTrue(check(receipt | {"authority": receipt["authority"] | {key: value}}, acceptance))
 
+    def test_scope_rejects_unregistered_w48_prefixed_artifacts(self):
+        for ledger in (False, True):
+            for path in ("docs/translation-batches/w48-unexpected.json",
+                         "docs/translation-batches/w48-unreviewed.py",
+                         "docs/translation-batches/w48-technical-review-999.md",
+                         "docs/translation-batches/w48-author-decisions.json.bak"):
+                with self.subTest(path=path, ledger=ledger):
+                    self.assertFalse(self.check["allowed"](path, ledger))
+
 
 if __name__ == "__main__":
     unittest.main()

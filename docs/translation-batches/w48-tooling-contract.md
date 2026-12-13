@@ -240,6 +240,14 @@ Tooling interfaces remain the established ones:
 bounded runtime and, only with `ledger=True`, independent acceptance and the
 exact history-preserving tracking mutation.
 
+The adoption checker pins independent acceptance commit
+`c6f261f9200cd0455d4eeb00bd7eeda38bed566a`. Its `ARTIFACTS` set enumerates
+the exact W48 evidence and tooling paths; a `w48-` filename prefix alone is
+not permission to add an unreviewed artifact. This carries forward W46's
+observed scope-hardening correction: the W48 regression first rejected the
+old prefix-based behavior in all eight negative cases. Accepted runtime and
+author decisions are unchanged by this tooling correction.
+
 `w48-author-decisions.json` uses `batch: "W48"`, initial `base`
 `e799afccfcaac20945853488c94c740fd96cde6c`, fixed `source`, and `cards`
 containing exactly the 66 lesson paths. Every entry needs a nonempty

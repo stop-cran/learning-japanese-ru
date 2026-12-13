@@ -24,7 +24,32 @@ INTAKE_HASH = "8041ea68e89248c62356fafc3599a59780bea48eaba1363c87f12e3c24ddc45e"
 DECISIONS = "docs/translation-batches/w48-author-decisions.json"
 RECEIPT = "docs/translation-batches/w48-reviewed-source.json"
 ACCEPTANCE = "docs/translation-batches/w48-learner-acceptance.json"
-REVIEW_REPORT_COMMIT = None
+REVIEW_REPORT_COMMIT = "c6f261f9200cd0455d4eeb00bd7eeda38bed566a"
+ARTIFACTS = {INTAKE, DECISIONS, RECEIPT, ACCEPTANCE} | {
+    f"docs/translation-batches/{name}" for name in (
+        "w48-adoption-verification-001.json",
+        "w48-closure-check.py",
+        "w48-controller-author-launch-001.json",
+        "w48-controller-delta-read-provenance-002.json",
+        "w48-controller-learner-read-provenance-001.json",
+        "w48-controller-preflight-001.json",
+        "w48-controller-read-provenance-001.json",
+        "w48-intake.py",
+        "w48-learner-coverage-001.json",
+        "w48-learner-recheck-002-coverage.json",
+        "w48-learner-recheck-002-result.json",
+        "w48-learner-recheck-002.md",
+        "w48-learner-result-001.json",
+        "w48-learner-review-001.md",
+        "w48-reconciliation.md",
+        "w48-technical-evidence-001.json",
+        "w48-technical-recheck-002-evidence.json",
+        "w48-technical-recheck-002.md",
+        "w48-technical-resolution-001.json",
+        "w48-technical-review-001.md",
+        "w48-tooling-contract.md",
+    )
+}
 # Exact parent-approved values only; each entry binds position and independent evidence.
 _REVIEW = {
     "review": "docs/translation-batches/w48-learner-result-001.json",
@@ -165,7 +190,7 @@ def acceptance_errors(base, rows, receipt, acceptance, independent):
 
 
 def allowed(path, ledger):
-    if path in RUNTIME or path == "tools/test_w48_closure.py" or path.startswith("docs/translation-batches/w48-"):
+    if path in RUNTIME or path == "tools/test_w48_closure.py" or path in ARTIFACTS:
         return True
     return ledger and path in (I["TRACKING"], I["PROGRESS"], "manifest.json")
 
