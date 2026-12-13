@@ -1,0 +1,128 @@
+{
+  "record": "W57 typed predecessor-clearance correction; no learner acceptance",
+  "baseCommit": "4329e08ce96e198528d3afc25aa2e8e1487f1ed8",
+  "reason": "The released W55 technical subject is a Git tree. Requiring a commit-like revision field would lose its actual type or reject the genuine clearance.",
+  "change": "An explicitly supplied w55TechnicalClearedTree is checked as the technical gate identifier; legacy revision-only records retain their behavior. Invalid explicit trees cannot fall back to a revision.",
+  "gate": {
+    "coordinatorEventId": "461dcbc4-8f35-4d44-b3ff-fcea009eb960",
+    "w55TechnicalClearedTree": "d3dd15d8b123fb4284c831bdbdc6da3b9ef59bf0",
+    "w55TechnicalClearedRevision": null,
+    "supportingRecord": {
+      "revision": "2cf9fa7238659d13c594265ebc6eb0ca080ab954",
+      "path": "docs/translation-batches/w55-technical-review-002.md"
+    }
+  },
+  "commands": [
+    {
+      "shellId": "288",
+      "exitCode": 1,
+      "command": "python -X utf8 -B -m unittest tools.test_w57_closure.W57Adoption.test_tree_bound_predecessor_clearance_needs_no_invented_commit tools.test_w57_closure.W57Adoption.test_explicit_invalid_clearance_tree_cannot_fall_back_to_a_revision -q",
+      "toolCallId": "call_AiqOs5x2Q522K4XvRu8YYuns",
+      "startEventId": "7346c486-a0df-4c4f-8ac1-28da12c5e0a2",
+      "completeEventId": "f7745a13-30ec-481e-a522-51f59604e06c",
+      "startedAt": "2026-12-13T12:34:22.564Z",
+      "completedAt": "2026-12-13T12:34:26.829Z",
+      "commandUtf8": {
+        "rawBytes": 233,
+        "rawSha256": "5768503f4ad8fe9a664c72edfa8e799fe6cea31123e029b75b245b31d7e2d14d"
+      },
+      "canonicalReturnedContentUtf8": {
+        "rawBytes": 4974,
+        "rawSha256": "fae122a9dbb437f61bd692c8db0b4e343edc666c4229c98f9fc19f372d96d98d"
+      },
+      "testRuns": [
+        {
+          "tests": 2,
+          "elapsedPrinted": "0.003s",
+          "resultPrinted": "FAILED (failures=6)"
+        }
+      ]
+    },
+    {
+      "shellId": "290",
+      "exitCode": 0,
+      "command": "@'\nimport os\nimport runpy\nimport subprocess\nfrom pathlib import Path\nroot=Path.cwd()\ncheck=runpy.run_path(str(root/'docs'/'translation-batches'/'w57-closure-check.py'))\nscope=__import__('json').loads((root/'docs'/'translation-batches'/'w57-grammar-scope.json').read_bytes())\ntree='d3dd15d8b123fb4284c831bdbdc6da3b9ef59bf0'\nassert subprocess.check_output(['git','cat-file','-t',tree],text=True).strip()=='tree'\nassert check['phase_errors'](scope,'learner')\nscope['w55TechnicalClearedTree']=tree\nassert check['phase_errors'](scope,'learner')==[]\nassert scope['w55TechnicalClearedRevision'] is None\nassert check['phase_errors'](scope,'ledger')\nprint('Actual W55 object is a tree; typed learner gate accepted; adoption still blocked; no scope written.')\nos.environ['PATH']=''\nimport unittest\nsuite=unittest.defaultTestLoader.loadTestsFromName('tools.test_w57_closure')\nresult=unittest.TextTestRunner(verbosity=0).run(suite)\nraise SystemExit(not result.wasSuccessful())\n'@ | python -X utf8 -B -",
+      "toolCallId": "call_92rE2Q5L1SGvSsFqRNHLvqg3",
+      "startEventId": "db15572b-847e-4d19-8d3c-186ccecc5dc5",
+      "completeEventId": "d38619bb-5fd7-4a48-a061-61cc5ca272ee",
+      "startedAt": "2026-12-13T12:34:46.473Z",
+      "completedAt": "2026-12-13T12:34:48.895Z",
+      "commandUtf8": {
+        "rawBytes": 989,
+        "rawSha256": "081ddbf6200d69025b8a0f39361b75af341ee3153cb0e73dbb950d99cddf1496"
+      },
+      "canonicalReturnedContentUtf8": {
+        "rawBytes": 239,
+        "rawSha256": "3c9b082e47b4f5085cb71a36999034123aa6b284be5888610b05f851f46b9241"
+      },
+      "testRuns": [
+        {
+          "tests": 30,
+          "elapsedPrinted": "0.060s",
+          "resultPrinted": "OK"
+        }
+      ]
+    },
+    {
+      "shellId": "289",
+      "exitCode": 0,
+      "command": "python -X utf8 -B -m unittest tools.test_w39_closure tools.test_w53_closure tools.test_w57_closure -q && git --no-pager diff --check",
+      "toolCallId": "call_i2cuc4a58OcnsFiinGUVvbuQ",
+      "startEventId": "3258eb71-568e-479e-ab49-24a48881e5f5",
+      "completeEventId": "fa4ee4ed-c968-45fd-8d4d-b094b4905c91",
+      "startedAt": "2026-12-13T12:34:46.473Z",
+      "completedAt": "2026-12-13T12:34:49.309Z",
+      "commandUtf8": {
+        "rawBytes": 132,
+        "rawSha256": "0e954382484a7e7d82c87b6437cbfb4fd4278295fd36f88d650622bd00824927"
+      },
+      "canonicalReturnedContentUtf8": {
+        "rawBytes": 139,
+        "rawSha256": "ac48660f51276115eb0a7dca1544c93915fe9eda528eb5bf165df5e422972f0f"
+      },
+      "testRuns": [
+        {
+          "tests": 67,
+          "elapsedPrinted": "0.107s",
+          "resultPrinted": "OK"
+        }
+      ]
+    }
+  ],
+  "controls": {
+    "docs/translation-batches/w57-closure-check.py": {
+      "rawBytes": 35558,
+      "rawSha256": "224f3b9d505dd72cb4d90c088b37fe8d00c61bcb37c25637e0e0641fcf1c0ef0"
+    },
+    "docs/translation-batches/w57-grammar-scope.json": {
+      "rawBytes": 42151,
+      "rawSha256": "2194c521e5bcbb8c1ca251e475e403562d4e343cca62e38024de15d3289a8ac3"
+    },
+    "tools/test_w57_closure.py": {
+      "rawBytes": 56051,
+      "rawSha256": "8e6e4ad26b0b0407f3be07f294f68a47954dffcfbb60e17e5de4a10aa4d46ef9"
+    }
+  },
+  "runtimeUnchanged": {
+    "articles/hearsay-naming-and-topic-frames.md": {
+      "rawBytes": 20698,
+      "rawSha256": "45dafc8bb991085a3b39a52cbf6514e84c483738231bc4121d859a519515a95f"
+    },
+    "grammar/hearsay-naming-frames.json": {
+      "rawBytes": 250427,
+      "rawSha256": "e6511fe2e7cad4760d50b3a58fb535ead7423e27b2200b660836104bc8a1f88a"
+    },
+    "articles/basis-field-and-viewpoint.md": {
+      "rawBytes": 19513,
+      "rawSha256": "3c5cc542f89900525737c2111f4345938dfc2a307f8ea0383d9c912ff78cbb9b"
+    }
+  },
+  "hashDomain": "UTF-8 of actual canonical result.content, unnormalized; not event serialization, transcript normalization or network bytes.",
+  "limits": [
+    "The new tests are two focused real-function tests: RED six failures; GREEN included in 67 related tests and 30 empty-PATH W57 tests.",
+    "The scope now records only the already-released learner gate. Publication baseline and final learner acceptance remain unset.",
+    "The tree gate has no commit ancestry. Actual W57 adoption remains commit-only and separately requires actual-main reconciliation.",
+    "No historical checker, runtime byte, source pin, exception or reviewer lifecycle changed.",
+    "No whole-suite rerun in this bounded tooling step; full adoption verification remains pending."
+  ]
+}

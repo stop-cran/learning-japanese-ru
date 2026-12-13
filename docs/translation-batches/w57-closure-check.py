@@ -276,11 +276,13 @@ def scope_errors(scope):
 
 
 def phase_errors(scope, stage):
+    technical = ("w55TechnicalClearedTree" if "w55TechnicalClearedTree" in scope
+                 else "w55TechnicalClearedRevision")
     fields = {
         "preflight": (),
         "runtime": ("w55LearnerAcceptedRevision",),
-        "learner": ("w55LearnerAcceptedRevision", "w55TechnicalClearedRevision"),
-        "ledger": ("w55LearnerAcceptedRevision", "w55TechnicalClearedRevision",
+        "learner": ("w55LearnerAcceptedRevision", technical),
+        "ledger": ("w55LearnerAcceptedRevision", technical,
                    "w55MergeCommit", "publicationBaselineCommit"),
     }
     if stage not in fields:

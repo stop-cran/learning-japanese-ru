@@ -711,6 +711,24 @@ class W57Adoption(unittest.TestCase):
         self.assertEqual(invoke(self, "omission_counts", rows),
                          {"omittedOptionalLinks": [3, 2], "omittedQuizExclusions": [3, 2], "omittedQuizReadings": [4, 2]})
 
+    def test_tree_bound_predecessor_clearance_needs_no_invented_commit(self):
+        scope = scope_fixture()
+        scope.update(w55LearnerAcceptedRevision="a" * 40, w55TechnicalClearedTree="b" * 40)
+        self.assertEqual(invoke(self, "phase_errors", scope, "learner"), [])
+        self.assertTrue(invoke(self, "phase_errors", scope, "ledger"))
+        scope.update(w55MergeCommit="c" * 40, publicationBaselineCommit="d" * 40)
+        self.assertEqual(invoke(self, "phase_errors", scope, "ledger"), [])
+
+    def test_explicit_invalid_clearance_tree_cannot_fall_back_to_a_revision(self):
+        scope = scope_fixture()
+        scope.update(w55LearnerAcceptedRevision="a" * 40, w55TechnicalClearedRevision="b" * 40,
+                     w55MergeCommit="c" * 40, publicationBaselineCommit="d" * 40)
+        for tree in (None, "", "main", "b" * 39, 123):
+            with self.subTest(tree=tree):
+                scope["w55TechnicalClearedTree"] = tree
+                self.assertTrue(invoke(self, "phase_errors", scope, "learner"))
+                self.assertTrue(invoke(self, "phase_errors", scope, "ledger"))
+
     def test_tracking_retains_history_and_appends_only_new_objects_in_order(self):
         old = {"schemaVersion": 1, "records": [
             {"path": "words/既存.md", "reviewStatus": "accepted"},

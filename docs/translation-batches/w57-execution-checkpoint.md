@@ -149,12 +149,22 @@ as `2cf9fa7238659d13c594265ebc6eb0ca080ab954`
 the lane-order prerequisite, **not W57 learner acceptance**. The coordinator
 then reported W52 merged as `d63d88111ac12a029980c243d4ed2ace71508ee2`
 ([#255](https://github.com/stop-cran/learning-japanese-ru/pull/255)).
+The latest coordinator-reported main is the docs-only takeover merge
+`fad4d1efc5d69afa273d812aef3333a795110a91`
+([#256](https://github.com/stop-cran/learning-japanese-ru/pull/256)).
 Actual fetch/ancestry verification and adoption have not happened.
-The frozen scope's older phase fields remain historical; the separate gate
-records preserve the later authorizations without calling a tree a commit.
+The scope now records the already-released technical gate as
+`w55TechnicalClearedTree` = `d3dd15d8b123fb4284c831bdbdc6da3b9ef59bf0`;
+the commit/revision field remains null. The W57-only phase check accepts that
+explicit tree identifier, rejects malformed explicit trees rather than falling
+back to a revision, and keeps adoption commit-bound. The two focused
+red/green controls and unchanged-runtime proof are preserved in
+[w57-gate-typing-001.json](w57-gate-typing-001.json). This does not create a new
+clearance or a W57 learner acceptance.
 
 The coordinator also reported a takeover backup of
-`origin/romanko-microsoft-w57-grammar-lane-intake` at `749dd233`.
+`origin/romanko-microsoft-w57-grammar-lane-intake` at
+`4329e08ce96e198528d3afc25aa2e8e1487f1ed8`, also observed in the local remote ref.
 That is a branch backup, not a PR or runtime publication. Continue with signed
 checkpoints and ask the coordinator to fast-forward that backup; never rewrite
 or force-push the published history.
