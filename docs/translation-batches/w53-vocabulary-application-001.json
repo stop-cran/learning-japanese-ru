@@ -1,0 +1,49 @@
+{
+  "reviewedRevision": "a302ea44983425549719ecf3bba3c460446cc161",
+  "reviewedTree": "fccd8504135f9676d579299536a1195a3476ff19",
+  "publicationBaseline": "89d2d3992c8d819f88fc499d391eee00b786cff3",
+  "proposal": {
+    "path": "docs/translation-batches/w53-vocabulary-proposal-002.json",
+    "rawBytes": 164544,
+    "rawSha256": "2cdd0cadf687138fde18e1fa8fe44fb2e54d2678e41be5617edb980f56a19ae1"
+  },
+  "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "tools\\grammar_vocabulary.py",
+    "apply",
+    "--proposal",
+    "docs\\translation-batches\\w53-vocabulary-proposal-002.json",
+    "--require-complete"
+  ],
+  "exitCode": 0,
+  "stdout": "Vocabulary coverage: 1023/1023 reviewed prompts; stage=pilot\r\n",
+  "stderr": "",
+  "inventoryBeforeRawSha256": "34a910e8523e11bb53574ac26706367caf201627b0776f1e8c9e34d4b79279fe",
+  "beforeRecords": 959,
+  "afterRecords": 1023,
+  "addedRecords": 64,
+  "allPriorRecordsValueAndRelativeOrderEqual": true,
+  "inventoryEnvelopeEqual": true,
+  "allEightRuntimeAndReuseFilesRawEqualImmediatelyAfterApply": true,
+  "inventoryAfterRawSha256": "56d88bb60fc9b1886f7e0d75cbed7522c543d66c089ca8959163b55673542079",
+  "contexts": 64,
+  "hintOccurrences": 251,
+  "check": {
+    "command": [
+      "python",
+      "-X",
+      "utf8",
+      "-B",
+      "tools\\grammar_vocabulary.py",
+      "check",
+      "--require-complete"
+    ],
+    "exitCode": 0,
+    "stdout": "Vocabulary coverage: 1023/1023 reviewed prompts; stage=pilot\r\n",
+    "stderr": ""
+  },
+  "limits": "Mechanical application of independent segmentation only; no additional semantic or reader/device claim."
+}
