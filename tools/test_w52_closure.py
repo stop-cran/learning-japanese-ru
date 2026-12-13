@@ -262,6 +262,15 @@ class W52Closure(unittest.TestCase):
         for guards in ("[域]", "[帯, 域]", "[域, 帯, 帯]", "[域, 帯, 円]"):
             self.assertTrue(check(good.replace("[域, 帯]".encode(), guards.encode()))[0])
         self.assertTrue(check(good, present - {"kanji/帯.md"})[0])
+        entry = self.check["GUARD_AMENDMENTS"]["kanji/圏.md"][0]
+        for position in (0, 2):
+            entry["position"] = position
+            self.assertTrue(check(good)[0])
+        entry["position"] = 2
+        repeated = source.replace("[域]".encode(), "[域, 帯]".encode())
+        self.assertTrue(self.check["new_card"]("kanji/圏.md", repeated,
+                                               good.replace("[域, 帯]".encode(), "[域, 帯, 帯]".encode()), present)[0])
+        entry["position"] = 1
         evidence = self.check["guard_evidence_errors"]
         self.assertEqual(evidence(lambda path: b"review" if path == review["review"] else None), [])
         self.assertTrue(evidence(lambda path: b"changed"))
