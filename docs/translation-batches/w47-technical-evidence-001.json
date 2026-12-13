@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "snapshot": "fdc0df82266066449f215d42695afb373731bb23",
+  "tree": "c51f079bbb4aac50bdc9851ae3c19788b285cb58",
+  "base": "e799afccfcaac20945853488c94c740fd96cde6c",
+  "source": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "acceptedLearnerRevision": "d96a019756ffe154d33a52aa62ef58977ebdd6f1",
+  "acceptedLearnerTree": "5a4175854b534a1544b430741ae75ded04002493",
+  "verdicts": {
+    "technicalCorrectness": "CLEAN",
+    "boundedCoverage": "CLEAN",
+    "provenance": "CLEAN"
+  },
+  "findings": [],
+  "freshChecks": [
+    {
+      "localShellId": "2",
+      "commands": [
+        "python -X utf8 -B docs\\translation-batches\\w47-closure-check.py --revision fdc0df82266066449f215d42695afb373731bb23 --ledger",
+        "python -X utf8 -B -m unittest tools.test_w47_closure -q"
+      ],
+      "exitCode": 0,
+      "errors": [],
+      "tests": 17
+    },
+    {
+      "localShellId": "4",
+      "condition": "GIT_DIR points to an empty temporary bare repository; source object absent",
+      "probeExitCode": 128,
+      "tests": 17,
+      "exitCode": 0,
+      "temporaryBareRepositoryRemoved": true
+    },
+    {
+      "localShellId": "7",
+      "exitCode": 0,
+      "checks": [
+        "production manifest raw equality",
+        "production progress raw equality",
+        "all 60 final proposal contexts, annotations and complete inventory records equal",
+        "all nine adopted raw files equal independently accepted revision",
+        "adoption proof tree and closure hashes",
+        "unrelated manifest sections unchanged"
+      ]
+    },
+    {
+      "localShellId": "6",
+      "exitCode": 0,
+      "authorCanonicalReturnRows": 27,
+      "initialLearnerCanonicalReturnRows": 46,
+      "recheckCanonicalReturnRows": 9,
+      "allActualCompletionIdsToolCallIdsReturnedContentSizesAndHashesMatched": true
+    },
+    {
+      "localShellIds": ["14", "15", "16", "17"],
+      "exitCodes": [0, 0, 0, 0],
+      "checks": [
+        "author source text ranges and two complete metadata objects equal immutable source",
+        "all 60 author source exercise objects equal immutable source",
+        "39 initial learner payload records independently reconstructed, including all 60 exercise objects",
+        "six learner recheck payload records independently reconstructed, including all nine corrected objects and correction diff"
+      ],
+      "qualification": "An earlier independent probe wrongly required source-order completion of author chunks. Actual complete payload membership is correct; no serial-execution requirement is claimed."
+    },
+    {
+      "localShellId": "8",
+      "vocabularyCheckExitCode": 0,
+      "vocabularyReviewed": "833/833",
+      "stage": "pilot",
+      "latestTwoCommitSignatureStatus": "G / 9D94B9D311BD26A7"
+    },
+    {
+      "localShellId": "12",
+      "exitCode": 0,
+      "budget": {
+        "files": 7556,
+        "entries": 7565,
+        "retainedBytes": 26906956,
+        "inflatedBytes": 26925120,
+        "localZipBytes": 11811389,
+        "listeningTaskMediaBytes": 0
+      },
+      "finalTwoProofPathsExportIgnored": true
+    },
+    {
+      "localShellId": "19",
+      "exitCode": 0,
+      "localPathPatternScannedNetPaths": 38,
+      "localPathFlags": [],
+      "correctedExerciseObjects": 9,
+      "unchangedExerciseObjects": 51,
+      "all60PromptsCuesGradingPreserved": true,
+      "netDiffCheckExitCode": 2,
+      "netDiffCheckDiagnostics": "20 intentional two-space Markdown blockquote hard breaks only",
+      "repositoryStatusPorcelain": ""
+    }
+  ],
+  "accounting": {
+    "adoptedEntries": 7547,
+    "statuses": {
+      "draft-reviewed-runtime-blocked": 2,
+      "pending": 3502,
+      "reviewed-current": 6997,
+      "source-changed": 550
+    },
+    "checkpointReady": false,
+    "checkpointAuthority": null,
+    "priorVocabularyRecordsValueOrderAndEnvelopePreserved": 773,
+    "newVocabularyRecords": 60,
+    "newTrackingObjects": 4,
+    "extendedTrackingOwners": 5,
+    "hints": 127,
+    "acceptedStringOccurrences": 163,
+    "ordinaryOptions": 130,
+    "cuePartitions": 43,
+    "singletonIds": 32,
+    "optionalOmissions": {"entries": 987, "owners": 592},
+    "quizOmissions": {"entries": 160, "owners": 85},
+    "repositorySurface": {"grammarSets": 25, "exercises": 833, "articles": 18}
+  },
+  "generatedBindings": {
+    "manifest.json": {
+      "rawBytes": 677328,
+      "rawSha256": "99b1a97a2dcd8c96ebf79301061e68aa5ffc6f6df1c6ec4574ed7d5b59816f8a"
+    },
+    "docs/translation-progress.json": {
+      "rawBytes": 11455626,
+      "rawSha256": "d45902aa5c1482f3b61e75d88dc1fed2c08e869db2e3f68956e04a27c8397bf9"
+    }
+  },
+  "priorEvidenceCarriedNotRerun": {
+    "receipt": "docs/translation-batches/w47-adoption-verification-001.json",
+    "validatorErrors": 0,
+    "fullSuiteTests": 721
+  },
+  "effects": {
+    "repositoryFilesIndexHeadChanged": false,
+    "appBranchRename": "romanko-microsoft-w47-technical-review",
+    "branchRenameReason": "Direct branch-rename instruction before saving private artifacts",
+    "commitsGithubWritesAgentsAdditionalSessions": false
+  },
+  "limits": [
+    "Local shell locators are not canonical event IDs or network-byte hashes.",
+    "Other bounded source/support projections were verified as actual canonical-return hashes, not independently re-expanded.",
+    "No new linguistic, full-corpus semantic, device, media, activation or release review.",
+    "Temporary exploratory stdout overflow and overly broad initial path-pattern probes are not complete evidence; bounded corrected probes supply the reported measurements."
+  ]
+}

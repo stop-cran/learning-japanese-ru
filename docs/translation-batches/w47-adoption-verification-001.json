@@ -1,0 +1,235 @@
+{
+ "workingTreeBaseCommit": "aebeff5320e1fed0e1996ba7f6a199ee323704da",
+ "publicationBaseline": "e799afccfcaac20945853488c94c740fd96cde6c",
+ "reviewedRevision": "d96a019756ffe154d33a52aa62ef58977ebdd6f1",
+ "reviewedTree": "5a4175854b534a1544b430741ae75ded04002493",
+ "commands": [
+  {
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "tools\\validate.py"
+   ],
+   "exitCode": 0,
+   "elapsedSeconds": 170.979,
+   "stdout": "0 error(s)\n",
+   "stderr": ""
+  },
+  {
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "tools\\build_manifest.py"
+   ],
+   "exitCode": 0,
+   "elapsedSeconds": 2.413,
+   "stdout": "manifest.json: 7547 files incl. 3 images, 2 scene catalogs, 0 listening passages, 0 curriculum catalogs, 0 listening tasks, version 3fc73c71c15a2d92\n",
+   "stderr": ""
+  },
+  {
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "tools\\translation_progress.py",
+    "report",
+    "--before",
+    "docs\\translation-batches\\w1-en-6af98cb-inventory.json",
+    "--after",
+    "docs\\translation-batches\\w1-en-d63eadf-inventory.json",
+    "--ledger",
+    "docs\\translation-tracking.json",
+    "--output",
+    "[local temporary path]"
+   ],
+   "exitCode": 0,
+   "elapsedSeconds": 9.898,
+   "stdout": "report: [local temporary path]\n",
+   "stderr": ""
+  },
+  {
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "tools\\grammar_vocabulary.py",
+    "check",
+    "--require-complete"
+   ],
+   "exitCode": 0,
+   "elapsedSeconds": 0.386,
+   "stdout": "Vocabulary coverage: 833/833 reviewed prompts; stage=pilot\n",
+   "stderr": ""
+  },
+  {
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tools",
+    "-p",
+    "test_*.py",
+    "-q"
+   ],
+   "exitCode": 0,
+   "elapsedSeconds": 120.299,
+   "stdout": "",
+   "stderr": "----------------------------------------------------------------------\nRan 721 tests in 118.461s\n\nOK\n"
+  },
+  {
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "tools\\check_content_budget.py"
+   ],
+   "exitCode": 0,
+   "elapsedSeconds": 11.013,
+   "stdout": "{'files': 7556, 'entries': 7565, 'retainedBytes': 26906956, 'inflatedBytes': 26925120, 'localZipBytes': 11811389, 'listeningTaskMediaBytes': 0}\n",
+   "stderr": ""
+  },
+  {
+   "command": [
+    "git",
+    "--no-pager",
+    "diff",
+    "--check"
+   ],
+   "exitCode": 0,
+   "elapsedSeconds": 0.535,
+   "stdout": "",
+   "stderr": ""
+  }
+ ],
+ "commandPathQualification": "Only the actual private progress-output argument and its stdout spelling are replaced with the approved [local temporary path] placeholder. Exact originals are retained privately.",
+ "fullSuiteTests": 721,
+ "budgetAfterManifestGeneration": {
+  "files": 7556,
+  "entries": 7565,
+  "retainedBytes": 26906956,
+  "inflatedBytes": 26925120,
+  "localZipBytes": 11811389,
+  "listeningTaskMediaBytes": 0
+ },
+ "determinism": {
+  "manifest.json": {
+   "rawBytes": 677328,
+   "rawSha256": "99b1a97a2dcd8c96ebf79301061e68aa5ffc6f6df1c6ec4574ed7d5b59816f8a",
+   "productionRecomputationRawEqual": true
+  },
+  "docs/translation-progress.json": {
+   "rawBytes": 11455626,
+   "rawSha256": "d45902aa5c1482f3b61e75d88dc1fed2c08e869db2e3f68956e04a27c8397bf9",
+   "productionRecomputationRawEqual": true
+  }
+ },
+ "accounting": {
+  "adoptedEntries": 7547,
+  "statuses": {
+   "draft-reviewed-runtime-blocked": 2,
+   "pending": 3502,
+   "reviewed-current": 6997,
+   "source-changed": 550
+  },
+  "checkpointReady": false,
+  "checkpointAuthority": null
+ },
+ "omissions": {
+  "omittedOptionalLinks": {
+   "entries": 987,
+   "owners": 592
+  },
+  "omittedQuizExclusions": {
+   "entries": 160,
+   "owners": 85
+  }
+ },
+ "repositorySurface": {
+  "grammarSets": 25,
+  "exercises": 833,
+  "articles": 18,
+  "contentVersion": "3fc73c71c15a2d92"
+ },
+ "boundedChecks": {
+  "allNineRuntimeFilesEqualIndependentAcceptedRevision": true,
+  "newTrackingObjects": 4,
+  "extendedOwnerTrackingRecords": 5,
+  "priorVocabularyRecordsValueAndRelativeOrderEqual": 773,
+  "newVocabularyRecords": 60,
+  "inventoryEnvelopeEqual": true,
+  "newHints": 127,
+  "workingLedgerAndIndependentProvenanceChecks": true,
+  "gitHistoryIndependentW47Tests": {
+   "condition": "GIT_DIR points to an empty temporary bare repository; no immutable review/source history is available.",
+   "absentObjectProbeExit": 1,
+   "absentObjectProbeStdout": "",
+   "absentObjectProbeStderr": "",
+   "command": "python -X utf8 -B -m unittest tools.test_w47_closure -q",
+   "exitCode": 0,
+   "stdout": "",
+   "stderr": "----------------------------------------------------------------------\nRan 17 tests in 0.080s\n\nOK\n",
+   "scope": "Final acceptance pin and current W47 tests after published-main adoption."
+  },
+  "pathHygiene": {
+   "scannedNetPaths": [
+    "articles/ability-and-perception.md",
+    "articles/benefactive-actions.md",
+    "articles/ease-methods-and-descriptive-forms.md",
+    "articles/japanese-actions-states-and-time.md",
+    "articles/japanese-requests-permission-and-rules.md",
+    "articles/japanese-verb-foundations.md",
+    "docs/grammar-vocabulary-review.json",
+    "docs/translation-batches/w47-adoption-verification-001.json",
+    "docs/translation-batches/w47-author-provenance-001.json",
+    "docs/translation-batches/w47-closure-check.py",
+    "docs/translation-batches/w47-controller-resolution-001.json",
+    "docs/translation-batches/w47-controller-resolution-002.json",
+    "docs/translation-batches/w47-cue-review.json",
+    "docs/translation-batches/w47-grammar-reviewed-source.json",
+    "docs/translation-batches/w47-grammar-scope.json",
+    "docs/translation-batches/w47-learner-coverage-001.json",
+    "docs/translation-batches/w47-learner-provenance-001.json",
+    "docs/translation-batches/w47-learner-provenance-002.json",
+    "docs/translation-batches/w47-learner-recheck-002-coverage.json",
+    "docs/translation-batches/w47-learner-recheck-002-cue-registry.json",
+    "docs/translation-batches/w47-learner-recheck-002-vocabulary-proposal.json",
+    "docs/translation-batches/w47-learner-recheck-002.md",
+    "docs/translation-batches/w47-learner-review-001.md",
+    "docs/translation-batches/w47-reviewer-cues-001.json",
+    "docs/translation-batches/w47-span-changes.json",
+    "docs/translation-batches/w47-timing-amendment-001.json",
+    "docs/translation-batches/w47-tooling-contract.json",
+    "docs/translation-batches/w47-vocabulary-application-001.json",
+    "docs/translation-batches/w47-vocabulary-proposal-001.json",
+    "docs/translation-progress.json",
+    "docs/translation-tracking.json",
+    "grammar/ability-perception.json",
+    "grammar/n5-adjective-foundations.json",
+    "grammar/n5-requests-rules.json",
+    "manifest.json",
+    "tools/test_w47_closure.py"
+   ],
+   "inheritedFlagsInScannedPaths": 0,
+   "workingFlagsInScannedPaths": 0,
+   "introducedFlags": []
+  }
+ },
+ "limits": [
+  "Working-byte precommit evidence; the immutable committed closure --ledger is recorded separately.",
+  "Generated vocabulary records use the helper's sorted file/ID ordering. All 773 prior record values and their relative order are unchanged despite the large line-oriented diff.",
+  "Path-pattern, structural, archive, canonical-return and byte checks do not certify semantics, native fluency, effectiveness, app/device behavior, activation, media or release.",
+  "Inventory stage remains pilot. --require-complete covers the current corpus and does not authorize ordinary RU entry."
+ ]
+}
