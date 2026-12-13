@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "wave": "W51",
-  "status": "initial learner review complete; one cue correction awaits retained-reviewer recheck; published W49 raw comparison passed",
+  "status": "learner accepted after bounded same-reviewer recheck; adopting on published W48/W49 main; technical clearance and publication remain separate",
   "sourceRepository": "stop-cran/learning-japanese",
   "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
   "intakeBaselineCommit": "e799afccfcaac20945853488c94c740fd96cde6c",
@@ -11,7 +11,16 @@
   "w49AcceptedTree": "728977276a71b0c29276a876a79817587e3e2578",
   "authoringMainCommit": "23fda3a4b326b9522a62fcea1fbe6067792ab452",
   "authoringStackCommit": "8d4a0f3518f7f8dd7b21e6c72ff0d27ca37752bd",
-  "publicationBaselineCommit": null,
+  "publicationBaselineCommit": "fe6e9ec910d869ca59e5bd0bcbac36abac343004",
+  "publicationBaselineTree": "0d01ace6f8029c86e63c99ba1d5e631be13789ca",
+  "learnerAcceptance": {
+    "revision": "45bdea08ed83cfe7a4a29add59c93e15759f9cf3",
+    "tree": "951d17a54c083fef0fed1a0f3fc89ee6ec416d52",
+    "reviewer": "d0c1d532-962d-4117-bfac-8686823e1309",
+    "report": "docs/translation-batches/w51-learner-recheck-002.md",
+    "provenance": "docs/translation-batches/w51-learner-provenance-002.json",
+    "boundary": "One changed full exercise rechecked; unchanged verified scope carried forward by exact-byte comparison, not repeated semantic review."
+  },
   "authority": {
     "program": "https://github.com/stop-cran/learning-japanese-ru/issues/7",
     "publicationRuling": "https://github.com/stop-cran/learning-japanese-ru/issues/7#issuecomment-7417096606",
@@ -170,7 +179,7 @@
   ],
   "ownerBindings": {
     "articles/benefactive-actions.md": {
-      "baseCommit": "23fda3a4b326b9522a62fcea1fbe6067792ab452",
+      "baseCommit": "fe6e9ec910d869ca59e5bd0bcbac36abac343004",
       "gitBlob": "d2ded94dbd91c0bd29f9bd35ce358d4ce72cfd1f",
       "ruRawSha256": "bdfe9bfe3d829cc7a6c24e546b8b95289d76a9a4e75decc21b1b4d2ef51c1ecf",
       "ruSha256": "bdfe9bfe3d829cc7a6c24e546b8b95289d76a9a4e75decc21b1b4d2ef51c1ecf",
@@ -178,7 +187,7 @@
       "status": "published-main"
     },
     "articles/japanese-requests-permission-and-rules.md": {
-      "baseCommit": "23fda3a4b326b9522a62fcea1fbe6067792ab452",
+      "baseCommit": "fe6e9ec910d869ca59e5bd0bcbac36abac343004",
       "gitBlob": "05235dbd8c98adaecc9cfcd27f40a3c4c5a881cc",
       "ruRawSha256": "067f307c7c25ae866d6235ce7d1f5b32bbd5a3f4f377cf02518803624fde81e6",
       "ruSha256": "067f307c7c25ae866d6235ce7d1f5b32bbd5a3f4f377cf02518803624fde81e6",
@@ -186,12 +195,12 @@
       "status": "published-main"
     },
     "articles/sentence-composition-and-text-grammar.md": {
-      "baseCommit": "ba51a7ca1f8d9a3a61d066e3a01f1524ce61dc4e",
+      "baseCommit": "fe6e9ec910d869ca59e5bd0bcbac36abac343004",
       "gitBlob": "c8994515468a4af293f7db57f3fc84f9fc5fb0e0",
       "ruRawSha256": "76dd9c221c94c3a423db3d17e034d7d81680e1dd052b48736ccce649d28d82e9",
       "ruSha256": "76dd9c221c94c3a423db3d17e034d7d81680e1dd052b48736ccce649d28d82e9",
       "rawBytes": 40183,
-      "status": "accepted-W49-learner-bytes; publication raw comparison still required"
+      "status": "published-main; raw-equal to accepted W49 learner bytes"
     }
   },
   "sets": {
@@ -1804,7 +1813,7 @@
         "ruPhrase": "Намерение, планы и цели",
         "ruContext": "См. тему «Намерение, планы и цели».",
         "plannedWrapper": "[Намерение, планы и цели](volition-plans-and-goals.md)",
-        "status": "bound to accepted W49 bytes; compare published merge before adoption"
+        "status": "published W49 owner raw-equal to accepted bytes; no replay required"
       },
       {
         "owner": "articles/sentence-composition-and-text-grammar.md",
@@ -1815,7 +1824,7 @@
         "ruPhrase": "Намерение, планы и цели",
         "ruContext": "тему «Намерение, планы и цели».",
         "plannedWrapper": "[Намерение, планы и цели](volition-plans-and-goals.md)",
-        "status": "bound to accepted W49 bytes; compare published merge before adoption"
+        "status": "published W49 owner raw-equal to accepted bytes; no replay required"
       }
     ],
     "next": []
@@ -2195,7 +2204,17 @@
     ],
     "formal-noun-card-reservation": []
   },
-  "w50IntersectionStatus": "not scoped at intake; recheck the complete seven-path runtime set before integration",
+  "w50IntersectionStatus": "confirmed disjoint before integration; W50 contains only kanji, strokes and words",
+  "w50IntersectionEvidence": {
+    "parentSignal": "toolu_01MENUcRBHqbqu7CM4JLXB5X",
+    "authorCandidate": "0009f4b56a4501d63e51def3d323e96c39d40acc",
+    "controllerCandidate": "ad65cc4b058b699829e1d204009971978491e944",
+    "parentConfirmedW50CardPaths": 99,
+    "comparisonBase": "23fda3a4b326b9522a62fcea1fbe6067792ab452",
+    "combinedW48W50RuntimeDeltaPaths": 199,
+    "overlapWithAllSevenW51Paths": [],
+    "boundary": "The measured 199-path branch delta includes W48 and W50; it is not a count of W50 alone. No neighboring worktree was read or changed."
+  },
   "cueContract": {
     "partitions": 58,
     "singletons": 52,
@@ -2211,8 +2230,8 @@
         "exerciseId": "transfer-weather-dependent-festival",
         "field": "translation",
         "decision": "Use neutral first-versus-second sentence scope instead of pre-answer conclusion reasoning; the post-answer explanation is unchanged.",
-        "status": "implemented-awaiting-same-reviewer-recheck",
-        "resolution": "docs/translation-batches/w51-controller-resolution-001.json"
+        "status": "resolved; same-reviewer final acceptance at 45bdea08ed83cfe7a4a29add59c93e15759f9cf3",
+        "resolution": "docs/translation-batches/w51-controller-resolution-002.json"
       }
     ],
     "reviewFocus": [
