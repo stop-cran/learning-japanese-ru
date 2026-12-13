@@ -1,0 +1,226 @@
+{
+ "batch": "W52",
+ "recheck": "002",
+ "reviewedTree": "31f5e172c5da65df884cdfc7df15e4edc92b2d42",
+ "reviewerModel": "claude-opus-5.5 (as recorded in the controller event log for this reviewer agent)",
+ "verdict": "cleared",
+ "verdicts": {
+  "1-adoption-record-F1": "CLEAN",
+  "2-O1-tests": "CLEAN",
+  "3-tracking-O2-O3": "CLEAN",
+  "4-resolution": "CLEAN",
+  "5-path-hygiene": "CLEAN",
+  "regeneration": "CLEAN",
+  "overall": "CLEAN"
+ },
+ "itemStatuses": {
+  "F1": {
+   "status": "resolved",
+   "evidence": "A0 audit check records exitCode 1 (expected non-ledger failure, three generated-file errors); harness: M2 exit 0 / 0 errors; A0b and A1b exit 1 / exactly 3 errors; 100 objects."
+  },
+  "O1": {
+   "status": "resolved",
+   "evidence": "tools/test_w52_closure.py:265-273; private-copy mutants of w52-closure-check.py:197 (position check removed, duplicate check removed, target check removed, position > and <) each turn the W52 tests red (exit 1)."
+  },
+  "O2": {
+   "status": "resolved",
+   "evidence": "10 rebind notes now name the kanji or word card kind; each target linked in d63 and absent in A1b; only words/暇.md exists in the other kind."
+  },
+  "O3": {
+   "status": "resolved",
+   "withdrawnPart": "Review 001 claim that the disposition was not copied into tracking is withdrawn: note 1 of kanji/魔.md quotes it verbatim.",
+   "evidence": "New note 4 of kanji/魔.md is true against d63 lines 42 and 67 and the A1b file; decision bytes unchanged by design."
+  },
+  "O4": {
+   "status": "optional",
+   "evidence": "Not taken; duplicate W51/W53 listing in w52-intake.py:97,100 changes no union, intersection or intake output."
+  }
+ },
+ "findings": [],
+ "optional": [
+  {
+   "id": "P1",
+   "location": "docs/translation-batches/w52-adoption-verification-001.json (A0 audit check, mergeTreeAudit)",
+   "note": "Name M2 cfe346edae096f1b58a090e93161de706f5bfcee instead of 'tree M'; the claim is true for both M and M2."
+  },
+  {
+   "id": "P2",
+   "location": "docs/translation-batches/w52-technical-resolution-001.json:6",
+   "note": "reviewerSessionId holds the reviewer agent ID; 'reviewerAgentId' would be more precise."
+  },
+  {
+   "id": "P3",
+   "location": "docs/translation-batches/w52-technical-resolution-001.json (O4 reason)",
+   "note": "INTAKE_HASH pins w52-intake.json, not w52-intake.py constants; the decisive reason is that no output changes."
+  }
+ ],
+ "checks": [
+  {
+   "command": "git diff --cached --quiet 31f5e172c5da65df884cdfc7df15e4edc92b2d42; git diff --quiet; git status --porcelain --untracked-files=all",
+   "exitCode": 0,
+   "result": "Index and working tree equal A1b; staged A/M entries only; no untracked files (before outputs)."
+  },
+  {
+   "command": "git diff --name-status 96d1f3c00d07d5d08ce5d10576129367f57a1606 31f5e172c5da65df884cdfc7df15e4edc92b2d42",
+   "exitCode": 0,
+   "result": "Exactly 6 paths: adoption record M, tracking M, tools/test_w52_closure.py M, technical review 001 md A, evidence 001 json A, resolution 001 A."
+  },
+  {
+   "command": "git merge-tree --write-tree af77e11c697109d11558e633e370b7a3d34c7999 1e036f0c95f55d5ebec6dffeece0ee0459e23f30",
+   "exitCode": 0,
+   "result": "b30531108d3cb4d1bd821e36235fdf736f60f8c5"
+  },
+  {
+   "command": "git merge-tree --write-tree --merge-base=af77e11c697109d11558e633e370b7a3d34c7999^{tree} b30531108d3cb4d1bd821e36235fdf736f60f8c5 e4e14a76a999ebdc81400dbc3e5f9945cbb0b376",
+   "exitCode": 0,
+   "result": "cfe346edae096f1b58a090e93161de706f5bfcee"
+  },
+  {
+   "command": "git diff --name-only (R1 R2; M M2; M2 A0b; A0 A0b; A0b A1b)",
+   "exitCode": 0,
+   "result": "test file; test file; 3 generated files; tracking + test file; adoption record + two 001 files + resolution."
+  },
+  {
+   "command": "raw sha256 of A1b blobs of the two 001 files",
+   "exitCode": 0,
+   "result": "f039c300f429bc27da6a146b214c189cef6973100416b6f4d47099ef813af356 (10078 B); 7cef0c8d045c1e8ecf5e40eb58869ac5b0f23ec1d60d4c0c7b71e00f33be4104 (12468 B); raw-equal to what was written."
+  },
+  {
+   "command": "private tree-audit harness --tree cfe346edae096f1b58a090e93161de706f5bfcee --parent 1e036f0c95f55d5ebec6dffeece0ee0459e23f30 --base 1e036f0c95f55d5ebec6dffeece0ee0459e23f30 --output [local temporary path]",
+   "exitCode": 0,
+   "result": "0 errors; 100 objects"
+  },
+  {
+   "command": "private tree-audit harness --tree b957f3277e2bff79398dd99c65fd637d5f0f77b1 --parent 1e036f0c95f55d5ebec6dffeece0ee0459e23f30 --base 1e036f0c95f55d5ebec6dffeece0ee0459e23f30 --output [local temporary path]",
+   "exitCode": 1,
+   "result": "Exactly 3 'out of scope' errors (tracking, progress, manifest); 100 objects; omissions unchanged"
+  },
+  {
+   "command": "private tree-audit harness --tree 31f5e172c5da65df884cdfc7df15e4edc92b2d42 --parent 1e036f0c95f55d5ebec6dffeece0ee0459e23f30 --base 1e036f0c95f55d5ebec6dffeece0ee0459e23f30 --output [local temporary path]",
+   "exitCode": 1,
+   "result": "Same 3 errors; 100 objects"
+  },
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p test_w52_closure.py",
+   "exitCode": 0,
+   "result": "Ran 19 tests OK"
+  },
+  {
+   "command": "W52 tests against private-copy checker mutants (5 mutants)",
+   "exitCode": 1,
+   "result": "Every mutant red: position check removed failures=1; duplicate check removed failures=1; target check removed failures=11; position > failures=1; position < failures=1"
+  },
+  {
+   "command": "expected_ledger(main tracking, M2 rows, receipt draft) == A1b tracking; ledger_errors",
+   "exitCode": 0,
+   "result": "Byte-equal; ledger_errors []; 7839 records; 7739 unchanged vs main; exactly 11 records differ from A0, notes only"
+  },
+  {
+   "command": "python -X utf8 -B tools\\translation_progress.py report --before docs\\translation-batches\\w1-en-6af98cb-inventory.json --after docs\\translation-batches\\w1-en-d63eadf-inventory.json --ledger docs\\translation-tracking.json --russian-root . --output [local temporary path]",
+   "exitCode": 0,
+   "result": "Byte-identical (11875288 B, raw sha256 fb12e94adaefa403c3ebbe6b0addf42db67dddab76ddc839cb52633521999798)"
+  },
+  {
+   "command": "python -X utf8 -B tools\\build_manifest.py; git diff --quiet",
+   "exitCode": 0,
+   "result": "7839 files, version f4b07fde7e5ae4dd, byte-identical (703275 B, 32d4b6e4eaacd8ec12d290be2eb2469346aae8822abafaf8ac3ade84735b8bba); git diff --quiet 0"
+  },
+  {
+   "command": "python -X utf8 -B tools\\validate.py",
+   "exitCode": 0,
+   "result": "0 error(s)"
+  },
+  {
+   "command": "python -X utf8 -B tools\\check_content_budget.py",
+   "exitCode": 0,
+   "result": "files 7848, entries 7857, retainedBytes 28867988, inflatedBytes 28886152, localZipBytes 12420923, listeningTaskMediaBytes 0 (before outputs were written)"
+  },
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p test_*.py",
+   "exitCode": 0,
+   "result": "Ran 861 tests in 135.062s OK"
+  },
+  {
+   "command": "git diff --check 1e036f0c95f55d5ebec6dffeece0ee0459e23f30 b957f3277e2bff79398dd99c65fd637d5f0f77b1; git diff --check 1e036f0c95f55d5ebec6dffeece0ee0459e23f30 31f5e172c5da65df884cdfc7df15e4edc92b2d42",
+   "exitCode": 0,
+   "result": "no whitespace errors"
+  },
+  {
+   "command": "private path-hygiene scanner --base 1e036f0c95f55d5ebec6dffeece0ee0459e23f30 --head 31f5e172c5da65df884cdfc7df15e4edc92b2d42 --output [local temporary path]",
+   "exitCode": 0,
+   "result": "115 introduced blobs, 0 flags (A0b: 111, 0); own scan of 115 blobs: no local path"
+  }
+ ],
+ "identities": {
+  "A1b": "31f5e172c5da65df884cdfc7df15e4edc92b2d42",
+  "A0b": "b957f3277e2bff79398dd99c65fd637d5f0f77b1",
+  "M2": "cfe346edae096f1b58a090e93161de706f5bfcee",
+  "R2": "e4e14a76a999ebdc81400dbc3e5f9945cbb0b376",
+  "R1": "6fdd1041607ff87545f06865765b7544d39f7588",
+  "SIDE": "b30531108d3cb4d1bd821e36235fdf736f60f8c5",
+  "headTree": "469e41e5d18a3e395957704f704d6025ebc925be",
+  "supersededA1": "96d1f3c00d07d5d08ce5d10576129367f57a1606",
+  "supersededA0": "6e6a05564a5885f203ba941ae635aa708e82faa9",
+  "supersededM": "ce03cf7893a556cf9d17b0f5085c959933fbabea",
+  "T1": "15dc63b13bda1ff2c88301e60072b92314755ce4",
+  "HEAD": "af77e11c697109d11558e633e370b7a3d34c7999",
+  "main": "1e036f0c95f55d5ebec6dffeece0ee0459e23f30",
+  "fixedSource": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "blobs": {
+   "docs/translation-batches/w52-adoption-verification-001.json": {
+    "gitBlob": "8bf918c9bc65cfae802546122590f41cb8e38b44",
+    "bytes": 9362,
+    "rawSha256": "ba1567cbf82cb7b2e1e9736381a8c96f2723d6858ff2f1275286417cfb59d6a8"
+   },
+   "docs/translation-batches/w52-technical-resolution-001.json": {
+    "gitBlob": "ac800ef0b2d4accf57727905c7bd67be5adfa843",
+    "bytes": 4457,
+    "rawSha256": "7bda315c01c06509685cf130bae1a7f570df01c2777644d84da744573fe261f0"
+   },
+   "docs/translation-batches/w52-technical-review-001.md": {
+    "gitBlob": "7d0d0f8ae4fb41170d2947b5e7c2bd8754948d33",
+    "bytes": 10078,
+    "rawSha256": "f039c300f429bc27da6a146b214c189cef6973100416b6f4d47099ef813af356"
+   },
+   "docs/translation-batches/w52-technical-evidence-001.json": {
+    "gitBlob": "da7a0a385b0acfda196993307b325fa61b50c54b",
+    "bytes": 12468,
+    "rawSha256": "7cef0c8d045c1e8ecf5e40eb58869ac5b0f23ec1d60d4c0c7b71e00f33be4104"
+   },
+   "docs/translation-tracking.json": {
+    "gitBlob": "84271766f181d9c06dfe95026f05dd4e5984473a",
+    "bytes": 17685021,
+    "rawSha256": "7c80f00b4c8d336157eb35015542b526b25539b117d5f2f2733fea5202522179"
+   },
+   "tools/test_w52_closure.py": {
+    "gitBlob": "7cd5a119b358fccf2fc056c79bcdeb23460e704c",
+    "bytes": 32877,
+    "rawSha256": "73b632e4815de3db388f361a63080f3871baa4d10ec8e9bf027b210bc527229f"
+   },
+   "docs/translation-progress.json": {
+    "gitBlob": "fbf9cbb6fa82ac375bc18a851fab58e0b0fcb672",
+    "bytes": 11875288,
+    "rawSha256": "fb12e94adaefa403c3ebbe6b0addf42db67dddab76ddc839cb52633521999798"
+   },
+   "manifest.json": {
+    "gitBlob": "71780bb3b5a965307070e698fa4b62eef81641ce",
+    "bytes": 703275,
+    "rawSha256": "32d4b6e4eaacd8ec12d290be2eb2469346aae8822abafaf8ac3ade84735b8bba",
+    "version": "f4b07fde7e5ae4dd",
+    "files": 7839
+   }
+  },
+  "privateToolRawSha256": {
+   "treeAuditHarness": "7ed09bbf364296f5e24026cb8ccc8262ed1f6722f52c86e6edece1ee57ee3bd2",
+   "pathHygieneScanner": "3484ecb53e59383652cbe237254d81e17b92b606b031547d861a6a3b99f42665",
+   "receiptDraft": "2b5acb589171158000e0d564c86a75fcbd2bdd0e6bfcb9a28eb7750719e41386",
+   "adoptionBuilder": "0f6c25379df997598fd56865c9a1fbad54816907a2f14511f1bf28fd970f1692"
+  }
+ },
+ "limits": [
+  "Deferred by design and not reviewed: signed T0/T1 commits, learner acceptance naming signed T1, w52-reviewed-source.json, REVIEW_PIN and its ledger-mode run, the adoption merge commit, w52-adoption-verification-002.json.",
+  "Repetition claims (six manifest runs, two budget runs) reproduced once; private tracking-proof script not rerun (result reproduced independently); suite timing differs (135.062 s vs recorded 145.903 s).",
+  "Controller's in-place mutant runs not observed; outcome reproduced on a private copy (three non-W52 paths of 255+ characters skipped).",
+  "No device, app, media, native or Russian-language review."
+ ]
+}
