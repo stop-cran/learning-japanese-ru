@@ -1,0 +1,201 @@
+{
+ "acceptedRuntimeAndDecisionsRevision": "381aa829c9339c4d310d22842ca890fda1bc2acc",
+ "accounting": {
+  "after": {
+   "adoptedEntries": 7683,
+   "runtimeEntries": 11051,
+   "statuses": {
+    "draft-reviewed-runtime-blocked": 2,
+    "pending": 3366,
+    "reviewed-current": 7197,
+    "source-changed": 486
+   }
+  },
+  "before": {
+   "adoptedEntries": 7615,
+   "runtimeEntries": 11051,
+   "statuses": {
+    "draft-reviewed-runtime-blocked": 2,
+    "pending": 3434,
+    "reviewed-current": 7097,
+    "source-changed": 518
+   }
+  },
+  "newObjects": 68,
+  "reconciledExistingObjects": 32,
+  "reviewedCurrentGain": 100,
+  "unrelatedTrackingRecordsPreserved": 7583
+ },
+ "adoptionRevision": "ddd2a255bc037fd85cbfc67e2a8518858c8f033a",
+ "archiveBudgetAfterFinalManifest": {
+  "entries": 7701,
+  "files": 7692,
+  "inflatedBytes": 27570840,
+  "listeningTaskMediaBytes": 0,
+  "localZipBytes": 12089901,
+  "retainedBytes": 27552676
+ },
+ "artifactIdentities": {
+  "docs/translation-batches/w48-reviewed-source.json": {
+   "crlf": false,
+   "gitBlob": "2aecb399714a11d7161cade6f96aba0b524f1aad",
+   "rawSha256": "b6e1e06ce9f2f95e8cc8f9384bf21c0d37ea71ebd3511624833fece74313df87",
+   "sha256": "b6e1e06ce9f2f95e8cc8f9384bf21c0d37ea71ebd3511624833fece74313df87"
+  },
+  "docs/translation-progress.json": {
+   "crlf": false,
+   "gitBlob": "4169962a2ca80101e4c097d5a8e2946778414185",
+   "rawSha256": "09d1551c7dcad5ff8ca4c6002ccb7098999a527f9a6592a29ee42a7c1144cc47",
+   "sha256": "09d1551c7dcad5ff8ca4c6002ccb7098999a527f9a6592a29ee42a7c1144cc47"
+  },
+  "docs/translation-tracking.json": {
+   "crlf": false,
+   "gitBlob": "3ea729a80b566fcb15124c0cc402c8e1dc46b907",
+   "rawSha256": "620ebf946d886ea9ab8e657d1056229da98346b553f109d07391f9aed978df4e",
+   "sha256": "620ebf946d886ea9ab8e657d1056229da98346b553f109d07391f9aed978df4e"
+  },
+  "manifest.json": {
+   "crlf": false,
+   "gitBlob": "7b898cd438ccf32c276c1bd97b3665c076124590",
+   "rawSha256": "433a5f5742cfcc14d408b0847a4bc965774cf32878b3680a358545cc53561d8b",
+   "sha256": "433a5f5742cfcc14d408b0847a4bc965774cf32878b3680a358545cc53561d8b"
+  }
+ },
+ "authority": {
+  "checkpointAuthority": null,
+  "checkpointReady": false,
+  "deviceMediaReleaseOrOrdinaryActivationApproval": false,
+  "runtimePublication": false
+ },
+ "batch": "W48",
+ "checks": [
+  {
+   "command": "python -X utf8 -B tools\\validate.py",
+   "exitCode": 0,
+   "result": "0 error(s)",
+   "seconds": 40.028
+  },
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p test_*.py",
+   "exitCode": 0,
+   "result": "OK; 755 tests; no skips reported",
+   "seconds": 126.621
+  },
+  {
+   "command": "python -X utf8 -B tools\\build_manifest.py",
+   "exitCode": 0,
+   "result": "7683 files; 52cac234dac42bf4; byte-identical second generation"
+  },
+  {
+   "command": "python -X utf8 -B tools\\translation_progress.py report --before docs\\translation-batches\\w1-en-6af98cb-inventory.json --after docs\\translation-batches\\w1-en-d63eadf-inventory.json --ledger docs\\translation-tracking.json --russian-root . --output [local temporary path]",
+   "exitCode": 0,
+   "result": "Generated LF output copied byte-for-byte to docs/translation-progress.json; output path is new because CLI uses exclusive creation."
+  },
+  {
+   "command": "python -X utf8 -B tools\\check_content_budget.py",
+   "exitCode": 0,
+   "result": "Repeated after the final-manifest adoption commit; identical measurements."
+  },
+  {
+   "command": "python -X utf8 -B docs\\translation-batches\\w48-closure-check.py --revision ddd2a255bc037fd85cbfc67e2a8518858c8f033a --decisions-revision 381aa829c9339c4d310d22842ca890fda1bc2acc --base 23fda3a4b326b9522a62fcea1fbe6067792ab452 --ledger --output [local temporary path]",
+   "exitCode": 0,
+   "objects": 100,
+   "verifiedLedger": true
+  }
+ ],
+ "independentLearnerReportCommit": "c6f261f9200cd0455d4eeb00bd7eeda38bed566a",
+ "introducedPathHygiene": {
+  "base": "23fda3a4b326b9522a62fcea1fbe6067792ab452",
+  "fileCount": 0,
+  "fileFindings": [],
+  "findings": [],
+  "flaggedFileOccurrences": 0,
+  "flaggedIntroducedOccurrences": 0,
+  "head": "ddd2a255bc037fd85cbfc67e2a8518858c8f033a",
+  "introducedBlobCount": 139
+ },
+ "limits": [
+  "Measured against published main including W46 and W47; W49 is not included.",
+  "Structural and byte-identity checks do not extend learner acceptance or establish device, native, media, activation or release approval.",
+  "Three earlier invocation failures are preserved as resolved tooling-usage mistakes; only the successful pinned-inventory CLI output was adopted."
+ ],
+ "omissions": {
+  "omittedOptionalLinks": {
+   "after": [
+    1091,
+    642
+   ],
+   "before": [
+    1038,
+    618
+   ],
+   "cohort": [
+    53,
+    24
+   ]
+  },
+  "omittedQuizExclusions": {
+   "after": [
+    248,
+    132
+   ],
+   "before": [
+    202,
+    108
+   ],
+   "cohort": [
+    46,
+    24
+   ]
+  },
+  "omittedQuizReadings": {
+   "after": [
+    14,
+    12
+   ],
+   "before": [
+    14,
+    12
+   ],
+   "cohort": [
+    0,
+    0
+   ]
+  }
+ },
+ "publishedBaseline": "23fda3a4b326b9522a62fcea1fbe6067792ab452",
+ "resolvedInvocationFailures": [
+  {
+   "exitCode": 1,
+   "reason": "Stale Russian manifest; fixed by generating the manifest first.",
+   "step": "Progress report before manifest generation"
+  },
+  {
+   "exitCode": 1,
+   "reason": "CLI takes inventory file paths, not revisions; corrected to the two pinned W1 inventories.",
+   "step": "Progress report with commit IDs as before/after"
+  },
+  {
+   "exitCode": 1,
+   "reason": "The script-local build_manifest import was not on the module search path; used the normal supported CLI instead. No package installation or tool code change.",
+   "step": "Direct runpy progress invocation"
+  }
+ ],
+ "schemaVersion": 1,
+ "scopeHardening": {
+  "basis": "Carries W46 observed prefix-allowlist gap into W48 exact-artifact enforcement; no learner bytes changed.",
+  "cases": [
+   "unknown JSON",
+   "unreviewed Python",
+   "unregistered review number",
+   "backup extension"
+  ],
+  "green": "The W48/W46 targeted suites passed 34 tests; the full suite passed 755.",
+  "modes": [
+   "pre-adoption",
+   "ledger"
+  ],
+  "red": "8 negative cases failed before the fix; unittest exit 1."
+ },
+ "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f"
+}

@@ -1,0 +1,894 @@
+{
+  "batch": "W48",
+  "reviewSnapshot": "381aa829c9339c4d310d22842ca890fda1bc2acc",
+  "decisionsRevision": "381aa829c9339c4d310d22842ca890fda1bc2acc",
+  "priorReviewSnapshot": "7b27e1534fde8503bbff1ad34f09e8e6aac1090e",
+  "priorReviewReportCommit": "a71ff9711a250d03985e8f702fabddc99ae7d223",
+  "guardRegistryCommit": "9bf24390d0f5922a8aa3a9a94b01043e5b250df6",
+  "fixedSource": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "acceptedTitlePool": "e125877158f52b4cbbfc613331df570b75536de4",
+  "reviewerSessionId": "3fe22a9e-b361-42d6-8967-52addf276674",
+  "hashDomain": "SHA-256 over exact raw Git blob bytes; each path was independently compared between the initial review and corrected candidate.",
+  "freshReview": [
+    {
+      "path": "kanji/譲.md",
+      "lines": "metadata line 14; full raw bytes compared with prior review",
+      "facet": "exact parent-approved 譲→渡 guard; F1"
+    },
+    {
+      "path": "kanji/豪.md",
+      "lines": "metadata line 14; full raw bytes compared with prior review",
+      "facet": "exact parent-approved 豪→英/優 guards; F2/F3"
+    },
+    {
+      "path": "docs/translation-batches/w48-author-decisions.json",
+      "lines": "the two appended adaptations for kanji/譲.md and kanji/豪.md; full semantic JSON comparison to registry revision",
+      "facet": "notes, evidence binding, ordered guards and preserved historical fields"
+    },
+    {
+      "path": "docs/translation-batches/w48-reconciliation.md",
+      "lines": "appended section Исправление после независимой рецензии 001; full byte insertion check to registry revision",
+      "facet": "guard approvals and limits"
+    },
+    {
+      "path": "docs/translation-batches/w48-closure-check.py",
+      "lines": "GUARD_AMENDMENTS, guard_evidence_errors, acceptance_errors and registry diff",
+      "facet": "approved exact entries and acceptance contract"
+    },
+    {
+      "path": "tools/test_w48_closure.py",
+      "lines": "registry diff and approved-guard rejection tests",
+      "facet": "target, order, duplicate, extra, evidence and presence rejection"
+    }
+  ],
+  "comparisonCards": [
+    {
+      "path": "kanji/渡.md",
+      "priorRawSha256": "4d0ef4ddd0b109452e8015662132cd0034ca427da8a1bee6494a4957893121e9",
+      "correctedRawSha256": "4d0ef4ddd0b109452e8015662132cd0034ca427da8a1bee6494a4957893121e9",
+      "rawIdentical": true
+    },
+    {
+      "path": "kanji/英.md",
+      "priorRawSha256": "e41e36173d2982f7cbd34bd3a4aea08553d060cd4385cb3e1c84c3b9631c45a5",
+      "correctedRawSha256": "e41e36173d2982f7cbd34bd3a4aea08553d060cd4385cb3e1c84c3b9631c45a5",
+      "rawIdentical": true
+    },
+    {
+      "path": "kanji/優.md",
+      "priorRawSha256": "b70c8e762396589db45289c3dd71837a7367a92955341082c34c06776f2f980e",
+      "correctedRawSha256": "b70c8e762396589db45289c3dd71837a7367a92955341082c34c06776f2f980e",
+      "rawIdentical": true
+    }
+  ],
+  "priorArtifactRawSha256": {
+    "w48-learner-review-001.md": "5e61b4fe2c22a3e5989a64ce8d3608c1de4e2e4380a95a8b970b71eaaedd80de",
+    "w48-learner-coverage-001.json": "cbc779b77108d87d167b30867c0133b015120432efdce1bb2fc3117a7bed2d92",
+    "w48-learner-result-001.json": "fc11af76352c7fdabcbbdad0b42e0ba994f789c6c74de44d92090e529da39b26"
+  },
+  "scopeCounts": {
+    "frozenTextualObjects": 66,
+    "freshChangedTextualObjects": 2,
+    "carriedUnchangedTextualObjects": 64,
+    "carriedRawStrokes": 34,
+    "totalRuntimeObjects": 100
+  },
+  "runtimeIdentity": [
+    {
+      "path": "kanji/興.md",
+      "priorRawSha256": "9e6790714105f35d4e6d6f6777a7e0271773bdbd03a65d04275aab3338d046e6",
+      "correctedRawSha256": "9e6790714105f35d4e6d6f6777a7e0271773bdbd03a65d04275aab3338d046e6",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "kanji/舌.md",
+      "priorRawSha256": "df6807206b61a332cbc87d2827f8e34cba301bb3d818e3d4c4be652a1c681623",
+      "correctedRawSha256": "df6807206b61a332cbc87d2827f8e34cba301bb3d818e3d4c4be652a1c681623",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "kanji/芽.md",
+      "priorRawSha256": "ffd5605f4c883f9ec956332243cdec86a8e99a016e52c60040d06fa3176e2dac",
+      "correctedRawSha256": "ffd5605f4c883f9ec956332243cdec86a8e99a016e52c60040d06fa3176e2dac",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "kanji/茉.md",
+      "priorRawSha256": "a3cb662f594e427249dd0700789d0d44b75dcf980cbf8660b85251b10d9c0a10",
+      "correctedRawSha256": "a3cb662f594e427249dd0700789d0d44b75dcf980cbf8660b85251b10d9c0a10",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "kanji/莉.md",
+      "priorRawSha256": "06b347682b4041f9f93a071ab6537b8dcf34853df1285fcc440862d0c53c5fd8",
+      "correctedRawSha256": "06b347682b4041f9f93a071ab6537b8dcf34853df1285fcc440862d0c53c5fd8",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "kanji/華.md",
+      "priorRawSha256": "76bc30b207f8741cc75ffda109ef5edb51cfe3619638953c57f286e5ce5a91bf",
+      "correctedRawSha256": "76bc30b207f8741cc75ffda109ef5edb51cfe3619638953c57f286e5ce5a91bf",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "kanji/葬.md",
+      "priorRawSha256": "5ece3bc853c83524e43c8643d560f8046a5bd2b6869220ffb9e7f2fbac32bff0",
+      "correctedRawSha256": "5ece3bc853c83524e43c8643d560f8046a5bd2b6869220ffb9e7f2fbac32bff0",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "kanji/蒔.md",
+      "priorRawSha256": "24776217a5b7dc5aa93beb9c70f2cd0df198d07888189bbd6407d52fd0470de1",
+      "correctedRawSha256": "24776217a5b7dc5aa93beb9c70f2cd0df198d07888189bbd6407d52fd0470de1",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "kanji/蓄.md",
+      "priorRawSha256": "de47252e1c1851df86c5b6ea6b20a06b3cc7cde1313b9179bd5014f51e438dc2",
+      "correctedRawSha256": "de47252e1c1851df86c5b6ea6b20a06b3cc7cde1313b9179bd5014f51e438dc2",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "kanji/融.md",
+      "priorRawSha256": "5723650a9f3d4b2da5b0262a804e801451bd24b09905f48728129215eecd797d",
+      "correctedRawSha256": "5723650a9f3d4b2da5b0262a804e801451bd24b09905f48728129215eecd797d",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "kanji/衆.md",
+      "priorRawSha256": "c05884af957e2666be3d7bd7102f6b151e1c38a0dccddafba54a48d354635cf3",
+      "correctedRawSha256": "c05884af957e2666be3d7bd7102f6b151e1c38a0dccddafba54a48d354635cf3",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "kanji/衝.md",
+      "priorRawSha256": "dc3dd38581d0c313eb1dfbff66145602a53dc02dc91f50d8726aaa3aae5351ee",
+      "correctedRawSha256": "dc3dd38581d0c313eb1dfbff66145602a53dc02dc91f50d8726aaa3aae5351ee",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "kanji/裕.md",
+      "priorRawSha256": "f1c5d5637a4604cc89f496f65239443dc4dfdd38bf37593f8edbe2b7c5b3f3d7",
+      "correctedRawSha256": "f1c5d5637a4604cc89f496f65239443dc4dfdd38bf37593f8edbe2b7c5b3f3d7",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "kanji/裸.md",
+      "priorRawSha256": "e2e86ec29f7ec81c2881e66c2c583b9908814d859c3b3e6f8afd6e8ea4eec6ab",
+      "correctedRawSha256": "e2e86ec29f7ec81c2881e66c2c583b9908814d859c3b3e6f8afd6e8ea4eec6ab",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "kanji/訴.md",
+      "priorRawSha256": "520bd14dc950b72be57362ac056aa9714b8b01b04814e691dd204ba4a54b11f4",
+      "correctedRawSha256": "520bd14dc950b72be57362ac056aa9714b8b01b04814e691dd204ba4a54b11f4",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "kanji/誇.md",
+      "priorRawSha256": "c59c22c91aec58e0c94c9ee0bb219a4429094540897c8a54586f7af76b9c51f7",
+      "correctedRawSha256": "c59c22c91aec58e0c94c9ee0bb219a4429094540897c8a54586f7af76b9c51f7",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "kanji/譲.md",
+      "priorRawSha256": "d66f4392c7b57b11fa0d141c50ed59f399c2f4937e3adc2f645405d47564d1d7",
+      "correctedRawSha256": "69b9eb74345c9e30a2845ddb2c9c680351c896ec0ab93455127c517a5f26c15a",
+      "rawIdentical": false,
+      "reviewDisposition": "fresh bounded metadata recheck"
+    },
+    {
+      "path": "kanji/豪.md",
+      "priorRawSha256": "25ce171b91c2515e5938cf06a577fc03fc996b966302ff589d763e3276ae00b8",
+      "correctedRawSha256": "1ab5f75f928c2539852467559db50bdadde9c01314c5c1ba0ffd78c61717e2ea",
+      "rawIdentical": false,
+      "reviewDisposition": "fresh bounded metadata recheck"
+    },
+    {
+      "path": "kanji/賃.md",
+      "priorRawSha256": "155ca7c37f11caea18fc0fade494fe2a5fd9b1c776ea3944dc6a85349f4421f0",
+      "correctedRawSha256": "155ca7c37f11caea18fc0fade494fe2a5fd9b1c776ea3944dc6a85349f4421f0",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "kanji/躍.md",
+      "priorRawSha256": "883a4dc56a427b5af1c8c2a44b222ee3527b3b5e1afe8debb0e5e3f19c946930",
+      "correctedRawSha256": "883a4dc56a427b5af1c8c2a44b222ee3527b3b5e1afe8debb0e5e3f19c946930",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "kanji/載.md",
+      "priorRawSha256": "ed4408ee49722c2b425c546cfbd98b006d4529e639405efa44b9e6b6725e1cd9",
+      "correctedRawSha256": "ed4408ee49722c2b425c546cfbd98b006d4529e639405efa44b9e6b6725e1cd9",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "kanji/輝.md",
+      "priorRawSha256": "d6ac6e5c760e34718c76e24fcc56d0d39d14029b3747ad0c87414ac9dac9b350",
+      "correctedRawSha256": "d6ac6e5c760e34718c76e24fcc56d0d39d14029b3747ad0c87414ac9dac9b350",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "kanji/迫.md",
+      "priorRawSha256": "d4b42b7b60461dfe4c809272c9c2cec60da5186a458b7395386a1d3d7601a33e",
+      "correctedRawSha256": "d4b42b7b60461dfe4c809272c9c2cec60da5186a458b7395386a1d3d7601a33e",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "kanji/逸.md",
+      "priorRawSha256": "995ee44a8d6656c4cac5c6e7846494f917e9f7b41bfd08288869d0966248f60a",
+      "correctedRawSha256": "995ee44a8d6656c4cac5c6e7846494f917e9f7b41bfd08288869d0966248f60a",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "kanji/遂.md",
+      "priorRawSha256": "b2bc6fd0c97784f7c89d303db074bf25d0ec0971b0b4c3a6fea32a1e8dcd0bc4",
+      "correctedRawSha256": "b2bc6fd0c97784f7c89d303db074bf25d0ec0971b0b4c3a6fea32a1e8dcd0bc4",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "kanji/郷.md",
+      "priorRawSha256": "625a031e7d184465c8582c9f8ae3e126df29e885357a70c6ca5920adcc0dbbef",
+      "correctedRawSha256": "625a031e7d184465c8582c9f8ae3e126df29e885357a70c6ca5920adcc0dbbef",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "kanji/酢.md",
+      "priorRawSha256": "b7ae54b94580f353e360024efff8baabcad43838635d5fd1a7399bc9bd23f80b",
+      "correctedRawSha256": "b7ae54b94580f353e360024efff8baabcad43838635d5fd1a7399bc9bd23f80b",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "kanji/醜.md",
+      "priorRawSha256": "56eed291a44676a26facdd393e8e11e1a8336de34b0581e60a53448265176705",
+      "correctedRawSha256": "56eed291a44676a26facdd393e8e11e1a8336de34b0581e60a53448265176705",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "kanji/釈.md",
+      "priorRawSha256": "20346853503c7aef83b5e013bb8e4888c8e70236625ad81366a5f89c1f0c6e4b",
+      "correctedRawSha256": "20346853503c7aef83b5e013bb8e4888c8e70236625ad81366a5f89c1f0c6e4b",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "kanji/鉢.md",
+      "priorRawSha256": "62a3c418f77af858ff8cffe9faa6db78761bfe12525cc09f64521ba0971398b2",
+      "correctedRawSha256": "62a3c418f77af858ff8cffe9faa6db78761bfe12525cc09f64521ba0971398b2",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "kanji/鎖.md",
+      "priorRawSha256": "2ad502bfc95b3e6f15425c08ab5d4a8d5857524f12343d8654e3bb710e719e85",
+      "correctedRawSha256": "2ad502bfc95b3e6f15425c08ab5d4a8d5857524f12343d8654e3bb710e719e85",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "kanji/隣.md",
+      "priorRawSha256": "13026ceded56ef31a60a5ce9ac538ac03895991c7a0be336e28bfa961d3a77b4",
+      "correctedRawSha256": "13026ceded56ef31a60a5ce9ac538ac03895991c7a0be336e28bfa961d3a77b4",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "kanji/霜.md",
+      "priorRawSha256": "d24d20518f49770afaad816abdd37884a8b0534386e402783f5350b959578d8b",
+      "correctedRawSha256": "d24d20518f49770afaad816abdd37884a8b0534386e402783f5350b959578d8b",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "kanji/霧.md",
+      "priorRawSha256": "dccabf0f7c92f4b56758a64bceb604a3305249dd565686dd02b6d8a409750e48",
+      "correctedRawSha256": "dccabf0f7c92f4b56758a64bceb604a3305249dd565686dd02b6d8a409750e48",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "strokes/興.json",
+      "priorRawSha256": "9ceb15a325e194e032fb661ad0425f7eb5c87e600cdf2c2be08347764ad9210e",
+      "correctedRawSha256": "9ceb15a325e194e032fb661ad0425f7eb5c87e600cdf2c2be08347764ad9210e",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "strokes/舌.json",
+      "priorRawSha256": "f013996bd5eeb2706103db18ef1e805a51b26fa7b704f858031d8124897af65f",
+      "correctedRawSha256": "f013996bd5eeb2706103db18ef1e805a51b26fa7b704f858031d8124897af65f",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "strokes/芽.json",
+      "priorRawSha256": "9b76e0a5004b832d816966efc15211e14b066b862b260ec9666ac27b471f5d92",
+      "correctedRawSha256": "9b76e0a5004b832d816966efc15211e14b066b862b260ec9666ac27b471f5d92",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "strokes/茉.json",
+      "priorRawSha256": "7b87039810a14a661c1f8d884f3cd60425cc5f5b1e8f6acc14f201c3898fce32",
+      "correctedRawSha256": "7b87039810a14a661c1f8d884f3cd60425cc5f5b1e8f6acc14f201c3898fce32",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "strokes/莉.json",
+      "priorRawSha256": "122b6b1d9c545b5cce30fc4b7459fe12419264c4eee64ad9e79e56c3f019480a",
+      "correctedRawSha256": "122b6b1d9c545b5cce30fc4b7459fe12419264c4eee64ad9e79e56c3f019480a",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "strokes/華.json",
+      "priorRawSha256": "f2a3caa2b7c6106096fdb583a63d22a813a3835b6a8a483cd5da1ac856433a74",
+      "correctedRawSha256": "f2a3caa2b7c6106096fdb583a63d22a813a3835b6a8a483cd5da1ac856433a74",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "strokes/葬.json",
+      "priorRawSha256": "9923b0712bdc35d2f9388aaa1a680d469b8c995988da7b4f7d999a80575131da",
+      "correctedRawSha256": "9923b0712bdc35d2f9388aaa1a680d469b8c995988da7b4f7d999a80575131da",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "strokes/蒔.json",
+      "priorRawSha256": "c47abb104caeda7683665e821ae53eba8b184d31cfb98ab066a7588774da63c8",
+      "correctedRawSha256": "c47abb104caeda7683665e821ae53eba8b184d31cfb98ab066a7588774da63c8",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "strokes/蓄.json",
+      "priorRawSha256": "e36baf588f88e0bcef1979453a394ce1bfea792a8f8b354f965a1cebd132ce68",
+      "correctedRawSha256": "e36baf588f88e0bcef1979453a394ce1bfea792a8f8b354f965a1cebd132ce68",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "strokes/融.json",
+      "priorRawSha256": "d59a1cf4c51fb9f67020ad8c422cc3f95a697ac0bc72175572f96303fac333a5",
+      "correctedRawSha256": "d59a1cf4c51fb9f67020ad8c422cc3f95a697ac0bc72175572f96303fac333a5",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "strokes/衆.json",
+      "priorRawSha256": "5526b76cf12e9103a12fc128d4356b53a205e5e9cbce68f2b7074e7f362eda3a",
+      "correctedRawSha256": "5526b76cf12e9103a12fc128d4356b53a205e5e9cbce68f2b7074e7f362eda3a",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "strokes/衝.json",
+      "priorRawSha256": "23351c68ad1f3f839f69e5074631b9a3a0656f1111a89b95b384e9c29b16c646",
+      "correctedRawSha256": "23351c68ad1f3f839f69e5074631b9a3a0656f1111a89b95b384e9c29b16c646",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "strokes/裕.json",
+      "priorRawSha256": "aafc2f6538d374613d455bc70e0e2be0473f09045b8230785eb025c8f5bec462",
+      "correctedRawSha256": "aafc2f6538d374613d455bc70e0e2be0473f09045b8230785eb025c8f5bec462",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "strokes/裸.json",
+      "priorRawSha256": "5528e0b137864bb943d9d919d0957c0ccc9e4d08d92e8c899d729c8843615d1a",
+      "correctedRawSha256": "5528e0b137864bb943d9d919d0957c0ccc9e4d08d92e8c899d729c8843615d1a",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "strokes/訴.json",
+      "priorRawSha256": "9cd8508dd7600220494abb6fb096d68bd73362d5fdec5d3d087edfa2939e9e8c",
+      "correctedRawSha256": "9cd8508dd7600220494abb6fb096d68bd73362d5fdec5d3d087edfa2939e9e8c",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "strokes/誇.json",
+      "priorRawSha256": "2fab7820dece3a23655c8c7934893563cde489933c970b5495123cdd8c87b828",
+      "correctedRawSha256": "2fab7820dece3a23655c8c7934893563cde489933c970b5495123cdd8c87b828",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "strokes/譲.json",
+      "priorRawSha256": "e01550078950a549b2d7be3a1568dd6e6459cb0202aa01ad54c82a092d823116",
+      "correctedRawSha256": "e01550078950a549b2d7be3a1568dd6e6459cb0202aa01ad54c82a092d823116",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "strokes/豪.json",
+      "priorRawSha256": "11f948caf341c92d2b693d7b2ef67d9fdd364c339d13c1cc8077bd1d8807ae8f",
+      "correctedRawSha256": "11f948caf341c92d2b693d7b2ef67d9fdd364c339d13c1cc8077bd1d8807ae8f",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "strokes/賃.json",
+      "priorRawSha256": "b7e22a15690bac702ae2172286e1a61f08dcde544135ec976a14b8b942f54c8e",
+      "correctedRawSha256": "b7e22a15690bac702ae2172286e1a61f08dcde544135ec976a14b8b942f54c8e",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "strokes/躍.json",
+      "priorRawSha256": "1bb4ce4eb2f7df9248f7ef1c2055850aab0fdb3425153aba163e50c5544324ca",
+      "correctedRawSha256": "1bb4ce4eb2f7df9248f7ef1c2055850aab0fdb3425153aba163e50c5544324ca",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "strokes/載.json",
+      "priorRawSha256": "d0f3c9107338434575a57b7f13cb42a553b8eb00e5ec3ab3e9507755a2c2f2fc",
+      "correctedRawSha256": "d0f3c9107338434575a57b7f13cb42a553b8eb00e5ec3ab3e9507755a2c2f2fc",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "strokes/輝.json",
+      "priorRawSha256": "86b80b1400cdbbcedf76bf1535e6115c126059a50f681854c0091f597ba31507",
+      "correctedRawSha256": "86b80b1400cdbbcedf76bf1535e6115c126059a50f681854c0091f597ba31507",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "strokes/迫.json",
+      "priorRawSha256": "78721c92db18885a65ee798a0f3d67f227c0a832d22eec96901f71f75cbf5e93",
+      "correctedRawSha256": "78721c92db18885a65ee798a0f3d67f227c0a832d22eec96901f71f75cbf5e93",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "strokes/逸.json",
+      "priorRawSha256": "995e2b8315fc08427f9548389a92109f1991efb6c1a8677b710e3c4f136aeaea",
+      "correctedRawSha256": "995e2b8315fc08427f9548389a92109f1991efb6c1a8677b710e3c4f136aeaea",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "strokes/遂.json",
+      "priorRawSha256": "ea50419cfebc714830770e4e05f1ecc9fcfac0928abf6f77da8002e47cf2023a",
+      "correctedRawSha256": "ea50419cfebc714830770e4e05f1ecc9fcfac0928abf6f77da8002e47cf2023a",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "strokes/郷.json",
+      "priorRawSha256": "0c46f2d99f85a47ea7ea20f2c1a2ea6f8901f8448cf254807edabdbe7bce1d0a",
+      "correctedRawSha256": "0c46f2d99f85a47ea7ea20f2c1a2ea6f8901f8448cf254807edabdbe7bce1d0a",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "strokes/酢.json",
+      "priorRawSha256": "54995007893247cd32d50d5866ddf0abf910f22a74e08dddbc2311ac99ac3848",
+      "correctedRawSha256": "54995007893247cd32d50d5866ddf0abf910f22a74e08dddbc2311ac99ac3848",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "strokes/醜.json",
+      "priorRawSha256": "08fa23065152c58a444da33efd8b31b0fa8b5f076ef90d71bf23167e3c1bb859",
+      "correctedRawSha256": "08fa23065152c58a444da33efd8b31b0fa8b5f076ef90d71bf23167e3c1bb859",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "strokes/釈.json",
+      "priorRawSha256": "5eebba864cae81c98803f27c1b97914e7d847be5ee90a84d71aba629438d1a94",
+      "correctedRawSha256": "5eebba864cae81c98803f27c1b97914e7d847be5ee90a84d71aba629438d1a94",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "strokes/鉢.json",
+      "priorRawSha256": "234f8a761fe3e4c5073a5a68b6276dc001b7dd548e655c319767e6ed0b1117bb",
+      "correctedRawSha256": "234f8a761fe3e4c5073a5a68b6276dc001b7dd548e655c319767e6ed0b1117bb",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "strokes/鎖.json",
+      "priorRawSha256": "1d08eb6cf754bb3347479f9d8317132debf5b14743dc4acf16fbc1c931e58fbb",
+      "correctedRawSha256": "1d08eb6cf754bb3347479f9d8317132debf5b14743dc4acf16fbc1c931e58fbb",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "strokes/隣.json",
+      "priorRawSha256": "16e3b2bcd9b7d6170b4cad5b7e61a96042a28f682afdab2af71b2932b3214b42",
+      "correctedRawSha256": "16e3b2bcd9b7d6170b4cad5b7e61a96042a28f682afdab2af71b2932b3214b42",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "strokes/霜.json",
+      "priorRawSha256": "54c96831e017a4167e7062b70da7e1cbdf496448868c800eae615c72a274d0c2",
+      "correctedRawSha256": "54c96831e017a4167e7062b70da7e1cbdf496448868c800eae615c72a274d0c2",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "strokes/霧.json",
+      "priorRawSha256": "21d49dbd655fa5b8cdcf19050ba2d088e8e9937c633e4cb0a2d96bc87fa47eeb",
+      "correctedRawSha256": "21d49dbd655fa5b8cdcf19050ba2d088e8e9937c633e4cb0a2d96bc87fa47eeb",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "words/余裕.md",
+      "priorRawSha256": "a1348ab83e1769191e900961ad3ef1655eec6c19d0d0eeb6b618889cb38b92af",
+      "correctedRawSha256": "a1348ab83e1769191e900961ad3ef1655eec6c19d0d0eeb6b618889cb38b92af",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "words/公衆.md",
+      "priorRawSha256": "d1230a301c29c0a93fa10d60b46296f8d06ecab24a894715e8f047645750856b",
+      "correctedRawSha256": "d1230a301c29c0a93fa10d60b46296f8d06ecab24a894715e8f047645750856b",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "words/家賃.md",
+      "priorRawSha256": "7cc87987b25ed53ba62c03419258a606f157882940e04a4836968e0864d19994",
+      "correctedRawSha256": "7cc87987b25ed53ba62c03419258a606f157882940e04a4836968e0864d19994",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "words/故郷.md",
+      "priorRawSha256": "37e8adad80a4b1b98bf32caa1e4157aa40dbe05758bf0214b8c99eba708f2e9d",
+      "correctedRawSha256": "37e8adad80a4b1b98bf32caa1e4157aa40dbe05758bf0214b8c99eba708f2e9d",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "words/活躍.md",
+      "priorRawSha256": "c39736f4401bfefbef3e31ae04ec80c88db728b1d724c5a14b204a62e8e319a0",
+      "correctedRawSha256": "c39736f4401bfefbef3e31ae04ec80c88db728b1d724c5a14b204a62e8e319a0",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "words/興味.md",
+      "priorRawSha256": "a84d7fa36ea69b30d0ed30f358db74f08bd25fc9de0f52f41be5375b7c69c821",
+      "correctedRawSha256": "a84d7fa36ea69b30d0ed30f358db74f08bd25fc9de0f52f41be5375b7c69c821",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "words/舌.md",
+      "priorRawSha256": "90aa71dd2aa56c690a0de7f0bce3c0980346b7cd80c1167ece51038cacc9b93b",
+      "correctedRawSha256": "90aa71dd2aa56c690a0de7f0bce3c0980346b7cd80c1167ece51038cacc9b93b",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "words/芽.md",
+      "priorRawSha256": "59fd3307b4c1a80e419040bd4f7069d178990f5caa76681b3debd393900063be",
+      "correctedRawSha256": "59fd3307b4c1a80e419040bd4f7069d178990f5caa76681b3debd393900063be",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "words/茉莉花.md",
+      "priorRawSha256": "2e9595b9a00c1f0bf6c273528ff62eff2d046d0be2963c2dea303be42b0ba44c",
+      "correctedRawSha256": "2e9595b9a00c1f0bf6c273528ff62eff2d046d0be2963c2dea303be42b0ba44c",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "words/葬式.md",
+      "priorRawSha256": "c7b77cca52175371194d6f3d43d029956c5f187ee671c445d19ff14c26cdd010",
+      "correctedRawSha256": "c7b77cca52175371194d6f3d43d029956c5f187ee671c445d19ff14c26cdd010",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "words/蒔く.md",
+      "priorRawSha256": "9b281acf5e157abca05805da5af2a2595c380e8477804ce246ec6a981d74f1c6",
+      "correctedRawSha256": "9b281acf5e157abca05805da5af2a2595c380e8477804ce246ec6a981d74f1c6",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "words/蓄える.md",
+      "priorRawSha256": "56ef2f5ec87fafc2eb6f4a41a78a5e857db972cf639116c0a0a2b9341a951fd0",
+      "correctedRawSha256": "56ef2f5ec87fafc2eb6f4a41a78a5e857db972cf639116c0a0a2b9341a951fd0",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "words/衝突.md",
+      "priorRawSha256": "e2b99f711ff9df8dd9b3a7baa7fd428dbed73d0f24cc0be9a9c8eb74be76d416",
+      "correctedRawSha256": "e2b99f711ff9df8dd9b3a7baa7fd428dbed73d0f24cc0be9a9c8eb74be76d416",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "words/裸.md",
+      "priorRawSha256": "015e91315cf6824e91f0d9dc02f826600701e362574eb6027df1d11f01ab8e86",
+      "correctedRawSha256": "015e91315cf6824e91f0d9dc02f826600701e362574eb6027df1d11f01ab8e86",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "words/解釈.md",
+      "priorRawSha256": "7463df58aaab7f2c356a43f58d789380ad5ef29f5b4cc642a7fcf3bdf142297b",
+      "correctedRawSha256": "7463df58aaab7f2c356a43f58d789380ad5ef29f5b4cc642a7fcf3bdf142297b",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "words/訴える.md",
+      "priorRawSha256": "810d15b31dd317812efd4ac2d5a45081ebd275a628f5a69fa33dcf44547c29f4",
+      "correctedRawSha256": "810d15b31dd317812efd4ac2d5a45081ebd275a628f5a69fa33dcf44547c29f4",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "words/誇り.md",
+      "priorRawSha256": "442c06373430e833be71a57b55a4dec05e6095379a3be76d0e5921486f8dade8",
+      "correctedRawSha256": "442c06373430e833be71a57b55a4dec05e6095379a3be76d0e5921486f8dade8",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "words/譲る.md",
+      "priorRawSha256": "f249975efe03ed6aa3fd861544e4fa31bb0f3d419a1a8f95c26e25656922bb07",
+      "correctedRawSha256": "f249975efe03ed6aa3fd861544e4fa31bb0f3d419a1a8f95c26e25656922bb07",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "words/豪華.md",
+      "priorRawSha256": "ce96aebeb203c43db139c3c32beb4c7a63d23a7f22de2ee3fe3297cdcb27461a",
+      "correctedRawSha256": "ce96aebeb203c43db139c3c32beb4c7a63d23a7f22de2ee3fe3297cdcb27461a",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "words/載る.md",
+      "priorRawSha256": "18a925979e8bee6b0ded57dee49f08e0eaabfec6e89bc5893081d00086409679",
+      "correctedRawSha256": "18a925979e8bee6b0ded57dee49f08e0eaabfec6e89bc5893081d00086409679",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "words/輝く.md",
+      "priorRawSha256": "dc63e13b164299d74b8d633a4ef5c6727fa251b14303049c7f64436df30bc515",
+      "correctedRawSha256": "dc63e13b164299d74b8d633a4ef5c6727fa251b14303049c7f64436df30bc515",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "words/迫る.md",
+      "priorRawSha256": "4a6f3e906d4e0a908304f5c024a4af15f164425bf0ac9a1d465ca2bc18639005",
+      "correctedRawSha256": "4a6f3e906d4e0a908304f5c024a4af15f164425bf0ac9a1d465ca2bc18639005",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "words/逸れる.md",
+      "priorRawSha256": "d03977c9d6a0e50cf5c7e629f263a4f1d75dcefad098d493034de07af6347275",
+      "correctedRawSha256": "d03977c9d6a0e50cf5c7e629f263a4f1d75dcefad098d493034de07af6347275",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "words/遂に.md",
+      "priorRawSha256": "98c514ca556d3f902edaed6cbef9d61b80b07ea1d60bac1a19de1cf4894364a6",
+      "correctedRawSha256": "98c514ca556d3f902edaed6cbef9d61b80b07ea1d60bac1a19de1cf4894364a6",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "words/酢.md",
+      "priorRawSha256": "f7af2612a481de7e80f545c3d1f5229068ecae465b16cc6b3e78206fd6581e73",
+      "correctedRawSha256": "f7af2612a481de7e80f545c3d1f5229068ecae465b16cc6b3e78206fd6581e73",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "words/醜い.md",
+      "priorRawSha256": "83ffb2a6e38055b62c694b74c43a522e163994b8252215faef3c96117e9f6a60",
+      "correctedRawSha256": "83ffb2a6e38055b62c694b74c43a522e163994b8252215faef3c96117e9f6a60",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "words/金融.md",
+      "priorRawSha256": "237b017270c74e058c0413d722789cb2cb57b918e17a34f1c587ba49a5adf1be",
+      "correctedRawSha256": "237b017270c74e058c0413d722789cb2cb57b918e17a34f1c587ba49a5adf1be",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "words/鉢.md",
+      "priorRawSha256": "9ad8daeea8bf9d19481e02ef1be22aad6ca73ba70707d0ffad5f1f25dcdca4ff",
+      "correctedRawSha256": "9ad8daeea8bf9d19481e02ef1be22aad6ca73ba70707d0ffad5f1f25dcdca4ff",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "words/鎖.md",
+      "priorRawSha256": "9e07dae137e206b64430d9ae6df64ef6b010fa0858e6ca3ae03271e31aca173f",
+      "correctedRawSha256": "9e07dae137e206b64430d9ae6df64ef6b010fa0858e6ca3ae03271e31aca173f",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "words/隣.md",
+      "priorRawSha256": "e2520eea80a9fbbe7651d4367daa3a6ab7e0bf28b4e47ee1c93468ede310c466",
+      "correctedRawSha256": "e2520eea80a9fbbe7651d4367daa3a6ab7e0bf28b4e47ee1c93468ede310c466",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "words/霜.md",
+      "priorRawSha256": "81b76f91dfebd700e48952554c393452c3a430dc34f2a27b7f93fd6ddc14eb96",
+      "correctedRawSha256": "81b76f91dfebd700e48952554c393452c3a430dc34f2a27b7f93fd6ddc14eb96",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    },
+    {
+      "path": "words/霧.md",
+      "priorRawSha256": "ac1498de296496db2ffea08bcab5408ffcf0b075f5fad404d44867dcf6bab1c0",
+      "correctedRawSha256": "ac1498de296496db2ffea08bcab5408ffcf0b075f5fad404d44867dcf6bab1c0",
+      "rawIdentical": true,
+      "reviewDisposition": "initial review carried by raw-byte identity"
+    }
+  ],
+  "reviewedPaths": [
+    "kanji/興.md",
+    "kanji/舌.md",
+    "kanji/芽.md",
+    "kanji/茉.md",
+    "kanji/莉.md",
+    "kanji/華.md",
+    "kanji/葬.md",
+    "kanji/蒔.md",
+    "kanji/蓄.md",
+    "kanji/融.md",
+    "kanji/衆.md",
+    "kanji/衝.md",
+    "kanji/裕.md",
+    "kanji/裸.md",
+    "kanji/訴.md",
+    "kanji/誇.md",
+    "kanji/譲.md",
+    "kanji/豪.md",
+    "kanji/賃.md",
+    "kanji/躍.md",
+    "kanji/載.md",
+    "kanji/輝.md",
+    "kanji/迫.md",
+    "kanji/逸.md",
+    "kanji/遂.md",
+    "kanji/郷.md",
+    "kanji/酢.md",
+    "kanji/醜.md",
+    "kanji/釈.md",
+    "kanji/鉢.md",
+    "kanji/鎖.md",
+    "kanji/隣.md",
+    "kanji/霜.md",
+    "kanji/霧.md",
+    "words/余裕.md",
+    "words/公衆.md",
+    "words/家賃.md",
+    "words/故郷.md",
+    "words/活躍.md",
+    "words/興味.md",
+    "words/舌.md",
+    "words/芽.md",
+    "words/茉莉花.md",
+    "words/葬式.md",
+    "words/蒔く.md",
+    "words/蓄える.md",
+    "words/衝突.md",
+    "words/裸.md",
+    "words/解釈.md",
+    "words/訴える.md",
+    "words/誇り.md",
+    "words/譲る.md",
+    "words/豪華.md",
+    "words/載る.md",
+    "words/輝く.md",
+    "words/迫る.md",
+    "words/逸れる.md",
+    "words/遂に.md",
+    "words/酢.md",
+    "words/醜い.md",
+    "words/金融.md",
+    "words/鉢.md",
+    "words/鎖.md",
+    "words/隣.md",
+    "words/霜.md",
+    "words/霧.md"
+  ],
+  "verifiedAssets": {
+    "strokes/興.json": "9ceb15a325e194e032fb661ad0425f7eb5c87e600cdf2c2be08347764ad9210e",
+    "strokes/舌.json": "f013996bd5eeb2706103db18ef1e805a51b26fa7b704f858031d8124897af65f",
+    "strokes/芽.json": "9b76e0a5004b832d816966efc15211e14b066b862b260ec9666ac27b471f5d92",
+    "strokes/茉.json": "7b87039810a14a661c1f8d884f3cd60425cc5f5b1e8f6acc14f201c3898fce32",
+    "strokes/莉.json": "122b6b1d9c545b5cce30fc4b7459fe12419264c4eee64ad9e79e56c3f019480a",
+    "strokes/華.json": "f2a3caa2b7c6106096fdb583a63d22a813a3835b6a8a483cd5da1ac856433a74",
+    "strokes/葬.json": "9923b0712bdc35d2f9388aaa1a680d469b8c995988da7b4f7d999a80575131da",
+    "strokes/蒔.json": "c47abb104caeda7683665e821ae53eba8b184d31cfb98ab066a7588774da63c8",
+    "strokes/蓄.json": "e36baf588f88e0bcef1979453a394ce1bfea792a8f8b354f965a1cebd132ce68",
+    "strokes/融.json": "d59a1cf4c51fb9f67020ad8c422cc3f95a697ac0bc72175572f96303fac333a5",
+    "strokes/衆.json": "5526b76cf12e9103a12fc128d4356b53a205e5e9cbce68f2b7074e7f362eda3a",
+    "strokes/衝.json": "23351c68ad1f3f839f69e5074631b9a3a0656f1111a89b95b384e9c29b16c646",
+    "strokes/裕.json": "aafc2f6538d374613d455bc70e0e2be0473f09045b8230785eb025c8f5bec462",
+    "strokes/裸.json": "5528e0b137864bb943d9d919d0957c0ccc9e4d08d92e8c899d729c8843615d1a",
+    "strokes/訴.json": "9cd8508dd7600220494abb6fb096d68bd73362d5fdec5d3d087edfa2939e9e8c",
+    "strokes/誇.json": "2fab7820dece3a23655c8c7934893563cde489933c970b5495123cdd8c87b828",
+    "strokes/譲.json": "e01550078950a549b2d7be3a1568dd6e6459cb0202aa01ad54c82a092d823116",
+    "strokes/豪.json": "11f948caf341c92d2b693d7b2ef67d9fdd364c339d13c1cc8077bd1d8807ae8f",
+    "strokes/賃.json": "b7e22a15690bac702ae2172286e1a61f08dcde544135ec976a14b8b942f54c8e",
+    "strokes/躍.json": "1bb4ce4eb2f7df9248f7ef1c2055850aab0fdb3425153aba163e50c5544324ca",
+    "strokes/載.json": "d0f3c9107338434575a57b7f13cb42a553b8eb00e5ec3ab3e9507755a2c2f2fc",
+    "strokes/輝.json": "86b80b1400cdbbcedf76bf1535e6115c126059a50f681854c0091f597ba31507",
+    "strokes/迫.json": "78721c92db18885a65ee798a0f3d67f227c0a832d22eec96901f71f75cbf5e93",
+    "strokes/逸.json": "995e2b8315fc08427f9548389a92109f1991efb6c1a8677b710e3c4f136aeaea",
+    "strokes/遂.json": "ea50419cfebc714830770e4e05f1ecc9fcfac0928abf6f77da8002e47cf2023a",
+    "strokes/郷.json": "0c46f2d99f85a47ea7ea20f2c1a2ea6f8901f8448cf254807edabdbe7bce1d0a",
+    "strokes/酢.json": "54995007893247cd32d50d5866ddf0abf910f22a74e08dddbc2311ac99ac3848",
+    "strokes/醜.json": "08fa23065152c58a444da33efd8b31b0fa8b5f076ef90d71bf23167e3c1bb859",
+    "strokes/釈.json": "5eebba864cae81c98803f27c1b97914e7d847be5ee90a84d71aba629438d1a94",
+    "strokes/鉢.json": "234f8a761fe3e4c5073a5a68b6276dc001b7dd548e655c319767e6ed0b1117bb",
+    "strokes/鎖.json": "1d08eb6cf754bb3347479f9d8317132debf5b14743dc4acf16fbc1c931e58fbb",
+    "strokes/隣.json": "16e3b2bcd9b7d6170b4cad5b7e61a96042a28f682afdab2af71b2932b3214b42",
+    "strokes/霜.json": "54c96831e017a4167e7062b70da7e1cbdf496448868c800eae615c72a274d0c2",
+    "strokes/霧.json": "21d49dbd655fa5b8cdcf19050ba2d088e8e9937c633e4cb0a2d96bc87fa47eeb"
+  },
+  "initialCoverage": "w48-learner-coverage-001.json",
+  "initialResult": "w48-learner-result-001.json",
+  "sourceReturnReceipt": "w48-controller-learner-read-provenance-001.json",
+  "limits": [
+    "Acceptance is limited to W48 learner review of the corrected candidate. It grants no checkpoint, publication, device, media, native, activation or release authority.",
+    "Initial review covers the 34 lessons, 32 word owners and all 34 stroke assets. In this recheck, 64 unchanged textual objects and all 34 assets are carried by exact raw-byte identity; only the two altered metadata lines and appended notes were freshly rechecked.",
+    "The three parent-approved guards are conservative direct Russian-answer protection, not assertions of Japanese equivalence. Symmetry is the stated application contract; ordinary quiz incidence, frequency, runtime option composition, and necessity were not tested.",
+    "The initial qualified 豪–勢 residual remains noted without a new guard or a claim of an ordinary quiz collision. Other prior hypotheses remain declined.",
+    "All stroke checks are raw-byte comparisons, not visual inspection. No reader/UI, application, device, archive, media, or release check was performed.",
+    "No native-speaker, proficiency, learning-effectiveness, or whole-corpus-parity claim. Unchanged accepted word prose was not newly re-accepted.",
+    "Reviewer used Auto mode; concrete model not identified."
+  ]
+}
