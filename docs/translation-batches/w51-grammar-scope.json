@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "wave": "W51",
-  "status": "authoring gate released on accepted W49 bytes; learner-reviewer timing gate remains closed",
+  "status": "author candidate prepared; single learner-reviewer timing gate released; adoption awaits published W49",
   "sourceRepository": "stop-cran/learning-japanese",
   "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
   "intakeBaselineCommit": "e799afccfcaac20945853488c94c740fd96cde6c",
@@ -22,6 +22,14 @@
       "status": "released-by-coordinating-parent",
       "sourceToolCallId": "toolu_01VA2Bc4DHPYUv8oJcS5pUva",
       "acceptedW49Revision": "ba51a7ca1f8d9a3a61d066e3a01f1524ce61dc4e"
+    },
+    "learnerGate": {
+      "status": "released-by-coordinating-parent",
+      "sourceToolCallId": "toolu_0194ZCVYCoqGY6e8yAevH1yu",
+      "parentReportedW49TechnicalRevision": "c1e4bf80",
+      "parentReportedW49TechnicalReviewer": "34e8423e",
+      "reviewableAuthorRevision": "550c99a6bac60fe75bd8f5615a5e3f50f8f6454c",
+      "boundary": "One read-only learner reviewer on these runtime bytes or an identical-runtime controller successor; not adoption or publication."
     }
   },
   "issue": "https://github.com/stop-cran/learning-japanese-ru/issues/240",
@@ -2219,7 +2227,7 @@
   },
   "lifecycle": {
     "author": "Parent released the single author on ba51a7ca1f8d9a3a61d066e3a01f1524ce61dc4e; seven runtime paths only.",
-    "learner": "Wait for W49 technical reviewer completion; one read-only reviewer at a time in the lane.",
+    "learner": "Parent confirmed W49 technical completion and released one read-only W51 learner reviewer; no overlapping reviewer in this lane.",
     "adoption": "Actual main after W49 merge; raw-compare the W49 owner to accepted bytes, replay and same-reviewer recheck if changed.",
     "technical": "One technical reviewer and final-delta clearance on the regenerated tree.",
     "publication": "Request through parent; LF #7 closeout after confirmed merge; no assessment blocks."
