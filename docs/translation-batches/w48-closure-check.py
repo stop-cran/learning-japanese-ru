@@ -26,7 +26,28 @@ RECEIPT = "docs/translation-batches/w48-reviewed-source.json"
 ACCEPTANCE = "docs/translation-batches/w48-learner-acceptance.json"
 REVIEW_REPORT_COMMIT = None
 # Exact parent-approved values only; each entry binds position and independent evidence.
-GUARD_AMENDMENTS = {}
+_REVIEW = {
+    "review": "docs/translation-batches/w48-learner-result-001.json",
+    "reviewRawSha256": "fc11af76352c7fdabcbbdad0b42e0ba994f789c6c74de44d92090e529da39b26",
+}
+_QUALIFICATION = ("Parent-approved conservative direct Russian-answer protection, not Japanese equivalence; "
+                  "ordinary quiz incidence and runtime presentation were not tested.")
+GUARD_AMENDMENTS = {
+    "kanji/譲.md": [_REVIEW | {
+        "value": "渡", "position": 14, "finding": "F1", "confidence": "high",
+        "reason": "Identical Russian answer передавать: 譲 передавать другому; уступать and 渡 пересекать; передавать.",
+        "qualification": _QUALIFICATION,
+    }],
+    "kanji/豪.md": [_REVIEW | {
+        "value": "英", "position": 9, "finding": "F2", "confidence": "medium-high",
+        "reason": "Near-synonymous Russian answers: 豪 мощный; незаурядный and 英 английский; выдающийся.",
+        "qualification": _QUALIFICATION,
+    }, _REVIEW | {
+        "value": "優", "position": 10, "finding": "F3", "confidence": "medium",
+        "reason": "Overlapping Russian quality answers: 豪 мощный; незаурядный and 優 мягкий; превосходный.",
+        "qualification": _QUALIFICATION,
+    }],
+}
 # W10's example pattern also matches this English source explanation; it is not a Japanese example/reading pair.
 EXAMPLE_PARSE_QUALIFICATIONS = {
     "kanji/躍.md": [("跳 (“hop; spring up”): Kanjipedia gives 跳 the second sense おどる。おどりあがる。",

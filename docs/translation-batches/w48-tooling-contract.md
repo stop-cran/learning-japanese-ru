@@ -156,12 +156,31 @@ Preserve all 21 Russian-only word-guard values:
 Every out-of-scope link, guard and accepted title remains untouched. Compare
 the complete delta with the actual publication base, not just the new cards.
 
-`GUARD_AMENDMENTS` starts empty. Any new Russian-only guard requires learner
+`GUARD_AMENDMENTS` started empty. Any new Russian-only guard requires learner
 review evidence, the parent's explicit approval of the exact owner/value list,
 an evidence-bound single-value registry entry and rejecting mutation tests.
 Bind append position, existing target, absence of a distractor conflict,
 independent evidence path and raw hash. No reverse or transitive expansion is
 authorized. A screen pointer or author suggestion is not approval.
+
+Approved after learner review 001 (registry now holds exactly these three
+values; all other author hypotheses were declined):
+
+| Owner | Value | Index | Finding | Resulting `quiz_exclusions` |
+|---|---|---|---|---|
+| `kanji/譲.md` | 渡 | 14 | F1 high | [与, 移, 伝, 輸, 贈, 授, 施, 返, 売, 販, 延, 委, 退, 責, 渡] |
+| `kanji/豪.md` | 英 | 9 | F2 medium-high | — |
+| `kanji/豪.md` | 優 | 10 | F3 medium | [偉, 傑, 秀, 強, 力, 勇, 華, 富, 盛, 英, 優] |
+
+Evidence: `w48-learner-result-001.json`, raw SHA-256
+`fc11af76352c7fdabcbbdad0b42e0ba994f789c6c74de44d92090e529da39b26`.
+The basis is the shared Russian answer «передавать» (譲 against 渡
+«пересекать; передавать») and the overlap of «незаурядный» with
+«выдающийся»/«превосходный» (豪 against 英/優), consistent with the existing
+豪→秀. App exclusions are symmetric, so 渡, 英 and 優 stay untouched. These are
+conservative answer protections; they assert no Japanese equivalence and no
+observed quiz incidence. The source-omitted 屈/謙 and 剛/奇/甚 remain ordered
+W8 omissions.
 
 ## Presence-neutral prose and title self-check
 
@@ -251,7 +270,8 @@ The mutation tests exercise exact same-line and cross-line wrappers, the old
 unrecorded 莉 restoration, protected markup, stale positions, raw CRLF strokes,
 the narrow 隣 receipt qualification, the exact 躍 example-parse
 qualification, ordered omissions, preserved selected
-readings, unapproved guards, required distractors, author dispositions,
+readings, unapproved guards, the exact approved 譲/豪 guards and their
+unchanged evidence, required distractors, author dispositions,
 independent acceptance bindings and other-lane ledger preservation.
 
 ```powershell

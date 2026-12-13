@@ -163,6 +163,7 @@ class W48Closure(unittest.TestCase):
         check = lambda raw, inventory=present, target=source: self.check["new_card"](
             "kanji/蓄.md", target, raw, inventory)
         self.assertTrue(check(good)[0])
+        self.check["GUARD_AMENDMENTS"].clear()
         review = {"review": "docs/translation-batches/review.json", "reviewRawSha256": sha256(b"review").hexdigest()}
         self.check["GUARD_AMENDMENTS"]["kanji/蓄.md"] = [
             review | {"value": "保", "position": 2, "reason": "Synthetic approval fixture, not a real W48 ruling."}]
@@ -176,6 +177,60 @@ class W48Closure(unittest.TestCase):
         self.assertEqual(evidence(lambda path: b"review" if path == review["review"] else None), [])
         self.assertTrue(evidence(lambda path: b"changed"))
         self.assertTrue(evidence(lambda path: None))
+
+    def test_approved_jou_guard_appends_only_watasu_after_fourteen_retained_values(self):
+        source = ("---\nkanji: 譲\ntitle: hand over; yield\n"
+                  "quiz_exclusions: [屈, 与, 移, 伝, 輸, 贈, 授, 施, 返, 売, 販, 延, 謙, 委, 退, 責]\n"
+                  "distractors: [買, 話, 読]\n---\n譲\n").encode()
+        guards = "[与, 移, 伝, 輸, 贈, 授, 施, 返, 売, 販, 延, 委, 退, 責, 渡]"
+        good = source.replace(b"title: hand over; yield", "title: передавать другому; уступать".encode()).replace(
+            "[屈, 与, 移, 伝, 輸, 贈, 授, 施, 返, 売, 販, 延, 謙, 委, 退, 責]".encode(), guards.encode())
+        present = {f"kanji/{char}.md" for char in "譲与移伝輸贈授施返売販延委退責渡買話読貸"}
+        check = lambda raw, inventory=present: self.check["new_card"]("kanji/譲.md", source, raw, inventory)
+        errors, row = check(good)
+        self.assertEqual(errors, [])
+        self.assertEqual(row["omittedQuizExclusions"], ["屈", "謙"])
+        self.assertEqual([entry["value"] for entry in row["activeRussianGuardAmendments"]], ["渡"])
+        for bad in ("[与, 移, 伝, 輸, 贈, 授, 施, 返, 売, 販, 延, 委, 退, 責]",
+                    "[渡, 与, 移, 伝, 輸, 贈, 授, 施, 返, 売, 販, 延, 委, 退, 責]",
+                    "[与, 移, 伝, 輸, 贈, 授, 施, 返, 売, 販, 延, 委, 退, 責, 渡, 渡]",
+                    "[与, 移, 伝, 輸, 贈, 授, 施, 返, 売, 販, 延, 委, 退, 責, 渡, 貸]",
+                    "[与, 移, 伝, 輸, 贈, 授, 施, 返, 売, 販, 延, 委, 退, 責, 貸]"):
+            with self.subTest(guards=bad):
+                self.assertTrue(check(good.replace(guards.encode(), bad.encode()))[0])
+        self.assertTrue(check(good, present - {"kanji/渡.md"})[0])
+        self.assertFalse(self.check["allowed"]("kanji/渡.md", True))
+
+    def test_approved_gou_guards_append_ei_then_yuu_after_nine_retained_values(self):
+        source = ("---\nkanji: 豪\ntitle: powerful; excelling\n"
+                  "quiz_exclusions: [偉, 傑, 秀, 強, 力, 勇, 剛, 華, 富, 奇, 甚, 盛]\n"
+                  "distractors: [弱, 静, 暗]\n---\n豪\n").encode()
+        guards = "[偉, 傑, 秀, 強, 力, 勇, 華, 富, 盛, 英, 優]"
+        good = source.replace(b"title: powerful; excelling", "title: мощный; незаурядный".encode()).replace(
+            "[偉, 傑, 秀, 強, 力, 勇, 剛, 華, 富, 奇, 甚, 盛]".encode(), guards.encode())
+        present = {f"kanji/{char}.md" for char in "豪偉傑秀強力勇華富盛英優弱静暗勝"}
+        check = lambda raw, inventory=present: self.check["new_card"]("kanji/豪.md", source, raw, inventory)
+        errors, row = check(good)
+        self.assertEqual(errors, [])
+        self.assertEqual(row["omittedQuizExclusions"], ["剛", "奇", "甚"])
+        self.assertEqual([entry["value"] for entry in row["activeRussianGuardAmendments"]], ["英", "優"])
+        for bad in ("[偉, 傑, 秀, 強, 力, 勇, 華, 富, 盛]",
+                    "[偉, 傑, 秀, 強, 力, 勇, 華, 富, 盛, 英]",
+                    "[偉, 傑, 秀, 強, 力, 勇, 華, 富, 盛, 優, 英]",
+                    "[偉, 傑, 秀, 強, 力, 勇, 華, 富, 盛, 英, 優, 勝]"):
+            with self.subTest(guards=bad):
+                self.assertTrue(check(good.replace(guards.encode(), bad.encode()))[0])
+        for absent in ("英", "優"):
+            self.assertTrue(check(good, present - {f"kanji/{absent}.md"})[0])
+            self.assertFalse(self.check["allowed"](f"kanji/{absent}.md", True))
+
+    def test_approved_guards_require_the_unchanged_independent_finding(self):
+        path = "docs/translation-batches/w48-learner-result-001.json"
+        raw = (SCRIPT.parents[2] / path).read_bytes()
+        evidence = self.check["guard_evidence_errors"]
+        self.assertEqual(evidence(lambda requested: raw if requested == path else None), [])
+        self.assertTrue(evidence(lambda requested: raw + b"\n" if requested == path else None))
+        self.assertTrue(evidence(lambda requested: None))
 
     def test_author_dispositions_require_hunks_presence_and_title_check(self):
         hunks = [{"op": "insert", "acceptedRange": [0, 0], "targetRange": [0, 3]}]
