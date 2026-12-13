@@ -1,6 +1,7 @@
 # W48 card lane: 34 N1 lessons and exact inbound closure
 
 Program: [RU #7](https://github.com/stop-cran/learning-japanese-ru/issues/7).
+Tracker: [W48 #238](https://github.com/stop-cran/learning-japanese-ru/issues/238).
 The parent's execution handoff freezes **100 runtime paths / 100 prospective
 reviewed-current gains**, including **34 new prose-bearing lessons**, under
 [the cohort ruling](https://github.com/stop-cran/learning-japanese-ru/issues/7#issuecomment-7651748470).
@@ -23,6 +24,17 @@ The [intake](w48-intake.json) and [generator](w48-intake.py) bind:
 The projection is not acceptance or publication of W46. Reconcile its final
 accepted runtime and titles before W48 authoring; adopt W48 only on actual
 main after W46 merges. Do not repin the English source.
+
+The parent released W48 authoring after W46's qualified acceptance of
+`4bb4c7060a4ff7a7fa0cbbbb20921ceb67744f87`, integrated in W46 controller
+`5e1f05c6607b8aaae60e859e7fbf599d752c787e`.
+The real W48 authoring baseline is
+`58d6c6b30eff87765a5e2e2a555364e9155e89e2`.
+The [launch preflight](w48-controller-author-launch-001.json) remeasures all
+100 frozen W48 records and repeats all 34 title screens against 1,266 existing
+titles. W46's titles are unchanged; its only runtime change from the initial
+projection is the approved 秀→勝 exclusion. This release does not release W48
+learner review or adoption.
 
 The selected first successor reaches the 100-gain ceiling with 34 prose-bearing
 objects. The second ranked successor requires 106 paths immediately; its capped
