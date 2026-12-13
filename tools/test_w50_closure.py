@@ -213,6 +213,7 @@ class W50Closure(unittest.TestCase):
             "[旨, 味]".encode(), "[味, 品]".encode())
         present = {f"kanji/{char}.md" for char in "趣味品嫌誇拾"}
         check = lambda raw, inventory=present: self.check["new_card"]("kanji/趣.md", source, raw, inventory)
+        self.check["GUARD_AMENDMENTS"].clear()
         self.assertTrue(check(good)[0])
         review = {"review": "docs/translation-batches/review.json", "reviewRawSha256": sha256(b"review").hexdigest()}
         self.check["GUARD_AMENDMENTS"]["kanji/趣.md"] = [
@@ -225,6 +226,54 @@ class W50Closure(unittest.TestCase):
         self.assertEqual(evidence(lambda path: b"review" if path == review["review"] else None), [])
         self.assertTrue(evidence(lambda path: b"changed"))
         self.assertTrue(evidence(lambda path: None))
+
+    def test_approved_guards_append_exact_values_after_the_retained_source_guards(self):
+        # Pinned EN source guard lists; 憂, 旨 and 粋 have no Russian card, so W8 omits them.
+        cases = {"kanji/弐.md": (None, "二"), "kanji/嗣.md": ("継", "紹"), "kanji/煩.md": ("悩 憂 患 困 労", "悔"),
+                 "kanji/趣.md": ("旨 味 興 意 志 況 姿 容 粋", "品 要"), "kanji/坪.md": ("", "畝"),
+                 "words/叙情.md": ("感情 気持ち 表現", "現れ"),
+                 "words/壇.md": ("台 舞台 プラットホーム ステージ", "スタンド")}
+        absent = {"憂", "旨", "粋"}
+        registry = self.check["GUARD_AMENDMENTS"]
+        self.assertEqual(sorted(registry), sorted(cases))
+        listed = lambda values: "[" + ", ".join(values) + "]"
+        for path, (source_guards, values) in cases.items():
+            group, owner = path[:-3].split("/")
+            approved, source_list = values.split(), None if source_guards is None else source_guards.split()
+            retained = [value for value in source_list or [] if value not in absent]
+            meta = [("kanji", owner), ("title", "source")] if group == "kanji" else [
+                ("word", owner), ("reading", "よみ"), ("title", "source"), ("kanji", listed(owner))]
+            source = card(meta + ([] if source_list is None else [("quiz_exclusions", listed(source_list))]), "本文\n")
+            russian = lambda guards: card([(key, "русский" if key == "title" else value) for key, value in meta] +
+                                          ([] if guards is None else [("quiz_exclusions", listed(guards))]), "本文\n")
+            support = {f"kanji/{char}.md" for char in owner} | {path, f"{group}/拾.md"}
+            present = support | {f"{group}/{value}.md" for value in retained + approved}
+            check = lambda raw, inventory=present: self.check["new_card"](path, source, raw, inventory)
+            with self.subTest(path=path):
+                errors, row = check(russian(retained + approved))
+                self.assertEqual(errors, [])
+                self.assertEqual(row["omittedQuizExclusions"], [value for value in source_list or [] if value in absent])
+                self.assertEqual([entry["value"] for entry in row["activeRussianGuardAmendments"]], approved)
+                self.assertEqual([entry["position"] for entry in registry[path]],
+                                 list(range(len(retained), len(retained) + len(approved))))
+                final = retained + approved
+                for guards in (None, retained, approved + retained, final + approved[-1:], final + ["拾"],
+                               retained + approved[::-1]):
+                    if guards == final:
+                        continue
+                    with self.subTest(path=path, guards=guards):
+                        self.assertTrue(check(russian(guards))[0])
+                for value in approved:
+                    self.assertTrue(check(russian(final), present - {f"{group}/{value}.md"})[0])
+                    self.assertFalse(self.check["allowed"](f"{group}/{value}.md", True))
+
+    def test_approved_guards_require_the_unchanged_independent_finding(self):
+        path = "docs/translation-batches/w50-learner-result-001.json"
+        raw = (SCRIPT.parents[2] / path).read_bytes()
+        evidence = self.check["guard_evidence_errors"]
+        self.assertEqual(evidence(lambda requested: raw if requested == path else None), [])
+        self.assertTrue(evidence(lambda requested: raw + b"\n" if requested == path else None))
+        self.assertTrue(evidence(lambda requested: None))
 
     def test_ledger_preserves_other_lanes_history_and_drops_the_stale_omission(self):
         path = "words/うるさい.md"

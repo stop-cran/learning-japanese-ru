@@ -38,7 +38,42 @@ technical-evidence-001.json technical-resolution-001.json technical-review-001.m
 technical-recheck-002-evidence.json tooling-contract.md
 """.split()}
 # Exact parent-approved values only; each entry binds position and independent evidence.
-GUARD_AMENDMENTS = {}
+_REVIEW = {
+    "review": "docs/translation-batches/w50-learner-result-001.json",
+    "reviewRawSha256": "459505ff6733234dffbb15e885a9419894568e6f1b11030cbfd1413d1df569e2",
+}
+_QUALIFICATION = ("Parent-approved conservative direct Russian-answer protection, not Japanese equivalence; "
+                  "ordinary quiz incidence and runtime presentation were not tested.")
+
+
+def _guard(value, position, finding, confidence, reason):
+    return _REVIEW | {"value": value, "position": position, "finding": finding, "confidence": confidence,
+                      "reason": reason, "qualification": _QUALIFICATION}
+
+
+GUARD_AMENDMENTS = {
+    "kanji/弐.md": [_guard("二", 0, "F1", "high",
+                          "Same Russian answer два: 弐 два (официальное написание числа) and 二 два.")],
+    "kanji/嗣.md": [_guard("紹", 1, "F2", "high",
+                          "Shared Russian answer наследовать: 嗣 наследник; наследовать and "
+                          "紹 представлять; наследовать.")],
+    "kanji/煩.md": [_guard("悔", 4, "F3", "medium",
+                          "Shared Russian answer досада: 煩 хлопоты; досада; беспокойство and "
+                          "悔 сожалеть; раскаиваться; скорбеть; досада.")],
+    "kanji/趣.md": [_guard("品", 7, "F4", "medium",
+                          "Shared Russian answer изящество: 趣 изящество; суть замысла and 品 товары; изящество."),
+                   _guard("要", 8, "F5", "medium-high",
+                          "Shared Russian answer суть: 趣 изящество; суть замысла and 要 необходимость; суть.")],
+    "kanji/坪.md": [_guard("畝", 0, "F6", "medium",
+                          "Shared generic Russian answer мера площади: 坪 цубо (мера площади) and "
+                          "畝 гряда; мера площади, although the units differ.")],
+    "words/叙情.md": [_guard("現れ", 3, "F7", "medium",
+                            "Overlapping Russian answer выражение: 叙情 лиризм; выражение своих чувств and "
+                            "現れ проявление; выражение.")],
+    "words/壇.md": [_guard("スタンド", 4, "F8", "medium",
+                          "Russian трибуна can name a speaker's platform: 壇 возвышение; помост для выступлений and "
+                          "スタンド трибуна; подставка, стойка; настольная или напольная лампа.")],
+}
 # Newly added owner lines may not announce card, collection or article availability.
 PRESENCE = re.compile(r"\bcards?\b|linked (?:above|below)|карточк|коллекци|в этой партии|"
                       r"(?:по ссылке|ссылк[аи]) (?:выше|ниже)", re.I)
