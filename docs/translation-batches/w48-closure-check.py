@@ -1,5 +1,6 @@
 """Verify exact W48 runtime and independent review; no semantic, device or release verdict."""
 import argparse
+from collections import Counter
 import json
 from pathlib import Path
 import re
@@ -26,6 +27,27 @@ ACCEPTANCE = "docs/translation-batches/w48-learner-acceptance.json"
 REVIEW_REPORT_COMMIT = None
 # Exact parent-approved values only; each entry binds position and independent evidence.
 GUARD_AMENDMENTS = {}
+# W10's example pattern also matches this English source explanation; it is not a Japanese example/reading pair.
+EXAMPLE_PARSE_QUALIFICATIONS = {
+    "kanji/躍.md": [("跳 (“hop; spring up”): Kanjipedia gives 跳 the second sense おどる。おどりあがる。",
+                     "with おどる outside the Joyo table")],
+}
+JAPANESE_RUN = re.compile(r"[\u3005\u3040-\u30ff\u3400-\u9fff]+")
+
+
+def example_parse_errors(path, source, data):
+    unwrapped = I["W36"]["unwrapped"]
+    text, candidate = (unwrapped(value).decode() for value in (source, data))
+    parsed = set(I["W10"]["PAREN_EXAMPLE"].findall(text) + I["W10"]["LINE_EXAMPLE"].findall(text))
+    lines = [Counter(JAPANESE_RUN.findall(line)) for line in candidate.splitlines()]
+    errors = []
+    for sentence, reading in EXAMPLE_PARSE_QUALIFICATIONS.get(path, []):
+        owners = [line for line in text.splitlines() if sentence in line]
+        if (sentence, reading) not in parsed or len(owners) != 1:
+            errors.append(f"{path}: stale example-parse qualification")
+        elif not any(Counter(JAPANESE_RUN.findall(owners[0])) <= line for line in lines):
+            errors.append(f"{path}: Japanese runs of the qualified source line are not kept on one line")
+    return errors
 
 
 def guard_evidence_errors(read):
@@ -37,7 +59,15 @@ def guard_evidence_errors(read):
 
 
 def new_card(path, source, data, present):
-    errors, row = W36["check_markdown"](path, b"", source, b"", data, present, {})
+    qualified = EXAMPLE_PARSE_QUALIFICATIONS.get(path, [])
+    decision = {"japaneseOmissions": [{"text": sentence, "reason": "W10 false example parse"}
+                                      for sentence, _ in qualified]} if qualified else {}
+    errors, row = W36["check_markdown"](path, b"", source, b"", data, present, decision)
+    errors += example_parse_errors(path, source, data)
+    row["overrides"] = []
+    if qualified:
+        row["exampleParseQualifications"] = [{"sentence": sentence, "reading": reading}
+                                             for sentence, reading in qualified]
     expected, actual = (I["metadata"](value).copy() for value in (source, data))
     expected.pop("title", None)
     title = actual.pop("title", None)

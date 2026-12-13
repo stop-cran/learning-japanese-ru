@@ -96,6 +96,19 @@ The other 30 sites are in the intake. Of all 34 wrappers, 33 follow new source
 link growth and one restores the old 莉 omission. No existing word title,
 prose, metadata, line ending or other link may change.
 
+### Example-pair parse qualification
+
+The inherited W10 example/reading pattern parses exactly one pair in the 34
+fixed-source lessons. That pair is a false parse: on source line 49 of
+`kanji/躍.md`, the English explanation before `(with おどる outside the Joyo
+table)` is read as a Japanese sentence with a kana reading. The checker
+excuses only that exact source pair for that path. In place of the missing
+English-only pair, one Russian line must keep every Japanese run of that
+source line at least as many times. Those runs are 跳 ×2, 跳躍, ちょうやく,
+躍, おどる ×3 and おどりあがる ×2. A changed source pair or a different path
+fails as a stale qualification. This is a parser correction only; it does not
+approve the translation.
+
 ### Raw-hash domains
 
 `words/隣.md` is LF in the initial Git tree. Its raw and LF SHA-256 is
@@ -236,7 +249,8 @@ separately; never call an inherited exit-1 whole-tree scan clean.
 
 The mutation tests exercise exact same-line and cross-line wrappers, the old
 unrecorded 莉 restoration, protected markup, stale positions, raw CRLF strokes,
-the narrow 隣 receipt qualification, ordered omissions, preserved selected
+the narrow 隣 receipt qualification, the exact 躍 example-parse
+qualification, ordered omissions, preserved selected
 readings, unapproved guards, required distractors, author dispositions,
 independent acceptance bindings and other-lane ledger preservation.
 

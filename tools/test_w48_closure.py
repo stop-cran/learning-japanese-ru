@@ -118,6 +118,26 @@ class W48Closure(unittest.TestCase):
         self.assertTrue(check(good + "Карточка 茅 пока недоступна.\n".encode())[0])
         self.assertTrue(self.check["new_card"]("kanji/茉.md", source, good, present - {"kanji/未.md"})[0])
 
+    def test_false_example_parse_is_exact_and_keeps_japanese_on_the_line(self):
+        source = ("---\nkanji: 躍\ntitle: leap\n---\n- [跳](跳.md) (“hop; spring up”): Kanjipedia gives 跳 the "
+                  "second sense おどる。おどりあがる。 (with おどる outside the Joyo table) and gives 躍 おどる。\n").encode()
+        good = ("---\nkanji: 躍\ntitle: прыжок\n---\n- [跳](跳.md) («скакать»): Kanjipedia даёт 跳 второе значение "
+                "おどる。おどりあがる。 (おどる вне таблицы дзёё) и даёт 躍 おどる。\n").encode()
+        present = {"kanji/躍.md", "kanji/跳.md"}
+        check = lambda raw, path="kanji/躍.md", target=source: self.check["new_card"](path, target, raw, present)
+        errors, row = check(good)
+        self.assertEqual(errors, [])
+        self.assertEqual(row["overrides"], [])
+        self.assertEqual(row["exampleParseQualifications"], [{
+            "sentence": "跳 (“hop; spring up”): Kanjipedia gives 跳 the second sense おどる。おどりあがる。",
+            "reading": "with おどる outside the Joyo table"}])
+        self.assertTrue(check(good.replace("おどりあがる。 (".encode(), "\nおどりあがる。 (".encode()))[0])
+        self.assertTrue(check(good.replace(" (おどる вне".encode(), " (вне".encode()))[0])
+        self.assertTrue(check(good, target=source.replace(b"Joyo table", b"Joyo list"))[0])
+        self.assertTrue(self.check["new_card"]("kanji/輝.md", source.replace("躍\ntitle".encode(), "輝\ntitle".encode()),
+                                               good.replace("躍\ntitle".encode(), "輝\ntitle".encode()),
+                                               present | {"kanji/輝.md"})[0])
+
     def test_supported_selected_reading_cannot_be_dropped_or_changed(self):
         source = ("---\nkanji: 舌\ntitle: tongue\nonyomi: [ゼツ]\nkunyomi: [した]\n"
                   "quizOnyomi: []\nquizKunyomi: [した]\n---\n## Readings\n"
