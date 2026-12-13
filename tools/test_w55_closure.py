@@ -31,7 +31,7 @@ ATARI_RU = ("Определите значение あたり здесь. Отв�
 
 
 def invoke(test, name, *args):
-    test.assertIn(name, CHECK, f"W55 {name} behavior has not been implemented")
+    test.assertTrue(name in CHECK, f"W55 {name} behavior has not been implemented")
     return CHECK[name](*args)
 
 
@@ -253,6 +253,22 @@ def provenance_fixture():
 
 
 class W55Adoption(unittest.TestCase):
+    def test_omission_accounting_counts_reading_strings_not_categories(self):
+        records = [
+            {"omittedOptionalLinks": ["one.md", "two.md"], "omittedQuizExclusions": ["一"],
+             "omittedQuizReadings": {"quizKunyomi": ["ひた.す", "ひた.る"]}},
+            {"omittedOptionalLinks": ["three.md"], "omittedQuizExclusions": ["二", "三"],
+             "omittedQuizReadings": {"quizOnyomi": ["セン"], "quizKunyomi": ["あさ.い"]}},
+            {"omittedOptionalLinks": [], "omittedQuizExclusions": [],
+             "omittedQuizReadings": {"quizOnyomi": []}},
+            {},
+        ]
+        expected = {"omittedOptionalLinks": [3, 2], "omittedQuizExclusions": [3, 2],
+                    "omittedQuizReadings": [4, 2]}
+        self.assertEqual(invoke(self, "omission_counts", records), expected)
+        self.assertEqual(invoke(self, "omission_counts", []),
+                         {key: [0, 0] for key in expected})
+
     def test_tracking_retains_history_and_only_appends_the_two_new_objects(self):
         old = {"schemaVersion": 1, "records": [
             {"path": "words/既存.md", "reviewStatus": "accepted"},

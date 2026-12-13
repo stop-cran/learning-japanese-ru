@@ -196,6 +196,16 @@ def outside_scope(changed):
                   and not re.fullmatch(r"docs/translation-batches/w55-[a-z0-9-]+\.(?:py|json|md)", p))
 
 
+def omission_counts(records):
+    result = {}
+    for field in ("omittedOptionalLinks", "omittedQuizExclusions", "omittedQuizReadings"):
+        sizes = [sum(len(values) for values in row.get(field, {}).values())
+                 if field == "omittedQuizReadings" else len(row.get(field, []))
+                 for row in records]
+        result[field] = [sum(sizes), sum(size > 0 for size in sizes)]
+    return result
+
+
 def ledger_errors(old, new, inputs):
     errors = []
     old_paths = [row["path"] for row in old["records"]]
@@ -393,6 +403,12 @@ def snapshot(revision, ledger=False, preflight=False):
         return result
     old = json.loads(git("show", f"{base}:{TRACKING}"))
     new = json.loads(git("show", f"{revision}:{TRACKING}"))
+    before, after = omission_counts(old["records"]), omission_counts(new["records"])
+    result["omissions"] = {
+        field: {"before": before[field], "after": after[field],
+                "delta": [a - b for a, b in zip(after[field], before[field])]}
+        for field in before
+    }
     old_rows = {row["path"]: row for row in old["records"]}
     omissions = {SET: [], ARTICLE: sorted(OMITTED_ARTICLES),
                  OWNER: [url for url in old_rows[OWNER].get("omittedOptionalLinks", []) if url != TARGET]}
