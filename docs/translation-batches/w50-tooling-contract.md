@@ -1,7 +1,7 @@
 # W50 card lane: 48 new lessons, 22 owners and exact inbound closure
 
 Program: [RU #7](https://github.com/stop-cran/learning-japanese-ru/issues/7).
-Tracker: the W50 issue that the parent files from the controller's LF body.
+Tracker: [W50 #243](https://github.com/stop-cran/learning-japanese-ru/issues/243).
 The parent's execution handoff freezes **100 runtime paths / 100 prospective
 reviewed-current gains**, of which **60 objects carry substantive new or
 changed learner prose**: 48 new lessons, 11 prose owners and 1 presence edit.
