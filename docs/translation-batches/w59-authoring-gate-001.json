@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "wave": "W59",
+  "issue": 254,
+  "stage": "historical-gate-superseded-by-owner-park",
+  "currentDisposition": "Parked by the owner on 2026-12-13 before authoring. No actor launched or runtime authored; nothing accepted. Resume requires new owner go-ahead and then-current-main rebind after W57 merges.",
+  "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "gateB": {
+    "coordinatorSignal": "GATE (b) OPEN",
+    "observedAt": "2026-12-13T15:17:03Z",
+    "retainedW57Reviewer": "80330654-fe3b-48e9-b952-fe39164bbd01",
+    "recordCommit": "d7226cf4fc8e2e37c59136ed857b6b6f9ea14d23",
+    "reviewedRuntimeCommit": "6efb51a802d9a6ba7df2e496e0b6e7f4d906de9d",
+    "reviewedRuntimeTree": "db320d4d72e0b4c759ee6b6d76f8a12d433c173b",
+    "recordStatus": "Whole assigned learner scope sealed; adoption and later technical review remain separate gates",
+    "artifacts": [
+      {
+        "path": "docs/translation-batches/w57-learner-seal-001-report.json",
+        "rawBytes": 9396,
+        "rawSha256": "4f5680b03bf4d3f7a97dec7eb8abc17f6e2f8a9fde5639840322755102275f12",
+        "readScope": "Full report"
+      },
+      {
+        "path": "docs/translation-batches/w57-learner-seal-001-coverage.json",
+        "rawBytes": 297341,
+        "rawSha256": "33f05f7f0cd1462cedea089830d1f4ed2920d25214eb81bc9dcbb9f3ef69f559",
+        "readScope": "Raw object and metadata only, not a repeated linguistic review"
+      },
+      {
+        "path": "docs/translation-batches/w57-learner-seal-001-provenance.json",
+        "rawBytes": 5346,
+        "rawSha256": "10e1cf46f9766f7c8913c4cd0a816a83d6127ebe4de578b99044cc50002c5134",
+        "readScope": "Full provenance"
+      }
+    ]
+  },
+  "baseline": {
+    "actualOriginMain": "186a3107c105c34022cd07d892c3c9f58d1af056",
+    "previousToolingHead": "f3d55d385d7b6e1a6bbdfe4ee0c27fbfc3426d46",
+    "additiveSignedMerge": "e12be354b3ec2fa996dc0945f3b1210478e2a4ed",
+    "mergeTree": "f0f2c7a5e3b158ee190e0c58f86202108559c299",
+    "localSignature": "G",
+    "verifyCommitExitCode": 0,
+    "ownerAndReadOnlyCardRawBytesEqualIntake": true,
+    "newRuntimePathsAbsent": 4,
+    "frozenOmittedArticleTargetsAbsent": 7,
+    "qualification": "Intake RU bindings keep their historical revision because all six owner/card blobs remain raw-identical on the new authoring baseline. The source pin is unchanged. No W57 runtime is imported before its merge."
+  },
+  "commands": [
+    {"argv": ["git", "fetch", "--no-tags", "--no-write-fetch-head", "origin", "main"], "exitCode": 0},
+    {"argv": ["git", "rev-parse", "origin/main"], "exitCode": 0, "stdout": "186a3107c105c34022cd07d892c3c9f58d1af056\n"},
+    {"argv": ["git", "fetch", "--no-tags", "--no-write-fetch-head", "origin", "d7226cf4fc8e2e37c59136ed857b6b6f9ea14d23"], "exitCode": 0},
+    {"argv": ["git", "show", "d7226cf4fc8e2e37c59136ed857b6b6f9ea14d23:docs/translation-batches/w57-learner-seal-001-report.md"], "exitCode": 128, "qualification": "Wrong guessed extension; inventory showed the existing JSON report. The subsequent report/provenance reads used those exact JSON paths and exited 0."},
+    {"argv": ["git", "merge", "--no-ff", "-S", "186a3107c105c34022cd07d892c3c9f58d1af056", "-m", "Merge current main for W59 authoring baseline", "-m", "Preserve W59 checkpoint history while adopting the published W52, W54 and W55 base. W57 learner review is sealed; W59 learner and publication gates remain separate.", "-m", "Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>", "--stat"], "exitCode": 0}
+  ],
+  "remainingGates": {
+    "learnerReview": "Explicit coordinator W57 technical-clear signal required",
+    "adoption": "W59 learner acceptance and actual-main W57 merge required",
+    "publication": "Later independent technical clearance and parent-serialized publication"
+  },
+  "limits": [
+    "This records authorization and immutable predecessor evidence, not another W57 linguistic review.",
+    "No W59 learner acceptance, published runtime or successor-wave authorization is implied.",
+    "Keep all checkpoints signed and additive. This controller never pushes."
+  ]
+}

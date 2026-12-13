@@ -4,7 +4,13 @@
 
 W59 is the **last grammar wave of this run**. Finish it under its existing gates; the following-unit list in the scope is backlog context, not permission to start another wave.
 
-This is a tooling-only snapshot. No W59 author or reviewer has started, no Russian runtime candidate has been authored, and there is no learner acceptance or publication approval. The parent filed **#254** as stop-cran from the LF body (5,443 bytes; SHA-256 `4ee29f9f7b19099b9cbb25695a8dc00d3935a14cd24460ed44bb9cf283516751`). Program authority is #7, including speed-up ruling `7651748470`; occurrence-specific hint categories follow #195.
+**PARKED by the owner on 2026-12-13 before authoring.** The owner requested cancellation of mostly-undone W59 to conserve the monthly token budget. No author or reviewer was launched; no W59 runtime bytes were authored; nothing is accepted. All preparation is preserved as unreviewed WIP. No worker or background process remains running from this controller.
+
+**Resume only with new owner go-ahead, rebinding on the then-current main after W57 merges.** The park supersedes the earlier gate (b) signal; do not launch from that old signal or from the mechanical checker's historical phase fields. Learner review and publication remain separately gated.
+
+Before the park, the parent had released the single author after W57's retained learner sealed runtime `6efb51a802d9a6ba7df2e496e0b6e7f4d906de9d`, tree `db320d4d72e0b4c759ee6b6d76f8a12d433c173b`. The [gate record](w59-authoring-gate-001.json) retains that historical signal and actual-main rebind; it is not current permission.
+
+The parent filed **#254** as stop-cran from the LF body (5,443 bytes; SHA-256 `4ee29f9f7b19099b9cbb25695a8dc00d3935a14cd24460ed44bb9cf283516751`). Program authority is #7, including speed-up ruling `7651748470`; occurrence-specific hint categories follow #195.
 
 The durable contract is [w59-grammar-scope.json](w59-grammar-scope.json), the checker is [w59-closure-check.py](w59-closure-check.py), and the empty exception registry is [w59-span-changes.json](w59-span-changes.json). Tests are in `tools/test_w59_closure.py`. These records contain the scope needed for another PC; private intake files are not execution prerequisites. Private English-source concern notes remain private and are not accepted exception decisions.
 
@@ -14,7 +20,7 @@ The parent subsequently created the takeover backup `origin/romanko-microsoft-w5
 
 Continue with signed, additive checkpoints. Tell the parent the new head so it can fast-forward the backup; never force, amend or otherwise rewrite already-pushed commits. The backup does not open either W57 gate.
 
-Tooling is based on RU `1e036f0c95f55d5ebec6dffeece0ee0459e23f30`. W55 has since merged in #253 at `2cf9fa7238659d13c594265ebc6eb0ca080ab954`, tree `d37e2f611d6485d6857cc1b7254d9685970a1002`. All three W55 runtime files match the intake's reconciled tree `d3dd15d8b123fb4284c831bdbdc6da3b9ef59bf0`. The projection therefore adds only W57's authored tree `14edbcc6376c368773717f25b6d4b5f7b8834af0` to that main. W57 learner acceptance and technical clearance have **not** been signaled at this snapshot.
+Tooling was originally based on RU `1e036f0c95f55d5ebec6dffeece0ee0459e23f30`. Authoring is now rebound to freshly fetched actual main `186a3107c105c34022cd07d892c3c9f58d1af056` (W52/W54/W55 published), merged additively as `e12be354b3ec2fa996dc0945f3b1210478e2a4ed`. All six owner/read-only-card bindings remain raw-identical to intake; all four new files and seven omitted article targets remain absent. Historical intake projections are not current accounting. W57's unmerged runtime has not been imported. W57 technical clearance and merge remain separate gates.
 
 ## Resume safely
 
@@ -79,7 +85,7 @@ Use source evidence as a reliable starting point, not automatic Russian acceptan
 
 ## Remaining gated sequence
 
-1. Wait for the parent's explicit **W57 learner-accepted** signal. Record its actual immutable tree; then start the single author for the six runtime paths.
+1. **PARKED:** await new owner go-ahead and rebind on then-current main after W57 merges. The preserved [author brief](w59-author-brief.md) is unexecuted WIP, not permission to launch.
 2. Wait for explicit **W57 technical clearance** before starting the one retained learner reviewer. Carry context across the eight packets below, then obtain whole-unit synthesis.
 3. Resolve findings against exact claims and evidence. Preserve original reports and per-finding dispositions. Capture the actual author/reviewer returns from canonical `tool.execution_complete` events, with the tool-call identity, exact checked snapshot/scope and separate byte domains for returned payloads, redacted public copies and files. A normalized transcript hash is not a hash of the actual returned payload.
 4. Adopt on actual main after W55 then W57 merge. Refresh current RU byte hashes and omissions. A formal-article arrival, or any newly present frozen-omitted target, triggers resealing rather than silently retaining stale omission assumptions.
