@@ -1,0 +1,69 @@
+{
+  "wave": "W45",
+  "issue": "https://github.com/stop-cran/learning-japanese-ru/issues/230",
+  "sourceRevision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "reviewedRevision": "08e45ffe58350e86df5d05e6f470e0ddd8579c81",
+  "reviewedTree": "73bf74ce67c6431d592f90d23cc44d338289a45a",
+  "exceptionAuthority": "https://github.com/stop-cran/learning-japanese-ru/issues/195#issuecomment-7570718913",
+  "review": "docs/translation-batches/w45-learner-review-001.md",
+  "provenance": "docs/translation-batches/w45-learner-provenance-001.json",
+  "status": "correction authorized; runtime not yet corrected or accepted",
+  "findings": [
+    {
+      "id": "W45-L01",
+      "severity": "major",
+      "facet": "learner-task integrity",
+      "status": "unresolved",
+      "decision": "accept the exact two-occurrence correction, pending same-author delivery and same-reviewer recheck",
+      "file": "grammar/try-prepare-complete.json",
+      "occurrences": [
+        {
+          "exerciseId": "try-prepare-complete-letter-discarded",
+          "start": 0,
+          "end": 3,
+          "text": "困った"
+        },
+        {
+          "exerciseId": "try-prepare-complete-meeting-asleep",
+          "start": 0,
+          "end": 3,
+          "text": "困った"
+        }
+      ],
+      "observedRussianGloss": "здесь восклицание: вот беда; у меня неприятности",
+      "controllerEvidence": "Read both complete candidate exercises and exact immutable source spans. Each asks which auxiliary meaning is foregrounded, accepts 不本意/ふほんい, and contrasts 完了. The Russian distress gloss supplies the evaluation that selects the unwanted-result label, including when the choices are hidden but the instruction's label menu remains visible.",
+      "authorizedDelta": "Remove only these two vocabulary span objects. Preserve the two prompts, instructions, accepted strings, answer/options, post-answer explanations and every other runtime byte.",
+      "retainingControls": [
+        "会議 in the asleep task names a setting rather than the tested evaluation.",
+        "困っています in transfer-intended-notebook-favor names difficulty without selecting the favor recipient; retain it.",
+        "The other ten disclosure pointers remain literal lexical help as independently adjudicated in the initial review."
+      ],
+      "registry": "docs/translation-batches/w45-span-changes.json",
+      "projectedHints": 150,
+      "unchangedExercises": 64,
+      "limits": "This is an occurrence- and operation-specific RU amendment, not a general ban on 困る, a Japanese-source rewrite, an Android observation or vocabulary acceptance."
+    }
+  ],
+  "regressionEvidence": [
+    {
+      "command": "python -X utf8 -B -m unittest tools.test_w45_closure.W45Projection.test_reviewed_distress_hints_require_two_exact_removals_and_retain_scene_help",
+      "phase": "before registering exceptions",
+      "exitCode": 1,
+      "result": "One expected assertion failure: two approved removals are rejected as unregistered."
+    },
+    {
+      "command": "python -X utf8 -B -m unittest discover -s tools -p test_w45_closure.py",
+      "phase": "after registering exceptions",
+      "exitCode": 0,
+      "result": "17 tests passed, including missing/duplicate/wrong-interval exception and ordinary-hint overremoval rejection."
+    },
+    {
+      "command": "python -X utf8 -B -m unittest discover -s tools -p 'test_*.py'",
+      "phase": "controller amendment before same-author correction",
+      "exitCode": 0,
+      "result": "675 tests passed in 122.543 seconds."
+    }
+  ],
+  "carryForward": "Unchanged learner material retains the initial bounded review; the provisional proposal and cue registry are not yet applied or accepted. Recheck only corrected and unverified content.",
+  "publication": "No merge, runtime activation, media/device or release acceptance."
+}

@@ -1,0 +1,125 @@
+{
+  "record": "W45 controller preparation; not learner or publication acceptance",
+  "timestamp": "2026-12-12T20:17:02.584620+00:00",
+  "authoringStackCommit": "f103cd34f08912462122f16a4992f11ef503d4f7",
+  "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "controllerFiles": {
+    "docs/translation-batches/w45-grammar-scope.json": {
+      "rawBytes": 178467,
+      "rawSha256": "4f228c1c5858ad5828bf7c17cfcb6216d3e5f9e6e657cb14725eb7b0a311e3f5"
+    },
+    "docs/translation-batches/w45-span-changes.json": {
+      "rawBytes": 89,
+      "rawSha256": "8ea951bddbfa2edc99c62ca850624140dd13da4eeb55db7ccf3757add93f08a8"
+    },
+    "docs/translation-batches/w45-closure-check.py": {
+      "rawBytes": 27420,
+      "rawSha256": "cd2f376b942290a40cde126fa8af381cc15452658da52187b9d37af6de9ee0f0"
+    },
+    "tools/test_w45_closure.py": {
+      "rawBytes": 28812,
+      "rawSha256": "e1af82c2d84f7d2c9a961ccf24d006e8bdf2655ee152233f40be92a52a40b0c6"
+    }
+  },
+  "checks": [
+    {
+      "command": "python -X utf8 -B -m unittest discover -s tools -p test_w45_closure.py",
+      "exitCode": 1,
+      "tests": 16,
+      "logSha256": "a3902b4e4e320c0d5ae4dba4122e55bbb2586513b84a9ad254d63510832e1a3c"
+    },
+    {
+      "command": "python -X utf8 -B -m unittest discover -s tools -p test_w45_closure.py",
+      "exitCode": 1,
+      "tests": 16,
+      "logSha256": "3b73810b95bb9f98a0f7e07ed3bad7142bd91d498877de350a05aa037e0a3821"
+    },
+    {
+      "command": "python -X utf8 -B -m unittest discover -s tools -p test_w45_closure.py",
+      "exitCode": 0,
+      "tests": 16,
+      "logSha256": "f2e138d40f31f341c7072d7f54c521655cab33fe3309938353651f3c0f6d9aec"
+    },
+    {
+      "command": "python -X utf8 -B -m unittest discover -s tools",
+      "exitCode": 0,
+      "tests": 674,
+      "logSha256": "ceb2aab27217c351cb734944875471708d5c01e0a31ad428c7050620615eaccf"
+    }
+  ],
+  "sourceIntegration": {
+    "fixedSource": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+    "authoringStack": "f103cd34f08912462122f16a4992f11ef503d4f7",
+    "sourceBindings": "matched",
+    "sets": {
+      "grammar/benefactive-requests.json": {
+        "exercises": 40,
+        "spans": 106,
+        "acceptedAnswers": 82,
+        "ordinaryOptions": 80,
+        "extraCorrectOptions": 0,
+        "wordLinks": 0,
+        "cuePartitions": 30,
+        "keptNext": [
+          "benefactive-requests-roles->benefactive-requests-forms",
+          "benefactive-requests-forms->benefactive-requests-thanks-apologies",
+          "benefactive-requests-forms->benefactive-requests-requests"
+        ],
+        "expectedEnglishFixtureRejections": 481
+      },
+      "grammar/try-prepare-complete.json": {
+        "exercises": 24,
+        "spans": 46,
+        "acceptedAnswers": 48,
+        "ordinaryOptions": 54,
+        "extraCorrectOptions": 0,
+        "wordLinks": 0,
+        "cuePartitions": 11,
+        "keptNext": [
+          "try-prepare-complete-trial->try-prepare-complete-preparation",
+          "try-prepare-complete-preparation->try-prepare-complete-completion",
+          "try-prepare-complete-completion->try-prepare-complete-contractions"
+        ],
+        "expectedEnglishFixtureRejections": 349
+      }
+    },
+    "articleOmittedOccurrences": 13,
+    "articleOmissionValues": 11,
+    "articleExternalUrls": 20,
+    "ownerReverseDeltas": "matched for all three owners",
+    "laneIntersections": {
+      "W42": [],
+      "W43": [],
+      "W44": []
+    },
+    "timestamp": "2026-12-12T20:08:44.253269+00:00",
+    "limits": "In-memory English/adapted fixtures, not Russian authoring, independent learner review or publication acceptance.",
+    "command": "python -X utf8 -B [local temporary path]",
+    "exitCode": 0,
+    "privateReceiptSha256": "1667f812f6fde6488a43843bd1b271dd7d98016e3ec6df3449a848d6a0a88f98"
+  },
+  "pathHygiene": {
+    "base": "0c9efd28ecf60d8d57073b4d973fa5d33bf8357a",
+    "head": "f103cd34f08912462122f16a4992f11ef503d4f7",
+    "inheritedBaselineFlags": 598,
+    "introducedNetFlags": 0,
+    "workingFileFlags": 0,
+    "scope": "Four new W45 controller files and main..authoring-stack; per-child-commit scans remain required before each integration.",
+    "privateReceiptSha256": "37516a2d19098d0e0ef79e0dcd808925f246a24c5783e1b2602a5e0b65b72747",
+    "command": "python -X utf8 -B [local temporary path] --base origin/main --head HEAD --working docs/translation-batches/w45-grammar-scope.json docs/translation-batches/w45-span-changes.json docs/translation-batches/w45-closure-check.py tools/test_w45_closure.py --output [local temporary path]",
+    "exitCode": 0,
+    "qualification": "Absolute-local-path pattern scan, not a general secret or semantic privacy audit. URL/local-path rejecting controls passed after correcting an overbroad preliminary scanner."
+  },
+  "observations": [
+    "Initial 16 tests failed because W45 behavior was absent.",
+    "Rejecting controls caught plain matching complaint and the Russian kana stem matching kanji; corrected word boundaries passed all controls.",
+    "English source fixtures retain their expected Russian-language/cue rejections; matching source projections do not claim translated or accepted learner content."
+  ],
+  "limits": [
+    "No W45 runtime authoring or independent learner review has started.",
+    "The single author and learner reviewer remain gated on the respective parent W43 signals.",
+    "No span exception is approved; the independent-review pin is unset.",
+    "Actual-main adoption, the independent 64-context proposal/application, exact cue registry, manifest/progress generation, learner/technical reviews and publication remain outstanding.",
+    "Raw command logs and English-source concerns remain in private session files. Hashes identify records, not learner acceptance."
+  ]
+}
