@@ -330,3 +330,33 @@ runtime-blocked: initial main **7772 / 7308 / 464 / 3277 / 2**; after W52
 **7839 / 7408 / 431 / 3210 / 2**; after W54 **7902 / 7501 / 401 / 3147 / 2**;
 with W55 and W57 **7906 / 7505 / 401 / 3143 / 2**. These are projections,
 not claims that any gated work has passed.
+
+## Recorded adoption, before technical review
+
+The same learner's [recheck-002](w54-learner-recheck-002.md) accepted the
+20 approved corrections with explicit qualifications. Its exact report,
+coverage, evidence and [acceptance](w54-learner-acceptance.json) are captured
+at signed `f08759589f95bff3c6087f954e16da32fa6cacf7`; the original proposal
+filename is also retained without changing its bytes. The controller signed
+that capture, not the independent reviewer.
+
+Signed adoption `b18796144566a45b2fef73ee3e4b6a6c7fd2f63b` merges actual
+main `fad4d1efc5d69afa273d812aef3333a795110a91`, including W52 and W55.
+All 100 runtime objects and the author decisions remain raw-equal to the
+accepted `5015b05ae531c6f006b368cf307ab88ab89253f4`. The
+[receipt](w54-reviewed-source.json) preserves the independent scope and
+qualifications; [adoption evidence](w54-adoption-verification-001.json)
+records command results, hashes and exact omission-value deltas.
+
+This branch snapshot measures **7904 / 7503 / 401 / 3145 / 2** in the order
+above. Optional omissions are **1159 values / 696 owners**, exclusions
+**277 / 153**, and selected readings **27 / 21**. The extra W55 omissions
+explain the difference from the intake projection; W54 does not change them.
+Generate the manifest before the progress report, which checks manifest
+freshness. Measure the archive budget after generation finishes.
+
+The [serial formal handback](w54-formal-handoff.json) contains accepted
+raw/LF hashes, receipt bindings and both article-omission rows. It is not a
+release of ownership: the coordinator must bind the actual W54 merge SHA
+in issue 7 first. Technical review and serialized publication remain
+separate gates, and no formal or successor wave is started by these records.
