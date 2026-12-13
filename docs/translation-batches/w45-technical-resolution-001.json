@@ -1,0 +1,82 @@
+{
+ "wave": "W45",
+ "finding": "W45-T01",
+ "status": "controller-corrected-awaiting-same-reviewer",
+ "reviewedCandidate": "4c0e3d164fd46a99bcd0221f5e7c0f3215ddd62b",
+ "reviewer": "19848f92-1855-4587-ae9a-ee2380228502",
+ "report": {
+  "path": "docs/translation-batches/w45-technical-review-001.md",
+  "rawBytes": 8583,
+  "rawSha256": "88d81898f218c15d90c65bb946d9bc9bb8aba8452cad914b469e269b45386033"
+ },
+ "privateEvidence": {
+  "file": "w45-technical-evidence-001.json",
+  "rawBytes": 749526,
+  "rawSha256": "64d39e796ebb000e27a8fcd160c13bf3d194456ec45f8f50282ca2d23687c224",
+  "retainedPrivately": true
+ },
+ "canonicalReturn": {
+  "eventId": "c17fb17b-d455-450a-968c-4c8b183cb3e5",
+  "callId": "call_ztU4RwW9CQ8utvCiDly0QRwo",
+  "success": true,
+  "exitCode": 0,
+  "decodedUtf8Bytes": 8944,
+  "decodedUtf8Sha256": "7101d825b354f0db1f2cc949e9814573a4abfbd60bd5faa459ef9a1cff814482",
+  "completeReportPrefixEqual": true,
+  "hashDomain": "Decoded complete tool result.content; not network bytes or report-file hash."
+ },
+ "correction": "Replace the test's two real historical git-show reads with bounded in-memory prompt/span/operation fixtures. Preserve two-removal and missing/duplicate/wrong-offset/retained-distress controls; separately reject removal of each of the three ordinary lexical hints. Full immutable-source integration remains in the unchanged closure CLI.",
+ "commands": [
+  {
+   "shell": "139",
+   "command": "GIT_OBJECT_DIRECTORY=[local temporary path]; GIT_ALTERNATE_OBJECT_DIRECTORIES=; GIT_NO_REPLACE_OBJECTS=1; python -X utf8 -B -m unittest discover -s tools -p test_w45_closure.py",
+   "exitCode": 1,
+   "result": "17 tests; one error from historical source git show, underlying Git exit 128; reproduction before correction."
+  },
+  {
+   "shell": "142",
+   "command": "Same empty-object environment and targeted command after initial fixture edit",
+   "exitCode": 1,
+   "result": "17 tests; one assertion failure: the fixture's three next reasons still had English text."
+  },
+  {
+   "shell": "141",
+   "command": "python -X utf8 -B -m unittest discover -s tools",
+   "exitCode": 1,
+   "result": "690 tests; the same one fixture-only failure. Localized those three fixture reasons; no guard was weakened."
+  },
+  {
+   "shell": "143",
+   "command": "GIT_OBJECT_DIRECTORY=[local temporary path]; GIT_ALTERNATE_OBJECT_DIRECTORIES=; GIT_NO_REPLACE_OBJECTS=1; python -X utf8 -B -m unittest discover -s tools -p test_w45_closure.py",
+   "exitCode": 0,
+   "result": "17 tests in 0.018s; OK with historical objects unavailable."
+  },
+  {
+   "shell": "144",
+   "command": "python -X utf8 -B -m unittest discover -s tools",
+   "exitCode": 0,
+   "result": "690 tests in 147.326s; OK."
+  },
+  {
+   "shell": "146",
+   "command": "git diff --check; W45 local-path pattern scan of net delta and changed test",
+   "exitCode": 0,
+   "result": "598 inherited flags; zero introduced or working-file flags."
+  }
+ ],
+ "runtimeRawSha256": {
+  "articles/benefactive-actions.md": "d784ef6d140b07fc56739d6ab4b06a1b4996824f42d909f13eb358262a5c8950",
+  "articles/trying-preparing-and-finishing.md": "e8b9735efa4423905eeb8e09abcb6f92e10b5f1dd8145d98ec735337fa3adbe4",
+  "grammar/benefactive-requests.json": "1973d6127865a7168a310f3a37dd4f6873cff821c9d508d61cb13cb9e2f758d2",
+  "grammar/try-prepare-complete.json": "02766a29e4127dce555b0928bcbd184a4adb0128a56c9963f68ff182a6457107",
+  "articles/sentence-composition-and-text-grammar.md": "70243c3faed92b8ae18e37cf83e55afe2821de1590c1da37e4fc2f2b1941e3a1",
+  "articles/japanese-actions-states-and-time.md": "8667d40fe7b36694d57dc4e4455a4836c70816633299f7949f02b6cdcb3afe7c",
+  "grammar/connected-text-grammar-intermediate.json": "35000295a364d1b3c2d0647de2b3e2fafbd5f9e942a3a33f17c9f6a5aee0565f"
+ },
+ "acceptedRuntimeUnchanged": true,
+ "limits": [
+  "No actual Actions run; empty-object check models unavailable history.",
+  "Private technical evidence is preserved, not copied into the public repository.",
+  "Same-reviewer final-delta clearance and publication remain pending."
+ ]
+}

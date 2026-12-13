@@ -1,0 +1,768 @@
+{
+ "captures": [
+  {
+   "bytes": 78553,
+   "file": "w44-closure-independent-001.json",
+   "sha256": "d98eae15a95951068968a2b3d26b83d17da29d285641fa364c475659ccb0afa0"
+  },
+  {
+   "bytes": 9632,
+   "file": "w44-verify-independent-001.json",
+   "sha256": "383c9a7dbc24a7bf391b93c3b1d3c8371375af47aef59a5a45b6d89dd8b2e51f"
+  },
+  {
+   "bytes": 4016,
+   "file": "w44-archive-hygiene-mutations-001.json",
+   "sha256": "1f3d0c10bc6da034058693e7c6cf5392df2bbfa9adff6861d5be004f347b3456"
+  },
+  {
+   "bytes": 11887240,
+   "file": "w44-local-archive-independent-001.zip",
+   "sha256": "9423b215d36ed61870c960b00420f153ffb306d31d7e062e6ce54b64ffc2ec43"
+  },
+  {
+   "bytes": 153191,
+   "file": "w44-intake-repro-init.json",
+   "sha256": "6a45c68db02f896d189d233d70b65a006462af46b9be4779bc85edbcb62781d7"
+  },
+  {
+   "bytes": 150952,
+   "file": "w44-intake-repro-main.json",
+   "sha256": "d593cd3a90837586cc42fe718839163eb59ad663f9beed521bba64b4f70ff1da"
+  },
+  {
+   "bytes": 25051,
+   "file": "w44_tech_verify.py",
+   "sha256": "e011f353b03d0297938b36e03b93ab3e574cefac85eb8e68e9fdb260b835d2f2"
+  },
+  {
+   "bytes": 10469,
+   "file": "w44_tech_probe.py",
+   "sha256": "188cf83991276adfa8bc6b3b5b7edf3ec389e8e31ab6e12abe9c51014b1c479e"
+  }
+ ],
+ "checks": [
+  {
+   "command": "python -X utf8 -B docs\\translation-batches\\w44-closure-check.py --revision af6ee676f8f607293617b39214309da1d1c083dc --decisions-revision df283031a4066723bd87c1a1de5106afe60dba75 --base 8ded5ad6697db2f3cc88976502a644bb5448be63 --ledger --output [local temporary path]\\w44-closure-independent-001.json",
+   "errors": [],
+   "exitCode": 0,
+   "name": "W44 immutable closure",
+   "objects": 100,
+   "omissions": {
+    "omittedOptionalLinks": {
+     "after": [
+      976,
+      588
+     ],
+     "before": [
+      918,
+      563
+     ],
+     "cohort": [
+      58,
+      25
+     ]
+    },
+    "omittedQuizExclusions": {
+     "after": [
+      160,
+      85
+     ],
+     "before": [
+      119,
+      65
+     ],
+     "cohort": [
+      41,
+      20
+     ]
+    },
+    "omittedQuizReadings": {
+     "after": [
+      11,
+      10
+     ],
+     "before": [
+      6,
+      6
+     ],
+     "cohort": [
+      5,
+      4
+     ]
+    }
+   },
+   "verifiedLedger": true
+  },
+  {
+   "byteExact": true,
+   "command": "python -X utf8 -B docs\\translation-batches\\w44-intake.py --base 0c9efd28ecf60d8d57073b4d973fa5d33bf8357a --output [local temporary path]\\w44-intake-repro-init.json",
+   "exitCode": 0,
+   "name": "Frozen intake reproduction",
+   "rawSha256": "6a45c68db02f896d189d233d70b65a006462af46b9be4779bc85edbcb62781d7"
+  },
+  {
+   "command": "python -X utf8 -B docs\\translation-batches\\w44-intake.py --base 8ded5ad6697db2f3cc88976502a644bb5448be63 --output [local temporary path]\\w44-intake-repro-main.json",
+   "disjointness": {
+    "W42": [],
+    "W43": []
+   },
+   "earlierOmittedExclusionsRestored": [],
+   "exitCode": 0,
+   "inboundOwners": 32,
+   "name": "Intake remeasurement on actual main",
+   "recordsEqualFrozen": true
+  },
+  {
+   "command": "python -X utf8 -B tools\\validate.py",
+   "exitCode": 0,
+   "name": "Content validator",
+   "result": "0 error(s)"
+  },
+  {
+   "command": "python -X utf8 -B tools\\grammar_vocabulary.py check --require-complete",
+   "exitCode": 0,
+   "name": "Grammar vocabulary integrity",
+   "result": "709/709 reviewed prompts; stage=pilot"
+  },
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p 'test_w44_closure.py'",
+   "exitCode": 0,
+   "name": "Focused W44 tests",
+   "tests": 14
+  },
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools",
+   "exitCode": 0,
+   "name": "Full tools unit suite",
+   "result": "OK",
+   "tests": 687
+  },
+  {
+   "command": "python -X utf8 -B tools\\check_content_budget.py",
+   "exitCode": 0,
+   "name": "Content budget",
+   "result": {
+    "entries": 7557,
+    "files": 7548,
+    "inflatedBytes": 26467490,
+    "listeningTaskMediaBytes": 0,
+    "localZipBytes": 11751226,
+    "retainedBytes": 26449326
+   }
+  },
+  {
+   "command": "python -X utf8 -B [local temporary path]\\w44_tech_verify.py [local temporary path]\\w44-verify-independent-001.json",
+   "errors": [],
+   "exitCode": 0,
+   "name": "Independent delta, runtime, metadata, guard, receipt, tracking, regeneration and disjointness verifier"
+  },
+  {
+   "command": "python -X utf8 -B [local temporary path]\\w44_tech_probe.py [local temporary path]",
+   "exitCode": 0,
+   "gitObjectWritten": false,
+   "name": "Archive, line-ending, hygiene and in-memory mutation probes"
+  }
+ ],
+ "finalArtifacts": {
+  "evidence": {
+   "encoding": "UTF-8",
+   "file": "w44-technical-evidence-001.json",
+   "newlines": "LF",
+   "selfHash": "reported to controller, not embedded"
+  },
+  "report": {
+   "bytes": 8982,
+   "encoding": "UTF-8",
+   "file": "w44-technical-review-001.md",
+   "newlines": "LF",
+   "sha256": "683ba9402f25be56ec01411251d96313f18a1a981360931649bc862896a664a6"
+  }
+ },
+ "limitations": [
+  "Local archive only; no public GitHub archive or app/client download check.",
+  "No remote ref contained the candidate at fetch time; signature verified locally, not via GitHub.",
+  "No device, app, media, activation, checkpoint or release action/authority.",
+  "Learner acceptance and all semantic qualifications are carried forward from the pinned qualified review; not re-adjudicated.",
+  "Inherited flagged-blob count depends on scanner patterns and is not reconciled to the controller's 208; non-blocking.",
+  "No corpus-wide, native-speaker, proficiency or learning-effectiveness claim."
+ ],
+ "review": "W44 technical consistency; read-only; exact candidate only",
+ "reviewerModel": "Auto mode; concrete model not identified",
+ "schemaVersion": 1,
+ "scope": {
+  "archive": {
+   "allExportedFilesRawEqualGit": true,
+   "bytes": 11887240,
+   "command": "git archive --format=zip --prefix=repository/ --output=[local temporary path]\\w44-local-archive-independent-001.zip af6ee676f8f607293617b39214309da1d1c083dc",
+   "docsToolsGithubExcluded": true,
+   "entries": 7557,
+   "fileSetEqualsNonExportIgnoredTree": true,
+   "files": 7548,
+   "manifestIncluded": true,
+   "mismatches": [],
+   "publicDownloadProof": false,
+   "qiStrokeHasCRLF": true,
+   "qiStrokeRawSha256": "326a596dec6ad695e45b9594d34887fe0afd49533f3441df08892b3f5fa8a89b",
+   "requiredLicensesPresent": [
+    "LICENSE",
+    "NOTICE.md",
+    "UNICODE-LICENSE.txt"
+   ],
+   "sha256": "9423b215d36ed61870c960b00420f153ffb306d31d7e062e6ce54b64ffc2ec43",
+   "w44Present": true,
+   "w44StrokesRawEqualSource": true
+  },
+  "delta": {
+   "candidateInventoryEqualsBasePlus68": true,
+   "files": 120,
+   "kanjiAdded": 34,
+   "nonRuntime": [
+    "docs/translation-batches/w44-author-decisions.json",
+    "docs/translation-batches/w44-closure-check.py",
+    "docs/translation-batches/w44-controller-learner-read-provenance-001.json",
+    "docs/translation-batches/w44-controller-read-provenance-001.json",
+    "docs/translation-batches/w44-intake.json",
+    "docs/translation-batches/w44-intake.py",
+    "docs/translation-batches/w44-learner-acceptance.json",
+    "docs/translation-batches/w44-learner-coverage-001.json",
+    "docs/translation-batches/w44-learner-recheck-002-coverage.json",
+    "docs/translation-batches/w44-learner-recheck-002-result.json",
+    "docs/translation-batches/w44-learner-recheck-002.md",
+    "docs/translation-batches/w44-learner-result-001.json",
+    "docs/translation-batches/w44-learner-review-001.md",
+    "docs/translation-batches/w44-reconciliation.md",
+    "docs/translation-batches/w44-reviewed-source.json",
+    "docs/translation-batches/w44-tooling-contract.md",
+    "docs/translation-progress.json",
+    "docs/translation-tracking.json",
+    "manifest.json",
+    "tools/test_w44_closure.py"
+   ],
+   "otherRuntimeFamiliesTouched": [],
+   "runtime": 100,
+   "strokesAdded": 34,
+   "unexpected": [],
+   "wordsModified": 32,
+   "wrapperSites": 33
+  },
+  "disjointness": {
+   "externalOwnersUnchanged": {
+    "kanji/素.md": true,
+    "kanji/索.md": true,
+    "words/修正.md": true,
+    "words/廊下.md": true,
+    "words/弾く.md": true,
+    "words/酸性.md": true
+   },
+   "historicalLaneFilesChanged": [],
+   "intersectW42": [],
+   "intersectW43": [],
+   "rus栓渋滞LinkPreserved": true,
+   "w42AllPresentAtBase": true,
+   "w42BytesUnchanged": true,
+   "w42Paths": 100,
+   "w43AllPresentAtBase": true,
+   "w43BytesUnchanged": true,
+   "w43Paths": 4
+  },
+  "guards": {
+   "allGuardTargetFilesUnchanged": true,
+   "allRegisteredPairsInResult001": true,
+   "byOwner": {
+    "kanji/丹.md": {
+     "positions": [
+      3
+     ],
+     "values": [
+      "真"
+     ]
+    },
+    "kanji/憲.md": {
+     "positions": [
+      36
+     ],
+     "values": [
+      "司"
+     ]
+    },
+    "kanji/懸.md": {
+     "positions": [
+      6
+     ],
+     "values": [
+      "掲"
+     ]
+    },
+    "kanji/挿.md": {
+     "positions": [
+      5
+     ],
+     "values": [
+      "閉"
+     ]
+    },
+    "kanji/揮.md": {
+     "positions": [
+      7,
+      8
+     ],
+     "values": [
+      "呈",
+      "司"
+     ]
+    },
+    "kanji/揺.md": {
+     "positions": [
+      3
+     ],
+     "values": [
+      "迷"
+     ]
+    },
+    "kanji/操.md": {
+     "positions": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "values": [
+      "御",
+      "治",
+      "局",
+      "政"
+     ]
+    },
+    "kanji/旦.md": {
+     "positions": [
+      2
+     ],
+     "values": [
+      "明"
+     ]
+    },
+    "kanji/条.md": {
+     "positions": [
+      11,
+      12
+     ],
+     "values": [
+      "枝",
+      "画"
+     ]
+    },
+    "kanji/浸.md": {
+     "positions": [
+      2
+     ],
+     "values": [
+      "沈"
+     ]
+    },
+    "kanji/淡.md": {
+     "positions": [
+      8
+     ],
+     "values": [
+      "明"
+     ]
+    },
+    "kanji/渇.md": {
+     "positions": [
+      7
+     ],
+     "values": [
+      "願"
+     ]
+    },
+    "kanji/源.md": {
+     "positions": [
+      12,
+      13
+     ],
+     "values": [
+      "始",
+      "序"
+     ]
+    },
+    "kanji/瀬.md": {
+     "positions": [
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "values": [
+      "所",
+      "場",
+      "機",
+      "能",
+      "際"
+     ]
+    },
+    "kanji/狂.md": {
+     "positions": [
+      8
+     ],
+     "values": [
+      "凝"
+     ]
+    }
+   },
+   "declinedNotApplied": true,
+   "declinedResiduals": [
+    "瀬→席",
+    "丹–情",
+    "既–了",
+    "条–事",
+    "条–理",
+    "柄–権",
+    "柄–題"
+   ],
+   "kanji明Unchanged": true,
+   "owners": 15,
+   "registryConfidencesMatchResult001": true,
+   "registryEntries": 25,
+   "registryEntriesSingleValue": true,
+   "result001Bytes": 49232,
+   "result001RawMatches": true,
+   "result001RawSha256": "5fb5a89a33e4bcf5133b455ce4f1f0829fe4aecb83b7479982dfdecc7395a102",
+   "result001UnchangedSince": true,
+   "secondaryQualifiedUnverifiedFrequency": [
+    "丹→真",
+    "操→局",
+    "操→政",
+    "淡→明",
+    "狂→凝"
+   ],
+   "values": 25
+  },
+  "historicalLaneFilesChanged": [],
+  "hygiene": {
+   "blockingCriterion": "zero flagged blobs absent from the merge-base tree",
+   "blockingCriterionMet": true,
+   "commitMessageFlags": 0,
+   "commits": 18,
+   "controllerInheritedFigure": 208,
+   "flaggedInheritedBlobs": 217,
+   "flaggedInheritedByPattern": {
+    "driveLetterPath": 144,
+    "homeDir": 18,
+    "localAppProfileDir": 39,
+    "osUserToken": 79,
+    "sessionState": 39,
+    "tildeHome": 1,
+    "usersDir": 93,
+    "worktreeRoot": 2
+   },
+   "flaggedInheritedExcludingOsUserToken": 195,
+   "flaggedInheritedPathPatternsOnly": 195,
+   "flaggedIntroducedBlobs": 0,
+   "flaggedIntroducedDetail": {},
+   "inheritedBlobs": 10789,
+   "inheritedFigureReconciled": false,
+   "introducedBlobs": 205,
+   "introducedBytes": 89772859,
+   "patternNote": "Pattern labels are this scanner's own names; localAppProfileDir matches the per-user application-data directory name case-insensitively.",
+   "patterns": [
+    "driveLetterPath",
+    "homeDir",
+    "localAppProfileDir",
+    "osUserToken",
+    "sessionState",
+    "tildeHome",
+    "usersDir",
+    "worktreeRoot"
+   ],
+   "range": "8ded5ad6697db2f3cc88976502a644bb5448be63..af6ee676f8f607293617b39214309da1d1c083dc",
+   "reachableBlobs": 10994,
+   "scannerFixtures": {
+    "negativesClean": true,
+    "positivesFlagged": true
+   }
+  },
+  "learnerAcceptanceCarriedForward": {
+   "acceptanceRawSha256": "108f3d3124d7e72f2162330a3a8f5580d0247912b69bb64ba3b30117365acd82",
+   "reReviewed": false,
+   "verdict": "accepted-qualified"
+  },
+  "lineEndings": {
+   "changedFiles": 120,
+   "filesWithCR": [],
+   "filesWithoutFinalLF": [],
+   "strokesWithoutFinalLF": 0,
+   "滝SourceCRLF": true,
+   "滝SourceRawVsLfDiffer": true
+  },
+  "metadata": {
+   "exclusionOmissions": [
+    41,
+    20
+   ],
+   "newKanji": 34,
+   "optionalLinkOmissions": [
+    58,
+    25
+   ],
+   "readingOmissionOwners": {
+    "kanji/丹.md": {
+     "quizOnyomi": [
+      "タン"
+     ]
+    },
+    "kanji/撲.md": {
+     "quizOnyomi": [
+      "ボク"
+     ]
+    },
+    "kanji/浸.md": {
+     "quizKunyomi": [
+      "ひた.す",
+      "ひた.る"
+     ]
+    },
+    "kanji/漸.md": {
+     "quizOnyomi": [
+      "ゼン"
+     ]
+    }
+   },
+   "readingOmissions": [
+    5,
+    4
+   ],
+   "titlesRussian": true
+  },
+  "negativeMutations": {
+   "allowed-kanji-明-edit": {
+    "rejected": true
+   },
+   "allowed-w43-grammar-edit": {
+    "rejected": true
+   },
+   "control-no-mutation": {
+    "firstError": null,
+    "rejected": false,
+    "verifiedLedger": true
+   },
+   "crlf-strokes-瀬": {
+    "firstError": "strokes/瀬.json: raw stroke differs",
+    "rejected": true
+   },
+   "drop-瀬-際": {
+    "firstError": "kanji/瀬.md: metadata differs from ordered presence-filtered target",
+    "rejected": true
+   },
+   "extra-LF-result-001": {
+    "firstError": "docs/translation-batches/w44-learner-result-001.json: Russian guard evidence differs from the approved publication bytes",
+    "rejected": true
+   },
+   "receipt-authority-true": {
+    "firstError": "receipt must not grant checkpoint, device, media, release or activation authority",
+    "rejected": true
+   },
+   "shift-相撲-wrapper": {
+    "firstError": "words/相撲.md: differs from exact frozen wrapper replay",
+    "rejected": true
+   },
+   "swap-揮-order": {
+    "firstError": "kanji/揮.md: metadata differs from ordered presence-filtered target",
+    "rejected": true
+   }
+  },
+  "receipt": {
+   "acceptanceAuthority": {
+    "checkpointAuthority": null,
+    "checkpointReady": false,
+    "device": false,
+    "deviceMediaReleaseOrOrdinaryActivationApproval": false,
+    "media": false,
+    "native": false,
+    "ordinaryActivation": false,
+    "release": false,
+    "runtimePublication": false
+   },
+   "acceptanceRawEqualPinned": true,
+   "acceptanceRawSha256": "108f3d3124d7e72f2162330a3a8f5580d0247912b69bb64ba3b30117365acd82",
+   "adaptationsAllW44Prefixed": true,
+   "authority": {
+    "checkpointAuthority": null,
+    "checkpointReady": false,
+    "deviceMediaReleaseOrOrdinaryActivationApproval": false
+   },
+   "authorityAllFalseOrNull": true,
+   "citesSelfAndAcceptance": true,
+   "fieldsMatch": {
+    "acceptedRevision": true,
+    "decisionsRevision": true,
+    "findingDispositions": true,
+    "fixedSource": true,
+    "publishedBaseline": true,
+    "qualifications": true,
+    "reviewerModel": true,
+    "reviewerSessionId": true,
+    "verdict": true,
+    "verdicts": true
+   },
+   "identitiesExact": true,
+   "independentArtifactsEqualPinned": {
+    "w44-learner-acceptance.json": true,
+    "w44-learner-recheck-002-coverage.json": true,
+    "w44-learner-recheck-002-result.json": true,
+    "w44-learner-recheck-002.md": true
+   },
+   "publicationArtifactHashesMatch": {
+    "w44-learner-recheck-002-coverage.json": true,
+    "w44-learner-recheck-002-result.json": true,
+    "w44-learner-recheck-002.md": true
+   },
+   "records": 100,
+   "reviewEvidence": 13,
+   "reviewEvidenceAllPresent": true,
+   "reviewReportCommit": "86d46b5a6c6aa6b8e0952508c453c0ca218dea80",
+   "reviewedPaths": 66,
+   "reviewedPathsEqual66": true,
+   "runtimeAndDecisionsEqualAccepted": true,
+   "verdict": "accepted-qualified",
+   "verifiedAssetsEqualRaw": true
+  },
+  "regeneration": {
+   "baseProgress": {
+    "adopted": 7471,
+    "statuses": {
+     "draft-reviewed-runtime-blocked": 2,
+     "pending": 3578,
+     "reviewed-current": 6889,
+     "source-changed": 582
+    }
+   },
+   "manifest": {
+    "bytes": 676452,
+    "contentVersion": "b1f6b610babc3246",
+    "exact": true,
+    "sha256": "bed2f8a2a226a18fc68888e58fa01b02926669acf8612a47574f3ebd39674df7"
+   },
+   "progress": {
+    "adopted": 7539,
+    "bytes": 11447698,
+    "checkpointAuthority": null,
+    "checkpointReady": false,
+    "exact": true,
+    "russianContentVersion": "b1f6b610babc3246",
+    "sha256": "ff809089f4d6f7704ac3670115bfc753508be012b1cac420df57e808ac2be3ad",
+    "statuses": {
+     "draft-reviewed-runtime-blocked": 2,
+     "pending": 3510,
+     "reviewed-current": 6989,
+     "source-changed": 550
+    }
+   },
+   "repositoryRewritten": false,
+   "w44EntriesReviewedCurrentAdopted": true
+  },
+  "strokes": {
+   "allRawEqualSource": true,
+   "anyCR": 0,
+   "count": 34,
+   "qiCrlfUnchanged": true,
+   "qiRawSha256": "326a596dec6ad695e45b9594d34887fe0afd49533f3441df08892b3f5fa8a89b"
+  },
+  "tracking": {
+   "appended": 68,
+   "appendedAre68": true,
+   "appendedSorted": true,
+   "baseRows": 7471,
+   "candidateRows": 7539,
+   "envelopeUnchanged": true,
+   "historyPreserved": true,
+   "ledgerOmissionsAfter": {
+    "omittedOptionalLinks": [
+     976,
+     588
+    ],
+    "omittedQuizExclusions": [
+     160,
+     85
+    ],
+    "omittedQuizReadings": [
+     11,
+     10
+    ]
+   },
+   "orderPreserved": true,
+   "rawSha256": "4000721df952fe49345c6cc3a589fc3ce276f4c24f1d710aa583105d40589812",
+   "rowsMatchReceipt": true,
+   "updated": 32,
+   "updatedAreWords": true
+  },
+  "words": {
+   "allBaseEqualInitialAnchor": true,
+   "allReplayExact": true,
+   "anyCR": 0,
+   "owners": 32,
+   "sites": 33,
+   "special": {
+    "words/漬ける.md": [
+     [
+      28,
+      1,
+      "浸"
+     ],
+     [
+      33,
+      1,
+      "漬"
+     ]
+    ],
+    "words/瀬戸物.md": [
+     [
+      28,
+      1,
+      "瀬"
+     ]
+    ],
+    "words/相撲.md": [
+     [
+      24,
+      85,
+      "撲"
+     ]
+    ]
+   }
+  }
+ },
+ "snapshot": {
+  "acceptedRuntimeAndDecisionsRevision": "df283031a4066723bd87c1a1de5106afe60dba75",
+  "candidate": "af6ee676f8f607293617b39214309da1d1c083dc",
+  "candidateParentDelta": [
+   "docs/translation-batches/w44-reviewed-source.json",
+   "docs/translation-progress.json",
+   "docs/translation-tracking.json",
+   "manifest.json"
+  ],
+  "candidateRuntimeEqualsAccepted": true,
+  "candidateSignature": {
+   "key": "9D94B9D311BD26A7",
+   "status": "G",
+   "verification": "local git only"
+  },
+  "changedFiles": 120,
+  "fixedEnglishSource": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "initialAndFinalWorktreeStatus": "clean",
+  "initialIntakeAndDecisionAnchor": "0c9efd28ecf60d8d57073b4d973fa5d33bf8357a",
+  "learnerReportCommit": "86d46b5a6c6aa6b8e0952508c453c0ca218dea80",
+  "originMain": "8ded5ad6697db2f3cc88976502a644bb5448be63",
+  "parent": "eed768785948e35e570f6dd1ffaf39903f7a438e",
+  "publicationBaseline": "8ded5ad6697db2f3cc88976502a644bb5448be63",
+  "rangeCommits": 18,
+  "rangeCommitsAllSignedGSameKey": true,
+  "remoteRefContainingCandidateAtFetch": null
+ },
+ "technicalVerdict": {
+  "findings": [],
+  "scope": "exact candidate only; technical consistency",
+  "status": "CLEAR"
+ }
+}

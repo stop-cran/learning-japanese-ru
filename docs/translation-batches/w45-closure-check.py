@@ -67,7 +67,12 @@ SPAN_EXCEPTIONS = {
     ),
 }
 # Set only from the independently delivered acceptance, never from a self-declared receipt.
-REVIEW_PIN = None
+REVIEW_PIN = {
+    "revision": "e5443e42fa3193b6b44cd7ed3ed70bc1377fb2b9",
+    "tree": "fa681b67450e4776c0811cf73daca5a8d9814fb6",
+    "proposalSha256": "bf0395b668a154c89d448cf492335ff8cb18c9bd7fbb2d14b3138fdf0002031f",
+    "cueRegistrySha256": "d702fb1608aaccb92dd9dd6ac05e6830e86a8093553320f2e6c0cb027bfb886b",
+}
 JAPANESE = re.compile(r"[ぁ-ゖァ-ヺ一-龯々〆ー]+")
 RUSSIAN = re.compile("[А-Яа-яЁё]")
 LINK = re.compile(r"(?<!!)\[[^]\n]*\]\(([^()\s]+)\)")
