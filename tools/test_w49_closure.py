@@ -292,11 +292,12 @@ class W49ProjectionAndNavigation(unittest.TestCase):
         span = {"start": 18, "end": 20, "text": "もう", "reading": "もう", "headword": "もう", "gloss": "already"}
         candidate = {"exerciseId": "transfer-meeting-chairs", "op": "remove", "span": span,
                      "reason": "Intake pointer, not accepted", "finding": "candidate"}
-        self.assertEqual(invoke(self, "span_change_errors", {PASSIVE: [], RESULTS: []}, True), [])
-        self.assertTrue(invoke(self, "span_change_errors", {RESULTS: [candidate]}, False))
         source = next_fixture(RESULTS)
         source["exercises"] = [{"id": candidate["exerciseId"], "vocabulary": {"spans": [span]}}]
-        self.assertTrue(invoke(self, "adjusted_source", RESULTS, source, [candidate], available_groups())[1])
+        with patch.dict(CHECK["span_change_errors"].__globals__, {"SPAN_EXCEPTIONS": {}}):
+            self.assertEqual(invoke(self, "span_change_errors", {PASSIVE: [], RESULTS: []}, True), [])
+            self.assertTrue(invoke(self, "span_change_errors", {RESULTS: [candidate]}, False))
+            self.assertTrue(invoke(self, "adjusted_source", RESULTS, source, [candidate], available_groups())[1])
         russian = deepcopy(source)
         russian["exercises"][0]["vocabulary"]["spans"][0]["word"] = "もう"
         self.assertTrue(invoke(self, "projection_errors", source, russian))
@@ -320,6 +321,46 @@ class W49ProjectionAndNavigation(unittest.TestCase):
             self.assertEqual(adjusted["exercises"][0]["vocabulary"]["spans"], [other])
             wrong = {**change, "span": {**span, "reading": "も"}}
             self.assertTrue(invoke(self, "adjusted_source", RESULTS, source, [wrong], available_groups())[1])
+
+    def test_four_meeting_stage_omissions_leave_every_other_hint_and_answer_protected(self):
+        stages = [
+            {"start": 18, "end": 20, "text": "もう", "reading": "もう", "headword": "もう", "gloss": "already"},
+            {"start": 34, "end": 36, "text": "まだ", "reading": "まだ", "headword": "まだ", "gloss": "not yet"},
+        ]
+        retained = {"start": 39, "end": 41, "text": "今夜", "reading": "こんや", "headword": "今夜", "gloss": "tonight"}
+        source, changes = next_fixture(RESULTS), []
+        for identity in ("transfer-meeting-chairs", "transfer-meeting-spares"):
+            source["exercises"].append({
+                "id": identity,
+                "prompt": "明日の会議の準備をしています。椅子はもう並べてあります。予備の資料はまだです。今夜、印刷しておきます。\n____",
+                "answer": "stage", "acceptedAnswers": ["配置済み", "はいちずみ"],
+                "options": [{"id": "stage", "label": "配置済み", "rationale": "Result"}],
+                "vocabulary": {"spans": deepcopy([*stages, retained])},
+            })
+            changes.extend({"exerciseId": identity, "op": "remove", "span": deepcopy(span),
+                            "finding": "F1", "reason": "The stage hint discloses the interpretation."}
+                           for span in stages)
+        self.assertEqual(invoke(self, "span_change_errors", {RESULTS: changes}, True), [])
+        adjusted, errors = invoke(self, "adjusted_source", RESULTS, source, changes, available_groups())
+        self.assertEqual(errors, [])
+        self.assertEqual([e["vocabulary"]["spans"] for e in adjusted["exercises"]],
+                         [[retained], [retained]])
+        self.assertEqual([len(e["vocabulary"]["spans"]) for e in source["exercises"]], [3, 3])
+        for changed in ([], changes[:-1], changes + [changes[0]],
+                        changes + [{**changes[0], "span": retained}]):
+            with self.subTest(changes=changed):
+                self.assertTrue(invoke(self, "span_change_errors", {RESULTS: changed}, True))
+        wrong_offset = deepcopy(changes)
+        wrong_offset[0]["span"]["start"] = 17
+        self.assertTrue(invoke(self, "span_change_errors", {RESULTS: wrong_offset}, True))
+        for mutate in (lambda e: e["vocabulary"]["spans"].clear(),
+                       lambda e: e["vocabulary"]["spans"][0].update(start=38),
+                       lambda e: e["vocabulary"]["spans"][0].update(word="今夜"),
+                       lambda e: e.update(prompt=e["prompt"] + "。"),
+                       lambda e: e["acceptedAnswers"].append("追加")):
+            changed = deepcopy(adjusted)
+            mutate(changed["exercises"][0])
+            self.assertTrue(invoke(self, "projection_errors", adjusted, changed))
 
     def test_projection_preserves_additional_correct_branch_and_every_accepted_string(self):
         source = {"exercises": [{"id": "arranged", "prompt": "窓____。", "translation": "Form the result",

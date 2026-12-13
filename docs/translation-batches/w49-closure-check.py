@@ -72,8 +72,15 @@ ANCHORS = {
     "japanese-nouns-and-basic-particles.md#が-and-を-who-or-what-has-which-role": "japanese-nouns-and-basic-particles.md",
     "ability-and-perception.md#form-an-ordinary-potential-verb": "ability-and-perception.md",
 }
-# Intake pointers authorize no exceptions or acceptance pins.
-SPAN_EXCEPTIONS = {}
+# F1 permits only these four removals; learner acceptance is separately pinned.
+SPAN_EXCEPTIONS = {
+    SETS[1]: (
+        ("transfer-meeting-chairs", "remove", 18, 20, "もう"),
+        ("transfer-meeting-chairs", "remove", 34, 36, "まだ"),
+        ("transfer-meeting-spares", "remove", 18, 20, "もう"),
+        ("transfer-meeting-spares", "remove", 34, 36, "まだ"),
+    ),
+}
 W47_REVIEWED = "d96a019756ffe154d33a52aa62ef58977ebdd6f1"
 REVIEW_PIN = None
 JAPANESE = re.compile(r"[ぁ-ゖァ-ヺ一-龯々〆ー]+")
