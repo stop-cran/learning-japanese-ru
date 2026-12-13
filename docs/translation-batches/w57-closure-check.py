@@ -49,6 +49,7 @@ DROPPED_NEXT = {
 }
 SPAN_EXCEPTIONS = {SET: (
     (PREFIX + "three-hours", "remove", 25, 28, "じゃあ"),
+    (PREFIX + "walked-home", "remove", 48, 52, "しまって"),
 )}
 REVIEW_PIN = None
 JAPANESE = re.compile(r"[ぁ-ゖァ-ヺ一-龯々〆ー]+")

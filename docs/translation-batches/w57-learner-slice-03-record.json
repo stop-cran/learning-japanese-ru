@@ -1,0 +1,4828 @@
+{
+  "schemaVersion": 1,
+  "wave": "W57",
+  "slice": 3,
+  "status": "Historical initial slice-three findings plus later dispositions; corrected-byte recheck and seal pending.",
+  "projection": "Parsed-value LF public projection, not raw-original artifacts or a new review. Only the explicitly hashed source-side commentary suffix is excluded.",
+  "originalArtifacts": {
+    "report": {
+      "file": "w57-learner-slice-03-report.json",
+      "rawBytes": 10409,
+      "rawSha256": "20873d851c5348a8a51190c79d835cdea496ebc3467c0cf5432e1c58d38e3f23",
+      "LFOnly": true
+    },
+    "coverage": {
+      "file": "w57-learner-slice-03-coverage.json",
+      "rawBytes": 74704,
+      "rawSha256": "68d08ae702f9d706755da2e14991a19526bbe3c40f833713b3a3ac5bfd74d66e",
+      "LFOnly": true
+    },
+    "segmentation": {
+      "file": "w57-learner-slice-03-segmentation.json",
+      "rawBytes": 38117,
+      "rawSha256": "0a8e92cd53c401b4cd33261da2069141c0503c72b21c4d8c1866d49186a9380d",
+      "LFOnly": true
+    },
+    "cues": {
+      "file": "w57-learner-slice-03-cues.json",
+      "rawBytes": 21495,
+      "rawSha256": "f76b60566c68c3cfbd98c74407e7bb8fbb7fe8189918e3de8fc694c14383d852",
+      "LFOnly": true
+    }
+  },
+  "excludedPrivateCommentary": [
+    {
+      "pointer": "/report/findings/1/evidence",
+      "reason": "Private source-side commentary; the complete Russian defect, evidence and limitations remain.",
+      "originalFieldUtf8": {
+        "rawBytes": 199,
+        "rawSha256": "3056036c61e89ad6e19c21be51d2ae5481c681ace8332bd4bc8cc085241692c5"
+      },
+      "excludedSuffixUtf8": {
+        "rawBytes": 130,
+        "rawSha256": "b3fb41853179d5a6494dab6c6d3dc89aa0766508c4fc1a9749525ed2531219fe"
+      }
+    }
+  ],
+  "reviewerRecords": {
+    "report": {
+      "schemaVersion": 1,
+      "reviewer": "w57-hearsay-learner",
+      "snapshotKind": "commit",
+      "reviewedRevision": "192c1758c181febdd13da476354428eae9a45280",
+      "reviewedTree": "0313031033d0ad485aa93bc3541c0dcaf0d95dfa",
+      "baselineCommit": "b6329de4c0f024fee0f26ffdb5787c43ef8ae842",
+      "sourceRevision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+      "status": "Slice 3 review returned; changes not applied; stop before whole-scope seal",
+      "includedChanges": "The selected corrected candidate only. All eleven assigned exercise objects and companion L147-224 equal the initial review tree. Earlier five finding resolutions stand. Support-only 9a42af0a is not reviewed.",
+      "scope": "Exercises 51-61 in fixed source order: all prompts, 92 taps, cues, 46 accepted strings, 22 options/rationales, evidence/explanations; 4 constructions, 2 relationships, 2 complete groups; companion L147-224; owner wrapper L219-220 with L217-221 context and full raw reversal.",
+      "verdicts": {
+        "correctness": {
+          "verdict": "NEEDS FIX",
+          "reason": "F01 meaning and F02 unsupported context claim. P01 is an independently evidenced but unapproved vocabulary-policy proposal, not an answer-bearing finding."
+        },
+        "scopeCoverage": {
+          "verdict": "CLEAN",
+          "reason": "Only the assigned slice: complete current/source contexts and all learner fields were returned; all eleven full segmentations rebuild the current 92 spans. No whole-wave acceptance."
+        },
+        "russianComprehensibility": {
+          "verdict": "NEEDS FIX",
+          "reason": "F01 leaves a misleading Russian idiom in the group label and worked explanations. Other participant gender is not inferred from English pronouns; O01 is optional."
+        }
+      },
+      "findings": [
+        {
+          "id": "W57-L3-F01",
+          "status": "unresolved",
+          "severity": "medium",
+          "facet": "meaning / Russian comprehensibility",
+          "locations": [
+            "articles/hearsay-naming-and-topic-frames.md:161",
+            "grammar/hearsay-naming-frames.json:4655,4670 (film-boring explanation/correct rationale)",
+            "grammar/hearsay-naming-frames.json:5682 (kato group label)"
+          ],
+          "defect": "The remaining «если уж на то пошло» is presented as a gloss/translation/label for tentative どちらかというと. The complete section otherwise correctly says «если уж выбирать, скорее» (L157), and the film explanation says it softens an opinion. The Russian idiom instead means roughly 'since the matter has come up / if that is required'; it is not a reliable default equivalent of this tentative preference.",
+          "consequence": "The group caption and worked feedback teach the wrong discourse association even though the Japanese key is correct and other nearby descriptions are accurate.",
+          "correction": "Replace the idiom in all four assigned fields with the intended selection/hedging wording, e.g. «если выбирать» / «скорее». For the film use a natural cautious verdict, not a newly assertive aside. Keep Japanese, keys, cue partition and taps unchanged.",
+          "evidence": "Complete RU/EN L152-170; complete film context and group; directly read Bunpro かというと2 body/examples and the named MAS entry on Kartaslov. This is fresh context-specific judgment, not automatic extension of resolved L18.",
+          "confidence": "high for misleading default gloss/label; not a claim that the Russian idiom is impossible in every contextual translation"
+        },
+        {
+          "id": "W57-L3-F02",
+          "status": "unresolved",
+          "severity": "minor",
+          "facet": "Japanese-context correctness / distractor rationale",
+          "location": "grammar/hearsay-naming-frames.json:4748 (arrived-early options[cleft-other].rationale)",
+          "defect": "«а опоздал(а) как раз A» asserts lateness not established by 待たせてごめんね. B says the problem was arriving too early. Keeping somebody waiting does not establish that A missed an agreed time.",
+          "consequence": "Feedback adds a scheduling fact and can teach waiting = lateness while explaining a courtesy correction. The rejected あなた completion attributes TOO-EARLY arrival to A; it does not say A was late.",
+          "correction": "Explain that あなた would assign the early arrival to A whereas B's intended reply takes that circumstance onto B. Remove the unsupported lateness claim; do not assert the opposite fact that A was certainly on time. Preserve the key, seven accepted forms and five taps.",
+          "evidence": "Full current/fixed-EN dialogue and both rationales; article L174-179.",
+          "confidence": "high that lateness is not established; no new corpus certification or key challenge"
+        }
+      ],
+      "proposal": {
+        "id": "W57-L3-P01",
+        "status": "pending exact coordinator disposition; no change applied",
+        "location": "walked-home しまって [48,52), current reading しまって / headword しまう / «в итоге (так вышло); здесь — て-форма»",
+        "claim": "This is auxiliary completion/unintended-result use after 出て, not an independent lexical 'end up'. Direct Digital Daijisen sense 6 and Bunpro support that analysis.",
+        "category": "Auxiliary/function reclassification, not an approved #195 answer-bearing removal or missing-lexical addition. Proposed exact exclusion, only if authorized: [«しまって»,«function»]. No gloss guard or RU-only exception.",
+        "counterfactual": "Both modes still require the same clause-internal why/hedge decision. Removal hides the auxiliary paraphrase but does not change Japanese or expose a key. In-memory annotations() confirms exactly the other 12 taps survive, including どうして, きた, もう, 出て and 足りなかった. Do not remove any of those controls or reclassify other occurrences by analogy.",
+        "boundary": "Current submitted segmentation keeps this tap and all 92 slice spans. Detailed exact occurrence, both-mode effects, controls and sources are in coverage/segmentation. It is not a final apply-ready proposal."
+      },
+      "optional": [
+        {
+          "id": "W57-L3-O01",
+          "status": "optional",
+          "location": "grammar/hearsay-naming-frames.json:4826 (apology-mine rationale)",
+          "note": "«извиняться должен именно A» can be made fully role-neutral as «извиняться нужно именно A». The gender-marked form occurs in an explanatory speaker-label convention, not the pre-answer prompt; it is not counted as confirmed gender-based answer leakage or proof that A is male."
+        }
+      ],
+      "verification": [
+        "Actual immutable commit resolves to tree0313031033d0ad485aa93bc3541c0dcaf0d95dfa; bindings in coverage distinguish RU, EN, baseline and tooling.",
+        "Existing immutable context_hash/annotations used in memory; 11 manually enumerated full prompts reproduce all 92 spans; 6 local partitions (5 singletons) match the full-file memberships.",
+        "Mechanical whole-file invariants remain 61 exercises, 364 current/365 source spans, 195 accepted strings, 26 partitions/17 singletons, zero card buttons; this is not a fresh semantic rereview of 1-50.",
+        "Owner's single 38-byte Markdown wrapper reverses to the entire exact baseline raw file. Both directions resolve in this tree; 12 source Bunpro links are retained and four absent related wrappers remain flattened."
+      ],
+      "readEvidence": "Post-compaction ordered H/P returns: shell324 and 327-334. Full non-blind context recovery for 51/52/53: shells337/338/340. Companion current147-182 shell326, current183-224 and EN147-224 shell336; owner217-221 and reversal shell342; complete relevant source records shell339. Coverage records exact object bounds and all returned projections.",
+      "carryForward": "Five earlier findings remain resolved by the preserved corrected-byte recheck. Prior article/feedback scaffolds later tasks; the complete article models for night-person, arrived-early and senpai-idea are not independent assessments. No transfer, proficiency or effectiveness claim follows from counts.",
+      "adjudication": {
+        "finding": "W57-L2-U01",
+        "status": "resolved only by coordinator adjudication; no re-litigation",
+        "eventId": "b33da1ce-2189-4e64-9645-b9d2fab24318",
+        "boundedLimitation": "context-dependent elliptical naming reading of という (topicless 「花見」という、…ことです) is not graded; coordinator adjudication, not an external corpus certification"
+      },
+      "limits": [
+        "Non-blind editorial source-order replay, not actual reader/Android/device/native-speaker testing. No new #195 answer-bearing or missing-lexical exception is confirmed in this slice.",
+        "Pre-compaction 51-52 and hidden53 work is carried from this retained turn, not newly raw-event-attested here; complete bytes were recovered non-blind. No invented earlier shell IDs or blind-replay claim.",
+        "Named dictionary entries and relevant live page bodies were read, not merely snippets. Unrelated truncated page tails and a failed guessed auxiliary URL are not evidence; the actual linked auxiliary page was subsequently read.",
+        "No author proposals/defenses, new workers, repository/index/ref mutation, init/apply, signing, publication or support edits. Historical artifacts are preserved. New files are literal LF; their hashes are not transport-wrapper hashes."
+      ],
+      "artifacts": [
+        {
+          "file": "w57-learner-slice-03-coverage.json",
+          "rawBytes": 74704,
+          "rawSha256": "68d08ae702f9d706755da2e14991a19526bbe3c40f833713b3a3ac5bfd74d66e",
+          "LFOnly": true,
+          "CRLFCount": 0,
+          "LFCount": 2297,
+          "finalLF": true
+        },
+        {
+          "file": "w57-learner-slice-03-segmentation.json",
+          "rawBytes": 38117,
+          "rawSha256": "0a8e92cd53c401b4cd33261da2069141c0503c72b21c4d8c1866d49186a9380d",
+          "LFOnly": true,
+          "CRLFCount": 0,
+          "LFCount": 1343,
+          "finalLF": true
+        },
+        {
+          "file": "w57-learner-slice-03-cues.json",
+          "rawBytes": 21495,
+          "rawSha256": "f76b60566c68c3cfbd98c74407e7bb8fbb7fe8189918e3de8fc694c14383d852",
+          "LFOnly": true,
+          "CRLFCount": 0,
+          "LFCount": 198,
+          "finalLF": true
+        }
+      ],
+      "stop": "Await explicit same-worker instruction; no whole-scope seal or final proposal."
+    },
+    "coverage": {
+      "schemaVersion": 1,
+      "reviewer": "w57-hearsay-learner",
+      "snapshotKind": "commit",
+      "reviewedRevision": "192c1758c181febdd13da476354428eae9a45280",
+      "reviewedTree": "0313031033d0ad485aa93bc3541c0dcaf0d95dfa",
+      "baselineCommit": "b6329de4c0f024fee0f26ffdb5787c43ef8ae842",
+      "sourceRevision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+      "status": "Complete slice-3 read/segmentation coverage; findings and policy proposal remain; not a whole-wave seal",
+      "freshScope": {
+        "sourceOrdinals": [
+          51,
+          61
+        ],
+        "currentAndSourceSpans": 92,
+        "acceptedStringOccurrences": 46,
+        "optionsAndRationales": 22,
+        "constructions": 4,
+        "relationships": 2,
+        "groups": 2,
+        "localCuePartitions": 6,
+        "localSingletons": 5,
+        "cardButtons": 0,
+        "companionCurrentAndSourceLines": [
+          147,
+          224
+        ],
+        "ownerSemanticScope": [
+          219,
+          220
+        ],
+        "ownerReturnedContext": [
+          217,
+          221
+        ]
+      },
+      "carriedScope": "Earlier slices 1-50, article 1-146 and five resolved findings are carried only from their preserved reports/recheck. No new acceptance of those scopes or of support-only checkpoint 9a42af0a. U01 remains coordinator-adjudicated.",
+      "runtimeBindings": [
+        {
+          "repository": "stop-cran/learning-japanese-ru",
+          "revision": "192c1758c181febdd13da476354428eae9a45280",
+          "path": "grammar/hearsay-naming-frames.json",
+          "gitBlob": "99c0a5fa3fe9db3d4911fefa8ade9671a668c8dc",
+          "rawBytes": 250427,
+          "rawSha256": "e6511fe2e7cad4760d50b3a58fb535ead7423e27b2200b660836104bc8a1f88a",
+          "LFOnly": true,
+          "CRLFCount": 0,
+          "LFCount": 5784,
+          "finalLF": true
+        },
+        {
+          "repository": "stop-cran/learning-japanese-ru",
+          "revision": "192c1758c181febdd13da476354428eae9a45280",
+          "path": "articles/hearsay-naming-and-topic-frames.md",
+          "gitBlob": "97dd1e0ea674f887790f3e40f1ef21c231a2b8da",
+          "rawBytes": 20698,
+          "rawSha256": "45dafc8bb991085a3b39a52cbf6514e84c483738231bc4121d859a519515a95f",
+          "LFOnly": true,
+          "CRLFCount": 0,
+          "LFCount": 224,
+          "finalLF": true
+        },
+        {
+          "repository": "stop-cran/learning-japanese-ru",
+          "revision": "192c1758c181febdd13da476354428eae9a45280",
+          "path": "articles/basis-field-and-viewpoint.md",
+          "gitBlob": "29d3e49d37c763286db769ee2e91d93d2c9c68c3",
+          "rawBytes": 19513,
+          "rawSha256": "3c5cc542f89900525737c2111f4345938dfc2a307f8ea0383d9c912ff78cbb9b",
+          "LFOnly": true,
+          "CRLFCount": 0,
+          "LFCount": 235,
+          "finalLF": true
+        }
+      ],
+      "sourceBindings": [
+        {
+          "repository": "stop-cran/learning-japanese",
+          "revision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+          "path": "grammar/hearsay-naming-frames.json",
+          "gitBlob": "ab8db19f139b774877698c52929a2b7f22450306",
+          "rawBytes": 203056,
+          "rawSha256": "455d3fa0f10e081ffd49cf96645fcc36e9656bd0e902a4e854f9ae7de515b4f0",
+          "LFOnly": true,
+          "CRLFCount": 0,
+          "LFCount": 5837,
+          "finalLF": true
+        },
+        {
+          "repository": "stop-cran/learning-japanese",
+          "revision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+          "path": "articles/hearsay-naming-and-topic-frames.md",
+          "gitBlob": "3716871974ad1ac3971770a65e45d91235a94c18",
+          "rawBytes": 14419,
+          "rawSha256": "ee67c6011feb8fede850ca0bdfcf2efb4926e26fe0da20506363138162152533",
+          "LFOnly": true,
+          "CRLFCount": 0,
+          "LFCount": 224,
+          "finalLF": true
+        },
+        {
+          "repository": "stop-cran/learning-japanese",
+          "revision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+          "path": "docs/grammar-hearsay-naming-frames-sources.json",
+          "gitBlob": "ebf5cfc50896fd725f4dfe5d6affa497ecba1398",
+          "rawBytes": 25529,
+          "rawSha256": "de0e1176202da26b12cff72cfcfe0cd9b9d0c663d07628ef8d70b84968c0696a",
+          "LFOnly": true,
+          "CRLFCount": 0,
+          "LFCount": 578,
+          "finalLF": true
+        }
+      ],
+      "ownerBaselineBinding": {
+        "repository": "stop-cran/learning-japanese-ru",
+        "revision": "b6329de4c0f024fee0f26ffdb5787c43ef8ae842",
+        "path": "articles/basis-field-and-viewpoint.md",
+        "gitBlob": "5cc8a142bccf20eb54cfeab3929f8e64acdf49fb",
+        "rawBytes": 19475,
+        "rawSha256": "854fc8c9c54e473fb2dfd5339d808adcad4af699d8455202b17396954b43cbda",
+        "LFOnly": true,
+        "CRLFCount": 0,
+        "LFCount": 235,
+        "finalLF": true
+      },
+      "toolBindings": [
+        {
+          "repository": "stop-cran/learning-japanese-ru",
+          "revision": "192c1758c181febdd13da476354428eae9a45280",
+          "path": "tools/grammar_vocabulary.py",
+          "gitBlob": "e546b35cb3f24aee7e32289f2cb0d79e6b214d25",
+          "rawBytes": 8513,
+          "rawSha256": "8f59030429fe122dcbf970c118bc5f28f46324d3aed949dd6065b3d389c8238e",
+          "LFOnly": true,
+          "CRLFCount": 0,
+          "LFCount": 183,
+          "finalLF": true
+        },
+        {
+          "repository": "stop-cran/learning-japanese-ru",
+          "revision": "192c1758c181febdd13da476354428eae9a45280",
+          "path": "tools/validate_grammar_vocabulary.py",
+          "gitBlob": "4ac209c17c042d6c5b159c709a66b5fc0f6f9e4e",
+          "rawBytes": 2832,
+          "rawSha256": "bd2c2d661276eb3cb251e9e42a6cc505240bc879a4d67f0958056167b92cca97",
+          "LFOnly": true,
+          "CRLFCount": 0,
+          "LFCount": 56,
+          "finalLF": true
+        }
+      ],
+      "readLog": [
+        {
+          "shell": 324,
+          "returned": "P53 then H54, RU+EN complete projections",
+          "currentExerciseObjectLines": [
+            [
+              4353,
+              4492
+            ],
+            [
+              4493,
+              4573
+            ]
+          ],
+          "sourceExerciseObjectLines": [
+            [
+              4361,
+              4500
+            ],
+            [
+              4501,
+              4581
+            ]
+          ]
+        },
+        {
+          "shell": 327,
+          "returned": "P54 then H55, RU+EN complete projections",
+          "currentExerciseObjectLines": [
+            [
+              4493,
+              4573
+            ],
+            [
+              4574,
+              4646
+            ]
+          ],
+          "sourceExerciseObjectLines": [
+            [
+              4501,
+              4581
+            ],
+            [
+              4582,
+              4654
+            ]
+          ]
+        },
+        {
+          "shell": 328,
+          "returned": "P55 then H56, RU+EN complete projections",
+          "currentExerciseObjectLines": [
+            [
+              4574,
+              4646
+            ],
+            [
+              4647,
+              4719
+            ]
+          ],
+          "sourceExerciseObjectLines": [
+            [
+              4582,
+              4654
+            ],
+            [
+              4655,
+              4727
+            ]
+          ]
+        },
+        {
+          "shell": 329,
+          "returned": "P56 then H57, RU+EN complete projections",
+          "currentExerciseObjectLines": [
+            [
+              4647,
+              4719
+            ],
+            [
+              4720,
+              4797
+            ]
+          ],
+          "sourceExerciseObjectLines": [
+            [
+              4655,
+              4727
+            ],
+            [
+              4728,
+              4805
+            ]
+          ]
+        },
+        {
+          "shell": 330,
+          "returned": "P57 then H58, RU+EN complete projections",
+          "currentExerciseObjectLines": [
+            [
+              4720,
+              4797
+            ],
+            [
+              4798,
+              4891
+            ]
+          ],
+          "sourceExerciseObjectLines": [
+            [
+              4728,
+              4805
+            ],
+            [
+              4806,
+              4899
+            ]
+          ]
+        },
+        {
+          "shell": 331,
+          "returned": "P58 then H59, RU+EN complete projections",
+          "currentExerciseObjectLines": [
+            [
+              4798,
+              4891
+            ],
+            [
+              4892,
+              5025
+            ]
+          ],
+          "sourceExerciseObjectLines": [
+            [
+              4806,
+              4899
+            ],
+            [
+              4900,
+              5033
+            ]
+          ]
+        },
+        {
+          "shell": 332,
+          "returned": "P59 then H60, RU+EN complete projections",
+          "currentExerciseObjectLines": [
+            [
+              4892,
+              5025
+            ],
+            [
+              5026,
+              5130
+            ]
+          ],
+          "sourceExerciseObjectLines": [
+            [
+              4900,
+              5033
+            ],
+            [
+              5034,
+              5138
+            ]
+          ]
+        },
+        {
+          "shell": 333,
+          "returned": "P60 then H61, RU+EN complete projections",
+          "currentExerciseObjectLines": [
+            [
+              5026,
+              5130
+            ],
+            [
+              5131,
+              5251
+            ]
+          ],
+          "sourceExerciseObjectLines": [
+            [
+              5034,
+              5138
+            ],
+            [
+              5139,
+              5259
+            ]
+          ]
+        },
+        {
+          "shell": 334,
+          "returned": "P61 RU+EN; complete four constructions, two relationships, two groups, root title/article fields; unprojected exercise-key set empty",
+          "currentExerciseObjectLines": [
+            [
+              5131,
+              5251
+            ]
+          ],
+          "sourceExerciseObjectLines": [
+            [
+              5139,
+              5259
+            ]
+          ],
+          "constructedPayloadBytesPrinted": 11897
+        },
+        {
+          "shell": 326,
+          "returned": "Current companion actual lines 147-182; prior reviewer-artifact schema/status fields; not a rereview of their scopes"
+        },
+        {
+          "shell": 336,
+          "returned": "Current companion actual lines 183-224; fixed EN actual lines 147-224, all markers/text complete"
+        },
+        {
+          "shell": 337,
+          "returned": "Whole exercise 51 RU+EN recovery after compaction, explicitly non-blind",
+          "currentExerciseObjectLines": [
+            [
+              4129,
+              4212
+            ]
+          ],
+          "sourceExerciseObjectLines": [
+            [
+              4137,
+              4220
+            ]
+          ]
+        },
+        {
+          "shell": 338,
+          "returned": "Whole exercise 52 RU+EN recovery after compaction, explicitly non-blind",
+          "currentExerciseObjectLines": [
+            [
+              4213,
+              4352
+            ]
+          ],
+          "sourceExerciseObjectLines": [
+            [
+              4221,
+              4360
+            ]
+          ]
+        },
+        {
+          "shell": 340,
+          "returned": "Whole exercise 53 RU+EN recovery after compaction, explicitly non-blind",
+          "currentExerciseObjectLines": [
+            [
+              4353,
+              4492
+            ]
+          ],
+          "sourceExerciseObjectLines": [
+            [
+              4361,
+              4500
+            ]
+          ]
+        },
+        {
+          "shell": 339,
+          "returned": "Complete fixed-EN source dossier records",
+          "lines": [
+            [
+              22,
+              27
+            ],
+            [
+              82,
+              93
+            ],
+            [
+              144,
+              162
+            ],
+            [
+              311,
+              342
+            ],
+            [
+              381,
+              392
+            ],
+            [
+              409,
+              411
+            ]
+          ]
+        },
+        {
+          "shell": 342,
+          "returned": "Current and baseline owner actual lines 217-221; exact wrapper reversal true; immutable vocabulary tooling actual lines 1-165; commit-to-tree binding"
+        },
+        {
+          "shell": 341,
+          "returned": "Exact current finding/optional locations 4655,4670,4748,4826,5682; full U01 adjudication plus verified raw adjudication and recheck-provenance bindings"
+        },
+        {
+          "shell": 343,
+          "returned": "One complete prior cue-schema example; immutable prompt_hash function; mapped already-returned current metadata ranges",
+          "metadataRanges": [
+            [
+              79,
+              94
+            ],
+            [
+              171,
+              186
+            ],
+            [
+              5680,
+              5733
+            ],
+            [
+              5734,
+              5782
+            ]
+          ]
+        }
+      ],
+      "readLogQualification": [
+        "These are successful returned projections/lines, not a claim that the full underlying files were human-read merely because Python loaded them.",
+        "H contains id/jlpt/prompt/translation/full vocabulary; P contains id/target/relationship/translation/evidence/explanation/answer/all acceptedAnswers/all options, plus additionalCorrectOptions if present. Their union covers every assigned exercise field.",
+        "Initial 51-52 H/P and 53 hidden work took place earlier in this same retained slice turn before compaction. This artifact does not invent their shell/event IDs or claim a new raw-event verification. Whole current/source 51-53 contexts were actually returned again in shells337/338/340 for evidence and segmentation recovery, not as a blind replay.",
+        "The main post-compaction H/P sequence is shell324 through shell334 as recorded. Independent article/evidence calls are not represented as serial exercise attempts.",
+        "No oversized output is used to infer unseen coverage. Local bounded return assertions passed. Kartaslov/Weblio web returns end in unrelated page material after complete named dictionary entries; their page tails are not claimed read. A prior guessed Bunpro auxiliary URL returned 404; the actual linked てしまう・ちゃう page later returned successfully.",
+        "J-Compass/search output was navigation only. The auxiliary conclusion uses the directly returned named dictionary entry and Bunpro body, not search snippets or the site's AI-style synthesis.",
+        "No transport-wrapper hash or fresh access to pre-compaction raw execution events is claimed; the controller may bind exact event IDs separately."
+      ],
+      "exercises": [
+        {
+          "sourceOrdinal": 51,
+          "exerciseId": "hearsay-naming-frames-why-japanese",
+          "currentRawObject": {
+            "lines": [
+              4129,
+              4212
+            ],
+            "rawBytes": 3883,
+            "rawSha256": "1951049b9f7c0d0fdeb95b29dc678f0de47f1103aaea27bc6b1c36a431606449",
+            "LFOnly": true,
+            "CRLFCount": 0,
+            "LFCount": 83,
+            "finalLF": false,
+            "domain": "Opening { through closing }, excluding leading indentation and following comma/newline."
+          },
+          "sourceRawObject": {
+            "lines": [
+              4137,
+              4220
+            ],
+            "rawBytes": 3069,
+            "rawSha256": "f7d3bbd0a36c0bdbd6b7e9d914f41b58208ae849dfbf6e851080ea9397ef0bba",
+            "LFOnly": true,
+            "CRLFCount": 0,
+            "LFCount": 83,
+            "finalLF": false,
+            "domain": "Opening { through closing }, excluding leading indentation and following comma/newline."
+          },
+          "promptSha256": "a12bfa9b64e7b94da625d3f4605b47f2a88e46759391542d7505062c2adfb8db",
+          "contextSha256": "31ac4556a66d1da7acbbf48965e1f00ab63e4916739f944d5df45d0c19f6290b",
+          "vocabularySha256": "5b89e627f782b33772070437fdfd6fc8192639ac790489558d3aa39552536925",
+          "currentSpans": 6,
+          "sourceSpans": 6,
+          "acceptedStrings": [
+            "なぜ",
+            "どうして",
+            "なんで",
+            "何で",
+            "何故"
+          ],
+          "optionsAndRationalesRead": [
+            "kato-reason",
+            "kato-rather"
+          ],
+          "rawObjectEqualToInitialReviewTree": true,
+          "manualSegments": 15,
+          "exclusions": [
+            {
+              "start": 1,
+              "end": 2,
+              "text": "が",
+              "reason": "function"
+            },
+            {
+              "start": 2,
+              "end": 6,
+              "text": "____",
+              "reason": "grammar-target"
+            },
+            {
+              "start": 9,
+              "end": 10,
+              "text": "を",
+              "reason": "function"
+            },
+            {
+              "start": 16,
+              "end": 21,
+              "text": "かというと",
+              "reason": "grammar-target"
+            },
+            {
+              "start": 21,
+              "end": 22,
+              "text": "、",
+              "reason": "punctuation"
+            },
+            {
+              "start": 25,
+              "end": 26,
+              "text": "が",
+              "reason": "function"
+            },
+            {
+              "start": 28,
+              "end": 31,
+              "text": "だった",
+              "reason": "function"
+            },
+            {
+              "start": 31,
+              "end": 35,
+              "text": "からです",
+              "reason": "grammar-target"
+            },
+            {
+              "start": 35,
+              "end": 36,
+              "text": "。",
+              "reason": "punctuation"
+            }
+          ],
+          "projectionCoverage": "All exercise keys returned; H and P unions have no omitted learner-facing fields. Full non-blind recovery also returned for 51-53.",
+          "hiddenOptions": "Insertion of a why-word inside 私が...勉強し始めた, not free formation of the whole ending. Six taps explain studying, beginning and liking anime; none translates the protected question-answer frame.",
+          "shownOptions": "Read all five why spellings, both labels and both rationales. The fixed hedge cannot occupy this particular adverbial slot before 日本語を. No claim that どちら is never an interrogative elsewhere.",
+          "taps": "All six retained. 勉強し/始めた name the visible study/beginning action, not a tested tense or phase. No missing lexical gap confirmed.",
+          "priorFeedback": "First kato item after the corrected slice-2 reporting/judgment partition. Article L154-156 prints this model; it is deliberately supported insertion, not independent production.",
+          "findings": [
+            "W57-L3-F01"
+          ]
+        },
+        {
+          "sourceOrdinal": 52,
+          "exerciseId": "hearsay-naming-frames-walked-home",
+          "currentRawObject": {
+            "lines": [
+              4213,
+              4352
+            ],
+            "rawBytes": 6124,
+            "rawSha256": "d44d648d6fd14375517c111ca265301e74b5fa040caab3e1f63dbbeca7c5fc82",
+            "LFOnly": true,
+            "CRLFCount": 0,
+            "LFCount": 139,
+            "finalLF": false,
+            "domain": "Opening { through closing }, excluding leading indentation and following comma/newline."
+          },
+          "sourceRawObject": {
+            "lines": [
+              4221,
+              4360
+            ],
+            "rawBytes": 4861,
+            "rawSha256": "08fcc13433d829e3280f36348c3a130e68d1056f4c631936ba7907fa73513e82",
+            "LFOnly": true,
+            "CRLFCount": 0,
+            "LFCount": 139,
+            "finalLF": false,
+            "domain": "Opening { through closing }, excluding leading indentation and following comma/newline."
+          },
+          "promptSha256": "4cf4485f5afaf7455d344849c730609d61d371741d0762cd6fcfa9ec587ab432",
+          "contextSha256": "fa5bce8eb5f2cba4713c8ba6951b907ac44560a52949863832d13472c1cf0f5e",
+          "vocabularySha256": "21f854d94eee818bc6a5138b978cc6e6b3eeef898c565308d222abb7f0a8c85e",
+          "currentSpans": 13,
+          "sourceSpans": 13,
+          "acceptedStrings": [
+            "なぜ",
+            "どうして",
+            "なんで",
+            "何で",
+            "何故"
+          ],
+          "optionsAndRationalesRead": [
+            "kato-reason",
+            "kato-rather"
+          ],
+          "rawObjectEqualToInitialReviewTree": true,
+          "manualSegments": 26,
+          "exclusions": [
+            {
+              "start": 0,
+              "end": 1,
+              "text": "「",
+              "reason": "punctuation"
+            },
+            {
+              "start": 9,
+              "end": 10,
+              "text": "で",
+              "reason": "function"
+            },
+            {
+              "start": 16,
+              "end": 17,
+              "text": "の",
+              "reason": "function"
+            },
+            {
+              "start": 17,
+              "end": 21,
+              "text": "？」\n「",
+              "reason": "punctuation"
+            },
+            {
+              "start": 22,
+              "end": 23,
+              "text": "が",
+              "reason": "function"
+            },
+            {
+              "start": 23,
+              "end": 27,
+              "text": "____",
+              "reason": "grammar-target"
+            },
+            {
+              "start": 35,
+              "end": 40,
+              "text": "かというと",
+              "reason": "grammar-target"
+            },
+            {
+              "start": 40,
+              "end": 41,
+              "text": "、",
+              "reason": "punctuation"
+            },
+            {
+              "start": 43,
+              "end": 44,
+              "text": "が",
+              "reason": "function"
+            },
+            {
+              "start": 52,
+              "end": 53,
+              "text": "、",
+              "reason": "punctuation"
+            },
+            {
+              "start": 55,
+              "end": 56,
+              "text": "も",
+              "reason": "function"
+            },
+            {
+              "start": 62,
+              "end": 66,
+              "text": "からだよ",
+              "reason": "grammar-target"
+            },
+            {
+              "start": 66,
+              "end": 68,
+              "text": "。」",
+              "reason": "punctuation"
+            }
+          ],
+          "projectionCoverage": "All exercise keys returned; H and P unions have no omitted learner-facing fields. Full non-blind recovery also returned for 51-53.",
+          "hiddenOptions": "A's why-question is supplied context; the operation is selecting a word for 僕が...かというと. The 13 taps were checked individually, including every negative and temporal occurrence.",
+          "shownOptions": "All five accepted why forms and both rationales read. The answer restates the causal question and ends in からだよ; the fixed hedge cannot occupy the printed clause-internal slot.",
+          "taps": "Current しまって [48,52) is preserved but has proposal-only auxiliary classification P01. Retain どうして [1,5): the cue already names the alternatives and this contextual question is legitimate scaffolding. Retain all 12 other occurrences, including きた, もう, 出て and 足りなかった. Neither time nor gender is the answer.",
+          "priorFeedback": "The previous example already teaches the same slot distinction. Earlier feedback makes this a second supported application, not an independent transfer test.",
+          "findings": [
+            "W57-L3-F01",
+            "W57-L3-P01"
+          ]
+        },
+        {
+          "sourceOrdinal": 53,
+          "exerciseId": "hearsay-naming-frames-village-school",
+          "currentRawObject": {
+            "lines": [
+              4353,
+              4492
+            ],
+            "rawBytes": 5616,
+            "rawSha256": "ae5d840dda2aa3b8fba3cc3eed3e96f7f012452ca8126bf031d1f148ed5b4fbf",
+            "LFOnly": true,
+            "CRLFCount": 0,
+            "LFCount": 139,
+            "finalLF": false,
+            "domain": "Opening { through closing }, excluding leading indentation and following comma/newline."
+          },
+          "sourceRawObject": {
+            "lines": [
+              4361,
+              4500
+            ],
+            "rawBytes": 4738,
+            "rawSha256": "282f81640333118e46404610df50bcb9f9566ef3551cccf342c9f80b56890364",
+            "LFOnly": true,
+            "CRLFCount": 0,
+            "LFCount": 139,
+            "finalLF": false,
+            "domain": "Opening { through closing }, excluding leading indentation and following comma/newline."
+          },
+          "promptSha256": "e373fca83423047b6037bbf9aea7b0dca7db4e669a4f3725dfdbd834fb1987bb",
+          "contextSha256": "be4a59ca2e8e536b78e79f0ff4b67f76e13ed9918d8b725530216408a5b112b9",
+          "vocabularySha256": "45dea4b8991ad2de08bffaaa5c073c4d42dd0737534fccca8d6344a1bcfadcc6",
+          "currentSpans": 13,
+          "sourceSpans": 13,
+          "acceptedStrings": [
+            "なぜ",
+            "どうして",
+            "なんで",
+            "何で",
+            "何故"
+          ],
+          "optionsAndRationalesRead": [
+            "kato-reason",
+            "kato-rather"
+          ],
+          "rawObjectEqualToInitialReviewTree": true,
+          "manualSegments": 27,
+          "exclusions": [
+            {
+              "start": 3,
+              "end": 4,
+              "text": "の",
+              "reason": "function"
+            },
+            {
+              "start": 9,
+              "end": 10,
+              "text": "が",
+              "reason": "function"
+            },
+            {
+              "start": 10,
+              "end": 14,
+              "text": "____",
+              "reason": "grammar-target"
+            },
+            {
+              "start": 19,
+              "end": 20,
+              "text": "も",
+              "reason": "function"
+            },
+            {
+              "start": 24,
+              "end": 25,
+              "text": "の",
+              "reason": "function"
+            },
+            {
+              "start": 26,
+              "end": 28,
+              "text": "まで",
+              "reason": "function"
+            },
+            {
+              "start": 31,
+              "end": 33,
+              "text": "いる",
+              "reason": "function"
+            },
+            {
+              "start": 33,
+              "end": 38,
+              "text": "かというと",
+              "reason": "grammar-target"
+            },
+            {
+              "start": 38,
+              "end": 39,
+              "text": "、",
+              "reason": "punctuation"
+            },
+            {
+              "start": 40,
+              "end": 41,
+              "text": "に",
+              "reason": "function"
+            },
+            {
+              "start": 43,
+              "end": 44,
+              "text": "が",
+              "reason": "function"
+            },
+            {
+              "start": 46,
+              "end": 47,
+              "text": "も",
+              "reason": "function"
+            },
+            {
+              "start": 49,
+              "end": 52,
+              "text": "からだ",
+              "reason": "grammar-target"
+            },
+            {
+              "start": 52,
+              "end": 53,
+              "text": "。",
+              "reason": "punctuation"
+            }
+          ],
+          "projectionCoverage": "All exercise keys returned; H and P unions have no omitted learner-facing fields. Full non-blind recovery also returned for 51-53.",
+          "hiddenOptions": "A question-word is inserted inside the children's commuting clause. The absence of a village school supplies a cause, not a quantity or polarity answer.",
+          "shownOptions": "Five why spellings, both options and full feedback read. Japanese clause order and the final からだ support the intended answer within this printed slot.",
+          "taps": "All 13 retained, including 一時間 [16,19), 一つ [44,46) and lexical absence ない [47,49). The いる after 通って is an unglossed aspectual continuation, not a separate existence hint. No unexamined gaps were auto-labelled.",
+          "priorFeedback": "Two preceding why examples explain the same operation. Article L164-166 additionally models the village situation with sentence-initial なぜかというと; this is not an independent new scenario merely because nouns changed.",
+          "findings": [
+            "W57-L3-F01"
+          ]
+        },
+        {
+          "sourceOrdinal": 54,
+          "exerciseId": "hearsay-naming-frames-dog-or-cat",
+          "currentRawObject": {
+            "lines": [
+              4493,
+              4573
+            ],
+            "rawBytes": 3420,
+            "rawSha256": "560f49810d599bef3ad8fb737aa8b8786b84b0be3b3b021c3d2ceaf2c1be2010",
+            "LFOnly": true,
+            "CRLFCount": 0,
+            "LFCount": 80,
+            "finalLF": false,
+            "domain": "Opening { through closing }, excluding leading indentation and following comma/newline."
+          },
+          "sourceRawObject": {
+            "lines": [
+              4501,
+              4581
+            ],
+            "rawBytes": 2734,
+            "rawSha256": "4989956b7e47380d51152d060cfe1474025b4d092ac49bc208b2ab5cc57a0a14",
+            "LFOnly": true,
+            "CRLFCount": 0,
+            "LFCount": 80,
+            "finalLF": false,
+            "domain": "Opening { through closing }, excluding leading indentation and following comma/newline."
+          },
+          "promptSha256": "08d95eb84bfa22750c9fa12fc22ea1fbd35ac430499ef99a23d57195a22d3c6d",
+          "contextSha256": "381c72b7852d8c94a756e070175ff7c991b196a0ce11e4675337d498d5212ae4",
+          "vocabularySha256": "5639ccd70cc314794d1e85642e9952142083d914c1be605cc3e47a91ce5ce958",
+          "currentSpans": 6,
+          "sourceSpans": 6,
+          "acceptedStrings": [
+            "どちら",
+            "どっち"
+          ],
+          "optionsAndRationalesRead": [
+            "kato-reason",
+            "kato-rather"
+          ],
+          "rawObjectEqualToInitialReviewTree": true,
+          "manualSegments": 16,
+          "exclusions": [
+            {
+              "start": 1,
+              "end": 2,
+              "text": "と",
+              "reason": "function"
+            },
+            {
+              "start": 3,
+              "end": 4,
+              "text": "、",
+              "reason": "punctuation"
+            },
+            {
+              "start": 4,
+              "end": 8,
+              "text": "____",
+              "reason": "grammar-target"
+            },
+            {
+              "start": 8,
+              "end": 13,
+              "text": "かというと",
+              "reason": "grammar-target"
+            },
+            {
+              "start": 13,
+              "end": 14,
+              "text": "、",
+              "reason": "punctuation"
+            },
+            {
+              "start": 15,
+              "end": 16,
+              "text": "は",
+              "reason": "function"
+            },
+            {
+              "start": 17,
+              "end": 18,
+              "text": "の",
+              "reason": "function"
+            },
+            {
+              "start": 19,
+              "end": 20,
+              "text": "が",
+              "reason": "function"
+            },
+            {
+              "start": 22,
+              "end": 23,
+              "text": "だ",
+              "reason": "function"
+            },
+            {
+              "start": 23,
+              "end": 24,
+              "text": "。",
+              "reason": "punctuation"
+            }
+          ],
+          "projectionCoverage": "All exercise keys returned; H and P unions have no omitted learner-facing fields. Full non-blind recovery also returned for 51-53.",
+          "hiddenOptions": "The printed dog/cat alternatives and preference predicate are read as a tentative choice, with the blank before the whole statement. Names of both possible inserted words are necessary operands.",
+          "shownOptions": "Both accepted どちら/どっち strings and both complete option rationales read. The choice is interpreted in the supplied dialogue-free context, without inventing an earlier why-question.",
+          "taps": "All six retained, including 方 [18,19). Its comparative gloss supplies background comparison, not the missing question word or a translation of かというと; no operation-specific removal confirmed. No card buttons.",
+          "priorFeedback": "The prior three items already contrast the fixed hedge in their feedback. The chapter models the same comparison pattern; the six-member order is three reasons then three hedges.",
+          "findings": [
+            "W57-L3-F01"
+          ]
+        },
+        {
+          "sourceOrdinal": 55,
+          "exerciseId": "hearsay-naming-frames-night-person",
+          "currentRawObject": {
+            "lines": [
+              4574,
+              4646
+            ],
+            "rawBytes": 3094,
+            "rawSha256": "bef5e96bd986ef5df39eeaa2b896e45f6b77db88282b55d8e3a720b5311461c0",
+            "LFOnly": true,
+            "CRLFCount": 0,
+            "LFCount": 72,
+            "finalLF": false,
+            "domain": "Opening { through closing }, excluding leading indentation and following comma/newline."
+          },
+          "sourceRawObject": {
+            "lines": [
+              4582,
+              4654
+            ],
+            "rawBytes": 2579,
+            "rawSha256": "5ead8e143c7b7e3daf1105b0e42c888b994c06903074827d6c700d18a952bcca",
+            "LFOnly": true,
+            "CRLFCount": 0,
+            "LFCount": 72,
+            "finalLF": false,
+            "domain": "Opening { through closing }, excluding leading indentation and following comma/newline."
+          },
+          "promptSha256": "3394291c7a0d4650a9d13db8f8bf85e0bda5f3b3df5002b8faf4f8ad7b1d9d44",
+          "contextSha256": "3da762f3f45e64e0f76c8145ab6ba204632bbbc46d03c44f9fc4a9c3b05ad4fe",
+          "vocabularySha256": "325d1a931f100943241188b1f0101198c9f6ec06365c3d1575a966bae19a56ed",
+          "currentSpans": 5,
+          "sourceSpans": 5,
+          "acceptedStrings": [
+            "どちら",
+            "どっち"
+          ],
+          "optionsAndRationalesRead": [
+            "kato-reason",
+            "kato-rather"
+          ],
+          "rawObjectEqualToInitialReviewTree": true,
+          "manualSegments": 14,
+          "exclusions": [
+            {
+              "start": 1,
+              "end": 2,
+              "text": "は",
+              "reason": "function"
+            },
+            {
+              "start": 2,
+              "end": 6,
+              "text": "____",
+              "reason": "grammar-target"
+            },
+            {
+              "start": 6,
+              "end": 11,
+              "text": "かというと",
+              "reason": "grammar-target"
+            },
+            {
+              "start": 11,
+              "end": 12,
+              "text": "、",
+              "reason": "punctuation"
+            },
+            {
+              "start": 13,
+              "end": 15,
+              "text": "より",
+              "reason": "function"
+            },
+            {
+              "start": 16,
+              "end": 17,
+              "text": "の",
+              "reason": "function"
+            },
+            {
+              "start": 18,
+              "end": 19,
+              "text": "が",
+              "reason": "function"
+            },
+            {
+              "start": 21,
+              "end": 22,
+              "text": "だ",
+              "reason": "function"
+            },
+            {
+              "start": 22,
+              "end": 23,
+              "text": "。",
+              "reason": "punctuation"
+            }
+          ],
+          "projectionCoverage": "All exercise keys returned; H and P unions have no omitted learner-facing fields. Full non-blind recovery also returned for 51-53.",
+          "hiddenOptions": "Read the morning/night comparison with the blank before it. Taps name the times and energy; the target remains the introductory frame, not the comparative degree.",
+          "shownOptions": "Both accepted strings and both rationales read. The Russian completed translation is appropriately tentative. This is a tendency in this comparison, not a rule converting all comparisons into uncertain claims.",
+          "taps": "All five retained, including 方 [17,18). No reading supplies an otherwise hidden accepted answer; no before-answer card article is available.",
+          "priorFeedback": "Dog-or-cat has just taught the same hedge. Companion L168-170 is the completed Japanese sentence with Russian translation, so this cannot be presented as independent assessment.",
+          "findings": [
+            "W57-L3-F01"
+          ]
+        },
+        {
+          "sourceOrdinal": 56,
+          "exerciseId": "hearsay-naming-frames-film-boring",
+          "currentRawObject": {
+            "lines": [
+              4647,
+              4719
+            ],
+            "rawBytes": 3327,
+            "rawSha256": "d428341702160fa5a6172c7da339889c975f01cfc9975ae8422d7a3f0eac9a76",
+            "LFOnly": true,
+            "CRLFCount": 0,
+            "LFCount": 72,
+            "finalLF": false,
+            "domain": "Opening { through closing }, excluding leading indentation and following comma/newline."
+          },
+          "sourceRawObject": {
+            "lines": [
+              4655,
+              4727
+            ],
+            "rawBytes": 2723,
+            "rawSha256": "d51d65973d361dccdba915f3fe2bf31ade9fd52b23943831288e4c7a47c9f258",
+            "LFOnly": true,
+            "CRLFCount": 0,
+            "LFCount": 72,
+            "finalLF": false,
+            "domain": "Opening { through closing }, excluding leading indentation and following comma/newline."
+          },
+          "promptSha256": "addbf452a7a42e27f6e638b6ec39494debc457354f67931073367a60cc4887d7",
+          "contextSha256": "22f178d1b097df46395a16a5d45541a3a8f17b08e9f81317ef90cd184d8c342e",
+          "vocabularySha256": "858ee635a7d0cd1eb64b8f806d8a51f380c672aca9d27d73f3ac3e63c9571215",
+          "currentSpans": 5,
+          "sourceSpans": 5,
+          "acceptedStrings": [
+            "どちら",
+            "どっち"
+          ],
+          "optionsAndRationalesRead": [
+            "kato-reason",
+            "kato-rather"
+          ],
+          "rawObjectEqualToInitialReviewTree": true,
+          "manualSegments": 14,
+          "exclusions": [
+            {
+              "start": 0,
+              "end": 1,
+              "text": "「",
+              "reason": "punctuation"
+            },
+            {
+              "start": 5,
+              "end": 6,
+              "text": "、",
+              "reason": "punctuation"
+            },
+            {
+              "start": 11,
+              "end": 15,
+              "text": "？」\n「",
+              "reason": "punctuation"
+            },
+            {
+              "start": 18,
+              "end": 19,
+              "text": "、",
+              "reason": "punctuation"
+            },
+            {
+              "start": 19,
+              "end": 23,
+              "text": "____",
+              "reason": "grammar-target"
+            },
+            {
+              "start": 23,
+              "end": 28,
+              "text": "かというと",
+              "reason": "grammar-target"
+            },
+            {
+              "start": 28,
+              "end": 29,
+              "text": "、",
+              "reason": "punctuation"
+            },
+            {
+              "start": 36,
+              "end": 38,
+              "text": "かな",
+              "reason": "function"
+            },
+            {
+              "start": 38,
+              "end": 40,
+              "text": "。」",
+              "reason": "punctuation"
+            }
+          ],
+          "projectionCoverage": "All exercise keys returned; H and P unions have no omitted learner-facing fields. Full non-blind recovery also returned for 51-53.",
+          "hiddenOptions": "B answers a yes/no evaluation question with hesitation and final かな. The blank takes the hedging choice, not a reason for an already stated result.",
+          "shownOptions": "Both accepted strings and both rationales read. The explanation and correct rationale repeat the misleading Russian idiom identified in F01; the Japanese answer itself is unchanged.",
+          "taps": "All five retained. うーん is hesitation, not a unique answer to the frame question; both evaluative adjectives are legitimate lexical support. Their past-time glosses assign no participant gender.",
+          "priorFeedback": "Two hedging comparisons already taught the same answer. This adds an evaluation dialogue but does not establish mastery or independent transfer.",
+          "findings": [
+            "W57-L3-F01"
+          ]
+        },
+        {
+          "sourceOrdinal": 57,
+          "exerciseId": "hearsay-naming-frames-arrived-early",
+          "currentRawObject": {
+            "lines": [
+              4720,
+              4797
+            ],
+            "rawBytes": 3107,
+            "rawSha256": "90a151ee99e5d0e4a585d4d3700e0fdb29068522ee0f512102f543972e6bb130",
+            "LFOnly": true,
+            "CRLFCount": 0,
+            "LFCount": 77,
+            "finalLF": false,
+            "domain": "Opening { through closing }, excluding leading indentation and following comma/newline."
+          },
+          "sourceRawObject": {
+            "lines": [
+              4728,
+              4805
+            ],
+            "rawBytes": 2595,
+            "rawSha256": "2d87b6a9e0d0ace439b4cc6a3df5de2beef8562734d7dc393b4fa5f2162ab4db",
+            "LFOnly": true,
+            "CRLFCount": 0,
+            "LFCount": 77,
+            "finalLF": false,
+            "domain": "Opening { through closing }, excluding leading indentation and following comma/newline."
+          },
+          "promptSha256": "6a6d92c8224dedbdd315ba9bfe5128fa5cba00855bbcc8f75dae582ba49394a3",
+          "contextSha256": "d0a187efe154374ed247b591e72dbd60376a863a35f7cfe38c122bfc28fc142a",
+          "vocabularySha256": "8f3c731c46b11edeb8eceb0b318c4651870568883581ec66daadb32d98106cdc",
+          "currentSpans": 5,
+          "sourceSpans": 5,
+          "acceptedStrings": [
+            "私",
+            "わたし",
+            "僕",
+            "ぼく",
+            "俺",
+            "おれ",
+            "あたし"
+          ],
+          "optionsAndRationalesRead": [
+            "cleft-self",
+            "cleft-other"
+          ],
+          "rawObjectEqualToInitialReviewTree": true,
+          "manualSegments": 15,
+          "exclusions": [
+            {
+              "start": 0,
+              "end": 1,
+              "text": "「",
+              "reason": "punctuation"
+            },
+            {
+              "start": 8,
+              "end": 9,
+              "text": "ね",
+              "reason": "function"
+            },
+            {
+              "start": 9,
+              "end": 13,
+              "text": "。」\n「",
+              "reason": "punctuation"
+            },
+            {
+              "start": 16,
+              "end": 17,
+              "text": "、",
+              "reason": "punctuation"
+            },
+            {
+              "start": 21,
+              "end": 24,
+              "text": "すぎた",
+              "reason": "function"
+            },
+            {
+              "start": 24,
+              "end": 26,
+              "text": "のは",
+              "reason": "grammar-target"
+            },
+            {
+              "start": 26,
+              "end": 30,
+              "text": "____",
+              "reason": "grammar-target"
+            },
+            {
+              "start": 30,
+              "end": 33,
+              "text": "の方だ",
+              "reason": "grammar-target"
+            },
+            {
+              "start": 33,
+              "end": 34,
+              "text": "よ",
+              "reason": "function"
+            },
+            {
+              "start": 34,
+              "end": 36,
+              "text": "。」",
+              "reason": "punctuation"
+            }
+          ],
+          "projectionCoverage": "All exercise keys returned; H and P unions have no omitted learner-facing fields. Full non-blind recovery also returned for 51-53.",
+          "hiddenOptions": "Read the apology and B's rejection before choosing the person in the cleft. The five taps supply waiting, apology, denial, early and arriving, not a person's gender.",
+          "shownOptions": "All seven first-person strings and both rationales read. Self-reference is the intended polite correction. F02 concerns the wrong rationale's unsupported claim that A was late, not the key or its alternatives.",
+          "taps": "All five retained. ううん [13,16) rejects the apology but does not itself name 私; the task is person insertion, not classification of this interjection. Untapped すぎた and the cleft stay Japanese.",
+          "priorFeedback": "Article L177-179 gives the complete worked dialogue and key. The preceding kato feedback does not supply a cleft person. No inference of lateness from waiting is carried as a valid rule.",
+          "findings": [
+            "W57-L3-F02"
+          ]
+        },
+        {
+          "sourceOrdinal": 58,
+          "exerciseId": "hearsay-naming-frames-apology-mine",
+          "currentRawObject": {
+            "lines": [
+              4798,
+              4891
+            ],
+            "rawBytes": 3465,
+            "rawSha256": "88cb2225ab1de305d69bb999be4b9b05cb108a0d2b8e4a590ba4f6cbf4c9d51c",
+            "LFOnly": true,
+            "CRLFCount": 0,
+            "LFCount": 93,
+            "finalLF": false,
+            "domain": "Opening { through closing }, excluding leading indentation and following comma/newline."
+          },
+          "sourceRawObject": {
+            "lines": [
+              4806,
+              4899
+            ],
+            "rawBytes": 2963,
+            "rawSha256": "31bf76874fd72c6ae8a6bd7b44a3038027b22e354a4549cc995464eca8b16b4c",
+            "LFOnly": true,
+            "CRLFCount": 0,
+            "LFCount": 93,
+            "finalLF": false,
+            "domain": "Opening { through closing }, excluding leading indentation and following comma/newline."
+          },
+          "promptSha256": "0346757acfe96a96a845cb6db7e36b864293f25875ff8309b219175b53a0458c",
+          "contextSha256": "519326b1c3e7a737e461b5b38538bcfa54052ef940b0e95877f6b852c61c7112",
+          "vocabularySha256": "905327a4f1b6a122ec7b1b3d7380835f92f0b11f3a13d57c44c852050b7ecd04",
+          "currentSpans": 7,
+          "sourceSpans": 7,
+          "acceptedStrings": [
+            "僕",
+            "ぼく",
+            "私",
+            "わたし",
+            "俺",
+            "おれ",
+            "あたし"
+          ],
+          "optionsAndRationalesRead": [
+            "cleft-self",
+            "cleft-other"
+          ],
+          "rawObjectEqualToInitialReviewTree": true,
+          "manualSegments": 18,
+          "exclusions": [
+            {
+              "start": 0,
+              "end": 1,
+              "text": "「",
+              "reason": "punctuation"
+            },
+            {
+              "start": 3,
+              "end": 4,
+              "text": "は",
+              "reason": "function"
+            },
+            {
+              "start": 9,
+              "end": 10,
+              "text": "を",
+              "reason": "function"
+            },
+            {
+              "start": 13,
+              "end": 14,
+              "text": "、",
+              "reason": "punctuation"
+            },
+            {
+              "start": 17,
+              "end": 21,
+              "text": "。」\n「",
+              "reason": "punctuation"
+            },
+            {
+              "start": 23,
+              "end": 24,
+              "text": "、",
+              "reason": "punctuation"
+            },
+            {
+              "start": 26,
+              "end": 33,
+              "text": "なきゃいけない",
+              "reason": "function"
+            },
+            {
+              "start": 33,
+              "end": 35,
+              "text": "のは",
+              "reason": "grammar-target"
+            },
+            {
+              "start": 35,
+              "end": 39,
+              "text": "____",
+              "reason": "grammar-target"
+            },
+            {
+              "start": 39,
+              "end": 42,
+              "text": "の方だ",
+              "reason": "grammar-target"
+            },
+            {
+              "start": 42,
+              "end": 44,
+              "text": "。」",
+              "reason": "punctuation"
+            }
+          ],
+          "projectionCoverage": "All exercise keys returned; H and P unions have no omitted learner-facing fields. Full non-blind recovery also returned for 51-53.",
+          "hiddenOptions": "A apologizes for yesterday's words; B's reply redirects the obligation to apologize. The two pronouns and their readings are given operands, not a request to discover them unaided.",
+          "shownOptions": "All seven first-person accepted strings and both rationales read. The obligation and colloquial なきゃいけない are coherent. Optional O01 would neutralize the rationale's gender-marked должен; no answer-side generic label is treated as proof of a participant's sex.",
+          "taps": "All seven retained. こと is the content/thing said here, not the separately tested naming frame; 謝ら is the visible lexical stem. いや does not assign gender or literally name the inserted person.",
+          "priorFeedback": "The previous cleft model already teaches self-reference when declining an apology. Its unsupported lateness claim is flagged rather than generalized to this argument.",
+          "findings": [
+            "W57-L3-O01"
+          ]
+        },
+        {
+          "sourceOrdinal": 59,
+          "exerciseId": "hearsay-naming-frames-dog-lover",
+          "currentRawObject": {
+            "lines": [
+              4892,
+              5025
+            ],
+            "rawBytes": 4849,
+            "rawSha256": "32949a2f3639b186d35b1fb3ccb39fce7949ffbbeb16e8258874585366cef597",
+            "LFOnly": true,
+            "CRLFCount": 0,
+            "LFCount": 133,
+            "finalLF": false,
+            "domain": "Opening { through closing }, excluding leading indentation and following comma/newline."
+          },
+          "sourceRawObject": {
+            "lines": [
+              4900,
+              5033
+            ],
+            "rawBytes": 4149,
+            "rawSha256": "0ea5a10d5ab7f9670c0ada5ff99de5cd753c4de895087a51eeef8b06dfae5c03",
+            "LFOnly": true,
+            "CRLFCount": 0,
+            "LFCount": 133,
+            "finalLF": false,
+            "domain": "Opening { through closing }, excluding leading indentation and following comma/newline."
+          },
+          "promptSha256": "c241cb4d5601b328ebe086d7003c8357ad160624a23ed2ef61b40698fc3351d5",
+          "contextSha256": "a3253c317648ad484818a2f867577568d18c6a93b339da5aa12a10a87a4dccaa",
+          "vocabularySha256": "d8c8a81e0e40f01aa03137dc472b6434ad8d170afa0481a2343cb74401dde8ad",
+          "currentSpans": 12,
+          "sourceSpans": 12,
+          "acceptedStrings": [
+            "私",
+            "わたし",
+            "僕",
+            "ぼく",
+            "俺",
+            "おれ",
+            "あたし"
+          ],
+          "optionsAndRationalesRead": [
+            "cleft-self",
+            "cleft-other"
+          ],
+          "rawObjectEqualToInitialReviewTree": true,
+          "manualSegments": 32,
+          "exclusions": [
+            {
+              "start": 0,
+              "end": 1,
+              "text": "「",
+              "reason": "punctuation"
+            },
+            {
+              "start": 4,
+              "end": 5,
+              "text": "も",
+              "reason": "function"
+            },
+            {
+              "start": 8,
+              "end": 9,
+              "text": "も",
+              "reason": "function"
+            },
+            {
+              "start": 10,
+              "end": 11,
+              "text": "が",
+              "reason": "function"
+            },
+            {
+              "start": 13,
+              "end": 15,
+              "text": "なの",
+              "reason": "function"
+            },
+            {
+              "start": 15,
+              "end": 19,
+              "text": "？」\n「",
+              "reason": "punctuation"
+            },
+            {
+              "start": 22,
+              "end": 23,
+              "text": "、",
+              "reason": "punctuation"
+            },
+            {
+              "start": 24,
+              "end": 25,
+              "text": "が",
+              "reason": "function"
+            },
+            {
+              "start": 27,
+              "end": 28,
+              "text": "な",
+              "reason": "function"
+            },
+            {
+              "start": 28,
+              "end": 30,
+              "text": "のは",
+              "reason": "grammar-target"
+            },
+            {
+              "start": 30,
+              "end": 34,
+              "text": "____",
+              "reason": "grammar-target"
+            },
+            {
+              "start": 34,
+              "end": 36,
+              "text": "の方",
+              "reason": "grammar-target"
+            },
+            {
+              "start": 36,
+              "end": 37,
+              "text": "。",
+              "reason": "punctuation"
+            },
+            {
+              "start": 38,
+              "end": 39,
+              "text": "は",
+              "reason": "function"
+            },
+            {
+              "start": 40,
+              "end": 41,
+              "text": "が",
+              "reason": "function"
+            },
+            {
+              "start": 43,
+              "end": 44,
+              "text": "で",
+              "reason": "function"
+            },
+            {
+              "start": 44,
+              "end": 45,
+              "text": "、",
+              "reason": "punctuation"
+            },
+            {
+              "start": 46,
+              "end": 47,
+              "text": "が",
+              "reason": "function"
+            },
+            {
+              "start": 49,
+              "end": 51,
+              "text": "なの",
+              "reason": "function"
+            },
+            {
+              "start": 51,
+              "end": 53,
+              "text": "。」",
+              "reason": "punctuation"
+            }
+          ],
+          "projectionCoverage": "All exercise keys returned; H and P unions have no omitted learner-facing fields. Full non-blind recovery also returned for 51-53.",
+          "hiddenOptions": "Read the distinction between the addressee and the addressee's sister, then the sister's contrasting dog/cat preferences. The operation is filling the focused person, not translating a protected polarity expression.",
+          "shownOptions": "All seven accepted first-person forms and both rationales read. 妹 establishes the sister's female role; it does not establish the sex of the speaker. The Russian version avoids EN's unsupported speaker-specific her/herself.",
+          "taps": "All 12 retained. The repeated animal and preference vocabulary supports the premises; no tap states that the blank means 私. 妹/いもうと is already a named candidate. 女/男 or a gendered past verb is not introduced as a hint.",
+          "priorFeedback": "Two earlier clefts already favor self-reference; this third self item remains a scaffolded comparison, not three independent grammatical operations.",
+          "findings": []
+        },
+        {
+          "sourceOrdinal": 60,
+          "exerciseId": "hearsay-naming-frames-tv-left-on",
+          "currentRawObject": {
+            "lines": [
+              5026,
+              5130
+            ],
+            "rawBytes": 4286,
+            "rawSha256": "c646a0dcd2d4e916c353d5d76609ff306e121dda1c0db950e9880133cd45a3b4",
+            "LFOnly": true,
+            "CRLFCount": 0,
+            "LFCount": 104,
+            "finalLF": false,
+            "domain": "Opening { through closing }, excluding leading indentation and following comma/newline."
+          },
+          "sourceRawObject": {
+            "lines": [
+              5034,
+              5138
+            ],
+            "rawBytes": 3466,
+            "rawSha256": "752323714a9281ba1dc1d30edaa305f322b1277cd1cc625ee4a713afd80d26b3",
+            "LFOnly": true,
+            "CRLFCount": 0,
+            "LFCount": 104,
+            "finalLF": false,
+            "domain": "Opening { through closing }, excluding leading indentation and following comma/newline."
+          },
+          "promptSha256": "ca06211e2a5b84bd69ebed4bdcb9a2c019a92b241bbb7ff365e77cf514513a43",
+          "contextSha256": "896bbfb5e197250fb2d8213c15f9a4d4814ef7e8c57536e7f6f77692cd3b371f",
+          "vocabularySha256": "0a45614ffa05a5a70a6733002263dcd40428a76d6456a21203a36d445cde2698",
+          "currentSpans": 9,
+          "sourceSpans": 9,
+          "acceptedStrings": [
+            "妹",
+            "いもうと"
+          ],
+          "optionsAndRationalesRead": [
+            "cleft-self",
+            "cleft-other"
+          ],
+          "rawObjectEqualToInitialReviewTree": true,
+          "manualSegments": 27,
+          "exclusions": [
+            {
+              "start": 0,
+              "end": 1,
+              "text": "「",
+              "reason": "punctuation"
+            },
+            {
+              "start": 4,
+              "end": 5,
+              "text": "、",
+              "reason": "punctuation"
+            },
+            {
+              "start": 8,
+              "end": 14,
+              "text": "ままだったよ",
+              "reason": "function"
+            },
+            {
+              "start": 14,
+              "end": 18,
+              "text": "。」\n「",
+              "reason": "punctuation"
+            },
+            {
+              "start": 20,
+              "end": 21,
+              "text": "、",
+              "reason": "punctuation"
+            },
+            {
+              "start": 22,
+              "end": 26,
+              "text": "じゃない",
+              "reason": "grammar-target"
+            },
+            {
+              "start": 26,
+              "end": 27,
+              "text": "よ",
+              "reason": "function"
+            },
+            {
+              "start": 27,
+              "end": 28,
+              "text": "。",
+              "reason": "punctuation"
+            },
+            {
+              "start": 31,
+              "end": 33,
+              "text": "まで",
+              "reason": "function"
+            },
+            {
+              "start": 34,
+              "end": 35,
+              "text": "が",
+              "reason": "function"
+            },
+            {
+              "start": 38,
+              "end": 40,
+              "text": "んだ",
+              "reason": "function"
+            },
+            {
+              "start": 40,
+              "end": 41,
+              "text": "。",
+              "reason": "punctuation"
+            },
+            {
+              "start": 44,
+              "end": 47,
+              "text": "ままに",
+              "reason": "function"
+            },
+            {
+              "start": 49,
+              "end": 51,
+              "text": "のは",
+              "reason": "grammar-target"
+            },
+            {
+              "start": 51,
+              "end": 55,
+              "text": "____",
+              "reason": "grammar-target"
+            },
+            {
+              "start": 55,
+              "end": 58,
+              "text": "の方だ",
+              "reason": "grammar-target"
+            },
+            {
+              "start": 58,
+              "end": 59,
+              "text": "よ",
+              "reason": "function"
+            },
+            {
+              "start": 59,
+              "end": 61,
+              "text": "。」",
+              "reason": "punctuation"
+            }
+          ],
+          "projectionCoverage": "All exercise keys returned; H and P unions have no omitted learner-facing fields. Full non-blind recovery also returned for 51-53.",
+          "hiddenOptions": "B explicitly denies self-involvement and names the sister's watching. Read the negation and the cleft rather than following the preceding three self answers.",
+          "shownOptions": "Both accepted sister spellings and both rationales read. The explanation preserves the speaker's accusation as discourse content; it is not independent proof of who actually left the television on.",
+          "taps": "All nine retained, including both つけた occurrences, 僕, さっき and した. The decisive じゃない remains unglossed; 見てた gives past ongoing watching without inventing a gender. The sister's female references in feedback are supported by 妹.",
+          "priorFeedback": "This switches from self to other, so a remembered self-answer is insufficient. The same cleft mechanism remains scaffolded by the article and previous items.",
+          "findings": []
+        },
+        {
+          "sourceOrdinal": 61,
+          "exerciseId": "hearsay-naming-frames-senpai-idea",
+          "currentRawObject": {
+            "lines": [
+              5131,
+              5251
+            ],
+            "rawBytes": 4993,
+            "rawSha256": "c3d0fcb47f793cc787434ea9b15f24f0d2143d8b5442a10824ac277a9a7dd7a6",
+            "LFOnly": true,
+            "CRLFCount": 0,
+            "LFCount": 120,
+            "finalLF": false,
+            "domain": "Opening { through closing }, excluding leading indentation and following comma/newline."
+          },
+          "sourceRawObject": {
+            "lines": [
+              5139,
+              5259
+            ],
+            "rawBytes": 4116,
+            "rawSha256": "59f4d8aa8861932383a021bd523a453bfc2c58d09bec09445dcd68d41284659e",
+            "LFOnly": true,
+            "CRLFCount": 0,
+            "LFCount": 120,
+            "finalLF": false,
+            "domain": "Opening { through closing }, excluding leading indentation and following comma/newline."
+          },
+          "promptSha256": "f1a0d776c715743bf185e39d704c3d472effe5c77f5290978ae077986a39ca11",
+          "contextSha256": "689a05e124f326f6cef8e5f3a736ef12bdd854d424131eaf33366375d61040bd",
+          "vocabularySha256": "3699b01c69e0df41129d82dd233c9ed879a428a317be310beea3d15f1be0addc",
+          "currentSpans": 11,
+          "sourceSpans": 11,
+          "acceptedStrings": [
+            "先輩",
+            "せんぱい"
+          ],
+          "optionsAndRationalesRead": [
+            "cleft-self",
+            "cleft-other"
+          ],
+          "rawObjectEqualToInitialReviewTree": true,
+          "manualSegments": 26,
+          "exclusions": [
+            {
+              "start": 0,
+              "end": 1,
+              "text": "「",
+              "reason": "punctuation"
+            },
+            {
+              "start": 3,
+              "end": 4,
+              "text": "と",
+              "reason": "function"
+            },
+            {
+              "start": 11,
+              "end": 12,
+              "text": "、",
+              "reason": "punctuation"
+            },
+            {
+              "start": 17,
+              "end": 18,
+              "text": "ね",
+              "reason": "function"
+            },
+            {
+              "start": 18,
+              "end": 22,
+              "text": "。」\n「",
+              "reason": "punctuation"
+            },
+            {
+              "start": 32,
+              "end": 33,
+              "text": "。",
+              "reason": "punctuation"
+            },
+            {
+              "start": 35,
+              "end": 36,
+              "text": "、",
+              "reason": "punctuation"
+            },
+            {
+              "start": 39,
+              "end": 41,
+              "text": "のは",
+              "reason": "grammar-target"
+            },
+            {
+              "start": 41,
+              "end": 45,
+              "text": "____",
+              "reason": "grammar-target"
+            },
+            {
+              "start": 45,
+              "end": 49,
+              "text": "の方です",
+              "reason": "grammar-target"
+            },
+            {
+              "start": 49,
+              "end": 50,
+              "text": "。",
+              "reason": "punctuation"
+            },
+            {
+              "start": 51,
+              "end": 52,
+              "text": "は",
+              "reason": "function"
+            },
+            {
+              "start": 58,
+              "end": 60,
+              "text": "だけ",
+              "reason": "grammar-target"
+            },
+            {
+              "start": 60,
+              "end": 62,
+              "text": "です",
+              "reason": "function"
+            },
+            {
+              "start": 62,
+              "end": 64,
+              "text": "。」",
+              "reason": "punctuation"
+            }
+          ],
+          "projectionCoverage": "All exercise keys returned; H and P unions have no omitted learner-facing fields. Full non-blind recovery also returned for 51-53.",
+          "hiddenOptions": "Read thanks followed by contrast and the speaker's limited helping contribution. The senior colleague is introduced before the blank; gender is not given.",
+          "shownOptions": "Both accepted senior-colleague spellings and both complete rationales read. The Russian author-of-the-idea wording avoids forcing a past-tense gender onto 先輩; помог(ла) keeps the speaker unspecified.",
+          "taps": "All 11 retained. でも marks contrast but not the selected person; 少し/手伝った describe the contribution while だけ and the cleft stay Japanese. Candidate reading せんぱい is deliberately already available in the cue.",
+          "priorFeedback": "Article L181-183 supplies the complete answer-side clause. The previous other-person blame example is followed by credit attribution, not a claim of independent proficiency.",
+          "findings": []
+        }
+      ],
+      "articleReview": {
+        "currentCorrespondenceToEN": "Same physical 147-224 lines were verified, not assumed. All ten Japanese example/reading lines in the assigned block are byte-equal at those positions.",
+        "147-150": "Continuation of the reporting/uncertainty example is coherent with the corrected slice-2 cue; no new article change.",
+        "152-170": "Read both patterns, their positional explanation and both complete examples/readings/translations. F01 is based on this whole context and external Russian/Japanese evidence, not automatic extension of the old L18 finding.",
+        "172-183": "Read complete cleft construction, apology and credit examples, all readings and Russian translations. Speaker/colleague gender remains unspecified; supported sister gender is confined to the corresponding exercises.",
+        "185-196": "All eight practice bullets read against the fixed source and carried exercise scope; formation, insertion and interpretation remain distinct. No general proficiency/coverage claim inferred.",
+        "198-216": "Editorial/non-official level qualification retained; 12 Bunpro links preserved in order. Direct late-frame pages show N3. The earlier primary-source dispositions are carried, not independently relabelled as fresh live verification of every page.",
+        "218-224": "Four absent article wrappers are flattened; existing owner link is retained and resolves in the exact review tree. Not a materialized-tree validate.py run."
+      },
+      "metadataReview": {
+        "currentReturnedRanges": [
+          [
+            79,
+            94
+          ],
+          [
+            171,
+            186
+          ],
+          [
+            5680,
+            5733
+          ],
+          [
+            5734,
+            5782
+          ]
+        ],
+        "judgment": "All labels/facets/member/exampleKey/next reasons/requires fields for both remaining groups read. Kato group caption has F01. Eleven members retain their fixed EN owners and order; requires is empty. The two kept next edges resolve internally. The omitted external recommendations are not hard prerequisites; no new gate or chapter blockage is proposed.",
+        "omittedSourceRecommendations": [
+          "reports-questions-reports",
+          "reports-questions-content-noticing"
+        ]
+      },
+      "ownerRestoration": {
+        "wrapperUtf8": "[Сведения с чужих слов, называние и рамки темы](hearsay-naming-and-topic-frames.md)",
+        "unwrappedUtf8": "Сведения с чужих слов, называние и рамки темы",
+        "exactReverseEqualsFullBaselineRawBytes": true,
+        "netAddedRawBytes": 38,
+        "boundary": "Only the wrapper and its source/reporting-vs-basis context are semantically reviewed anew; all other owner bytes are baseline reuse, not a new whole-article audit."
+      },
+      "newFindings": [
+        "W57-L3-F01",
+        "W57-L3-F02"
+      ],
+      "optional": [
+        "W57-L3-O01"
+      ],
+      "pendingClassificationProposals": [
+        {
+          "id": "W57-L3-P01",
+          "status": "proposal only; exact coordinator approval required; not applied",
+          "file": "grammar/hearsay-naming-frames.json",
+          "exerciseId": "hearsay-naming-frames-walked-home",
+          "currentOccurrence": {
+            "start": 48,
+            "end": 52,
+            "text": "しまって",
+            "reading": "しまって",
+            "headword": "しまう",
+            "gloss": "в итоге (так вышло); здесь — て-форма"
+          },
+          "currentContextSha256": "fa5bce8eb5f2cba4713c8ba6951b907ac44560a52949863832d13472c1cf0f5e",
+          "category": "Auxiliary/function reclassification, OUTSIDE the approved #195 answer-bearing/missing-lexical categories.",
+          "evidence": "In 終電がもう出てしまって, しまって continues 出て as auxiliary しまう. Weblio's explicitly labelled Shogakukan Digital Daijisen entry しまう, sense 6, identifies verb-te + しまう as 補助動詞 with completion/unintended-result senses; Bunpro てしまう・ちゃう confirms the attachment.",
+          "primarySource": "https://www.weblio.jp/content/%E3%81%97%E3%81%BE%E3%81%86",
+          "corroboration": "https://bunpro.jp/grammar_points/%E3%81%A6%E3%81%97%E3%81%BE%E3%81%86-%E3%81%A1%E3%82%83%E3%81%86",
+          "proposedExactSegmentIfAuthorized": [
+            "しまって",
+            "function"
+          ],
+          "hiddenOptions": "Removing this tap hides only the auxiliary/result paraphrase. The departure, already, insufficient money, clause-internal blank and final reason frame remain readable; the tap does not itself reveal なぜ.",
+          "shownOptions": "The same なぜ/どちら decision and all accepted variants remain. This is not demonstrated answer leakage and must not be relabelled grammar-target merely to fit #195.",
+          "retainedControls": [
+            {
+              "start": 1,
+              "end": 5,
+              "text": "どうして",
+              "reading": "どうして",
+              "headword": "どうして",
+              "gloss": "почему"
+            },
+            {
+              "start": 5,
+              "end": 9,
+              "text": "タクシー",
+              "reading": "たくしー",
+              "headword": "タクシー",
+              "gloss": "такси"
+            },
+            {
+              "start": 10,
+              "end": 16,
+              "text": "帰らなかった",
+              "reading": "かえらなかった",
+              "headword": "帰る",
+              "gloss": "возвращаться домой; здесь — отрицание, прошедшее время"
+            },
+            {
+              "start": 21,
+              "end": 22,
+              "text": "僕",
+              "reading": "ぼく",
+              "headword": "僕",
+              "gloss": "я (мужская речь)"
+            },
+            {
+              "start": 27,
+              "end": 30,
+              "text": "歩いて",
+              "reading": "あるいて",
+              "headword": "歩く",
+              "gloss": "идти пешком; здесь — て-форма"
+            },
+            {
+              "start": 30,
+              "end": 33,
+              "text": "帰って",
+              "reading": "かえって",
+              "headword": "帰る",
+              "gloss": "возвращаться домой; здесь — て-форма"
+            },
+            {
+              "start": 33,
+              "end": 35,
+              "text": "きた",
+              "reading": "きた",
+              "headword": "来る",
+              "gloss": "прийти; здесь — прошедшее время"
+            },
+            {
+              "start": 41,
+              "end": 43,
+              "text": "終電",
+              "reading": "しゅうでん",
+              "headword": "終電",
+              "gloss": "последний поезд"
+            },
+            {
+              "start": 44,
+              "end": 46,
+              "text": "もう",
+              "reading": "もう",
+              "headword": "もう",
+              "gloss": "уже"
+            },
+            {
+              "start": 46,
+              "end": 48,
+              "text": "出て",
+              "reading": "でて",
+              "headword": "出る",
+              "gloss": "уйти, отправиться; здесь — て-форма"
+            },
+            {
+              "start": 53,
+              "end": 55,
+              "text": "お金",
+              "reading": "おかね",
+              "headword": "お金",
+              "gloss": "деньги"
+            },
+            {
+              "start": 56,
+              "end": 62,
+              "text": "足りなかった",
+              "reading": "たりなかった",
+              "headword": "足りる",
+              "gloss": "хватать; здесь — отрицание, прошедшее время"
+            }
+          ],
+          "rejectControls": [
+            "Do not remove the Japanese auxiliary or change the prompt/key/accepted forms.",
+            "Do not also remove もう [44,46), 出て [46,48), きた [33,35), 足りなかった [56,62) or any of the other 12 spans.",
+            "Do not use a new gloss-only guard or Russian-only exception without its own exact-value approval.",
+            "Do not infer a blanket reclassification of every inflected verb, direction verb or aspect-related word."
+          ],
+          "counterfactualCheck": "In-memory annotations() on the one hypothetical exclusion preserves the entire prompt and exactly the other 12 spans. No init/apply, registry change or runtime write.",
+          "segmentationBoundary": "The submitted slice segmentation intentionally reproduces all 92 CURRENT spans, including this one. It is not an approved final vocabulary proposal.",
+          "confidence": "high for auxiliary use; no claim of established answer-bearing effect"
+        }
+      ],
+      "externalEvidence": [
+        {
+          "url": "https://bunpro.jp/grammar_points/かというと1",
+          "read": "Structure, About, Caution and all five publicly returned examples, N3 label",
+          "use": "Question/reason frame; alternative endings are acknowledged, not a universal からだ requirement."
+        },
+        {
+          "url": "https://bunpro.jp/grammar_points/かというと2",
+          "read": "Structure, About, Caution and all five publicly returned examples, N3 label",
+          "use": "Tentative choosing/hedging context. Broader question-word uses on this page are not collapsed into a universal clause-position ban."
+        },
+        {
+          "url": "https://bunpro.jp/grammar_points/のはxの方だ",
+          "read": "Structure, About, apologetic Fun Fact and all five publicly returned examples, N3 label",
+          "use": "Focus/correction and responsibility; not certification that A was late in the author's dialogue."
+        },
+        {
+          "url": "https://kartaslov.ru/значение-слова/если+(уж)+на+то+пошло",
+          "read": "Complete opening entry and attribution to MAS, edited by A. P. Evgenyeva, 1999, electronic FEB source",
+          "use": "Its contextual-topic/necessity meaning differs from a default tentative preference. Unrelated page tail not needed."
+        },
+        {
+          "url": "https://www.weblio.jp/content/%E3%81%97%E3%81%BE%E3%81%86",
+          "read": "Named Shogakukan Digital Daijisen しまう entry, lexical senses and complete auxiliary sense 6a/6b",
+          "use": "P01 auxiliary classification; not a reading of later unrelated aggregator dictionaries."
+        },
+        {
+          "url": "https://bunpro.jp/grammar_points/%E3%81%A6%E3%81%97%E3%81%BE%E3%81%86-%E3%81%A1%E3%82%83%E3%81%86",
+          "read": "Structure/About/Fun Fact and five public examples",
+          "use": "Corroborates attachment and completion/unintended-result use, not an approval to remove a span."
+        }
+      ],
+      "mechanicalChecks": {
+        "snapshotCommitTreeBinding": true,
+        "all11CurrentObjectsEqualInitialReviewObjects": true,
+        "manualSegmentationRebuilds11CompletePromptsAnd92CurrentSpans": true,
+        "contextHashesFromExistingImmutableContextHash": true,
+        "sliceJapaneseSpanIdentitiesEqualEN": true,
+        "all61JapaneseGradingProjectionsEqualEN": true,
+        "wholeFileCountsMechanicalOnly": {
+          "exercises": 61,
+          "currentSpans": 364,
+          "sourceSpans": 365,
+          "acceptedStrings": 195,
+          "partitions": 26,
+          "singletons": 17,
+          "cardButtons": 0
+        },
+        "sixLocalCueMembershipsMatchWholeFilePartitions": true,
+        "sourceScopeEvidenceIsNotRuntimeValidation": true
+      },
+      "preservedPriorArtifactBindings": [
+        {
+          "file": "w57-learner-slice-01-report.json",
+          "rawBytes": 9522,
+          "rawSha256": "52fca162cf10d4c22cc6ad73006d5dc2254207474fbbe187acf659cb11fe8fdf",
+          "LFOnly": false,
+          "CRLFCount": 100,
+          "LFCount": 100,
+          "finalLF": true
+        },
+        {
+          "file": "w57-learner-slice-01-coverage.json",
+          "rawBytes": 32092,
+          "rawSha256": "bdde8de8ca88ab987f8d76b9fa41de387ba7737642c9b4ec8256f67951102bdd",
+          "LFOnly": false,
+          "CRLFCount": 156,
+          "LFCount": 156,
+          "finalLF": true
+        },
+        {
+          "file": "w57-learner-slice-01-segmentation.json",
+          "rawBytes": 25270,
+          "rawSha256": "a601d5ad993def5564c0866483f9e22cd261309df37560a63ee07e70a6c85438",
+          "LFOnly": false,
+          "CRLFCount": 182,
+          "LFCount": 182,
+          "finalLF": true
+        },
+        {
+          "file": "w57-learner-slice-01-cues.json",
+          "rawBytes": 25455,
+          "rawSha256": "710b702a21ce54a11b201aa6aec2d3bda6c253ecc099714992b86e0feb6a188e",
+          "LFOnly": false,
+          "CRLFCount": 189,
+          "LFCount": 189,
+          "finalLF": true
+        },
+        {
+          "file": "w57-learner-slice-02-report.json",
+          "rawBytes": 9645,
+          "rawSha256": "9201ca9a4e68185e9aae7962ae16da68f8eb4840bedf5a72fc135f38b7b5d3fa",
+          "LFOnly": true,
+          "CRLFCount": 0,
+          "LFCount": 89,
+          "finalLF": true
+        },
+        {
+          "file": "w57-learner-slice-02-coverage.json",
+          "rawBytes": 23747,
+          "rawSha256": "1d5eefcb83d19db02f02b8dfe41f2a41094ecea8afa3e962057b1e96d7c90408",
+          "LFOnly": true,
+          "CRLFCount": 0,
+          "LFCount": 165,
+          "finalLF": true
+        },
+        {
+          "file": "w57-learner-slice-02-segmentation.json",
+          "rawBytes": 34444,
+          "rawSha256": "2d87bf31301a00084cbdb98806fd129fb3367a1762b4da39d9ffec8f71d1ebb9",
+          "LFOnly": true,
+          "CRLFCount": 0,
+          "LFCount": 380,
+          "finalLF": true
+        },
+        {
+          "file": "w57-learner-slice-02-cues.json",
+          "rawBytes": 28091,
+          "rawSha256": "607c72d7c7fabb5d8b99ba7e0f84037a715112900e274b944de9a5ad66cbc947",
+          "LFOnly": true,
+          "CRLFCount": 0,
+          "LFCount": 300,
+          "finalLF": true
+        },
+        {
+          "file": "w57-learner-recheck-001-report.json",
+          "rawBytes": 10878,
+          "rawSha256": "cd114544bafe271e4f07166a244ad18397ef060c60893a74d30e915249dab5d0",
+          "LFOnly": true,
+          "CRLFCount": 0,
+          "LFCount": 113,
+          "finalLF": true
+        },
+        {
+          "file": "w57-learner-recheck-001-coverage.json",
+          "rawBytes": 19586,
+          "rawSha256": "6d6826d03892cb1f462043ba152d787cbea355d9c4d04c0195450ac7649b9f68",
+          "LFOnly": true,
+          "CRLFCount": 0,
+          "LFCount": 149,
+          "finalLF": true
+        },
+        {
+          "file": "w57-learner-recheck-001-segmentation.json",
+          "rawBytes": 15338,
+          "rawSha256": "043c0b173f1b60aff6f03ae0a039f3dc2529d171f038b6f004b8e437ee9bba05",
+          "LFOnly": true,
+          "CRLFCount": 0,
+          "LFCount": 148,
+          "finalLF": true
+        },
+        {
+          "file": "w57-learner-recheck-001-cues.json",
+          "rawBytes": 13911,
+          "rawSha256": "b39c7893fa7eeff455c75d338427b6070b4539e1583612572e60c545994f3667",
+          "LFOnly": true,
+          "CRLFCount": 0,
+          "LFCount": 99,
+          "finalLF": true
+        }
+      ],
+      "U01": {
+        "status": "resolved by coordinator adjudication, carried without re-litigation",
+        "eventId": "b33da1ce-2189-4e64-9645-b9d2fab24318",
+        "boundedLimitation": "context-dependent elliptical naming reading of という (topicless 「花見」という、…ことです) is not graded; coordinator adjudication, not an external corpus certification",
+        "originalUnverifiedArtifactsRemainHistorical": true
+      },
+      "limitations": [
+        "Non-blind source-order editorial replay only; no real reader, Android/device, native-speaker or learner-effectiveness evidence.",
+        "No repository/index/ref mutation, private Git repository, author-defense/proposal reading, init/apply, signing, publication or delegation.",
+        "No final proposal, whole-scope seal or fresh acceptance of unrelated support bytes.",
+        "File-byte, Git-blob, context and vocabulary digests are separate domains. Artifact LF bytes do not claim to equal a tool transport wrapper."
+      ]
+    },
+    "segmentation": {
+      "schemaVersion": 1,
+      "reviewer": "w57-hearsay-learner",
+      "snapshotKind": "commit",
+      "reviewedRevision": "192c1758c181febdd13da476354428eae9a45280",
+      "reviewedTree": "0313031033d0ad485aa93bc3541c0dcaf0d95dfa",
+      "baselineCommit": "b6329de4c0f024fee0f26ffdb5787c43ef8ae842",
+      "sourceRevision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+      "status": "Slice-3 current-byte observations only; no final/apply-ready proposal",
+      "scope": [
+        51,
+        61
+      ],
+      "policy": "Each ordered segment and gap was manually read and classified. Lexical fields are copied only for the explicitly enumerated reviewed occurrences; no automatic function-labelled gaps. Current vocabulary is reproduced exactly. P01 remains outside approved changes.",
+      "exercises": [
+        {
+          "file": "hearsay-naming-frames.json",
+          "exerciseId": "hearsay-naming-frames-why-japanese",
+          "contextSha256": "31ac4556a66d1da7acbbf48965e1f00ab63e4916739f944d5df45d0c19f6290b",
+          "notes": "Insertion of a why-word inside 私が...勉強し始めた, not free formation of the whole ending. Six taps explain studying, beginning and liking anime; none translates the protected question-answer frame. Read all five why spellings, both labels and both rationales. The fixed hedge cannot occupy this particular adverbial slot before 日本語を. No claim that どちら is never an interrogative elsewhere. All six retained. 勉強し/始めた name the visible study/beginning action, not a tested tense or phase. No missing lexical gap confirmed. First kato item after the corrected slice-2 reporting/judgment partition. Article L154-156 prints this model; it is deliberately supported insertion, not independent production.",
+          "segments": [
+            [
+              "私",
+              "わたし",
+              "私",
+              "я"
+            ],
+            [
+              "が",
+              "function"
+            ],
+            [
+              "____",
+              "grammar-target"
+            ],
+            [
+              "日本語",
+              "にほんご",
+              "日本語",
+              "японский язык"
+            ],
+            [
+              "を",
+              "function"
+            ],
+            [
+              "勉強し",
+              "べんきょうし",
+              "勉強する",
+              "учиться; изучать"
+            ],
+            [
+              "始めた",
+              "はじめた",
+              "始める",
+              "начать; здесь — прошедшее время"
+            ],
+            [
+              "かというと",
+              "grammar-target"
+            ],
+            [
+              "、",
+              "punctuation"
+            ],
+            [
+              "アニメ",
+              "あにめ",
+              "アニメ",
+              "аниме"
+            ],
+            [
+              "が",
+              "function"
+            ],
+            [
+              "好き",
+              "すき",
+              "好き",
+              "нравиться"
+            ],
+            [
+              "だった",
+              "function"
+            ],
+            [
+              "からです",
+              "grammar-target"
+            ],
+            [
+              "。",
+              "punctuation"
+            ]
+          ]
+        },
+        {
+          "file": "hearsay-naming-frames.json",
+          "exerciseId": "hearsay-naming-frames-walked-home",
+          "contextSha256": "fa5bce8eb5f2cba4713c8ba6951b907ac44560a52949863832d13472c1cf0f5e",
+          "notes": "A's why-question is supplied context; the operation is selecting a word for 僕が...かというと. The 13 taps were checked individually, including every negative and temporal occurrence. All five accepted why forms and both rationales read. The answer restates the causal question and ends in からだよ; the fixed hedge cannot occupy the printed clause-internal slot. Current しまって [48,52) is preserved but has proposal-only auxiliary classification P01. Retain どうして [1,5): the cue already names the alternatives and this contextual question is legitimate scaffolding. Retain all 12 other occurrences, including きた, もう, 出て and 足りなかった. Neither time nor gender is the answer. The previous example already teaches the same slot distinction. Earlier feedback makes this a second supported application, not an independent transfer test.",
+          "segments": [
+            [
+              "「",
+              "punctuation"
+            ],
+            [
+              "どうして",
+              "どうして",
+              "どうして",
+              "почему"
+            ],
+            [
+              "タクシー",
+              "たくしー",
+              "タクシー",
+              "такси"
+            ],
+            [
+              "で",
+              "function"
+            ],
+            [
+              "帰らなかった",
+              "かえらなかった",
+              "帰る",
+              "возвращаться домой; здесь — отрицание, прошедшее время"
+            ],
+            [
+              "の",
+              "function"
+            ],
+            [
+              "？」\n「",
+              "punctuation"
+            ],
+            [
+              "僕",
+              "ぼく",
+              "僕",
+              "я (мужская речь)"
+            ],
+            [
+              "が",
+              "function"
+            ],
+            [
+              "____",
+              "grammar-target"
+            ],
+            [
+              "歩いて",
+              "あるいて",
+              "歩く",
+              "идти пешком; здесь — て-форма"
+            ],
+            [
+              "帰って",
+              "かえって",
+              "帰る",
+              "возвращаться домой; здесь — て-форма"
+            ],
+            [
+              "きた",
+              "きた",
+              "来る",
+              "прийти; здесь — прошедшее время"
+            ],
+            [
+              "かというと",
+              "grammar-target"
+            ],
+            [
+              "、",
+              "punctuation"
+            ],
+            [
+              "終電",
+              "しゅうでん",
+              "終電",
+              "последний поезд"
+            ],
+            [
+              "が",
+              "function"
+            ],
+            [
+              "もう",
+              "もう",
+              "もう",
+              "уже"
+            ],
+            [
+              "出て",
+              "でて",
+              "出る",
+              "уйти, отправиться; здесь — て-форма"
+            ],
+            [
+              "しまって",
+              "しまって",
+              "しまう",
+              "в итоге (так вышло); здесь — て-форма"
+            ],
+            [
+              "、",
+              "punctuation"
+            ],
+            [
+              "お金",
+              "おかね",
+              "お金",
+              "деньги"
+            ],
+            [
+              "も",
+              "function"
+            ],
+            [
+              "足りなかった",
+              "たりなかった",
+              "足りる",
+              "хватать; здесь — отрицание, прошедшее время"
+            ],
+            [
+              "からだよ",
+              "grammar-target"
+            ],
+            [
+              "。」",
+              "punctuation"
+            ]
+          ]
+        },
+        {
+          "file": "hearsay-naming-frames.json",
+          "exerciseId": "hearsay-naming-frames-village-school",
+          "contextSha256": "be4a59ca2e8e536b78e79f0ff4b67f76e13ed9918d8b725530216408a5b112b9",
+          "notes": "A question-word is inserted inside the children's commuting clause. The absence of a village school supplies a cause, not a quantity or polarity answer. Five why spellings, both options and full feedback read. Japanese clause order and the final からだ support the intended answer within this printed slot. All 13 retained, including 一時間 [16,19), 一つ [44,46) and lexical absence ない [47,49). The いる after 通って is an unglossed aspectual continuation, not a separate existence hint. No unexamined gaps were auto-labelled. Two preceding why examples explain the same operation. Article L164-166 additionally models the village situation with sentence-initial なぜかというと; this is not an independent new scenario merely because nouns changed.",
+          "segments": [
+            [
+              "この",
+              "この",
+              "この",
+              "этот"
+            ],
+            [
+              "村",
+              "むら",
+              "村",
+              "деревня"
+            ],
+            [
+              "の",
+              "function"
+            ],
+            [
+              "子どもたち",
+              "こどもたち",
+              "子どもたち",
+              "дети"
+            ],
+            [
+              "が",
+              "function"
+            ],
+            [
+              "____",
+              "grammar-target"
+            ],
+            [
+              "毎朝",
+              "まいあさ",
+              "毎朝",
+              "каждое утро"
+            ],
+            [
+              "一時間",
+              "いちじかん",
+              "一時間",
+              "один час"
+            ],
+            [
+              "も",
+              "function"
+            ],
+            [
+              "かけて",
+              "かけて",
+              "かける",
+              "тратить (время); здесь — て-форма"
+            ],
+            [
+              "隣",
+              "となり",
+              "隣",
+              "соседний"
+            ],
+            [
+              "の",
+              "function"
+            ],
+            [
+              "町",
+              "まち",
+              "町",
+              "город"
+            ],
+            [
+              "まで",
+              "function"
+            ],
+            [
+              "通って",
+              "かよって",
+              "通う",
+              "регулярно ездить; здесь — て-форма"
+            ],
+            [
+              "いる",
+              "function"
+            ],
+            [
+              "かというと",
+              "grammar-target"
+            ],
+            [
+              "、",
+              "punctuation"
+            ],
+            [
+              "村",
+              "むら",
+              "村",
+              "деревня"
+            ],
+            [
+              "に",
+              "function"
+            ],
+            [
+              "学校",
+              "がっこう",
+              "学校",
+              "школа"
+            ],
+            [
+              "が",
+              "function"
+            ],
+            [
+              "一つ",
+              "ひとつ",
+              "一つ",
+              "один (предмет)"
+            ],
+            [
+              "も",
+              "function"
+            ],
+            [
+              "ない",
+              "ない",
+              "ない",
+              "нет; не существует"
+            ],
+            [
+              "からだ",
+              "grammar-target"
+            ],
+            [
+              "。",
+              "punctuation"
+            ]
+          ]
+        },
+        {
+          "file": "hearsay-naming-frames.json",
+          "exerciseId": "hearsay-naming-frames-dog-or-cat",
+          "contextSha256": "381c72b7852d8c94a756e070175ff7c991b196a0ce11e4675337d498d5212ae4",
+          "notes": "The printed dog/cat alternatives and preference predicate are read as a tentative choice, with the blank before the whole statement. Names of both possible inserted words are necessary operands. Both accepted どちら/どっち strings and both complete option rationales read. The choice is interpreted in the supplied dialogue-free context, without inventing an earlier why-question. All six retained, including 方 [18,19). Its comparative gloss supplies background comparison, not the missing question word or a translation of かというと; no operation-specific removal confirmed. No card buttons. The prior three items already contrast the fixed hedge in their feedback. The chapter models the same comparison pattern; the six-member order is three reasons then three hedges.",
+          "segments": [
+            [
+              "犬",
+              "いぬ",
+              "犬",
+              "собака"
+            ],
+            [
+              "と",
+              "function"
+            ],
+            [
+              "猫",
+              "ねこ",
+              "猫",
+              "кошка"
+            ],
+            [
+              "、",
+              "punctuation"
+            ],
+            [
+              "____",
+              "grammar-target"
+            ],
+            [
+              "かというと",
+              "grammar-target"
+            ],
+            [
+              "、",
+              "punctuation"
+            ],
+            [
+              "私",
+              "わたし",
+              "私",
+              "я"
+            ],
+            [
+              "は",
+              "function"
+            ],
+            [
+              "猫",
+              "ねこ",
+              "猫",
+              "кошка"
+            ],
+            [
+              "の",
+              "function"
+            ],
+            [
+              "方",
+              "ほう",
+              "方",
+              "сторона; скорее (при сравнении)"
+            ],
+            [
+              "が",
+              "function"
+            ],
+            [
+              "好き",
+              "すき",
+              "好き",
+              "нравиться"
+            ],
+            [
+              "だ",
+              "function"
+            ],
+            [
+              "。",
+              "punctuation"
+            ]
+          ]
+        },
+        {
+          "file": "hearsay-naming-frames.json",
+          "exerciseId": "hearsay-naming-frames-night-person",
+          "contextSha256": "3da762f3f45e64e0f76c8145ab6ba204632bbbc46d03c44f9fc4a9c3b05ad4fe",
+          "notes": "Read the morning/night comparison with the blank before it. Taps name the times and energy; the target remains the introductory frame, not the comparative degree. Both accepted strings and both rationales read. The Russian completed translation is appropriately tentative. This is a tendency in this comparison, not a rule converting all comparisons into uncertain claims. All five retained, including 方 [17,18). No reading supplies an otherwise hidden accepted answer; no before-answer card article is available. Dog-or-cat has just taught the same hedge. Companion L168-170 is the completed Japanese sentence with Russian translation, so this cannot be presented as independent assessment.",
+          "segments": [
+            [
+              "私",
+              "わたし",
+              "私",
+              "я"
+            ],
+            [
+              "は",
+              "function"
+            ],
+            [
+              "____",
+              "grammar-target"
+            ],
+            [
+              "かというと",
+              "grammar-target"
+            ],
+            [
+              "、",
+              "punctuation"
+            ],
+            [
+              "朝",
+              "あさ",
+              "朝",
+              "утро"
+            ],
+            [
+              "より",
+              "function"
+            ],
+            [
+              "夜",
+              "よる",
+              "夜",
+              "вечер; ночь"
+            ],
+            [
+              "の",
+              "function"
+            ],
+            [
+              "方",
+              "ほう",
+              "方",
+              "сторона; скорее (при сравнении)"
+            ],
+            [
+              "が",
+              "function"
+            ],
+            [
+              "元気",
+              "げんき",
+              "元気",
+              "бодрый; полный сил"
+            ],
+            [
+              "だ",
+              "function"
+            ],
+            [
+              "。",
+              "punctuation"
+            ]
+          ]
+        },
+        {
+          "file": "hearsay-naming-frames.json",
+          "exerciseId": "hearsay-naming-frames-film-boring",
+          "contextSha256": "22f178d1b097df46395a16a5d45541a3a8f17b08e9f81317ef90cd184d8c342e",
+          "notes": "B answers a yes/no evaluation question with hesitation and final かな. The blank takes the hedging choice, not a reason for an already stated result. Both accepted strings and both rationales read. The explanation and correct rationale repeat the misleading Russian idiom identified in F01; the Japanese answer itself is unchanged. All five retained. うーん is hesitation, not a unique answer to the frame question; both evaluative adjectives are legitimate lexical support. Their past-time glosses assign no participant gender. Two hedging comparisons already taught the same answer. This adds an evaluation dialogue but does not establish mastery or independent transfer.",
+          "segments": [
+            [
+              "「",
+              "punctuation"
+            ],
+            [
+              "この",
+              "この",
+              "この",
+              "этот"
+            ],
+            [
+              "映画",
+              "えいが",
+              "映画",
+              "фильм"
+            ],
+            [
+              "、",
+              "punctuation"
+            ],
+            [
+              "面白かった",
+              "おもしろかった",
+              "面白い",
+              "интересный; здесь — прошедшее время"
+            ],
+            [
+              "？」\n「",
+              "punctuation"
+            ],
+            [
+              "うーん",
+              "うーん",
+              "うーん",
+              "хм"
+            ],
+            [
+              "、",
+              "punctuation"
+            ],
+            [
+              "____",
+              "grammar-target"
+            ],
+            [
+              "かというと",
+              "grammar-target"
+            ],
+            [
+              "、",
+              "punctuation"
+            ],
+            [
+              "つまらなかった",
+              "つまらなかった",
+              "つまらない",
+              "скучный; здесь — прошедшее время"
+            ],
+            [
+              "かな",
+              "function"
+            ],
+            [
+              "。」",
+              "punctuation"
+            ]
+          ]
+        },
+        {
+          "file": "hearsay-naming-frames.json",
+          "exerciseId": "hearsay-naming-frames-arrived-early",
+          "contextSha256": "d0a187efe154374ed247b591e72dbd60376a863a35f7cfe38c122bfc28fc142a",
+          "notes": "Read the apology and B's rejection before choosing the person in the cleft. The five taps supply waiting, apology, denial, early and arriving, not a person's gender. All seven first-person strings and both rationales read. Self-reference is the intended polite correction. F02 concerns the wrong rationale's unsupported claim that A was late, not the key or its alternatives. All five retained. ううん [13,16) rejects the apology but does not itself name 私; the task is person insertion, not classification of this interjection. Untapped すぎた and the cleft stay Japanese. Article L177-179 gives the complete worked dialogue and key. The preceding kato feedback does not supply a cleft person. No inference of lateness from waiting is carried as a valid rule.",
+          "segments": [
+            [
+              "「",
+              "punctuation"
+            ],
+            [
+              "待たせて",
+              "またせて",
+              "待たせる",
+              "заставить ждать; здесь — て-форма"
+            ],
+            [
+              "ごめん",
+              "ごめん",
+              "ごめん",
+              "прости"
+            ],
+            [
+              "ね",
+              "function"
+            ],
+            [
+              "。」\n「",
+              "punctuation"
+            ],
+            [
+              "ううん",
+              "ううん",
+              "ううん",
+              "нет; не-а"
+            ],
+            [
+              "、",
+              "punctuation"
+            ],
+            [
+              "早く",
+              "はやく",
+              "早い",
+              "рано"
+            ],
+            [
+              "着き",
+              "つき",
+              "着く",
+              "прибывать; приходить"
+            ],
+            [
+              "すぎた",
+              "function"
+            ],
+            [
+              "のは",
+              "grammar-target"
+            ],
+            [
+              "____",
+              "grammar-target"
+            ],
+            [
+              "の方だ",
+              "grammar-target"
+            ],
+            [
+              "よ",
+              "function"
+            ],
+            [
+              "。」",
+              "punctuation"
+            ]
+          ]
+        },
+        {
+          "file": "hearsay-naming-frames.json",
+          "exerciseId": "hearsay-naming-frames-apology-mine",
+          "contextSha256": "519326b1c3e7a737e461b5b38538bcfa54052ef940b0e95877f6b852c61c7112",
+          "notes": "A apologizes for yesterday's words; B's reply redirects the obligation to apologize. The two pronouns and their readings are given operands, not a request to discover them unaided. All seven first-person accepted strings and both rationales read. The obligation and colloquial なきゃいけない are coherent. Optional O01 would neutralize the rationale's gender-marked должен; no answer-side generic label is treated as proof of a participant's sex. All seven retained. こと is the content/thing said here, not the separately tested naming frame; 謝ら is the visible lexical stem. いや does not assign gender or literally name the inserted person. The previous cleft model already teaches self-reference when declining an apology. Its unsupported lateness claim is flagged rather than generalized to this argument.",
+          "segments": [
+            [
+              "「",
+              "punctuation"
+            ],
+            [
+              "昨日",
+              "きのう",
+              "昨日",
+              "вчера"
+            ],
+            [
+              "は",
+              "function"
+            ],
+            [
+              "ひどい",
+              "ひどい",
+              "ひどい",
+              "ужасный; обидный"
+            ],
+            [
+              "こと",
+              "こと",
+              "こと",
+              "вещь; слова"
+            ],
+            [
+              "を",
+              "function"
+            ],
+            [
+              "言って",
+              "いって",
+              "言う",
+              "говорить; здесь — て-форма"
+            ],
+            [
+              "、",
+              "punctuation"
+            ],
+            [
+              "ごめん",
+              "ごめん",
+              "ごめん",
+              "прости"
+            ],
+            [
+              "。」\n「",
+              "punctuation"
+            ],
+            [
+              "いや",
+              "いや",
+              "いや",
+              "нет"
+            ],
+            [
+              "、",
+              "punctuation"
+            ],
+            [
+              "謝ら",
+              "あやまら",
+              "謝る",
+              "извиняться"
+            ],
+            [
+              "なきゃいけない",
+              "function"
+            ],
+            [
+              "のは",
+              "grammar-target"
+            ],
+            [
+              "____",
+              "grammar-target"
+            ],
+            [
+              "の方だ",
+              "grammar-target"
+            ],
+            [
+              "。」",
+              "punctuation"
+            ]
+          ]
+        },
+        {
+          "file": "hearsay-naming-frames.json",
+          "exerciseId": "hearsay-naming-frames-dog-lover",
+          "contextSha256": "a3253c317648ad484818a2f867577568d18c6a93b339da5aa12a10a87a4dccaa",
+          "notes": "Read the distinction between the addressee and the addressee's sister, then the sister's contrasting dog/cat preferences. The operation is filling the focused person, not translating a protected polarity expression. All seven accepted first-person forms and both rationales read. 妹 establishes the sister's female role; it does not establish the sex of the speaker. The Russian version avoids EN's unsupported speaker-specific her/herself. All 12 retained. The repeated animal and preference vocabulary supports the premises; no tap states that the blank means 私. 妹/いもうと is already a named candidate. 女/男 or a gendered past verb is not introduced as a hint. Two earlier clefts already favor self-reference; this third self item remains a scaffolded comparison, not three independent grammatical operations.",
+          "segments": [
+            [
+              "「",
+              "punctuation"
+            ],
+            [
+              "あなた",
+              "あなた",
+              "あなた",
+              "ты; вы"
+            ],
+            [
+              "も",
+              "function"
+            ],
+            [
+              "妹さん",
+              "いもうとさん",
+              "妹さん",
+              "(ваша) младшая сестра"
+            ],
+            [
+              "も",
+              "function"
+            ],
+            [
+              "犬",
+              "いぬ",
+              "犬",
+              "собака"
+            ],
+            [
+              "が",
+              "function"
+            ],
+            [
+              "好き",
+              "すき",
+              "好き",
+              "нравиться; любить"
+            ],
+            [
+              "なの",
+              "function"
+            ],
+            [
+              "？」\n「",
+              "punctuation"
+            ],
+            [
+              "ううん",
+              "ううん",
+              "ううん",
+              "нет; не-а"
+            ],
+            [
+              "、",
+              "punctuation"
+            ],
+            [
+              "犬",
+              "いぬ",
+              "犬",
+              "собака"
+            ],
+            [
+              "が",
+              "function"
+            ],
+            [
+              "好き",
+              "すき",
+              "好き",
+              "нравиться; любить"
+            ],
+            [
+              "な",
+              "function"
+            ],
+            [
+              "のは",
+              "grammar-target"
+            ],
+            [
+              "____",
+              "grammar-target"
+            ],
+            [
+              "の方",
+              "grammar-target"
+            ],
+            [
+              "。",
+              "punctuation"
+            ],
+            [
+              "妹",
+              "いもうと",
+              "妹",
+              "моя младшая сестра"
+            ],
+            [
+              "は",
+              "function"
+            ],
+            [
+              "犬",
+              "いぬ",
+              "犬",
+              "собака"
+            ],
+            [
+              "が",
+              "function"
+            ],
+            [
+              "苦手",
+              "にがて",
+              "苦手",
+              "не любить; недолюбливать"
+            ],
+            [
+              "で",
+              "function"
+            ],
+            [
+              "、",
+              "punctuation"
+            ],
+            [
+              "猫",
+              "ねこ",
+              "猫",
+              "кошка"
+            ],
+            [
+              "が",
+              "function"
+            ],
+            [
+              "好き",
+              "すき",
+              "好き",
+              "нравиться; любить"
+            ],
+            [
+              "なの",
+              "function"
+            ],
+            [
+              "。」",
+              "punctuation"
+            ]
+          ]
+        },
+        {
+          "file": "hearsay-naming-frames.json",
+          "exerciseId": "hearsay-naming-frames-tv-left-on",
+          "contextSha256": "896bbfb5e197250fb2d8213c15f9a4d4814ef7e8c57536e7f6f77692cd3b371f",
+          "notes": "B explicitly denies self-involvement and names the sister's watching. Read the negation and the cleft rather than following the preceding three self answers. Both accepted sister spellings and both rationales read. The explanation preserves the speaker's accusation as discourse content; it is not independent proof of who actually left the television on. All nine retained, including both つけた occurrences, 僕, さっき and した. The decisive じゃない remains unglossed; 見てた gives past ongoing watching without inventing a gender. The sister's female references in feedback are supported by 妹. This switches from self to other, so a remembered self-answer is insufficient. The same cleft mechanism remains scaffolded by the article and previous items.",
+          "segments": [
+            [
+              "「",
+              "punctuation"
+            ],
+            [
+              "テレビ",
+              "てれび",
+              "テレビ",
+              "телевизор"
+            ],
+            [
+              "、",
+              "punctuation"
+            ],
+            [
+              "つけた",
+              "つけた",
+              "つける",
+              "включать"
+            ],
+            [
+              "ままだったよ",
+              "function"
+            ],
+            [
+              "。」\n「",
+              "punctuation"
+            ],
+            [
+              "えっ",
+              "えっ",
+              "えっ",
+              "что?"
+            ],
+            [
+              "、",
+              "punctuation"
+            ],
+            [
+              "僕",
+              "ぼく",
+              "僕",
+              "я (мужская речь)"
+            ],
+            [
+              "じゃない",
+              "grammar-target"
+            ],
+            [
+              "よ",
+              "function"
+            ],
+            [
+              "。",
+              "punctuation"
+            ],
+            [
+              "さっき",
+              "さっき",
+              "さっき",
+              "только что; недавно"
+            ],
+            [
+              "まで",
+              "function"
+            ],
+            [
+              "妹",
+              "いもうと",
+              "妹",
+              "моя младшая сестра"
+            ],
+            [
+              "が",
+              "function"
+            ],
+            [
+              "見てた",
+              "みてた",
+              "見る",
+              "смотреть; здесь — разговорная форма прошедшего длительного"
+            ],
+            [
+              "んだ",
+              "function"
+            ],
+            [
+              "。",
+              "punctuation"
+            ],
+            [
+              "つけた",
+              "つけた",
+              "つける",
+              "включать"
+            ],
+            [
+              "ままに",
+              "function"
+            ],
+            [
+              "した",
+              "した",
+              "する",
+              "делать"
+            ],
+            [
+              "のは",
+              "grammar-target"
+            ],
+            [
+              "____",
+              "grammar-target"
+            ],
+            [
+              "の方だ",
+              "grammar-target"
+            ],
+            [
+              "よ",
+              "function"
+            ],
+            [
+              "。」",
+              "punctuation"
+            ]
+          ]
+        },
+        {
+          "file": "hearsay-naming-frames.json",
+          "exerciseId": "hearsay-naming-frames-senpai-idea",
+          "contextSha256": "689a05e124f326f6cef8e5f3a736ef12bdd854d424131eaf33366375d61040bd",
+          "notes": "Read thanks followed by contrast and the speaker's limited helping contribution. The senior colleague is introduced before the blank; gender is not given. Both accepted senior-colleague spellings and both complete rationales read. The Russian author-of-the-idea wording avoids forcing a past-tense gender onto 先輩; помог(ла) keeps the speaker unspecified. All 11 retained. でも marks contrast but not the selected person; 少し/手伝った describe the contribution while だけ and the cleft stay Japanese. Candidate reading せんぱい is deliberately already available in the cue. Article L181-183 supplies the complete answer-side clause. The previous other-person blame example is followed by credit attribution, not a claim of independent proficiency.",
+          "segments": [
+            [
+              "「",
+              "punctuation"
+            ],
+            [
+              "先輩",
+              "せんぱい",
+              "先輩",
+              "старший коллега"
+            ],
+            [
+              "と",
+              "function"
+            ],
+            [
+              "作った",
+              "つくった",
+              "作る",
+              "делать; создавать; здесь — прошедшее время"
+            ],
+            [
+              "この",
+              "この",
+              "この",
+              "этот"
+            ],
+            [
+              "企画",
+              "きかく",
+              "企画",
+              "план; проект"
+            ],
+            [
+              "、",
+              "punctuation"
+            ],
+            [
+              "すばらしい",
+              "すばらしい",
+              "すばらしい",
+              "замечательный"
+            ],
+            [
+              "ね",
+              "function"
+            ],
+            [
+              "。」\n「",
+              "punctuation"
+            ],
+            [
+              "ありがとうございます",
+              "ありがとうございます",
+              "ありがとうございます",
+              "спасибо"
+            ],
+            [
+              "。",
+              "punctuation"
+            ],
+            [
+              "でも",
+              "でも",
+              "でも",
+              "но"
+            ],
+            [
+              "、",
+              "punctuation"
+            ],
+            [
+              "考えた",
+              "かんがえた",
+              "考える",
+              "придумать"
+            ],
+            [
+              "のは",
+              "grammar-target"
+            ],
+            [
+              "____",
+              "grammar-target"
+            ],
+            [
+              "の方です",
+              "grammar-target"
+            ],
+            [
+              "。",
+              "punctuation"
+            ],
+            [
+              "私",
+              "わたし",
+              "私",
+              "я"
+            ],
+            [
+              "は",
+              "function"
+            ],
+            [
+              "少し",
+              "すこし",
+              "少し",
+              "немного"
+            ],
+            [
+              "手伝った",
+              "てつだった",
+              "手伝う",
+              "помогать; здесь — прошедшее время"
+            ],
+            [
+              "だけ",
+              "grammar-target"
+            ],
+            [
+              "です",
+              "function"
+            ],
+            [
+              "。」",
+              "punctuation"
+            ]
+          ]
+        }
+      ],
+      "pendingClassificationProposals": [
+        {
+          "id": "W57-L3-P01",
+          "status": "proposal only; exact coordinator approval required; not applied",
+          "file": "grammar/hearsay-naming-frames.json",
+          "exerciseId": "hearsay-naming-frames-walked-home",
+          "currentOccurrence": {
+            "start": 48,
+            "end": 52,
+            "text": "しまって",
+            "reading": "しまって",
+            "headword": "しまう",
+            "gloss": "в итоге (так вышло); здесь — て-форма"
+          },
+          "currentContextSha256": "fa5bce8eb5f2cba4713c8ba6951b907ac44560a52949863832d13472c1cf0f5e",
+          "category": "Auxiliary/function reclassification, OUTSIDE the approved #195 answer-bearing/missing-lexical categories.",
+          "evidence": "In 終電がもう出てしまって, しまって continues 出て as auxiliary しまう. Weblio's explicitly labelled Shogakukan Digital Daijisen entry しまう, sense 6, identifies verb-te + しまう as 補助動詞 with completion/unintended-result senses; Bunpro てしまう・ちゃう confirms the attachment.",
+          "primarySource": "https://www.weblio.jp/content/%E3%81%97%E3%81%BE%E3%81%86",
+          "corroboration": "https://bunpro.jp/grammar_points/%E3%81%A6%E3%81%97%E3%81%BE%E3%81%86-%E3%81%A1%E3%82%83%E3%81%86",
+          "proposedExactSegmentIfAuthorized": [
+            "しまって",
+            "function"
+          ],
+          "hiddenOptions": "Removing this tap hides only the auxiliary/result paraphrase. The departure, already, insufficient money, clause-internal blank and final reason frame remain readable; the tap does not itself reveal なぜ.",
+          "shownOptions": "The same なぜ/どちら decision and all accepted variants remain. This is not demonstrated answer leakage and must not be relabelled grammar-target merely to fit #195.",
+          "retainedControls": [
+            {
+              "start": 1,
+              "end": 5,
+              "text": "どうして",
+              "reading": "どうして",
+              "headword": "どうして",
+              "gloss": "почему"
+            },
+            {
+              "start": 5,
+              "end": 9,
+              "text": "タクシー",
+              "reading": "たくしー",
+              "headword": "タクシー",
+              "gloss": "такси"
+            },
+            {
+              "start": 10,
+              "end": 16,
+              "text": "帰らなかった",
+              "reading": "かえらなかった",
+              "headword": "帰る",
+              "gloss": "возвращаться домой; здесь — отрицание, прошедшее время"
+            },
+            {
+              "start": 21,
+              "end": 22,
+              "text": "僕",
+              "reading": "ぼく",
+              "headword": "僕",
+              "gloss": "я (мужская речь)"
+            },
+            {
+              "start": 27,
+              "end": 30,
+              "text": "歩いて",
+              "reading": "あるいて",
+              "headword": "歩く",
+              "gloss": "идти пешком; здесь — て-форма"
+            },
+            {
+              "start": 30,
+              "end": 33,
+              "text": "帰って",
+              "reading": "かえって",
+              "headword": "帰る",
+              "gloss": "возвращаться домой; здесь — て-форма"
+            },
+            {
+              "start": 33,
+              "end": 35,
+              "text": "きた",
+              "reading": "きた",
+              "headword": "来る",
+              "gloss": "прийти; здесь — прошедшее время"
+            },
+            {
+              "start": 41,
+              "end": 43,
+              "text": "終電",
+              "reading": "しゅうでん",
+              "headword": "終電",
+              "gloss": "последний поезд"
+            },
+            {
+              "start": 44,
+              "end": 46,
+              "text": "もう",
+              "reading": "もう",
+              "headword": "もう",
+              "gloss": "уже"
+            },
+            {
+              "start": 46,
+              "end": 48,
+              "text": "出て",
+              "reading": "でて",
+              "headword": "出る",
+              "gloss": "уйти, отправиться; здесь — て-форма"
+            },
+            {
+              "start": 53,
+              "end": 55,
+              "text": "お金",
+              "reading": "おかね",
+              "headword": "お金",
+              "gloss": "деньги"
+            },
+            {
+              "start": 56,
+              "end": 62,
+              "text": "足りなかった",
+              "reading": "たりなかった",
+              "headword": "足りる",
+              "gloss": "хватать; здесь — отрицание, прошедшее время"
+            }
+          ],
+          "rejectControls": [
+            "Do not remove the Japanese auxiliary or change the prompt/key/accepted forms.",
+            "Do not also remove もう [44,46), 出て [46,48), きた [33,35), 足りなかった [56,62) or any of the other 12 spans.",
+            "Do not use a new gloss-only guard or Russian-only exception without its own exact-value approval.",
+            "Do not infer a blanket reclassification of every inflected verb, direction verb or aspect-related word."
+          ],
+          "counterfactualCheck": "In-memory annotations() on the one hypothetical exclusion preserves the entire prompt and exactly the other 12 spans. No init/apply, registry change or runtime write.",
+          "segmentationBoundary": "The submitted slice segmentation intentionally reproduces all 92 CURRENT spans, including this one. It is not an approved final vocabulary proposal.",
+          "confidence": "high for auxiliary use; no claim of established answer-bearing effect"
+        }
+      ]
+    },
+    "cues": {
+      "schemaVersion": 1,
+      "reviewer": "w57-hearsay-learner",
+      "snapshotKind": "commit",
+      "reviewedRevision": "192c1758c181febdd13da476354428eae9a45280",
+      "reviewedTree": "0313031033d0ad485aa93bc3541c0dcaf0d95dfa",
+      "baselineCommit": "b6329de4c0f024fee0f26ffdb5787c43ef8ae842",
+      "sourceRevision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+      "status": "Six slice-local partitions only; whole-scope acceptance withheld",
+      "scope": [
+        51,
+        61
+      ],
+      "sets": {
+        "grammar/hearsay-naming-frames.json": [
+          {
+            "exerciseIds": [
+              "hearsay-naming-frames-why-japanese",
+              "hearsay-naming-frames-walked-home",
+              "hearsay-naming-frames-village-school",
+              "hearsay-naming-frames-dog-or-cat",
+              "hearsay-naming-frames-night-person",
+              "hearsay-naming-frames-film-boring"
+            ],
+            "cue": "Вставьте только なぜ или どちら, чтобы завершить рамку かというと. Определите, ставит ли предложение вопрос и затем отвечает на него или осторожно выражает предпочтение либо суждение. Также засчитываются どうして／なんで и どっち.",
+            "cueSha256": "9fd1a0e902988b361907b4a9ffd8701d81a6ea03664ff81d76cfe8c48aa26bfc",
+            "assessment": "All six members read. The common cue itself is operationally balanced, but group-caption/article/film feedback F01 needs correction and auxiliary boundary P01 needs disposition. No final acceptance.",
+            "hiddenOptions": "Complete Japanese contexts, all taps and article models considered before shown-option projections. This is word insertion into a printed frame, not unprompted formation. The cue supplies both classes and recognized variants symmetrically.",
+            "shownOptions": "All 12 labels/rationales and 21 accepted strings read. Clause-internal why-word slots are distinguished from the fixed sentence-level hedge in these contexts, not made a universal ban on どちら in clauses.",
+            "taps": "48 current/source spans, no card buttons. No new #195 answer-bearing or missing-lexical change confirmed. Walked-home's auxiliary has a separate proposal-only boundary; all comparative, numerical, temporal and negative controls remain.",
+            "priorFeedback": "Three reasons then three hedges; earlier feedback and article examples make later items scaffolded. Night-person is a complete article model; article also models the village scenario. Counts do not demonstrate independent assessment, transfer or proficiency.",
+            "findingIds": [
+              "W57-L3-F01",
+              "W57-L3-P01"
+            ],
+            "memberObservations": [
+              {
+                "exerciseId": "hearsay-naming-frames-why-japanese",
+                "hiddenOptions": "Insertion of a why-word inside 私が...勉強し始めた, not free formation of the whole ending. Six taps explain studying, beginning and liking anime; none translates the protected question-answer frame.",
+                "shownOptions": "Read all five why spellings, both labels and both rationales. The fixed hedge cannot occupy this particular adverbial slot before 日本語を. No claim that どちら is never an interrogative elsewhere.",
+                "taps": "All six retained. 勉強し/始めた name the visible study/beginning action, not a tested tense or phase. No missing lexical gap confirmed.",
+                "priorFeedback": "First kato item after the corrected slice-2 reporting/judgment partition. Article L154-156 prints this model; it is deliberately supported insertion, not independent production."
+              },
+              {
+                "exerciseId": "hearsay-naming-frames-walked-home",
+                "hiddenOptions": "A's why-question is supplied context; the operation is selecting a word for 僕が...かというと. The 13 taps were checked individually, including every negative and temporal occurrence.",
+                "shownOptions": "All five accepted why forms and both rationales read. The answer restates the causal question and ends in からだよ; the fixed hedge cannot occupy the printed clause-internal slot.",
+                "taps": "Current しまって [48,52) is preserved but has proposal-only auxiliary classification P01. Retain どうして [1,5): the cue already names the alternatives and this contextual question is legitimate scaffolding. Retain all 12 other occurrences, including きた, もう, 出て and 足りなかった. Neither time nor gender is the answer.",
+                "priorFeedback": "The previous example already teaches the same slot distinction. Earlier feedback makes this a second supported application, not an independent transfer test."
+              },
+              {
+                "exerciseId": "hearsay-naming-frames-village-school",
+                "hiddenOptions": "A question-word is inserted inside the children's commuting clause. The absence of a village school supplies a cause, not a quantity or polarity answer.",
+                "shownOptions": "Five why spellings, both options and full feedback read. Japanese clause order and the final からだ support the intended answer within this printed slot.",
+                "taps": "All 13 retained, including 一時間 [16,19), 一つ [44,46) and lexical absence ない [47,49). The いる after 通って is an unglossed aspectual continuation, not a separate existence hint. No unexamined gaps were auto-labelled.",
+                "priorFeedback": "Two preceding why examples explain the same operation. Article L164-166 additionally models the village situation with sentence-initial なぜかというと; this is not an independent new scenario merely because nouns changed."
+              },
+              {
+                "exerciseId": "hearsay-naming-frames-dog-or-cat",
+                "hiddenOptions": "The printed dog/cat alternatives and preference predicate are read as a tentative choice, with the blank before the whole statement. Names of both possible inserted words are necessary operands.",
+                "shownOptions": "Both accepted どちら/どっち strings and both complete option rationales read. The choice is interpreted in the supplied dialogue-free context, without inventing an earlier why-question.",
+                "taps": "All six retained, including 方 [18,19). Its comparative gloss supplies background comparison, not the missing question word or a translation of かというと; no operation-specific removal confirmed. No card buttons.",
+                "priorFeedback": "The prior three items already contrast the fixed hedge in their feedback. The chapter models the same comparison pattern; the six-member order is three reasons then three hedges."
+              },
+              {
+                "exerciseId": "hearsay-naming-frames-night-person",
+                "hiddenOptions": "Read the morning/night comparison with the blank before it. Taps name the times and energy; the target remains the introductory frame, not the comparative degree.",
+                "shownOptions": "Both accepted strings and both rationales read. The Russian completed translation is appropriately tentative. This is a tendency in this comparison, not a rule converting all comparisons into uncertain claims.",
+                "taps": "All five retained, including 方 [17,18). No reading supplies an otherwise hidden accepted answer; no before-answer card article is available.",
+                "priorFeedback": "Dog-or-cat has just taught the same hedge. Companion L168-170 is the completed Japanese sentence with Russian translation, so this cannot be presented as independent assessment."
+              },
+              {
+                "exerciseId": "hearsay-naming-frames-film-boring",
+                "hiddenOptions": "B answers a yes/no evaluation question with hesitation and final かな. The blank takes the hedging choice, not a reason for an already stated result.",
+                "shownOptions": "Both accepted strings and both rationales read. The explanation and correct rationale repeat the misleading Russian idiom identified in F01; the Japanese answer itself is unchanged.",
+                "taps": "All five retained. うーん is hesitation, not a unique answer to the frame question; both evaluative adjectives are legitimate lexical support. Their past-time glosses assign no participant gender.",
+                "priorFeedback": "Two hedging comparisons already taught the same answer. This adds an evaluation dialogue but does not establish mastery or independent transfer."
+              }
+            ]
+          },
+          {
+            "exerciseIds": [
+              "hearsay-naming-frames-arrived-early"
+            ],
+            "cue": "Вставьте того, кого выделяет рамка のは…の方だ. Ответьте: 私（わたし） или あなた; написание каной тоже засчитывается.",
+            "cueSha256": "4e1828198c670b4045b0a14821002bf33eca306307f056b4f0bff8097325c3b1",
+            "assessment": "One current member fully read; F02 in its distractor feedback needs correction; no final seal.",
+            "hiddenOptions": "Read the apology and B's rejection before choosing the person in the cleft. The five taps supply waiting, apology, denial, early and arriving, not a person's gender.",
+            "shownOptions": "All seven first-person strings and both rationales read. Self-reference is the intended polite correction. F02 concerns the wrong rationale's unsupported claim that A was late, not the key or its alternatives.",
+            "taps": "All five retained. ううん [13,16) rejects the apology but does not itself name 私; the task is person insertion, not classification of this interjection. Untapped すぎた and the cleft stay Japanese.",
+            "priorFeedback": "Article L177-179 gives the complete worked dialogue and key. The preceding kato feedback does not supply a cleft person. No inference of lateness from waiting is carried as a valid rule.",
+            "findingIds": [
+              "W57-L3-F02"
+            ],
+            "memberObservations": [
+              {
+                "exerciseId": "hearsay-naming-frames-arrived-early",
+                "hiddenOptions": "Read the apology and B's rejection before choosing the person in the cleft. The five taps supply waiting, apology, denial, early and arriving, not a person's gender.",
+                "shownOptions": "All seven first-person strings and both rationales read. Self-reference is the intended polite correction. F02 concerns the wrong rationale's unsupported claim that A was late, not the key or its alternatives.",
+                "taps": "All five retained. ううん [13,16) rejects the apology but does not itself name 私; the task is person insertion, not classification of this interjection. Untapped すぎた and the cleft stay Japanese.",
+                "priorFeedback": "Article L177-179 gives the complete worked dialogue and key. The preceding kato feedback does not supply a cleft person. No inference of lateness from waiting is carried as a valid rule."
+              }
+            ]
+          },
+          {
+            "exerciseIds": [
+              "hearsay-naming-frames-apology-mine"
+            ],
+            "cue": "Вставьте того, кого выделяет рамка のは…の方だ. Ответьте: 僕（ぼく） или 君（きみ）; написание каной тоже засчитывается.",
+            "cueSha256": "e5ebf15b7f3e7e0e1bfa11d7140efaff78ebd442369b09c2c327dc4e3b90c821",
+            "assessment": "One current member fully read; no confirmed consequential local defect. O01 is optional gender-neutral wording, not a grading finding; no final seal.",
+            "hiddenOptions": "A apologizes for yesterday's words; B's reply redirects the obligation to apologize. The two pronouns and their readings are given operands, not a request to discover them unaided.",
+            "shownOptions": "All seven first-person accepted strings and both rationales read. The obligation and colloquial なきゃいけない are coherent. Optional O01 would neutralize the rationale's gender-marked должен; no answer-side generic label is treated as proof of a participant's sex.",
+            "taps": "All seven retained. こと is the content/thing said here, not the separately tested naming frame; 謝ら is the visible lexical stem. いや does not assign gender or literally name the inserted person.",
+            "priorFeedback": "The previous cleft model already teaches self-reference when declining an apology. Its unsupported lateness claim is flagged rather than generalized to this argument.",
+            "findingIds": [
+              "W57-L3-O01"
+            ],
+            "memberObservations": [
+              {
+                "exerciseId": "hearsay-naming-frames-apology-mine",
+                "hiddenOptions": "A apologizes for yesterday's words; B's reply redirects the obligation to apologize. The two pronouns and their readings are given operands, not a request to discover them unaided.",
+                "shownOptions": "All seven first-person accepted strings and both rationales read. The obligation and colloquial なきゃいけない are coherent. Optional O01 would neutralize the rationale's gender-marked должен; no answer-side generic label is treated as proof of a participant's sex.",
+                "taps": "All seven retained. こと is the content/thing said here, not the separately tested naming frame; 謝ら is the visible lexical stem. いや does not assign gender or literally name the inserted person.",
+                "priorFeedback": "The previous cleft model already teaches self-reference when declining an apology. Its unsupported lateness claim is flagged rather than generalized to this argument."
+              }
+            ]
+          },
+          {
+            "exerciseIds": [
+              "hearsay-naming-frames-dog-lover"
+            ],
+            "cue": "Вставьте того, кого выделяет рамка のは…の方だ. Ответьте: 私（わたし） или 妹（いもうと）; написание каной тоже засчитывается.",
+            "cueSha256": "5f4b63c5ddc157a3ebcc8b3904953a6927d9316a06660009359099e6b7117491",
+            "assessment": "One current member fully read; no confirmed consequential local cue/tap/feedback defect within this item. Not a whole-wave seal.",
+            "hiddenOptions": "Read the distinction between the addressee and the addressee's sister, then the sister's contrasting dog/cat preferences. The operation is filling the focused person, not translating a protected polarity expression.",
+            "shownOptions": "All seven accepted first-person forms and both rationales read. 妹 establishes the sister's female role; it does not establish the sex of the speaker. The Russian version avoids EN's unsupported speaker-specific her/herself.",
+            "taps": "All 12 retained. The repeated animal and preference vocabulary supports the premises; no tap states that the blank means 私. 妹/いもうと is already a named candidate. 女/男 or a gendered past verb is not introduced as a hint.",
+            "priorFeedback": "Two earlier clefts already favor self-reference; this third self item remains a scaffolded comparison, not three independent grammatical operations.",
+            "findingIds": [],
+            "memberObservations": [
+              {
+                "exerciseId": "hearsay-naming-frames-dog-lover",
+                "hiddenOptions": "Read the distinction between the addressee and the addressee's sister, then the sister's contrasting dog/cat preferences. The operation is filling the focused person, not translating a protected polarity expression.",
+                "shownOptions": "All seven accepted first-person forms and both rationales read. 妹 establishes the sister's female role; it does not establish the sex of the speaker. The Russian version avoids EN's unsupported speaker-specific her/herself.",
+                "taps": "All 12 retained. The repeated animal and preference vocabulary supports the premises; no tap states that the blank means 私. 妹/いもうと is already a named candidate. 女/男 or a gendered past verb is not introduced as a hint.",
+                "priorFeedback": "Two earlier clefts already favor self-reference; this third self item remains a scaffolded comparison, not three independent grammatical operations."
+              }
+            ]
+          },
+          {
+            "exerciseIds": [
+              "hearsay-naming-frames-tv-left-on"
+            ],
+            "cue": "Вставьте того, кого выделяет рамка のは…の方だ. Ответьте: 僕（ぼく） или 妹（いもうと）; написание каной тоже засчитывается.",
+            "cueSha256": "c4b19920f9b9e4a17cd66e32e8beea4e11cc9fcaa530e894cb83d5a3574f0988",
+            "assessment": "One current member fully read; no confirmed consequential local cue/tap/feedback defect within this item. Not a whole-wave seal.",
+            "hiddenOptions": "B explicitly denies self-involvement and names the sister's watching. Read the negation and the cleft rather than following the preceding three self answers.",
+            "shownOptions": "Both accepted sister spellings and both rationales read. The explanation preserves the speaker's accusation as discourse content; it is not independent proof of who actually left the television on.",
+            "taps": "All nine retained, including both つけた occurrences, 僕, さっき and した. The decisive じゃない remains unglossed; 見てた gives past ongoing watching without inventing a gender. The sister's female references in feedback are supported by 妹.",
+            "priorFeedback": "This switches from self to other, so a remembered self-answer is insufficient. The same cleft mechanism remains scaffolded by the article and previous items.",
+            "findingIds": [],
+            "memberObservations": [
+              {
+                "exerciseId": "hearsay-naming-frames-tv-left-on",
+                "hiddenOptions": "B explicitly denies self-involvement and names the sister's watching. Read the negation and the cleft rather than following the preceding three self answers.",
+                "shownOptions": "Both accepted sister spellings and both rationales read. The explanation preserves the speaker's accusation as discourse content; it is not independent proof of who actually left the television on.",
+                "taps": "All nine retained, including both つけた occurrences, 僕, さっき and した. The decisive じゃない remains unglossed; 見てた gives past ongoing watching without inventing a gender. The sister's female references in feedback are supported by 妹.",
+                "priorFeedback": "This switches from self to other, so a remembered self-answer is insufficient. The same cleft mechanism remains scaffolded by the article and previous items."
+              }
+            ]
+          },
+          {
+            "exerciseIds": [
+              "hearsay-naming-frames-senpai-idea"
+            ],
+            "cue": "Вставьте того, кого выделяет рамка のは…の方だ. Ответьте: 私（わたし） или 先輩（せんぱい）; написание каной тоже засчитывается.",
+            "cueSha256": "33f28a85af6fc282eb9d19653f216b4f0aa94f1b566e80f448829f9581beaa0e",
+            "assessment": "One current member fully read; no confirmed consequential local cue/tap/feedback defect within this item. Not a whole-wave seal.",
+            "hiddenOptions": "Read thanks followed by contrast and the speaker's limited helping contribution. The senior colleague is introduced before the blank; gender is not given.",
+            "shownOptions": "Both accepted senior-colleague spellings and both complete rationales read. The Russian author-of-the-idea wording avoids forcing a past-tense gender onto 先輩; помог(ла) keeps the speaker unspecified.",
+            "taps": "All 11 retained. でも marks contrast but not the selected person; 少し/手伝った describe the contribution while だけ and the cleft stay Japanese. Candidate reading せんぱい is deliberately already available in the cue.",
+            "priorFeedback": "Article L181-183 supplies the complete answer-side clause. The previous other-person blame example is followed by credit attribution, not a claim of independent proficiency.",
+            "findingIds": [],
+            "memberObservations": [
+              {
+                "exerciseId": "hearsay-naming-frames-senpai-idea",
+                "hiddenOptions": "Read thanks followed by contrast and the speaker's limited helping contribution. The senior colleague is introduced before the blank; gender is not given.",
+                "shownOptions": "Both accepted senior-colleague spellings and both complete rationales read. The Russian author-of-the-idea wording avoids forcing a past-tense gender onto 先輩; помог(ла) keeps the speaker unspecified.",
+                "taps": "All 11 retained. でも marks contrast but not the selected person; 少し/手伝った describe the contribution while だけ and the cleft stay Japanese. Candidate reading せんぱい is deliberately already available in the cue.",
+                "priorFeedback": "Article L181-183 supplies the complete answer-side clause. The previous other-person blame example is followed by credit attribution, not a claim of independent proficiency."
+              }
+            ]
+          }
+        ]
+      },
+      "carryForward": "Earlier feedback is retained from slices 1/2 and the corrected-byte recheck. Five prior finding resolutions stand. No cross-slice partition is silently accepted here and no new worker was used."
+    }
+  },
+  "controllerReturnedCoverage": {
+    "schemaVersion": 1,
+    "record": "Controller verification of the actual retained slice-three return; no learner acceptance",
+    "reviewerAgentId": "80330654-fe3b-48e9-b952-fe39164bbd01",
+    "reviewedRevision": "192c1758c181febdd13da476354428eae9a45280",
+    "reviewedTree": "0313031033d0ad485aa93bc3541c0dcaf0d95dfa",
+    "sourceRevision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+    "canonicalReturn": {
+      "eventId": "d357ac7a-ea4f-4977-9502-a8baf9f633be",
+      "toolCallId": "call_DAvWvWQldSAoltxaB4c68l6I",
+      "startEventId": "39080c0a-1f7a-4584-a2b1-7eed372c5659",
+      "ownerNativeSessionId": "dae55192-475e-4de4-8696-3b8d485b9339",
+      "startedAt": "2026-12-13T13:19:45.241Z",
+      "completedAt": "2026-12-13T13:19:48.163Z",
+      "shellId": "345",
+      "exitCode": 0,
+      "contentUtf8": {
+        "rawBytes": 10882,
+        "rawSha256": "1267bbfde1f4d04f70601fecebd9e15022fb8f8cd5d3c0cc5f33b2df44ca5a13"
+      },
+      "hashDomain": "UTF-8 encoding of the actual result.content string without normalization; not file, event wrapper or network bytes.",
+      "losslessFullReportMatchesArtifact": true,
+      "rawIdenticalToReportFile": false,
+      "privateDirectoryNotCopied": true
+    },
+    "artifacts": {
+      "w57-learner-slice-03-report.json": {
+        "rawBytes": 10409,
+        "rawSha256": "20873d851c5348a8a51190c79d835cdea496ebc3467c0cf5432e1c58d38e3f23"
+      },
+      "w57-learner-slice-03-coverage.json": {
+        "rawBytes": 74704,
+        "rawSha256": "68d08ae702f9d706755da2e14991a19526bbe3c40f833713b3a3ac5bfd74d66e"
+      },
+      "w57-learner-slice-03-segmentation.json": {
+        "rawBytes": 38117,
+        "rawSha256": "0a8e92cd53c401b4cd33261da2069141c0503c72b21c4d8c1866d49186a9380d"
+      },
+      "w57-learner-slice-03-cues.json": {
+        "rawBytes": 21495,
+        "rawSha256": "f76b60566c68c3cfbd98c74407e7bb8fbb7fe8189918e3de8fc694c14383d852"
+      }
+    },
+    "exactExerciseReturns": [
+      {
+        "ordinal": 51,
+        "exerciseId": "hearsay-naming-frames-why-japanese",
+        "actualReturns": [
+          {
+            "language": "RU",
+            "phase": "H",
+            "shell": "310",
+            "eventId": "233d7c12-4692-42a2-b796-ac211c5efbda",
+            "toolCallId": "call_rwlpelMiYloj1TLV2oz5Yytp",
+            "exactProjectionReturned": true
+          },
+          {
+            "language": "RU",
+            "phase": "P",
+            "shell": "315",
+            "eventId": "7ff7e612-2b2a-4862-bf4c-0c994d1bfbf5",
+            "toolCallId": "call_CrQg49g6XyGCGVRaTE1LxHzM",
+            "exactProjectionReturned": true
+          },
+          {
+            "language": "EN",
+            "phase": "H",
+            "shell": "310",
+            "eventId": "233d7c12-4692-42a2-b796-ac211c5efbda",
+            "toolCallId": "call_rwlpelMiYloj1TLV2oz5Yytp",
+            "exactProjectionReturned": true
+          },
+          {
+            "language": "EN",
+            "phase": "P",
+            "shell": "315",
+            "eventId": "7ff7e612-2b2a-4862-bf4c-0c994d1bfbf5",
+            "toolCallId": "call_CrQg49g6XyGCGVRaTE1LxHzM",
+            "exactProjectionReturned": true
+          }
+        ]
+      },
+      {
+        "ordinal": 52,
+        "exerciseId": "hearsay-naming-frames-walked-home",
+        "actualReturns": [
+          {
+            "language": "RU",
+            "phase": "H",
+            "shell": "315",
+            "eventId": "7ff7e612-2b2a-4862-bf4c-0c994d1bfbf5",
+            "toolCallId": "call_CrQg49g6XyGCGVRaTE1LxHzM",
+            "exactProjectionReturned": true
+          },
+          {
+            "language": "RU",
+            "phase": "P",
+            "shell": "323",
+            "eventId": "aa68385c-b783-4cd3-b26c-a26b8263ada6",
+            "toolCallId": "call_KM6otfpieRmrlX9cj7J4kyrL",
+            "exactProjectionReturned": true
+          },
+          {
+            "language": "EN",
+            "phase": "H",
+            "shell": "315",
+            "eventId": "7ff7e612-2b2a-4862-bf4c-0c994d1bfbf5",
+            "toolCallId": "call_CrQg49g6XyGCGVRaTE1LxHzM",
+            "exactProjectionReturned": true
+          },
+          {
+            "language": "EN",
+            "phase": "P",
+            "shell": "323",
+            "eventId": "aa68385c-b783-4cd3-b26c-a26b8263ada6",
+            "toolCallId": "call_KM6otfpieRmrlX9cj7J4kyrL",
+            "exactProjectionReturned": true
+          }
+        ]
+      },
+      {
+        "ordinal": 53,
+        "exerciseId": "hearsay-naming-frames-village-school",
+        "actualReturns": [
+          {
+            "language": "RU",
+            "phase": "H",
+            "shell": "323",
+            "eventId": "aa68385c-b783-4cd3-b26c-a26b8263ada6",
+            "toolCallId": "call_KM6otfpieRmrlX9cj7J4kyrL",
+            "exactProjectionReturned": true
+          },
+          {
+            "language": "RU",
+            "phase": "P",
+            "shell": "324",
+            "eventId": "f88d4807-737c-4c8a-b488-a88a115b4cf7",
+            "toolCallId": "call_9wxezeCAeZROuvdBUkRPdKza",
+            "exactProjectionReturned": true
+          },
+          {
+            "language": "EN",
+            "phase": "H",
+            "shell": "323",
+            "eventId": "aa68385c-b783-4cd3-b26c-a26b8263ada6",
+            "toolCallId": "call_KM6otfpieRmrlX9cj7J4kyrL",
+            "exactProjectionReturned": true
+          },
+          {
+            "language": "EN",
+            "phase": "P",
+            "shell": "324",
+            "eventId": "f88d4807-737c-4c8a-b488-a88a115b4cf7",
+            "toolCallId": "call_9wxezeCAeZROuvdBUkRPdKza",
+            "exactProjectionReturned": true
+          }
+        ]
+      },
+      {
+        "ordinal": 54,
+        "exerciseId": "hearsay-naming-frames-dog-or-cat",
+        "actualReturns": [
+          {
+            "language": "RU",
+            "phase": "H",
+            "shell": "324",
+            "eventId": "f88d4807-737c-4c8a-b488-a88a115b4cf7",
+            "toolCallId": "call_9wxezeCAeZROuvdBUkRPdKza",
+            "exactProjectionReturned": true
+          },
+          {
+            "language": "RU",
+            "phase": "P",
+            "shell": "327",
+            "eventId": "b69ebdda-4c1e-4772-aef5-32005e2b7186",
+            "toolCallId": "call_D28yueH0Oj6WBsicTInjEFQD",
+            "exactProjectionReturned": true
+          },
+          {
+            "language": "EN",
+            "phase": "H",
+            "shell": "324",
+            "eventId": "f88d4807-737c-4c8a-b488-a88a115b4cf7",
+            "toolCallId": "call_9wxezeCAeZROuvdBUkRPdKza",
+            "exactProjectionReturned": true
+          },
+          {
+            "language": "EN",
+            "phase": "P",
+            "shell": "327",
+            "eventId": "b69ebdda-4c1e-4772-aef5-32005e2b7186",
+            "toolCallId": "call_D28yueH0Oj6WBsicTInjEFQD",
+            "exactProjectionReturned": true
+          }
+        ]
+      },
+      {
+        "ordinal": 55,
+        "exerciseId": "hearsay-naming-frames-night-person",
+        "actualReturns": [
+          {
+            "language": "RU",
+            "phase": "H",
+            "shell": "327",
+            "eventId": "b69ebdda-4c1e-4772-aef5-32005e2b7186",
+            "toolCallId": "call_D28yueH0Oj6WBsicTInjEFQD",
+            "exactProjectionReturned": true
+          },
+          {
+            "language": "RU",
+            "phase": "P",
+            "shell": "328",
+            "eventId": "32ae3696-3de4-4fe2-a136-145aa9e11723",
+            "toolCallId": "call_UIY8jS2vOMeEoKWl5ya7HDEU",
+            "exactProjectionReturned": true
+          },
+          {
+            "language": "EN",
+            "phase": "H",
+            "shell": "327",
+            "eventId": "b69ebdda-4c1e-4772-aef5-32005e2b7186",
+            "toolCallId": "call_D28yueH0Oj6WBsicTInjEFQD",
+            "exactProjectionReturned": true
+          },
+          {
+            "language": "EN",
+            "phase": "P",
+            "shell": "328",
+            "eventId": "32ae3696-3de4-4fe2-a136-145aa9e11723",
+            "toolCallId": "call_UIY8jS2vOMeEoKWl5ya7HDEU",
+            "exactProjectionReturned": true
+          }
+        ]
+      },
+      {
+        "ordinal": 56,
+        "exerciseId": "hearsay-naming-frames-film-boring",
+        "actualReturns": [
+          {
+            "language": "RU",
+            "phase": "H",
+            "shell": "328",
+            "eventId": "32ae3696-3de4-4fe2-a136-145aa9e11723",
+            "toolCallId": "call_UIY8jS2vOMeEoKWl5ya7HDEU",
+            "exactProjectionReturned": true
+          },
+          {
+            "language": "RU",
+            "phase": "P",
+            "shell": "329",
+            "eventId": "ba35bb43-d6e8-4ecf-8983-52c7887b4154",
+            "toolCallId": "call_ksF8zB4Uqz1ONqByBdbLBd5r",
+            "exactProjectionReturned": true
+          },
+          {
+            "language": "EN",
+            "phase": "H",
+            "shell": "328",
+            "eventId": "32ae3696-3de4-4fe2-a136-145aa9e11723",
+            "toolCallId": "call_UIY8jS2vOMeEoKWl5ya7HDEU",
+            "exactProjectionReturned": true
+          },
+          {
+            "language": "EN",
+            "phase": "P",
+            "shell": "329",
+            "eventId": "ba35bb43-d6e8-4ecf-8983-52c7887b4154",
+            "toolCallId": "call_ksF8zB4Uqz1ONqByBdbLBd5r",
+            "exactProjectionReturned": true
+          }
+        ]
+      },
+      {
+        "ordinal": 57,
+        "exerciseId": "hearsay-naming-frames-arrived-early",
+        "actualReturns": [
+          {
+            "language": "RU",
+            "phase": "H",
+            "shell": "329",
+            "eventId": "ba35bb43-d6e8-4ecf-8983-52c7887b4154",
+            "toolCallId": "call_ksF8zB4Uqz1ONqByBdbLBd5r",
+            "exactProjectionReturned": true
+          },
+          {
+            "language": "RU",
+            "phase": "P",
+            "shell": "330",
+            "eventId": "1eae67eb-0c52-4550-8e82-3d142ac6a8f1",
+            "toolCallId": "call_IVdLCOR79zSruogdSJAopbeD",
+            "exactProjectionReturned": true
+          },
+          {
+            "language": "EN",
+            "phase": "H",
+            "shell": "329",
+            "eventId": "ba35bb43-d6e8-4ecf-8983-52c7887b4154",
+            "toolCallId": "call_ksF8zB4Uqz1ONqByBdbLBd5r",
+            "exactProjectionReturned": true
+          },
+          {
+            "language": "EN",
+            "phase": "P",
+            "shell": "330",
+            "eventId": "1eae67eb-0c52-4550-8e82-3d142ac6a8f1",
+            "toolCallId": "call_IVdLCOR79zSruogdSJAopbeD",
+            "exactProjectionReturned": true
+          }
+        ]
+      },
+      {
+        "ordinal": 58,
+        "exerciseId": "hearsay-naming-frames-apology-mine",
+        "actualReturns": [
+          {
+            "language": "RU",
+            "phase": "H",
+            "shell": "330",
+            "eventId": "1eae67eb-0c52-4550-8e82-3d142ac6a8f1",
+            "toolCallId": "call_IVdLCOR79zSruogdSJAopbeD",
+            "exactProjectionReturned": true
+          },
+          {
+            "language": "RU",
+            "phase": "P",
+            "shell": "331",
+            "eventId": "3f95326c-dd23-4090-948b-937d920329eb",
+            "toolCallId": "call_RPYEchb5rpLXy8pwnw8kJwYt",
+            "exactProjectionReturned": true
+          },
+          {
+            "language": "EN",
+            "phase": "H",
+            "shell": "330",
+            "eventId": "1eae67eb-0c52-4550-8e82-3d142ac6a8f1",
+            "toolCallId": "call_IVdLCOR79zSruogdSJAopbeD",
+            "exactProjectionReturned": true
+          },
+          {
+            "language": "EN",
+            "phase": "P",
+            "shell": "331",
+            "eventId": "3f95326c-dd23-4090-948b-937d920329eb",
+            "toolCallId": "call_RPYEchb5rpLXy8pwnw8kJwYt",
+            "exactProjectionReturned": true
+          }
+        ]
+      },
+      {
+        "ordinal": 59,
+        "exerciseId": "hearsay-naming-frames-dog-lover",
+        "actualReturns": [
+          {
+            "language": "RU",
+            "phase": "H",
+            "shell": "331",
+            "eventId": "3f95326c-dd23-4090-948b-937d920329eb",
+            "toolCallId": "call_RPYEchb5rpLXy8pwnw8kJwYt",
+            "exactProjectionReturned": true
+          },
+          {
+            "language": "RU",
+            "phase": "P",
+            "shell": "332",
+            "eventId": "3ed2f43f-5183-4aca-bd3b-1044df5a8eef",
+            "toolCallId": "call_Hq1m9PiipuBmVgSw1JVOyhVG",
+            "exactProjectionReturned": true
+          },
+          {
+            "language": "EN",
+            "phase": "H",
+            "shell": "331",
+            "eventId": "3f95326c-dd23-4090-948b-937d920329eb",
+            "toolCallId": "call_RPYEchb5rpLXy8pwnw8kJwYt",
+            "exactProjectionReturned": true
+          },
+          {
+            "language": "EN",
+            "phase": "P",
+            "shell": "332",
+            "eventId": "3ed2f43f-5183-4aca-bd3b-1044df5a8eef",
+            "toolCallId": "call_Hq1m9PiipuBmVgSw1JVOyhVG",
+            "exactProjectionReturned": true
+          }
+        ]
+      },
+      {
+        "ordinal": 60,
+        "exerciseId": "hearsay-naming-frames-tv-left-on",
+        "actualReturns": [
+          {
+            "language": "RU",
+            "phase": "H",
+            "shell": "332",
+            "eventId": "3ed2f43f-5183-4aca-bd3b-1044df5a8eef",
+            "toolCallId": "call_Hq1m9PiipuBmVgSw1JVOyhVG",
+            "exactProjectionReturned": true
+          },
+          {
+            "language": "RU",
+            "phase": "P",
+            "shell": "333",
+            "eventId": "3267c65f-bd59-4151-a139-3bf5003e3cfc",
+            "toolCallId": "call_lvUlqcZ6P41xzTaeDamC0W46",
+            "exactProjectionReturned": true
+          },
+          {
+            "language": "EN",
+            "phase": "H",
+            "shell": "332",
+            "eventId": "3ed2f43f-5183-4aca-bd3b-1044df5a8eef",
+            "toolCallId": "call_Hq1m9PiipuBmVgSw1JVOyhVG",
+            "exactProjectionReturned": true
+          },
+          {
+            "language": "EN",
+            "phase": "P",
+            "shell": "333",
+            "eventId": "3267c65f-bd59-4151-a139-3bf5003e3cfc",
+            "toolCallId": "call_lvUlqcZ6P41xzTaeDamC0W46",
+            "exactProjectionReturned": true
+          }
+        ]
+      },
+      {
+        "ordinal": 61,
+        "exerciseId": "hearsay-naming-frames-senpai-idea",
+        "actualReturns": [
+          {
+            "language": "RU",
+            "phase": "H",
+            "shell": "333",
+            "eventId": "3267c65f-bd59-4151-a139-3bf5003e3cfc",
+            "toolCallId": "call_lvUlqcZ6P41xzTaeDamC0W46",
+            "exactProjectionReturned": true
+          },
+          {
+            "language": "RU",
+            "phase": "P",
+            "shell": "334",
+            "eventId": "0442fbc6-e359-441d-aab1-93e73246f722",
+            "toolCallId": "call_3Mx2AQxgfTd81jBkybV8wCzj",
+            "exactProjectionReturned": true
+          },
+          {
+            "language": "EN",
+            "phase": "H",
+            "shell": "333",
+            "eventId": "3267c65f-bd59-4151-a139-3bf5003e3cfc",
+            "toolCallId": "call_lvUlqcZ6P41xzTaeDamC0W46",
+            "exactProjectionReturned": true
+          },
+          {
+            "language": "EN",
+            "phase": "P",
+            "shell": "334",
+            "eventId": "0442fbc6-e359-441d-aab1-93e73246f722",
+            "toolCallId": "call_3Mx2AQxgfTd81jBkybV8wCzj",
+            "exactProjectionReturned": true
+          }
+        ]
+      }
+    ],
+    "orderedHThenPVerifiedOrdinals": {
+      "RU": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61
+      ],
+      "EN": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61
+      ]
+    },
+    "segmentationsExactlyReproduced": 11,
+    "spansReproduced": 92,
+    "cuePartitionsVerified": 6,
+    "numberedArticleAndOwnerReturns": [
+      {
+        "revision": "192c1758c181febdd13da476354428eae9a45280",
+        "path": "articles/hearsay-naming-and-topic-frames.md",
+        "lines": [
+          147,
+          182
+        ],
+        "shell": "326",
+        "eventId": "e2245289-237d-4840-8fbd-9a44e902402e",
+        "completeNumberedTextReturned": true,
+        "qualification": "Only the two terminal Markdown hard-break spaces at source line182 are absent from the return; all numbered text is present. Actual return is not normalized."
+      },
+      {
+        "revision": "192c1758c181febdd13da476354428eae9a45280",
+        "path": "articles/hearsay-naming-and-topic-frames.md",
+        "lines": [
+          183,
+          224
+        ],
+        "shell": "336",
+        "eventId": "a408dcb9-666a-45e2-a018-ae68d6d928e7",
+        "completeNumberedTextReturned": true,
+        "qualification": null
+      },
+      {
+        "revision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+        "path": "articles/hearsay-naming-and-topic-frames.md",
+        "lines": [
+          147,
+          224
+        ],
+        "shell": "336",
+        "eventId": "a408dcb9-666a-45e2-a018-ae68d6d928e7",
+        "completeNumberedTextReturned": true,
+        "qualification": null
+      },
+      {
+        "revision": "192c1758c181febdd13da476354428eae9a45280",
+        "path": "articles/basis-field-and-viewpoint.md",
+        "lines": [
+          217,
+          221
+        ],
+        "shell": "342",
+        "eventId": "61471a76-d2f0-4644-a798-3fc65fe22b3f",
+        "completeNumberedTextReturned": true,
+        "qualification": null
+      },
+      {
+        "revision": "b6329de4c0f024fee0f26ffdb5787c43ef8ae842",
+        "path": "articles/basis-field-and-viewpoint.md",
+        "lines": [
+          217,
+          221
+        ],
+        "shell": "342",
+        "eventId": "61471a76-d2f0-4644-a798-3fc65fe22b3f",
+        "completeNumberedTextReturned": true,
+        "qualification": null
+      }
+    ],
+    "completeSourceRecordRangesReturned": [
+      [
+        22,
+        27
+      ],
+      [
+        82,
+        87
+      ],
+      [
+        88,
+        93
+      ],
+      [
+        144,
+        162
+      ],
+      [
+        311,
+        326
+      ],
+      [
+        327,
+        342
+      ],
+      [
+        381,
+        386
+      ],
+      [
+        387,
+        392
+      ],
+      [
+        409,
+        409
+      ],
+      [
+        410,
+        410
+      ],
+      [
+        411,
+        411
+      ]
+    ],
+    "completeMetadataObjectsReturned": [
+      {
+        "language": "RU",
+        "family": "constructions",
+        "ids": [
+          "kato-reason",
+          "kato-rather",
+          "cleft-self",
+          "cleft-other"
+        ]
+      },
+      {
+        "language": "RU",
+        "family": "relationships",
+        "ids": [
+          "kato-sense",
+          "cleft-person"
+        ]
+      },
+      {
+        "language": "RU",
+        "family": "introductionGroups",
+        "ids": [
+          "hearsay-naming-frames-kato",
+          "hearsay-naming-frames-cleft"
+        ]
+      },
+      {
+        "language": "EN",
+        "family": "constructions",
+        "ids": [
+          "kato-reason",
+          "kato-rather",
+          "cleft-self",
+          "cleft-other"
+        ]
+      },
+      {
+        "language": "EN",
+        "family": "relationships",
+        "ids": [
+          "kato-sense",
+          "cleft-person"
+        ]
+      },
+      {
+        "language": "EN",
+        "family": "introductionGroups",
+        "ids": [
+          "hearsay-naming-frames-kato",
+          "hearsay-naming-frames-cleft"
+        ]
+      }
+    ],
+    "ownerExactFullRawReversal": true,
+    "priorArtifactsUnchanged": 12,
+    "captureQualification": "Capture351 failed before writing on line182's two terminal hard-break spaces; diagnostics352/354 established this bounded formatting difference. Capture355 then rejected coalesced source ranges interrupted by record headings;356 verified every source line and the eleven actual record blocks. No artifact or raw return was changed.",
+    "limits": [
+      "Actual returned data/order and mechanical invariants are verified, not cognition or learner effectiveness.",
+      "The original review report's missing early-return IDs remain unchanged; any recovered IDs here supplement that limitation.",
+      "External linguistic sources remain attributed to the learner's bounded review; this receipt is not a new corpus certification.",
+      "Two findings and the policy proposal are unresolved here; no new span exception or final apply-ready proposal is approved."
+    ]
+  },
+  "controllerReturnedCoverageOriginal": {
+    "file": "w57-learner-slice-03-provenance.json",
+    "rawBytes": 19300,
+    "rawSha256": "621b1bc8232be25cac39d8616eb752cae573b0ccc6b60771a33c47d2b7101337",
+    "LFOnly": true
+  },
+  "earlyReturnRecovery": "Controller recovered the actual ordered RU/EN hidden/post-answer returns for all eleven contexts, including 51-53. This supplements rather than rewrites the original reviewer's honest missing-ID limitation. Non-blind recovery is not a new blind replay.",
+  "laterDispositions": {
+    "W57-L3-F01": {
+      "status": "implemented, not yet independently resolved",
+      "authorRevision": "a0ee606071c10505a1091e817224ccf64988b724",
+      "scope": "Article L161, film-boring explanation and correct rationale, kato group label."
+    },
+    "W57-L3-F02": {
+      "status": "implemented, not yet independently resolved",
+      "authorRevision": "a0ee606071c10505a1091e817224ccf64988b724",
+      "scope": "Only arrived-early's cleft-other rationale; no inferred lateness or punctuality."
+    },
+    "W57-L3-P01": {
+      "status": "exact function disposition approved; separate author correction and retained-learner recheck pending",
+      "ruling": {
+        "schemaVersion": 1,
+        "wave": "W57",
+        "finding": "W57-L3-P01",
+        "status": "Exact coordinator disposition approved; implementation and retained-learner recheck are separate.",
+        "coordinatorSessionId": "c940353e-ef4e-43a2-98f8-f6fa3890de0d",
+        "eventId": "a62c9a47-3478-455b-b84c-4dbedc5fadf0",
+        "timestamp": "2026-12-13T13:31:43.507Z",
+        "messageUtf8Bytes": 1413,
+        "messageUtf8Sha256": "1b1ac40e5e0128857945d48124c59c9fbf4ec5ea46d72d5a084f3c092eb50526",
+        "hashDomain": "Actual event data.content, excluding transformed envelope and network bytes.",
+        "path": "grammar/hearsay-naming-frames.json",
+        "exerciseId": "hearsay-naming-frames-walked-home",
+        "contextSha256": "fa5bce8eb5f2cba4713c8ba6951b907ac44560a52949863832d13472c1cf0f5e",
+        "removeOnly": {
+          "start": 48,
+          "end": 52,
+          "text": "しまって",
+          "reading": "しまって",
+          "headword": "しまう",
+          "gloss": "в итоге (так вышло); здесь — て-форма"
+        },
+        "requiredSegmentation": [
+          "しまって",
+          "function"
+        ],
+        "retainedSpans": [
+          [
+            1,
+            5,
+            "どうして"
+          ],
+          [
+            5,
+            9,
+            "タクシー"
+          ],
+          [
+            10,
+            16,
+            "帰らなかった"
+          ],
+          [
+            21,
+            22,
+            "僕"
+          ],
+          [
+            27,
+            30,
+            "歩いて"
+          ],
+          [
+            30,
+            33,
+            "帰って"
+          ],
+          [
+            33,
+            35,
+            "きた"
+          ],
+          [
+            41,
+            43,
+            "終電"
+          ],
+          [
+            44,
+            46,
+            "もう"
+          ],
+          [
+            46,
+            48,
+            "出て"
+          ],
+          [
+            53,
+            55,
+            "お金"
+          ],
+          [
+            56,
+            62,
+            "足りなかった"
+          ]
+        ],
+        "unchanged": [
+          "all fields of the twelve retained taps",
+          "Japanese prompt",
+          "key, options and accepted strings",
+          "rationales",
+          "cue partitions",
+          "every other runtime byte"
+        ],
+        "coordinatorReportedBasis": {
+          "candidateRevision": "a93005c9d7c27e39d26061e7e9173e9f236d3749",
+          "observation": "Eleven of thirteen auxiliary て/でしまう occurrences in grammar/*.json are untapped. The other tapped auxiliary is window-wind 開いてしまった within its lexical verb, headword 開く. The two other しまう-headword spans are lexical putting-away uses.",
+          "attribution": "The coordinator reports its own candidate read; this record does not claim a second full-corpus recount by the W57 controller."
+        },
+        "limits": [
+          "Specific auxiliary/function adjudication, not a #195 answer-bearing exception.",
+          "No blanket rule, gloss guard or analogy.",
+          "The きた tap is outside this ruling and remains unchanged.",
+          "Independent exact-byte learner recheck and whole-scope seal remain required.",
+          "Source-order editorial replay is not an actual-reader or device test."
+        ],
+        "relatedDispositions": {
+          "W57-L3-F01": "Proceed with the four approved Russian text corrections.",
+          "W57-L3-F02": "Proceed with the approved arrived-early rationale correction.",
+          "W57-L3-O01": "Deferred optional item; no automatic edit."
+        }
+      },
+      "rulingOriginal": {
+        "file": "w57-walked-home-ruling-001.json",
+        "rawBytes": 2756,
+        "rawSha256": "199a34ab42eaf28d042af958f3d610ca7c8cd17bc461c886555bee07be6c9bac",
+        "LFOnly": true
+      }
+    },
+    "W57-L3-O01": {
+      "status": "deferred optional",
+      "scope": "Role-neutral apology-mine rationale; not a confirmed pre-answer gender leak."
+    }
+  },
+  "limits": [
+    "Not a whole-scope seal, final vocabulary proposal, actual-reader/device test or publication.",
+    "Original private artifacts and their initial unresolved/pending verdicts remain unchanged.",
+    "The coordinator's Hanami limitation remains exact; no external corpus certification or universal ungrammaticality claim.",
+    "Auxiliary removal is specific to walked-home [48,52), not a #195 answer-bearing exception or blanket policy."
+  ]
+}

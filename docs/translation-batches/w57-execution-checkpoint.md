@@ -25,8 +25,11 @@ reserved paths are in [w57-grammar-scope.json](w57-grammar-scope.json).
 | Author correction 002 | `43c18b21f5841e924719df26e28e676986a92aef` | `3895de8b9154744353db08b8810b6550e1e235ad` |
 | Combined correction 002 | `192c1758c181febdd13da476354428eae9a45280` | `0313031033d0ad485aa93bc3541c0dcaf0d95dfa` |
 | Typed predecessor-clearance support | `9a42af0a2fefadf37167a1f201c8771808645c00` | `5a8578cf1267871b6bd9404e7fd81a77ba7134d9` |
+| Preserved targeted recheck | `a93005c9d7c27e39d26061e7e9173e9f236d3749` | `f2b0404ab132a478f8639cb86c107bd348a757ba` |
+| Author correction 003 | `a0ee606071c10505a1091e817224ccf64988b724` | `05ff7b8092c6f7c6b7014a04cb6aab8ecd7b1400` |
+| Author correction 004 | `8994116ebbb7d5ecac4ead84af2ab4403ffe526e` | `d352a52758a13d117de87ce6d05693707b042e8f` |
 
-All seven were locally verified with signature status `G` and key
+All ten have recorded local verification with signature status `G` and key
 `9D94B9D311BD26A7`; no remote verification is claimed. The first combined commit has
 the support and runtime commits as its two parents. The second combines
 the signed takeover checkpoint `749dd2334d67076d216ffd043f3df6db0fc2c413`
@@ -45,7 +48,7 @@ Only these three runtime files are authorized:
   «Сведения с чужих слов, называние и рамки темы» with the companion link.
   The rest of L219 and all L220 must remain byte-identical to the baseline.
 
-The current set has 61 exercises, **364 current / 365 source spans**, 195
+The current set has 61 exercises, **363 current / 365 source spans**, 195
 accepted-string occurrences, 22 constructions, 11 relationships, 8 groups,
 26 cue partitions, 17 singletons and no card buttons. Keep all Japanese grading
 data and source order. Keep 8 internal next entries and omit exactly the
@@ -112,11 +115,37 @@ complete three-hours reread is explicitly non-blind; no missing earlier
 hidden-return identity is invented. The terminal blank source line's `20:`
 marker lacks a trailing space, not content.
 
-The same retained reviewer is now assigned **slice 3 only** on that same
-runtime snapshot, with no new reviewer:
+Slice 3 returned on `192c1758`: exercises 51–61 / 92 then-current spans,
+46 accepted strings, 22 options/rationales, four constructions, two
+relationships, two complete groups, article L147–224 and owner L219–220.
+The [slice-three record](w57-learner-slice-03-record.json) preserves the
+initial findings, all coverage/segmentation/cue records and actual returned
+evidence. The controller recovered all eleven ordered RU/EN H→P sequences,
+including the early 51–53 returns; that supplements the original report's
+honest missing-ID limitation without inventing a blind replay.
 
-1. Receive slice 3: exercises 51–61 / 92 spans, article L147–224 and owner
-   L219–220; resolve any actual findings with the same author and reviewer.
+| Finding | Exact correction or disposition | Current status |
+|---|---|---|
+| W57-L3-F01 | Article L161, film-boring explanation/correct rationale and kato group label: replace the misleading tentative-preference idiom | Implemented in 003; retained-learner recheck pending |
+| W57-L3-F02 | Explain why `あなた` assigns early arrival to A, without asserting lateness or punctuality | Implemented in 003; retained-learner recheck pending |
+| W57-L3-P01 | Remove only walked-home `しまって` [48,52); classify that exact segment as `function` | Coordinator approved; implemented in 004; retained-learner recheck pending |
+| W57-L3-O01 | Optional role-neutral apology-mine rationale | Deferred optional; no confirmed pre-answer gender leak |
+
+Correction 003 changes exactly five Russian string fields; correction 004
+removes exactly one 273-byte span block. All twelve remaining walked-home
+taps, its context hash, both articles in 004, all previous corrections,
+Japanese grading data and cue partitions are unchanged. The slice now has
+91 current spans. The [exact ruling](w57-walked-home-ruling-001.json) is
+auxiliary/function classification, **not a #195 answer-bearing removal**;
+it creates no blanket auxiliary policy, analogy or gloss guard. In particular,
+`きた`, `もう`, `出て` and the negative controls remain.
+[Focused controls](w57-auxiliary-boundary-001.json) preserve the actual
+two-test RED, 69-test related GREEN and 32-test hermetic run.
+
+The next steps use the same retained reviewer, not a replacement:
+
+1. Recheck the five corrected fields, exact auxiliary removal/function
+   segmentation and retained controls on the combined signed snapshot.
 2. Obtain the same reviewer's whole-scope seal, complete vocabulary proposal,
    cue registry and exact revision/tree/hash attribution.
 
@@ -137,12 +166,17 @@ The controller recovered the first hidden return in shell 145/event
 ordered projections. This supplements the original report's honest missing-ID
 limitation; the later bookkeeping repeat is not counted as blind replay.
 
-Article L161 still has the earlier idiom: its full context belongs to slice 3,
-not to the already inspected L18 correction. The retained `walked-home`
-`しまって` [48,52) gloss is not an approved exception. Non-#195 changes,
-auxiliary/function reclassification, a gloss used as a guard or a RU-only
-exception require the coordinator's exact-value approval before application.
-Do not assign a participant's gender where Japanese leaves it unspecified.
+The [correction record](w57-corrections-003-004-record.json) distinguishes
+signed Git/raw-delta verification from author-reported execution history.
+The accessible author journal has current hook events but no persisted tool
+completions for original 003 stdout, its explicitly new reprint, or 004 stdout.
+Those original stdout events and signing-attempt histories remain
+**UNVERIFIED**. Actual handoff source-tool-call identities and new controller
+canonical captures are preserved without calling them original author events.
+The original 003 return also incorrectly denied an occurrence-specific
+private P01 guard: its separate preserved repair erratum corrects that claim
+and removes the private assertion without changing runtime or commit bytes.
+Neither the erratum nor mechanical checks resolve learner findings.
 
 This is source-order editorial replay (hidden options, shown options, earlier
 feedback), **not** an actual-reader, Android, device, native-speaker or learner
@@ -156,6 +190,8 @@ explicit LF public projection, with original raw hashes and one private
 source-commentary exclusion recorded; it is not a raw-identical original
 reviewer return. Slice 2 uses the same explicit public-projection boundary,
 with two source-commentary suffix exclusions and original raw hashes.
+Slice 3 excludes exactly one private source-commentary suffix while retaining
+the full Russian defect/evidence, all limitations and original raw hashes.
 
 ## Gates and remaining work
 

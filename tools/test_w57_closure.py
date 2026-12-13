@@ -112,6 +112,48 @@ def grammar_fixture():
     return source, russian
 
 
+def auxiliary_fixture():
+    source, russian = grammar_fixture()
+    prompt = "「どうしてタクシーで帰らなかったの？」\n「僕が____歩いて帰ってきたかというと、終電がもう出てしまって、お金も足りなかったからだよ。」"
+    rows = [
+        (1, 5, "どうして", "どうして", "どうして", "why", "почему"),
+        (5, 9, "タクシー", "たくしー", "タクシー", "taxi", "такси"),
+        (10, 16, "帰らなかった", "かえらなかった", "帰る", "didn't go home", "возвращаться домой; здесь — отрицание, прошедшее время"),
+        (21, 22, "僕", "ぼく", "僕", "I (male)", "я (мужская речь)"),
+        (27, 30, "歩いて", "あるいて", "歩く", "walk (te-form)", "идти пешком; здесь — て-форма"),
+        (30, 33, "帰って", "かえって", "帰る", "go home (te-form)", "возвращаться домой; здесь — て-форма"),
+        (33, 35, "きた", "きた", "来る", "came", "прийти; здесь — прошедшее время"),
+        (41, 43, "終電", "しゅうでん", "終電", "last train", "последний поезд"),
+        (44, 46, "もう", "もう", "もう", "already", "уже"),
+        (46, 48, "出て", "でて", "出る", "leave (te-form)", "уйти, отправиться; здесь — て-форма"),
+        (48, 52, "しまって", "しまって", "しまう", "end up (te-form)", "в итоге (так вышло); здесь — て-форма"),
+        (53, 55, "お金", "おかね", "お金", "money", "деньги"),
+        (56, 62, "足りなかった", "たりなかった", "足りる", "wasn't enough", "хватать; здесь — отрицание, прошедшее время"),
+    ]
+    cues = (
+        "Insert only なぜ or どちら to complete the かというと frame. Decide whether the sentence poses "
+        "a question and then answers it, or gives a tentative preference or judgment. どうして／なんで and どっち are also accepted.",
+        "Вставьте только なぜ или どちら, чтобы завершить рамку かというと. Определите, ставит ли предложение вопрос "
+        "и затем отвечает на него или осторожно выражает предпочтение либо суждение. Также засчитываются どうして／なんで и どっち.",
+    )
+    for index, data in enumerate((source, russian)):
+        exercise = data["exercises"][0]
+        exercise.update(id=PREFIX + "walked-home", target="kato-reason", relationship="kato-sense",
+                        prompt=prompt, translation=cues[index], answer="kato-reason",
+                        acceptedAnswers=["なぜ", "どうして", "なんで", "何で", "何故"])
+        exercise["options"] = [
+            {"id": "kato-reason", "label": "なぜ", "rationale": ("Reason", "Причина")[index]},
+            {"id": "kato-rather", "label": "どちら", "rationale": ("Preference", "Предпочтение")[index]},
+        ]
+        exercise["vocabulary"] = {
+            "schemaVersion": 1, "promptSha256": sha256(prompt.encode()).hexdigest(),
+            "spans": [{"start": start, "end": end, "text": text, "reading": reading,
+                       "headword": headword, "gloss": (en, ru)[index]}
+                      for start, end, text, reading, headword, en, ru in rows],
+        }
+    return source, russian
+
+
 def cue_rows(rows):
     source = {"exercises": [
         {"id": identity, "relationship": relation, "translation": en,
@@ -415,7 +457,7 @@ class W57SourceClosure(unittest.TestCase):
         span = source["exercises"][0]["vocabulary"]["spans"][4]
         change = {"exerciseId": PREFIX + "three-hours", "op": "remove", "span": deepcopy(span),
                   "reason": "Answer-bearing inference cue in this occurrence.", "finding": "W57-L1-F02"}
-        self.assertEqual(invoke(self, "span_change_errors", {SET: [change]}, True), [])
+        self.assertEqual(invoke(self, "span_change_errors", {SET: [change]}, False), [])
         self.assertTrue(invoke(self, "span_change_errors", {SET: []}, True))
         self.assertTrue(invoke(self, "span_change_errors", {SET: [change, change]}, True))
         restored = deepcopy(russian)
@@ -448,7 +490,7 @@ class W57SourceClosure(unittest.TestCase):
         change = {"exerciseId": PREFIX + "three-hours", "op": "remove",
                   "span": deepcopy(source["exercises"][0]["vocabulary"]["spans"][4]),
                   "reason": "Answer-bearing inference cue.", "finding": "W57-L1-F02"}
-        self.assertEqual(invoke(self, "span_change_errors", {SET: [change]}, True), [])
+        self.assertEqual(invoke(self, "span_change_errors", {SET: [change]}, False), [])
         controls = [
             ("museum-closed", 7, 10, "月曜日"), ("museum-closed", 15, 17, "今日"),
             ("museum-closed", 18, 21, "月曜日"), ("museum-closed", 25, 27, "今日"),
@@ -459,6 +501,56 @@ class W57SourceClosure(unittest.TestCase):
                 extra = deepcopy(change)
                 extra.update(exerciseId=PREFIX + suffix, span={"start": start, "end": end, "text": text})
                 self.assertTrue(invoke(self, "span_change_errors", {SET: [change, extra]}, False))
+
+    def test_auxiliary_removal_preserves_all_twelve_other_walked_home_taps(self):
+        source, russian = auxiliary_fixture()
+        original = deepcopy(source)
+        change = {"exerciseId": PREFIX + "walked-home", "op": "remove",
+                  "span": deepcopy(source["exercises"][0]["vocabulary"]["spans"][10]),
+                  "reason": "Coordinator-approved function segment, not an answer-bearing removal.",
+                  "finding": "W57-L3-P01"}
+        restored = deepcopy(russian)
+        del russian["exercises"][0]["vocabulary"]["spans"][10]
+        report, errors = invoke(self, "check_set", SET, source, russian, [change], available_groups())
+        self.assertEqual(errors, [])
+        self.assertEqual(report["spans"], 12)
+        self.assertEqual(report["acceptedAnswers"], 5)
+        self.assertEqual(source, original)
+        self.assertTrue(invoke(self, "check_set", SET, source, restored, [change], available_groups())[1])
+        self.assertTrue(invoke(self, "check_set", SET, source, russian, [], available_groups())[1])
+        for index, retained in enumerate(russian["exercises"][0]["vocabulary"]["spans"]):
+            with self.subTest(retained=retained["text"]):
+                changed = deepcopy(russian)
+                del changed["exercises"][0]["vocabulary"]["spans"][index]
+                self.assertTrue(invoke(self, "check_set", SET, source, changed, [change], available_groups())[1])
+                extra = deepcopy(change)
+                extra["span"] = deepcopy(retained)
+                self.assertTrue(invoke(self, "span_change_errors", {SET: [change, extra]}, False))
+        for field, value in (("end", 53), ("reading", "しまった"), ("gloss", "a different source gloss")):
+            changed = deepcopy(change)
+            changed["span"][field] = value
+            self.assertTrue(invoke(self, "check_set", SET, source, russian, [changed], available_groups())[1])
+        changed = deepcopy(change)
+        changed["exerciseId"] = PREFIX + "another-auxiliary"
+        self.assertTrue(invoke(self, "span_change_errors", {SET: [changed]}, False))
+
+    def test_final_registry_requires_both_distinct_dispositioned_occurrences_once(self):
+        jaa = disclosure_fixture()[0]["exercises"][0]
+        auxiliary = auxiliary_fixture()[0]["exercises"][0]
+        changes = [
+            {"exerciseId": jaa["id"], "op": "remove", "span": deepcopy(jaa["vocabulary"]["spans"][4]),
+             "reason": "Answer-bearing inference cue.", "finding": "W57-L1-F02"},
+            {"exerciseId": auxiliary["id"], "op": "remove", "span": deepcopy(auxiliary["vocabulary"]["spans"][10]),
+             "reason": "Coordinator-approved function segment.", "finding": "W57-L3-P01"},
+        ]
+        self.assertEqual(invoke(self, "span_change_errors", {SET: changes}, True), [])
+        for incomplete in ([], changes[:1], changes[1:]):
+            self.assertTrue(invoke(self, "span_change_errors", {SET: incomplete}, True))
+        self.assertTrue(invoke(self, "span_change_errors", {SET: changes + changes[1:]}, True))
+        for op in ("add", "replace"):
+            changed = deepcopy(changes)
+            changed[1]["op"] = op
+            self.assertTrue(invoke(self, "span_change_errors", {SET: changed}, False))
 
     def test_reviewed_cues_bind_current_bytes_and_complete_once_only_membership(self):
         source, russian = grammar_fixture()
