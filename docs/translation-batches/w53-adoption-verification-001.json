@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "status": "pre-technical-adoption-gates-passed",
+  "publicationBaseline": "89d2d3992c8d819f88fc499d391eee00b786cff3",
+  "reviewedRevision": "a302ea44983425549719ecf3bba3c460446cc161",
+  "reviewedTree": "fccd8504135f9676d579299536a1195a3476ff19",
+  "commands": [
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "-B",
+        "tools\\build_manifest.py"
+      ],
+      "exitCode": 0,
+      "stdout": "manifest.json: 7694 files incl. 3 images, 2 scene catalogs, 0 listening passages, 0 curriculum catalogs, 0 listening tasks, version 58b1113a31594e51\r\n",
+      "stderr": "",
+      "capturedOutputRawSha256": "4d2e660ed21a455358b5d5b155ab25388c0f322fad7932e09c4398cf49536beb",
+      "capturedOutputRawBytes": 150
+    },
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "-B",
+        "tools\\translation_progress.py",
+        "report",
+        "--before",
+        "docs\\translation-batches\\w1-en-6af98cb-inventory.json",
+        "--after",
+        "docs\\translation-batches\\w1-en-d63eadf-inventory.json",
+        "--ledger",
+        "docs\\translation-tracking.json",
+        "--output",
+        "[local temporary path]\\w53-final-progress-001.json"
+      ],
+      "exitCode": 0,
+      "stdout": "report: [local temporary path]\\w53-final-progress-001.json\r\n",
+      "stderr": "",
+      "capturedOutputRawSha256": "a8db53c34a5fe50791977a97368203879fbbda692a0da2ccb244789d1e1cf1b2",
+      "capturedOutputRawBytes": 120
+    },
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "-B",
+        "tools\\validate.py"
+      ],
+      "exitCode": 0,
+      "stdout": "0 error(s)\r\n",
+      "stderr": "",
+      "capturedOutputRawSha256": "c87d0897e6616b01474906213df2ff35e9e0eeb5e6e86eaa0367145b271abcc5",
+      "capturedOutputRawBytes": 12
+    },
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "-B",
+        "tools\\grammar_vocabulary.py",
+        "check",
+        "--require-complete"
+      ],
+      "exitCode": 0,
+      "stdout": "Vocabulary coverage: 1023/1023 reviewed prompts; stage=pilot\r\n",
+      "stderr": "",
+      "capturedOutputRawSha256": "0368268a9ef814f281974cdd76e975142f6ed31164b6d3e7fae9281409676888",
+      "capturedOutputRawBytes": 62
+    },
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_*.py"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ".....................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................\r\n----------------------------------------------------------------------\r\nRan 821 tests in 137.595s\r\n\r\nOK\r\n",
+      "capturedOutputRawSha256": "b6464ab2c1f7b6c61880828ce9265f58fb0429b7107c350999aebe97eb6c2ea2",
+      "capturedOutputRawBytes": 928
+    },
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "-B",
+        "tools\\check_content_budget.py"
+      ],
+      "exitCode": 0,
+      "stdout": "{'files': 7703, 'entries': 7712, 'retainedBytes': 28410895, 'inflatedBytes': 28429059, 'localZipBytes': 12201267, 'listeningTaskMediaBytes': 0}\r\n",
+      "stderr": "",
+      "capturedOutputRawSha256": "c190792fa7be8d5115c53483b2457941ed10cc6f8b17d87eed78be81b21a38c9",
+      "capturedOutputRawBytes": 145
+    }
+  ],
+  "fullSuiteTests": 821,
+  "budgetAfterManifestGeneration": {
+    "files": 7703,
+    "entries": 7712,
+    "retainedBytes": 28410895,
+    "inflatedBytes": 28429059,
+    "localZipBytes": 12201267,
+    "listeningTaskMediaBytes": 0
+  },
+  "generatedArtifacts": {
+    "manifest.json": {
+      "rawBytes": 690504,
+      "rawSha256": "c2b31b2cecd0e68beef4dc1be7730f63bcf1cf95f41171d410df98a630d610fa"
+    },
+    "docs/translation-progress.json": {
+      "rawBytes": 11669693,
+      "rawSha256": "f0caa4827596a64b8dbdc99cb21d5923e60e6da1c770df33f3269695fb786ef4"
+    }
+  },
+  "accounting": {
+    "adoptedEntries": 7694,
+    "statuses": {
+      "draft-reviewed-runtime-blocked": 2,
+      "pending": 3355,
+      "reviewed-current": 7208,
+      "source-changed": 486
+    },
+    "checkpointReady": false,
+    "checkpointAuthority": null
+  },
+  "omissions": {
+    "omittedOptionalLinks": {
+      "before": [
+        1094,
+        646
+      ],
+      "after": [
+        1094,
+        646
+      ],
+      "delta": [
+        0,
+        0
+      ]
+    },
+    "omittedQuizExclusions": {
+      "before": [
+        248,
+        132
+      ],
+      "after": [
+        248,
+        132
+      ],
+      "delta": [
+        0,
+        0
+      ]
+    },
+    "omittedQuizReadings": {
+      "before": [
+        13,
+        12
+      ],
+      "after": [
+        13,
+        12
+      ],
+      "delta": [
+        0,
+        0
+      ]
+    }
+  },
+  "repositorySurface": {
+    "grammarSets": 31,
+    "exercises": 1023,
+    "articles": 23,
+    "contentVersion": "58b1113a31594e51"
+  },
+  "allEightRuntimeAndReuseFilesRawEqualAcceptedRevision": true,
+  "runtimeBindings": {
+    "articles/making-letting-and-being-made-to-act.md": {
+      "rawBytes": 23038,
+      "rawSha256": "139849e29706afec4962eaf511936f5de6e8ea8f28496cde193e8665d379ec5a"
+    },
+    "grammar/causative-perspective.json": {
+      "rawBytes": 186259,
+      "rawSha256": "69f789edd248f079f4078e325cc19d0568e33b955b45896b3c8fc9d24380e9f3"
+    },
+    "grammar/hopes-wishes.json": {
+      "rawBytes": 83907,
+      "rawSha256": "4ef8ed4f340661738e2e9e937a1e093558ae2b6a5e659abbd83540bd8f05d586"
+    },
+    "articles/japanese-verb-foundations.md": {
+      "rawBytes": 13945,
+      "rawSha256": "4ea901e80ac30c7d15864727ce5a6d9420adba6f4e6b7f490ec85f396cc9a19d"
+    },
+    "articles/passive-and-affected-participants.md": {
+      "rawBytes": 18911,
+      "rawSha256": "beb37244eaaf16fb24b6210aeae8e5b32234c368b2d7b1256d216417b957fe3c"
+    },
+    "articles/sentence-composition-and-text-grammar.md": {
+      "rawBytes": 40288,
+      "rawSha256": "76b94b33935bfe9696401605106630d5457a510d94c961aa762650fbafff4dea"
+    },
+    "grammar/connected-text-grammar-intermediate.json": {
+      "rawBytes": 562810,
+      "rawSha256": "33369e637c74be3121ab15f5623b42816b06ed3bad65bb223d128f6ab2b7bbf2"
+    },
+    "articles/volition-plans-and-goals.md": {
+      "rawBytes": 31811,
+      "rawSha256": "1cc754c1ec18968f2e6f45ab315959569741ce461e82f65455fd074ded83b23a"
+    }
+  },
+  "introducedFilesystemPathFlags": [],
+  "pathScanQualification": "The first raw-JSON scan misread escaped relative docs paths as UNC; boundary-aware rerun found zero introduced absolute paths. No content was hidden or rewritten for this false positive.",
+  "generationBoundary": "Production manifest then fresh progress report; installed output byte-for-byte. Budget ran after final manifest. The immutable --ledger closure is a subsequent separate gate.",
+  "limits": [
+    "W50 was not on this actual-main baseline; its projected gains are not included.",
+    "No reader/device/media/ordinary activation or release approval; worked comparisons are not independent assessments.",
+    "Command stdout/stderr fields preserve decoded CRLF; serialized receipt itself is LF. Captured-output hashes bind original stdout+stderr bytes, not the sanitized displayed path strings."
+  ]
+}

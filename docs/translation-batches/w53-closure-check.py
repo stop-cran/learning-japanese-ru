@@ -44,7 +44,13 @@ SPAN_EXCEPTIONS = {
     ),
 }
 W51_REVIEWED = "45bdea08ed83cfe7a4a29add59c93e15759f9cf3"
-REVIEW_PIN = None
+REVIEW_PIN = {
+    "reviewer": "0c51e03c-bffe-468c-8430-e989f71fa496",
+    "revision": "a302ea44983425549719ecf3bba3c460446cc161",
+    "tree": "fccd8504135f9676d579299536a1195a3476ff19",
+    "proposalSha256": "2cdd0cadf687138fde18e1fa8fe44fb2e54d2678e41be5617edb980f56a19ae1",
+    "cueRegistrySha256": "0ecd889f7bfd085f757d6fba29017f4e5d4347d796a497f6573edd7b17aade43",
+}
 JAPANESE = re.compile(r"[ぁ-ゖァ-ヺ一-龯々〆ー]+")
 RUSSIAN = re.compile("[А-Яа-яЁё]")
 LINK = re.compile(r"(?<!!)\[[^]\n]*\]\(([^()\s]+)\)")
