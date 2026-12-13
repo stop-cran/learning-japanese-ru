@@ -21,28 +21,29 @@ work in flight predate the current program on English `d63eadf`.
 
 ## Snapshot
 
-Written 2026-12-13 at about 13:00Z, while the last three waves of this run were still in
-progress; check #7 and the wave issues for anything later.
+Refreshed 2026-12-13 at about 16:00Z, at the end of this run; check #7 and the wave
+issues for anything later.
 
-- Russian `main`: `d63d88111ac12a029980c243d4ed2ace71508ee2` (W52, PR #255). All waves
-  through W53, plus W55, are merged. W54, W57 and W59 are in flight (below). W56 and W58
-  were never started; so far card waves have even numbers and grammar waves odd ones.
+- Russian `main`: `f51e5bca6a000a18ab97510bb79fb077be406406` (W57, PR #258). All waves
+  through W55, plus W57, are merged; W54 merged as PR #257. W59 is parked before
+  authoring (below). W56 and W58 were never started; so far card waves have even numbers
+  and grammar waves odd ones.
 - English source: fixed at `d63eadfadc0f2615c8266870c5c8a3d61ddf273f` (11,051 runtime
   objects per `docs/translation-progress.json`). English `main` has moved on; that drift
   is post-target follow-up work.
-- `docs/translation-progress.json` at that main (content version `ef8710fe9c231be5`):
-  7,841 adopted objects = 7,410 reviewed-current + 431 source-changed; 3,208 pending;
+- `docs/translation-progress.json` at that main (content version `48f6032914f23cee`):
+  7,906 adopted objects = 7,505 reviewed-current + 401 source-changed; 3,143 pending;
   2 reviewed drafts runtime-blocked (Pilot B listening).
-- Grammar/articles in Russian: 32 of 119 sets, 1,085 of 3,539 exercises, 24 of 84
+- Grammar/articles in Russian: 33 of 119 sets, 1,146 of 3,539 exercises, 25 of 84
   articles.
 
 | Family | Reviewed-current | Source-changed | Pending | Blocked |
 |---|---:|---:|---:|---:|
-| words | 4,765 | 283 | 656 | 0 |
-| kanji | 1,207 | 148 | 613 | 0 |
-| strokes | 1,355 | 0 | 613 | 0 |
-| grammar sets | 32 | 0 | 87 | 0 |
-| articles | 24 | 0 | 60 | 0 |
+| words | 4,803 | 266 | 635 | 0 |
+| kanji | 1,241 | 135 | 592 | 0 |
+| strokes | 1,376 | 0 | 592 | 0 |
+| grammar sets | 33 | 0 | 86 | 0 |
+| articles | 25 | 0 | 59 | 0 |
 | counters | 22 | 0 | 118 | 0 |
 | scenes | 2 | 0 | 305 | 0 |
 | images | 3 | 0 | 503 | 0 |
@@ -174,28 +175,21 @@ Gates between lanes:
 - Public bodies and records: UTF-8, LF, no BOM, no local filesystem paths, no assessment
   block.
 
-## In-flight state at this handoff
+## Parked work
 
-Each in-flight wave has a signed backup branch and a WIP comment on its issue. The branch
-is a ref, not a PR, and is fast-forwarded as checkpoints land. Backup branches are
-fast-forward only: never force-push, amend or rewrite pushed commits. Until a wave
-merges, nobody else edits its runtime paths.
+W54 (PR #257, merge `186a3107`) and W57 (PR #258, merge `f51e5bca`) are complete; their
+closeouts are on #7. One wave remains open:
 
-Heads at writing: W54 `8607e11e`, W57 `749dd233`, W59 `f3d55d38`.
-
-| Wave | Issue | Branch | Stage at writing | Remaining steps |
+| Wave | Issue | Branch head | State | To resume |
 |---|---|---|---|---|
-| W54 card lane: 21 N1 kanji incl. 訳, 21 strokes, 21 words, 37 owners (100 objects) | [#252](https://github.com/stop-cran/learning-japanese-ru/issues/252) | `romanko-microsoft-w54-card-lane-intake` | Author candidate reviewed; the learner asked for 20 Russian-only quiz guards, all approved with exact values (listed on #252) | apply guards, same-reviewer recheck, adopt on actual main, technical review, publish, closeout, `words/訳.md` handback |
-| W57 grammar lane: hearsay, naming and topic frames (61 exercises, one article, one owner wrapper) | [#251](https://github.com/stop-cran/learning-japanese-ru/issues/251) | `romanko-microsoft-w57-grammar-lane-intake` | Learner slice 1 corrected; slice 2 findings being corrected; the hanami-meaning question was adjudicated (key kept) | recheck, slice 3, seal, adopt, technical review, publish, closeout |
-| W59 grammar lane: degree/polarity, means/scope, ずつ (64 exercises), the whole quantity article, and five wrapper restorations in two owner articles | [#254](https://github.com/stop-cran/learning-japanese-ru/issues/254) | `romanko-microsoft-w59-grammar-lane-intake` | Scope freeze and tooling committed; no Russian runtime bytes yet | author after W57 learner acceptance; learner review after W57 technical clearance; adopt after W57 merges; technical review; publish; closeout |
+| W59 grammar lane: degree/polarity, means/scope, ずつ (64 exercises), the whole quantity article, and five wrapper restorations in two owner articles | [#254](https://github.com/stop-cran/learning-japanese-ru/issues/254) | `romanko-microsoft-w59-grammar-lane-intake` at `85abce64` | Parked by the owner on 2026-12-13 before authoring. Scope freeze, closure tooling and an additive merge of `186a3107` are committed. No Russian runtime bytes; nothing reviewed or accepted. | The owner's go-ahead on #7. Then rebind on the then-current `main` (W57 is merged), and continue with author, learner review, adoption, technical review, publication and closeout. |
 
-Entry points, each on its own branch:
-- W54: `docs/translation-batches/w54-controller-preflight-001.json`,
-  `w54-tooling-contract.md` and `w54-reconciliation.md`.
-- W57: `w57-execution-checkpoint.md`.
-- W59: `w59-handoff.md`.
+The entry point is `docs/translation-batches/w59-handoff.md` on that branch; the park
+note is on #254. The backup branch is a ref, not a PR. It is fast-forward only: never
+force-push, amend or rewrite pushed commits. Until W59 merges or is abandoned, nobody
+else edits its runtime paths.
 
-**Taking over an in-flight wave.**
+**Taking over a parked or in-flight wave.**
 - Check that its latest issue comment releases it to a new coordinator; if none does, ask
   on #7.
 - Then post a claim comment on the wave issue and continue from the branch's actual
@@ -209,19 +203,20 @@ Entry points, each on its own branch:
 - **Formal-noun reservation** (for the grammar unit below): `kanji/事.md`, `kanji/程.md`,
   `words/訳.md`, and these `words/` files (`.md`): おかげ かぎり くらい こと ころ ため
   だけ つもり はず ばかり ほか まま 場合 望む 気付く 証明 重要. No other wave may edit
-  these paths, except W54's temporary ownership of `words/訳.md`.
-- **訳 handback**:
-  - W54 adds `kanji/訳.md` and `strokes/訳.json` and temporarily owns `words/訳.md` as
-    the 訳 card-closure precursor.
-  - After W54 merges, its #7 closeout and committed records give the merge commit and
-    the exact `words/訳.md` bytes.
+  these paths.
+- **訳 handback (done)**:
+  - W54 added `kanji/訳.md` and `strokes/訳.json` and temporarily owned `words/訳.md`
+    as the 訳 card-closure precursor.
+  - [#7 7673847469](https://github.com/stop-cran/learning-japanese-ru/issues/7#issuecomment-7673847469)
+    binds merge `186a3107` to the committed `w54-formal-handoff.json` and the exact
+    `words/訳.md` bytes, and returns `words/訳.md` to the formal-noun reservation.
   - The formal wave starts from those bytes. It treats `kanji/訳.md` as an owner too,
-    and restores the two recorded omissions to `articles/koto-wake-and-formal-nouns.md`
-    (from `kanji/訳.md` and `words/訳.md`).
+    preserves the existing guards, and restores the two recorded omissions to
+    `articles/koto-wake-and-formal-nouns.md` (from `kanji/訳.md` and `words/訳.md`).
 
 ## Next work queue
 
-Further waves need the owner's go-ahead: W59 is the last wave of this run. Recompute
+Further waves, including resuming W59, need the owner's go-ahead. Recompute
 every cohort on the then-current `main` before execution; the lists below are measured
 recommendations, not frozen scopes or accepted Russian bytes.
 
@@ -250,12 +245,14 @@ The tail is word-heavy, so keep measuring word-led alternatives. Source-changed 
 
 ### Grammar/article lane
 
-After W55, W57 and W59, 83 sets (2,329 exercises) and 58 articles remain. Next units, in
-this order:
+After W57, 86 sets (2,393 exercises) and 59 articles remain; finishing W59 would leave
+83 sets (2,329 exercises) and 58 articles. Next units, in this order:
+
+0. **Resume W59** (parked, above).
 
 1. **Formal nouns** (causes, time, conditions): 63 exercises and the whole 1,750-line
-   `articles/koto-wake-and-formal-nouns.md`, only after the W54 訳 precursor has merged.
-   - The precursor route is decided and implemented by W54.
+   `articles/koto-wake-and-formal-nouns.md`. The W54 訳 precursor has merged.
+   - The precursor route was decided and implemented by W54.
    - The rest is the W55 intake's recommended shape and still needs a coordinator ruling
      at handoff:
      - one author;
@@ -266,8 +263,8 @@ this order:
      checker-enforced absent→empty projection for exactly those IDs, or a separately
      approved tool decision. Eight of them are the time set's `tabi-*`/`occasion-*`
      items.
-2. **Quantity scope**: 52 exercises. It reuses the whole quantity article accepted in
-   W59 and restores only now-true presence prose. Do not pad it to 60.
+2. **Quantity scope**: 52 exercises. It needs W59 first: it reuses the whole quantity article
+   that W59 is to deliver and restores only now-true presence prose. Do not pad it to 60.
 3. **Feelings/manner**: 64 exercises, a 253-line article, 23 card links and seven
    extra-correct branches.
 
@@ -351,7 +348,7 @@ this order:
 
 ## Not done and unverified
 
-- W54, W57 and W59 were unfinished when this was written (see above).
+- W59 is parked before authoring (see above).
 - Program-level qualifications stand: `checkpointReady: false` and
   `targetChangedDuringBatch: true` in the progress report, plus the unreconciled
   guidance entries noted in recent closeouts.
