@@ -1,0 +1,116 @@
+{
+  "record": "W51 tooling freeze; no authoring, learner acceptance or publication acceptance",
+  "issue": "https://github.com/stop-cran/learning-japanese-ru/issues/240",
+  "baselineCommit": "869779517ff6eb433f8f560312a35b9d6f725a37",
+  "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "projectedW49ControllerCommit": "b6db1018b66a727842cfba78875ef366cfac364c",
+  "w49AcceptedRevision": null,
+  "inheritedBaseline": {
+    "command": "python -B -m unittest tools.test_w45_closure tools.test_w47_closure -q",
+    "toolCallId": "call_t8xHsitFYvF24QRcx1ktgEYe",
+    "exitCode": 0,
+    "tests": 34,
+    "summary": "Ran 34 tests in 0.077s\n\nOK"
+  },
+  "red": {
+    "command": "python -B -m unittest tools.test_w51_closure -q",
+    "outputCapture": "[local temporary path]",
+    "toolCallId": "call_nmPf62CglPzoYboXjP2yFdEp",
+    "exitCode": 1,
+    "tests": 23,
+    "failures": 23,
+    "reason": "W51 checker functions did not exist yet",
+    "privateLogRawSha256": "1eca087bc4a49583db6cdaafad4d027c0389d2dab18bc438ebb1921d72c9e3a7"
+  },
+  "intermediate": {
+    "command": "python -B -m unittest tools.test_w51_closure -q",
+    "outputCapture": "[local temporary path]",
+    "toolCallId": "call_KTAgyZmqVJ975sYWum2w1lQY",
+    "exitCode": 1,
+    "tests": 23,
+    "failures": 4,
+    "privateLogRawSha256": "9da780ae9e3f4dad848d380ef4bfff7d3094a32a8f73eebbed41f3d40a8e10b1",
+    "resolution": "Tightened clause and word boundaries for certainty, quotation and cancelled-plan negation; required the listener-directed category to retain its explicit no-raising actor/target constraint. Rejecting controls then passed."
+  },
+  "green": {
+    "command": "python -B -X utf8 -m unittest tools.test_w45_closure tools.test_w47_closure tools.test_w51_closure -q",
+    "toolCallId": "call_8TTUgu81sTqMem5shW6vV3IT",
+    "completedAt": "2026-12-13T02:35:31.491Z",
+    "exitCode": 0,
+    "tests": 57,
+    "summary": "Ran 57 tests in 0.101s\n\nOK"
+  },
+  "hermeticRun": {
+    "command": "python -B -X utf8 -",
+    "stdin": "import os,unittest\nos.environ['PATH']=''\nsuite=unittest.defaultTestLoader.loadTestsFromName('tools.test_w51_closure')\nresult=unittest.TextTestRunner(verbosity=1).run(suite)\nprint('W51_HERMETIC_WITHOUT_GIT',result.testsRun,'tests',len(result.failures),'failures',len(result.errors),'errors')\nraise SystemExit(not result.wasSuccessful())\n",
+    "toolCallId": "call_EOLnxXAaFnNma5q3LOWR6qie",
+    "exitCode": 0,
+    "tests": 23,
+    "summary": "W51_HERMETIC_WITHOUT_GIT 23 tests 0 failures 0 errors",
+    "boundary": "Hermetic unit fixtures run from the RU checkout with PATH empty. Immutable adoption integration still requires its explicitly pinned Git objects."
+  },
+  "immutableSourcePreflight": {
+    "command": "python -B -X utf8 [local temporary path]",
+    "toolCallId": "call_8TTUgu81sTqMem5shW6vV3IT",
+    "exitCode": 0,
+    "sourceBindingsChecked": 7,
+    "exercises": 64,
+    "sourceVocabularySpans": 166,
+    "acceptedAnswerOccurrences": 238,
+    "cuePartitions": 58,
+    "singletonPartitions": 52,
+    "sourceNext": 23,
+    "keptNext": 13,
+    "omittedNext": 10,
+    "omittedArticleOccurrences": 10,
+    "omittedArticleLedgerValues": 8,
+    "retainedArticleCardLinks": 7,
+    "ownerWrapperOccurrences": 4,
+    "newRuntimeFilesWritten": [],
+    "boundary": "Measured immutable source and projected owner inputs only. No proposed W51 learner or owner-wrapper bytes were written or accepted."
+  },
+  "pathHygiene": {
+    "scannedPaths": [
+      "docs/translation-batches/w51-closure-check.py",
+      "docs/translation-batches/w51-grammar-scope.json",
+      "docs/translation-batches/w51-span-changes.json",
+      "tools/test_w51_closure.py"
+    ],
+    "introducedFlags": [],
+    "limit": "Bounded filesystem-path-pattern scan, not a security audit"
+  },
+  "bindings": {
+    "docs/translation-batches/w51-closure-check.py": {
+      "rawBytes": 37579,
+      "rawSha256": "8833739ab0bce4471155a3e0573119b86dbb0f8b48cb7a4076915fffd5745dc1",
+      "CRLF": 0
+    },
+    "docs/translation-batches/w51-grammar-scope.json": {
+      "rawBytes": 97760,
+      "rawSha256": "22de9723ad133ebc3fd8d64d879f18e9ce5f272af39b736e76daac1408d4f273",
+      "CRLF": 0
+    },
+    "docs/translation-batches/w51-span-changes.json": {
+      "rawBytes": 76,
+      "rawSha256": "b456e8df5656712a6eb41497a99c918db55b9fb3c3be671a04508a6deec7314f",
+      "CRLF": 0
+    },
+    "tools/test_w51_closure.py": {
+      "rawBytes": 51210,
+      "rawSha256": "65cef319d7888dc7b36ccbaa697ffccfff59edb7acf5286426cabee78a3c9fc0",
+      "CRLF": 0
+    }
+  },
+  "authorGate": "awaiting parent W49 learner-acceptance signal",
+  "learnerGate": "awaiting parent W49 technical-reviewer completion signal",
+  "adoptionGate": "actual main after W49 merge",
+  "runtimeFilesAuthored": 0,
+  "spanExceptionsApproved": 0,
+  "limits": [
+    "Sentence-composition is bound provisionally to the unaccepted W49 controller; accepted predecessor bytes must be frozen before authoring.",
+    "Adoption must raw-compare accepted and published W49 owner bytes and obtain the same learner reviewer's recheck if replay changes them.",
+    "The tests are mechanical operation and provenance controls, not semantic acceptance.",
+    "No independent W51 learner or technical review, full project suite, reader check, device check or publication has occurred.",
+    "No historical checker was edited."
+  ]
+}
