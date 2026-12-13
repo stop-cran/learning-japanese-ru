@@ -1,0 +1,90 @@
+{
+  "batch": "W46",
+  "phase": "controller tooling preparation; no authored runtime or review acceptance",
+  "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "initialRussianMain": "8ded5ad6697db2f3cc88976502a644bb5448be63",
+  "projectedW44RuntimeHead": "78506c260da6785124d3c0fbcb15f89f5d3df34c",
+  "intake": {
+    "path": "docs/translation-batches/w46-intake.json",
+    "bytes": 148491,
+    "rawSha256": "6870f7fa31da1234f5f65db1a9f7e67919b8db4ffe14a0c25baa503d8b773634",
+    "runtimeObjects": 100,
+    "newKanji": 34,
+    "rawStrokes": 34,
+    "wordOwners": 32,
+    "wordWrappers": 32,
+    "prospectiveReviewedCurrentGain": 100,
+    "substantiveProseObjects": 34
+  },
+  "commands": [
+    {
+      "command": "python -X utf8 -B -m unittest discover -s tools -p test_w42_closure.py",
+      "exitCode": 0,
+      "tests": 14,
+      "purpose": "nearest published card-lane baseline"
+    },
+    {
+      "command": "python -X utf8 -B -m unittest discover -s tools -p test_w46_closure.py",
+      "exitCode": 1,
+      "tests": 13,
+      "purpose": "RED before implementation",
+      "failure": "all 13 tests failed with missing W46 closure implementation"
+    },
+    {
+      "command": "python -X utf8 -B -m unittest discover -s tools -p test_w46_closure.py",
+      "exitCode": 0,
+      "tests": 13,
+      "purpose": "GREEN after implementation"
+    },
+    {
+      "command": "python -X utf8 -B docs\\translation-batches\\w46-intake.py --output docs\\translation-batches\\w46-intake.json",
+      "exitCode": 0,
+      "purpose": "generate immutable-source freeze"
+    },
+    {
+      "command": "python -X utf8 -B -m unittest discover -s tools -p 'test_w4[026]_closure.py'",
+      "exitCode": 0,
+      "tests": 38,
+      "purpose": "W40/W42/W46 related regression controls"
+    },
+    {
+      "command": "git --no-pager diff --check",
+      "exitCode": 0,
+      "purpose": "working diff whitespace check"
+    }
+  ],
+  "additionalObservedChecks": {
+    "freezeRegenerationByteIdentical": true,
+    "all100SourceAndBaseRawIdentitiesMatchApprovedPrivateIntake": true,
+    "inMemoryWordReplayProbe": {
+      "owners": 32,
+      "errors": [],
+      "runtimeFilesWritten": 0
+    },
+    "introducedLocalPathFlagsInFivePreparedPublicFiles": 0,
+    "publicFilesAndIntakeLF": true
+  },
+  "rawDomainQualification": {
+    "path": "words/縄.md",
+    "actualGitRawSha256": "e498d97e9b8b2dba55b8310cd3034582827a1c5df50c12d3815a883c6c42c01b",
+    "historicalRawSha256": "f77c404b9f2144c92bdc3ffb051d274c41cdf590de8b717ad1da7c821df9b761",
+    "relation": "historical raw equals exact CRLF replay of current LF Git bytes",
+    "historyPolicy": "preserve immutable receipts and prior ledger evidence/adaptations; bind new wrapper to actual Git bytes"
+  },
+  "laneGates": {
+    "authorStarted": false,
+    "learnerReviewerStarted": false,
+    "authorRelease": "await parent W44 learner-acceptance signal and accepted title pool",
+    "learnerRelease": "await W44 technical reviewer completion",
+    "adoptionRelease": "actual main after W44 merge plus W46 independent learner acceptance",
+    "w47Disjointness": "parent to confirm before authoring"
+  },
+  "limits": [
+    "This receipt covers preparation and synthetic rejecting controls, not authored Russian lessons.",
+    "No learner or technical reviewer has accepted W46 runtime.",
+    "Full validator, corpus tests, ledger proof and final-manifest budget follow authored acceptance and adoption.",
+    "Private exact subprocess logs remain outside the repository; public path statements do not expose local paths.",
+    "The issue body was normalized to LF after its first private LF check failed; no non-LF body was handed off.",
+    "No checkpoint, device, paid media, ordinary RU activation or release authority."
+  ]
+}

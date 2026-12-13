@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "batch": "W46",
+  "finding": "W46-T1",
+  "controllerDisposition": "resolved",
+  "independentRecheck": "pending same-reviewer correction and final-delta clearance",
+  "reviewCommit": "44bf4e7a64a4b582aa636ec8d258f5f8c4e0a72f",
+  "reviewArtifacts": {
+    "w46-technical-review-001.md": "11ea48a10eb5a759d58861f277be970f2a41d114e53b9c002bc467715c48e5de",
+    "w46-technical-evidence-001.json": "a18f79f0f74d23fdb924538678018a7670fc23307bafa1435b82d2ee4854b0f5"
+  },
+  "rootCause": "The non-runtime scope predicate admitted every W46-prefixed artifact instead of a bounded set of authorized paths.",
+  "observedCandidateScopeViolation": false,
+  "correction": {
+    "predicate": "Exact ARTIFACTS membership replaces the W46 filename-prefix exception.",
+    "inventoryPaths": 25,
+    "existingArtifactPaths": 21,
+    "optionalPreviouslyAuthorizedPath": "docs/translation-batches/w46-author-reading-provenance-001.json",
+    "additionalBoundedPaths": [
+      "docs/translation-batches/w46-technical-resolution-001.json",
+      "docs/translation-batches/w46-technical-recheck-002.md",
+      "docs/translation-batches/w46-technical-recheck-002-evidence.json"
+    ],
+    "runtimeScopeChanged": false,
+    "generatedFilePhaseGateChanged": false,
+    "allowedPathGrantsAcceptanceOrPublicationAuthority": false
+  },
+  "correctedWorkingTreeRawSha256": {
+    "docs/translation-batches/w46-closure-check.py": "218c6436a7a235cf4678bc39513e443e3982c0461995725735eba7d2c4bf8b59",
+    "tools/test_w46_closure.py": "e8493f1bb0064e6a3a874f59809d63eb816573040e98b2f7e272e6aefb3009d8",
+    "docs/translation-batches/w46-tooling-contract.md": "52741058e194cade4ffb71f1519b56beab8e9f71681092711c8c6ac058eb5f99"
+  },
+  "regression": {
+    "test": "W46Closure.test_scope_rejects_unregistered_w46_prefixed_artifacts",
+    "mutations": [
+      "docs/translation-batches/w46-unexpected.json",
+      "docs/translation-batches/w46-unreviewed.py",
+      "docs/translation-batches/w46-technical-review-999.md",
+      "docs/translation-batches/w46-author-decisions.json.bak"
+    ],
+    "ledgerModes": [false, true],
+    "beforeFix": {"tests": 1, "subtestFailures": 8, "exitCode": 1},
+    "afterFixFocusedSuite": {"tests": 16, "failures": 0, "exitCode": 0},
+    "afterFixFullSuite": {"tests": 737, "failures": 0, "skips": 0, "seconds": 192.076, "exitCode": 0}
+  },
+  "preservation": {
+    "runtimeAndDecisionsRevision": "4bb4c7060a4ff7a7fa0cbbbb20921ceb67744f87",
+    "runtimeObjectsUnchanged": 100,
+    "decisionsUnchanged": true,
+    "learnerAcceptanceUnchanged": true,
+    "accountingUnchanged": true,
+    "manifestRawSha256": "f78a0e6cd07ddc81cdd4f06e098c7622af3f045c3b7285a7826413c3558eca14",
+    "progressRawSha256": "a74956401f90af96a309def8c4d5f02012bc63544094f5a2c4da22f32450f211",
+    "contentVersion": "2bbf92d9c6823cda"
+  },
+  "precommitChecks": {
+    "validator": {"errors": 0, "exitCode": 0},
+    "closure": {
+      "implementation": "Corrected working-tree checker, raw hash bound above; not the prior checker at the audited revision.",
+      "auditedRevision": "44bf4e7a64a4b582aa636ec8d258f5f8c4e0a72f",
+      "base": "869779517ff6eb433f8f560312a35b9d6f725a37",
+      "objects": 100,
+      "verifiedLedger": true,
+      "errors": [],
+      "exitCode": 0
+    },
+    "manifestAndProgressReplayByteIdentical": true,
+    "budgetAfterFinalManifest": {
+      "files": 7624,
+      "entries": 7633,
+      "retainedBytes": 27237970,
+      "inflatedBytes": 27256134,
+      "localZipBytes": 11953268,
+      "listeningTaskMediaBytes": 0
+    },
+    "diffCheckExitCode": 0
+  },
+  "limits": [
+    "The regression exercises the real scope predicate in both phases, not a synthetic Git-tree audit.",
+    "The original technical report and evidence remain unchanged.",
+    "No new learner-prose, stroke-visual, app, device, public-archive, media, activation or release claim.",
+    "This controller correction record is not independent technical or publication clearance."
+  ]
+}
