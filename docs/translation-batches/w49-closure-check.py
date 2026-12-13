@@ -401,8 +401,10 @@ def provenance_errors(receipt, cue_review, artifacts, reviewed, russian, pin):
         errors.append("candidate learner bytes differ from the independent review snapshot")
     if cue_review is None:
         return errors + ["missing independent cue registry provenance"]
-    if not cue_review.get("reviewer") or cue_review.get("reviewedRevision") != pin["revision"]:
-        errors.append("cue review must name the independent reviewer and accepted revision")
+    if (cue_review.get("reviewer") != pin["reviewer"]
+            or cue_review.get("reviewedRevision") != pin["revision"]
+            or cue_review.get("reviewedTree") != pin["tree"]):
+        errors.append("cue review must match the independent reviewer, accepted revision and tree")
     cue_evidence = cue_review.get("reviewEvidence") or []
     errors.extend(f"cue review evidence {p!r} is not committed" for p in cue_evidence if p not in artifacts)
     derived = cue_review.get("derivedFrom") or {}

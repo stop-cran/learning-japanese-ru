@@ -1,0 +1,292 @@
+{
+  "finding": "W49-T1",
+  "status": "controller-fixed-pending-retained-technical-recheck",
+  "workingBaseRevision": "64c541e5c61ffec160dee634d0db32fbed0b8b8e",
+  "retainedReviewer": "34e8423e-40b7-4c40-9b98-806f1024c0fa",
+  "cause": "Derived cue provenance checked only a nonempty reviewer and the revision; it did not compare reviewer/tree with the independent pin.",
+  "correction": "Compare derived reviewer, revision and tree with the existing exact pin. Extend the existing hermetic provenance fixture and four wrong/missing identity controls.",
+  "changedCode": {
+    "docs/translation-batches/w49-closure-check.py": {
+      "rawBytes": 35019,
+      "rawSha256": "90b08f1204eb38ba08eff60d005f930634eb90385c2260830f8ec87d6172e8cb"
+    },
+    "tools/test_w49_closure.py": {
+      "rawBytes": 47366,
+      "rawSha256": "ad8e7a5514c396c77a71f323fd8e74f59d4f681ce9f3d87f40adefcd5d42802e"
+    }
+  },
+  "testFirstCanonicalReturns": {
+    "225": {
+      "toolCallId": "call_mfFHdYev7kNFH0bQZWtm4g93",
+      "completionEventId": "9dd612e2-8197-4bc7-bf3b-55d1cd595e1e",
+      "eventLineRawSha256": "8c54d45ce76adf68b2e062a2ab4128f091c79d006eab10dcc58b2d6dc7ed0518",
+      "returnedUtf8Bytes": 2715,
+      "returnedUtf8Sha256": "643d7f578238b59e8fe921cafc140c9134535d05f0e68e51310939df208302cf",
+      "returnedLfSha256": "643d7f578238b59e8fe921cafc140c9134535d05f0e68e51310939df208302cf",
+      "shellId": "225",
+      "commandExitFromFooter": 1
+    },
+    "227": {
+      "toolCallId": "call_qs0TYSTbfgTDxbSHTHUaktgX",
+      "completionEventId": "8ef0c15a-8100-4e08-87d6-16c543a6bbc3",
+      "eventLineRawSha256": "0b7f53ae52ec47555f4ebe4f6ec31c511dedea17d2e120a7bf3eb3c15d95de6e",
+      "returnedUtf8Bytes": 160,
+      "returnedUtf8Sha256": "9bd4130a63d371064cf6d8d39ffa52ac162d0686d3f84ef4e60591594cabdb0c",
+      "returnedLfSha256": "9bd4130a63d371064cf6d8d39ffa52ac162d0686d3f84ef4e60591594cabdb0c",
+      "shellId": "227",
+      "commandExitFromFooter": 0
+    },
+    "w49-technical-fix-suite-001": {
+      "toolCallId": "672f3f56-b551-4da4-99c8-9f58f173eda8",
+      "completionEventId": "2939f784-814f-4819-a713-a452d402799b",
+      "eventLineRawSha256": "e37ef1c18102f0a0d9564f5defc83815737c473bfeb862e6c0997f4b7d1d25b9",
+      "returnedUtf8Bytes": 166,
+      "returnedUtf8Sha256": "65d9692f22da22b0ed53b1aef69ce6610074d54abab70d104e21e51b1f07359a",
+      "returnedLfSha256": "65d9692f22da22b0ed53b1aef69ce6610074d54abab70d104e21e51b1f07359a",
+      "shellId": "w49-technical-fix-suite-001",
+      "commandExitFromFooter": 0
+    }
+  },
+  "redFailures": 3,
+  "focusedTests": 20,
+  "fullSuiteTests": 757,
+  "fullClosureRejectingControls": [
+    {
+      "field": "reviewer",
+      "value": "wrong-reviewer",
+      "errors": [
+        "cue review must match the independent reviewer, accepted revision and tree"
+      ],
+      "verifiedLedger": false
+    },
+    {
+      "field": "reviewer",
+      "value": null,
+      "errors": [
+        "adoption requires an independently reviewed exact cue registry",
+        "cue review must match the independent reviewer, accepted revision and tree"
+      ],
+      "verifiedLedger": false
+    },
+    {
+      "field": "reviewedTree",
+      "value": "0000000000000000000000000000000000000000",
+      "errors": [
+        "cue review must match the independent reviewer, accepted revision and tree"
+      ],
+      "verifiedLedger": false
+    },
+    {
+      "field": "reviewedTree",
+      "value": null,
+      "errors": [
+        "cue review must match the independent reviewer, accepted revision and tree"
+      ],
+      "verifiedLedger": false
+    }
+  ],
+  "correctActualCandidateClosurePassed": true,
+  "commands": [
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "-B",
+        "tools\\validate.py"
+      ],
+      "exitCode": 0,
+      "stdout": "0 error(s)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "-B",
+        "tools\\build_manifest.py"
+      ],
+      "exitCode": 0,
+      "stdout": "manifest.json: 7619 files incl. 3 images, 2 scene catalogs, 0 listening passages, 0 curriculum catalogs, 0 listening tasks, version e101a0d5cba758a7\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "-B",
+        "tools\\translation_progress.py",
+        "report",
+        "--before",
+        "docs\\translation-batches\\w1-en-6af98cb-inventory.json",
+        "--after",
+        "docs\\translation-batches\\w1-en-d63eadf-inventory.json",
+        "--ledger",
+        "docs\\translation-tracking.json",
+        "--output",
+        "[local temporary path]"
+      ],
+      "exitCode": 0,
+      "stdout": "report: [local temporary path]\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "-B",
+        "tools\\grammar_vocabulary.py",
+        "check",
+        "--require-complete"
+      ],
+      "exitCode": 0,
+      "stdout": "Vocabulary coverage: 895/895 reviewed prompts; stage=pilot\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "-B",
+        "tools\\check_content_budget.py"
+      ],
+      "exitCode": 0,
+      "stdout": "{'files': 7628, 'entries': 7637, 'retainedBytes': 27507236, 'inflatedBytes': 27525400, 'localZipBytes': 11988961, 'listeningTaskMediaBytes': 0}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "--no-pager",
+        "cat-file",
+        "-e",
+        "d63eadfadc0f2615c8266870c5c8a3d61ddf273f^{commit}"
+      ],
+      "exitCode": 128,
+      "stdout": "",
+      "stderr": "fatal: Not a valid object name d63eadfadc0f2615c8266870c5c8a3d61ddf273f^{commit}\n"
+    },
+    {
+      "command": [
+        "git",
+        "--no-pager",
+        "cat-file",
+        "-e",
+        "ba51a7ca1f8d9a3a61d066e3a01f1524ce61dc4e^{commit}"
+      ],
+      "exitCode": 128,
+      "stdout": "",
+      "stderr": "fatal: Not a valid object name ba51a7ca1f8d9a3a61d066e3a01f1524ce61dc4e^{commit}\n"
+    },
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "-B",
+        "-m",
+        "unittest",
+        "tools.test_w49_closure"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "....................\n----------------------------------------------------------------------\nRan 20 tests in 0.022s\n\nOK\n"
+    },
+    {
+      "command": [
+        "git",
+        "--no-pager",
+        "diff",
+        "--check"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "budgetAfterManifestGeneration": {
+    "files": 7628,
+    "entries": 7637,
+    "retainedBytes": 27507236,
+    "inflatedBytes": 27525400,
+    "localZipBytes": 11988961,
+    "listeningTaskMediaBytes": 0
+  },
+  "acceptedLearnerRevision": "ba51a7ca1f8d9a3a61d066e3a01f1524ce61dc4e",
+  "acceptedLearnerTree": "728977276a71b0c29276a876a79817587e3e2578",
+  "allFourteenRuntimeFilesRawEqualAccepted": true,
+  "unchangedIntegrationAndGeneratedFiles": [
+    "manifest.json",
+    "docs/translation-progress.json",
+    "docs/translation-tracking.json",
+    "docs/grammar-vocabulary-review.json"
+  ],
+  "qualifiedTechnicalEvidence": {
+    "independentPrivateOriginal": {
+      "rawBytes": 260501,
+      "rawSha256": "76ea4606fdc5c8aadaa16bb22851e82f352ed959f3f15a624adb4d9c17037390"
+    },
+    "pathReplacements": [
+      {
+        "pointer": "/checks/controllerCanonicalReturns/0/startArguments/command",
+        "occurrences": 1,
+        "originalValueUtf8Sha256": "f79bc91a81296afe54ec07b8d3bdecf0838065e9d60845a1300cd94739eee57c",
+        "qualifiedValueUtf8Sha256": "a04e2e24cf2535b8a6d61d40574b1c6325d04eb3e3a402c34f3db407d7d72097"
+      },
+      {
+        "pointer": "/checks/controllerCanonicalReturns/1/decodedActualStdout/2/stdout",
+        "occurrences": 1,
+        "originalValueUtf8Sha256": "025168cead8c3d0a639485e68a0427248ba903f2d0fd34feb9f2c4732b79a845",
+        "qualifiedValueUtf8Sha256": "a22e5b3dd4a2b79691d64a088bbb58339a176370b39619b0604d47db3cdf3508"
+      },
+      {
+        "pointer": "/reproductionScript",
+        "occurrences": 1,
+        "originalValueUtf8Sha256": "286534073391cfbd69558fc77d53d33497f5e4f3ec56f4fbaefedf4e40e3a313",
+        "qualifiedValueUtf8Sha256": "13867778ceabac901b739870c5bde772a4b4e62fce680d1cc1dd5e79b55fcf1e"
+      }
+    ],
+    "replacement": "[local temporary path]",
+    "equivalentPythonLiteralEscaping": {
+      "pointer": "/reproductionScript",
+      "occurrences": 1,
+      "astLiteralEvalEqual": true,
+      "reason": "An escaped relative Python path literal uses equivalent hexadecimal backslash escapes to avoid a false UNC-path flag."
+    },
+    "limits": "This is a qualified public copy, not the independent original or raw canonical-return bytes. Local roots need substitution before replay; private original bytes remain unchanged.",
+    "qualificationOrder": [
+      "equivalentPythonLiteralEscaping",
+      "pathReplacements"
+    ],
+    "valueHashDomain": "Original value hashes name the independent private JSON string before either qualification. Qualified value hashes name the final public string after both steps."
+  },
+  "controllerExecutionQualifications": [
+    "The first binding-helper run stopped before writes at an unrelated non-text list_issue_artifacts result. Controller bindings now select only PowerShell/read-PowerShell events; raw event-line and return hashes are preserved, and filtered line indices are not claimed.",
+    "An oversized metadata-summary return and an initial pattern-label-only probe were not used as full-reading or path-hygiene evidence. Bounded reads and actual regex-value scans replaced them."
+  ],
+  "limits": [
+    "No learner or independent-original edits; no new broad learner review.",
+    "Closure controls used updated working checker code with immutable candidate inputs; post-commit closure remains separate.",
+    "Final clearance and parent-controlled publication remain pending."
+  ],
+  "hermeticEnvironment": {
+    "commandIndicesZeroBased": [
+      5,
+      6,
+      7
+    ],
+    "GIT_OBJECT_DIRECTORY": "empty temporary directory",
+    "GIT_ALTERNATE_OBJECT_DIRECTORIES": "unset",
+    "expectedObjectProbeExits": [
+      128,
+      128
+    ],
+    "testExitCode": 0,
+    "tests": 20,
+    "temporaryDirectoryRemovedBeforeHelperCompletion": true
+  }
+}
