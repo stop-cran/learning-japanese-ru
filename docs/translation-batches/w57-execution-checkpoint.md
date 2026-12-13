@@ -28,8 +28,9 @@ reserved paths are in [w57-grammar-scope.json](w57-grammar-scope.json).
 | Preserved targeted recheck | `a93005c9d7c27e39d26061e7e9173e9f236d3749` | `f2b0404ab132a478f8639cb86c107bd348a757ba` |
 | Author correction 003 | `a0ee606071c10505a1091e817224ccf64988b724` | `05ff7b8092c6f7c6b7014a04cb6aab8ecd7b1400` |
 | Author correction 004 | `8994116ebbb7d5ecac4ead84af2ab4403ffe526e` | `d352a52758a13d117de87ce6d05693707b042e8f` |
+| Combined slice-three corrections | `6efb51a802d9a6ba7df2e496e0b6e7f4d906de9d` | `db320d4d72e0b4c759ee6b6d76f8a12d433c173b` |
 
-All ten have recorded local verification with signature status `G` and key
+All eleven have recorded local verification with signature status `G` and key
 `9D94B9D311BD26A7`; no remote verification is claimed. The first combined commit has
 the support and runtime commits as its two parents. The second combines
 the signed takeover checkpoint `749dd2334d67076d216ffd043f3df6db0fc2c413`
@@ -37,8 +38,13 @@ with author correction 002. These are exact-tree
 mappings, not claims that a reviewer read a subsequently created commit.
 See [w57-signed-checkpoints.json](w57-signed-checkpoints.json) and
 [w57-tooling-contract.json](w57-tooling-contract.json) for observed commands,
-exit codes, hash domains and historical qualifications; the new mapping is in
-[w57-correction-002-checkpoint.json](w57-correction-002-checkpoint.json).
+exit codes, hash domains and historical qualifications. The earlier mapping is in
+[w57-correction-002-checkpoint.json](w57-correction-002-checkpoint.json);
+[the combined slice-three mapping](w57-slice-03-signed-checkpoint.json)
+binds the controller's actual signing return, all three raw-identical author-004
+runtime files and the committed closure. Its two parents are `a93005c9` and
+`8994116e`. The root controller journal identifies its session through the
+recorded `session.start`; no absent `ownerNativeSessionId` field is invented.
 
 Only these three runtime files are authorized:
 
@@ -145,7 +151,9 @@ two-test RED, 69-test related GREEN and 32-test hermetic run.
 The next steps use the same retained reviewer, not a replacement:
 
 1. Recheck the five corrected fields, exact auxiliary removal/function
-   segmentation and retained controls on the combined signed snapshot.
+   segmentation and retained controls on signed `6efb51a8`, tree `db320d4d`.
+   This is assigned as retained-reviewer turn 4 / recheck 002; its result is
+   not yet accepted in this checkpoint.
 2. Obtain the same reviewer's whole-scope seal, complete vocabulary proposal,
    cue registry and exact revision/tree/hash attribution.
 
@@ -202,9 +210,16 @@ as `2cf9fa7238659d13c594265ebc6eb0ca080ab954`
 the lane-order prerequisite, **not W57 learner acceptance**. The coordinator
 then reported W52 merged as `d63d88111ac12a029980c243d4ed2ace71508ee2`
 ([#255](https://github.com/stop-cran/learning-japanese-ru/pull/255)).
-The latest coordinator-reported main is the docs-only takeover merge
+The coordinator also reported the docs-only takeover merge
 `fad4d1efc5d69afa273d812aef3333a795110a91`
 ([#256](https://github.com/stop-cran/learning-japanese-ru/pull/256)).
+The latest report is W54 main
+`186a3107c105c34022cd07d892c3c9f58d1af056`
+([#257](https://github.com/stop-cran/learning-japanese-ru/pull/257)).
+Adoption must use that commit or a later actual main, not `fad4d1ef`.
+The exact coordinator message and source-call binding are preserved in the
+combined slice-three mapping; the report is not a substitute for fetching
+and checking actual ancestry.
 Actual fetch/ancestry verification and adoption have not happened.
 The scope now records the already-released technical gate as
 `w55TechnicalClearedTree` = `d3dd15d8b123fb4284c831bdbdc6da3b9ef59bf0`;
@@ -221,9 +236,11 @@ The coordinator also reported a takeover backup of
 That is a branch backup, not a PR or runtime publication. Continue with signed
 checkpoints and ask the coordinator to fast-forward that backup; never rewrite
 or force-push the published history.
+The combined `6efb51a8` checkpoint has been sent for fast-forward backup;
+this record does not yet have a confirmation of that newer remote head.
 
 After learner acceptance, reconcile against actual `origin/main`, preserving
-all other lanes. Verify W55 ancestry and exact three-path disjointness again.
+all other lanes. Verify W55, W52 and W54 ancestry and exact three-path disjointness again.
 Recompute real tracking, progress, nested reading counts and manifest from
 that tree; do not add projected totals. The manifest at this checkpoint is
 still the draft baseline's manifest, not a generated W57 publication package.
