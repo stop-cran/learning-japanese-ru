@@ -97,6 +97,31 @@ def guard_evidence_errors(read):
             if (data := read(review)) is None or digest(data) != expected]
 
 
+def guard_finding_errors(read):
+    """Each registered finding ID and confidence must name the independent finding for the same card and value."""
+    findings = {}
+    for review in sorted({entry["review"] for values in GUARD_AMENDMENTS.values() for entry in values}):
+        try:
+            result = json.loads(read(review) or b"{}")
+        except ValueError:
+            result = {}
+        rows = result.get("findings", []) if isinstance(result, dict) else []
+        findings.update({(review, row.get("id")): row for row in rows if isinstance(row, dict)})
+    errors = []
+    for path, values in sorted(GUARD_AMENDMENTS.items()):
+        for entry in values:
+            row = findings.get((entry["review"], entry.get("finding")), {})
+            if ((row.get("owner"), row.get("value"), str(row.get("location", "")).split(":")[0], row.get("confidence"))
+                    != (path.split("/", 1)[1][:-3], entry["value"], path, entry.get("confidence"))):
+                errors.append(f"{path}: Russian guard {entry['value']} finding or confidence differs from independent review")
+    return errors
+
+
+def report_pin_errors(receipt):
+    return [] if receipt.get("reviewReportCommit") == REVIEW_REPORT_COMMIT else [
+        "receipt independent report commit differs"]
+
+
 def replay(path, base, sites):
     """Replay frozen text sites in reverse order; existing links, images and code stay protected."""
     lines = base.decode().splitlines(keepends=True)
@@ -339,18 +364,16 @@ def audit(revision, decisions_revision, base=BASE, ledger=False):
                                          row.get("ruHunks", ()), path in FALSE_PRESENCE)
         rows[path] = row
         errors += checks
-    errors += guard_evidence_errors(
-        lambda review: git("cat-file", "blob", f"{revision}:{review}") if review in git(
-            "ls-tree", "-r", "--name-only", revision, "--", review).decode().splitlines() else None)
+    read_review = lambda review: git("cat-file", "blob", f"{revision}:{review}") if review in git(
+        "ls-tree", "-r", "--name-only", revision, "--", review).decode().splitlines() else None
+    errors += guard_evidence_errors(read_review) + guard_finding_errors(read_review)
     if ledger:
         if REVIEW_REPORT_COMMIT is None:
             raise ValueError("independent learner report is not pinned; adoption is not authorized by this proof")
         I["full"](REVIEW_REPORT_COMMIT)
         receipt, acceptance = load(revision, RECEIPT), load(revision, ACCEPTANCE)
         independent = load(REVIEW_REPORT_COMMIT, ACCEPTANCE)
-        errors += acceptance_errors(base, rows, receipt, acceptance, independent)
-        if receipt.get("reviewReportCommit") != REVIEW_REPORT_COMMIT:
-            errors.append("receipt independent report commit differs")
+        errors += acceptance_errors(base, rows, receipt, acceptance, independent) + report_pin_errors(receipt)
         if decisions_revision != independent["decisionsRevision"]:
             errors.append("supplied decisions revision differs from independent review")
         for path in (ACCEPTANCE, *(f"docs/translation-batches/{independent[key]}"

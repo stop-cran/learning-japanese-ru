@@ -1,6 +1,7 @@
 """W50 controls for text-site wrappers, prose owners, new words and independent adoption."""
 from copy import deepcopy
 from hashlib import sha256
+import json
 from pathlib import Path
 import runpy
 import unittest
@@ -102,6 +103,18 @@ class W50Closure(unittest.TestCase):
             with self.subTest(before=before):
                 self.assertTrue(check(good.replace(before.encode(), after.encode()))[0])
 
+    def test_prose_owner_with_a_prose_only_source_delta_must_change(self):
+        meta, ru = (("kanji", "官"), ("title", "official")), (("kanji", "官"), ("title", "чиновник"))
+        accepted, target = card(meta, "An official.\n"), card(meta, "An official; a government organ.\n")
+        base = card(ru, "Чиновник.\n")
+        check = lambda raw: self.check["check_owner"]("kanji/官.md", accepted, target, base, raw, {"kanji/官.md"})
+        errors, row = check(card(ru, "Чиновник; государственный орган.\n"))
+        self.assertEqual(errors, [])
+        self.assertTrue(row["changed"])
+        errors, row = check(base)
+        self.assertEqual(errors, ["kanji/官.md: source delta was not translated"])
+        self.assertFalse(row["changed"])
+
     def test_false_presence_sentence_and_new_availability_wording_are_rejected(self):
         path = "words/宴会.md"
         sentence = self.check["FALSE_PRESENCE"][path][1]
@@ -133,6 +146,11 @@ class W50Closure(unittest.TestCase):
                            ("titleSelfCheck", "Сверено.")):
             with self.subTest(key=key, value=value):
                 self.assertTrue(check(good | {key: value}))
+        for source_hunks in ([], [hunks[0] | {"targetRange": [4, 7], "reason": "Сдвиг."}],
+                             [hunks[0] | {"op": "insert", "reason": "Другая операция."}], good["sourceHunks"] * 2):
+            with self.subTest(sourceHunks=source_hunks):
+                self.assertEqual(check(good | {"sourceHunks": source_hunks}),
+                                 ["words/往復.md: exact source hunks not covered"])
         link_only = {key: good[key] for key in ("disposition", "sourceHunks")}
         self.assertEqual(check(link_only, "link-only", False), [])
         self.assertTrue(check(link_only | {"ruHunks": good["ruHunks"]}, "link-only", False))
@@ -205,6 +223,11 @@ class W50Closure(unittest.TestCase):
         for key in ("sourceCommit", "sourceRawSha256", "sourceSha256", "ruSha256", "ruRawSha256", "ruGitRawSha256"):
             self.assertTrue(check(record | {key: "wrong"}))
         self.assertEqual(check(record | {"ruGitRawSha256": digest(base)}), [])
+        carriage = base.replace(b"\n", b"\r\n")
+        intake["RAW_DOMAIN_QUALIFICATIONS"]["words/おばあさん.md"] = {
+            "gitRawSha256": digest(carriage), "historicalRawSha256": digest(carriage.replace(b"\n", b"\r\n"))}
+        self.assertEqual(check(record | {"ruRawSha256": digest(carriage.replace(b"\n", b"\r\n"))}, data=carriage),
+                         ["words/おばあさん.md: accepted source or Russian byte domain differs"])
 
     def test_registered_guard_needs_exact_value_position_target_and_evidence(self):
         source = card((("kanji", "趣"), ("title", "elegance"), ("quiz_exclusions", "[旨, 味]"),
@@ -226,6 +249,33 @@ class W50Closure(unittest.TestCase):
         self.assertEqual(evidence(lambda path: b"review" if path == review["review"] else None), [])
         self.assertTrue(evidence(lambda path: b"changed"))
         self.assertTrue(evidence(lambda path: None))
+
+    def test_registered_guard_index_follows_retained_guards_and_value_is_never_a_distractor(self):
+        def source(distractors):
+            return card((("kanji", "趣"), ("title", "elegance"), ("quiz_exclusions", "[旨, 味]"),
+                         ("distractors", distractors)), "趣\n")
+
+        def russian(raw, guards):
+            return raw.replace(b"title: elegance", "title: изящество".encode()).replace(
+                "[旨, 味]".encode(), guards.encode())
+
+        present = {f"kanji/{char}.md" for char in "趣味品嫌誇"}
+        entry = {"review": "docs/translation-batches/review.json", "reviewRawSha256": sha256(b"review").hexdigest(),
+                 "value": "品", "position": 1, "reason": "Synthetic approval fixture, not a real W50 ruling."}
+        self.check["GUARD_AMENDMENTS"].clear()
+        self.check["GUARD_AMENDMENTS"]["kanji/趣.md"] = [entry]
+        error = "kanji/趣.md: Russian guard 品 no longer fits its approved position or target"
+        check = lambda raw, src, inventory=present: self.check["new_card"]("kanji/趣.md", src, raw, inventory)[0]
+        allowed = source("[嫌, 誇]")
+        self.assertEqual(check(russian(allowed, "[味, 品]"), allowed), [])
+        self.assertIn(error, check(russian(allowed, "[品]"), allowed, present - {"kanji/味.md"}))
+        for position in (0, 2):
+            entry["position"] = position
+            with self.subTest(position=position):
+                self.assertIn(error, check(russian(allowed, "[味, 品]"), allowed))
+        entry["position"] = 1
+        distractor = source("[嫌, 品]")
+        self.assertIn(error, check(russian(distractor, "[味, 品]"), distractor))
 
     def test_approved_guards_append_exact_values_after_the_retained_source_guards(self):
         # Pinned EN source guard lists; 憂, 旨 and 粋 have no Russian card, so W8 omits them.
@@ -274,6 +324,23 @@ class W50Closure(unittest.TestCase):
         self.assertEqual(evidence(lambda requested: raw if requested == path else None), [])
         self.assertTrue(evidence(lambda requested: raw + b"\n" if requested == path else None))
         self.assertTrue(evidence(lambda requested: None))
+        findings, registry = self.check["guard_finding_errors"], self.check["GUARD_AMENDMENTS"]
+        read = lambda requested: raw if requested == path else None
+        self.assertEqual(findings(read), [])
+        self.assertEqual(len(findings(lambda requested: None)), 8)
+        changed = raw.replace(b'"confidence": "high"', b'"confidence": "medium"', 1)
+        self.assertNotEqual(changed, raw)
+        self.assertEqual(findings(lambda requested: changed if requested == path else None),
+                         ["kanji/弐.md: Russian guard 二 finding or confidence differs from independent review"])
+        for owner, index, key, value in (("kanji/弐.md", 0, "finding", "F2"), ("kanji/弐.md", 0, "confidence", "medium"),
+                                         ("kanji/趣.md", 1, "finding", "F4"), ("words/壇.md", 0, "confidence", "high"),
+                                         ("words/叙情.md", 0, "finding", None)):
+            original = registry[owner][index]
+            registry[owner][index] = original | {key: value}
+            with self.subTest(owner=owner, key=key, value=value):
+                self.assertEqual(findings(read), [f"{owner}: Russian guard {original['value']} finding or confidence "
+                                                  "differs from independent review"])
+            registry[owner][index] = original
 
     def test_ledger_preserves_other_lanes_history_and_drops_the_stale_omission(self):
         path = "words/うるさい.md"
@@ -300,6 +367,12 @@ class W50Closure(unittest.TestCase):
             self.assertTrue(self.check["ledger_errors"](base, bad, rows, receipt))
         self.assertTrue(self.check["ledger_errors"](base, current, rows, {"reviewEvidence": ["review"], "records": {
             path: {"adaptations": ["W48: wrong lane"]}}}))
+        for notes in (["W48: wrong lane"], ["W50: exact wrapper", "W48: wrong lane"], [], ["W50: exact wrapper", 50]):
+            other = {"reviewEvidence": ["review"], "records": {path: {"adaptations": notes}}}
+            with self.subTest(notes=notes):
+                matching = self.check["expected_ledger"](base, rows, other)
+                self.assertEqual(self.check["ledger_errors"](base, matching, rows, other),
+                                 [f"{path}: missing W50 adaptation"])
 
     def test_scope_is_an_exact_inventory_and_rejects_other_lanes(self):
         allowed = self.check["allowed"]
@@ -345,6 +418,64 @@ class W50Closure(unittest.TestCase):
         for key, value in (("checkpointReady", True), ("checkpointAuthority", "granted"),
                            ("deviceMediaReleaseOrOrdinaryActivationApproval", True)):
             self.assertTrue(check(receipt | {"authority": receipt["authority"] | {key: value}}, acceptance))
+
+    def test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree(self):
+        path, asset = "kanji/煩.md", "strokes/煩.json"
+        rows = {name: {key: "h" for key in self.check["HASHES"]} for name in (path, asset)}
+        facets = {"correctness": "CLEAN", "coverage": "CLEAN", "Russian": "CLEAN"}
+        independent = {"acceptedRevision": "a" * 40, "decisionsRevision": "d" * 40,
+                       "reviewerSessionId": "independent-reviewer", "reviewedPaths": [path],
+                       "verifiedAssets": {asset: "h"}, "verdict": "accepted-qualified", "verdicts": facets,
+                       "findingDispositions": [{"findingId": "F1", "status": "resolved"}],
+                       "qualifications": ["No device test."]}
+        receipt = {"sourceCommit": self.check["SOURCE"], "publishedBaseline": "b" * 40,
+                   "acceptanceRevision": "a" * 40, "decisionsRevision": "d" * 40,
+                   "reviewerSessionId": "independent-reviewer", "verdict": "accepted-qualified",
+                   "learnerFacets": facets, "findingDispositions": independent["findingDispositions"],
+                   "qualifications": independent["qualifications"], "records": rows,
+                   "reviewEvidence": [self.check["RECEIPT"], self.check["ACCEPTANCE"]],
+                   "authority": {"checkpointReady": False, "checkpointAuthority": None,
+                                 "deviceMediaReleaseOrOrdinaryActivationApproval": False}}
+
+        def check(receipt_changes, independent_changes):
+            pinned = independent | independent_changes
+            return self.check["acceptance_errors"]("b" * 40, rows, receipt | receipt_changes, deepcopy(pinned), pinned)
+
+        self.assertEqual(check({}, {}), [])
+        scope = "70-lesson learner or 30-asset mechanical scope differs"
+        missing = "independent learner acceptance missing"
+        baseline = "receipt source or published baseline differs"
+        cited = "receipt must cite itself and independent acceptance"
+        contradicts = "receipt {} contradicts the independent disposition"
+        identities = "receipt runtime identities differ"
+        for receipt_changes, independent_changes, expected in (
+                ({}, {"reviewedPaths": []}, scope), ({}, {"reviewedPaths": [path, "kanji/嗣.md"]}, scope),
+                ({}, {"verifiedAssets": {}}, scope), ({}, {"verifiedAssets": {asset: "changed"}}, scope),
+                ({"reviewerSessionId": ""}, {"reviewerSessionId": ""}, missing),
+                ({"verdict": "not-accepted"}, {"verdict": "not-accepted"}, missing),
+                ({"sourceCommit": "c" * 40}, {}, baseline), ({"publishedBaseline": "c" * 40}, {}, baseline),
+                ({"reviewEvidence": [self.check["RECEIPT"]]}, {}, cited),
+                ({"reviewEvidence": [self.check["ACCEPTANCE"]]}, {}, cited),
+                ({"reviewerSessionId": "other-reviewer"}, {}, contradicts.format("reviewerSessionId")),
+                ({"verdict": "accepted"}, {}, contradicts.format("verdict")),
+                ({"learnerFacets": facets | {"Russian": "NEEDS FIX"}}, {}, contradicts.format("learnerFacets")),
+                ({"findingDispositions": []}, {}, contradicts.format("findingDispositions")),
+                ({"qualifications": []}, {}, contradicts.format("qualifications")),
+                ({"records": {path: rows[path]}}, {}, identities),
+                ({"records": rows | {path: rows[path] | {"ruRawSha256": "changed"}}}, {}, identities),
+                ({"records": rows | {"kanji/嗣.md": rows[path]}}, {}, identities)):
+            with self.subTest(receipt=receipt_changes, independent=independent_changes):
+                self.assertEqual(check(receipt_changes, independent_changes), [expected])
+
+    def test_adopted_receipt_binds_the_pinned_independent_report_commit(self):
+        receipt = json.loads((SCRIPT.parents[2] / self.check["RECEIPT"]).read_text(encoding="utf-8"))
+        pin = self.check["report_pin_errors"]
+        self.assertRegex(self.check["REVIEW_REPORT_COMMIT"], r"^[0-9a-f]{40}$")
+        self.assertEqual(pin(receipt), [])
+        for value in ("0" * 40, None):
+            with self.subTest(value=value):
+                self.assertEqual(pin(receipt | {"reviewReportCommit": value}),
+                                 ["receipt independent report commit differs"])
 
 
 if __name__ == "__main__":
