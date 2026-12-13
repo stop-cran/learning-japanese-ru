@@ -21,7 +21,7 @@ INTAKE_HASH = "6870f7fa31da1234f5f65db1a9f7e67919b8db4ffe14a0c25baa503d8b773634"
 DECISIONS = "docs/translation-batches/w46-author-decisions.json"
 RECEIPT = "docs/translation-batches/w46-reviewed-source.json"
 ACCEPTANCE = "docs/translation-batches/w46-learner-acceptance.json"
-REVIEW_REPORT_COMMIT = None
+REVIEW_REPORT_COMMIT = "5e1f05c6607b8aaae60e859e7fbf599d752c787e"
 # Exact parent-approved values only; each entry binds position and independent evidence.
 GUARD_AMENDMENTS = {
     "kanji/秀.md": [{
