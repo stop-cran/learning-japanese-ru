@@ -1,0 +1,3981 @@
+{
+  "schemaVersion": 1,
+  "wave": "W57",
+  "slice": 2,
+  "status": "Historical initial slice-2 report plus later correction/adjudication records; targeted recheck is pending",
+  "projection": "Parsed-value LF public projection, not raw-original artifacts or a new review. Two source-side commentary suffixes are excluded explicitly.",
+  "originalArtifacts": {
+    "report": {
+      "file": "w57-learner-slice-02-report.json",
+      "bytes": 9645,
+      "sha256": "9201ca9a4e68185e9aae7962ae16da68f8eb4840bedf5a72fc135f38b7b5d3fa",
+      "LF": true
+    },
+    "coverage": {
+      "file": "w57-learner-slice-02-coverage.json",
+      "bytes": 23747,
+      "sha256": "1d5eefcb83d19db02f02b8dfe41f2a41094ecea8afa3e962057b1e96d7c90408",
+      "LF": true
+    },
+    "segmentation": {
+      "file": "w57-learner-slice-02-segmentation.json",
+      "bytes": 34444,
+      "sha256": "2d87bf31301a00084cbdb98806fd129fb3367a1762b4da39d9ffec8f71d1ebb9",
+      "LF": true
+    },
+    "cues": {
+      "file": "w57-learner-slice-02-cues.json",
+      "bytes": 28091,
+      "sha256": "607c72d7c7fabb5d8b99ba7e0f84037a715112900e274b944de9a5ad66cbc947",
+      "LF": true
+    }
+  },
+  "excludedPrivateCommentary": [
+    {
+      "pointer": "/report/findings/0/evidence",
+      "reason": "Private source-side commentary; all RU claim/evidence limits retained",
+      "originalFieldUtf8": {
+        "bytes": 270,
+        "sha256": "32e02e9aef88e65e1d57eef545a867fc09ee1247a2a2a97fcb1b00f3f5b9d9df"
+      },
+      "excludedSuffixUtf8": {
+        "bytes": 85,
+        "sha256": "3781b552b4c66b5e0367fe1ba95bfe03269d491ef290fc3c9ad6e769d2d042dd"
+      }
+    },
+    {
+      "pointer": "/report/unverified/0/evidenceLimit",
+      "reason": "Private source-side commentary; all RU claim/evidence limits retained",
+      "originalFieldUtf8": {
+        "bytes": 282,
+        "sha256": "484d1909a265536e981bf38b671490395624adcd100823ebecf82fa48e8a5211"
+      },
+      "excludedSuffixUtf8": {
+        "bytes": 42,
+        "sha256": "a2e8232cbd504f795bd7091e742442b8311e9fabe3f687613640007e88eab539"
+      }
+    }
+  ],
+  "reviewerRecords": {
+    "report": {
+      "schemaVersion": 1,
+      "reviewer": "w57-hearsay-learner",
+      "status": "slice 2 reviewed; corrections and one exact-source claim remain open; not adoption",
+      "snapshotKind": "tree",
+      "reviewedRevision": null,
+      "reviewedTree": "14edbcc6376c368773717f25b6d4b5f7b8834af0",
+      "baselineCommit": "b6329de4c0f024fee0f26ffdb5787c43ef8ae842",
+      "sourceRevision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+      "includedChanges": "Only the immutable selected tree. No controller working-copy changes, later tooling snapshot or corrected candidate substituted.",
+      "scope": "Exercises 25-50, fever-absent through hot-spring-skin: complete prompts/cues, 157 taps, 70 accepted strings, 58 options/rationales, evidence and explanations; 11 relevant constructions, 5 relationships and all 3 applicable introduction groups; companion EN L99-146 mapped to actual RU L99-146. Full-prompt manual segmentation and source-order hidden/shown/prior-feedback observations retained. No slice 3 or owner-restoration review.",
+      "verdicts": {
+        "correctness": {
+          "status": "NEEDS FIX",
+          "reason": "F01 overstates a grammatical requirement; F03 misidentifies the assessed clause. U01 remains explicitly UNVERIFIED, not a certified alternative or CLEAN uniqueness claim."
+        },
+        "scopeCoverage": {
+          "status": "CLEAN",
+          "reason": "All assigned slice-2 learner fields and 157 occurrences were returned/read; 26 complete segmentations reproduce current spans. This is coverage of the assigned slice, not whole-set acceptance."
+        },
+        "russianComprehensibility": {
+          "status": "NEEDS FIX",
+          "reason": "F02 gives a misleading relation in Russian; F03's instruction points at the wrong end of the last sentence."
+        }
+      },
+      "findings": [
+        {
+          "id": "W57-L2-F01",
+          "status": "unresolved",
+          "severity": "medium",
+          "facet": "Japanese-rule correctness; carried feedback",
+          "location": "grammar/hearsay-naming-frames.json:2926; hearsay-naming-frames-kotatsu-def; options[tnw-reason].rationale",
+          "defect": "The rationale says reason というのは opens a new sentence «которое заканчивается на から», without qualification. This teaches a required ending, unlike the article's explicitly usual pattern.",
+          "consequence": "The learner carries this restriction into dog-walk-reason, whose valid reason sentence ends in のだ. Its earlier 来てから is temporal and is not final causal から.",
+          "correction": "Qualify the ending as usual, or explain the discourse position without requiring final から. Preserve the expected keys and all Japanese text/spans.",
+          "evidence": "Same selected tree: dog-walk-reason prompt/evidence/explanation/answer at L3167,3169-3171 explicitly use explanatory のだ and key tnw-reason; companion L125-126 says «обычно».",
+          "confidence": "high"
+        },
+        {
+          "id": "W57-L2-F02",
+          "status": "unresolved",
+          "severity": "minor",
+          "facet": "Russian comprehensibility of the Japanese relation",
+          "location": "grammar/hearsay-naming-frames.json:3456; hearsay-naming-frames-yamada-wedding; options[nitsuite].rationale",
+          "defect": "«結婚するらしい — не действие, касающееся Ямады-сан» confuses the topic of an action such as discussing with an event concerning a person. The marriage news plainly concerns Yamada.",
+          "consequence": "The distractor explanation offers an ordinary-Russian distinction that the actual sentence does not satisfy, obscuring why について is not the intended connector.",
+          "correction": "Explain that Yamada is the person whose marriage is reported, not the topic governed by an action such as 話す; といえば picks up the mentioned name to introduce related news. Do not claim the marriage does not concern Yamada.",
+          "evidence": "Full dialogue and the correct explanation in this object already identify Yamada's coming marriage. The same cue/article L134-135 describe the intended contrast as association versus what an action is about.",
+          "confidence": "high for the wording problem; medium for its learning impact"
+        },
+        {
+          "id": "W57-L2-F03",
+          "status": "unresolved",
+          "severity": "medium",
+          "facet": "Operational cue and feedback referent; both answer modes",
+          "location": "grammar/hearsay-naming-frames.json:4045-4047,4058; hearsay-naming-frames-hot-spring-skin; shared cue also L3682,3779,3852,3973",
+          "defect": "The cue asks about «напечатанное окончание японского предложения», but this sentence ends 本当かどうか分からない. The intended reported frame と言われている is internal, at [17,24), followed by が and the speaker's own uncertainty. Evidence and the 話し手 rationale repeat the misidentification.",
+          "consequence": "Before or after showing choices, the literal instruction points to the speaker's final uncertainty rather than the clause to which key 一般 applies. Earlier examples make the intended task guessable but do not repair the instruction.",
+          "correction": "Update all five copies of this exact shared cue together to identify the construction with 言う, not the whole sentence ending; e.g. «Найдите в японском тексте конструкцию с 言う и определите, чьё суждение она передаёт. Введите: …» with the same two symmetric category operands. In exercise 50 evidence/rationale identify the reported clause and distinguish the later uncertainty. Preserve partition membership, Japanese fields and accepted strings.",
+          "evidence": "Actual complete prompt L4045; key L4049; explanation L4048 correctly preserves «но правда ли это — не знаю». Five current cue copies have SHA256 677b82fda558d9de2e025495e1ee48ad097cbfd4aa8e3277173d84cd46b4b565.",
+          "retainedControls": "Keep 本当 [26,28) and 分からない [32,37), plus all six other taps. Removing these would conceal context rather than fix the assessed-clause reference. No #195 span removal/addition or gloss guard proposed.",
+          "confidence": "high"
+        }
+      ],
+      "unverified": [
+        {
+          "id": "W57-L2-U01",
+          "status": "UNVERIFIED",
+          "facet": "Exact-context distractor exclusion",
+          "location": "grammar/hearsay-naming-frames.json:2708; hearsay-naming-frames-hanami-meaning; options[toiu].rationale",
+          "claim": "The expected というのは definition is well supported, but the exact exclusion of という before the comma and long clause headed by こと was not independently established. A possible naming-noun-phrase analysis was considered, not verified.",
+          "consequenceIfConfirmed": "A legitimate completed answer could be rejected. This is not a confirmed invalid key or a certified extra answer.",
+          "needed": "Exact-context linguistic/usage evidence or explicit adjudication of the complete alternative, not a generic N + という + N formula or the presence of a comma alone. No Japanese/key change is proposed or authorized.",
+          "evidenceLimit": "Read Bunpro called, Bunpro というのは and Edewakaru というのは bodies/examples: they support naming/topic constructions but do not adjudicate this full alternative. Tae Kim fetch failed; search snippets were not accepted as proof."
+        }
+      ],
+      "optional": "none",
+      "retainedBoundaries": [
+        "No new span changes proposed. All 157 current spans, offsets/readings/headwords and zero card buttons retained; no auxiliary/function reclassification or Russian-only guard applied.",
+        "Symmetric role names, named insertion choices and accepted spelling/phrase variants are task operands, not automatically leakage. もう, numerals, やっぱり and 見て were evaluated against their actual operations; details and counterfactual controls are in the cue/segmentation files.",
+        "Article models, repeated same-key blocks and prior feedback strongly scaffold these items. No independence, transfer, proficiency, native-speaker or learning-effectiveness claim follows from 26 files/items.",
+        "Slice-1 F01/F02 are coordinator-accepted corrections awaiting a supplied corrected-tree recheck. Their four original CRLF artifacts are unchanged and neither finding is marked resolved here."
+      ],
+      "limits": [
+        "Editorial source-order replay only, not a running reader or Android/device test; metadata display was not observed.",
+        "No new full-corpus, prerequisite-graph, owner-article, publication or native review. Slice 3 and final seal remain unperformed.",
+        "Read coverage names actual complete field projections and successful bounded ranges. The first exercise-25 hidden read's pre-compaction shell ID is unavailable; a later repeat is labeled bookkeeping, not blind replay. Live-page extraction did not include omitted dynamic widgets.",
+        "Immutable Japanese comparisons and artifact checks are mechanical evidence, not semantic acceptance. New cue/feedback bytes require new context-hash review.",
+        "Raw Git/file hashes, constructed excerpt/return hashes and actual transport wrappers are distinct. No actual transport-wrapper hash is claimed."
+      ],
+      "artifacts": [
+        "w57-learner-slice-02-report.json",
+        "w57-learner-slice-02-coverage.json",
+        "w57-learner-slice-02-segmentation.json",
+        "w57-learner-slice-02-cues.json"
+      ],
+      "stop": "Slice 2 only. Await the next instruction to this retained reviewer. No repository edits, init/apply, signing, publication or delegation performed."
+    },
+    "coverage": {
+      "schemaVersion": 1,
+      "reviewer": "w57-hearsay-learner",
+      "snapshotKind": "tree",
+      "reviewedRevision": null,
+      "reviewedTree": "14edbcc6376c368773717f25b6d4b5f7b8834af0",
+      "baselineCommit": "b6329de4c0f024fee0f26ffdb5787c43ef8ae842",
+      "sourceRevision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+      "status": "slice 2 coverage, not adoption",
+      "attribution": {
+        "worker": "w57-hearsay-learner",
+        "delegation": "none",
+        "authorProposalOrArgumentFilesRead": false,
+        "modelFamilyClaim": null,
+        "independenceQualification": "Independent content judgments within the retained worker, not a blind learner experiment. IDs/metadata and lesson examples were available; nondisplayed identifiers are not treated as learner evidence. No author proposal or defense was consulted."
+      },
+      "authorization": {
+        "handoff": {
+          "file": "w57-learner-handoff-001.json",
+          "rawBytes": 15006,
+          "rawSha256": "b7afdf11530e6ffc889f410203e9edc21738f42c445d3a226b9a3b660b685eb8",
+          "crlfCount": 0,
+          "finalLF": true
+        },
+        "gate": {
+          "file": "w57-learner-gate-release.json",
+          "rawBytes": 1577,
+          "rawSha256": "6a10ed6ab739178a97d9f9348ed812ffdf63100e52d256f1b296593048745a72",
+          "crlfCount": 0,
+          "finalLF": true
+        },
+        "coordinatorEventId": "461dcbc4-8f35-4d44-b3ff-fcea009eb960",
+        "sliceInstruction": "Continue slice 2 only on the same selected tree; stop before slice 3.",
+        "slice1Disposition": {
+          "file": "w57-learner-slice-01-disposition-001.json",
+          "rawBytes": 4667,
+          "rawSha256": "819ee04b3181460af5d96d948e668f569c98a065df1f434289a52958875dd603",
+          "crlfCount": 72,
+          "finalLF": true
+        },
+        "qualification": "The later coordinator receipt authorizes this historical tree; it does not amend the tree's embedded phase metadata. No corrected tree has been supplied or reviewed here. The later navigation-only tooling tree was not substituted."
+      },
+      "rawBindings": {
+        "domain": "Raw immutable Git blob bytes obtained with git show, not working-copy text, normalized substitutes, rendered excerpts, commit ancestry or network return wrappers.",
+        "gitObjects": [
+          {
+            "revision": "14edbcc6376c368773717f25b6d4b5f7b8834af0",
+            "path": "grammar/hearsay-naming-frames.json",
+            "blob": "62570bcb278a371f59482cd2aa8995c8444c37fb",
+            "rawBytes": 250159,
+            "rawSha256": "9622b49b449e430c6b8b95efc0445951632fad8e85914453b119132f733cd0e4",
+            "lines": 5792,
+            "crlfCount": 0,
+            "bareCRCount": 0,
+            "finalLF": true
+          },
+          {
+            "revision": "14edbcc6376c368773717f25b6d4b5f7b8834af0",
+            "path": "articles/hearsay-naming-and-topic-frames.md",
+            "blob": "d187a19896e3154bba4770b2fcbdd5fad3f626fa",
+            "rawBytes": 20693,
+            "rawSha256": "08f75ce374e671423621119dc23d8c94f31192b0ed41f26bc34d7ba2e0962e0e",
+            "lines": 224,
+            "crlfCount": 0,
+            "bareCRCount": 0,
+            "finalLF": true
+          },
+          {
+            "revision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+            "path": "grammar/hearsay-naming-frames.json",
+            "blob": "ab8db19f139b774877698c52929a2b7f22450306",
+            "rawBytes": 203056,
+            "rawSha256": "455d3fa0f10e081ffd49cf96645fcc36e9656bd0e902a4e854f9ae7de515b4f0",
+            "lines": 5837,
+            "crlfCount": 0,
+            "bareCRCount": 0,
+            "finalLF": true
+          },
+          {
+            "revision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+            "path": "articles/hearsay-naming-and-topic-frames.md",
+            "blob": "3716871974ad1ac3971770a65e45d91235a94c18",
+            "rawBytes": 14419,
+            "rawSha256": "ee67c6011feb8fede850ca0bdfcf2efb4926e26fe0da20506363138162152533",
+            "lines": 224,
+            "crlfCount": 0,
+            "bareCRCount": 0,
+            "finalLF": true
+          },
+          {
+            "revision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+            "path": "docs/grammar-hearsay-naming-frames-sources.json",
+            "blob": "ebf5cfc50896fd725f4dfe5d6affa497ecba1398",
+            "rawBytes": 25529,
+            "rawSha256": "de0e1176202da26b12cff72cfcfe0cd9b9d0c663d07628ef8d70b84968c0696a",
+            "lines": 578,
+            "crlfCount": 0,
+            "bareCRCount": 0,
+            "finalLF": true
+          },
+          {
+            "revision": "14edbcc6376c368773717f25b6d4b5f7b8834af0",
+            "path": "tools/grammar_vocabulary.py",
+            "blob": "e546b35cb3f24aee7e32289f2cb0d79e6b214d25",
+            "rawBytes": 8513,
+            "rawSha256": "8f59030429fe122dcbf970c118bc5f28f46324d3aed949dd6065b3d389c8238e",
+            "lines": 183,
+            "crlfCount": 0,
+            "bareCRCount": 0,
+            "finalLF": true
+          },
+          {
+            "revision": "14edbcc6376c368773717f25b6d4b5f7b8834af0",
+            "path": "tools/validate_grammar_vocabulary.py",
+            "blob": "4ac209c17c042d6c5b159c709a66b5fc0f6f9e4e",
+            "rawBytes": 2832,
+            "rawSha256": "bd2c2d661276eb3cb251e9e42a6cc505240bc879a4d67f0958056167b92cca97",
+            "lines": 56,
+            "crlfCount": 0,
+            "bareCRCount": 0,
+            "finalLF": true
+          }
+        ]
+      },
+      "readLedger": [
+        {
+          "read": "retained pre-compaction slice-2 start",
+          "returned": "Disposition and original artifact hashes checked; EN/RU companion L99-146 and relevant metadata/source dispositions returned. Exercise 25 hidden prompt, cue, all five taps and offsets returned before its post-answer read. Exact shell ID for that first hidden read is not retained in this checkpoint; it is not invented."
+        },
+        {
+          "read": "shell 148",
+          "returned": "Complete current introductionGroups datte, naming and topic, including all facets, members, exampleKey, next and requires; three matching EN source-dossier foundationRequirement entries. Output body 8249 UTF-8 bytes, not truncated. Member and prerequisite equality checked."
+        },
+        {
+          "read": "view handoff continuation",
+          "returned": "Handoff L1-220 and L210-EOF returned, including final proposal/cue schemas and exception boundary; these are overlapping reads, not extra scope."
+        },
+        {
+          "read": "shells 147,149,151,153,154,155,157,158,159,160,162,166,168,169,170,171,172,175,176,179,180,181,183,184,185,186",
+          "returned": "Complete RU post-answer fields and corresponding EN post-answer fields, one exercise at a time in ordinal order 25-50; each call except the last also returned the next exercise's hidden fields and all prompt offsets. Actual field projections and object line bounds are recorded below. No truncation observed in these returns."
+        },
+        {
+          "read": "shell 161",
+          "returned": "Complete line-numbered RU and EN companion L99-146, then only source-dossier top-level keys and collection counts/example-key shapes. No later article paragraphs or later exercises were printed."
+        },
+        {
+          "read": "shell 165",
+          "returned": "Relevant naming-source records, the というのは disposition with its assigned IDs, and three stated source review limits. Not a read of all independentReview history."
+        },
+        {
+          "read": "live source reads",
+          "returned": "Bunpro called and というのは accessible body/visible example text, plus the Japanese Edewakaru というのは explanation. A Tae Kim fetch failed at transport; no content from that attempt is counted. Broad search found no authoritative exact comma/long-nominal-phrase adjudication."
+        },
+        {
+          "read": "shell 187",
+          "returned": "Immutable tools/grammar_vocabulary.py L1-170 in full; exercise 25 hidden fields/offsets repeated solely for retained bookkeeping and segmentation, not claimed as a new blind replay."
+        },
+        {
+          "read": "shell 188",
+          "returned": "Eleven complete applicable construction objects and five relationship objects with exact object ranges. Exact candidate finding lines and slice counts. Source-topic primary-source filter was empty, not evidence that no such documentation exists."
+        },
+        {
+          "read": "shell 192",
+          "returned": "Immutable tools/validate_grammar_vocabulary.py L1-56 (the whole file; requested upper bound 70 reached EOF); selected w57-closure-check.py L355-394; authorized private artifact relative directory."
+        },
+        {
+          "read": "shell 193",
+          "returned": "Seven raw blob bindings, 26 selected-tree context hashes computed by the existing context_hash, five exact cue strings/hashes with membership checks, and frozen-field comparison results. Later exercises were parsed only for partition identity/counts, not semantically reviewed."
+        },
+        {
+          "read": "shell 196",
+          "returned": "Existing immutable annotations/context_hash/vocabulary_problems functions validated all 26 saved segmentations: 157 exact spans and 228 manual exclusions. The subsequent LF assertion failed because the Windows patch writer had emitted CRLF. This was an unsealed artifact-format failure, not a runtime-content or segmentation failure."
+        },
+        {
+          "read": "shell 197",
+          "returned": "Fresh raw bindings for handoff, gate, disposition and all four original slice-1 files; all four originals matched their preserved CRLF hashes."
+        },
+        {
+          "read": "shell 200",
+          "returned": "Exact U01 rationale L2708, F01 counterexample L3167/3169-3171, F03 prompt/cue/evidence/answer L4045-4049, three introduction-group object bounds, and constructed article-excerpt hashes. These excerpt hashes are not raw blob or actual tool-return hashes."
+        },
+        {
+          "read": "shell 202",
+          "returned": "The four new slice-2 artifacts were mechanically normalized from the Windows patch writer's uniform CRLF to literal LF, with parsed JSON equality checked before and after. No historical slice-1 artifact or disposition was rewritten. The report measured 9645 raw UTF-8 bytes. Final stdout rechecks actual bytes after all artifact edits instead of reusing an earlier draft hash."
+        }
+      ],
+      "metadataCoverage": {
+        "setFields": "Set id/title/article already read in slice 1 on these same raw bytes; not a new whole-set acceptance.",
+        "constructionObjectLines": {
+          "nitsuite": [
+            11,
+            14
+          ],
+          "datte-hearsay": [
+            39,
+            42
+          ],
+          "datte-reason": [
+            43,
+            46
+          ],
+          "datte-even": [
+            47,
+            50
+          ],
+          "toiu": [
+            51,
+            54
+          ],
+          "toiunowa": [
+            55,
+            58
+          ],
+          "tnw-definition": [
+            59,
+            62
+          ],
+          "tnw-reason": [
+            63,
+            66
+          ],
+          "toieba": [
+            67,
+            70
+          ],
+          "toieru": [
+            71,
+            74
+          ],
+          "toiwareteiru": [
+            75,
+            78
+          ]
+        },
+        "relationshipObjectLines": {
+          "datte-sense": [
+            130,
+            138
+          ],
+          "naming-slot": [
+            139,
+            146
+          ],
+          "toiunowa-sense": [
+            147,
+            154
+          ],
+          "association-vs-topic": [
+            155,
+            162
+          ],
+          "judgment-vs-saying": [
+            163,
+            170
+          ]
+        },
+        "introductionGroupObjectLines": {
+          "hearsay-naming-frames-datte": [
+            5466,
+            5523
+          ],
+          "hearsay-naming-frames-naming": [
+            5524,
+            5605
+          ],
+          "hearsay-naming-frames-topic": [
+            5606,
+            5687
+          ]
+        },
+        "judgment": "Labels, all memberships/example keys, three empty requires arrays and recommendation edges read. Definition/reason prototypes are not exhaustive ending requirements. No new prerequisite or gate inferred. The next-group reference into slice 3 is navigation only, not a review of that group's learner content.",
+        "displayLimit": "No actual reader was run to determine which metadata labels are displayed before an individual answer."
+      },
+      "articleCoverage": {
+        "path": "articles/hearsay-naming-and-topic-frames.md",
+        "sourceLines": [
+          99,
+          146
+        ],
+        "russianLinesActuallyReturned": [
+          99,
+          146
+        ],
+        "correspondence": [
+          {
+            "en": [
+              99,
+              106
+            ],
+            "ru": [
+              99,
+              106
+            ],
+            "content": "Three だって functions, positions, colloquial/defensive register and recognition-only even-if limit; table header was already in slice 1."
+          },
+          {
+            "en": [
+              108,
+              123
+            ],
+            "ru": [
+              108,
+              123
+            ],
+            "content": "Naming/topic-definition distinction, large-number note, article-only related endings, all Hanami/living-alone examples, readings and translations."
+          },
+          {
+            "en": [
+              125,
+              130
+            ],
+            "ru": [
+              125,
+              130
+            ],
+            "content": "Sentence-initial reason frame with explicitly usual, not mandatory, final からだ; example, reading and translation."
+          },
+          {
+            "en": [
+              132,
+              146
+            ],
+            "ru": [
+              132,
+              146
+            ],
+            "content": "Association versus action topic; Kyoto dialogue, own judgment versus reported view, level qualification and practice-result example."
+          }
+        ],
+        "constructedExcerpts": [
+          {
+            "revision": "14edbcc6376c368773717f25b6d4b5f7b8834af0",
+            "renderedUtf8Bytes": 4986,
+            "renderedSha256": "d9305f709cf55c829b65b594af67f8fc84ec2ce795bb4d53f6ccaa9f9c1a54cf"
+          },
+          {
+            "revision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+            "renderedUtf8Bytes": 3442,
+            "renderedSha256": "55bb661c91f5cfb1c1e5c6f2e6fffdecf6c8a4639da32a5691069f708dc0f5c7"
+          }
+        ],
+        "excerptDomain": "Constructed decimal-line-number + colon + space + line, joined with LF and final LF, for L99-146 only; excludes shell headers/wrappers and does not assert a hash of actual transported output.",
+        "limits": "Later companion L147-224 and the owner restoration are not reviewed in this slice. No native/device/learning-effectiveness claim. Existing source level classifications are not upgraded to official curricula."
+      },
+      "exerciseCoveragePolicy": {
+        "scope": [
+          25,
+          50
+        ],
+        "lineRangeMeaning": "ruAndEnObjectLines identifies complete source objects. These are locations for full field projections, not claims that contiguous raw JSON was printed at each stage.",
+        "hiddenFieldsActuallyReturned": [
+          "id",
+          "jlpt",
+          "prompt",
+          "translation",
+          "vocabulary.schemaVersion",
+          "vocabulary.promptSha256",
+          "vocabulary.spans.start",
+          "vocabulary.spans.end",
+          "vocabulary.spans.text",
+          "vocabulary.spans.reading",
+          "vocabulary.spans.headword",
+          "vocabulary.spans.gloss"
+        ],
+        "postFieldsActuallyReturned": [
+          "target",
+          "relationship",
+          "translation",
+          "evidence",
+          "explanation",
+          "answer",
+          "acceptedAnswers",
+          "options.id",
+          "options.label",
+          "options.rationale"
+        ],
+        "sourceQualification": "EN post fields were actually rendered/read. Japanese prompts, keys, labels, memberships and non-gloss span fields were mechanically compared to their fixed-source counterparts; equal Japanese text was read in the RU hidden projection. Do not claim a separate full read of every English vocabulary gloss.",
+        "manualSegmentation": "w57-learner-slice-02-segmentation.json: all 26 whole prompts, 157 exact current spans and 228 manually classified exclusions.",
+        "memberJudgments": "w57-learner-slice-02-cues.json: per-member hidden/shown/tap/prior-feedback judgments for all 26 IDs, attributed to this worker.",
+        "serialBoundary": "Each hidden projection preceded its own post projection; earlier feedback and pre-answer article examples remained available. This is an editorial sequence, not a blinded experiment."
+      },
+      "exercises": [
+        {
+          "ordinal": 25,
+          "exerciseId": "hearsay-naming-frames-fever-absent",
+          "ruAndEnObjectLines": [
+            1975,
+            2052
+          ],
+          "hiddenShell": "pre-compaction; bookkeeping repeat 187",
+          "postAndSourceShell": "147",
+          "spans": 5,
+          "acceptedStrings": 2,
+          "options": 3,
+          "operation": "interpretation",
+          "findingIds": []
+        },
+        {
+          "ordinal": 26,
+          "exerciseId": "hearsay-naming-frames-everyone-cried",
+          "ruAndEnObjectLines": [
+            2053,
+            2138
+          ],
+          "hiddenShell": "147",
+          "postAndSourceShell": "149",
+          "spans": 6,
+          "acceptedStrings": 2,
+          "options": 3,
+          "operation": "interpretation",
+          "findingIds": []
+        },
+        {
+          "ordinal": 27,
+          "exerciseId": "hearsay-naming-frames-bitter-medicine",
+          "ruAndEnObjectLines": [
+            2139,
+            2208
+          ],
+          "hiddenShell": "149",
+          "postAndSourceShell": "151",
+          "spans": 4,
+          "acceptedStrings": 2,
+          "options": 3,
+          "operation": "interpretation",
+          "findingIds": []
+        },
+        {
+          "ordinal": 28,
+          "exerciseId": "hearsay-naming-frames-early-bed",
+          "ruAndEnObjectLines": [
+            2209,
+            2294
+          ],
+          "hiddenShell": "151",
+          "postAndSourceShell": "153",
+          "spans": 6,
+          "acceptedStrings": 2,
+          "options": 3,
+          "operation": "interpretation",
+          "findingIds": []
+        },
+        {
+          "ordinal": 29,
+          "exerciseId": "hearsay-naming-frames-child-knows",
+          "ruAndEnObjectLines": [
+            2295,
+            2372
+          ],
+          "hiddenShell": "153",
+          "postAndSourceShell": "154",
+          "spans": 5,
+          "acceptedStrings": 2,
+          "options": 3,
+          "operation": "interpretation",
+          "findingIds": []
+        },
+        {
+          "ordinal": 30,
+          "exerciseId": "hearsay-naming-frames-teacher-mistake",
+          "ruAndEnObjectLines": [
+            2373,
+            2466
+          ],
+          "hiddenShell": "154",
+          "postAndSourceShell": "155",
+          "spans": 7,
+          "acceptedStrings": 2,
+          "options": 3,
+          "operation": "interpretation",
+          "findingIds": []
+        },
+        {
+          "ordinal": 31,
+          "exerciseId": "hearsay-naming-frames-yamada-call",
+          "ruAndEnObjectLines": [
+            2467,
+            2532
+          ],
+          "hiddenShell": "155",
+          "postAndSourceShell": "157",
+          "spans": 4,
+          "acceptedStrings": 3,
+          "options": 2,
+          "operation": "insertion",
+          "findingIds": []
+        },
+        {
+          "ordinal": 32,
+          "exerciseId": "hearsay-naming-frames-midori-cafe",
+          "ruAndEnObjectLines": [
+            2533,
+            2614
+          ],
+          "hiddenShell": "157",
+          "postAndSourceShell": "158",
+          "spans": 6,
+          "acceptedStrings": 3,
+          "options": 2,
+          "operation": "insertion",
+          "findingIds": []
+        },
+        {
+          "ordinal": 33,
+          "exerciseId": "hearsay-naming-frames-tanabata-festival",
+          "ruAndEnObjectLines": [
+            2615,
+            2688
+          ],
+          "hiddenShell": "158",
+          "postAndSourceShell": "159",
+          "spans": 5,
+          "acceptedStrings": 3,
+          "options": 2,
+          "operation": "insertion",
+          "findingIds": []
+        },
+        {
+          "ordinal": 34,
+          "exerciseId": "hearsay-naming-frames-hanami-meaning",
+          "ruAndEnObjectLines": [
+            2689,
+            2770
+          ],
+          "hiddenShell": "159",
+          "postAndSourceShell": "160",
+          "spans": 6,
+          "acceptedStrings": 3,
+          "options": 2,
+          "operation": "insertion",
+          "findingIds": [
+            "W57-L2-U01"
+          ]
+        },
+        {
+          "ordinal": 35,
+          "exerciseId": "hearsay-naming-frames-ryugaku-meaning",
+          "ruAndEnObjectLines": [
+            2771,
+            2836
+          ],
+          "hiddenShell": "160",
+          "postAndSourceShell": "162",
+          "spans": 4,
+          "acceptedStrings": 3,
+          "options": 2,
+          "operation": "insertion",
+          "findingIds": []
+        },
+        {
+          "ordinal": 36,
+          "exerciseId": "hearsay-naming-frames-living-alone",
+          "ruAndEnObjectLines": [
+            2837,
+            2902
+          ],
+          "hiddenShell": "162",
+          "postAndSourceShell": "166",
+          "spans": 4,
+          "acceptedStrings": 3,
+          "options": 2,
+          "operation": "insertion",
+          "findingIds": []
+        },
+        {
+          "ordinal": 37,
+          "exerciseId": "hearsay-naming-frames-kotatsu-def",
+          "ruAndEnObjectLines": [
+            2903,
+            2991
+          ],
+          "hiddenShell": "166",
+          "postAndSourceShell": "168",
+          "spans": 7,
+          "acceptedStrings": 2,
+          "options": 2,
+          "operation": "interpretation",
+          "findingIds": [
+            "W57-L2-F01"
+          ]
+        },
+        {
+          "ordinal": 38,
+          "exerciseId": "hearsay-naming-frames-nekojita-def",
+          "ruAndEnObjectLines": [
+            2992,
+            3080
+          ],
+          "hiddenShell": "168",
+          "postAndSourceShell": "169",
+          "spans": 7,
+          "acceptedStrings": 2,
+          "options": 2,
+          "operation": "interpretation",
+          "findingIds": []
+        },
+        {
+          "ordinal": 39,
+          "exerciseId": "hearsay-naming-frames-party-reason",
+          "ruAndEnObjectLines": [
+            3081,
+            3161
+          ],
+          "hiddenShell": "169",
+          "postAndSourceShell": "170",
+          "spans": 6,
+          "acceptedStrings": 2,
+          "options": 2,
+          "operation": "interpretation",
+          "findingIds": []
+        },
+        {
+          "ordinal": 40,
+          "exerciseId": "hearsay-naming-frames-dog-walk-reason",
+          "ruAndEnObjectLines": [
+            3162,
+            3282
+          ],
+          "hiddenShell": "170",
+          "postAndSourceShell": "171",
+          "spans": 11,
+          "acceptedStrings": 2,
+          "options": 2,
+          "operation": "interpretation",
+          "findingIds": [
+            "W57-L2-F01:counterexample"
+          ]
+        },
+        {
+          "ordinal": 41,
+          "exerciseId": "hearsay-naming-frames-kyoto-temples",
+          "ruAndEnObjectLines": [
+            3283,
+            3367
+          ],
+          "hiddenShell": "171",
+          "postAndSourceShell": "172",
+          "spans": 6,
+          "acceptedStrings": 6,
+          "options": 2,
+          "operation": "insertion",
+          "findingIds": []
+        },
+        {
+          "ordinal": 42,
+          "exerciseId": "hearsay-naming-frames-summer-fireworks",
+          "ruAndEnObjectLines": [
+            3368,
+            3428
+          ],
+          "hiddenShell": "172",
+          "postAndSourceShell": "175",
+          "spans": 3,
+          "acceptedStrings": 6,
+          "options": 2,
+          "operation": "insertion",
+          "findingIds": []
+        },
+        {
+          "ordinal": 43,
+          "exerciseId": "hearsay-naming-frames-yamada-wedding",
+          "ruAndEnObjectLines": [
+            3429,
+            3513
+          ],
+          "hiddenShell": "175",
+          "postAndSourceShell": "176",
+          "spans": 6,
+          "acceptedStrings": 6,
+          "options": 2,
+          "operation": "insertion",
+          "findingIds": [
+            "W57-L2-F02"
+          ]
+        },
+        {
+          "ordinal": 44,
+          "exerciseId": "hearsay-naming-frames-essay-comments",
+          "ruAndEnObjectLines": [
+            3514,
+            3594
+          ],
+          "hiddenShell": "176",
+          "postAndSourceShell": "179",
+          "spans": 6,
+          "acceptedStrings": 2,
+          "options": 2,
+          "operation": "insertion",
+          "findingIds": []
+        },
+        {
+          "ordinal": 45,
+          "exerciseId": "hearsay-naming-frames-shop-plan",
+          "ruAndEnObjectLines": [
+            3595,
+            3675
+          ],
+          "hiddenShell": "179",
+          "postAndSourceShell": "180",
+          "spans": 6,
+          "acceptedStrings": 2,
+          "options": 2,
+          "operation": "insertion",
+          "findingIds": []
+        },
+        {
+          "ordinal": 46,
+          "exerciseId": "hearsay-naming-frames-breakfast-survey",
+          "ruAndEnObjectLines": [
+            3676,
+            3772
+          ],
+          "hiddenShell": "180",
+          "postAndSourceShell": "181",
+          "spans": 8,
+          "acceptedStrings": 2,
+          "options": 2,
+          "operation": "interpretation",
+          "findingIds": [
+            "W57-L2-F03:shared-cue"
+          ]
+        },
+        {
+          "ordinal": 47,
+          "exerciseId": "hearsay-naming-frames-overall-success",
+          "ruAndEnObjectLines": [
+            3773,
+            3845
+          ],
+          "hiddenShell": "181",
+          "postAndSourceShell": "183",
+          "spans": 5,
+          "acceptedStrings": 2,
+          "options": 2,
+          "operation": "interpretation",
+          "findingIds": [
+            "W57-L2-F03:shared-cue"
+          ]
+        },
+        {
+          "ordinal": 48,
+          "exerciseId": "hearsay-naming-frames-practice-enough",
+          "ruAndEnObjectLines": [
+            3846,
+            3966
+          ],
+          "hiddenShell": "183",
+          "postAndSourceShell": "184",
+          "spans": 11,
+          "acceptedStrings": 2,
+          "options": 2,
+          "operation": "interpretation",
+          "findingIds": [
+            "W57-L2-F03:shared-cue"
+          ]
+        },
+        {
+          "ordinal": 49,
+          "exerciseId": "hearsay-naming-frames-early-bird",
+          "ruAndEnObjectLines": [
+            3967,
+            4039
+          ],
+          "hiddenShell": "184",
+          "postAndSourceShell": "185",
+          "spans": 5,
+          "acceptedStrings": 2,
+          "options": 2,
+          "operation": "interpretation",
+          "findingIds": [
+            "W57-L2-F03:shared-cue"
+          ]
+        },
+        {
+          "ordinal": 50,
+          "exerciseId": "hearsay-naming-frames-hot-spring-skin",
+          "ruAndEnObjectLines": [
+            4040,
+            4136
+          ],
+          "hiddenShell": "185",
+          "postAndSourceShell": "186",
+          "spans": 8,
+          "acceptedStrings": 2,
+          "options": 2,
+          "operation": "interpretation",
+          "findingIds": [
+            "W57-L2-F03"
+          ]
+        }
+      ],
+      "sourceChecks": {
+        "fixedDossier": "Relevant dispositions/group dependencies used as source navigation and existing review boundaries, not automatic Russian acceptance.",
+        "live": [
+          {
+            "url": "https://bunpro.jp/grammar_points/という-called",
+            "returned": "Accessible About/Structure and visible Examples text; supports the general name-to-noun frame, not the exact U01 distractor's exclusion."
+          },
+          {
+            "url": "https://bunpro.jp/grammar_points/というのは",
+            "returned": "Accessible About/Structure, cautions and visible examples; supports topical explanation and sentence-initial explanatory use."
+          },
+          {
+            "url": "https://www.edewakaru.com/archives/11527328.html",
+            "returned": "Japanese explanation and examples of definitions with のことだ/という意味だ; supports the expected topical reading."
+          },
+          {
+            "url": "https://guidetojapanese.org/learn/grammar/define",
+            "returned": "Transport-level fetch failure; no page text read."
+          }
+        ],
+        "limits": "No exact native/corpus adjudication of the complete U01 alternative was obtained. Search snippets are not substantive evidence. Dynamic-page extraction omitted some example widgets; no claim of reading those missing examples. Live text was not captured as raw web bytes or used to change the fixed EN pin."
+      },
+      "mechanicalObservations": {
+        "sliceExercises": 26,
+        "sliceVocabularySpans": 157,
+        "sliceAcceptedStringOccurrences": 70,
+        "sliceOptionsAndRationales": 58,
+        "manualExclusions": 228,
+        "sliceCuePartitions": 5,
+        "sliceSingletonPartitions": 0,
+        "allCurrentPartitionCountsOnly": {
+          "partitions": 26,
+          "singletons": 17
+        },
+        "cardButtons": 0,
+        "frozenFieldsCompared": [
+          "id",
+          "jlpt",
+          "target",
+          "relationship",
+          "prompt",
+          "answer",
+          "acceptedAnswers",
+          "options.id",
+          "options.label",
+          "spans.start",
+          "spans.end",
+          "spans.text",
+          "spans.reading",
+          "spans.headword",
+          "span word absence",
+          "group members",
+          "group requires"
+        ],
+        "semanticQualification": "Matching frozen projections/hashes is a mechanical observation, not proof of Japanese/Russian equivalence, uniqueness, native naturalness or acceptance."
+      },
+      "preservedSlice1": [
+        {
+          "file": "w57-learner-slice-01-report.json",
+          "rawBytes": 9522,
+          "rawSha256": "52fca162cf10d4c22cc6ad73006d5dc2254207474fbbe187acf659cb11fe8fdf",
+          "crlfCount": 100
+        },
+        {
+          "file": "w57-learner-slice-01-coverage.json",
+          "rawBytes": 32092,
+          "rawSha256": "bdde8de8ca88ab987f8d76b9fa41de387ba7737642c9b4ec8256f67951102bdd",
+          "crlfCount": 156
+        },
+        {
+          "file": "w57-learner-slice-01-segmentation.json",
+          "rawBytes": 25270,
+          "rawSha256": "a601d5ad993def5564c0866483f9e22cd261309df37560a63ee07e70a6c85438",
+          "crlfCount": 182
+        },
+        {
+          "file": "w57-learner-slice-01-cues.json",
+          "rawBytes": 25455,
+          "rawSha256": "710b702a21ce54a11b201aa6aec2d3bda6c253ecc099714992b86e0feb6a188e",
+          "crlfCount": 189
+        }
+      ],
+      "returnProvenance": {
+        "rawFiles": "Final stdout binds actual new artifact raw size/SHA-256/LF status after literal-LF normalization and fresh checks.",
+        "payload": "Any constructed return-payload digest excludes the header/tool wrapper/network envelope; it is not a raw artifact digest unless explicitly named so.",
+        "actualTransportWrapperHash": null,
+        "qualification": "Actual tool-return/network wrapper bytes are not observable to this worker and no such hash is asserted."
+      },
+      "pending": {
+        "slice2Findings": [
+          "W57-L2-F01",
+          "W57-L2-F02",
+          "W57-L2-F03"
+        ],
+        "unverifiedExactClaim": [
+          "W57-L2-U01"
+        ],
+        "newSpanChangesProposed": [],
+        "slice1": "Coordinator accepted the two specified corrections; their corrected bytes have not been supplied or rechecked. Neither finding is marked resolved here.",
+        "laterSlice": [
+          51,
+          61
+        ],
+        "wholeScopeSeal": "not issued",
+        "carryForward": "Only unchanged reviewed bytes/context hashes may carry forward. Recheck any subsequent cue/feedback/span edits. No repository edits, init/apply, signing, publication or nested reviewer work was performed."
+      }
+    },
+    "segmentation": {
+      "schemaVersion": 1,
+      "reviewer": "w57-hearsay-learner",
+      "snapshotKind": "tree",
+      "reviewedRevision": null,
+      "reviewedTree": "14edbcc6376c368773717f25b6d4b5f7b8834af0",
+      "baselineCommit": "b6329de4c0f024fee0f26ffdb5787c43ef8ae842",
+      "sourceRevision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+      "status": "slice-2 observed segmentation; not for apply; not final acceptance",
+      "scope": [
+        25,
+        50
+      ],
+      "policy": "Each complete assigned prompt, every current tap and every excluded gap was manually read. Four-field segments preserve the existing 157 lexical occurrences exactly; no word buttons or span changes are proposed. Exclusions are manual operation-sensitive annotations, not automatically labelled gaps. grammar-target includes the blank and protected grammatical evidence, not a new linguistic reclassification. punctuation includes nonlexical dialogue labels, arrows and layout separators. Context hashes use the selected tree's existing context_hash. Findings in feedback or cues still require rechecking changed contexts.",
+      "exercises": [
+        {
+          "file": "hearsay-naming-frames.json",
+          "exerciseId": "hearsay-naming-frames-fever-absent",
+          "contextSha256": "198617a1f4f3d9a12ca8942ec665c3925365adb2feacf3f57fdc74fc871529a1",
+          "notes": "Interpretation of sentence-final んだって, not the medical cause of absence. All five taps supply names/time/illness vocabulary without translating the reporting frame. The three category names are symmetric response operands. Companion L100 directly models the final clause; this is scaffolded recognition.",
+          "segments": [
+            [
+              "「",
+              "punctuation"
+            ],
+            [
+              "田中さん",
+              "たなかさん",
+              "田中さん",
+              "Танака-сан (фамилия)"
+            ],
+            [
+              "、",
+              "punctuation"
+            ],
+            [
+              "今日",
+              "きょう",
+              "今日",
+              "сегодня"
+            ],
+            [
+              "は",
+              "function"
+            ],
+            [
+              "休み",
+              "やすみ",
+              "休み",
+              "отсутствие; выходной"
+            ],
+            [
+              "だよ",
+              "function"
+            ],
+            [
+              "。",
+              "punctuation"
+            ],
+            [
+              "熱",
+              "ねつ",
+              "熱",
+              "жар; температура"
+            ],
+            [
+              "が",
+              "function"
+            ],
+            [
+              "ある",
+              "ある",
+              "ある",
+              "быть, иметься"
+            ],
+            [
+              "んだって",
+              "grammar-target"
+            ],
+            [
+              "。」→",
+              "punctuation"
+            ],
+            [
+              "____",
+              "grammar-target"
+            ]
+          ]
+        },
+        {
+          "file": "hearsay-naming-frames.json",
+          "exerciseId": "hearsay-naming-frames-everyone-cried",
+          "contextSha256": "c9fb67fa1475c91ea6f44f089f4f6107bf68c535bc9d02d8d0ed118b8d7e2c81",
+          "notes": "Six taps preserve the relative clause and neutral past-tense support. みんな is not a quantity answer in this operation. んだって remains unglossed. Exercise 25's feedback already teaches the same sentence-final reporting pattern; the new noun and event do not establish independent transfer.",
+          "segments": [
+            [
+              "「",
+              "punctuation"
+            ],
+            [
+              "あの",
+              "あの",
+              "あの",
+              "тот"
+            ],
+            [
+              "映画",
+              "えいが",
+              "映画",
+              "фильм"
+            ],
+            [
+              "、",
+              "punctuation"
+            ],
+            [
+              "見た",
+              "みた",
+              "見る",
+              "смотреть; здесь — прошедшее время"
+            ],
+            [
+              "人",
+              "ひと",
+              "人",
+              "люди; человек"
+            ],
+            [
+              "は",
+              "function"
+            ],
+            [
+              "みんな",
+              "みんな",
+              "みんな",
+              "все"
+            ],
+            [
+              "泣いた",
+              "ないた",
+              "泣く",
+              "плакать; здесь — прошедшее время"
+            ],
+            [
+              "んだって",
+              "grammar-target"
+            ],
+            [
+              "。」→",
+              "punctuation"
+            ],
+            [
+              "____",
+              "grammar-target"
+            ]
+          ]
+        },
+        {
+          "file": "hearsay-naming-frames.json",
+          "exerciseId": "hearsay-naming-frames-bitter-medicine",
+          "contextSha256": "32d03b35853f4975f6531d0b9f44041a4a3178cfbdccece7999f6c710872c4c0",
+          "notes": "Four taps read. どうして supplies the question word, not a translation of だって or んだもん. A why-question alone does not classify an embedded reporting/even construction, so no removal is proposed. Beginning-of-reply だって plus んだもん remains the grammatical evidence. Companion L101 gives the reply as a worked example.",
+          "segments": [
+            [
+              "「",
+              "punctuation"
+            ],
+            [
+              "どうして",
+              "どうして",
+              "どうして",
+              "почему"
+            ],
+            [
+              "薬",
+              "くすり",
+              "薬",
+              "лекарство"
+            ],
+            [
+              "を",
+              "function"
+            ],
+            [
+              "飲まない",
+              "のまない",
+              "飲む",
+              "не принимать (лекарство)"
+            ],
+            [
+              "の",
+              "function"
+            ],
+            [
+              "？」\n「",
+              "punctuation"
+            ],
+            [
+              "だって",
+              "grammar-target"
+            ],
+            [
+              "、",
+              "punctuation"
+            ],
+            [
+              "苦い",
+              "にがい",
+              "苦い",
+              "горький"
+            ],
+            [
+              "んだもん",
+              "grammar-target"
+            ],
+            [
+              "。」→",
+              "punctuation"
+            ],
+            [
+              "____",
+              "grammar-target"
+            ]
+          ]
+        },
+        {
+          "file": "hearsay-naming-frames.json",
+          "exerciseId": "hearsay-naming-frames-early-bed",
+          "contextSha256": "ac5e63f030dcfcec4ca6b710de71f67c05eb38ff15dce451c6d8192f50d35cc4",
+          "notes": "Six taps read. もう is a stage adverb in A's question, but the answer is the function of B's だって, not event stage. 六時 does not answer a quantity question. 起き is the lexical stem of 起きる; なきゃいけない is untapped auxiliary material. Prior medicine feedback provides the reason-role contrast.",
+          "segments": [
+            [
+              "「",
+              "punctuation"
+            ],
+            [
+              "もう",
+              "もう",
+              "もう",
+              "уже"
+            ],
+            [
+              "寝る",
+              "ねる",
+              "寝る",
+              "ложиться спать"
+            ],
+            [
+              "の",
+              "function"
+            ],
+            [
+              "？」\n「",
+              "punctuation"
+            ],
+            [
+              "だって",
+              "grammar-target"
+            ],
+            [
+              "、",
+              "punctuation"
+            ],
+            [
+              "明日",
+              "あした",
+              "明日",
+              "завтра"
+            ],
+            [
+              "は",
+              "function"
+            ],
+            [
+              "朝",
+              "あさ",
+              "朝",
+              "утро; утром"
+            ],
+            [
+              "六時",
+              "ろくじ",
+              "六時",
+              "шесть часов (время на часах)"
+            ],
+            [
+              "に",
+              "function"
+            ],
+            [
+              "起き",
+              "おき",
+              "起きる",
+              "вставать"
+            ],
+            [
+              "なきゃいけない",
+              "function"
+            ],
+            [
+              "から",
+              "grammar-target"
+            ],
+            [
+              "。」→",
+              "punctuation"
+            ],
+            [
+              "____",
+              "grammar-target"
+            ]
+          ]
+        },
+        {
+          "file": "hearsay-naming-frames.json",
+          "exerciseId": "hearsay-naming-frames-child-knows",
+          "contextSha256": "d847dea0625131fddaf579fd890994a8070dc972770879f121cb1c47b4196e6e",
+          "notes": "Five taps read. 簡単な retains its attributive な inside the existing lexical span. None translates the inclusion/emphasis force of だって. The noun-attachment contrast is already in earlier distractor feedback and the companion's child example, so the item is a worked/scaffolded classification.",
+          "segments": [
+            [
+              "「",
+              "punctuation"
+            ],
+            [
+              "こんな",
+              "こんな",
+              "こんな",
+              "такой"
+            ],
+            [
+              "簡単な",
+              "かんたんな",
+              "簡単",
+              "простой; лёгкий"
+            ],
+            [
+              "問題",
+              "もんだい",
+              "問題",
+              "задача; вопрос"
+            ],
+            [
+              "、",
+              "punctuation"
+            ],
+            [
+              "子供",
+              "こども",
+              "子供",
+              "ребёнок"
+            ],
+            [
+              "だって",
+              "grammar-target"
+            ],
+            [
+              "分かる",
+              "わかる",
+              "分かる",
+              "понимать"
+            ],
+            [
+              "よ",
+              "function"
+            ],
+            [
+              "。」→",
+              "punctuation"
+            ],
+            [
+              "____",
+              "grammar-target"
+            ]
+          ]
+        },
+        {
+          "file": "hearsay-naming-frames.json",
+          "exerciseId": "hearsay-naming-frames-teacher-mistake",
+          "contextSha256": "d7bf9f76dcc1ea29bfd4ebd7a42ff5cf83aed789629b331453cafeb3b24708db",
+          "notes": "Seven taps read, including the whole colloquial 間違えちゃった and idiomatic 気にしないで. This is not a formation task; their visible lexical meanings are legitimate support. Existing ある is retained without auxiliary/function reclassification. 先生だって is interpreted by attachment, not by the sex of either participant.",
+          "segments": [
+            [
+              "「",
+              "punctuation"
+            ],
+            [
+              "テスト",
+              "てすと",
+              "テスト",
+              "тест; контрольная"
+            ],
+            [
+              "で",
+              "function"
+            ],
+            [
+              "また",
+              "また",
+              "また",
+              "снова"
+            ],
+            [
+              "間違えちゃった",
+              "まちがえちゃった",
+              "間違える",
+              "ошибиться; здесь — разговорная форма прошедшего времени"
+            ],
+            [
+              "。」\n「",
+              "punctuation"
+            ],
+            [
+              "先生",
+              "せんせい",
+              "先生",
+              "учитель; преподаватель"
+            ],
+            [
+              "だって",
+              "grammar-target"
+            ],
+            [
+              "間違える",
+              "まちがえる",
+              "間違える",
+              "ошибаться"
+            ],
+            [
+              "ことは",
+              "function"
+            ],
+            [
+              "ある",
+              "ある",
+              "ある",
+              "быть; бывать"
+            ],
+            [
+              "よ",
+              "function"
+            ],
+            [
+              "。",
+              "punctuation"
+            ],
+            [
+              "気にしないで",
+              "きにしないで",
+              "気にする",
+              "не переживай; не обращай внимания"
+            ],
+            [
+              "。」→",
+              "punctuation"
+            ],
+            [
+              "____",
+              "grammar-target"
+            ]
+          ]
+        },
+        {
+          "file": "hearsay-naming-frames.json",
+          "exerciseId": "hearsay-naming-frames-yamada-call",
+          "contextSha256": "b92671920721bc41bf01aa2f5a1ca78c767d5f3e51a58801c9c704c1e81e86a1",
+          "notes": "Insertion, not construction of 言う from its dictionary form. Four taps preserve a surname, person, telephone call and neutral polite past. A surname can also be discussed as a topic; its gloss alone does not select a connector. Companion L110 supplies the naming pattern. All three kana/kanji accepted strings read.",
+          "segments": [
+            [
+              "山田",
+              "やまだ",
+              "山田",
+              "Ямада (фамилия)"
+            ],
+            [
+              "____",
+              "grammar-target"
+            ],
+            [
+              "人",
+              "ひと",
+              "人",
+              "человек"
+            ],
+            [
+              "から",
+              "function"
+            ],
+            [
+              "電話",
+              "でんわ",
+              "電話",
+              "телефонный звонок"
+            ],
+            [
+              "が",
+              "function"
+            ],
+            [
+              "ありました",
+              "ありました",
+              "ある",
+              "быть; здесь — вежливое прошедшее время"
+            ],
+            [
+              "よ",
+              "function"
+            ],
+            [
+              "。",
+              "punctuation"
+            ]
+          ]
+        },
+        {
+          "file": "hearsay-naming-frames.json",
+          "exerciseId": "hearsay-naming-frames-midori-cafe",
+          "contextSha256": "1c9666463ba50eb476214257522c1853fe27c7372f79b17f2560a03b2e2ba099",
+          "notes": "Six taps read. Мидори (название) correctly identifies a proper name without saying which syntactic link belongs in the blank. 小さい remains part of the following noun phrase. This repeats the naming relation after exercise 31 and the companion's Midori phrase; no independent-context claim.",
+          "segments": [
+            [
+              "駅",
+              "えき",
+              "駅",
+              "станция"
+            ],
+            [
+              "の",
+              "function"
+            ],
+            [
+              "近く",
+              "ちかく",
+              "近く",
+              "рядом; поблизости"
+            ],
+            [
+              "に",
+              "function"
+            ],
+            [
+              "「",
+              "punctuation"
+            ],
+            [
+              "みどり",
+              "みどり",
+              "みどり",
+              "Мидори (название)"
+            ],
+            [
+              "」",
+              "punctuation"
+            ],
+            [
+              "____",
+              "grammar-target"
+            ],
+            [
+              "小さい",
+              "ちいさい",
+              "小さい",
+              "маленький"
+            ],
+            [
+              "喫茶店",
+              "きっさてん",
+              "喫茶店",
+              "кофейня; кафе"
+            ],
+            [
+              "が",
+              "function"
+            ],
+            [
+              "ある",
+              "ある",
+              "ある",
+              "есть; находиться"
+            ],
+            [
+              "。",
+              "punctuation"
+            ]
+          ]
+        },
+        {
+          "file": "hearsay-naming-frames.json",
+          "exerciseId": "hearsay-naming-frames-tanabata-festival",
+          "contextSha256": "8ef369ad9cc5ce2c56119d7208a575548051fe01337698edc494c993e3f0ea60",
+          "notes": "Five taps read, including the irregular proper-name reading たなばた. The seasonal/festival meanings do not translate the blank. 夏の祭り is the following noun phrase; the third consecutive naming answer remains scaffolded by the preceding two examples. No cultural-frequency or JLPT claim added.",
+          "segments": [
+            [
+              "日本",
+              "にほん",
+              "日本",
+              "Япония"
+            ],
+            [
+              "には",
+              "function"
+            ],
+            [
+              "「",
+              "punctuation"
+            ],
+            [
+              "七夕",
+              "たなばた",
+              "七夕",
+              "Танабата (праздник звёзд)"
+            ],
+            [
+              "」",
+              "punctuation"
+            ],
+            [
+              "____",
+              "grammar-target"
+            ],
+            [
+              "夏",
+              "なつ",
+              "夏",
+              "лето"
+            ],
+            [
+              "の",
+              "function"
+            ],
+            [
+              "祭り",
+              "まつり",
+              "祭り",
+              "праздник; фестиваль"
+            ],
+            [
+              "が",
+              "function"
+            ],
+            [
+              "あります",
+              "あります",
+              "ある",
+              "есть; иметься"
+            ],
+            [
+              "。",
+              "punctuation"
+            ]
+          ]
+        },
+        {
+          "file": "hearsay-naming-frames.json",
+          "exerciseId": "hearsay-naming-frames-hanami-meaning",
+          "contextSha256": "56d9aff37ae1e9743ec3d60b027cff781b8c3654fce75d91c71818a39d493474",
+          "notes": "All six taps and the whole nominalized definition read. 食べ is a stem, 飲んだり retains the existing inflected span, and する is retained without reclassification. The expected というのは is directly modeled in companion L117-119. U01 keeps the exact という distractor-exclusion question unverified; this segmentation does not certify its uniqueness.",
+          "segments": [
+            [
+              "「",
+              "punctuation"
+            ],
+            [
+              "花見",
+              "はなみ",
+              "花見",
+              "любование цветами"
+            ],
+            [
+              "」",
+              "punctuation"
+            ],
+            [
+              "____",
+              "grammar-target"
+            ],
+            [
+              "、",
+              "punctuation"
+            ],
+            [
+              "桜",
+              "さくら",
+              "桜",
+              "сакура; цветы вишни"
+            ],
+            [
+              "を",
+              "function"
+            ],
+            [
+              "見",
+              "み",
+              "見る",
+              "смотреть"
+            ],
+            [
+              "ながら",
+              "function"
+            ],
+            [
+              "食べ",
+              "たべ",
+              "食べる",
+              "есть (пищу)"
+            ],
+            [
+              "たり",
+              "function"
+            ],
+            [
+              "飲んだり",
+              "のんだり",
+              "飲む",
+              "пить (и т. п.)"
+            ],
+            [
+              "する",
+              "する",
+              "する",
+              "делать"
+            ],
+            [
+              "ことです",
+              "grammar-target"
+            ],
+            [
+              "。",
+              "punctuation"
+            ]
+          ]
+        },
+        {
+          "file": "hearsay-naming-frames.json",
+          "exerciseId": "hearsay-naming-frames-ryugaku-meaning",
+          "contextSha256": "7d26b6abfd70331090e049e624197a772156cdab5255056571e1fcde8c281ea7",
+          "notes": "Four taps read. どういう and 意味 support the actual question; they neither fill the blank nor give a formation answer. The word's Russian meaning does not make という a syntactic substitute for the topicalizing frame before this question. Three accepted forms and both rationales checked.",
+          "segments": [
+            [
+              "すみません",
+              "すみません",
+              "すみません",
+              "извините"
+            ],
+            [
+              "、「",
+              "punctuation"
+            ],
+            [
+              "留学",
+              "りゅうがく",
+              "留学",
+              "учёба за границей"
+            ],
+            [
+              "」",
+              "punctuation"
+            ],
+            [
+              "____",
+              "grammar-target"
+            ],
+            [
+              "どういう",
+              "どういう",
+              "どういう",
+              "какой"
+            ],
+            [
+              "意味",
+              "いみ",
+              "意味",
+              "значение; смысл"
+            ],
+            [
+              "ですか",
+              "function"
+            ],
+            [
+              "。",
+              "punctuation"
+            ]
+          ]
+        },
+        {
+          "file": "hearsay-naming-frames.json",
+          "exerciseId": "hearsay-naming-frames-living-alone",
+          "contextSha256": "98c2e4ed091cffd5676a6fdc39ac0395518276414a056e38c7afa528a8bb004e",
+          "notes": "Four taps read. 一人 is not a quantity answer; 大変 supplies a visible predicate's meaning rather than the missing topic frame. 思って is a lexical て-form and いた remains auxiliary, not a second existential verb. думал(а) does not assign speaker sex. Companion L121-123 supplies this complete worked example.",
+          "segments": [
+            [
+              "一人",
+              "ひとり",
+              "一人",
+              "в одиночку; один человек"
+            ],
+            [
+              "で",
+              "function"
+            ],
+            [
+              "暮らす",
+              "くらす",
+              "暮らす",
+              "жить"
+            ],
+            [
+              "____",
+              "grammar-target"
+            ],
+            [
+              "、",
+              "punctuation"
+            ],
+            [
+              "思って",
+              "おもって",
+              "思う",
+              "думать; здесь — て-форма"
+            ],
+            [
+              "いたより",
+              "function"
+            ],
+            [
+              "大変",
+              "たいへん",
+              "大変",
+              "трудный; тяжело"
+            ],
+            [
+              "だ",
+              "function"
+            ],
+            [
+              "。",
+              "punctuation"
+            ]
+          ]
+        },
+        {
+          "file": "hearsay-naming-frames.json",
+          "exerciseId": "hearsay-naming-frames-kotatsu-def",
+          "contextSha256": "96686bf93811e66d5c815dba18ae80c58543b38ede3e40f6d741eea5a1d0f7e8",
+          "notes": "Seven taps read, including contextual ついた as fitted/installed, not a claim about a heater being switched on. The item classifies the visible defining frame rather than asks for the furniture's name. No tap removal proposed. F01 concerns the wrong-option feedback's unqualified final-から rule, not these spans.",
+          "segments": [
+            [
+              "「",
+              "punctuation"
+            ],
+            [
+              "こたつ",
+              "こたつ",
+              "こたつ",
+              "котацу (стол с обогревателем)"
+            ],
+            [
+              "というのは",
+              "grammar-target"
+            ],
+            [
+              "、",
+              "punctuation"
+            ],
+            [
+              "テーブル",
+              "てーぶる",
+              "テーブル",
+              "стол"
+            ],
+            [
+              "の",
+              "function"
+            ],
+            [
+              "下",
+              "した",
+              "下",
+              "низ; под"
+            ],
+            [
+              "に",
+              "function"
+            ],
+            [
+              "ヒーター",
+              "ひーたー",
+              "ヒーター",
+              "обогреватель"
+            ],
+            [
+              "が",
+              "function"
+            ],
+            [
+              "ついた",
+              "ついた",
+              "つく",
+              "прикреплённый; установленный"
+            ],
+            [
+              "日本",
+              "にほん",
+              "日本",
+              "Япония"
+            ],
+            [
+              "の",
+              "function"
+            ],
+            [
+              "家具",
+              "かぐ",
+              "家具",
+              "мебель"
+            ],
+            [
+              "のことです",
+              "grammar-target"
+            ],
+            [
+              "。」→",
+              "punctuation"
+            ],
+            [
+              "____",
+              "grammar-target"
+            ]
+          ]
+        },
+        {
+          "file": "hearsay-naming-frames.json",
+          "exerciseId": "hearsay-naming-frames-nekojita-def",
+          "contextSha256": "9f337f61b8058b2dca1c6f7d57e8743e6edd6ab7795bed815bd815a42ffcee58",
+          "notes": "Both 猫舌 occurrences and all seven taps read. The first gives the idiom's meaning; the second literal gloss is not treated as an anatomical fact or etymology. 何 and 意味 support word-meaning discourse, but do not translate the target frame. Existing 苦手だ retains the copula in its lexical span. Definition identification is strongly scaffolded by A's question and prior feedback.",
+          "segments": [
+            [
+              "A：「『",
+              "punctuation"
+            ],
+            [
+              "猫舌",
+              "ねこじた",
+              "猫舌",
+              "«кошачий язык» (чувствительность к горячей еде)"
+            ],
+            [
+              "』",
+              "punctuation"
+            ],
+            [
+              "って",
+              "function"
+            ],
+            [
+              "何",
+              "なん",
+              "何",
+              "что"
+            ],
+            [
+              "ですか",
+              "function"
+            ],
+            [
+              "。」\nB：「『",
+              "punctuation"
+            ],
+            [
+              "猫舌",
+              "ねこじた",
+              "猫舌",
+              "«кошачий язык»"
+            ],
+            [
+              "』",
+              "punctuation"
+            ],
+            [
+              "というのは",
+              "grammar-target"
+            ],
+            [
+              "、",
+              "punctuation"
+            ],
+            [
+              "熱い",
+              "あつい",
+              "熱い",
+              "горячий"
+            ],
+            [
+              "物",
+              "もの",
+              "物",
+              "вещи; что-либо"
+            ],
+            [
+              "が",
+              "function"
+            ],
+            [
+              "苦手だ",
+              "にがてだ",
+              "苦手",
+              "плохо даваться; не переносить"
+            ],
+            [
+              "という",
+              "grammar-target"
+            ],
+            [
+              "意味",
+              "いみ",
+              "意味",
+              "значение"
+            ],
+            [
+              "ですよ",
+              "function"
+            ],
+            [
+              "。」→",
+              "punctuation"
+            ],
+            [
+              "____",
+              "grammar-target"
+            ]
+          ]
+        },
+        {
+          "file": "hearsay-naming-frames.json",
+          "exerciseId": "hearsay-naming-frames-party-reason",
+          "contextSha256": "997fe5a6f65e62be58cb5c54d8f1709b3f9e8fc4e93e6a5dc2b38242402af4ea",
+          "notes": "Six taps read. 行けません is negative potential of 行く, not an evaluative いけない. 急に and 入った describe the new work without glossing the causal connection. Beginning-of-sentence というのは and final からです remain protected. Companion L128-130 already models this reason sequence.",
+          "segments": [
+            [
+              "「",
+              "punctuation"
+            ],
+            [
+              "明日",
+              "あした",
+              "明日",
+              "завтра"
+            ],
+            [
+              "の",
+              "function"
+            ],
+            [
+              "パーティー",
+              "ぱーてぃー",
+              "パーティー",
+              "вечеринка"
+            ],
+            [
+              "には",
+              "function"
+            ],
+            [
+              "行けません",
+              "いけません",
+              "行く",
+              "не мочь пойти"
+            ],
+            [
+              "。",
+              "punctuation"
+            ],
+            [
+              "というのは",
+              "grammar-target"
+            ],
+            [
+              "、",
+              "punctuation"
+            ],
+            [
+              "急に",
+              "きゅうに",
+              "急に",
+              "внезапно"
+            ],
+            [
+              "仕事",
+              "しごと",
+              "仕事",
+              "работа"
+            ],
+            [
+              "が",
+              "function"
+            ],
+            [
+              "入った",
+              "はいった",
+              "入る",
+              "появиться (о работе); здесь — прошедшее время"
+            ],
+            [
+              "からです",
+              "grammar-target"
+            ],
+            [
+              "。」→",
+              "punctuation"
+            ],
+            [
+              "____",
+              "grammar-target"
+            ]
+          ]
+        },
+        {
+          "file": "hearsay-naming-frames.json",
+          "exerciseId": "hearsay-naming-frames-dog-walk-reason",
+          "contextSha256": "13e689268d3d627c8f5d807847933d1c4e013102764ca3e73788ea01d4261c68",
+          "notes": "All eleven taps read. 五時 is clock time, not a requested quantity. 私 and neutral past glosses do not assign sex. 起きている is habitual with 毎朝; its いる is untapped auxiliary material. 来てから is temporal, not the final causal から claimed in exercise 37's feedback. This valid reason example ends in のだ and is the F01 counterexample.",
+          "segments": [
+            [
+              "「",
+              "punctuation"
+            ],
+            [
+              "最近",
+              "さいきん",
+              "最近",
+              "в последнее время"
+            ],
+            [
+              "、",
+              "punctuation"
+            ],
+            [
+              "毎朝",
+              "まいあさ",
+              "毎朝",
+              "каждое утро"
+            ],
+            [
+              "五時",
+              "ごじ",
+              "五時",
+              "пять часов (время на часах)"
+            ],
+            [
+              "に",
+              "function"
+            ],
+            [
+              "起きて",
+              "おきて",
+              "起きる",
+              "вставать; здесь — て-форма"
+            ],
+            [
+              "いる",
+              "function"
+            ],
+            [
+              "。",
+              "punctuation"
+            ],
+            [
+              "というのは",
+              "grammar-target"
+            ],
+            [
+              "、",
+              "punctuation"
+            ],
+            [
+              "子犬",
+              "こいぬ",
+              "子犬",
+              "щенок"
+            ],
+            [
+              "が",
+              "function"
+            ],
+            [
+              "来て",
+              "きて",
+              "来る",
+              "прийти; появиться; здесь — て-форма"
+            ],
+            [
+              "から",
+              "function"
+            ],
+            [
+              "、",
+              "punctuation"
+            ],
+            [
+              "朝",
+              "あさ",
+              "朝",
+              "утро; утренний"
+            ],
+            [
+              "の",
+              "function"
+            ],
+            [
+              "散歩",
+              "さんぽ",
+              "散歩",
+              "прогулка"
+            ],
+            [
+              "が",
+              "function"
+            ],
+            [
+              "私",
+              "わたし",
+              "私",
+              "я; меня"
+            ],
+            [
+              "の",
+              "function"
+            ],
+            [
+              "仕事",
+              "しごと",
+              "仕事",
+              "работа; обязанность"
+            ],
+            [
+              "に",
+              "function"
+            ],
+            [
+              "なった",
+              "なった",
+              "なる",
+              "стать; здесь — прошедшее время"
+            ],
+            [
+              "のだ",
+              "grammar-target"
+            ],
+            [
+              "。」→",
+              "punctuation"
+            ],
+            [
+              "____",
+              "grammar-target"
+            ]
+          ]
+        },
+        {
+          "file": "hearsay-naming-frames.json",
+          "exerciseId": "hearsay-naming-frames-kyoto-temples",
+          "contextSha256": "f297bd2642ce41e31a545aed1563e34656cbded5c2fc96848efb3081d580775d",
+          "notes": "Six taps read, including both 京都 occurrences. と言えば/というと/と言うと/といったら/と言ったら are permitted alternatives in an insertion task, not illicit formation answers. 有名 supports the predicate's meaning without filling the topic frame. Companion L137-139 models the dialogue.",
+          "segments": [
+            [
+              "「",
+              "punctuation"
+            ],
+            [
+              "来月",
+              "らいげつ",
+              "来月",
+              "следующий месяц; в следующем месяце"
+            ],
+            [
+              "、",
+              "punctuation"
+            ],
+            [
+              "京都",
+              "きょうと",
+              "京都",
+              "Киото"
+            ],
+            [
+              "に",
+              "function"
+            ],
+            [
+              "行く",
+              "いく",
+              "行く",
+              "ехать; идти"
+            ],
+            [
+              "んです",
+              "function"
+            ],
+            [
+              "。」\n「",
+              "punctuation"
+            ],
+            [
+              "京都",
+              "きょうと",
+              "京都",
+              "Киото"
+            ],
+            [
+              "____",
+              "grammar-target"
+            ],
+            [
+              "、",
+              "punctuation"
+            ],
+            [
+              "お寺",
+              "おてら",
+              "お寺",
+              "буддийский храм"
+            ],
+            [
+              "が",
+              "function"
+            ],
+            [
+              "有名",
+              "ゆうめい",
+              "有名",
+              "знаменитый; известный"
+            ],
+            [
+              "ですよね",
+              "function"
+            ],
+            [
+              "。」",
+              "punctuation"
+            ]
+          ]
+        },
+        {
+          "file": "hearsay-naming-frames.json",
+          "exerciseId": "hearsay-naming-frames-summer-fireworks",
+          "contextSha256": "7a6779cfea2fa7a6553c5c10735cf7d3c96db0c797ac11b14b7b9483a707a09a",
+          "notes": "Three taps read. やっぱり marks expectation/emphasis, not the missing topic relation; it can occur with discourse about an action as well. Its removal would remove lexical support without resolving a demonstrated answer-bearing occurrence. The nominal predicate, previous Kyoto feedback and summer association scaffold といえば.",
+          "segments": [
+            [
+              "夏",
+              "なつ",
+              "夏",
+              "лето"
+            ],
+            [
+              "____",
+              "grammar-target"
+            ],
+            [
+              "、",
+              "punctuation"
+            ],
+            [
+              "やっぱり",
+              "やっぱり",
+              "やっぱり",
+              "всё-таки; конечно"
+            ],
+            [
+              "花火",
+              "はなび",
+              "花火",
+              "фейерверк"
+            ],
+            [
+              "だね",
+              "function"
+            ],
+            [
+              "。",
+              "punctuation"
+            ]
+          ]
+        },
+        {
+          "file": "hearsay-naming-frames.json",
+          "exerciseId": "hearsay-naming-frames-yamada-wedding",
+          "contextSha256": "49305d813d459694b698463837d8571032e83971d710f3b69bef17493908d358",
+          "notes": "Six taps read. Both 山田さん occurrences remain surnames without sex assignment; 会った is neutral past and 結婚する explicitly supports either gendered Russian rendering. らしい remains untapped. F02 concerns the misleading Russian characterization of marriage as not concerning Yamada, not a proposed span or key change.",
+          "segments": [
+            [
+              "「",
+              "punctuation"
+            ],
+            [
+              "さっき",
+              "さっき",
+              "さっき",
+              "только что; недавно"
+            ],
+            [
+              "山田さん",
+              "やまださん",
+              "山田さん",
+              "Ямада-сан (фамилия)"
+            ],
+            [
+              "に",
+              "function"
+            ],
+            [
+              "会った",
+              "あった",
+              "会う",
+              "встретиться; здесь — прошедшее время"
+            ],
+            [
+              "よ",
+              "function"
+            ],
+            [
+              "。」\n「",
+              "punctuation"
+            ],
+            [
+              "山田さん",
+              "やまださん",
+              "山田さん",
+              "Ямада-сан (фамилия)"
+            ],
+            [
+              "____",
+              "grammar-target"
+            ],
+            [
+              "、",
+              "punctuation"
+            ],
+            [
+              "来月",
+              "らいげつ",
+              "来月",
+              "следующий месяц; в следующем месяце"
+            ],
+            [
+              "結婚する",
+              "けっこんする",
+              "結婚する",
+              "вступать в брак (жениться или выходить замуж)"
+            ],
+            [
+              "らしいね",
+              "function"
+            ],
+            [
+              "。」",
+              "punctuation"
+            ]
+          ]
+        },
+        {
+          "file": "hearsay-naming-frames.json",
+          "exerciseId": "hearsay-naming-frames-essay-comments",
+          "contextSha256": "52b9c3e7995d1a158544bb153fa66a43cfc44b32a4698b920286c817722979c3",
+          "notes": "Six taps read. 言って/言う does not provide the missing について, and this is not a conjugation task. Comments are the action whose topic is the essay. くれた remains an untapped benefactive auxiliary. The feedback's высказал(а) does not assert a teacher's sex.",
+          "segments": [
+            [
+              "先生",
+              "せんせい",
+              "先生",
+              "учитель; преподаватель"
+            ],
+            [
+              "は",
+              "function"
+            ],
+            [
+              "、",
+              "punctuation"
+            ],
+            [
+              "私",
+              "わたし",
+              "私",
+              "я"
+            ],
+            [
+              "の",
+              "function"
+            ],
+            [
+              "作文",
+              "さくぶん",
+              "作文",
+              "сочинение"
+            ],
+            [
+              "____",
+              "grammar-target"
+            ],
+            [
+              "いろいろ",
+              "いろいろ",
+              "いろいろ",
+              "разный; всевозможный"
+            ],
+            [
+              "意見",
+              "いけん",
+              "意見",
+              "мнение; замечание"
+            ],
+            [
+              "を",
+              "function"
+            ],
+            [
+              "言って",
+              "いって",
+              "言う",
+              "говорить; здесь — て-форма"
+            ],
+            [
+              "くれた",
+              "function"
+            ],
+            [
+              "。",
+              "punctuation"
+            ]
+          ]
+        },
+        {
+          "file": "hearsay-naming-frames.json",
+          "exerciseId": "hearsay-naming-frames-shop-plan",
+          "contextSha256": "4f7791d41e9ac3aa977775be97d50119e1ad2c11c3e4d1820595624e73c26a8d",
+          "notes": "Six taps read. 話した supplies the lexical discussion action, not the missing relation. All particles remain untapped. This reinforces the previous essay/action-topic contrast; a new plan/shop noun is not itself a new tested operation. The contextual plural translation does not establish a Japanese number rule.",
+          "segments": [
+            [
+              "昨日",
+              "きのう",
+              "昨日",
+              "вчера"
+            ],
+            [
+              "の",
+              "function"
+            ],
+            [
+              "会議",
+              "かいぎ",
+              "会議",
+              "совещание"
+            ],
+            [
+              "で",
+              "function"
+            ],
+            [
+              "、",
+              "punctuation"
+            ],
+            [
+              "新しい",
+              "あたらしい",
+              "新しい",
+              "новый"
+            ],
+            [
+              "店",
+              "みせ",
+              "店",
+              "магазин"
+            ],
+            [
+              "の",
+              "function"
+            ],
+            [
+              "計画",
+              "けいかく",
+              "計画",
+              "план"
+            ],
+            [
+              "____",
+              "grammar-target"
+            ],
+            [
+              "話した",
+              "はなした",
+              "話す",
+              "говорить; здесь — прошедшее время"
+            ],
+            [
+              "よ",
+              "function"
+            ],
+            [
+              "。",
+              "punctuation"
+            ]
+          ]
+        },
+        {
+          "file": "hearsay-naming-frames.json",
+          "exerciseId": "hearsay-naming-frames-breakfast-survey",
+          "contextSha256": "61559ee7d8cc3012f4d46bdfae25af703aac87abaf316fad02853eb7c4406d3f",
+          "notes": "Eight taps read. 調査/結果 support the evidence, not an automatic equation between research and the speaker's own opinion; the target ending remains necessary. 多く is not the requested answer. 食べて is lexical and いない is untapped negative auxiliary. F03 also names this shared-cue member for a coordinated wording correction, not a changed answer.",
+          "segments": [
+            [
+              "「",
+              "punctuation"
+            ],
+            [
+              "この",
+              "この",
+              "この",
+              "этот"
+            ],
+            [
+              "調査",
+              "ちょうさ",
+              "調査",
+              "опрос; исследование"
+            ],
+            [
+              "の",
+              "function"
+            ],
+            [
+              "結果",
+              "けっか",
+              "結果",
+              "результат"
+            ],
+            [
+              "から",
+              "function"
+            ],
+            [
+              "、",
+              "punctuation"
+            ],
+            [
+              "若い",
+              "わかい",
+              "若い",
+              "молодой"
+            ],
+            [
+              "人",
+              "ひと",
+              "人",
+              "люди"
+            ],
+            [
+              "の",
+              "function"
+            ],
+            [
+              "多く",
+              "おおく",
+              "多く",
+              "многие; большинство"
+            ],
+            [
+              "は",
+              "function"
+            ],
+            [
+              "朝ご飯",
+              "あさごはん",
+              "朝ご飯",
+              "завтрак"
+            ],
+            [
+              "を",
+              "function"
+            ],
+            [
+              "食べて",
+              "たべて",
+              "食べる",
+              "есть (пищу)"
+            ],
+            [
+              "いない",
+              "function"
+            ],
+            [
+              "と言えるだろう",
+              "grammar-target"
+            ],
+            [
+              "。」→",
+              "punctuation"
+            ],
+            [
+              "____",
+              "grammar-target"
+            ]
+          ]
+        },
+        {
+          "file": "hearsay-naming-frames.json",
+          "exerciseId": "hearsay-naming-frames-overall-success",
+          "contextSha256": "6850685fd8354ed0f1873c335eaca08e74cc26fd453d08a5a7412038a3c86c32",
+          "notes": "Five taps read. いくつか supplies quantity but the task asks whose judgment the frame presents. 全体/成功 do not supply 話し手 or change the reported-versus-own distinction. でしょう preserves tentativeness. Exercise 46 already maps the same と言える frame to the same category; F03 affects the shared cue, not this key.",
+          "segments": [
+            [
+              "「",
+              "punctuation"
+            ],
+            [
+              "問題",
+              "もんだい",
+              "問題",
+              "проблема"
+            ],
+            [
+              "も",
+              "function"
+            ],
+            [
+              "いくつか",
+              "いくつか",
+              "いくつか",
+              "несколько"
+            ],
+            [
+              "あった",
+              "あった",
+              "ある",
+              "быть, иметься; здесь — прошедшее время"
+            ],
+            [
+              "が",
+              "function"
+            ],
+            [
+              "、",
+              "punctuation"
+            ],
+            [
+              "全体",
+              "ぜんたい",
+              "全体",
+              "целое; в целом"
+            ],
+            [
+              "としては",
+              "function"
+            ],
+            [
+              "成功",
+              "せいこう",
+              "成功",
+              "успех"
+            ],
+            [
+              "だった",
+              "function"
+            ],
+            [
+              "と言えるでしょう",
+              "grammar-target"
+            ],
+            [
+              "。」→",
+              "punctuation"
+            ],
+            [
+              "____",
+              "grammar-target"
+            ]
+          ]
+        },
+        {
+          "file": "hearsay-naming-frames.json",
+          "exerciseId": "hearsay-naming-frames-practice-enough",
+          "contextSha256": "ea13a5b9f7757066a36854604f9fb2148ebcc22ebceb8cb9746945e62dbcceff",
+          "notes": "All eleven taps read. 三回/全員 concern the evidence, not the category answer. 見て is retained at [22,24) with its existing contextual gloss; evidence-based phrasing does not itself decide whose assessment is presented, and no auxiliary/function reclassification or guard is proposed. 十分 is not a permission answer here. Companion L144-146 and earlier two items already model the judgment frame. F03 is a shared-cue matter.",
+          "segments": [
+            [
+              "「",
+              "punctuation"
+            ],
+            [
+              "三回",
+              "さんかい",
+              "三回",
+              "три раза"
+            ],
+            [
+              "の",
+              "function"
+            ],
+            [
+              "テスト",
+              "てすと",
+              "テスト",
+              "тест"
+            ],
+            [
+              "で",
+              "function"
+            ],
+            [
+              "全員",
+              "ぜんいん",
+              "全員",
+              "все (участники)"
+            ],
+            [
+              "が",
+              "function"
+            ],
+            [
+              "合格した",
+              "ごうかくした",
+              "合格する",
+              "сдать (экзамен); здесь — прошедшее время"
+            ],
+            [
+              "。",
+              "punctuation"
+            ],
+            [
+              "この",
+              "この",
+              "この",
+              "этот"
+            ],
+            [
+              "結果",
+              "けっか",
+              "結果",
+              "результат"
+            ],
+            [
+              "から",
+              "function"
+            ],
+            [
+              "見て",
+              "みて",
+              "見る",
+              "судя (по)"
+            ],
+            [
+              "、",
+              "punctuation"
+            ],
+            [
+              "今",
+              "いま",
+              "今",
+              "нынешний; сейчас"
+            ],
+            [
+              "の",
+              "function"
+            ],
+            [
+              "練習",
+              "れんしゅう",
+              "練習",
+              "тренировка; практика"
+            ],
+            [
+              "方法",
+              "ほうほう",
+              "方法",
+              "способ; метод"
+            ],
+            [
+              "で",
+              "function"
+            ],
+            [
+              "十分",
+              "じゅうぶん",
+              "十分",
+              "достаточно"
+            ],
+            [
+              "だ",
+              "function"
+            ],
+            [
+              "と言える",
+              "grammar-target"
+            ],
+            [
+              "。」→",
+              "punctuation"
+            ],
+            [
+              "____",
+              "grammar-target"
+            ]
+          ]
+        },
+        {
+          "file": "hearsay-naming-frames.json",
+          "exerciseId": "hearsay-naming-frames-early-bird",
+          "contextSha256": "0fcf1d68f8ad84afd761d2365274d720b6c26de0880fbb42d7d5b1d151cbaa79",
+          "notes": "Five taps read, including historical monetary 三文, not an answer-count cue. 昔 is lexical time support; the reported-view reading is carried by と言われている. The Russian proverb is explicitly a comparison after the literal rendering, not Japanese theological content. Earlier wrong-option feedback already taught this category. F03 affects the shared cue.",
+          "segments": [
+            [
+              "「",
+              "punctuation"
+            ],
+            [
+              "日本",
+              "にほん",
+              "日本",
+              "Япония"
+            ],
+            [
+              "では",
+              "function"
+            ],
+            [
+              "昔",
+              "むかし",
+              "昔",
+              "давние времена"
+            ],
+            [
+              "から",
+              "function"
+            ],
+            [
+              "、『",
+              "punctuation"
+            ],
+            [
+              "早起き",
+              "はやおき",
+              "早起き",
+              "ранний подъём"
+            ],
+            [
+              "は",
+              "function"
+            ],
+            [
+              "三文",
+              "さんもん",
+              "三文",
+              "три мона (мелкая сумма)"
+            ],
+            [
+              "の",
+              "function"
+            ],
+            [
+              "得",
+              "とく",
+              "得",
+              "выгода"
+            ],
+            [
+              "』",
+              "punctuation"
+            ],
+            [
+              "と言われている",
+              "grammar-target"
+            ],
+            [
+              "。」→",
+              "punctuation"
+            ],
+            [
+              "____",
+              "grammar-target"
+            ]
+          ]
+        },
+        {
+          "file": "hearsay-naming-frames.json",
+          "exerciseId": "hearsay-naming-frames-hot-spring-skin",
+          "contextSha256": "dc1dc1acbc88d087dbe0a20a2228ffe4d031a2d38c777b7863f666c57f33f490",
+          "notes": "All eight taps and the complete contrasting tail read. 本当 [26,28) and 分からない [32,37) should not be removed to mask F03: the present cue incorrectly calls an internal reported clause the ending of the sentence, whose actual ending is 分からない. The intended reported-view key is supported by と言われている [17,24), not by suppressing the speaker's uncertainty. No health claim is endorsed by the translation.",
+          "segments": [
+            [
+              "「",
+              "punctuation"
+            ],
+            [
+              "この",
+              "この",
+              "この",
+              "этот"
+            ],
+            [
+              "温泉",
+              "おんせん",
+              "温泉",
+              "горячий источник"
+            ],
+            [
+              "に",
+              "function"
+            ],
+            [
+              "入る",
+              "はいる",
+              "入る",
+              "купаться (в источнике)"
+            ],
+            [
+              "と",
+              "function"
+            ],
+            [
+              "肌",
+              "はだ",
+              "肌",
+              "кожа"
+            ],
+            [
+              "が",
+              "function"
+            ],
+            [
+              "きれいに",
+              "きれいに",
+              "きれい",
+              "красивый"
+            ],
+            [
+              "なる",
+              "なる",
+              "なる",
+              "становиться"
+            ],
+            [
+              "と言われている",
+              "grammar-target"
+            ],
+            [
+              "が",
+              "function"
+            ],
+            [
+              "、",
+              "punctuation"
+            ],
+            [
+              "本当",
+              "ほんとう",
+              "本当",
+              "правда"
+            ],
+            [
+              "かどうか",
+              "function"
+            ],
+            [
+              "分からない",
+              "わからない",
+              "分かる",
+              "не знать"
+            ],
+            [
+              "。」→",
+              "punctuation"
+            ],
+            [
+              "____",
+              "grammar-target"
+            ]
+          ]
+        }
+      ]
+    },
+    "cues": {
+      "schemaVersion": 1,
+      "reviewer": "w57-hearsay-learner",
+      "snapshotKind": "tree",
+      "reviewedRevision": null,
+      "reviewedTree": "14edbcc6376c368773717f25b6d4b5f7b8834af0",
+      "baselineCommit": "b6329de4c0f024fee0f26ffdb5787c43ef8ae842",
+      "sourceRevision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+      "status": "slice-2 observations only; no final accepted cue registry",
+      "scope": {
+        "ordinals": [
+          25,
+          50
+        ],
+        "partitionsRepresented": 5,
+        "singletonsRepresented": 0,
+        "membershipQualification": "Each of these five exact current-cue partitions is wholly within this slice, mechanically checked against the selected complete set. Reading these 26 members does not accept the other partitions or slice 3.",
+        "replayQualification": "Physical source-order editorial hidden-options then shown-options/accepted-strings/feedback reasoning, carrying previous feedback. Not a blind learner experiment, actual reader execution, Android/device test, transfer test or proficiency claim. Supplied article examples and group labels make this scaffolded practice."
+      },
+      "sets": {
+        "grammar/hearsay-naming-frames.json": [
+          {
+            "exerciseIds": [
+              "hearsay-naming-frames-fever-absent",
+              "hearsay-naming-frames-everyone-cried",
+              "hearsay-naming-frames-bitter-medicine",
+              "hearsay-naming-frames-early-bed",
+              "hearsay-naming-frames-child-knows",
+              "hearsay-naming-frames-teacher-mistake"
+            ],
+            "cue": "Определите роль だって в японском тексте и введите её название: 伝聞（でんぶん, «говорят»）, 理由（りゆう, «но ведь; потому что» перед причиной или оправданием） или 強調（きょうちょう, «даже X»）.",
+            "cueSha256": "0593d0f4fd37ea91093f10a1d48523b8fb70a0b5595dfd4b36f986d3df566cfd",
+            "assessment": "All six members reviewed. No confirmed slice-local cue/tap defect. The three names and readings are necessary symmetric interpretation-response operands, not leakage of one uniquely selected answer. No final seal.",
+            "hiddenOptions": "The source sentences retain the relevant position/attachment of だって. Article L100-106 supplies the three patterns, and the six items are grouped as two reports, two reasons, two emphasis examples. This is supported pattern recognition, not six independent assessments.",
+            "shownOptions": "All 18 options/rationales and 12 accepted kanji/kana strings read. Choice labels repeat the symmetric categories in the cue; alternatives are assessed against each completed sentence rather than rejected merely for differing from the key.",
+            "taps": "All 33 occurrences checked in both modes, with text, reading, headword, gloss and zero word buttons. No current tap translates だって or its protected grammatical frame. どうして, もう and clock time remain operation-specific controls, not blanket exclusions.",
+            "priorFeedback": "Slice-1 ending/meaning feedback is retained but does not choose the first だって role. Each subsequent item has already encountered the three-way positional contrast in earlier feedback. The repeated same-role pairs and explicit article models are recorded, not called independent transfer.",
+            "findingIds": [],
+            "memberObservations": [
+              {
+                "exerciseId": "hearsay-naming-frames-fever-absent",
+                "hiddenOptions": "Distinguish the reporting role of final んだって from fever as a cause of absence.",
+                "shownOptions": "伝聞/でんぶん fit; the two wrong-option rationales explain position/attachment.",
+                "taps": "Five, including ある and a gender-neutral surname; no reporting gloss.",
+                "priorFeedback": "First member of this partition; article L100 gives the final clause and its translation."
+              },
+              {
+                "exerciseId": "hearsay-naming-frames-everyone-cried",
+                "hiddenOptions": "Final 泣いたんだって reports what others said, not the movie's emotional cause.",
+                "shownOptions": "Both accepted strings and all three role rationales checked.",
+                "taps": "Six; neutral past for 見た/泣いた and みんな do not answer a quantity question.",
+                "priorFeedback": "The preceding fever item already explains the same final reporting frame."
+              },
+              {
+                "exerciseId": "hearsay-naming-frames-bitter-medicine",
+                "hiddenOptions": "B's initial だって and matching んだもん carry the excuse function.",
+                "shownOptions": "理由/りゆう; reporting/even alternatives fail for this placement.",
+                "taps": "Four. どうして [1,5) is lexical question support, not a translation of the tested frame; a why-question alone does not identify every possible reporting/even construction in its reply. Removing it is not proposed.",
+                "priorFeedback": "Earlier wrong-option explanations already describe initial reason だって; article L101 models B's complete reply."
+              },
+              {
+                "exerciseId": "hearsay-naming-frames-early-bed",
+                "hiddenOptions": "B explains the early night with initial だって and final から.",
+                "shownOptions": "理由/りゆう and all three rationales checked.",
+                "taps": "Six. もう [1,3) is not a tested stage; 六時 [18,20) is not a quantity answer; 起き [21,23) remains the lexical stem.",
+                "priorFeedback": "Medicine feedback already teaches the same reason role; the ending differs without changing the category."
+              },
+              {
+                "exerciseId": "hearsay-naming-frames-child-knows",
+                "hiddenOptions": "子供 + だって inside the clause gives emphasis/inclusion.",
+                "shownOptions": "強調/きょうちょう; both other roles are contrasted at the actual attachment.",
+                "taps": "Five; none supplies the word «даже».",
+                "priorFeedback": "Article L102 and earlier distractor feedback already show the noun-attachment contrast."
+              },
+              {
+                "exerciseId": "hearsay-naming-frames-teacher-mistake",
+                "hiddenOptions": "先生だって is attached to the noun, not an excuse at the beginning of the reply.",
+                "shownOptions": "All three rationales preserve the comforting context and the even-teachers contrast.",
+                "taps": "Seven; full colloquial error and reassurance expressions are legitimate lexical support. Existing ある is retained, not reclassified.",
+                "priorFeedback": "The child example has just taught the same noun + だって function; no independence claim."
+              }
+            ]
+          },
+          {
+            "exerciseIds": [
+              "hearsay-naming-frames-yamada-call",
+              "hearsay-naming-frames-midori-cafe",
+              "hearsay-naming-frames-tanabata-festival",
+              "hearsay-naming-frames-hanami-meaning",
+              "hearsay-naming-frames-ryugaku-meaning",
+              "hearsay-naming-frames-living-alone"
+            ],
+            "cue": "Вставьте только という или というのは. Определите, связывает ли пропуск название со следующим за ним существительным или выдвигает слово либо мысль как тему, которую остальная часть предложения объясняет или оценивает. Написания с 言う засчитываются, разговорные стяжённые формы — нет.",
+            "cueSha256": "35b6091102b8b4633348492a48e1ba9b2925efcb4c468d12d15c2d604a532fda",
+            "assessment": "All six members reviewed as insertion, not form production. Expected naming/topic distinctions are supported. U01 retains an unverified exact-distractor exclusion in hanami-meaning; that member's uniqueness is not accepted or silently upgraded to CLEAN.",
+            "hiddenOptions": "Both forms are named symmetrically. Surnames, cafe/festival names and lexical meanings do not by themselves identify the missing syntactic relation. The first three naming and next three topic items follow the teaching order; two complete topic examples are already in the article.",
+            "shownOptions": "All 12 options/rationales and 18 accepted strings read. Kana, 言う and 云う spellings are retained; the cue's no-contractions boundary is observed without claiming contractions are bad Japanese.",
+            "taps": "All 29 occurrences checked in both modes; no card buttons. Stem and inflected spans retain the source's exact boundaries. No word/meaning hint or occurrence of 言う is automatically banned merely because this is an insertion contrast.",
+            "priorFeedback": "Each naming item reinforces the previous relation; hanami-meaning then introduces the topical definition, followed by a meaning question and activity evaluation. Article L110-123 includes the main models, so this is scaffolded comparison.",
+            "findingIds": [
+              "W57-L2-U01"
+            ],
+            "memberObservations": [
+              {
+                "exerciseId": "hearsay-naming-frames-yamada-call",
+                "hiddenOptions": "The surname labels 人 in the received-call phrase.",
+                "shownOptions": "という/と言う/と云う and both rationales read; no source-person sex is supplied.",
+                "taps": "Four. 山田 is a surname, not a translated missing connector.",
+                "priorFeedback": "A new partition; article L110 supplies 山田という人."
+              },
+              {
+                "exerciseId": "hearsay-naming-frames-midori-cafe",
+                "hiddenOptions": "The name labels the following 小さい喫茶店 noun phrase.",
+                "shownOptions": "Three accepted naming strings and both complete alternatives checked.",
+                "taps": "Six. The proper-name gloss does not forbid discussing the same name as a topic elsewhere.",
+                "priorFeedback": "Yamada-call and article L110-111 have already supplied the same naming relation."
+              },
+              {
+                "exerciseId": "hearsay-naming-frames-tanabata-festival",
+                "hiddenOptions": "七夕 names the following 夏の祭り phrase.",
+                "shownOptions": "All three naming forms and both rationales read.",
+                "taps": "Five; たなばた and festival vocabulary are supported without translating the relation.",
+                "priorFeedback": "Third naming example in sequence; changing the named entity alone is not independent transfer."
+              },
+              {
+                "exerciseId": "hearsay-naming-frames-hanami-meaning",
+                "hiddenOptions": "The intended reading is a word raised as topic, followed by its definition. The article gives this exact completed example.",
+                "shownOptions": "Expected というのは and three accepted forms supported. The rationale's comma-based rejection of という leaves U01 about an intervening long nominal phrase; no alternative key is certified.",
+                "taps": "Six, including 食べ/飲んだり/する; no removals or linguistic reclassifications proposed.",
+                "priorFeedback": "Earlier items contrast naming with explaining a topic; article L117-119 already supplies the answer."
+              },
+              {
+                "exerciseId": "hearsay-naming-frames-ryugaku-meaning",
+                "hiddenOptions": "The sentence asks what 留学 means, rather than labels the following thing.",
+                "shownOptions": "Three accepted topical forms and both rationales checked against the full question.",
+                "taps": "Four. どういう/意味 support the visible question, not a conjugation or missing-word answer.",
+                "priorFeedback": "Hanami's intended topic-definition frame has just been explained; its U01 question is not imported as an objection to this different syntax."
+              },
+              {
+                "exerciseId": "hearsay-naming-frames-living-alone",
+                "hiddenOptions": "The whole activity is made a topic and evaluated as harder than expected.",
+                "shownOptions": "Three accepted topical forms and both rationales read; думал(а) avoids assigning speaker sex.",
+                "taps": "Four. 一人 is not a quantity target, and 大変 gives a visible predicate's meaning rather than the missing frame.",
+                "priorFeedback": "Two preceding topic examples and exact article L121-123 model the construction."
+              }
+            ]
+          },
+          {
+            "exerciseIds": [
+              "hearsay-naming-frames-kotatsu-def",
+              "hearsay-naming-frames-nekojita-def",
+              "hearsay-naming-frames-party-reason",
+              "hearsay-naming-frames-dog-walk-reason"
+            ],
+            "cue": "Определите роль というのは в японском тексте и введите её название: 定義（ていぎ, объясняет, что значит слово） или 理由（りゆう, вводит причину того, что только что было сказано）.",
+            "cueSha256": "164671dcf741e698bf25fe67f2853d0aa6b0512ad2f0e62b2a6d0d71ceca362c",
+            "assessment": "All four members reviewed. Symmetric role names are legitimate response operands. F01 prevents acceptance of the current unqualified final-から statement in kotatsu-def feedback; no span change is implicated.",
+            "hiddenOptions": "Identify definition after a named word versus the reason for a preceding statement. The second reason member deliberately lacks final から and ends in のだ; do not force it into a suffix-only rule.",
+            "shownOptions": "All eight options/rationales and eight accepted strings read. The four expected keys fit their discourse frames. The negative rationale in exercise 37 overstates the prototype that exercise 40 broadens.",
+            "taps": "All 31 occurrences read in both modes. Lexical furniture, idiom, work and dog-walking support is preserved. Neither というのは nor the protected definition/reason endings has a tap. No new #195 removal/addition proposed.",
+            "priorFeedback": "The naming partition and article L113-130 provide definition and reason models. The initial two definitions are followed by two reasons; the learner carries exercise 37's false universal into the later のだ example, which is F01's concrete teaching consequence.",
+            "findingIds": [
+              "W57-L2-F01"
+            ],
+            "memberObservations": [
+              {
+                "exerciseId": "hearsay-naming-frames-kotatsu-def",
+                "hiddenOptions": "Word + というのは ... のことです defines the furniture.",
+                "shownOptions": "定義/ていぎ fit; the 理由 rationale wrongly states that the new reason sentence ends in から without qualification.",
+                "taps": "Seven; ついた means fitted/installed here. No reason/definition frame is translated in a tap.",
+                "priorFeedback": "Article says «обычно» for final から; the current negative rationale drops that important limit."
+              },
+              {
+                "exerciseId": "hearsay-naming-frames-nekojita-def",
+                "hiddenOptions": "A asks about a word and B explains it, using the target frame after that word.",
+                "shownOptions": "Both role alternatives and both accepted strings read; no claim that the literal cat-tongue gloss is etymology.",
+                "taps": "Seven, including both idiom occurrences, 何 and 意味; lexical meaning support is not itself a translation of というのは.",
+                "priorFeedback": "Kotatsu and the article have already supplied the defining pattern."
+              },
+              {
+                "exerciseId": "hearsay-naming-frames-party-reason",
+                "hiddenOptions": "The second sentence explains why attendance is impossible.",
+                "shownOptions": "理由/りゆう fit initial というのは with final からです; both full rationales checked.",
+                "taps": "Six; negative potential 行けません and sudden work are lexical context, not an answer-bearing because-gloss.",
+                "priorFeedback": "Article L128-130 already models this sequence; prior wrong-option feedback also names the reason frame."
+              },
+              {
+                "exerciseId": "hearsay-naming-frames-dog-walk-reason",
+                "hiddenOptions": "The second sentence explains the early rising and ends in のだ. The earlier 来てから is temporal, not sentence-final causal から.",
+                "shownOptions": "理由/りゆう and both rationales checked; the valid key is a direct counterexample to exercise 37's universal ending rule.",
+                "taps": "Eleven. 五時 [6,8), 私 [34,35), 起きて and neutral past なった remain; none supplies a role label.",
+                "priorFeedback": "Party-reason taught the common から ending; this item requires retaining the function despite a different final form."
+              }
+            ]
+          },
+          {
+            "exerciseIds": [
+              "hearsay-naming-frames-kyoto-temples",
+              "hearsay-naming-frames-summer-fireworks",
+              "hearsay-naming-frames-yamada-wedding",
+              "hearsay-naming-frames-essay-comments",
+              "hearsay-naming-frames-shop-plan"
+            ],
+            "cue": "Вставьте только といえば или について. Определите, подхватывает ли пропуск тему, чтобы напомнить о чём-то с ней связанном, или обозначает то, чему посвящено действие. Также засчитываются と言えば, というと и といったら.",
+            "cueSha256": "d3e1a454aa5121e73d1ab4493a85ca3b23b06d15d7a84000f51e70a5b644bba6",
+            "assessment": "All five members reviewed as insertion. Listed legitimate variants are alternatives to recognize, not leaked formation keys. F02 concerns a misleading Russian relation in one distractor rationale; no new Japanese alternative or span edit is proposed.",
+            "hiddenOptions": "First recognize a topic-triggered association or remembered news; then distinguish the topic of a commenting/talking action. The new predicates and dialogue matter, not just which Japanese substring matches the instruction.",
+            "shownOptions": "All ten options/rationales and 22 accepted-string occurrences read: six variants in each of three association items and two variants in each of two action-topic items.",
+            "taps": "All 27 occurrences read in both modes, with zero card buttons. やっぱり is not banned simply for being an evaluative adverb. 言って is lexical support in an insertion task. Surnames and neutral inflected glosses do not assign participant sex.",
+            "priorFeedback": "Article L134-139 models the Kyoto dialogue; the two other associations follow that model, then two action-topic contexts follow. Both answer families have already appeared in prior feedback and the cue; counts do not show mastery.",
+            "findingIds": [
+              "W57-L2-F02"
+            ],
+            "memberObservations": [
+              {
+                "exerciseId": "hearsay-naming-frames-kyoto-temples",
+                "hiddenOptions": "The second speaker picks up Kyoto and its familiar temple association.",
+                "shownOptions": "Six association variants and both rationales read.",
+                "taps": "Six, including two separate Kyoto occurrences and temple/fame meanings.",
+                "priorFeedback": "Exact core dialogue in the article; source/subject について also appeared in slice 1."
+              },
+              {
+                "exerciseId": "hearsay-naming-frames-summer-fireworks",
+                "hiddenOptions": "The following nominal predicate gives what summer brings to mind, not an action about it.",
+                "shownOptions": "Six variants and both rationales read.",
+                "taps": "Three. やっぱり [6,10) signals expectation, not the missing topic frame. Removing it would not fix a demonstrated key-disclosure problem.",
+                "priorFeedback": "Kyoto feedback has just explained the same association operation."
+              },
+              {
+                "exerciseId": "hearsay-naming-frames-yamada-wedding",
+                "hiddenOptions": "An already mentioned surname prompts related marriage news.",
+                "shownOptions": "Six variants fit the intended association; F02 flags «не действие, касающееся Ямады-сан» as an inaccurate ordinary-Russian account of why について fails.",
+                "taps": "Six; 結婚する supports marrying without assigning sex; 会った remains neutral past.",
+                "priorFeedback": "Two association examples precede it; the related-news variation is recorded without claiming independent assessment."
+              },
+              {
+                "exerciseId": "hearsay-naming-frames-essay-comments",
+                "hiddenOptions": "The essay is the topic of the teacher's comments, not a trigger for an unrelated association.",
+                "shownOptions": "について/に就いて and both complete rationales read.",
+                "taps": "Six. 言って [19,22) does not give the missing connector; くれた stays untapped.",
+                "priorFeedback": "Earlier distractors already explain the action-topic alternative; this is its positive context."
+              },
+              {
+                "exerciseId": "hearsay-naming-frames-shop-plan",
+                "hiddenOptions": "話した takes the plan as what was discussed.",
+                "shownOptions": "Two topic spellings and both rationales read.",
+                "taps": "Six, with neutral past support for 話した and no translation of について.",
+                "priorFeedback": "The essay example has just provided the same action-topic relation."
+              }
+            ]
+          },
+          {
+            "exerciseIds": [
+              "hearsay-naming-frames-breakfast-survey",
+              "hearsay-naming-frames-overall-success",
+              "hearsay-naming-frames-practice-enough",
+              "hearsay-naming-frames-early-bird",
+              "hearsay-naming-frames-hot-spring-skin"
+            ],
+            "cue": "Определите, чью оценку представляет напечатанное окончание японского предложения, и введите: 話し手（はなして, собственное суждение говорящего） или 一般（いっぱん, общее или передаваемое мнение）.",
+            "cueSha256": "677b82fda558d9de2e025495e1ee48ad097cbfd4aa8e3277173d84cd46b4b565",
+            "assessment": "All five members reviewed. F03 prevents accepting this exact shared cue: in hot-spring-skin the reported frame is internal, while the whole sentence ends with the speaker's 分からない. Correcting all five copies together can preserve the original partition membership.",
+            "hiddenOptions": "The symmetric names/readings are legitimate response operands. The intended operation identifies the framing with 言う rather than whether data or a proverb is intrinsically true. Exercise 50 exposes a literal referent mismatch in «окончание японского предложения» even before choices are shown.",
+            "shownOptions": "All ten options/rationales and ten accepted strings read. Three own-judgment frames and two reported-view frames are present. The intended 一般 key in exercise 50 is supported for と言われている, not for its final uncertainty predicate; the rationale must identify the clause, not negate all speaker assessment in the whole sentence.",
+            "taps": "All 37 occurrences read in both modes, with zero card buttons. Quantities, evidence/result words and sufficient/beautiful meanings are not the category answers. 見て [22,24) in practice-enough is retained without reclassification or a gloss-only guard. Do not remove 本当/分からない in exercise 50 to conceal a cue problem.",
+            "priorFeedback": "Article L141-146 gives the two frames and a complete practice-result model. Three same-key judgments follow, then two reports; earlier wrong-option feedback already identifies the latter form. These are supported comparisons, not independent probes of belief or transfer.",
+            "findingIds": [
+              "W57-L2-F03"
+            ],
+            "memberObservations": [
+              {
+                "exerciseId": "hearsay-naming-frames-breakfast-survey",
+                "hiddenOptions": "と言えるだろう frames a tentative own assessment, not merely an unspecified result from a survey.",
+                "shownOptions": "話し手/はなして and both rationales read; だろう tentativeness retained.",
+                "taps": "Eight. 多く is not a quantity answer; 食べて does not erase untapped negative いない.",
+                "priorFeedback": "Article L141-142 gives the contrast before this first member; F03 requires updating this copy if the shared cue is corrected."
+              },
+              {
+                "exerciseId": "hearsay-naming-frames-overall-success",
+                "hiddenOptions": "と言えるでしょう presents the speaker's overall qualified verdict.",
+                "shownOptions": "Both accepted strings and both rationales read.",
+                "taps": "Five. いくつか/全体/成功 describe the assessed content, not who presents it.",
+                "priorFeedback": "Survey feedback has already taught the same frame and opposing reported alternative; shared-cue correction belongs here too."
+              },
+              {
+                "exerciseId": "hearsay-naming-frames-practice-enough",
+                "hiddenOptions": "Results support the printed と言える frame; data alone do not uniquely identify the source of an assessment.",
+                "shownOptions": "Own-judgment key and both rationales read; no claim that the hypothetical tests prove real learning effectiveness.",
+                "taps": "Eleven. 三回 [1,3), 全員 [8,10), 見て [22,24) and 十分 [32,34) are retained. Removing them would remove lexical content without repairing an established key-bearing tap.",
+                "priorFeedback": "Two own-judgment items and article L144-146 already supply the model; shared-cue correction belongs here too."
+              },
+              {
+                "exerciseId": "hearsay-naming-frames-early-bird",
+                "hiddenOptions": "The proverb is presented through と言われている, not as a newly drawn conclusion.",
+                "shownOptions": "一般/いっぱん and both rationales read; the Russian proverb is explicitly comparative.",
+                "taps": "Five. 昔 [5,6) and 三文 [14,16) are time/money support, not answer strings.",
+                "priorFeedback": "Earlier distractors already introduced the reported frame; article L142 mentions proverbs. Shared-cue correction belongs here too."
+              },
+              {
+                "exerciseId": "hearsay-naming-frames-hot-spring-skin",
+                "hiddenOptions": "The actual sentence ends 本当かどうか分からない, so the cue can point to the speaker's uncertainty instead of internal と言われている [17,24).",
+                "shownOptions": "一般 is the intended answer for the report clause. The explanation correctly preserves non-endorsement, but evidence/rationale wrongly continue calling that internal frame the sentence ending.",
+                "taps": "Eight. Retain 本当 [26,28) and 分からない [32,37); deleting either would hide content rather than identify the correct assessed construction. No health-effect endorsement.",
+                "priorFeedback": "The proverb example makes the intended report-category mapping recoverable, but scaffolding does not repair F03's referent error."
+              }
+            ]
+          }
+        ]
+      },
+      "carryForward": "Preserve these original current-byte observations. F01-F03 and U01 are not coordinator dispositions. Changed cues/feedback require same-reviewer context rechecks; no new lexical edits, guards or category exceptions are approved. Slice-1 dispositions remain awaiting a supplied corrected tree. Slice 3 and the whole-scope seal remain unperformed."
+    }
+  },
+  "controllerReturnedCoverage": {
+    "schemaVersion": 1,
+    "wave": "W57",
+    "slice": 2,
+    "status": "Canonical return and observable returned coverage verified; three findings and one unverified claim remain open",
+    "reviewerId": "80330654-fe3b-48e9-b952-fe39164bbd01",
+    "reviewerName": "w57-hearsay-learner",
+    "ownerNativeSessionId": "dae55192-475e-4de4-8696-3b8d485b9339",
+    "reviewedTree": "14edbcc6376c368773717f25b6d4b5f7b8834af0",
+    "reviewedRevision": null,
+    "sourceRevision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+    "canonicalReturn": {
+      "startEventId": "2dbb7e2b-f969-4c76-8af3-1792973dbf42",
+      "completeEventId": "a4669fe0-5c77-489b-8185-91c6644b6fc7",
+      "toolCallId": "call_t7sasSCsnCx8esUj1OuVDdye",
+      "occurredAt": "2026-12-13T11:21:15.842Z",
+      "shellId": "206",
+      "exitCode": 0,
+      "contentUtf8Bytes": 10408,
+      "contentUtf8Sha256": "a9a8356a7f3a776da7a8dc915332497c410a6ed134d5508fd9582690f10f11f6",
+      "domain": "Actual tool.execution_complete returned-content field, not raw files or network bytes."
+    },
+    "artifactBindings": {
+      "w57-learner-slice-02-report.json": {
+        "file": "w57-learner-slice-02-report.json",
+        "rawBytes": 9645,
+        "rawSha256": "9201ca9a4e68185e9aae7962ae16da68f8eb4840bedf5a72fc135f38b7b5d3fa",
+        "LF": true,
+        "finalLF": true
+      },
+      "w57-learner-slice-02-coverage.json": {
+        "file": "w57-learner-slice-02-coverage.json",
+        "rawBytes": 23747,
+        "rawSha256": "1d5eefcb83d19db02f02b8dfe41f2a41094ecea8afa3e962057b1e96d7c90408",
+        "LF": true,
+        "finalLF": true
+      },
+      "w57-learner-slice-02-segmentation.json": {
+        "file": "w57-learner-slice-02-segmentation.json",
+        "rawBytes": 34444,
+        "rawSha256": "2d87bf31301a00084cbdb98806fd129fb3367a1762b4da39d9ffec8f71d1ebb9",
+        "LF": true,
+        "finalLF": true
+      },
+      "w57-learner-slice-02-cues.json": {
+        "file": "w57-learner-slice-02-cues.json",
+        "rawBytes": 28091,
+        "rawSha256": "607c72d7c7fabb5d8b99ba7e0f84037a715112900e274b944de9a5ad66cbc947",
+        "LF": true,
+        "finalLF": true
+      }
+    },
+    "exerciseReadStages": [
+      {
+        "ordinal": 25,
+        "exerciseId": "hearsay-naming-frames-fever-absent",
+        "hiddenEventId": "0f1ad4ea-ccbe-4926-9fc3-d7f88117dbbf",
+        "postAndSourceEventId": "fb269666-f8ef-4899-8590-b5067ded0286",
+        "hiddenShell": "145",
+        "postAndSourceShell": "147",
+        "exactHiddenAndPostObjectsReturned": true,
+        "observedSourceOrder": true,
+        "qualification": "Recovered from actual earlier complete event, not the later bookkeeping repeat"
+      },
+      {
+        "ordinal": 26,
+        "exerciseId": "hearsay-naming-frames-everyone-cried",
+        "hiddenEventId": "fb269666-f8ef-4899-8590-b5067ded0286",
+        "postAndSourceEventId": "ece43ed0-61e2-4737-b58d-196dcefa9139",
+        "hiddenShell": "147",
+        "postAndSourceShell": "149",
+        "exactHiddenAndPostObjectsReturned": true,
+        "observedSourceOrder": true,
+        "qualification": "Complete serial hidden/RU-post/EN-post projections"
+      },
+      {
+        "ordinal": 27,
+        "exerciseId": "hearsay-naming-frames-bitter-medicine",
+        "hiddenEventId": "ece43ed0-61e2-4737-b58d-196dcefa9139",
+        "postAndSourceEventId": "333d137f-d5f4-47a7-8edc-d431dc182f81",
+        "hiddenShell": "149",
+        "postAndSourceShell": "151",
+        "exactHiddenAndPostObjectsReturned": true,
+        "observedSourceOrder": true,
+        "qualification": "Complete serial hidden/RU-post/EN-post projections"
+      },
+      {
+        "ordinal": 28,
+        "exerciseId": "hearsay-naming-frames-early-bed",
+        "hiddenEventId": "333d137f-d5f4-47a7-8edc-d431dc182f81",
+        "postAndSourceEventId": "bf9c75ac-8593-433d-aa66-f4eee2087264",
+        "hiddenShell": "151",
+        "postAndSourceShell": "153",
+        "exactHiddenAndPostObjectsReturned": true,
+        "observedSourceOrder": true,
+        "qualification": "Complete serial hidden/RU-post/EN-post projections"
+      },
+      {
+        "ordinal": 29,
+        "exerciseId": "hearsay-naming-frames-child-knows",
+        "hiddenEventId": "bf9c75ac-8593-433d-aa66-f4eee2087264",
+        "postAndSourceEventId": "9e15e846-18a0-4f46-a440-aa2520bf534b",
+        "hiddenShell": "153",
+        "postAndSourceShell": "154",
+        "exactHiddenAndPostObjectsReturned": true,
+        "observedSourceOrder": true,
+        "qualification": "Complete serial hidden/RU-post/EN-post projections"
+      },
+      {
+        "ordinal": 30,
+        "exerciseId": "hearsay-naming-frames-teacher-mistake",
+        "hiddenEventId": "9e15e846-18a0-4f46-a440-aa2520bf534b",
+        "postAndSourceEventId": "5ded1abc-621b-415c-ab07-61ea85aac72a",
+        "hiddenShell": "154",
+        "postAndSourceShell": "155",
+        "exactHiddenAndPostObjectsReturned": true,
+        "observedSourceOrder": true,
+        "qualification": "Complete serial hidden/RU-post/EN-post projections"
+      },
+      {
+        "ordinal": 31,
+        "exerciseId": "hearsay-naming-frames-yamada-call",
+        "hiddenEventId": "5ded1abc-621b-415c-ab07-61ea85aac72a",
+        "postAndSourceEventId": "1f96ac1f-365f-499c-9bac-c36b89da3529",
+        "hiddenShell": "155",
+        "postAndSourceShell": "157",
+        "exactHiddenAndPostObjectsReturned": true,
+        "observedSourceOrder": true,
+        "qualification": "Complete serial hidden/RU-post/EN-post projections"
+      },
+      {
+        "ordinal": 32,
+        "exerciseId": "hearsay-naming-frames-midori-cafe",
+        "hiddenEventId": "1f96ac1f-365f-499c-9bac-c36b89da3529",
+        "postAndSourceEventId": "d4ea9660-700b-4d06-8b76-8e41f32c34fc",
+        "hiddenShell": "157",
+        "postAndSourceShell": "158",
+        "exactHiddenAndPostObjectsReturned": true,
+        "observedSourceOrder": true,
+        "qualification": "Complete serial hidden/RU-post/EN-post projections"
+      },
+      {
+        "ordinal": 33,
+        "exerciseId": "hearsay-naming-frames-tanabata-festival",
+        "hiddenEventId": "d4ea9660-700b-4d06-8b76-8e41f32c34fc",
+        "postAndSourceEventId": "b02f4c95-f527-4c9c-9adc-a4f08467c856",
+        "hiddenShell": "158",
+        "postAndSourceShell": "159",
+        "exactHiddenAndPostObjectsReturned": true,
+        "observedSourceOrder": true,
+        "qualification": "Complete serial hidden/RU-post/EN-post projections"
+      },
+      {
+        "ordinal": 34,
+        "exerciseId": "hearsay-naming-frames-hanami-meaning",
+        "hiddenEventId": "b02f4c95-f527-4c9c-9adc-a4f08467c856",
+        "postAndSourceEventId": "f64ec5de-2449-4a89-a98d-2415849f936d",
+        "hiddenShell": "159",
+        "postAndSourceShell": "160",
+        "exactHiddenAndPostObjectsReturned": true,
+        "observedSourceOrder": true,
+        "qualification": "Complete serial hidden/RU-post/EN-post projections"
+      },
+      {
+        "ordinal": 35,
+        "exerciseId": "hearsay-naming-frames-ryugaku-meaning",
+        "hiddenEventId": "f64ec5de-2449-4a89-a98d-2415849f936d",
+        "postAndSourceEventId": "0408a62d-7e84-4374-89bb-71b2372108a1",
+        "hiddenShell": "160",
+        "postAndSourceShell": "162",
+        "exactHiddenAndPostObjectsReturned": true,
+        "observedSourceOrder": true,
+        "qualification": "Complete serial hidden/RU-post/EN-post projections"
+      },
+      {
+        "ordinal": 36,
+        "exerciseId": "hearsay-naming-frames-living-alone",
+        "hiddenEventId": "0408a62d-7e84-4374-89bb-71b2372108a1",
+        "postAndSourceEventId": "4a6dc6e3-de5e-4e5a-a978-7d4e6c8f7819",
+        "hiddenShell": "162",
+        "postAndSourceShell": "166",
+        "exactHiddenAndPostObjectsReturned": true,
+        "observedSourceOrder": true,
+        "qualification": "Complete serial hidden/RU-post/EN-post projections"
+      },
+      {
+        "ordinal": 37,
+        "exerciseId": "hearsay-naming-frames-kotatsu-def",
+        "hiddenEventId": "4a6dc6e3-de5e-4e5a-a978-7d4e6c8f7819",
+        "postAndSourceEventId": "ff2c78fe-53f9-4f26-9315-94cad7eedadd",
+        "hiddenShell": "166",
+        "postAndSourceShell": "168",
+        "exactHiddenAndPostObjectsReturned": true,
+        "observedSourceOrder": true,
+        "qualification": "Complete serial hidden/RU-post/EN-post projections"
+      },
+      {
+        "ordinal": 38,
+        "exerciseId": "hearsay-naming-frames-nekojita-def",
+        "hiddenEventId": "ff2c78fe-53f9-4f26-9315-94cad7eedadd",
+        "postAndSourceEventId": "aeebe9b5-653a-4236-b056-31e1cfbfa968",
+        "hiddenShell": "168",
+        "postAndSourceShell": "169",
+        "exactHiddenAndPostObjectsReturned": true,
+        "observedSourceOrder": true,
+        "qualification": "Complete serial hidden/RU-post/EN-post projections"
+      },
+      {
+        "ordinal": 39,
+        "exerciseId": "hearsay-naming-frames-party-reason",
+        "hiddenEventId": "aeebe9b5-653a-4236-b056-31e1cfbfa968",
+        "postAndSourceEventId": "bfada796-a3e5-45d1-9839-a3ca755b5cfb",
+        "hiddenShell": "169",
+        "postAndSourceShell": "170",
+        "exactHiddenAndPostObjectsReturned": true,
+        "observedSourceOrder": true,
+        "qualification": "Complete serial hidden/RU-post/EN-post projections"
+      },
+      {
+        "ordinal": 40,
+        "exerciseId": "hearsay-naming-frames-dog-walk-reason",
+        "hiddenEventId": "bfada796-a3e5-45d1-9839-a3ca755b5cfb",
+        "postAndSourceEventId": "4610aa00-c290-46a4-aef1-61ee15bd9d8e",
+        "hiddenShell": "170",
+        "postAndSourceShell": "171",
+        "exactHiddenAndPostObjectsReturned": true,
+        "observedSourceOrder": true,
+        "qualification": "Complete serial hidden/RU-post/EN-post projections"
+      },
+      {
+        "ordinal": 41,
+        "exerciseId": "hearsay-naming-frames-kyoto-temples",
+        "hiddenEventId": "4610aa00-c290-46a4-aef1-61ee15bd9d8e",
+        "postAndSourceEventId": "054628c3-28e5-48a2-b753-83f6e77bcd52",
+        "hiddenShell": "171",
+        "postAndSourceShell": "172",
+        "exactHiddenAndPostObjectsReturned": true,
+        "observedSourceOrder": true,
+        "qualification": "Complete serial hidden/RU-post/EN-post projections"
+      },
+      {
+        "ordinal": 42,
+        "exerciseId": "hearsay-naming-frames-summer-fireworks",
+        "hiddenEventId": "054628c3-28e5-48a2-b753-83f6e77bcd52",
+        "postAndSourceEventId": "1fce6cbe-3d27-4fde-a678-0390001c5894",
+        "hiddenShell": "172",
+        "postAndSourceShell": "175",
+        "exactHiddenAndPostObjectsReturned": true,
+        "observedSourceOrder": true,
+        "qualification": "Complete serial hidden/RU-post/EN-post projections"
+      },
+      {
+        "ordinal": 43,
+        "exerciseId": "hearsay-naming-frames-yamada-wedding",
+        "hiddenEventId": "1fce6cbe-3d27-4fde-a678-0390001c5894",
+        "postAndSourceEventId": "cc564b2f-17c6-4fd0-a3e4-e3a8f588e692",
+        "hiddenShell": "175",
+        "postAndSourceShell": "176",
+        "exactHiddenAndPostObjectsReturned": true,
+        "observedSourceOrder": true,
+        "qualification": "Complete serial hidden/RU-post/EN-post projections"
+      },
+      {
+        "ordinal": 44,
+        "exerciseId": "hearsay-naming-frames-essay-comments",
+        "hiddenEventId": "cc564b2f-17c6-4fd0-a3e4-e3a8f588e692",
+        "postAndSourceEventId": "34bd3934-e048-4eb7-85e3-c400a1646bc0",
+        "hiddenShell": "176",
+        "postAndSourceShell": "179",
+        "exactHiddenAndPostObjectsReturned": true,
+        "observedSourceOrder": true,
+        "qualification": "Complete serial hidden/RU-post/EN-post projections"
+      },
+      {
+        "ordinal": 45,
+        "exerciseId": "hearsay-naming-frames-shop-plan",
+        "hiddenEventId": "34bd3934-e048-4eb7-85e3-c400a1646bc0",
+        "postAndSourceEventId": "a525e728-97ce-41ab-a869-c2afa495bcde",
+        "hiddenShell": "179",
+        "postAndSourceShell": "180",
+        "exactHiddenAndPostObjectsReturned": true,
+        "observedSourceOrder": true,
+        "qualification": "Complete serial hidden/RU-post/EN-post projections"
+      },
+      {
+        "ordinal": 46,
+        "exerciseId": "hearsay-naming-frames-breakfast-survey",
+        "hiddenEventId": "a525e728-97ce-41ab-a869-c2afa495bcde",
+        "postAndSourceEventId": "a8280c9a-9270-4082-8b8c-3a280b6c17b1",
+        "hiddenShell": "180",
+        "postAndSourceShell": "181",
+        "exactHiddenAndPostObjectsReturned": true,
+        "observedSourceOrder": true,
+        "qualification": "Complete serial hidden/RU-post/EN-post projections"
+      },
+      {
+        "ordinal": 47,
+        "exerciseId": "hearsay-naming-frames-overall-success",
+        "hiddenEventId": "a8280c9a-9270-4082-8b8c-3a280b6c17b1",
+        "postAndSourceEventId": "03a94fea-01ba-4702-94b6-e4d726dc7b6b",
+        "hiddenShell": "181",
+        "postAndSourceShell": "183",
+        "exactHiddenAndPostObjectsReturned": true,
+        "observedSourceOrder": true,
+        "qualification": "Complete serial hidden/RU-post/EN-post projections"
+      },
+      {
+        "ordinal": 48,
+        "exerciseId": "hearsay-naming-frames-practice-enough",
+        "hiddenEventId": "03a94fea-01ba-4702-94b6-e4d726dc7b6b",
+        "postAndSourceEventId": "7b5d3a78-b076-4cee-87d3-b91c3c16f359",
+        "hiddenShell": "183",
+        "postAndSourceShell": "184",
+        "exactHiddenAndPostObjectsReturned": true,
+        "observedSourceOrder": true,
+        "qualification": "Complete serial hidden/RU-post/EN-post projections"
+      },
+      {
+        "ordinal": 49,
+        "exerciseId": "hearsay-naming-frames-early-bird",
+        "hiddenEventId": "7b5d3a78-b076-4cee-87d3-b91c3c16f359",
+        "postAndSourceEventId": "4b4b207a-dc05-44b3-b1e9-42d16536ef85",
+        "hiddenShell": "184",
+        "postAndSourceShell": "185",
+        "exactHiddenAndPostObjectsReturned": true,
+        "observedSourceOrder": true,
+        "qualification": "Complete serial hidden/RU-post/EN-post projections"
+      },
+      {
+        "ordinal": 50,
+        "exerciseId": "hearsay-naming-frames-hot-spring-skin",
+        "hiddenEventId": "4b4b207a-dc05-44b3-b1e9-42d16536ef85",
+        "postAndSourceEventId": "4944344b-0ab5-485a-8782-db4b89a8f7a5",
+        "hiddenShell": "185",
+        "postAndSourceShell": "186",
+        "exactHiddenAndPostObjectsReturned": true,
+        "observedSourceOrder": true,
+        "qualification": "Complete serial hidden/RU-post/EN-post projections"
+      }
+    ],
+    "articleRead": {
+      "eventId": "1723ecde-4c68-4c12-a168-f657cfdbd6e0",
+      "actualReturnedExcerpts": [
+        {
+          "revisionOrTree": "14edbcc6376c368773717f25b6d4b5f7b8834af0",
+          "lines": [
+            99,
+            146
+          ],
+          "renderedBytes": 4986,
+          "renderedSha256": "d9305f709cf55c829b65b594af67f8fc84ec2ce795bb4d53f6ccaa9f9c1a54cf"
+        },
+        {
+          "revisionOrTree": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+          "lines": [
+            99,
+            146
+          ],
+          "renderedBytes": 3442,
+          "renderedSha256": "55bb661c91f5cfb1c1e5c6f2e6fffdecf6c8a4639da32a5691069f708dc0f5c7"
+        }
+      ]
+    },
+    "firstHiddenQualification": "Recovered from actual earlier complete event, not the later bookkeeping repeat",
+    "metadataEvidenceEvents": {
+      "148": "c0f4e195-1859-4370-a70b-a793970d3ab7",
+      "165": "b32a1729-912e-449a-8184-ed8d4c1f69d0",
+      "188": "928331ed-e1e1-4324-b57a-277f7f6e86c8",
+      "193": "662af32b-05d2-4eac-a1ee-04d528204402",
+      "204": "a863d0c0-9692-4178-acfc-a57c09127e73"
+    },
+    "counts": {
+      "contexts": 26,
+      "spans": 157,
+      "acceptedStrings": 70,
+      "options": 58,
+      "orderedHiddenStagesConfirmed": 26
+    },
+    "limits": [
+      "Mechanical proof of returned objects/order is not cognitive understanding or reader/device evidence.",
+      "Only named projections and article lines are verified; raw contiguous full-object rendering is not claimed.",
+      "Japanese and nongloss span comparisons do not prove a separate full read of every English vocabulary gloss.",
+      "The first hidden-stage qualification above supersedes no original report; any recovered event is new controller evidence.",
+      "No review of exercises 51-61, article 147-224 or the owner restoration is inferred.",
+      "No semantic acceptance or correction recheck is inferred from canonical attribution, completeness or hashes."
+    ]
+  },
+  "controllerReturnedCoverageOriginal": {
+    "file": "w57-learner-slice-02-provenance-001.json",
+    "bytes": 15685,
+    "sha256": "5631a87c5206c4d41c08c3bd21bcfa9e6bf40083339c41e67ce8fadb9222fa20",
+    "LF": true
+  },
+  "firstHiddenRecovery": "The original reviewer report lacked its first hidden-shell attribution. Controller recovered exact hidden projection in shell145/event0f1ad4ea-ccbe-4926-9fc3-d7f88117dbbf before shell147; all26 ordered projections are observable. Original report is unchanged.",
+  "controllerCorrectionDisposition": {
+    "wave": "W57",
+    "status": "Controller disposition for bounded correction; not retained-reviewer acceptance",
+    "reviewerId": "80330654-fe3b-48e9-b952-fe39164bbd01",
+    "reviewedTree": "14edbcc6376c368773717f25b6d4b5f7b8834af0",
+    "sourceRevision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+    "authorBaseCommit": "07f87a49a4bb6e231153921cba666445b6aa6274",
+    "authorBaseTree": "26c5c1a9547ba1b5b0ad4460fd25f3691ef61529",
+    "controllerEquivalentRuntimeCommit": "93925d291b4967b1d2f4fa4fa11957efc1a5da0a",
+    "runtimeWrite": "grammar/hearsay-naming-frames.json",
+    "exactChangedStringFields": 9,
+    "sharedCueChange": {
+      "finding": "W57-L2-F03",
+      "exerciseIds": [
+        "hearsay-naming-frames-breakfast-survey",
+        "hearsay-naming-frames-overall-success",
+        "hearsay-naming-frames-practice-enough",
+        "hearsay-naming-frames-early-bird",
+        "hearsay-naming-frames-hot-spring-skin"
+      ],
+      "field": "translation",
+      "beforeSha256": "677b82fda558d9de2e025495e1ee48ad097cbfd4aa8e3277173d84cd46b4b565",
+      "before": "Определите, чью оценку представляет напечатанное окончание японского предложения, и введите: 話し手（はなして, собственное суждение говорящего） или 一般（いっぱん, общее или передаваемое мнение）.",
+      "after": "Определите, чью оценку представляет напечатанная в японском тексте конструкция с глаголом «говорить», и введите: 話し手（はなして, собственное суждение говорящего） или 一般（いっぱん, общее или передаваемое мнение）.",
+      "boundary": "Interpretation remains interpretation; both symmetric categories remain. This locates the compared verbal construction, not the final independent uncertainty clause. No new Japanese cue run, span, glossary guard or checker exception."
+    },
+    "fieldChanges": [
+      {
+        "finding": "W57-L2-F01",
+        "exerciseId": "hearsay-naming-frames-kotatsu-def",
+        "optionId": "tnw-reason",
+        "field": "rationale",
+        "before": "理由 не подходит к этому предложению: というのは со значением причины открывает новое предложение, которое заканчивается на から, а здесь оно стоит после слова こたつ, и предложение заканчивается на のことです.",
+        "after": "理由 не подходит к этому предложению: というのは со значением причины открывает новое предложение, которое обычно заканчивается на から, а здесь оно стоит после слова こたつ, и предложение заканчивается на のことです.",
+        "basis": "The source/candidate companion L125-126 explicitly qualifies the pattern as usual. The full dog-walk-reason context gives the accepted explanatory のだ counterexample; its 来てから is temporal, not the disputed final ending."
+      },
+      {
+        "finding": "W57-L2-F02",
+        "exerciseId": "hearsay-naming-frames-yamada-wedding",
+        "optionId": "nitsuite",
+        "field": "rationale",
+        "before": "について здесь не подходит: оно обозначает то, чему посвящено действие, а 結婚するらしい — не действие, касающееся Ямады-сан; ответ подхватывает это имя, чтобы сообщить связанную новость.",
+        "after": "について здесь не подходит: оно обозначает то, чему посвящено действие, например обсуждение. В 結婚するらしい сообщается о предстоящем вступлении Ямады-сан в брак, а не об обсуждении Ямады-сан; ответ подхватывает это имя, чтобы сообщить связанную новость.",
+        "basis": "Correct the mistaken Russian relation, not merely style: an event concerning a person is not the same relation as an action taking that person as its discussion topic. Preserve gender neutrality and the existing association operation.",
+        "severityDisposition": "Fix as a substantive misleading explanation despite the reviewer's minor impact label; not optional polish."
+      },
+      {
+        "finding": "W57-L2-F03",
+        "exerciseId": "hearsay-naming-frames-hot-spring-skin",
+        "field": "evidence",
+        "before": "Окончание — と言われている, а 本当かどうか分からない показывает, что говорящий не ручается за это утверждение.",
+        "after": "Конструкция と言われている передаёт общее мнение, а следующая часть — 本当かどうか分からない — показывает, что говорящий не ручается за это утверждение.",
+        "basis": "The assessed construction is inside the sentence; the final uncertainty clause is separate and must remain visible."
+      },
+      {
+        "finding": "W57-L2-F03",
+        "exerciseId": "hearsay-naming-frames-hot-spring-skin",
+        "optionId": "toieru",
+        "field": "rationale",
+        "before": "話し手 не описывает это предложение: его напечатанное окончание と言われている представляет то, что обычно говорят люди, а дальше говорящий признаётся, что не знает, правда ли это. Собственное суждение говорящего было бы выражено с と言える.",
+        "after": "話し手 не подходит для конструкции と言われている: она передаёт то, что обычно говорят люди. В следующей части предложения говорящий выражает собственную неуверенность, но задание спрашивает о конструкции перед ней. Из двух сравниваемых конструкций собственное суждение говорящего передаёт と言える.",
+        "basis": "Distinguish the reported assessment from the later speaker uncertainty without implying that every possible speaker judgment must use the compared form."
+      }
+    ],
+    "unverifiedUnchanged": {
+      "id": "W57-L2-U01",
+      "exerciseId": "hearsay-naming-frames-hanami-meaning",
+      "status": "UNVERIFIED; exact-context exclusion is not resolved or authorized for modification",
+      "boundary": "No edit to this exercise, its cue, accepted strings, options or Japanese. Source-side investigation remains private and controller-owned."
+    },
+    "unchangedRequirements": [
+      "All other grammar bytes and every article byte, including article L161 and the owner restoration.",
+      "Earlier article L18 correction and exact three-hours じゃあ removal.",
+      "61 exercises, 364 current/365 source spans, 195 accepted-string occurrences, 26 cue partitions, 17 singletons and zero card buttons.",
+      "All Japanese runs in the nine edited strings, prompts, keys, labels, offsets/readings/headwords, memberships, source order and registered next omissions.",
+      "No vocabulary init/apply, support-file changes, workers, pushes or GitHub writes."
+    ],
+    "returnRequirements": [
+      "Same author only. Reconcile your actual HEAD/index/working bytes before editing; stop on unrelated or unexpected changes.",
+      "Use an exact raw-delta guard: fail before correction, pass afterward, and prove that applying only these string changes to the base reconstructs the result byte-for-byte.",
+      "Run validator and existing frozen-invariant/cue checks. Do not weaken a checker to fit the change; report a mismatch.",
+      "Create one signed local checkpoint with the required coauthor trailer, record exact pre-commit tree equality and local signature, and preserve all earlier artifacts.",
+      "Return new LF artifacts, exact command exits and raw hashes; print the complete compact return through read-only stdout for canonical provenance. Do not claim any finding resolved by the reviewer."
+    ]
+  },
+  "controllerCorrectionDispositionOriginal": {
+    "file": "w57-learner-slice-02-disposition-001.json",
+    "bytes": 8579,
+    "sha256": "d44fe09e0bea0712d8be35e739730ad48d3313f45f54d7f6db0abb6b74536197",
+    "LF": true
+  },
+  "coordinatorU01Adjudication": {
+    "schemaVersion": 1,
+    "wave": "W57",
+    "finding": "W57-L2-U01",
+    "status": "resolved by coordinator adjudication within the stated operation",
+    "coordinatorSessionId": "c940353e-ef4e-43a2-98f8-f6fa3890de0d",
+    "eventId": "b33da1ce-2189-4e64-9645-b9d2fab24318",
+    "messageUtf8Bytes": 1650,
+    "messageUtf8Sha256": "1ce33e94c108db44ea029396202bb5118f8135146ea98e15f4e34143d1154cab",
+    "hashDomain": "Actual event data.content, excluding transformed envelope and network bytes",
+    "exerciseId": "hearsay-naming-frames-hanami-meaning",
+    "runtimeChanges": "none",
+    "unchanged": [
+      "Japanese",
+      "accepted strings",
+      "options",
+      "partitions",
+      "both Russian rationales"
+    ],
+    "adjudicatedScope": "An isolated definitional sentence under the cue's stated operation; no outside question supplies an elided topic.",
+    "reasoning": [
+      "The gap either links a name to a following noun or presents the word as a topic explained by the remaining sentence; the ending here explains 花見.",
+      "The competing naming parse modifies こと and requires an outside-context elliptical predicate-only reading, which this context-free operation does not grade.",
+      "The comma supports the interpretation but is not the decisive reason; the existing rationale also states the functional explanation."
+    ],
+    "boundedLimitation": "context-dependent elliptical naming reading of という (topicless 「花見」という、…ことです) is not graded; coordinator adjudication, not an external corpus certification",
+    "evidenceBoundary": "Editorial coordinator adjudication, not new external linguistic/corpus proof and not a universal ungrammaticality claim.",
+    "reviewerInstruction": "Cite this ruling and bounded limitation in the seal; do not re-litigate or relabel it as independently corpus-certified. Continue corrected-byte recheck, slice 3 and whole-scope seal.",
+    "originalArtifacts": "Preserve the original UNVERIFIED report and private evidence packet; this is a later disposition, not a retrospective rewrite.",
+    "privateInstructionOmission": "One source-review follow-up instruction is not reproduced in this public-safe projection; it is recorded separately in private source notes."
+  },
+  "coordinatorU01AdjudicationOriginal": {
+    "file": "w57-hanami-ruling-001.json",
+    "bytes": 2215,
+    "sha256": "9fdb563be3eff1ffa264a06cd528cbc29a1d3e9bb1fe255211882bfb87309743",
+    "LF": true
+  },
+  "currentRecheck": {
+    "reviewerId": "80330654-fe3b-48e9-b952-fe39164bbd01",
+    "revision": "192c1758c181febdd13da476354428eae9a45280",
+    "tree": "0313031033d0ad485aa93bc3541c0dcaf0d95dfa",
+    "scope": "Two slice-1 corrections and nine Russian fields across seven slice-2 contexts; U01 carries the bounded coordinator adjudication.",
+    "findingStatus": "F01-F03 of slice2 and F01-F02 of slice1 are implemented, not yet independently resolved."
+  },
+  "limits": [
+    "Not a whole-scope seal, final vocabulary proposal, actual-reader/device test or publication.",
+    "Source concerns and original private raw files remain private and immutable.",
+    "A coordinator resolution is not an external corpus certification or a universal grammar assertion."
+  ]
+}
