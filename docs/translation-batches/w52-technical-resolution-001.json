@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "batch": "W52",
+ "issue": 247,
+ "controllerSessionId": "49e8122e-1958-4178-b5e9-46d54381189a",
+ "reviewerSessionId": "640a3642-026f-4072-b43d-bbe06967bcfc",
+ "reviewedTree": "96d1f3c00d07d5d08ce5d10576129367f57a1606",
+ "reviewArtifacts": {
+  "w52-technical-review-001.md": {
+   "bytes": 10078,
+   "rawSha256": "f039c300f429bc27da6a146b214c189cef6973100416b6f4d47099ef813af356"
+  },
+  "w52-technical-evidence-001.json": {
+   "bytes": 12468,
+   "rawSha256": "7cef0c8d045c1e8ecf5e40eb58869ac5b0f23ec1d60d4c0c7b71e00f33be4104"
+  }
+ },
+ "reviewArtifactHandling": "Both review files are included exactly as returned by the reviewer.",
+ "resolvedAdoptionTree": "b957f3277e2bff79398dd99c65fd637d5f0f77b1",
+ "resolvedAdoptionTreeRole": "A0 of the corrected adoption; its A1 adds exactly the corrected adoption record, both technical review 001 files and this resolution.",
+ "unchangedBytes": "All 100 runtime paths, w52-author-decisions.json, w52-closure-check.py, docs/translation-progress.json and manifest.json are byte-identical to the reviewed tree.",
+ "findingDispositions": [
+  {
+   "id": "F1",
+   "severity": "low",
+   "status": "resolved",
+   "location": "w52-adoption-verification-001.json, A0 closure-audit check",
+   "resolution": "The check now records exitCode 1 and describes it as the expected non-ledger failure caused by exactly the three generated files; the merge-tree audit is recorded as exit 0. The earlier 0 came from the exit status of a pipeline around the harness.",
+   "evidence": "Harness rerun on the corrected A0 exited 1 with exactly those three errors and 100 objects."
+  },
+  {
+   "id": "O1",
+   "status": "taken",
+   "change": "test_russian_only_guard_needs_an_exact_registered_value_position_target_and_evidence now also rejects a registry position of 0 or 2 against a one-guard source list, and an approved value that already appears among the retained source guards.",
+   "killedMutants": {
+    "remove the registry position comparison": "W52 closure tests exit 1 (failures=1)",
+    "remove the duplicate-value comparison": "W52 closure tests exit 1 (failures=1)"
+   },
+   "note": "Mutants were applied to the checker in place and its original bytes restored and hash-verified."
+  },
+  {
+   "id": "O2",
+   "status": "taken",
+   "change": "The ten rebind tracking notes now name the kind of the absent card (for example the absent 暇 kanji card, while words/暇.md exists; the absent 過疎 word card).",
+   "trackingRecordsChanged": 10
+  },
+  {
+   "id": "O3",
+   "status": "taken-with-correction",
+   "correction": "The disposition is copied into tracking: the W52 presence-adaptation note of kanji/魔.md quotes it verbatim.",
+   "change": "The accepted decision bytes are unchanged. A controller clarification note on kanji/魔.md states that the quoted Russian translates fixed-source line 67 (the linked 悪魔 article) and that fixed-source line 42 is the separate statement that practice selects マ.",
+   "trackingRecordsChanged": 1
+  },
+  {
+   "id": "O4",
+   "status": "not-taken",
+   "reason": "The intake is frozen by INTAKE_HASH; listing the shared article under both W51 and W53 does not change any disjointness result."
+  }
+ ],
+ "checks": [
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p test_w52_closure.py",
+   "exitCode": 0,
+   "result": "OK; 19 tests"
+  },
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p test_*.py",
+   "exitCode": 0,
+   "result": "OK; 861 tests"
+  },
+  {
+   "command": "python -X utf8 -B tools\\validate.py",
+   "exitCode": 0,
+   "result": "0 error(s)"
+  },
+  {
+   "command": "python -X utf8 -B tools\\check_content_budget.py",
+   "exitCode": 0,
+   "result": "Twice; identical to the reviewed measurements"
+  },
+  {
+   "command": "Tracking comparison against the reviewed A0",
+   "exitCode": 0,
+   "result": "Same record set and non-record keys; exactly 11 records differ, each only in the notes above"
+  },
+  {
+   "command": "Private tree harness on the corrected merge tree",
+   "exitCode": 0,
+   "result": "0 errors over 100 rows identical to the reviewed merge tree's rows"
+  },
+  {
+   "command": "Private tree harness on the corrected A0 (non-ledger mode)",
+   "exitCode": 1,
+   "result": "Expected: exactly the three generated-file errors"
+  }
+ ],
+ "authority": {
+  "checkpointAuthority": null,
+  "checkpointReady": false,
+  "deviceMediaReleaseOrOrdinaryActivationApproval": false,
+  "runtimePublication": false
+ }
+}

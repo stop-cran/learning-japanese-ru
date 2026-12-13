@@ -1,0 +1,308 @@
+{
+  "status": "canonical-final-learner-return-and-bounded-coverage-verified",
+  "reviewer": "dcaab69a-82ec-4bf6-9d2d-eaf9d809163a",
+  "reviewedRevision": "ffc8a04eb027f6f712aaa34214aa3f0387dbffad",
+  "reviewedTree": "23f8a636340c85d9f1a596a3e2f62f89856b2bf0",
+  "initialReviewRevision": "ece4b3e6e17ef9755ab2e50cf1046b87925f9b37",
+  "initialEvidence": "docs/translation-batches/w55-learner-provenance-001.json",
+  "artifacts": {
+    "docs/translation-batches/w55-learner-recheck-002.md": {
+      "rawBytes": 10034,
+      "rawSha256": "278575bc0cfe119cc5832cfe141422c0101638d877069a4099cae9952fc84135",
+      "CRLF": 0
+    },
+    "docs/translation-batches/w55-vocabulary-proposal-002.json": {
+      "rawBytes": 104460,
+      "rawSha256": "9bf5612e222d2c6f39386603581315e2fea63e193617e96ef39f1663b335f7a7",
+      "CRLF": 0
+    },
+    "docs/translation-batches/w55-reviewer-cues-002.json": {
+      "rawBytes": 11474,
+      "rawSha256": "d17d43c1192765d6f5182ffd6342fa7afe2d81b7e036250b7fb8976a3b2d2580",
+      "CRLF": 0
+    },
+    "docs/translation-batches/w55-learner-coverage-002.json": {
+      "rawBytes": 42673,
+      "rawSha256": "a6bbd518c7c6e12e583729718f3cac1cc4b48413ba9cbc2b39e3a0ac395c9fd5",
+      "CRLF": 0
+    }
+  },
+  "canonicalReturn": {
+    "toolName": "powershell",
+    "toolCallId": "call_fbbe5b4583e549078672ed6940c5f4e2",
+    "startEventId": "c04d4161-0fc0-4169-8924-2b633f98ddaa",
+    "completionEventId": "433190ad-3360-4d45-9b67-67866614cb61",
+    "startedAt": "2026-12-13T08:48:15.926Z",
+    "completedAt": "2026-12-13T08:48:20.585Z",
+    "command": "@'\nfrom pathlib import Path\nimport hashlib,sys\nf=Path(r'[local temporary path]\\files\\w55-learner-recheck-002.md')\nb=f.read_bytes()\nassert len(b)==10034 and b'\\r' not in b\nassert hashlib.sha256(b).hexdigest()=='278575bc0cfe119cc5832cfe141422c0101638d877069a4099cae9952fc84135'\nsys.stdout.buffer.write(b)\nsys.stdout.buffer.flush()\n'@ | python -B -X utf8 -",
+    "exitCode": 0,
+    "report": {
+      "rawBytes": 10034,
+      "rawSha256": "278575bc0cfe119cc5832cfe141422c0101638d877069a4099cae9952fc84135",
+      "CRLF": 0
+    },
+    "actualReturnedContent": {
+      "rawBytes": 10074,
+      "rawSha256": "7c2b6d0091f67972d56d08c26aef4656427a83e6fce0d47bb33b204388aa0d6f",
+      "CRLF": 0
+    },
+    "reportEqualsCompleteReturnedStdoutText": true,
+    "onlyFollowingContent": "Tool shell-completion wrapper",
+    "hashDomain": "Actual tool.execution_complete result.content UTF-8; not event JSON or network transport."
+  },
+  "actualCoverageVerification": {
+    "fullCorrectedContextNumbers": [
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      20,
+      27,
+      28,
+      32,
+      38,
+      55,
+      56,
+      57,
+      58,
+      59
+    ],
+    "fullCorrectedContextCount": 16,
+    "boundaryContextNumbers": [
+      2,
+      5,
+      10,
+      19,
+      21,
+      26,
+      29,
+      31,
+      33,
+      37,
+      39,
+      54,
+      60
+    ],
+    "boundaryFields": "All except unchanged vocabulary",
+    "groupingFields": [
+      "introductionGroups",
+      "relationships"
+    ],
+    "publishedPrecedent": "b6329de4c0f024fee0f26ffdb5787c43ef8ae842:grammar/correction-contrast-connectives.json#correction-contrast-connectives-kawarini-moving-dinner",
+    "rawEqualCarriedContexts": 46,
+    "rawEqualArticles": 2,
+    "comparison": "Complete actual returned body compared to every expected field/line; hashes above always measure actual returns.",
+    "verifiedReturns": [
+      {
+        "shell": 45,
+        "toolCallId": "call_97f42e7a674848e6b4a12eb78ef7dd98",
+        "startEventId": "3c0cd875-56fd-4ac6-8da0-312555e2a076",
+        "completionEventId": "e8e7eda5-5aae-496f-a07c-98fdce7b6451",
+        "startedAt": "2026-12-13T08:44:01.115Z",
+        "completedAt": "2026-12-13T08:44:03.465Z",
+        "command": "@'\nimport json,subprocess,sys\nsys.stdout.reconfigure(encoding='utf-8')\nr='c52ab875906d0e58f23895cc8eb685a495ee54f5'\nfor n in ['w55-author-provenance-002.json','w55-controller-resolution-001.json']:\n print(n); print(subprocess.check_output(['git','show',r+':docs/translation-batches/'+n]).decode())\n'@ | python -",
+        "exitCode": 0,
+        "actualReturnedContent": {
+          "rawBytes": 14545,
+          "rawSha256": "ae7e67a624a7532d6dce837017116dcefb4b67b8938d70c91e8feb98ca2902c6",
+          "CRLF": 0
+        },
+        "returnedBodyMatchesCompleteExpectedScope": true
+      },
+      {
+        "shell": 46,
+        "toolCallId": "call_2e909bf76e4043efa8bcb380372bc5b4",
+        "startEventId": "06724498-4f49-46c4-a670-a8f0cce9939c",
+        "completionEventId": "e7f040a7-b4c6-48c4-8aa4-dbda2d491898",
+        "startedAt": "2026-12-13T08:44:28.076Z",
+        "completedAt": "2026-12-13T08:44:32.697Z",
+        "command": "python -B '[local temporary path]\\files\\w55_recheck.py' delta 1 31",
+        "exitCode": 0,
+        "actualReturnedContent": {
+          "rawBytes": 12863,
+          "rawSha256": "c3c9007a7ff44a95b99eaad7655b1cb89b91d00870c080ee381f84331270b244",
+          "CRLF": 0
+        },
+        "returnedBodyMatchesCompleteExpectedScope": true
+      },
+      {
+        "shell": 47,
+        "toolCallId": "call_4cfa905fe08a4fe6b0945199a8b01882",
+        "startEventId": "09bcdce4-2ec5-42ae-860a-a0a26cccd521",
+        "completionEventId": "0dd5ce62-b26f-4c2b-afab-8499ef02a27a",
+        "startedAt": "2026-12-13T08:44:28.076Z",
+        "completedAt": "2026-12-13T08:44:31.835Z",
+        "command": "python -B '[local temporary path]\\files\\w55_recheck.py' delta 32 62",
+        "exitCode": 0,
+        "actualReturnedContent": {
+          "rawBytes": 12923,
+          "rawSha256": "b4ecfe69a453958ba6e6fe91498ff087260a9601d10910da44abf4ff438950df",
+          "CRLF": 0
+        },
+        "returnedBodyMatchesCompleteExpectedScope": true
+      },
+      {
+        "shell": 48,
+        "toolCallId": "call_f4c5cdb75c094c7c9401bba200780644",
+        "startEventId": "3710ad3d-e7ed-41fd-9165-1f5b0391beec",
+        "completionEventId": "a24f0150-2e54-4952-a457-ea2dd8128914",
+        "startedAt": "2026-12-13T08:44:39.372Z",
+        "completedAt": "2026-12-13T08:44:45.289Z",
+        "command": "python -B '[local temporary path]\\files\\w55_recheck.py' contexts 20 20; python -B '[local temporary path]\\files\\w55_recheck.py' contexts 27 28; python -B '[local temporary path]\\files\\w55_recheck.py' contexts 32 32",
+        "exitCode": 0,
+        "actualReturnedContent": {
+          "rawBytes": 6929,
+          "rawSha256": "9f244b0478fdcb6989a1be485b200b469e1f571398778426d085106a5a9a641b",
+          "CRLF": 0
+        },
+        "returnedBodyMatchesCompleteExpectedScope": true
+      },
+      {
+        "shell": 49,
+        "toolCallId": "call_35682505ca0b4689bccdd8cae4fabbc3",
+        "startEventId": "66d19425-be88-4dc7-8602-a461891a42ce",
+        "completionEventId": "b4a37775-12b0-417e-a241-d8c7528652f2",
+        "startedAt": "2026-12-13T08:44:39.371Z",
+        "completedAt": "2026-12-13T08:44:44.347Z",
+        "command": "python -B '[local temporary path]\\files\\w55_recheck.py' contexts 3 4; python -B '[local temporary path]\\files\\w55_recheck.py' contexts 6 9",
+        "exitCode": 0,
+        "actualReturnedContent": {
+          "rawBytes": 13224,
+          "rawSha256": "da297072f5e737b4cf4d74f0507401d769999597d8e13289a2d685109ba68ed0",
+          "CRLF": 0
+        },
+        "returnedBodyMatchesCompleteExpectedScope": true
+      },
+      {
+        "shell": 50,
+        "toolCallId": "call_b089ac2aa2aa433fa544fe53f668fe63",
+        "startEventId": "dc50269c-d342-4034-b42e-e33980f30520",
+        "completionEventId": "bb710676-328e-442e-90b4-4064a274a4a1",
+        "startedAt": "2026-12-13T08:44:50.078Z",
+        "completedAt": "2026-12-13T08:44:56.121Z",
+        "command": "python -B '[local temporary path]\\files\\w55_recheck.py' contexts 55 59",
+        "exitCode": 0,
+        "actualReturnedContent": {
+          "rawBytes": 9725,
+          "rawSha256": "900466ac68c087ada366d9170e8189db19ad8e2ae3f875e1af2c624f657a867b",
+          "CRLF": 0
+        },
+        "returnedBodyMatchesCompleteExpectedScope": true
+      },
+      {
+        "shell": 51,
+        "toolCallId": "call_2294b48ec9d04450aeee28a0ae0cbaa2",
+        "startEventId": "9da679de-3f51-4cfd-8f76-af3f8426eedd",
+        "completionEventId": "745bb76d-902b-4c89-b815-f10826d11707",
+        "startedAt": "2026-12-13T08:44:50.077Z",
+        "completedAt": "2026-12-13T08:44:57.163Z",
+        "command": "python -B '[local temporary path]\\files\\w55_recheck.py' contexts 38 38; python -B '[local temporary path]\\files\\w55_recheck.py' precedent",
+        "exitCode": 0,
+        "actualReturnedContent": {
+          "rawBytes": 4039,
+          "rawSha256": "e926cc060625fa962685dfc686013dea9edd287bb52edcc07c8ba61f8a201368",
+          "CRLF": 0
+        },
+        "returnedBodyMatchesCompleteExpectedScope": true
+      },
+      {
+        "shell": 52,
+        "toolCallId": "call_b8af1a00e4a44601a3cdbddeef0ebacf",
+        "startEventId": "0d579aaf-3f56-4308-92e4-efd88731f087",
+        "completionEventId": "4cc8cf69-4daa-417a-9fdd-f5ba074c5a8b",
+        "startedAt": "2026-12-13T08:45:10.991Z",
+        "completedAt": "2026-12-13T08:45:14.989Z",
+        "command": "python -B '[local temporary path]\\files\\w55_recheck.py' metadata",
+        "exitCode": 0,
+        "actualReturnedContent": {
+          "rawBytes": 12738,
+          "rawSha256": "f06e93a7b8dccea73a25310c638597385d5fd385f3590e425cefdd1802a816e5",
+          "CRLF": 0
+        },
+        "returnedBodyMatchesCompleteExpectedScope": true
+      },
+      {
+        "shell": 53,
+        "toolCallId": "call_99b99f7c40c74b43af1974b4774f4376",
+        "startEventId": "c95b1b97-241f-4a3f-b210-6700dd98018b",
+        "completionEventId": "8d9cfb03-ada0-46d1-b26d-d6b27b4964c2",
+        "startedAt": "2026-12-13T08:45:10.991Z",
+        "completedAt": "2026-12-13T08:45:14.479Z",
+        "command": "python -B '[local temporary path]\\files\\w55_recheck.py' boundaries 32 62",
+        "exitCode": 0,
+        "actualReturnedContent": {
+          "rawBytes": 6448,
+          "rawSha256": "637153029b0cd7978bd6f8b13b46714a86644d2149dee7c560cdcb554dedb70e",
+          "CRLF": 0
+        },
+        "returnedBodyMatchesCompleteExpectedScope": true
+      },
+      {
+        "shell": 54,
+        "toolCallId": "call_e1973286fc8244fb8cc9b66541726a77",
+        "startEventId": "234a66e7-bd6f-403e-beb1-071570ac1826",
+        "completionEventId": "54b90a8c-1c61-4bd7-9a81-4239726ef345",
+        "startedAt": "2026-12-13T08:45:10.990Z",
+        "completedAt": "2026-12-13T08:45:15.466Z",
+        "command": "python -B '[local temporary path]\\files\\w55_recheck.py' boundaries 1 31",
+        "exitCode": 0,
+        "actualReturnedContent": {
+          "rawBytes": 10948,
+          "rawSha256": "679e0685a24d148d5525af26c9e5fff087ba5d67517e76343b7961d652a10966",
+          "CRLF": 0
+        },
+        "returnedBodyMatchesCompleteExpectedScope": true
+      },
+      {
+        "shell": 55,
+        "toolCallId": "call_7af0858d1f7d427d828166517f0a5048",
+        "startEventId": "439976b2-705c-43d4-8e13-cc570b2c7616",
+        "completionEventId": "5c40b3f5-7462-42f3-9cc6-16f5807745a1",
+        "startedAt": "2026-12-13T08:45:30.336Z",
+        "completedAt": "2026-12-13T08:45:33.505Z",
+        "command": "git show c52ab875906d0e58f23895cc8eb685a495ee54f5:docs/translation-batches/w55-span-changes.json",
+        "exitCode": 0,
+        "actualReturnedContent": {
+          "rawBytes": 6428,
+          "rawSha256": "28562ab0e46ad66d0e1b10b26c97cd15ada78ea9f9e0e7d0804680210169a41c",
+          "CRLF": 0
+        },
+        "returnedBodyMatchesCompleteExpectedScope": true
+      }
+    ],
+    "oversizedInitialCombinedRead": {
+      "shell": 43,
+      "countedAsReading": false,
+      "recoveredByBoundedReturns": true
+    }
+  },
+  "findingDispositions": {
+    "F1": "resolved",
+    "F2": "resolved; initial removal recommendation superseded",
+    "F3": "resolved"
+  },
+  "captureRecovery": {
+    "firstAttempt": {
+      "controllerShell": 118,
+      "exitCode": 1,
+      "writes": 0,
+      "cause": "Expected one extra print-added terminal newline after the two complete JSON documents in reviewer shell45."
+    },
+    "boundedDiagnosis": {
+      "controllerShell": 120,
+      "exitCode": 0,
+      "observation": "Actual body equals expected body minus only that final extra newline; both complete file texts are present."
+    },
+    "comparisonAdjustment": "Only reviewer shell45 omits the extra print-added terminal blank line; actual return hashes are never normalized."
+  },
+  "qualification": [
+    "Authenticates returned scope and independently attributed artifacts, not mental reading or every semantic inference.",
+    "Source-order editorial replay only; no actual-reader, device, native-speaker or learning-effectiveness evidence.",
+    "No physical serial tool-execution claim; bounded reads were independently returned and compared.",
+    "Initial full review carries 46 raw-equal objects, the full companion article and only the assigned owner-wrapper scope.",
+    "Initial private source qualifications remain private and are not newly cleared.",
+    "No vocabulary application, tracking adoption or publication is performed by this capture."
+  ]
+}

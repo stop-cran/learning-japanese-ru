@@ -1,0 +1,709 @@
+{
+  "status": "initial-review-bound-not-acceptance",
+  "reviewer": "dcaab69a-82ec-4bf6-9d2d-eaf9d809163a",
+  "reviewedRevision": "ece4b3e6e17ef9755ab2e50cf1046b87925f9b37",
+  "reviewedTree": "23eb8573e7be07923bcc542b9245d46b7d7a503a",
+  "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "runtimePaths": [
+    "articles/tendency-and-noun-suffixes.md",
+    "grammar/tendency-noun-suffixes.json",
+    "articles/ease-methods-and-descriptive-forms.md"
+  ],
+  "artifacts": {
+    "docs/translation-batches/w55-learner-review-001.md": {
+      "rawBytes": 9850,
+      "rawSha256": "fe02f5776c906037508a2b75e22ac7175006a8d05394bd76d173239e7ba524ea",
+      "CRLF": 0
+    },
+    "docs/translation-batches/w55-vocabulary-proposal-001.json": {
+      "rawBytes": 93764,
+      "rawSha256": "d35d769802965856f01d590d9d5311a45f6ca706fcdf55f37b6480ff24a6df87",
+      "CRLF": 0
+    },
+    "docs/translation-batches/w55-reviewer-cues-001.json": {
+      "rawBytes": 11474,
+      "rawSha256": "323d79414277aa25cebf8f9ed2451b1e312d98ef18a39b343ffe51376140a0b7",
+      "CRLF": 0
+    },
+    "docs/translation-batches/w55-span-recommendations-001.json": {
+      "rawBytes": 10174,
+      "rawSha256": "5bf576d7e861194096812fef3354ad640dd256d237518a28e61c0b926d8b3e89",
+      "CRLF": 0
+    },
+    "docs/translation-batches/w55-learner-coverage-001.json": {
+      "rawBytes": 5146,
+      "rawSha256": "80a1a06af55c89f41741b8db28edd0ff7573fce153e8dc99b28d76c26b97500d",
+      "CRLF": 0
+    }
+  },
+  "canonicalReportReturn": {
+    "toolName": "powershell",
+    "toolCallId": "call_b152e3aefe614ee28cf1393095c58492",
+    "startEventId": "156ce263-64c4-45bd-ad07-be7299a61ab3",
+    "completionEventId": "8f32c189-80cd-4781-8a76-d9de21e8050a",
+    "startedAt": "2026-12-13T08:04:48.453Z",
+    "completedAt": "2026-12-13T08:04:51.550Z",
+    "command": "@'\nfrom pathlib import Path\nimport hashlib,sys\nsys.stdout.reconfigure(encoding='utf-8')\nf=Path(r'[local temporary path]\\files\\w55-learner-report-001.md')\nb=f.read_bytes()\nassert len(b)<=11000 and b'\\r' not in b\nassert hashlib.sha256(b).hexdigest()=='fe02f5776c906037508a2b75e22ac7175006a8d05394bd76d173239e7ba524ea'\nsys.stdout.write(b.decode('utf-8'))\n'@ | python -",
+    "exitCode": 0,
+    "actualReturnedContent": {
+      "rawBytes": 9890,
+      "rawSha256": "9b5be18c167fae07855dcea7474ce76ef49e849347055295a1e7860026edb8c7",
+      "CRLF": 0
+    },
+    "reportEqualsCompleteStdout": true,
+    "onlyFollowingContent": "Tool shell-completion wrapper",
+    "hashDomain": "Actual tool.execution_complete result.content UTF-8, not event JSON or network bytes."
+  },
+  "actualReadCoverage": {
+    "method": "Matched each actual successful tool-return payload to every shared/paired field or numbered immutable-source line; matching requests alone were not counted.",
+    "readerHelperRaw": {
+      "rawBytes": 3373,
+      "rawSha256": "1defc0157e0bfbf89d9b50a298c871a59dee31aebf8975d4ab57584543d1613d",
+      "CRLF": 81
+    },
+    "fullPairedExercises": 62,
+    "currentSpans": 265,
+    "metadataKeys": [
+      "schemaVersion",
+      "id",
+      "title",
+      "article",
+      "constructions",
+      "relationships",
+      "introductionGroups"
+    ],
+    "coverageReturns": [
+      {
+        "toolCallId": "call_98f9d6b009314f5799aa47e45d2d7252",
+        "startEventId": "3c6b8372-1f53-468a-8ca9-f9073956fc08",
+        "completionEventId": "0a429b51-bc38-455e-9061-facafb9fb9f1",
+        "command": "python '[local temporary path]\\files\\w55_review.py' lines 1 155 --path docs/grammar-tendency-noun-suffixes-sources.json --rev d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+        "exitCode": 0,
+        "scope": {
+          "lineRanges": [
+            {
+              "revision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+              "path": "docs/grammar-tendency-noun-suffixes-sources.json",
+              "first": 1,
+              "last": 155
+            }
+          ]
+        },
+        "exactFullPayloadMatch": true,
+        "actualReturnedContent": {
+          "rawBytes": 6999,
+          "rawSha256": "fb9c4a9568d6d6dd8025145b1494b2810bb0edd299033de4cbbca346bab60648",
+          "CRLF": 0
+        }
+      },
+      {
+        "toolCallId": "call_8ecb6fffd3244d149a5149a4fcf7c8b4",
+        "startEventId": "7fdaef2b-a62a-42bb-8656-ee96fb800516",
+        "completionEventId": "8a76584d-9a74-4f5f-8883-9705aa5d4d0b",
+        "command": "python '[local temporary path]\\files\\w55_review.py' lines 1 85 --path articles/tendency-and-noun-suffixes.md --rev d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+        "exitCode": 0,
+        "scope": {
+          "lineRanges": [
+            {
+              "revision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+              "path": "articles/tendency-and-noun-suffixes.md",
+              "first": 1,
+              "last": 85
+            }
+          ]
+        },
+        "exactFullPayloadMatch": true,
+        "actualReturnedContent": {
+          "rawBytes": 6210,
+          "rawSha256": "e5f493237d9850fb49cd383e835e66129711b3e35fb5e7f1c7e5a34cf4080a7a",
+          "CRLF": 0
+        }
+      },
+      {
+        "toolCallId": "call_d781fd7b8e584ef4a24632f7b7e9c18b",
+        "startEventId": "86c7b9cf-9984-4f7a-b629-b190ad90881c",
+        "completionEventId": "a11647f0-9018-4520-a27e-7ae15a70580a",
+        "command": "python '[local temporary path]\\files\\w55_review.py' lines 1 85 --path articles/tendency-and-noun-suffixes.md",
+        "exitCode": 0,
+        "scope": {
+          "lineRanges": [
+            {
+              "revision": "ece4b3e6e17ef9755ab2e50cf1046b87925f9b37",
+              "path": "articles/tendency-and-noun-suffixes.md",
+              "first": 1,
+              "last": 85
+            }
+          ]
+        },
+        "exactFullPayloadMatch": true,
+        "actualReturnedContent": {
+          "rawBytes": 10416,
+          "rawSha256": "2514068e24c29b0ce6e1ebf701630a6b43d1a8ebccff0fbe5cf982d9b278b8ab",
+          "CRLF": 0
+        }
+      },
+      {
+        "toolCallId": "call_c1fdd9c83fd741e2bcffdc1ade39044f",
+        "startEventId": "81ee1aef-5610-404d-86ab-cc7d84c13552",
+        "completionEventId": "9a5b8aa2-bae8-4537-9205-60278034a1f3",
+        "command": "python '[local temporary path]\\files\\w55_review.py' lines 156 330 --path docs/grammar-tendency-noun-suffixes-sources.json --rev d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+        "exitCode": 0,
+        "scope": {
+          "lineRanges": [
+            {
+              "revision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+              "path": "docs/grammar-tendency-noun-suffixes-sources.json",
+              "first": 156,
+              "last": 330
+            }
+          ]
+        },
+        "exactFullPayloadMatch": true,
+        "actualReturnedContent": {
+          "rawBytes": 7273,
+          "rawSha256": "45585c1eaf683fdfebf78c70fdaff14844f476ea6f9ee6c9265b77a13c4f111e",
+          "CRLF": 0
+        }
+      },
+      {
+        "toolCallId": "call_12016121eef448248cf509db9d86ac63",
+        "startEventId": "1f38de31-b2ed-42da-b67d-1271204fe0a5",
+        "completionEventId": "7240a3e3-6216-4c04-9cc6-f28205580f47",
+        "command": "python '[local temporary path]\\files\\w55_review.py' metadata 1 7",
+        "exitCode": 0,
+        "scope": {
+          "metadata": [
+            1,
+            7
+          ]
+        },
+        "exactFullPayloadMatch": true,
+        "actualReturnedContent": {
+          "rawBytes": 18804,
+          "rawSha256": "71f39a024fd33aad9d19b1f976b61ed2be2c4e044f29a1467056a959266f6c1a",
+          "CRLF": 0
+        }
+      },
+      {
+        "toolCallId": "call_c181b467d5674fddb90bebd7704cba86",
+        "startEventId": "0d1f54e8-581e-4aa8-8793-220af3a7f543",
+        "completionEventId": "e3108865-0477-4d27-8c1e-252037201b5b",
+        "command": "python '[local temporary path]\\files\\w55_review.py' lines 86 170 --path articles/tendency-and-noun-suffixes.md --rev d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+        "exitCode": 0,
+        "scope": {
+          "lineRanges": [
+            {
+              "revision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+              "path": "articles/tendency-and-noun-suffixes.md",
+              "first": 86,
+              "last": 170
+            }
+          ]
+        },
+        "exactFullPayloadMatch": true,
+        "actualReturnedContent": {
+          "rawBytes": 5203,
+          "rawSha256": "d6006fc08d740e145897d868d8c14e7d1b0db5742c7c1be1d846d9c6798955c1",
+          "CRLF": 0
+        }
+      },
+      {
+        "toolCallId": "call_46e479a6875543ee9738ea7fba370570",
+        "startEventId": "bce7ba05-5659-4e27-8dc9-16468c97499e",
+        "completionEventId": "dc509aac-210c-4413-8507-56653619b4ff",
+        "command": "python '[local temporary path]\\files\\w55_review.py' lines 331 505 --path docs/grammar-tendency-noun-suffixes-sources.json --rev d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+        "exitCode": 0,
+        "scope": {
+          "lineRanges": [
+            {
+              "revision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+              "path": "docs/grammar-tendency-noun-suffixes-sources.json",
+              "first": 331,
+              "last": 505
+            }
+          ]
+        },
+        "exactFullPayloadMatch": true,
+        "actualReturnedContent": {
+          "rawBytes": 8420,
+          "rawSha256": "65addca701d0e8764ed48038587b659f7e8fb5ac911e713ac787f0f1b5ceeeeb",
+          "CRLF": 0
+        }
+      },
+      {
+        "toolCallId": "call_fe9b0629dea24aab9728b311f689e217",
+        "startEventId": "5a5e51a2-7952-4706-bb77-1fe092d2d672",
+        "completionEventId": "ca5f7819-f69b-4122-a340-04fea107e76f",
+        "command": "python '[local temporary path]\\files\\w55_review.py' exercises 1 4",
+        "exitCode": 0,
+        "scope": {
+          "exercises": [
+            1,
+            4
+          ]
+        },
+        "exactFullPayloadMatch": true,
+        "actualReturnedContent": {
+          "rawBytes": 12580,
+          "rawSha256": "3a7dfe10a37926f0bd9af3b7dc3ecec5374c93c803af7caa519b872e3f1ce199",
+          "CRLF": 0
+        }
+      },
+      {
+        "toolCallId": "call_b45a1627774f49689b2a7d3b9b87ab04",
+        "startEventId": "5698d5b7-a6f9-4d10-91fd-6c013eab03c1",
+        "completionEventId": "d8d895d9-a8d2-490e-9065-c9b681fda650",
+        "command": "python '[local temporary path]\\files\\w55_review.py' lines 86 170 --path articles/tendency-and-noun-suffixes.md",
+        "exitCode": 0,
+        "scope": {
+          "lineRanges": [
+            {
+              "revision": "ece4b3e6e17ef9755ab2e50cf1046b87925f9b37",
+              "path": "articles/tendency-and-noun-suffixes.md",
+              "first": 86,
+              "last": 170
+            }
+          ]
+        },
+        "exactFullPayloadMatch": true,
+        "actualReturnedContent": {
+          "rawBytes": 7770,
+          "rawSha256": "639d7d5ecc6b42eb302079ed3217c090ceb01380af24cb641a2f94886eba31b4",
+          "CRLF": 0
+        }
+      },
+      {
+        "toolCallId": "call_bf7ff6ee955447d3ab72fcb9384a02ad",
+        "startEventId": "fa68027b-b449-408d-bcbe-5a92cd433f27",
+        "completionEventId": "553af0ce-a679-4006-a3d3-e4084f08b0a6",
+        "command": "python '[local temporary path]\\files\\w55_review.py' exercises 5 8",
+        "exitCode": 0,
+        "scope": {
+          "exercises": [
+            5,
+            8
+          ]
+        },
+        "exactFullPayloadMatch": true,
+        "actualReturnedContent": {
+          "rawBytes": 12440,
+          "rawSha256": "08784daec03a93d0c94520c8f763ea99677f2aca507cc0ab7a1367b0428dadca",
+          "CRLF": 0
+        }
+      },
+      {
+        "toolCallId": "call_f369859563f94397a6dc2586d972adb5",
+        "startEventId": "1a3b7e82-6585-45b9-959d-04d7e4971b77",
+        "completionEventId": "d9ef40ca-e3a5-4ff7-8aea-288fca3c6a3b",
+        "command": "python '[local temporary path]\\files\\w55_review.py' lines 171 256 --path articles/tendency-and-noun-suffixes.md",
+        "exitCode": 0,
+        "scope": {
+          "lineRanges": [
+            {
+              "revision": "ece4b3e6e17ef9755ab2e50cf1046b87925f9b37",
+              "path": "articles/tendency-and-noun-suffixes.md",
+              "first": 171,
+              "last": 256
+            }
+          ]
+        },
+        "exactFullPayloadMatch": true,
+        "actualReturnedContent": {
+          "rawBytes": 9376,
+          "rawSha256": "bb4b44406db09e84d456dbb9efd72f86be9e61f99279a80be746ae5b3a9431d5",
+          "CRLF": 0
+        }
+      },
+      {
+        "toolCallId": "call_dae05595af73489294e68a1aff8078b5",
+        "startEventId": "e73b9159-35f6-4b2d-ad0b-597b8bcb90b9",
+        "completionEventId": "0b004947-9772-422a-8466-58fecbdad6aa",
+        "command": "python '[local temporary path]\\files\\w55_review.py' lines 506 667 --path docs/grammar-tendency-noun-suffixes-sources.json --rev d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+        "exitCode": 0,
+        "scope": {
+          "lineRanges": [
+            {
+              "revision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+              "path": "docs/grammar-tendency-noun-suffixes-sources.json",
+              "first": 506,
+              "last": 667
+            }
+          ]
+        },
+        "exactFullPayloadMatch": true,
+        "actualReturnedContent": {
+          "rawBytes": 7495,
+          "rawSha256": "7634f1182d2d63ec6304470107f63beef6b87a91d8b08e7c6b51cd8d009d1fc6",
+          "CRLF": 0
+        }
+      },
+      {
+        "toolCallId": "call_3db25e9a6d254e828213d58d7b51963e",
+        "startEventId": "d646a433-1baf-4a41-8e21-05444c860543",
+        "completionEventId": "a1380220-afc3-4f74-97b0-b54a3d69adaa",
+        "command": "python '[local temporary path]\\files\\w55_review.py' lines 171 256 --path articles/tendency-and-noun-suffixes.md --rev d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+        "exitCode": 0,
+        "scope": {
+          "lineRanges": [
+            {
+              "revision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+              "path": "articles/tendency-and-noun-suffixes.md",
+              "first": 171,
+              "last": 256
+            }
+          ]
+        },
+        "exactFullPayloadMatch": true,
+        "actualReturnedContent": {
+          "rawBytes": 6536,
+          "rawSha256": "3e148fd267afd585df5d1bf21b2b6b9900768e893e256e31befad4dfeee23375",
+          "CRLF": 0
+        }
+      },
+      {
+        "toolCallId": "call_6bf5e5f661474f18920581814deadadc",
+        "startEventId": "f1153b4b-682c-4c22-bdf6-2fc9a894a284",
+        "completionEventId": "439bc03c-7769-4b45-8a59-8611dd85cd72",
+        "command": "python '[local temporary path]\\files\\w55_review.py' exercises 9 12",
+        "exitCode": 0,
+        "scope": {
+          "exercises": [
+            9,
+            12
+          ]
+        },
+        "exactFullPayloadMatch": true,
+        "actualReturnedContent": {
+          "rawBytes": 12042,
+          "rawSha256": "d9b16c10ed090025d10d884ae0e941790a10b704980c9020067c902fb193b533",
+          "CRLF": 0
+        }
+      },
+      {
+        "toolCallId": "call_7c9bc461e6b646288bd1f817f3e66db5",
+        "startEventId": "c256baa8-3e3c-4cbd-afed-5c60eb61a83c",
+        "completionEventId": "895c73f4-a440-4048-a2dd-a9390eb2b5fd",
+        "command": "python '[local temporary path]\\files\\w55_review.py' exercises 13 16",
+        "exitCode": 0,
+        "scope": {
+          "exercises": [
+            13,
+            16
+          ]
+        },
+        "exactFullPayloadMatch": true,
+        "actualReturnedContent": {
+          "rawBytes": 10156,
+          "rawSha256": "c7e736ef023d6ef85d8c2b6a04cdfb8fc48573fa694aee4bc32fde3216566543",
+          "CRLF": 0
+        }
+      },
+      {
+        "toolCallId": "call_fbfd311a99ca42f388ac2531b8a7940b",
+        "startEventId": "d55c0095-89cf-4dc7-8b5e-b4c4571a9626",
+        "completionEventId": "67f3b10b-3579-42b6-9d91-3d7db1148405",
+        "command": "python '[local temporary path]\\files\\w55_review.py' exercises 21 24",
+        "exitCode": 0,
+        "scope": {
+          "exercises": [
+            21,
+            24
+          ]
+        },
+        "exactFullPayloadMatch": true,
+        "actualReturnedContent": {
+          "rawBytes": 9988,
+          "rawSha256": "ddccc0ccea7af9c5ded688c139ffd6b583e528675cc61d6bb31ac4cd113fdea1",
+          "CRLF": 0
+        }
+      },
+      {
+        "toolCallId": "call_75833eb2315242cf919517dff8f003f1",
+        "startEventId": "28a81a30-7b5c-444c-82f2-954b3796f44d",
+        "completionEventId": "7c32705b-3ab8-453b-a997-4f8a7b3f8a26",
+        "command": "python '[local temporary path]\\files\\w55_review.py' exercises 17 20",
+        "exitCode": 0,
+        "scope": {
+          "exercises": [
+            17,
+            20
+          ]
+        },
+        "exactFullPayloadMatch": true,
+        "actualReturnedContent": {
+          "rawBytes": 9840,
+          "rawSha256": "8345d7fe08b19a3ccddf0b9802c3483284037cd4224c35e4540d0d5fb917ac36",
+          "CRLF": 0
+        }
+      },
+      {
+        "toolCallId": "call_89368b33128a4782af03a643d7cef9ec",
+        "startEventId": "9834d398-5403-4265-a75d-42242a0723c3",
+        "completionEventId": "06cd12b3-b4bb-483b-8f64-e29b937ffcc5",
+        "command": "python '[local temporary path]\\files\\w55_review.py' exercises 25 28",
+        "exitCode": 0,
+        "scope": {
+          "exercises": [
+            25,
+            28
+          ]
+        },
+        "exactFullPayloadMatch": true,
+        "actualReturnedContent": {
+          "rawBytes": 9499,
+          "rawSha256": "e6ccac62a98b3ec92be136d4a8c1fe5bc670b7ca720d9de9c5b1980968451ad8",
+          "CRLF": 0
+        }
+      },
+      {
+        "toolCallId": "call_526b5817deff4a0d80dc312d90b799ff",
+        "startEventId": "27dd10d0-874a-49dd-8d76-b20dacacedc6",
+        "completionEventId": "99119be4-7fb8-4103-b787-fe3a0c1f93ac",
+        "command": "python '[local temporary path]\\files\\w55_review.py' exercises 29 32",
+        "exitCode": 0,
+        "scope": {
+          "exercises": [
+            29,
+            32
+          ]
+        },
+        "exactFullPayloadMatch": true,
+        "actualReturnedContent": {
+          "rawBytes": 9227,
+          "rawSha256": "7dab686f752b35738373fd5b7ca6b1f82eba182a8ddb536ac926f98977c0aff7",
+          "CRLF": 0
+        }
+      },
+      {
+        "toolCallId": "call_49c13e2444a44aea94b6e3508f4ceb6c",
+        "startEventId": "231bb646-536a-4c35-a410-e5b358135ccf",
+        "completionEventId": "a6ba81d3-51ce-4ce5-a62c-88f8b0f26801",
+        "command": "python '[local temporary path]\\files\\w55_review.py' exercises 37 40",
+        "exitCode": 0,
+        "scope": {
+          "exercises": [
+            37,
+            40
+          ]
+        },
+        "exactFullPayloadMatch": true,
+        "actualReturnedContent": {
+          "rawBytes": 9472,
+          "rawSha256": "ecf20938f6834533aadcf94088033fd7c751458c39caa2d92d0dc97040d194bf",
+          "CRLF": 0
+        }
+      },
+      {
+        "toolCallId": "call_e2a640b6a47240c396b342d2a538fa1c",
+        "startEventId": "c2236e23-2d70-44b4-8416-8678fba72c43",
+        "completionEventId": "d140219a-5df6-4fbe-926c-b36ff4ec9105",
+        "command": "python '[local temporary path]\\files\\w55_review.py' exercises 33 36",
+        "exitCode": 0,
+        "scope": {
+          "exercises": [
+            33,
+            36
+          ]
+        },
+        "exactFullPayloadMatch": true,
+        "actualReturnedContent": {
+          "rawBytes": 9642,
+          "rawSha256": "7dffc19a3b1b95d6baa3dec849d1160f26d5f4680529ee2b9a93c37b45c090b7",
+          "CRLF": 0
+        }
+      },
+      {
+        "toolCallId": "call_ea2d8a68dcdf4aa8ac74ad87d1ee98ca",
+        "startEventId": "6536b745-c68c-4493-b5e2-e39bf647ca8b",
+        "completionEventId": "23c49901-7e92-447e-b2d9-3666e582cffe",
+        "command": "python '[local temporary path]\\files\\w55_review.py' exercises 45 48",
+        "exitCode": 0,
+        "scope": {
+          "exercises": [
+            45,
+            48
+          ]
+        },
+        "exactFullPayloadMatch": true,
+        "actualReturnedContent": {
+          "rawBytes": 11897,
+          "rawSha256": "d0106126874e4e48fa959dfd85d6bbed7d01631933256247511808460ee60236",
+          "CRLF": 0
+        }
+      },
+      {
+        "toolCallId": "call_b2907a4c31c7430496e743256b5772d7",
+        "startEventId": "e57827a3-19dd-4f38-8b0e-b7b5afa1be89",
+        "completionEventId": "1b04bb51-c552-4436-a45b-c511d19d9a0e",
+        "command": "python '[local temporary path]\\files\\w55_review.py' exercises 41 44",
+        "exitCode": 0,
+        "scope": {
+          "exercises": [
+            41,
+            44
+          ]
+        },
+        "exactFullPayloadMatch": true,
+        "actualReturnedContent": {
+          "rawBytes": 9803,
+          "rawSha256": "dc193834baf451f449f75ca0464e8ce05b90fc149e75dd2aae8644a762f51ac8",
+          "CRLF": 0
+        }
+      },
+      {
+        "toolCallId": "call_219cbab553a747839a1a9bdce958c735",
+        "startEventId": "195a4fc0-a44b-49dc-9896-093a21360d74",
+        "completionEventId": "2f29ea0f-dfac-4970-8fd9-8125f7955691",
+        "command": "python '[local temporary path]\\files\\w55_review.py' exercises 49 52",
+        "exitCode": 0,
+        "scope": {
+          "exercises": [
+            49,
+            52
+          ]
+        },
+        "exactFullPayloadMatch": true,
+        "actualReturnedContent": {
+          "rawBytes": 10389,
+          "rawSha256": "810e2ad0c940b9b754021d73a3470862fbbcb99de9b661de5c407e5a02a1b5f6",
+          "CRLF": 0
+        }
+      },
+      {
+        "toolCallId": "call_adc31c840e1f4e9b93c88a590a43aecb",
+        "startEventId": "7595a84b-da37-4d75-8d1c-88d1108f423b",
+        "completionEventId": "73d47248-3a7e-4bd0-926d-022015fa34e8",
+        "command": "python '[local temporary path]\\files\\w55_review.py' exercises 53 56",
+        "exitCode": 0,
+        "scope": {
+          "exercises": [
+            53,
+            56
+          ]
+        },
+        "exactFullPayloadMatch": true,
+        "actualReturnedContent": {
+          "rawBytes": 9843,
+          "rawSha256": "29008e7777432ad2574323cff75f17a58b4cde06a16a55dcc4737b2c2f28633b",
+          "CRLF": 0
+        }
+      },
+      {
+        "toolCallId": "call_2d9ac1c946ee4ac0b29e531a767a4d57",
+        "startEventId": "b2265ab3-3f6f-44b3-9a3f-a614b03d9f0b",
+        "completionEventId": "e6c03a0b-b2d8-4144-ab70-53bd64403c4d",
+        "command": "python '[local temporary path]\\files\\w55_review.py' exercises 57 59",
+        "exitCode": 0,
+        "scope": {
+          "exercises": [
+            57,
+            59
+          ]
+        },
+        "exactFullPayloadMatch": true,
+        "actualReturnedContent": {
+          "rawBytes": 8412,
+          "rawSha256": "ac136ff9db32b33feaa57c0cf91fcd7eb2ab052bcd74de122adf3623db797f17",
+          "CRLF": 0
+        }
+      },
+      {
+        "toolCallId": "call_ab4cdafbc2854507b0d60d9d10a30c89",
+        "startEventId": "83459409-5200-4221-aa67-a3084539cf4e",
+        "completionEventId": "bc0444b4-a100-432d-8c1a-b51381617cea",
+        "command": "python '[local temporary path]\\files\\w55_review.py' exercises 60 62",
+        "exitCode": 0,
+        "scope": {
+          "exercises": [
+            60,
+            62
+          ]
+        },
+        "exactFullPayloadMatch": true,
+        "actualReturnedContent": {
+          "rawBytes": 7645,
+          "rawSha256": "0d531a96410f05f9a1b1c5bfd274c23439a105918ae9fdf2db223d825c00a30d",
+          "CRLF": 0
+        }
+      },
+      {
+        "toolCallId": "call_85280d40c06f4418bb0b8ad11fb04805",
+        "startEventId": "6c99dedb-b807-4d9f-90ea-b59a7150c9c4",
+        "completionEventId": "b1b6ec63-f522-4607-a553-bfce0cfb080c",
+        "command": "python '[local temporary path]\\files\\w55_review.py' lines 48 64 --path articles/ease-methods-and-descriptive-forms.md; python '[local temporary path]\\files\\w55_review.py' lines 197 212 --path articles/ease-methods-and-descriptive-forms.md; python '[local temporary path]\\files\\w55_review.py' lines 49 63 --path articles/ease-methods-and-descriptive-forms.md --rev d63eadfadc0f2615c8266870c5c8a3d61ddf273f; python '[local temporary path]\\files\\w55_review.py' lines 200 209 --path articles/ease-methods-and-descriptive-forms.md --rev d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+        "exitCode": 0,
+        "scope": {
+          "lineRanges": [
+            {
+              "revision": "ece4b3e6e17ef9755ab2e50cf1046b87925f9b37",
+              "path": "articles/ease-methods-and-descriptive-forms.md",
+              "first": 48,
+              "last": 64
+            },
+            {
+              "revision": "ece4b3e6e17ef9755ab2e50cf1046b87925f9b37",
+              "path": "articles/ease-methods-and-descriptive-forms.md",
+              "first": 197,
+              "last": 212
+            },
+            {
+              "revision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+              "path": "articles/ease-methods-and-descriptive-forms.md",
+              "first": 49,
+              "last": 63
+            },
+            {
+              "revision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+              "path": "articles/ease-methods-and-descriptive-forms.md",
+              "first": 200,
+              "last": 209
+            }
+          ]
+        },
+        "exactFullPayloadMatch": true,
+        "actualReturnedContent": {
+          "rawBytes": 5476,
+          "rawSha256": "e9fd72b860f4c41e4bf78866ca78daab8fbd81be4e945a1d527835e057045e92",
+          "CRLF": 0
+        }
+      }
+    ],
+    "excludedFromCoverage": [
+      "Initial oversized or partial reads; the complete recovered returns above are the evidence.",
+      "The failed cp1252 line-reference command (shell34, exit1); its corrected retry is not needed for whole-object coverage."
+    ]
+  },
+  "findings": {
+    "F1": "unresolved",
+    "F2": "unresolved",
+    "F3": "unresolved"
+  },
+  "controllerCaptureRecovery": {
+    "command": "python -B -X utf8 [local temporary path]\\w55_capture_learner_001.py",
+    "failedAttempts": [
+      {
+        "exitCode": 1,
+        "cause": "Assumed an extra newline before the tool shell wrapper."
+      },
+      {
+        "exitCode": 1,
+        "cause": "The tool removed the helper's one leading blank line before an exercise batch."
+      },
+      {
+        "exitCode": 1,
+        "cause": "Scanning serialized JSON misidentified escaped relative backslashes after the approved placeholder as UNC paths."
+      }
+    ],
+    "observedBoundary": "The report already ends in LF; the wrapper follows immediately.",
+    "coverageComparison": "Only the known leading blank line is omitted from expected exercise text; every actual field and line still matches. Actual returned-content hashes are never normalized.",
+    "writesBeforeFailures": 0,
+    "hygieneDiagnostic": "A bounded diagnostic replay exited 1 after confirming zero matches in decoded strings; no writes."
+  },
+  "qualification": [
+    "Authenticates actual returned material, not mental reading or correctness of every reviewer inference.",
+    "Initial proposal and cue registry remain provisional; no vocabulary apply or independent acceptance.",
+    "Editorial source-order hidden/shown/after-feedback replay, not an actual reader or device test.",
+    "The private source-qualification note is retained privately and is not copied into the repository.",
+    "The reviewer reports returned Bunpro grammar sections and exact lexical entries, not full discussion/footer or fresh corpus/native evidence for every inherited alternative."
+  ]
+}

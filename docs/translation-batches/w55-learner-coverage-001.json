@@ -1,0 +1,115 @@
+{
+  "reviewer": "dcaab69a-82ec-4bf6-9d2d-eaf9d809163a",
+  "revision": "ece4b3e6e17ef9755ab2e50cf1046b87925f9b37",
+  "tree": "23eb8573e7be07923bcc542b9245d46b7d7a503a",
+  "readCoverage": {
+    "grammar": "All metadata + all complete 62 paired exercise objects; shared fields printed once, every differing RU/EN field printed with both values; all 265 current spans.",
+    "articleRU": "lines 1-85,86-170,171-256, all actually returned",
+    "articleEN": "lines 1-85,86-170,171-256, all actually returned",
+    "dossierEN": "lines 1-155,156-330,331-505,506-667, all actually returned",
+    "ownerRU": "48-64 and 197-212 plus exact two-wrapper diff",
+    "ownerEN": "49-63 and 200-209",
+    "editorialReplay": "Source order for every exercise; hidden options, shown alternatives, and preceding feedback considered. Full repeated key runs treated as guided-practice priming, not transfer evidence; no reader UI invoked.",
+    "web": "All 15 article Bunpro URLs: Structure/About and returned examples. Pages truncated only after those sections (some discussion/footer uninspected). Jisho exact entries 止め/どめ,痛み止め,貰う auxiliary sense,居る existential/auxiliary distinction inspected.",
+    "truncationRecovery": "Initial 22.8-KB metadata command was not counted as full read; replaced by complete compact metadata output. Instruction view truncations recovered via overlapping ranges."
+  },
+  "counts": {
+    "exercises": 62,
+    "currentSpans": 265,
+    "proposedSpans": 250,
+    "proposedRemovals": 16,
+    "proposedAdditions": 1,
+    "acceptedAnswers": 161,
+    "options": 138,
+    "extraCorrectOptions": 0,
+    "cuePartitions": 57,
+    "singletons": 56,
+    "internalNextEdges": 8,
+    "wordButtons": 0
+  },
+  "passed": [
+    "immutable revision/tree; clean worktree",
+    "all current source-bound structural fields unchanged",
+    "all 62 context hashes from immutable candidate using context_hash",
+    "all proposed spans, exclusions, bounds and full prompt reconstruction",
+    "exact proposed membership/field schedule; all other hints byte-equivalent as decoded objects",
+    "three rejecting mutation controls",
+    "all exact cue partition memberships, cue hashes and distinctness",
+    "15 external links preserved in order; one present local link",
+    "all article Japanese sequences preserved; both articles 256 lines",
+    "two wrappers only; removal recovers raw owner baseline",
+    "owner baseline raw-identical to specified actual-main object"
+  ],
+  "limitations": [
+    "Proposed remedial artifacts are not acceptance or an authorization to apply.",
+    "F2 requires a controller decision beyond automatic answer-bearing span precedent.",
+    "No Android/native/physical-device/learning-outcome evidence.",
+    "No full new dictionary/corpus proof of every inherited Japanese naturalness exclusion; separate private source note."
+  ],
+  "commandExits": [
+    {
+      "command": "snapshot/digest probe",
+      "exit": 0
+    },
+    {
+      "command": "source object/file enumeration",
+      "exit": 0
+    },
+    {
+      "command": "wrapper diff and exact #195 comment fetch",
+      "exit": 0
+    },
+    {
+      "command": "metadata initial oversized output",
+      "exit": 0,
+      "coverage": "not counted"
+    },
+    {
+      "command": "compact paired metadata 1-7",
+      "exit": 0
+    },
+    {
+      "command": "paired exercises 1-4,5-8,9-12,13-16,17-20,21-24,25-28,29-32,33-36,37-40,41-44,45-48,49-52,53-56,57-59,60-62",
+      "exit": 0
+    },
+    {
+      "command": "source/RU article and EN dossier bounded ranges; owner bounded ranges; complete gap listing",
+      "exit": 0
+    },
+    {
+      "command": "initial line-reference probe",
+      "exit": 1,
+      "reason": "stdout cp1252 UnicodeEncodeError; no full span output counted"
+    },
+    {
+      "command": "UTF-8 line-reference retry",
+      "exit": 0
+    }
+  ],
+  "inputHashes": {
+    "ece4b3e6e17ef9755ab2e50cf1046b87925f9b37:grammar/tendency-noun-suffixes.json": {
+      "rawBytes": 189298,
+      "rawSha256": "29fd2254b03fcc52a7c85fee52156a7b4b0dbd9d10c10503ce3aa5fbaa2622df"
+    },
+    "ece4b3e6e17ef9755ab2e50cf1046b87925f9b37:articles/tendency-and-noun-suffixes.md": {
+      "rawBytes": 25950,
+      "rawSha256": "131c1f1033329b00ebcacaea5fd9a0b9461f35198002bdc8f767eb56748cd3ef"
+    },
+    "ece4b3e6e17ef9755ab2e50cf1046b87925f9b37:articles/ease-methods-and-descriptive-forms.md": {
+      "rawBytes": 35704,
+      "rawSha256": "a8392f8f7bddfa85a553650b7c607dbff73e5e306dd92dad9d0dcaef5557fa4b"
+    },
+    "d63eadfadc0f2615c8266870c5c8a3d61ddf273f:grammar/tendency-noun-suffixes.json": {
+      "rawBytes": 155982,
+      "rawSha256": "5bfbfa508713f60ca5c2e9411d736cb52f64cd1b9b2b652ec9cbfc414545e522"
+    },
+    "d63eadfadc0f2615c8266870c5c8a3d61ddf273f:articles/tendency-and-noun-suffixes.md": {
+      "rawBytes": 16338,
+      "rawSha256": "04e3c1880e43bf230725925e39441e7737577aed83118d130234b1235f148c62"
+    },
+    "d63eadfadc0f2615c8266870c5c8a3d61ddf273f:docs/grammar-tendency-noun-suffixes-sources.json": {
+      "rawBytes": 26045,
+      "rawSha256": "798a6080bb643ad55537a733b960a2d1f1042b9cff2ff81ffb4fd0a34e1da5aa"
+    }
+  }
+}

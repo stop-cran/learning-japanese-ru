@@ -21,7 +21,7 @@ INTAKE_HASH = "42971a5de628b11fcdc6e249e3a2792a42e4e7de5a18958868396c8ffe06d82c"
 DECISIONS = "docs/translation-batches/w54-author-decisions.json"
 RECEIPT = "docs/translation-batches/w54-reviewed-source.json"
 ACCEPTANCE = "docs/translation-batches/w54-learner-acceptance.json"
-REVIEW_REPORT_COMMIT = None
+REVIEW_REPORT_COMMIT = "f08759589f95bff3c6087f954e16da32fa6cacf7"
 
 
 def _guard(value, position, section, index, confidence="high"):

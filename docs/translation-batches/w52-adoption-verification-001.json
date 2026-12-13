@@ -1,0 +1,256 @@
+{
+ "schemaVersion": 1,
+ "batch": "W52",
+ "issue": 247,
+ "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "publishedBaseline": "1e036f0c95f55d5ebec6dffeece0ee0459e23f30",
+ "bindingMode": "Tree-bound while commit signing is unavailable: every identity below is a Git tree or blob ID. No unsigned commit was created. The signed commits are created later from exactly these trees.",
+ "learnerAcceptedTree": "15dc63b13bda1ff2c88301e60072b92314755ce4",
+ "guardRegistryTree": "ea1d84c7f1fcc636ef2b4ad7a059f59d690ceaf4",
+ "adoptionTree": "b957f3277e2bff79398dd99c65fd637d5f0f77b1",
+ "adoptionTreeRole": "Tree A0 before this record and the technical-review artifacts are added; A1 adds exactly this record, technical review 001 (its two files exactly as returned) and technical resolution 001.",
+ "treeDerivation": [
+  {
+   "step": "Learner recheck 002 and the two controller read-provenance receipts staged on the accepted tree",
+   "tree": "6fdd1041607ff87545f06865765b7544d39f7588",
+   "parentTree": "15dc63b13bda1ff2c88301e60072b92314755ce4"
+  },
+  {
+   "step": "Technical-review option O1: two guard-registry assertions added to tools/test_w52_closure.py; no runtime, decisions or checker byte changes",
+   "tree": "e4e14a76a999ebdc81400dbc3e5f9945cbb0b376",
+   "parentTree": "6fdd1041607ff87545f06865765b7544d39f7588"
+  },
+  {
+   "step": "Clean merge of the signed W52 head with actual main",
+   "command": "git merge-tree --write-tree af77e11c697109d11558e633e370b7a3d34c7999 1e036f0c95f55d5ebec6dffeece0ee0459e23f30",
+   "exitCode": 0,
+   "tree": "b30531108d3cb4d1bd821e36235fdf736f60f8c5"
+  },
+  {
+   "step": "The staged R2 delta applied to that merge result",
+   "command": "git merge-tree --write-tree --merge-base=af77e11c697109d11558e633e370b7a3d34c7999^{tree} b30531108d3cb4d1bd821e36235fdf736f60f8c5 e4e14a76a999ebdc81400dbc3e5f9945cbb0b376",
+   "exitCode": 0,
+   "tree": "cfe346edae096f1b58a090e93161de706f5bfcee"
+  },
+  {
+   "step": "Tracking, progress and manifest regenerated on the materialized merge tree",
+   "tree": "b957f3277e2bff79398dd99c65fd637d5f0f77b1"
+  }
+ ],
+ "supersededReviewTrees": [
+  {
+   "tree": "6e6a05564a5885f203ba941ae635aa708e82faa9",
+   "role": "A0 reviewed by technical review 001",
+   "differenceFromCurrentA0": "tools/test_w52_closure.py (option O1) and 11 tracking notes (options O2 and O3); progress and manifest are byte-identical"
+  },
+  {
+   "tree": "96d1f3c00d07d5d08ce5d10576129367f57a1606",
+   "role": "A1 reviewed by technical review 001",
+   "differenceFromCurrentA0": "As above, plus the earlier record carrying finding F1"
+  }
+ ],
+ "accounting": {
+  "before": {
+   "adoptedEntries": 7772,
+   "runtimeEntries": 11051,
+   "statuses": {
+    "draft-reviewed-runtime-blocked": 2,
+    "pending": 3277,
+    "reviewed-current": 7308,
+    "source-changed": 464
+   }
+  },
+  "after": {
+   "adoptedEntries": 7839,
+   "runtimeEntries": 11051,
+   "statuses": {
+    "draft-reviewed-runtime-blocked": 2,
+    "pending": 3210,
+    "reviewed-current": 7408,
+    "source-changed": 431
+   }
+  },
+  "newObjects": 67,
+  "reconciledExistingObjects": 33,
+  "reviewedCurrentGain": 100,
+  "unrelatedTrackingRecordsPreserved": 7739
+ },
+ "omissions": {
+  "omittedOptionalLinks": {
+   "before": [
+    1108,
+    654
+   ],
+   "removed": [
+    3,
+    3
+   ],
+   "cohort": [
+    29,
+    22
+   ],
+   "after": [
+    1134,
+    673
+   ]
+  },
+  "omittedQuizExclusions": {
+   "before": [
+    257,
+    138
+   ],
+   "removed": [
+    0,
+    0
+   ],
+   "cohort": [
+    12,
+    6
+   ],
+   "after": [
+    269,
+    144
+   ]
+  },
+  "omittedQuizReadings": {
+   "before": [
+    18,
+    14
+   ],
+   "removed": [
+    0,
+    0
+   ],
+   "cohort": [
+    9,
+    7
+   ],
+   "after": [
+    27,
+    21
+   ]
+  }
+ },
+ "checks": [
+  {
+   "command": "python -X utf8 -B tools\\build_manifest.py",
+   "exitCode": 0,
+   "result": "7839 files; version f4b07fde7e5ae4dd; byte-identical across six runs over both adoption builds"
+  },
+  {
+   "command": "python -X utf8 -B tools\\translation_progress.py report --before docs\\translation-batches\\w1-en-6af98cb-inventory.json --after docs\\translation-batches\\w1-en-d63eadf-inventory.json --ledger docs\\translation-tracking.json --russian-root . --output docs\\translation-progress.json",
+   "exitCode": 0,
+   "result": "Run after the final manifest; a repeat to [local temporary path] was byte-identical."
+  },
+  {
+   "command": "python -X utf8 -B tools\\validate.py",
+   "exitCode": 0,
+   "result": "0 error(s)"
+  },
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p test_*.py",
+   "exitCode": 0,
+   "result": "OK; 861 tests in 145.903s; no skips reported"
+  },
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p test_w52_closure.py",
+   "exitCode": 0,
+   "result": "OK; 19 tests"
+  },
+  {
+   "command": "python -X utf8 -B tools\\check_content_budget.py",
+   "exitCode": 0,
+   "result": "Run twice after the final manifest; identical measurements."
+  },
+  {
+   "command": "git diff --check 1e036f0c95f55d5ebec6dffeece0ee0459e23f30 b957f3277e2bff79398dd99c65fd637d5f0f77b1",
+   "exitCode": 0
+  },
+  {
+   "command": "W52 closure audit of tree A0 (base and parent 1e036f0c; non-ledger mode) through a private harness that redirects only commit resolution and ancestry to the tree",
+   "exitCode": 1,
+   "objects": 100,
+   "result": "Expected non-ledger failure: the errors are exactly the three generated files that only ledger mode admits: docs/translation-progress.json: out of scope; docs/translation-tracking.json: out of scope; manifest.json: out of scope",
+   "mergeTreeAudit": "The same audit of tree M (before generation) exited 0 with 0 errors over 100 objects."
+  },
+  {
+   "command": "History-preserving tracking proof: W52 ledger_errors(main tracking, A0 tracking, rows, receipt draft) and whole-ledger omission totals",
+   "exitCode": 0,
+   "result": "No errors; tracking written as json.dumps(indent=1, ensure_ascii=False) plus LF."
+  }
+ ],
+ "resolvedInvocationFailures": [
+  {
+   "step": "Progress report run before the manifest was regenerated",
+   "exitCode": 1,
+   "reason": "The tool rejected the stale manifest; rerun after build_manifest.py. No tool change."
+  },
+  {
+   "step": "Progress report rerun onto the existing tracked output path",
+   "exitCode": 1,
+   "reason": "The tool opens its output exclusively; the stale file was removed and the run repeated. No tool change."
+  }
+ ],
+ "artifactIdentities": {
+  "docs/translation-tracking.json": {
+   "gitBlob": "84271766f181d9c06dfe95026f05dd4e5984473a",
+   "bytes": 17685021,
+   "crlf": false,
+   "rawSha256": "7c80f00b4c8d336157eb35015542b526b25539b117d5f2f2733fea5202522179",
+   "sha256": "7c80f00b4c8d336157eb35015542b526b25539b117d5f2f2733fea5202522179"
+  },
+  "docs/translation-progress.json": {
+   "gitBlob": "fbf9cbb6fa82ac375bc18a851fab58e0b0fcb672",
+   "bytes": 11875288,
+   "crlf": false,
+   "rawSha256": "fb12e94adaefa403c3ebbe6b0addf42db67dddab76ddc839cb52633521999798",
+   "sha256": "fb12e94adaefa403c3ebbe6b0addf42db67dddab76ddc839cb52633521999798"
+  },
+  "manifest.json": {
+   "gitBlob": "71780bb3b5a965307070e698fa4b62eef81641ce",
+   "bytes": 703275,
+   "crlf": false,
+   "rawSha256": "32d4b6e4eaacd8ec12d290be2eb2469346aae8822abafaf8ac3ade84735b8bba",
+   "sha256": "32d4b6e4eaacd8ec12d290be2eb2469346aae8822abafaf8ac3ade84735b8bba"
+  }
+ },
+ "archiveBudgetAfterFinalManifest": {
+  "files": 7848,
+  "entries": 7857,
+  "retainedBytes": 28867988,
+  "inflatedBytes": 28886152,
+  "localZipBytes": 12420923,
+  "listeningTaskMediaBytes": 0
+ },
+ "introducedPathHygiene": {
+  "base": "1e036f0c95f55d5ebec6dffeece0ee0459e23f30",
+  "head": "b957f3277e2bff79398dd99c65fd637d5f0f77b1",
+  "introducedBlobCount": 111,
+  "flaggedIntroducedOccurrences": 0,
+  "findings": [],
+  "fileCount": 0,
+  "flaggedFileOccurrences": 0,
+  "fileFindings": []
+ },
+ "trackingNoteBinding": "Every W52 tracking note cites the learner-accepted tree, not a commit, so the later signed commits, acceptance and receipt leave tracking, progress and manifest unchanged.",
+ "deferredUntilSigning": [
+  "Signed commits of exactly the trees ea1d84c7 (guard registry) and 15dc63b1 (learner-accepted), with tree equality recorded",
+  "Independent learner acceptance (w52-learner-acceptance.json) naming the signed accepted commit and tree 15dc63b1",
+  "Reviewed-source receipt (w52-reviewed-source.json) mirroring that acceptance, with the same tracking notes",
+  "REVIEW_PIN in the W52 closure checker and its ledger-mode run on the actual adoption merge",
+  "Adoption merge commit with main 1e036f0c as first parent, compared with this tree plus the deferred files",
+  "w52-adoption-verification-002.json"
+ ],
+ "authority": {
+  "checkpointAuthority": null,
+  "checkpointReady": false,
+  "deviceMediaReleaseOrOrdinaryActivationApproval": false,
+  "runtimePublication": false
+ },
+ "limits": [
+  "Measured against published main including W50, W51 and W53.",
+  "Ledger-mode closure, receipt and acceptance checks cannot run until signed commits exist.",
+  "Structural and byte-identity checks do not extend learner acceptance or establish device, native, media, activation or release approval.",
+  "The 13 RU-only guards are conservative direct Russian-answer protection, not Japanese equivalence or observed quiz incidence; the learner recheck's qualifications (keyword-scan title screening, no app or device verification) stand."
+ ]
+}

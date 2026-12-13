@@ -1,0 +1,255 @@
+{
+ "schemaVersion": 1,
+ "batch": "W52",
+ "issue": 247,
+ "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "publishedBaseline": "2cf9fa7238659d13c594265ebc6eb0ca080ab954",
+ "adoptionRevision": "53bb8f257b19952e2605386fda85262c6d8bddab",
+ "acceptedRuntimeAndDecisionsRevision": "6e54110b825890f14423756c9b61fcae15960b9a",
+ "independentLearnerReportCommit": "6d7b58ba68f99b3637d5a503fcc44aae408178bf",
+ "adoptionMerge": {
+  "commit": "53bb8f257b19952e2605386fda85262c6d8bddab",
+  "tree": "98ec2a0469a0ea707f0a157520993bb78cbc7a80",
+  "parents": [
+   "2cf9fa7238659d13c594265ebc6eb0ca080ab954",
+   "cbc760981d12893cd9396321d3bb4e0eecf8bcf1"
+  ],
+  "signature": "G",
+  "signingKey": "9D94B9D311BD26A7",
+  "role": "Reconciled adoption merge: first parent published main (W55, PR #253); second parent the superseded never-pushed adoption head, retained as history."
+ },
+ "supersededAdoption": {
+  "publishedBaseline": "1e036f0c95f55d5ebec6dffeece0ee0459e23f30",
+  "adoptionMerge": "3c442f0a8c032b0fce05162bb945ff428ad84a93",
+  "recordCommit": "cbc760981d12893cd9396321d3bb4e0eecf8bcf1",
+  "record": "docs/translation-batches/w52-adoption-verification-002.json",
+  "status": "Historical and unchanged: it was verified on published main 1e036f0c before W55 merged. Its limit that W55 had not been published is superseded by this record; its signed-commit chain C0-C3 and its P1-P3 precisions remain valid."
+ },
+ "reconciliation": {
+  "w55ChangedPaths": 40,
+  "overlapWithW52Delta": [
+   "docs/translation-progress.json",
+   "docs/translation-tracking.json",
+   "manifest.json"
+  ],
+  "overlapResolution": "The three generated files conflicted in a trial merge and were regenerated from real bytes: tracking as the checker's exact W52-only update over the W55 tracking; then the manifest; then the progress report from the regenerated ledger.",
+  "w52RuntimeArtifactOrTestPathsTouchedByW55": 0,
+  "pureMergeTree": {
+   "command": "git merge-tree --write-tree 2cf9fa7238659d13c594265ebc6eb0ca080ab954 148f67cf99d79d30983927ac5bb6e24e2a34f176",
+   "tree": "6ee5c7c34f71e194433f1d4f0772333b79effc73",
+   "differenceToAdoptionTree": [
+    "A\tdocs/translation-batches/w52-adoption-verification-001.json",
+    "A\tdocs/translation-batches/w52-adoption-verification-002.json",
+    "M\tdocs/translation-batches/w52-closure-check.py",
+    "A\tdocs/translation-batches/w52-reviewed-source.json",
+    "A\tdocs/translation-batches/w52-technical-evidence-001.json",
+    "A\tdocs/translation-batches/w52-technical-recheck-002-evidence.json",
+    "A\tdocs/translation-batches/w52-technical-recheck-002.md",
+    "A\tdocs/translation-batches/w52-technical-resolution-001.json",
+    "A\tdocs/translation-batches/w52-technical-review-001.md",
+    "M\tdocs/translation-progress.json",
+    "M\tdocs/translation-tracking.json",
+    "M\tmanifest.json"
+   ]
+  },
+  "differenceFromSupersededHeadOutsideW55": [
+   "M\tdocs/translation-batches/w52-closure-check.py",
+   "M\tdocs/translation-batches/w52-reviewed-source.json"
+  ],
+  "receiptChange": "Only publishedBaseline changes, 1e036f0c to 2cf9fa72, because the checker requires it to equal --base; records and reviewEvidence equal those that generated tracking.",
+  "checkerChange": "One exact artifact name, adoption-verification-003.json, added to ARTIFACTS.",
+  "trackingNotes": "Unchanged: notes cite the learner-accepted tree T1, not a base, so the 100 W52 records equal the superseded adoption's; all 7,741 non-W52 records equal W55 main's."
+ },
+ "accounting": {
+  "beforeW52": {
+   "adoptedEntries": 7774,
+   "statuses": {
+    "draft-reviewed-runtime-blocked": 2,
+    "pending": 3275,
+    "reviewed-current": 7310,
+    "source-changed": 464
+   }
+  },
+  "afterW52": {
+   "adoptedEntries": 7841,
+   "runtimeEntries": 11051,
+   "statuses": {
+    "draft-reviewed-runtime-blocked": 2,
+    "pending": 3208,
+    "reviewed-current": 7410,
+    "source-changed": 431
+   }
+  },
+  "reviewedCurrentGain": 100
+ },
+ "omissions": {
+  "omittedOptionalLinks": {
+   "after": [
+    1139,
+    674
+   ],
+   "before": [
+    1113,
+    655
+   ],
+   "cohort": [
+    29,
+    22
+   ],
+   "removed": [
+    3,
+    3
+   ]
+  },
+  "omittedQuizExclusions": {
+   "after": [
+    269,
+    144
+   ],
+   "before": [
+    257,
+    138
+   ],
+   "cohort": [
+    12,
+    6
+   ],
+   "removed": [
+    0,
+    0
+   ]
+  },
+  "omittedQuizReadings": {
+   "after": [
+    27,
+    21
+   ],
+   "before": [
+    18,
+    14
+   ],
+   "cohort": [
+    9,
+    7
+   ],
+   "removed": [
+    0,
+    0
+   ]
+  }
+ },
+ "checks": [
+  {
+   "command": "python -X utf8 -B docs\\translation-batches\\w52-closure-check.py --revision 53bb8f257b19952e2605386fda85262c6d8bddab --decisions-revision 6e54110b825890f14423756c9b61fcae15960b9a --base 2cf9fa7238659d13c594265ebc6eb0ca080ab954 --ledger --output [local temporary path]",
+   "exitCode": 0,
+   "objects": 100,
+   "verifiedLedger": true,
+   "errors": []
+  },
+  {
+   "command": "python -X utf8 -B tools\\validate.py",
+   "exitCode": 0,
+   "result": "0 error(s)"
+  },
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p test_*.py",
+   "exitCode": 0,
+   "result": "OK; 880 tests in 163.297s, including the W55 tests; no skips reported"
+  },
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p test_w52_closure.py",
+   "exitCode": 0,
+   "result": "OK; 19 tests"
+  },
+  {
+   "command": "python -X utf8 -B tools\\build_manifest.py",
+   "exitCode": 0,
+   "result": "Rerun after the merge commit: manifest.json byte-identical, version ef8710fe9c231be5"
+  },
+  {
+   "command": "python -X utf8 -B tools\\translation_progress.py report --before docs\\translation-batches\\w1-en-6af98cb-inventory.json --after docs\\translation-batches\\w1-en-d63eadf-inventory.json --ledger docs\\translation-tracking.json --russian-root . --output [local temporary path]",
+   "exitCode": 0,
+   "result": "Byte-identical to the committed progress report"
+  },
+  {
+   "command": "python -X utf8 -B tools\\check_content_budget.py",
+   "exitCode": 0,
+   "result": "Run twice; identical measurements"
+  },
+  {
+   "command": "git diff --check 2cf9fa7238659d13c594265ebc6eb0ca080ab954 53bb8f257b19952e2605386fda85262c6d8bddab",
+   "exitCode": 0
+  }
+ ],
+ "archiveBudgetAfterFinalManifest": {
+  "files": 7850,
+  "entries": 7859,
+  "retainedBytes": 29080511,
+  "inflatedBytes": 29098675,
+  "localZipBytes": 12460668,
+  "listeningTaskMediaBytes": 0
+ },
+ "artifactIdentities": {
+  "docs/translation-batches/w52-learner-acceptance.json": {
+   "gitBlob": "4b6ae8b4872f17c310bab517919b115e9ca8bdc2",
+   "bytes": 10763,
+   "crlf": false,
+   "rawSha256": "3fc11893737f03566ffb7d532007f7298ec2e5f8f7cc70991789a84011f0d84c"
+  },
+  "docs/translation-batches/w52-reviewed-source.json": {
+   "gitBlob": "c4a18fa8031df5167ee60291d1691adf85686f10",
+   "bytes": 126139,
+   "crlf": false,
+   "rawSha256": "0d22a20783c04e1b8d2a8cc9f32ef892cc8439bd253b1196a935a948f71ab563"
+  },
+  "docs/translation-batches/w52-closure-check.py": {
+   "gitBlob": "c5cdacab995bd124495bb55d40bf99fc43d42099",
+   "bytes": 27142,
+   "crlf": false,
+   "rawSha256": "d57f67adeab9567776183b6f679337128f25c1069aecee8c690a5b86a53d1c48"
+  },
+  "docs/translation-progress.json": {
+   "gitBlob": "1a05d5648927a9fa69447d1101ba383b55d4cbfb",
+   "bytes": 11877837,
+   "crlf": false,
+   "rawSha256": "c6ccd0fe5a5901fa9a2e37cbd80f811860ad5b50a7b65a836be3da2cf4731829"
+  },
+  "docs/translation-tracking.json": {
+   "gitBlob": "ee14f437b020a7543a41ba92e43d23c0b737a26c",
+   "bytes": 17690434,
+   "crlf": false,
+   "rawSha256": "fca2b0c3c0ff33567b9ffc388fd9f4382a4c023cc3b807c1dbc917199e61a83a"
+  },
+  "manifest.json": {
+   "gitBlob": "91f1bc5b6d4694831bc6e9ea8dd5375cefd4559d",
+   "bytes": 703496,
+   "crlf": false,
+   "rawSha256": "eeecfc9feb9858b50775cd1140fa2f2685f5fc2d6e89ef9aa5a41fca7cd7b20c"
+  }
+ },
+ "introducedPathHygiene": {
+  "base": "2cf9fa7238659d13c594265ebc6eb0ca080ab954",
+  "head": "53bb8f257b19952e2605386fda85262c6d8bddab",
+  "introducedBlobCount": 145,
+  "flaggedIntroducedOccurrences": 0,
+  "findings": [],
+  "fileCount": 0,
+  "flaggedFileOccurrences": 0,
+  "fileFindings": []
+ },
+ "pending": [
+  "Same-reviewer final-delta technical clearance of this reconciliation and this record",
+  "Publication by the parent"
+ ],
+ "authority": {
+  "checkpointAuthority": null,
+  "checkpointReady": false,
+  "deviceMediaReleaseOrOrdinaryActivationApproval": false,
+  "runtimePublication": false
+ },
+ "limits": [
+  "Measured against published main 2cf9fa72 including W50, W51, W53 and W55.",
+  "Structural and byte-identity checks do not extend learner acceptance or establish device, native, media, activation or release approval.",
+  "The 13 RU-only guards are conservative direct Russian-answer protection, not Japanese equivalence or observed quiz incidence; the learner acceptance qualifications stand."
+ ]
+}
