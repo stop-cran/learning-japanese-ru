@@ -1,0 +1,24 @@
+{
+  "status": "corrected-reporting-only",
+  "amends": "docs/translation-batches/w51-adoption-verification-001.json",
+  "amendedReceiptCommit": "6131602300f5342919258a727cb7944f3f7bacda",
+  "amendedReceiptRawSha256": "49bea5601a42c2270cf9076fedfdacdc39f22e1fbb63ee74d6bf64c71c6a16c2",
+  "field": "omissions.omittedQuizReadings",
+  "previous": {
+    "before": [13, 12],
+    "after": [13, 12],
+    "delta": [0, 0]
+  },
+  "corrected": {
+    "before": [14, 12],
+    "after": [14, 12],
+    "delta": [0, 0]
+  },
+  "countDefinition": "Each pair counts individual omitted reading strings, then owning records. For omittedQuizReadings, sum the lengths of every quizOnyomi/quizKunyomi array, not the number of dictionary fields.",
+  "cause": "The controller used len(omittedQuizReadings), which counted 13 fields on 12 owners. The quizKunyomi field on kanji/浸.md contains two strings, ひた.す and ひた.る, so the correct total is 14 strings.",
+  "baseline": "fe6e9ec910d869ca59e5bd0bcbac36abac343004",
+  "adoptedRevision": "6131602300f5342919258a727cb7944f3f7bacda",
+  "evidence": "All 12 omittedQuizReadings objects and their relative order are identical in the baseline and adopted tracking ledger. The two readings in the cited array were returned in full and counted separately.",
+  "scope": "Only this aggregate is corrected. Runtime, vocabulary, tracking, progress and manifest bytes are unchanged; the historical signed verification receipt remains intact.",
+  "limits": "This is an accounting correction, not a new linguistic judgment about any card or a change to its selected readings."
+}

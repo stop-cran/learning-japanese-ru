@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "record": "W51 initial learner finding disposition; final-byte recheck still required",
+  "issue": "https://github.com/stop-cran/learning-japanese-ru/issues/240",
+  "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "reviewer": "d0c1d532-962d-4117-bfac-8686823e1309",
+  "reviewedRevision": "a9ce837490901e79c02413a2f02d304dcc7c7db9",
+  "reviewedTree": "b85590b9848ec0b795337097e701676e4c50b77c",
+  "reviewEvidence": [
+    "docs/translation-batches/w51-learner-review-001.md",
+    "docs/translation-batches/w51-learner-coverage-001.json",
+    "docs/translation-batches/w51-learner-provenance-001.json"
+  ],
+  "findings": [
+    {
+      "id": "W51-L1",
+      "facet": "Russian pre-answer cue disclosure",
+      "status": "implemented-awaiting-same-reviewer-recheck",
+      "file": "grammar/plans-goals.json",
+      "exerciseId": "transfer-weather-dependent-festival",
+      "field": "translation",
+      "before": "Во втором предложении указано условие, а не свидетельство того, что ничего не запланировано.",
+      "after": "Классифицируйте первое предложение, а не второе.",
+      "decision": "Replace only the answer-bearing reasoning with neutral target-sentence scope. Keep the explanation of cancellation conditions after the answer.",
+      "evidence": "The original Russian cue states why the cancellation condition does not negate a plan, then defines the planned-event answer label. The answer reasoning is exposed with options hidden or shown, without a vocabulary tap.",
+      "author": "395c974e-4339-4a67-ae2d-e46500dcf557",
+      "correctionRevision": "4fad8e7ffa26d76e2ee3999916f6f0e2ab3ef5b5",
+      "correctionTree": "06653654794ff6e65b2184ca2d441e5118159e88",
+      "correctedFileRawBytes": 97558,
+      "correctedFileRawSha256": "971de658a7d781c6a3801ba0afd1efaba5f240ec97da5c83a65f8069223040cb",
+      "byteDelta": "Exactly one occurrence of the recorded sentence replaced; every other byte in the file and all six other runtime files are unchanged.",
+      "invariants": [
+        "Same first-sentence interpretation operation and both response labels/readings",
+        "All Japanese prompts, keys, options, order and accepted spellings",
+        "All 166 vocabulary spans; no word buttons or span exception",
+        "All post-answer explanations and rationales",
+        "All four owner wrappers and all article content"
+      ],
+      "guardCorrection": "The W51-only operation guard now requires neutral first-versus-second sentence scope instead of requiring contingency prose, and rejects the observed pre-answer conclusion even if neutral scope is appended.",
+      "rejectingControls": [
+        "Neutral target-sentence scope accepted",
+        "Wrong target sentence rejected",
+        "Loss of the second-sentence exclusion rejected",
+        "Original answer-bearing cue rejected",
+        "Original conclusion plus appended neutral scope rejected"
+      ],
+      "verification": {
+        "redCommand": "python -B -X utf8 -m unittest tools.test_w51_closure.W51Cues.test_transfer_instructions_protect_the_requested_sentence_not_the_other_stage tools.test_w51_closure.W51Cues.test_weather_interpretation_rejects_preanswer_reasoning_even_with_neutral_scope_added",
+        "redExitCode": 1,
+        "redFailures": 2,
+        "greenCommand": "python -B -X utf8 -m unittest tools.test_w51_closure",
+        "greenExitCode": 0,
+        "greenTests": 24,
+        "closureCommand": "python -B -X utf8 docs\\translation-batches\\w51-closure-check.py --revision 4fad8e7ffa26d76e2ee3999916f6f0e2ab3ef5b5",
+        "closureExitCode": 0
+      }
+    }
+  ],
+  "spanExceptions": [],
+  "initialReviewCoverageCorroborated": {
+    "actualCompletePackets": 49,
+    "excludedOversizedPacket": "plans-goals.json-14-17",
+    "completeReplacementPackets": [
+      "plans-goals.json-14-15",
+      "plans-goals.json-16-17"
+    ],
+    "completeBilingualExercises": 64,
+    "completeBilingualArticleLines": 597,
+    "completeBilingualMetadataObjects": 2,
+    "proposalContextsBound": 64,
+    "cueGroupsBound": 58,
+    "initialProvenanceRawSha256": "2db3d67177d241bf7f15104b6b0a01f2b045f3cce8c19836cff6419457be3d77"
+  },
+  "publishedPredecessorComparison": "docs/translation-batches/w51-w49-publication-comparison-001.json",
+  "limits": [
+    "The original review and proposal remain non-final historical records. The changed context and derived artifacts require the same retained reviewer's exact-byte recheck.",
+    "Already reviewed unchanged learner content is not reopened.",
+    "Canonical return corroboration establishes actual returned coverage, not semantic correctness or network-byte identity.",
+    "No rendered-reader, device, activation, adoption or publication claim."
+  ]
+}

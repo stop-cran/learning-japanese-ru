@@ -1,0 +1,91 @@
+{
+  "reviewedRevision": "45bdea08ed83cfe7a4a29add59c93e15759f9cf3",
+  "reviewedTree": "951d17a54c083fef0fed1a0f3fc89ee6ec416d52",
+  "publicationBaseline": "fe6e9ec910d869ca59e5bd0bcbac36abac343004",
+  "proposal": {
+    "path": "docs/translation-batches/w51-vocabulary-proposal-002.json",
+    "rawBytes": 75915,
+    "rawSha256": "f1217c45e443b5704c167e64143ae4749addcd9bcedd86bd63d0c6720685a406"
+  },
+  "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "tools\\grammar_vocabulary.py",
+    "apply",
+    "--proposal",
+    "docs\\translation-batches\\w51-vocabulary-proposal-002.json",
+    "--require-complete"
+  ],
+  "exitCode": 0,
+  "stdout": "Vocabulary coverage: 959/959 reviewed prompts; stage=pilot\n",
+  "stderr": null,
+  "beforeRecords": 895,
+  "afterRecords": 959,
+  "addedRecords": 64,
+  "allPriorRecordsValueAndRelativeOrderEqual": true,
+  "inventoryEnvelopeEqual": true,
+  "allSevenRuntimeFilesRawEqualImmediatelyAfterApply": false,
+  "allSevenRuntimeFilesRawEqualAfterAcceptedFormattingPreservation": true,
+  "formatPreservation": {
+    "reviewedRevision": "45bdea08ed83cfe7a4a29add59c93e15759f9cf3",
+    "cause": "grammar_vocabulary.write_json uses indent=2 and expands the reviewed files' compact objects. The successful apply changed only JSON whitespace.",
+    "decision": "Keep the completed 64-context inventory application; restore the exact accepted file bytes after full JSON-value and non-whitespace-token equality. Do not repeat apply or broaden semantic review.",
+    "observedApplyStdout": "Vocabulary coverage: 959/959 reviewed prompts; stage=pilot\n",
+    "nestedApplyExitCode": 0,
+    "exitCodeQualification": "The wrapper reached its post-apply assertion only after the nested command returned zero. Its own exit was 1 because immediate raw-byte equality failed.",
+    "nestedStderr": null,
+    "stderrQualification": "Captured inside the interrupted wrapper but not independently persisted; no empty-stderr claim.",
+    "initialControllerReturn": {
+      "toolCallId": "call_37Yy5XRug1wycYBv2YLBOG5C",
+      "toolName": "powershell",
+      "startEventId": "f0cb3783-f71a-4712-ac6a-afc4b1672f49",
+      "completionEventId": "8b41210f-7012-4b6e-9c6c-99212f5933eb",
+      "startedAt": "2026-12-13T05:14:30.385Z",
+      "completedAt": "2026-12-13T05:14:38.127Z",
+      "toolSucceeded": true,
+      "eventLineRawSha256": "4aecbfb2398c21c601905e959c27afbcfcf312760addff3033d44be6c2c0d135",
+      "returnedUtf8Bytes": 437,
+      "returnedUtf8Sha256": "b99b9fc5e49cbfbe8f09e45dfda7c9844e805ebd0c47c252de5bfb156ffc930e",
+      "returnedLfBytes": 437,
+      "returnedLfSha256": "b99b9fc5e49cbfbe8f09e45dfda7c9844e805ebd0c47c252de5bfb156ffc930e",
+      "returnedLineCount": 7,
+      "returnedCrLfCount": 0,
+      "truncationMarkerPresent": false,
+      "shellId": "331",
+      "commandExitCode": 1,
+      "stdoutUtf8Bytes": 395,
+      "stdoutUtf8Sha256": "009114a3784051bf87d520d40c06fe093908cdcd85df936b1796b9bab77cae01",
+      "commandUtf8Sha256": "621970b05e6aed616c633ddef2a0b338c11a717c64924656a065fe24cf9de11a"
+    },
+    "formatBindings": {
+      "grammar/honorific-humble.json": {
+        "immediatelyAfterApplyBytes": 151735,
+        "immediatelyAfterApplyRawSha256": "16650a9aa15cb1bfd988246a19bdc0ed6e238dd3c282a70f78e14a5930d75ff1",
+        "reviewedBytes": 135883,
+        "reviewedRawSha256": "b66dcec25588bac47f5c2928b979b9c14214586f1fcb29315b0418ae1b980cb5",
+        "jsonValuesEqual": true,
+        "nonWhitespaceJsonTokenStreamEqual": true,
+        "matchesExistingWriteJsonSerializer": true
+      },
+      "grammar/plans-goals.json": {
+        "immediatelyAfterApplyBytes": 108466,
+        "immediatelyAfterApplyRawSha256": "0228d10407c53b82c5267c5cd0188682571eb661dc5da637c65cb760ab4f2235",
+        "reviewedBytes": 97558,
+        "reviewedRawSha256": "971de658a7d781c6a3801ba0afd1efaba5f240ec97da5c83a65f8069223040cb",
+        "jsonValuesEqual": true,
+        "nonWhitespaceJsonTokenStreamEqual": true,
+        "matchesExistingWriteJsonSerializer": true
+      }
+    },
+    "allRestoredBytesRawEqualAcceptedRevision": true,
+    "inventoryNotReverted": true,
+    "semanticChanges": 0
+  },
+  "contexts": 64,
+  "hintOccurrences": 166,
+  "inventoryBeforeRawSha256": "813f397fe8480e0e464e2360edd2acffcbf3539e8449305d0f2f2501f298ba63",
+  "inventoryAfterRawSha256": "34a910e8523e11bb53574ac26706367caf201627b0776f1e8c9e34d4b79279fe",
+  "limits": "Mechanical application/completeness of independently accepted segmentation; no new semantic or reader/device evidence."
+}
