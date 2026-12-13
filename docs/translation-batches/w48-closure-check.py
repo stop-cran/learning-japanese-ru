@@ -28,6 +28,7 @@ REVIEW_REPORT_COMMIT = "c6f261f9200cd0455d4eeb00bd7eeda38bed566a"
 ARTIFACTS = {INTAKE, DECISIONS, RECEIPT, ACCEPTANCE} | {
     f"docs/translation-batches/{name}" for name in (
         "w48-adoption-verification-001.json",
+        "w48-adoption-verification-002.json",
         "w48-closure-check.py",
         "w48-controller-author-launch-001.json",
         "w48-controller-delta-read-provenance-002.json",

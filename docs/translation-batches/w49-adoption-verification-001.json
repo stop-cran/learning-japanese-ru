@@ -1,0 +1,245 @@
+{
+ "workingTreeBaseCommit": "96d82ea1744643a07474d64e0d4e2a1b0cb65a0e",
+ "publicationBaseline": "23fda3a4b326b9522a62fcea1fbe6067792ab452",
+ "reviewedRevision": "ba51a7ca1f8d9a3a61d066e3a01f1524ce61dc4e",
+ "reviewedTree": "728977276a71b0c29276a876a79817587e3e2578",
+ "commands": [
+  {
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "tools\\validate.py"
+   ],
+   "exitCode": 0,
+   "elapsedSeconds": 164.115,
+   "stdout": "0 error(s)\n",
+   "stderr": ""
+  },
+  {
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "tools\\build_manifest.py"
+   ],
+   "exitCode": 0,
+   "elapsedSeconds": 2.802,
+   "stdout": "manifest.json: 7619 files incl. 3 images, 2 scene catalogs, 0 listening passages, 0 curriculum catalogs, 0 listening tasks, version e101a0d5cba758a7\n",
+   "stderr": ""
+  },
+  {
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "tools\\translation_progress.py",
+    "report",
+    "--before",
+    "docs\\translation-batches\\w1-en-6af98cb-inventory.json",
+    "--after",
+    "docs\\translation-batches\\w1-en-d63eadf-inventory.json",
+    "--ledger",
+    "docs\\translation-tracking.json",
+    "--output",
+    "[local temporary path]"
+   ],
+   "exitCode": 0,
+   "elapsedSeconds": 9.938,
+   "stdout": "report: [local temporary path]\n",
+   "stderr": ""
+  },
+  {
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "tools\\grammar_vocabulary.py",
+    "check",
+    "--require-complete"
+   ],
+   "exitCode": 0,
+   "elapsedSeconds": 0.45,
+   "stdout": "Vocabulary coverage: 895/895 reviewed prompts; stage=pilot\n",
+   "stderr": ""
+  },
+  {
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tools",
+    "-p",
+    "test_*.py",
+    "-q"
+   ],
+   "exitCode": 0,
+   "elapsedSeconds": 154.124,
+   "stdout": "",
+   "stderr": "----------------------------------------------------------------------\nRan 757 tests in 152.126s\n\nOK\n"
+  },
+  {
+   "command": [
+    "python",
+    "-X",
+    "utf8",
+    "-B",
+    "tools\\check_content_budget.py"
+   ],
+   "exitCode": 0,
+   "elapsedSeconds": 10.262,
+   "stdout": "{'files': 7628, 'entries': 7637, 'retainedBytes': 27507236, 'inflatedBytes': 27525400, 'localZipBytes': 11988961, 'listeningTaskMediaBytes': 0}\n",
+   "stderr": ""
+  },
+  {
+   "command": [
+    "git",
+    "--no-pager",
+    "diff",
+    "--check"
+   ],
+   "exitCode": 0,
+   "elapsedSeconds": 0.613,
+   "stdout": "",
+   "stderr": ""
+  }
+ ],
+ "fullSuiteTests": 757,
+ "budgetAfterManifestGeneration": {
+  "files": 7628,
+  "entries": 7637,
+  "retainedBytes": 27507236,
+  "inflatedBytes": 27525400,
+  "localZipBytes": 11988961,
+  "listeningTaskMediaBytes": 0
+ },
+ "determinism": {
+  "manifest.json": {
+   "rawBytes": 683757,
+   "rawSha256": "a2667b7f0b08ec51f95c46fdb05a4a148ed909c4c2960fa5452584a57f7274aa",
+   "productionRecomputationRawEqual": true
+  },
+  "docs/translation-progress.json": {
+   "rawBytes": 11562432,
+   "rawSha256": "e4a05414261bd559b5675b70b9490a3307233d589c50a1c65cf65062c0531c98",
+   "productionRecomputationRawEqual": true
+  }
+ },
+ "accounting": {
+  "adoptedEntries": 7619,
+  "statuses": {
+   "draft-reviewed-runtime-blocked": 2,
+   "pending": 3430,
+   "reviewed-current": 7101,
+   "source-changed": 518
+  },
+  "checkpointReady": false,
+  "checkpointAuthority": null
+ },
+ "omissions": {
+  "omittedOptionalLinks": {
+   "entries": 1036,
+   "owners": 620
+  },
+  "omittedQuizExclusions": {
+   "entries": 202,
+   "owners": 108
+  }
+ },
+ "repositorySurface": {
+  "grammarSets": 27,
+  "exercises": 895,
+  "articles": 20,
+  "contentVersion": "e101a0d5cba758a7"
+ },
+ "allFourteenRuntimeFilesRawEqualAcceptedRevision": true,
+ "hermeticW49Tests": {
+  "condition": "GIT_OBJECT_DIRECTORY is an empty temporary directory; alternate objects are unset.",
+  "absentObjectProbeExits": {
+   "d63eadfadc0f2615c8266870c5c8a3d61ddf273f": 128,
+   "ba51a7ca1f8d9a3a61d066e3a01f1524ce61dc4e": 128
+  },
+  "command": [
+   "python",
+   "-X",
+   "utf8",
+   "-B",
+   "-m",
+   "unittest",
+   "discover",
+   "-s",
+   "tools",
+   "-p",
+   "test_w49_closure.py",
+   "-q"
+  ],
+  "exitCode": 0,
+  "stdout": "",
+  "stderr": "----------------------------------------------------------------------\nRan 20 tests in 0.024s\n\nOK\n"
+ },
+ "pathHygiene": {
+  "scannedNetPaths": [
+   "articles/ability-and-perception.md",
+   "articles/actions-events-and-results.md",
+   "articles/ease-methods-and-descriptive-forms.md",
+   "articles/japanese-actions-states-and-time.md",
+   "articles/japanese-nouns-and-basic-particles.md",
+   "articles/japanese-verb-foundations.md",
+   "articles/passive-and-affected-participants.md",
+   "articles/sentence-composition-and-text-grammar.md",
+   "articles/trying-preparing-and-finishing.md",
+   "docs/grammar-vocabulary-review.json",
+   "docs/translation-batches/w49-author-provenance-001.json",
+   "docs/translation-batches/w49-author-provenance-002.json",
+   "docs/translation-batches/w49-authoring-base-001.json",
+   "docs/translation-batches/w49-closure-check.py",
+   "docs/translation-batches/w49-controller-preflight-001.json",
+   "docs/translation-batches/w49-controller-resolution-001.json",
+   "docs/translation-batches/w49-controller-resolution-002.json",
+   "docs/translation-batches/w49-cue-review.json",
+   "docs/translation-batches/w49-grammar-reviewed-source.json",
+   "docs/translation-batches/w49-grammar-scope.json",
+   "docs/translation-batches/w49-learner-coverage-001.json",
+   "docs/translation-batches/w49-learner-coverage-002.json",
+   "docs/translation-batches/w49-learner-provenance-001.json",
+   "docs/translation-batches/w49-learner-provenance-002.json",
+   "docs/translation-batches/w49-learner-recheck-002.md",
+   "docs/translation-batches/w49-learner-review-001.md",
+   "docs/translation-batches/w49-reviewer-cues-001.json",
+   "docs/translation-batches/w49-reviewer-cues-002.json",
+   "docs/translation-batches/w49-span-changes.json",
+   "docs/translation-batches/w49-timing-amendment-001.json",
+   "docs/translation-batches/w49-vocabulary-application-001.json",
+   "docs/translation-batches/w49-vocabulary-proposal-001.json",
+   "docs/translation-batches/w49-vocabulary-proposal-002.json",
+   "docs/translation-progress.json",
+   "docs/translation-tracking.json",
+   "grammar/connected-text-grammar-intermediate.json",
+   "grammar/passive-participants.json",
+   "grammar/productive-descriptions.json",
+   "grammar/transitivity-results.json",
+   "grammar/try-prepare-complete.json",
+   "manifest.json",
+   "tools/test_w49_closure.py"
+  ],
+  "inheritedFlags": 0,
+  "workingFlags": 0,
+  "introducedFlags": [],
+  "method": "Decode JSON string values before pattern matching; other text is scanned directly. Exclude HTTP(S) URLs."
+ },
+ "limits": [
+  "Working-byte gates; immutable committed --ledger closure is separate.",
+  "Full runtime and generated-byte comparisons are not semantic, native, device, media, activation or release evidence.",
+  "Vocabulary inventory stage and checkpoint authority retain their published baseline values."
+ ],
+ "commandPathQualification": "Only the private generated-progress output argument and its stdout spelling are replaced with [local temporary path]; the exact original command return is retained privately."
+}

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "wave": "W49",
+  "issue": "https://github.com/stop-cran/learning-japanese-ru/issues/237",
+  "status": "exact-controller-amendment; independent-final-byte-recheck-pending",
+  "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "initialCandidate": "b6db1018b66a727842cfba78875ef366cfac364c",
+  "sameAuthorCorrection": "2da85b54464a3d1daaa9889ad103996d27171c40",
+  "authority": {
+    "ruling": "https://github.com/stop-cran/learning-japanese-ru/issues/195#issuecomment-7570718913",
+    "application": "The ruling explicitly permits later units to remove answer-bearing spans under the same exact recording, projection/checker and independent final-byte review conditions.",
+    "scope": "Only four named occurrences in the two shared meeting-stage exercises; no general permission to remove other hints or change Japanese prompts or keys."
+  },
+  "finding": {
+    "id": "W49-F1",
+    "reviewer": "366acb7a-6464-4557-92c3-450fa210d33c",
+    "report": "docs/translation-batches/w49-learner-review-001.md",
+    "reportRawSha256": "98cc99bc49f7b2cd4858dbebf03e3e9778202eca2e6c96e7525a280b642efcea",
+    "consequence": "The glosses already/not yet supply the preparation-stage distinction requested by either exercise. Both stages are exposed with hidden or shown options; removing only the queried item's hint is insufficient."
+  },
+  "changes": "docs/translation-batches/w49-span-changes.json",
+  "exactOccurrences": [
+    {"exerciseId": "transfer-meeting-chairs", "op": "remove", "start": 18, "end": 20, "text": "もう"},
+    {"exerciseId": "transfer-meeting-chairs", "op": "remove", "start": 34, "end": 36, "text": "まだ"},
+    {"exerciseId": "transfer-meeting-spares", "op": "remove", "start": 18, "end": 20, "text": "もう"},
+    {"exerciseId": "transfer-meeting-spares", "op": "remove", "start": 34, "end": 36, "text": "まだ"}
+  ],
+  "counts": {
+    "sourceHints": 163,
+    "removedHints": 4,
+    "candidateHints": 159,
+    "passiveHints": 90,
+    "resultsHints": 69,
+    "exercises": 62
+  },
+  "preserved": [
+    "Every Japanese prompt and prompt hash, key, option, accepted string, stable ID and label.",
+    "All other span identities, offsets, readings, headwords and Russian glosses; no word-link additions.",
+    "Both additional-correct arranged-wo branches and all cue strings.",
+    "The thirteen other runtime files and the original no-exception intake freeze in Git history."
+  ],
+  "checks": {
+    "checker": "docs/translation-batches/w49-closure-check.py",
+    "tests": "tools/test_w49_closure.py",
+    "requiredRejections": [
+      "Missing, duplicated, extra or wrong-offset occurrence changes.",
+      "Any further retained-hint removal, offset mutation or word-link addition.",
+      "A changed Japanese prompt or accepted-answer array."
+    ],
+    "red": {"command": "python -X utf8 -B -m unittest discover -s tools -p test_w49_closure.py -q", "exitCode": 1, "tests": 20, "failures": 1, "reason": "The new exact-four-removal case was rejected before the exception was registered."},
+    "green": {"command": "python -X utf8 -B -m unittest discover -s tools -p test_w49_closure.py -q", "exitCode": 0, "tests": 20, "failures": 0}
+  },
+  "limits": [
+    "The initial independent proposal and cue registry remain non-final until the same reviewer rebinds the corrected bytes.",
+    "Sequential feedback can teach a sister item's answer. These shared contexts are not claimed as independent unseen assessments; actual reader scheduling remains unverified.",
+    "No English-source change, device test, paid media, ordinary activation, release or publication is authorized by this amendment."
+  ]
+}

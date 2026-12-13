@@ -248,6 +248,13 @@ observed scope-hardening correction: the W48 regression first rejected the
 old prefix-based behavior in all eight negative cases. Accepted runtime and
 author decisions are unchanged by this tooling correction.
 
+W49 subsequently moved published main to
+`e7f354f4b0458f535427ba46d25d01d0c92ed4f7`. The earlier adoption verification
+001 remains a historical measurement on `23fda3a4`; verification 002 records
+the regenerated shared accounting and manifest on the W49-containing base.
+The 100 frozen records and accepted runtime/decisions `381aa829` remain
+unchanged; this reconciliation does not reopen their learner review.
+
 `w48-author-decisions.json` uses `batch: "W48"`, initial `base`
 `e799afccfcaac20945853488c94c740fd96cde6c`, fixed `source`, and `cards`
 containing exactly the 66 lesson paths. Every entry needs a nonempty
