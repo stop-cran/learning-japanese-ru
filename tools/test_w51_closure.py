@@ -327,11 +327,27 @@ class W51Cues(unittest.TestCase):
              "Classify how the FIRST sentence presents the event. The second sentence supplies a contingency, "
              "not evidence that nothing is planned. Labels: 意図（いと） = the person's own intention is foregrounded; "
              "計画（けいかく） = an activity is presented as planned. Use only a printed label or its given kana reading.",
-             "Определите, как событие представлено в первом предложении. Второе предложение сообщает условие. "
+             "Определите, как первое предложение, а не второе, представляет событие. "
              "Метки: 意図（いと） — собственное намерение человека; 計画（けいかく） — действие представлено "
              "как план. Используйте только напечатанную метку или её чтение каной.", ["意図", "計画"]),
         ], [(0, "последнем", "первом"), (0, "не в отменённом", "в отменённом"),
-            (0, "Не делайте", "Делайте"), (1, "первом", "последнем")])
+            (0, "Не делайте", "Делайте"), (1, "первое", "последнее"),
+            (1, "а не второе", "и второе")])
+
+    def test_weather_interpretation_rejects_preanswer_reasoning_even_with_neutral_scope_added(self):
+        source, russian = cue_rows([
+            ("transfer-weather-dependent-festival", "arrangements",
+             "Classify how the FIRST sentence presents the event. The second sentence supplies a contingency, "
+             "not evidence that nothing is planned. Labels: 意図（いと） = the person's own intention is foregrounded; "
+             "計画（けいかく） = an activity is presented as planned. Use only a printed label or its given kana reading.",
+             "Определите, как первое предложение представляет событие. "
+             "Во втором предложении указано условие, а не свидетельство того, что ничего не запланировано. "
+             "Метки: 意図（いと） — собственное намерение человека; 計画（けいかく） — действие представлено "
+             "как план. Используйте только напечатанную метку или её чтение каной.", ["意図", "計画"]),
+        ])
+        self.assertTrue(invoke(self, "cue_problems", PLANS, source, russian))
+        russian["exercises"][0]["translation"] += " Классифицируйте первое предложение, а не второе."
+        self.assertTrue(invoke(self, "cue_problems", PLANS, source, russian))
 
     def test_partition_registry_rejects_collapsed_singletons_and_changed_reviewed_cues(self):
         source, russian = cue_rows([

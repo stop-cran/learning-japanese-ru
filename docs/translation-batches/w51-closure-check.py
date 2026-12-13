@@ -222,7 +222,9 @@ def cue_problems(path, source, russian):
         elif relation == "arrangements":
             requirements.append(kana)
             if identity == "transfer-weather-dependent-festival":
-                requirements.extend(("перв.*предлож", "втор.*предлож", "услов|обстоятельств"))
+                requirements.extend(("перв.*предлож", r"\bа\s+не\s+втор"))
+                if re.search(r"не\s+свидетельство[^.;]*ничего\s+не\s+запланировано", cue, re.IGNORECASE):
+                    errors.append(f"{identity}: pre-answer cue supplies the weather-transfer conclusion")
             elif identity == "transfer-cancelled-tour-intention":
                 requirements.extend(("последн.*предлож", r"\bне\s+(?:в\s+)?(?:отмен[её]нн|школьн)",
                                      "не делайте.*вывод", "брон|резерв", "уверен|гарант", "заверш|выполн|состоял"))
