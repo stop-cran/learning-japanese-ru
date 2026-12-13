@@ -10,13 +10,17 @@ The durable contract is [w59-grammar-scope.json](w59-grammar-scope.json), the ch
 
 The tooling was signed in `c03e945debe11ca8c3c48d46c403f1f16c82af6c`, with its tree raw-equal to the tested `af4485141404d31a900891845bfb0eb3a7598433`. The [tooling verification record](w59-tooling-verification.json) preserves exact commands, exit codes, byte domains, local signature verification, the 27-case W59 run and the 49-case hermetic W53/W59 run. Tree and commit preflights passed the contract only; they explicitly leave authoring, learner and adoption gates blocked. This receipt is not an independent technical review or learner acceptance.
 
+The parent subsequently created the takeover backup `origin/romanko-microsoft-w59-grammar-lane-intake` at `637388dbbdb2709a86f24ff608e06e1233c07283`, without a PR. A read-only `git ls-remote --heads origin refs/heads/romanko-microsoft-w59-grammar-lane-intake` confirmed that exact head (exit 0); `gh api` reads of both checkpoint commits confirmed `verified: true, reason: valid` (exit 0). The verification receipt above predates this backup and retains its historical no-push/local-signature state. This controller did not push.
+
+Continue with signed, additive checkpoints. Tell the parent the new head so it can fast-forward the backup; never force, amend or otherwise rewrite already-pushed commits. The backup does not open either W57 gate.
+
 Tooling is based on RU `1e036f0c95f55d5ebec6dffeece0ee0459e23f30`. W55 has since merged in #253 at `2cf9fa7238659d13c594265ebc6eb0ca080ab954`, tree `d37e2f611d6485d6857cc1b7254d9685970a1002`. All three W55 runtime files match the intake's reconciled tree `d3dd15d8b123fb4284c831bdbdc6da3b9ef59bf0`. The projection therefore adds only W57's authored tree `14edbcc6376c368773717f25b6d4b5f7b8834af0` to that main. W57 learner acceptance and technical clearance have **not** been signaled at this snapshot.
 
 ## Resume safely
 
 Before restarting an actor, inspect fresh main, the wave work item and committed W59 receipts. Preserve existing work. A completed result can be reused only for its recorded exact snapshot and scope; do not restart an accepted review merely because its original local session is unavailable. Do not infer that a process is stopped from an old pause message.
 
-Use an isolated worktree, not a shared main checkout. Fetching source objects does not repin the source:
+On another PC, resume the backup branch in an isolated worktree, not a shared main checkout or an `origin/main` tree that lacks these unmerged records. Inspect the actual remote head rather than assuming the initial backup is still the latest. Fetching source objects does not repin the source:
 
 ```powershell
 git fetch --no-tags --no-write-fetch-head origin main
