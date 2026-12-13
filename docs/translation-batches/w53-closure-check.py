@@ -37,7 +37,12 @@ SCOPE = "docs/translation-batches/w53-grammar-scope.json"
 CHANGES = "docs/translation-batches/w53-span-changes.json"
 CUES = "docs/translation-batches/w53-cue-review.json"
 ACCEPTED = "docs/translation-batches/w53-grammar-reviewed-source.json"
-SPAN_EXCEPTIONS = {}
+SPAN_EXCEPTIONS = {
+    SETS[0]: (
+        ("transfer-photo-permission", "remove", 33, 37, "撮りたい"),
+        ("transfer-photo-permission", "remove", 57, 59, "いい"),
+    ),
+}
 W51_REVIEWED = "45bdea08ed83cfe7a4a29add59c93e15759f9cf3"
 REVIEW_PIN = None
 JAPANESE = re.compile(r"[ぁ-ゖァ-ヺ一-龯々〆ー]+")

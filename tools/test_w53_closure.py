@@ -261,6 +261,30 @@ class W53Boundaries(unittest.TestCase):
             for bad in (base, final.replace(b"\n", b"\r\n"), final.replace(b"(volition-", b"(wrong-")):
                 self.assertTrue(invoke(self, "owner_errors", path, b"", base, bad))
 
+    def test_photo_permission_exceptions_are_exact_and_do_not_remove_safe_controls(self):
+        changes = [
+            {"exerciseId": "transfer-photo-permission", "op": "remove",
+             "span": {"start": 33, "end": 37, "text": "撮りたい"}},
+            {"exerciseId": "transfer-photo-permission", "op": "remove",
+             "span": {"start": 57, "end": 59, "text": "いい"}},
+        ]
+        self.assertEqual(invoke(self, "span_change_errors", {CAUSE: changes, HOPE: []}, True), [])
+        self.assertTrue(invoke(self, "span_change_errors", {CAUSE: changes[:1], HOPE: []}, True))
+        for extra in (
+            {"exerciseId": "transfer-running-runner", "op": "remove",
+             "span": {"start": 16, "end": 22, "text": "走りたくない"}},
+            {"exerciseId": "transfer-photo-permission", "op": "remove",
+             "span": {"start": 64, "end": 67, "text": "答えて"}},
+            {"exerciseId": "transfer-photo-permission", "op": "remove",
+             "span": {"start": 19, "end": 21, "text": "今日"}},
+            {"exerciseId": "transfer-photo-permission", "op": "remove",
+             "span": {"start": 48, "end": 50, "text": "今日"}},
+        ):
+            self.assertTrue(invoke(self, "span_change_errors", {CAUSE: changes + [extra], HOPE: []}, True))
+        wrong = deepcopy(changes)
+        wrong[0]["span"]["start"] = 32
+        self.assertTrue(invoke(self, "span_change_errors", {CAUSE: wrong, HOPE: []}, True))
+
     def test_incoming_next_is_third_and_reverse_delta_preserves_every_prior_byte(self):
         old = [{"groupId": "benefactive-requests-benefit-direction", "importance": 1, "reason": "Сохранить один."},
                {"groupId": "passive-participants-roles", "importance": 1, "reason": "Сохранить два."}]
