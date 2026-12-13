@@ -1,6 +1,7 @@
 """W52 controls for text-site wrappers, prose owners, new lessons, review pins and independent adoption."""
 from copy import deepcopy
 from hashlib import sha256
+import json
 from pathlib import Path
 import runpy
 import unittest
@@ -159,6 +160,7 @@ class W52Closure(unittest.TestCase):
             "[相談, 談判]".encode(), "[相談]".encode())
         present = {"words/交渉.md", "words/相談.md", "kanji/交.md", "kanji/渉.md"}
         check = lambda raw, inventory=present: self.check["new_card"]("words/交渉.md", source, raw, inventory)
+        self.check["GUARD_AMENDMENTS"].clear()
         errors, row = check(good)
         self.assertEqual(errors, [])
         self.assertEqual(row["omittedQuizExclusions"], ["談判"])
@@ -250,7 +252,7 @@ class W52Closure(unittest.TestCase):
         good = source.replace(b"title: sphere", "title: сфера".encode()).replace("[域]".encode(), "[域, 帯]".encode())
         present = {f"kanji/{char}.md" for char in "圏域帯円"}
         check = lambda raw, inventory=present: self.check["new_card"]("kanji/圏.md", source, raw, inventory)
-        self.assertEqual(self.check["GUARD_AMENDMENTS"], {})
+        self.check["GUARD_AMENDMENTS"].clear()
         self.assertTrue(check(good)[0])
         self.assertEqual(check(source.replace(b"title: sphere", "title: сфера".encode()))[0], [])
         review = {"review": "docs/translation-batches/review.json", "reviewRawSha256": digest(b"review")}
@@ -264,6 +266,74 @@ class W52Closure(unittest.TestCase):
         self.assertEqual(evidence(lambda path: b"review" if path == review["review"] else None), [])
         self.assertTrue(evidence(lambda path: b"changed"))
         self.assertTrue(evidence(lambda path: None))
+
+    def test_approved_guards_append_exact_values_after_the_retained_source_guards(self):
+        # Pinned EN source guard lists; 徹 and 我 have no Russian card, so W8 omits them.
+        cases = {"kanji/庶.md": ("民 衆", "多"), "kanji/昭.md": ("明 照 輝 光", "冴 鮮"), "kanji/圏.md": ("域", "限"),
+                 "kanji/奉.md": ("供 献 仕", "呈"), "kanji/渉.md": ("渡 関 交 絡", "越"),
+                 "kanji/透.md": ("通 経 徹 明", "過"), "kanji/朕.md": ("私 我 余 帝", "僕"),
+                 "words/交渉.md": ("相談 関係 交流 関連 議論", "付き合い 交際 仲"),
+                 "words/奉仕.md": ("サービス 援助 勤め", "特売"), "words/欠如.md": ("不足 欠ける 欠席", "無し")}
+        absent = {"徹", "我"}
+        registry = self.check["GUARD_AMENDMENTS"]
+        self.assertEqual(sorted(registry), sorted(cases))
+        self.assertEqual(sum(map(len, registry.values())), 13)
+        listed = lambda values: "[" + ", ".join(values) + "]"
+        others = {path: next(other for other in list(cases)[index + 1:] + list(cases)[:index]
+                             if other[:5] == path[:5]) for index, path in enumerate(cases)}
+        for path, (source_guards, values) in cases.items():
+            group, owner = path[:-3].split("/")
+            approved, source_list = values.split(), source_guards.split()
+            retained = [value for value in source_list if value not in absent]
+            wrong = cases[others[path]][1].split()
+            meta = [("kanji", owner), ("title", "source")] if group == "kanji" else [
+                ("word", owner), ("reading", "よみ"), ("title", "source"), ("kanji", listed(owner))]
+            source = card(meta + [("quiz_exclusions", listed(source_list))], "本文\n")
+            russian = lambda guards: card([(key, "русский" if key == "title" else value) for key, value in meta] +
+                                          ([] if guards is None else [("quiz_exclusions", listed(guards))]), "本文\n")
+            support = {f"kanji/{char}.md" for char in owner} | {path, f"{group}/拾.md"}
+            present = support | {f"{group}/{value}.md" for value in retained + approved + wrong}
+            check = lambda raw, inventory=present: self.check["new_card"](path, source, raw, inventory)
+            final = retained + approved
+            with self.subTest(path=path):
+                errors, row = check(russian(final))
+                self.assertEqual(errors, [])
+                self.assertEqual(row["omittedQuizExclusions"], [value for value in source_list if value in absent])
+                self.assertEqual([entry["value"] for entry in row["activeRussianGuardAmendments"]], approved)
+                self.assertEqual([entry["position"] for entry in registry[path]],
+                                 list(range(len(retained), len(retained) + len(approved))))
+                missing = [None, retained] + [[value for value in final if value != drop] for drop in approved]
+                extra = [final + approved[-1:], final + ["拾"]]
+                for guards in missing + extra + [approved + retained, retained + approved[::-1],
+                                                 retained + wrong, final + wrong]:
+                    if guards == final:
+                        continue
+                    with self.subTest(path=path, guards=guards):
+                        self.assertTrue(check(russian(guards))[0])
+                saved, registry[path] = registry[path], registry[others[path]]
+                self.assertTrue(check(russian(final))[0])
+                registry[path] = saved
+                for value in approved:
+                    self.assertTrue(check(russian(final), present - {f"{group}/{value}.md"})[0])
+                    self.assertFalse(self.check["allowed"](f"{group}/{value}.md", True))
+
+    def test_approved_guards_require_the_unchanged_independent_finding_and_report(self):
+        root = SCRIPT.parents[2]
+        result = "docs/translation-batches/w52-learner-result-001.json"
+        report = "docs/translation-batches/w52-learner-review-001.md"
+        raw = {path: (root / path).read_bytes() for path in (result, report)}
+        findings = {item["id"]: item for item in json.loads(raw[result])["findings"]}
+        for path, entries in self.check["GUARD_AMENDMENTS"].items():
+            for entry in entries:
+                with self.subTest(path=path, value=entry["value"]):
+                    self.assertEqual((entry["review"], entry["report"]), (result, report))
+                    finding = findings[entry["finding"]]
+                    self.assertEqual((finding["path"], finding["confidence"]), (path, entry["confidence"]))
+        evidence = self.check["guard_evidence_errors"]
+        self.assertEqual(evidence(raw.get), [])
+        for changed in (result, report):
+            self.assertTrue(evidence(lambda path: raw[path] + b"\n" if path == changed else raw.get(path)))
+            self.assertTrue(evidence(lambda path: None if path == changed else raw.get(path)))
 
     def test_ledger_preserves_other_lanes_history_and_drops_only_the_stale_omission(self):
         path = "words/お弁当.md"

@@ -40,7 +40,60 @@ learner-recheck-003-result.json reconciliation.md technical-evidence-001.json te
 technical-review-001.md technical-recheck-002.md technical-recheck-002-evidence.json tooling-contract.md
 """.split()}
 # Exact parent-approved values only; each entry binds position and independent evidence.
-GUARD_AMENDMENTS = {}
+_REVIEW = {
+    "review": "docs/translation-batches/w52-learner-result-001.json",
+    "reviewRawSha256": "3c1542d5ae5a6af95416999bcf31140eb55a92427fc87a69cee1c925168f3f46",
+    "report": "docs/translation-batches/w52-learner-review-001.md",
+    "reportRawSha256": "0d2f8d99fc9622c0a9b21bf20af783f261b8f7bb9b2a272428b6aaa1d03e48fd",
+}
+EVIDENCE_KEYS = (("review", "reviewRawSha256"), ("report", "reportRawSha256"))
+_QUALIFICATION = ("Parent-approved conservative direct Russian-answer protection, not Japanese equivalence; "
+                  "symmetric in the app; ordinary quiz incidence and runtime presentation were not tested.")
+
+
+def _guard(value, position, finding, confidence, reason):
+    return _REVIEW | {"value": value, "position": position, "finding": finding, "confidence": confidence,
+                      "reason": reason, "qualification": _QUALIFICATION}
+
+
+GUARD_AMENDMENTS = {
+    "kanji/庶.md": [_guard("多", 2, "F1", "high",
+                          "Same Russian answer многочисленный: 庶 простой народ; многочисленный and 多 много; "
+                          "многочисленный.")],
+    "kanji/昭.md": [_guard("冴", 4, "F2", "medium",
+                          "Same Russian answer ясный: 昭 яркий; ясный and 冴 ясный; острый (об уме)."),
+                   _guard("鮮", 5, "F3", "low",
+                          "Overlapping answer яркий: 昭 яркий; ясный and 鮮 свежий; яркий и отчётливый.")],
+    "kanji/圏.md": [_guard("限", 1, "F4", "medium",
+                          "Near-identical Russian answer предел: 圏 сфера; пределы and 限 предел; ограничивать.")],
+    "kanji/奉.md": [_guard("呈", 3, "F6", "medium",
+                          "Near-synonymous offering answers: 奉 почтительно подносить; служить and 呈 преподносить; "
+                          "предлагать; проявлять.")],
+    "kanji/渉.md": [_guard("越", 4, "F8", "low",
+                          "Overlapping crossing answers: 渉 переходить вброд; быть причастным and 越 пересекать; "
+                          "превышать.")],
+    "kanji/透.md": [_guard("過", 3, "F9", "low",
+                          "Overlapping passing-through answers: 透 прозрачный; просвечивать; пропитывать and "
+                          "過 проходить; превышать.")],
+    "kanji/朕.md": [_guard("僕", 3, "F11", "low",
+                          "Both Russian answers lead with я: 朕 я (местоимение императора) and 僕 я "
+                          "(преимущественно мужская речь); слуга.")],
+    "words/交渉.md": [_guard("付き合い", 5, "F12", "medium",
+                            "Shared answer отношения: 交渉 переговоры; отношения and 付き合い общение; "
+                            "отношения с людьми."),
+                     _guard("交際", 6, "F12", "medium",
+                            "Shared relations sense: 交渉 переговоры; отношения and 交際 социальные контакты; "
+                            "романтические отношения."),
+                     _guard("仲", 7, "F12", "medium",
+                            "Shared relations sense: 交渉 переговоры; отношения and 仲 взаимоотношения "
+                            "(между людьми).")],
+    "words/奉仕.md": [_guard("特売", 3, "F13", "medium",
+                            "Shared reduced-price sense: 奉仕 служение другим; уступка в цене and 特売 продажа "
+                            "со скидкой; распродажа.")],
+    "words/欠如.md": [_guard("無し", 3, "F14", "low",
+                            "Shared answer отсутствие: 欠如 отсутствие необходимого; нехватка качества and "
+                            "無し без; отсутствие.")],
+}
 # Newly added owner lines may not announce card, collection or article availability.
 PRESENCE = re.compile(r"\bcards?\b|linked (?:above|below)|карточк|коллекци|в этой партии|"
                       r"(?:по ссылке|ссылк[аи]) (?:выше|ниже)", re.I)
@@ -57,8 +110,8 @@ def text(value):
 
 
 def guard_evidence_errors(read):
-    reviews = {(entry["review"], entry["reviewRawSha256"])
-               for values in GUARD_AMENDMENTS.values() for entry in values}
+    reviews = {(entry[path], entry[sha]) for values in GUARD_AMENDMENTS.values() for entry in values
+               for path, sha in EVIDENCE_KEYS if path in entry}
     return [f"{review}: Russian guard evidence differs from the approved publication bytes"
             for review, expected in sorted(reviews)
             if (data := read(review)) is None or digest(data) != expected]
