@@ -1,0 +1,2111 @@
+{
+  "schemaVersion": 1,
+  "candidate": "cda518df5572e38021e868fa8a1515ead93064de",
+  "tree": "7fd05613c41aefe3506b9e971e43b4e2be68fe69",
+  "base": "89d2d3992c8d819f88fc499d391eee00b786cff3",
+  "source": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "commands": [
+    {
+      "command": [
+        "git",
+        "status",
+        "--porcelain=v1"
+      ],
+      "exitCode": 0,
+      "seconds": 0.072,
+      "stdout": "",
+      "stderr": "",
+      "stdoutRawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrRawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "89d2d3992c8d819f88fc499d391eee00b786cff3",
+        "cda518df5572e38021e868fa8a1515ead93064de"
+      ],
+      "exitCode": 0,
+      "seconds": 0.049,
+      "stdout": "",
+      "stderr": "",
+      "stdoutRawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrRawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "-B",
+        "docs\\translation-batches\\w53-closure-check.py",
+        "--revision",
+        "cda518df5572e38021e868fa8a1515ead93064de",
+        "--contract-only"
+      ],
+      "exitCode": 0,
+      "seconds": 1.911,
+      "stdout": "{\"revision\": \"cda518df5572e38021e868fa8a1515ead93064de\", \"mode\": \"contract-only\", \"errors\": [], \"verifiedLedger\": false}\r\n",
+      "stderr": "",
+      "stdoutRawSha256": "e02cc23a62a539548f1b5ec284aa1fab2be81c25eacfabecdec6494f275cc192",
+      "stderrRawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "-B",
+        "docs\\translation-batches\\w53-closure-check.py",
+        "--revision",
+        "cda518df5572e38021e868fa8a1515ead93064de",
+        "--ledger"
+      ],
+      "exitCode": 0,
+      "seconds": 8.48,
+      "stdout": "{\"revision\": \"cda518df5572e38021e868fa8a1515ead93064de\", \"mode\": \"runtime\", \"errors\": [], \"verifiedLedger\": true}\r\n",
+      "stderr": "",
+      "stdoutRawSha256": "5c00070658166ddc93098ff83db0eccfab233fe561db0238aacab2f7dff61f5f",
+      "stderrRawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "-B",
+        "-c",
+        "import sys,unittest; from unittest.mock import patch; sys.path.insert(0,'tools');\nwith patch('subprocess.Popen',side_effect=AssertionError('External processes including Git forbidden during hermetic test')):\n import test_w53_closure\n result=unittest.TextTestRunner(verbosity=1).run(unittest.defaultTestLoader.loadTestsFromModule(test_w53_closure))\n sys.exit(not result.wasSuccessful())"
+      ],
+      "exitCode": 0,
+      "seconds": 0.317,
+      "stdout": "",
+      "stderr": "......................\r\n----------------------------------------------------------------------\r\nRan 22 tests in 0.012s\r\n\r\nOK\r\n",
+      "stdoutRawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrRawSha256": "8c4e1d4e933fb383cf6cf8b30729bdcd757b92bfe6723e4af6b099b2237a4ad5"
+    },
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "-B",
+        "tools\\validate.py"
+      ],
+      "exitCode": 0,
+      "seconds": 51.703,
+      "stdout": "0 error(s)\r\n",
+      "stderr": "",
+      "stdoutRawSha256": "c87d0897e6616b01474906213df2ff35e9e0eeb5e6e86eaa0367145b271abcc5",
+      "stderrRawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "-B",
+        "tools\\grammar_vocabulary.py",
+        "check",
+        "--require-complete"
+      ],
+      "exitCode": 0,
+      "seconds": 0.965,
+      "stdout": "Vocabulary coverage: 1023/1023 reviewed prompts; stage=pilot\r\n",
+      "stderr": "",
+      "stdoutRawSha256": "0368268a9ef814f281974cdd76e975142f6ed31164b6d3e7fae9281409676888",
+      "stderrRawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "-B",
+        "docs\\translation-batches\\w53-closure-check.py",
+        "--revision",
+        "098a80e13a48e1f57e13e59ee8d5910fb92d1bd0"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stdout": "{\"revision\": \"098a80e13a48e1f57e13e59ee8d5910fb92d1bd0\", \"mode\": \"runtime\", \"errors\": [\"grammar/causative-perspective.json: transfer-photo-permission: unknown exercise or missing reason/finding for span change\", \"grammar/causative-perspective.json: transfer-photo-permission: unknown exercise or missing reason/finding for span change\", \"grammar/causative-perspective.json: non-learner projection differs from the adjusted source\"], \"verifiedLedger\": false}\r\n",
+      "stderr": "",
+      "stdoutRawSha256": "c075529590b0ba961421e21269c1e5985cc06aa03e2b6acf2a91b133f20d097d",
+      "stderrRawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "independentInMemoryVerification": {
+    "exitCode": 0,
+    "seconds": 29.068,
+    "netChangedPaths": [
+      "articles/japanese-verb-foundations.md",
+      "articles/making-letting-and-being-made-to-act.md",
+      "articles/passive-and-affected-participants.md",
+      "articles/sentence-composition-and-text-grammar.md",
+      "docs/grammar-vocabulary-review.json",
+      "docs/translation-batches/w53-adoption-closure-001.json",
+      "docs/translation-batches/w53-adoption-verification-001.json",
+      "docs/translation-batches/w53-author-provenance-001.json",
+      "docs/translation-batches/w53-author-provenance-002.json",
+      "docs/translation-batches/w53-closure-check.py",
+      "docs/translation-batches/w53-controller-resolution-001.json",
+      "docs/translation-batches/w53-controller-resolution-002.json",
+      "docs/translation-batches/w53-cue-review.json",
+      "docs/translation-batches/w53-grammar-reviewed-source.json",
+      "docs/translation-batches/w53-grammar-scope.json",
+      "docs/translation-batches/w53-learner-coverage-001.json",
+      "docs/translation-batches/w53-learner-coverage-002.json",
+      "docs/translation-batches/w53-learner-provenance-001.json",
+      "docs/translation-batches/w53-learner-provenance-002.json",
+      "docs/translation-batches/w53-learner-recheck-002.md",
+      "docs/translation-batches/w53-learner-review-001.md",
+      "docs/translation-batches/w53-reviewer-cues-001.json",
+      "docs/translation-batches/w53-reviewer-cues-002.json",
+      "docs/translation-batches/w53-span-changes.json",
+      "docs/translation-batches/w53-vocabulary-application-001.json",
+      "docs/translation-batches/w53-vocabulary-proposal-001.json",
+      "docs/translation-batches/w53-vocabulary-proposal-002.json",
+      "docs/translation-progress.json",
+      "docs/translation-tracking.json",
+      "grammar/causative-perspective.json",
+      "grammar/connected-text-grammar-intermediate.json",
+      "grammar/hopes-wishes.json",
+      "manifest.json",
+      "tools/test_w53_closure.py"
+    ],
+    "runtimeSourceBindings": [
+      {
+        "path": "articles/making-letting-and-being-made-to-act.md",
+        "ruRawSha256": "139849e29706afec4962eaf511936f5de6e8ea8f28496cde193e8665d379ec5a",
+        "sourceBlob": "7ddd7b459487024c7dbbb34d669678ce9822ad6d",
+        "sourceRawSha256": "c14ad92000415de1c17ad2d467166d41e122ca4e1bc7108a005d38132d3d1c57",
+        "sourceLfSha256": "ad4731e3f4a3ff847fb7f82ed801091faf1f2e8d6ac5dabaf8e1708e7c84e41a",
+        "sourceCRLF": 229,
+        "sourceLines": 229
+      },
+      {
+        "path": "grammar/causative-perspective.json",
+        "ruRawSha256": "69f789edd248f079f4078e325cc19d0568e33b955b45896b3c8fc9d24380e9f3",
+        "sourceBlob": "09d451b7c5d9d53bf829b11d4c9841ec0a0fa373",
+        "sourceRawSha256": "22a9198bd035aa6020ff8c51d4507eff0482e5156a6657a1011f1f91933e6663",
+        "sourceLfSha256": "22a9198bd035aa6020ff8c51d4507eff0482e5156a6657a1011f1f91933e6663",
+        "sourceCRLF": 0,
+        "sourceLines": 3383
+      },
+      {
+        "path": "grammar/hopes-wishes.json",
+        "ruRawSha256": "4ef8ed4f340661738e2e9e937a1e093558ae2b6a5e659abbd83540bd8f05d586",
+        "sourceBlob": "5776317ce63bd44cbcc9616ab6dcc2cedaa81085",
+        "sourceRawSha256": "dd3b34a0f48e7cbbf046875e31abfce090d86d78607dd77c373ce932f387f006",
+        "sourceLfSha256": "dd3b34a0f48e7cbbf046875e31abfce090d86d78607dd77c373ce932f387f006",
+        "sourceCRLF": 0,
+        "sourceLines": 1594
+      },
+      {
+        "path": "articles/japanese-verb-foundations.md",
+        "ruRawSha256": "4ea901e80ac30c7d15864727ce5a6d9420adba6f4e6b7f490ec85f396cc9a19d",
+        "sourceBlob": "5d11733009d19ba3f8e829d998f67886e5cd719f",
+        "sourceRawSha256": "82d2ad78d287b473e5a4c6a1eed29af20a986758cdf9af884bea0901d3c600f0",
+        "sourceLfSha256": "5ba33499d051547543131cbb28a34e3e66a13ea67c1b3cd5b4b211af334d3915",
+        "sourceCRLF": 132,
+        "sourceLines": 132
+      },
+      {
+        "path": "articles/passive-and-affected-participants.md",
+        "ruRawSha256": "beb37244eaaf16fb24b6210aeae8e5b32234c368b2d7b1256d216417b957fe3c",
+        "sourceBlob": "9f05c866213a2ff04d815354fb68b9187f172cf6",
+        "sourceRawSha256": "3f92cff9c0ab2554426c4e865dee6cb23d6959ecf4a3eb7ce845f611b1dfd0dd",
+        "sourceLfSha256": "4055772cdb254f4fe4ed97d3c4a9187eff71402654f4cca631130f34438d5a48",
+        "sourceCRLF": 210,
+        "sourceLines": 210
+      },
+      {
+        "path": "articles/sentence-composition-and-text-grammar.md",
+        "ruRawSha256": "76b94b33935bfe9696401605106630d5457a510d94c961aa762650fbafff4dea",
+        "sourceBlob": "f7a813918fca485798ec88dfdfac55bcb37588b1",
+        "sourceRawSha256": "f04e99c3fcca512281bfe866ecf9289232f11b2f60b0c798c0c57fe1c813f0a7",
+        "sourceLfSha256": "a9f588d682fd104a16b4384adcf9807dc42192d6a64f3add6dcd6e4ee271c7a8",
+        "sourceCRLF": 371,
+        "sourceLines": 371
+      },
+      {
+        "path": "grammar/connected-text-grammar-intermediate.json",
+        "ruRawSha256": "33369e637c74be3121ab15f5623b42816b06ed3bad65bb223d128f6ab2b7bbf2",
+        "sourceBlob": "84dffed4ff217f25b2018e5c7f13d73899f1b6f6",
+        "sourceRawSha256": "810ea83ccd22fa738f1d8405c7a0e4c6cdd91b9df327c273578c04f93b2d4f83",
+        "sourceLfSha256": "810ea83ccd22fa738f1d8405c7a0e4c6cdd91b9df327c273578c04f93b2d4f83",
+        "sourceCRLF": 0,
+        "sourceLines": 15248
+      },
+      {
+        "path": "articles/volition-plans-and-goals.md",
+        "ruRawSha256": "1cc754c1ec18968f2e6f45ab315959569741ce461e82f65455fd074ded83b23a",
+        "sourceBlob": "9a20922c0944fd207855748c813665f6446c50a8",
+        "sourceRawSha256": "57d45be8df3d52fe4788d6fcf7496389d20ac6f06e6d39c279477354f5cfda2d",
+        "sourceLfSha256": "ba4f575893470061e131d159433f031f833ac0b262e93fe520631da838a4d7fe",
+        "sourceCRLF": 313,
+        "sourceLines": 313
+      }
+    ],
+    "changedOldTrackingRows": [
+      "articles/japanese-verb-foundations.md",
+      "articles/sentence-composition-and-text-grammar.md",
+      "grammar/connected-text-grammar-intermediate.json",
+      "articles/passive-and-affected-participants.md"
+    ],
+    "appendedTrackingRows": [
+      "articles/making-letting-and-being-made-to-act.md",
+      "grammar/causative-perspective.json",
+      "grammar/hopes-wishes.json"
+    ],
+    "reuseTrackingEqual": true,
+    "vocabulary": {
+      "oldRecords": 959,
+      "newRecords": 64,
+      "total": 1023,
+      "oldRelativeOrderAndEnvelopeEqual": true,
+      "all64ProposalSegmentsAndInventoryRecordsExact": true,
+      "rawObjectChanges": 25,
+      "contextHashChanges": 24
+    },
+    "counts": {
+      "exercises": 64,
+      "constructions": 20,
+      "relationships": 9,
+      "groups": 9,
+      "spans": 251,
+      "options": 140,
+      "acceptedStrings": 180,
+      "extraOptions": 0,
+      "wordButtons": 0
+    },
+    "manifest": {
+      "rawSha256": "c2b31b2cecd0e68beef4dc1be7730f63bcf1cf95f41171d410df98a630d610fa",
+      "bytes": 690504,
+      "contentVersion": "58b1113a31594e51",
+      "productionRawEqual": true
+    },
+    "progress": {
+      "rawSha256": "f0caa4827596a64b8dbdc99cb21d5923e60e6da1c770df33f3269695fb786ef4",
+      "bytes": 11669693,
+      "productionRawEqual": true,
+      "accounting": {
+        "entries": 11051,
+        "statuses": {
+          "reviewed-current": 7208,
+          "pending": 3355,
+          "source-changed": 486,
+          "draft-reviewed-runtime-blocked": 2
+        },
+        "adopted": 7694,
+        "checkpointReady": false
+      }
+    },
+    "budgetAfterManifestEquality": {
+      "files": 7703,
+      "entries": 7712,
+      "retainedBytes": 28410895,
+      "inflatedBytes": 28429059,
+      "localZipBytes": 12201267,
+      "listeningTaskMediaBytes": 0
+    },
+    "readingAccounting": {
+      "strings": 14,
+      "categories": 13,
+      "owners": [
+        {
+          "path": "kanji/倣.md",
+          "omittedQuizReadings": {
+            "quizOnyomi": [
+              "ホウ"
+            ]
+          },
+          "rawSha256": "07acc0a24852e95981963754528b63eb60ecdb4da6e65ca294541ddec55eb49c"
+        },
+        {
+          "path": "kanji/坊.md",
+          "omittedQuizReadings": {
+            "quizOnyomi": [
+              "ボッ"
+            ]
+          },
+          "rawSha256": "9774d43cadbf2fb3d7feb253d7b12ae649a32d3eee90a550ee4febdf3fd93252"
+        },
+        {
+          "path": "kanji/企.md",
+          "omittedQuizReadings": {
+            "quizKunyomi": [
+              "くわだ.てる"
+            ]
+          },
+          "rawSha256": "9225fc0ef9a81a7c074b40a2dd7f417671552626531366381f1a93ab52aec061"
+        },
+        {
+          "path": "kanji/伯.md",
+          "omittedQuizReadings": {
+            "quizOnyomi": [
+              "ハク"
+            ]
+          },
+          "rawSha256": "5d96eeb6a1917579ec113a482c0b1f7b0a855ff074c2b9c1f2122df33998f6f2"
+        },
+        {
+          "path": "kanji/姿.md",
+          "omittedQuizReadings": {
+            "quizOnyomi": [
+              "シ"
+            ]
+          },
+          "rawSha256": "3faf1fe035348dc69b19cae1f619dfac63553ef7e1e2b09be1db84d89e0f9f37"
+        },
+        {
+          "path": "kanji/弾.md",
+          "omittedQuizReadings": {
+            "quizOnyomi": [
+              "ダン"
+            ]
+          },
+          "rawSha256": "ac580616994125a6f3db94622c2d4ad32760d4f23fa9cc4c88780127f2c66e33"
+        },
+        {
+          "path": "kanji/丹.md",
+          "omittedQuizReadings": {
+            "quizOnyomi": [
+              "タン"
+            ]
+          },
+          "rawSha256": "136b6131a027b4a02848aa17091d57a7289a8171c5ebfb094d709ca69910b246"
+        },
+        {
+          "path": "kanji/撲.md",
+          "omittedQuizReadings": {
+            "quizOnyomi": [
+              "ボク"
+            ]
+          },
+          "rawSha256": "9de25f8543b4f2e9947914c5439fb4c05e2af4ab993f39fb583d49ad384ba856"
+        },
+        {
+          "path": "kanji/浸.md",
+          "omittedQuizReadings": {
+            "quizKunyomi": [
+              "ひた.す",
+              "ひた.る"
+            ]
+          },
+          "rawSha256": "84a3f49a682a502b62d65a68449d41ce34c870b2dfecbbe1fc7e450fc9eeaaeb"
+        },
+        {
+          "path": "kanji/漸.md",
+          "omittedQuizReadings": {
+            "quizOnyomi": [
+              "ゼン"
+            ]
+          },
+          "rawSha256": "f7a2b48343da75e941082346935342327ec683e87261507cdd5a44ffe42a80d9"
+        },
+        {
+          "path": "kanji/乏.md",
+          "omittedQuizReadings": {
+            "quizKunyomi": [
+              "とぼ.しい"
+            ],
+            "quizOnyomi": [
+              "ボウ"
+            ]
+          },
+          "rawSha256": "68b050faba7a82285ea3e974abb7d1b3782dae19c1e84c6da81f96bec9a28905"
+        },
+        {
+          "path": "kanji/亜.md",
+          "omittedQuizReadings": {
+            "quizOnyomi": [
+              "ア"
+            ]
+          },
+          "rawSha256": "00fb083beb38e855aa24ed7bd8f60af18634b7db49b93f506fcd1cf92e63f2c6"
+        }
+      ],
+      "privateAdjudicationHash": "3361fc8a8217a11f6fe5cd3df5fb1af1faa6c0dd369cc2d9f567f8ed6c40553a",
+      "privateAdjudicationVerified": true,
+      "pendingCommittedFinalDelta": true
+    },
+    "introducedAbsolutePathFlags": []
+  },
+  "canonicalProvenanceAudit": {
+    "exitCode": 0,
+    "recordCounts": {
+      "author-provenance-001": 57,
+      "author-provenance-002": 17,
+      "learner-provenance-001": 54,
+      "learner-provenance-002": 13
+    },
+    "uniqueEventRecordsVerified": 213,
+    "returnedPacketCount": 48,
+    "packets": [
+      {
+        "origin": "learner-provenance-001",
+        "packetId": "meta:causative-perspective:0-0",
+        "eventId": "d7a20cd0-913e-43b3-90f0-dfd856fcb5d4",
+        "rawPayloadSha256": "7844da9e182fd96ed07c4c80dbb49aaa8183d99e4af9cb905e02bad29a33135b",
+        "lfPayloadSha256": "7844da9e182fd96ed07c4c80dbb49aaa8183d99e4af9cb905e02bad29a33135b",
+        "chars": 17244,
+        "CRLF": 0
+      },
+      {
+        "origin": "learner-provenance-001",
+        "packetId": "meta:hopes-wishes:0-0",
+        "eventId": "37a113fb-213f-4bce-acff-e009edcefc60",
+        "rawPayloadSha256": "e58af11209d42f63134c18cbc4ad82ab873b7c15299b166863cf0e6751d1449b",
+        "lfPayloadSha256": "e58af11209d42f63134c18cbc4ad82ab873b7c15299b166863cf0e6751d1449b",
+        "chars": 7121,
+        "CRLF": 0
+      },
+      {
+        "origin": "learner-provenance-001",
+        "packetId": "tasks:causative-perspective:0-4",
+        "eventId": "7b023438-4397-4220-8794-59d660f5c494",
+        "rawPayloadSha256": "8fd193248298c3b633cbe47e285f2e0bf261fa037c9ee31b71855db176bc5047",
+        "lfPayloadSha256": "8fd193248298c3b633cbe47e285f2e0bf261fa037c9ee31b71855db176bc5047",
+        "chars": 11287,
+        "CRLF": 0
+      },
+      {
+        "origin": "learner-provenance-001",
+        "packetId": "tasks:causative-perspective:4-8",
+        "eventId": "faeb111a-4398-4cb1-8ca0-2e4e5683619b",
+        "rawPayloadSha256": "671a8d5ed0b3c2e1218031abffc95bce1a367e666f3cfc806ce8d39b44e4397a",
+        "lfPayloadSha256": "671a8d5ed0b3c2e1218031abffc95bce1a367e666f3cfc806ce8d39b44e4397a",
+        "chars": 11054,
+        "CRLF": 0
+      },
+      {
+        "origin": "learner-provenance-001",
+        "packetId": "tasks:causative-perspective:8-12",
+        "eventId": "f70b1376-6253-4ae3-aa1f-7a8df9baf7a9",
+        "rawPayloadSha256": "7fa461c2ca7dca9c198d352538964e7fc73cab89a20c2642aae00bd7c11f50da",
+        "lfPayloadSha256": "7fa461c2ca7dca9c198d352538964e7fc73cab89a20c2642aae00bd7c11f50da",
+        "chars": 11098,
+        "CRLF": 0
+      },
+      {
+        "origin": "learner-provenance-001",
+        "packetId": "tasks:causative-perspective:12-16",
+        "eventId": "f9fbcfed-a373-4352-acb6-0391bc26b580",
+        "rawPayloadSha256": "dde0bd908428ce6768ccf6bfe5b0c339bfb0fcd816272312ed5260551abb2686",
+        "lfPayloadSha256": "dde0bd908428ce6768ccf6bfe5b0c339bfb0fcd816272312ed5260551abb2686",
+        "chars": 11785,
+        "CRLF": 0
+      },
+      {
+        "origin": "learner-provenance-001",
+        "packetId": "tasks:causative-perspective:16-20",
+        "eventId": "2ffd45a1-a69e-4802-b83c-859e0cce9e31",
+        "rawPayloadSha256": "676332dca66d3fb9cefe52d9077b23dcea71bbfdbe7fb69c3903c22f2ae9dd28",
+        "lfPayloadSha256": "676332dca66d3fb9cefe52d9077b23dcea71bbfdbe7fb69c3903c22f2ae9dd28",
+        "chars": 11498,
+        "CRLF": 0
+      },
+      {
+        "origin": "learner-provenance-001",
+        "packetId": "tasks:causative-perspective:20-22",
+        "eventId": "c07ad23c-be2a-4b54-a6c6-9168921c021d",
+        "rawPayloadSha256": "9d6db6c218bbef16bc18e737b34fe7d4fde3e78cddb8a73dbe89ececa905538f",
+        "lfPayloadSha256": "9d6db6c218bbef16bc18e737b34fe7d4fde3e78cddb8a73dbe89ececa905538f",
+        "chars": 7769,
+        "CRLF": 0
+      },
+      {
+        "origin": "learner-provenance-001",
+        "packetId": "tasks:causative-perspective:22-24",
+        "eventId": "5bafe789-5e1d-48ee-aa37-403a8c1bdfd7",
+        "rawPayloadSha256": "99b40b9ee5191fb1363e18af53f845dfbc0b96718d6e11862ef3edd52abcf040",
+        "lfPayloadSha256": "99b40b9ee5191fb1363e18af53f845dfbc0b96718d6e11862ef3edd52abcf040",
+        "chars": 8012,
+        "CRLF": 0
+      },
+      {
+        "origin": "learner-provenance-001",
+        "packetId": "tasks:causative-perspective:24-27",
+        "eventId": "3a316437-383a-4b89-8204-d351eb6e4bd2",
+        "rawPayloadSha256": "705cddac09b19ddab2676958d8e7ad3cc69b90a20ee7dc25acef8e4f671c476d",
+        "lfPayloadSha256": "705cddac09b19ddab2676958d8e7ad3cc69b90a20ee7dc25acef8e4f671c476d",
+        "chars": 12152,
+        "CRLF": 0
+      },
+      {
+        "origin": "learner-provenance-001",
+        "packetId": "tasks:causative-perspective:27-30",
+        "eventId": "c46db433-915d-447d-99d0-ebee4ec78636",
+        "rawPayloadSha256": "e501c8dcb9c73c3f7dd8fde4480372579e58205a982132bbbb3265f9081a5fa3",
+        "lfPayloadSha256": "9bb802bab94c65787873e9316555dc85b0aaad81ba2da2068714bd6d5f8ac3a5",
+        "chars": 12034,
+        "CRLF": 1
+      },
+      {
+        "origin": "learner-provenance-001",
+        "packetId": "tasks:causative-perspective:30-33",
+        "eventId": "0b5541c2-2cbb-473f-81b4-68ecf72aefaf",
+        "rawPayloadSha256": "8e732eff7a1fd48f07fe87de35c3bff85cbe4c04959edbac61f31a33736d2675",
+        "lfPayloadSha256": "8e732eff7a1fd48f07fe87de35c3bff85cbe4c04959edbac61f31a33736d2675",
+        "chars": 12418,
+        "CRLF": 0
+      },
+      {
+        "origin": "learner-provenance-001",
+        "packetId": "tasks:causative-perspective:33-36",
+        "eventId": "9667c2b8-75aa-439c-b7b7-97b8837fc896",
+        "rawPayloadSha256": "94d6e0e918018b33dc149c507526af6cfe59f9bd68df2fe35121e3d118ff7dba",
+        "lfPayloadSha256": "94d6e0e918018b33dc149c507526af6cfe59f9bd68df2fe35121e3d118ff7dba",
+        "chars": 11889,
+        "CRLF": 0
+      },
+      {
+        "origin": "learner-provenance-001",
+        "packetId": "tasks:causative-perspective:36-40",
+        "eventId": "51142b42-1bbd-49a0-895b-7ab29b8d3fe9",
+        "rawPayloadSha256": "3a717c5d1b3a805ce748bba3ee208f797b02bc3f2107885410dd00aeebe4f8dd",
+        "lfPayloadSha256": "3a717c5d1b3a805ce748bba3ee208f797b02bc3f2107885410dd00aeebe4f8dd",
+        "chars": 11325,
+        "CRLF": 0
+      },
+      {
+        "origin": "learner-provenance-001",
+        "packetId": "tasks:causative-perspective:40-42",
+        "eventId": "31c48b8e-7c13-4369-9735-795524da1681",
+        "rawPayloadSha256": "0d99bdc67b9d2f65e425dd1754f88f04b8ca15119255364df2886f0589bfbb14",
+        "lfPayloadSha256": "0d99bdc67b9d2f65e425dd1754f88f04b8ca15119255364df2886f0589bfbb14",
+        "chars": 7443,
+        "CRLF": 0
+      },
+      {
+        "origin": "learner-provenance-001",
+        "packetId": "tasks:causative-perspective:42-44",
+        "eventId": "91d6f02d-9c7c-4760-8c9e-103215111a79",
+        "rawPayloadSha256": "8157f0eb236897ef3292d5ca393acfdb92d7e9d0cf451b35ceb7bb9e552be8f3",
+        "lfPayloadSha256": "8157f0eb236897ef3292d5ca393acfdb92d7e9d0cf451b35ceb7bb9e552be8f3",
+        "chars": 11736,
+        "CRLF": 0
+      },
+      {
+        "origin": "learner-provenance-001",
+        "packetId": "tasks:causative-perspective:42-44",
+        "eventId": "7556f23b-1481-46b2-8831-e5057e134f5f",
+        "rawPayloadSha256": "8157f0eb236897ef3292d5ca393acfdb92d7e9d0cf451b35ceb7bb9e552be8f3",
+        "lfPayloadSha256": "8157f0eb236897ef3292d5ca393acfdb92d7e9d0cf451b35ceb7bb9e552be8f3",
+        "chars": 11736,
+        "CRLF": 0
+      },
+      {
+        "origin": "learner-provenance-001",
+        "packetId": "tasks:hopes-wishes:0-4",
+        "eventId": "8bf4f82d-28f4-4295-80a8-1371d1fdc151",
+        "rawPayloadSha256": "71027da7f5c84295f0a1a032e8be8ffead03eaabc16e89abf56c4b5175a0c29b",
+        "lfPayloadSha256": "ccaf98d519dbc6fb63f0ff33c215d0727767fcdfbe0a2aec5beb65ceb7589772",
+        "chars": 11841,
+        "CRLF": 1
+      },
+      {
+        "origin": "learner-provenance-001",
+        "packetId": "tasks:hopes-wishes:4-8",
+        "eventId": "c2101a4c-e10c-45be-af06-e5720dd364b9",
+        "rawPayloadSha256": "afebeaf4f6ba701ad262e703c3afd551d31389a9d9a63f4806407ff2968d68f4",
+        "lfPayloadSha256": "afebeaf4f6ba701ad262e703c3afd551d31389a9d9a63f4806407ff2968d68f4",
+        "chars": 13006,
+        "CRLF": 0
+      },
+      {
+        "origin": "learner-provenance-001",
+        "packetId": "tasks:hopes-wishes:8-11",
+        "eventId": "ac135401-24ac-4deb-a34e-fd3829539565",
+        "rawPayloadSha256": "cff2e5494c8ecb46dd7c666c4e3a3780d39a672c37a673647c2d153b0d0c97bf",
+        "lfPayloadSha256": "cff2e5494c8ecb46dd7c666c4e3a3780d39a672c37a673647c2d153b0d0c97bf",
+        "chars": 10206,
+        "CRLF": 0
+      },
+      {
+        "origin": "learner-provenance-001",
+        "packetId": "tasks:hopes-wishes:11-14",
+        "eventId": "dd58bee5-d0b3-4626-8548-ac4bb14b0838",
+        "rawPayloadSha256": "83986bca45c066dd56f76cbf814fb582d63cc3a2a7ef593b90768cdd9f301abf",
+        "lfPayloadSha256": "83986bca45c066dd56f76cbf814fb582d63cc3a2a7ef593b90768cdd9f301abf",
+        "chars": 8411,
+        "CRLF": 0
+      },
+      {
+        "origin": "learner-provenance-001",
+        "packetId": "tasks:hopes-wishes:14-16",
+        "eventId": "75dcc938-84e5-4dc4-9745-f4e2bc864ac3",
+        "rawPayloadSha256": "261151d08415a23300b1ac8e61b955c196ef0770c10b57097495717d0192ec69",
+        "lfPayloadSha256": "261151d08415a23300b1ac8e61b955c196ef0770c10b57097495717d0192ec69",
+        "chars": 6768,
+        "CRLF": 0
+      },
+      {
+        "origin": "learner-provenance-001",
+        "packetId": "tasks:hopes-wishes:16-18",
+        "eventId": "2b820daf-0118-48fd-9319-fc42ee150c23",
+        "rawPayloadSha256": "a87c07b8c2d3876cf7d620207a12e04be0395877e688a544d361dcb67d532d17",
+        "lfPayloadSha256": "a87c07b8c2d3876cf7d620207a12e04be0395877e688a544d361dcb67d532d17",
+        "chars": 8112,
+        "CRLF": 0
+      },
+      {
+        "origin": "learner-provenance-001",
+        "packetId": "tasks:hopes-wishes:18-20",
+        "eventId": "35fba218-8cc7-472f-859d-4f88705f3e2c",
+        "rawPayloadSha256": "28e13a73b560659fe85799be685bb5a9effefc02b4a33f8fc2328f9371e47ee7",
+        "lfPayloadSha256": "28e13a73b560659fe85799be685bb5a9effefc02b4a33f8fc2328f9371e47ee7",
+        "chars": 9222,
+        "CRLF": 0
+      },
+      {
+        "origin": "learner-provenance-001",
+        "packetId": "tasks:hopes-wishes:18-20",
+        "eventId": "02899f42-4600-4209-b987-39779905c4c6",
+        "rawPayloadSha256": "28e13a73b560659fe85799be685bb5a9effefc02b4a33f8fc2328f9371e47ee7",
+        "lfPayloadSha256": "28e13a73b560659fe85799be685bb5a9effefc02b4a33f8fc2328f9371e47ee7",
+        "chars": 9222,
+        "CRLF": 0
+      },
+      {
+        "origin": "learner-provenance-001",
+        "packetId": "article:making-letting-and-being-made-to-act:1-75",
+        "eventId": "041a5e49-5d77-412b-a430-0929138e8187",
+        "rawPayloadSha256": "59f8d826fed886c6e74890abe2e023b6c410cd2af61ec895b21fe9b9fe06c75a",
+        "lfPayloadSha256": "59f8d826fed886c6e74890abe2e023b6c410cd2af61ec895b21fe9b9fe06c75a",
+        "chars": 7668,
+        "CRLF": 0
+      },
+      {
+        "origin": "learner-provenance-001",
+        "packetId": "article:making-letting-and-being-made-to-act:76-150",
+        "eventId": "e5e226ce-9c1b-470c-afac-604a6405c9b9",
+        "rawPayloadSha256": "8d0cf0601974c445cbc141cdd9e238167cb14970e27250bcf55888e5b2897196",
+        "lfPayloadSha256": "8d0cf0601974c445cbc141cdd9e238167cb14970e27250bcf55888e5b2897196",
+        "chars": 7061,
+        "CRLF": 0
+      },
+      {
+        "origin": "learner-provenance-001",
+        "packetId": "article:making-letting-and-being-made-to-act:151-229",
+        "eventId": "cf60b54c-2585-4fc7-a854-44c722edc1b2",
+        "rawPayloadSha256": "83e4661bedbe513e1be117fb5d3775f7b8fc51317b74169d174db5070fa7a65b",
+        "lfPayloadSha256": "83e4661bedbe513e1be117fb5d3775f7b8fc51317b74169d174db5070fa7a65b",
+        "chars": 9312,
+        "CRLF": 0
+      },
+      {
+        "origin": "learner-provenance-001",
+        "packetId": "article:volition-plans-and-goals:1-75",
+        "eventId": "a680bf3f-1e8e-4f0c-86d7-c13fa332e1d3",
+        "rawPayloadSha256": "1a8c14eb3a20d3b5a8ef6afa074b7b8fec7e9d347b0bd5ce3dc835c5034b056b",
+        "lfPayloadSha256": "1a8c14eb3a20d3b5a8ef6afa074b7b8fec7e9d347b0bd5ce3dc835c5034b056b",
+        "chars": 7888,
+        "CRLF": 0
+      },
+      {
+        "origin": "learner-provenance-001",
+        "packetId": "article:volition-plans-and-goals:76-150",
+        "eventId": "85290522-12d2-4865-87d1-d4b17113f2f7",
+        "rawPayloadSha256": "5757a7354cc47be3556b110aa88ca2b7c302a3a547e2b4f79c8fb208a8918f6e",
+        "lfPayloadSha256": "5757a7354cc47be3556b110aa88ca2b7c302a3a547e2b4f79c8fb208a8918f6e",
+        "chars": 8647,
+        "CRLF": 0
+      },
+      {
+        "origin": "learner-provenance-001",
+        "packetId": "article:volition-plans-and-goals:151-230",
+        "eventId": "c5baa1ad-3c52-4468-8f91-7b72bc5571d8",
+        "rawPayloadSha256": "d3673dd05bcd62d526351f71043941d1b16fc1bedf9f0ffb3d4b38dba1c1ebbc",
+        "lfPayloadSha256": "d3673dd05bcd62d526351f71043941d1b16fc1bedf9f0ffb3d4b38dba1c1ebbc",
+        "chars": 7969,
+        "CRLF": 0
+      },
+      {
+        "origin": "learner-provenance-001",
+        "packetId": "article:volition-plans-and-goals:231-313",
+        "eventId": "d78e584a-c84a-467d-a80b-b53e311fb224",
+        "rawPayloadSha256": "5674fa632f98a2a94d13b3ae835db608724b97d8d2abf5bf8a1841d90164a14a",
+        "lfPayloadSha256": "5674fa632f98a2a94d13b3ae835db608724b97d8d2abf5bf8a1841d90164a14a",
+        "chars": 11151,
+        "CRLF": 0
+      },
+      {
+        "origin": "learner-provenance-001",
+        "packetId": "dossier:causative-perspective:1-190",
+        "eventId": "8839b4c9-9561-433b-bf62-29bd5b481b2b",
+        "rawPayloadSha256": "04a5610cabac9c17b6fafcaf59444d9a2de53fc6f26b76890528963915bc9ff9",
+        "lfPayloadSha256": "04a5610cabac9c17b6fafcaf59444d9a2de53fc6f26b76890528963915bc9ff9",
+        "chars": 10570,
+        "CRLF": 0
+      },
+      {
+        "origin": "learner-provenance-001",
+        "packetId": "dossier:causative-perspective:191-380",
+        "eventId": "49938b41-ac5b-4739-aef9-7eec28ea1477",
+        "rawPayloadSha256": "2164894262dc3da8baa00d3073b4764009433b498cdd4550b047ec0706c11d81",
+        "lfPayloadSha256": "2164894262dc3da8baa00d3073b4764009433b498cdd4550b047ec0706c11d81",
+        "chars": 6395,
+        "CRLF": 0
+      },
+      {
+        "origin": "learner-provenance-001",
+        "packetId": "dossier:causative-perspective:381-570",
+        "eventId": "087f0c74-c044-47bd-b9ba-959d8117bd5d",
+        "rawPayloadSha256": "bfcd3f7b9786df876faeffac7286fed98f2c07f7c502311fdeba3a914caedfa8",
+        "lfPayloadSha256": "bfcd3f7b9786df876faeffac7286fed98f2c07f7c502311fdeba3a914caedfa8",
+        "chars": 6549,
+        "CRLF": 0
+      },
+      {
+        "origin": "learner-provenance-001",
+        "packetId": "dossier:causative-perspective:571-710",
+        "eventId": "4fe79a9a-2521-4bd9-b012-3e397cfddb1e",
+        "rawPayloadSha256": "26064f5fab30383910ddf085e74528b43bd34a86a97c82671482047f5732f740",
+        "lfPayloadSha256": "26064f5fab30383910ddf085e74528b43bd34a86a97c82671482047f5732f740",
+        "chars": 5222,
+        "CRLF": 0
+      },
+      {
+        "origin": "learner-provenance-001",
+        "packetId": "dossier:hopes-wishes:1-145",
+        "eventId": "9d1f3ded-d75d-4637-b2a3-464066819e1b",
+        "rawPayloadSha256": "9eae7cfcf9d1bc3fe329fa53701e26b28e7503935198a32587b05e70e7e8f321",
+        "lfPayloadSha256": "9eae7cfcf9d1bc3fe329fa53701e26b28e7503935198a32587b05e70e7e8f321",
+        "chars": 7610,
+        "CRLF": 0
+      },
+      {
+        "origin": "learner-provenance-001",
+        "packetId": "dossier:hopes-wishes:146-205",
+        "eventId": "28d9c47f-a5f6-41e0-a497-640f99f091ab",
+        "rawPayloadSha256": "65596d7d41136dd31eae98a8040af5e1f4aa153b14efb8de458968c3cb2c4876",
+        "lfPayloadSha256": "65596d7d41136dd31eae98a8040af5e1f4aa153b14efb8de458968c3cb2c4876",
+        "chars": 2955,
+        "CRLF": 0
+      },
+      {
+        "origin": "learner-provenance-002",
+        "packetId": "recheck:causative-perspective:26-29",
+        "eventId": "25b9469c-a2b4-4202-ba01-0b265661b513",
+        "rawPayloadSha256": "6ca7eea704770964acd8b1a0d3ffcdc3fb7748e8ae2214cb15be6f27881845f7",
+        "lfPayloadSha256": "6ca7eea704770964acd8b1a0d3ffcdc3fb7748e8ae2214cb15be6f27881845f7",
+        "chars": 9410,
+        "CRLF": 0
+      },
+      {
+        "origin": "learner-provenance-002",
+        "packetId": "recheck:causative-perspective:20-23",
+        "eventId": "f67128ae-9a89-40e0-831e-6afcffd74458",
+        "rawPayloadSha256": "db46d9a40d2feefd3220256cbe04a045db609462378b548eaa59135443b91210",
+        "lfPayloadSha256": "db46d9a40d2feefd3220256cbe04a045db609462378b548eaa59135443b91210",
+        "chars": 9329,
+        "CRLF": 0
+      },
+      {
+        "origin": "learner-provenance-002",
+        "packetId": "recheck:causative-perspective:23-26",
+        "eventId": "61ceb246-e451-4fa3-8916-17748ee9b1e3",
+        "rawPayloadSha256": "537b665b4d8201c47801c405fd6098177a8b7911b9d7eecf2a4edc36455fd4e7",
+        "lfPayloadSha256": "537b665b4d8201c47801c405fd6098177a8b7911b9d7eecf2a4edc36455fd4e7",
+        "chars": 9821,
+        "CRLF": 0
+      },
+      {
+        "origin": "learner-provenance-002",
+        "packetId": "recheck:causative-perspective:40-42",
+        "eventId": "192f8bc0-f514-4549-9400-5389d5425901",
+        "rawPayloadSha256": "ef8be4e1dfd1741238f4ecf6782dce0acc623e32f060417869c07272d544c1df",
+        "lfPayloadSha256": "1fe9c38c9b3fe8102836cee564deb6c79086ce12caf3610f126f756186773b85",
+        "chars": 5899,
+        "CRLF": 1
+      },
+      {
+        "origin": "learner-provenance-002",
+        "packetId": "recheck:causative-perspective:36-40",
+        "eventId": "5c2ba8df-4e61-439a-8be0-6d6af97ffecf",
+        "rawPayloadSha256": "52dd2c5978062b9335165bcf386bd8e28c2339692463fb2c365187a0383af4fe",
+        "lfPayloadSha256": "52dd2c5978062b9335165bcf386bd8e28c2339692463fb2c365187a0383af4fe",
+        "chars": 9843,
+        "CRLF": 0
+      },
+      {
+        "origin": "learner-provenance-002",
+        "packetId": "recheck:causative-perspective:29-32",
+        "eventId": "cb44b8c2-fe9a-47c6-b557-8c5f7490aaee",
+        "rawPayloadSha256": "4b529c26051e69988fbea9c64c043ab50a30f7eb97fba8ea1d1a6f1cae595a51",
+        "lfPayloadSha256": "4b529c26051e69988fbea9c64c043ab50a30f7eb97fba8ea1d1a6f1cae595a51",
+        "chars": 9986,
+        "CRLF": 0
+      },
+      {
+        "origin": "learner-provenance-002",
+        "packetId": "recheck:causative-perspective:43-44",
+        "eventId": "077f8a4d-92a3-4e8a-80c1-7acdd450e357",
+        "rawPayloadSha256": "9f4aa1f6b6d18cc384822f587d58aa062f9de46918000d08f3ec59a804e84f52",
+        "lfPayloadSha256": "9f4aa1f6b6d18cc384822f587d58aa062f9de46918000d08f3ec59a804e84f52",
+        "chars": 4910,
+        "CRLF": 0
+      },
+      {
+        "origin": "learner-provenance-002",
+        "packetId": "recheck:hopes-wishes:18-20",
+        "eventId": "df050720-cb0a-498f-a727-5358c3577357",
+        "rawPayloadSha256": "b8f54a6805df0e600731875b29aa27a1d0a6213b95c7a57f460e49835be41520",
+        "lfPayloadSha256": "b8f54a6805df0e600731875b29aa27a1d0a6213b95c7a57f460e49835be41520",
+        "chars": 7758,
+        "CRLF": 0
+      },
+      {
+        "origin": "learner-provenance-002",
+        "packetId": "recheck:hopes-wishes:16-18",
+        "eventId": "5d07bb92-73a4-40a3-ac7c-7ee51e6fb012",
+        "rawPayloadSha256": "40f473fba3aeef5ea78ada0ef56ed9181ab22815fd0afef3d8588cc488643653",
+        "lfPayloadSha256": "40f473fba3aeef5ea78ada0ef56ed9181ab22815fd0afef3d8588cc488643653",
+        "chars": 6852,
+        "CRLF": 0
+      },
+      {
+        "origin": "learner-provenance-002",
+        "packetId": "recheck:hopes-wishes:14-16",
+        "eventId": "b1eb7606-f8c7-4044-bc40-7c375bb01f8f",
+        "rawPayloadSha256": "d19401716fb34ae09a7b061dd24ea2b9c08cef48003714f7e0c0594542ca2ab3",
+        "lfPayloadSha256": "d19401716fb34ae09a7b061dd24ea2b9c08cef48003714f7e0c0594542ca2ab3",
+        "chars": 6008,
+        "CRLF": 0
+      }
+    ],
+    "allReferencedIndependentArtifactsRawMatch": true,
+    "bothLearnerReportsObservedInCanonicalStdout": true,
+    "originalAuthorReportPrefixPreserved": true,
+    "authorRuntimeNotChangedByControllerRegistryFix": true,
+    "controllerFixPaths": [
+      "docs/translation-batches/w53-span-changes.json",
+      "tools/test_w53_closure.py"
+    ],
+    "historicalAuthorClosureReproducedExit1": {
+      "revision": "098a80e13a48e1f57e13e59ee8d5910fb92d1bd0",
+      "mode": "runtime",
+      "errors": [
+        "grammar/causative-perspective.json: transfer-photo-permission: unknown exercise or missing reason/finding for span change",
+        "grammar/causative-perspective.json: transfer-photo-permission: unknown exercise or missing reason/finding for span change",
+        "grammar/causative-perspective.json: non-learner projection differs from the adjusted source"
+      ],
+      "verifiedLedger": false
+    },
+    "controllerGateLogHashesVerified": [
+      {
+        "index": 0,
+        "command": [
+          "python",
+          "-X",
+          "utf8",
+          "-B",
+          "tools\\build_manifest.py"
+        ],
+        "capturedOutputRawSha256": "4d2e660ed21a455358b5d5b155ab25388c0f322fad7932e09c4398cf49536beb",
+        "bytes": 150
+      },
+      {
+        "index": 1,
+        "command": [
+          "python",
+          "-X",
+          "utf8",
+          "-B",
+          "tools\\translation_progress.py",
+          "report",
+          "--before",
+          "docs\\translation-batches\\w1-en-6af98cb-inventory.json",
+          "--after",
+          "docs\\translation-batches\\w1-en-d63eadf-inventory.json",
+          "--ledger",
+          "docs\\translation-tracking.json",
+          "--output",
+          "[local temporary path]\\w53-final-progress-001.json"
+        ],
+        "capturedOutputRawSha256": "a8db53c34a5fe50791977a97368203879fbbda692a0da2ccb244789d1e1cf1b2",
+        "bytes": 120
+      },
+      {
+        "index": 2,
+        "command": [
+          "python",
+          "-X",
+          "utf8",
+          "-B",
+          "tools\\validate.py"
+        ],
+        "capturedOutputRawSha256": "c87d0897e6616b01474906213df2ff35e9e0eeb5e6e86eaa0367145b271abcc5",
+        "bytes": 12
+      },
+      {
+        "index": 3,
+        "command": [
+          "python",
+          "-X",
+          "utf8",
+          "-B",
+          "tools\\grammar_vocabulary.py",
+          "check",
+          "--require-complete"
+        ],
+        "capturedOutputRawSha256": "0368268a9ef814f281974cdd76e975142f6ed31164b6d3e7fae9281409676888",
+        "bytes": 62
+      },
+      {
+        "index": 4,
+        "command": [
+          "python",
+          "-X",
+          "utf8",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tools",
+          "-p",
+          "test_*.py"
+        ],
+        "capturedOutputRawSha256": "b6464ab2c1f7b6c61880828ce9265f58fb0429b7107c350999aebe97eb6c2ea2",
+        "bytes": 928
+      },
+      {
+        "index": 5,
+        "command": [
+          "python",
+          "-X",
+          "utf8",
+          "-B",
+          "tools\\check_content_budget.py"
+        ],
+        "capturedOutputRawSha256": "c190792fa7be8d5115c53483b2457941ed10cc6f8b17d87eed78be81b21a38c9",
+        "bytes": 145
+      }
+    ],
+    "gateExecutionCandidates": 1,
+    "limit": "Canonical records and complete packet markers/hashes were mechanically audited; no new semantic review or model-family attribution."
+  },
+  "additionalIdentityAndCoverageVerification": {
+    "exitCode": 0,
+    "rawObjectComparisonsVerified": 64,
+    "changedRawObjects": 25,
+    "unchangedRawObjects": 39,
+    "tenReturnedPacketRangesCoverExactly25ChangedObjects": true,
+    "fourLineArticleInsertionReversesToPriorBytes": true,
+    "cuePartitions": 58,
+    "singletonMemberships": 56,
+    "parentRevision": "efa09caf67c230d1ef667abd46eb39c08fa46e4e",
+    "lastCandidateDeltaPaths": [
+      "docs/translation-batches/w53-adoption-closure-001.json",
+      "docs/translation-tracking.json"
+    ],
+    "lastTrackingDeltaValueEqual": true,
+    "lastProgressRawEqual": true,
+    "otherOmissionCounts": {
+      "89d2d3992c8d819f88fc499d391eee00b786cff3": {
+        "omittedOptionalLinks": [
+          1094,
+          646
+        ],
+        "omittedQuizExclusions": [
+          248,
+          132
+        ]
+      },
+      "cda518df5572e38021e868fa8a1515ead93064de": {
+        "omittedOptionalLinks": [
+          1094,
+          646
+        ],
+        "omittedQuizExclusions": [
+          248,
+          132
+        ]
+      }
+    },
+    "authorActualReturnedCoverage": [
+      {
+        "path": "grammar/causative-perspective.json",
+        "completeSourceObjectsReturned": 44,
+        "completeFinalRuLearnerFieldSetsReturned": 44,
+        "qualification": "Earlier pre-correction reads were not substituted for exact final-field returns."
+      },
+      {
+        "path": "grammar/hopes-wishes.json",
+        "completeSourceObjectsReturned": 20,
+        "completeFinalRuLearnerFieldSetsReturned": 20,
+        "qualification": "Earlier pre-correction reads were not substituted for exact final-field returns."
+      }
+    ],
+    "recoveredReviewerProbe": "Prior inline probe exited1 because it assumed ruEvents exerciseIndexes; real field is halfOpenExerciseRange. No candidate failure or mutation."
+  },
+  "finalChecks": {
+    "exitCode": 0,
+    "readingAccountingControlsPassed": 3,
+    "readingAccountingScriptRawSha256": "90477bd67243c807871ef24700fc7197e8e701aa975994e523370adb655af4af",
+    "historicalCommittedClosureExactlyReproduced": true,
+    "surface": {
+      "grammarSets": 31,
+      "exercises": 1023,
+      "articles": 23
+    },
+    "workingTreeStatus": "clean",
+    "HEAD": "cda518df5572e38021e868fa8a1515ead93064de",
+    "tree": "7fd05613c41aefe3506b9e971e43b4e2be68fe69",
+    "privateArtifactFinalization": "All final assertions passed after reviewer-only syntax and private-report newline corrections."
+  },
+  "controllerCanonicalGates": {
+    "c6253c9f-2d6e-4e31-93e1-e767dcd4ebf6": {
+      "eventRecordSha256": "a9290dbc275dcde01005bacab80aba47975630258da2bfa13828a30ba49ab624",
+      "type": "tool.execution_start",
+      "timestamp": "2026-12-13T07:02:53.008Z",
+      "ownerNativeSessionId": null,
+      "shellExecution": null
+    },
+    "05b655ea-855a-4f97-b6b1-8f0eb9d1b15d": {
+      "eventRecordSha256": "fa61bf3dc25137a779b9b587a8f9386de3c2972d4e0dd3cdce72e6d43692e0f3",
+      "type": "tool.execution_complete",
+      "timestamp": "2026-12-13T07:02:58.642Z",
+      "ownerNativeSessionId": null,
+      "shellExecution": {
+        "exitCode": 0
+      },
+      "returnedContentStringSha256": "db14b449595ccbcd5d1cb0b35339923684eb4fc201417d82a0f165c160f61c92"
+    },
+    "bde6eac0-26a6-4098-b8a7-49291da50470": {
+      "eventRecordSha256": "6fb014c3a1d1266e4b0ff8ca9172f7a4f34a46aa95bc4f4ffaaf299e7488c89e",
+      "type": "tool.execution_start",
+      "timestamp": "2026-12-13T07:03:20.150Z",
+      "ownerNativeSessionId": null,
+      "shellExecution": null
+    },
+    "70876784-b87d-48b6-99b7-dee642f53102": {
+      "eventRecordSha256": "ce668cd369451324132e0bfd452106b43bef48d9c629138ffd7b9355f9e3161f",
+      "type": "tool.execution_complete",
+      "timestamp": "2026-12-13T07:09:11.950Z",
+      "ownerNativeSessionId": null,
+      "shellExecution": {
+        "exitCode": 0
+      },
+      "returnedContentStringSha256": "06a5cfba8dafaff8b15b64d2b467cadd3e939201b67af99debe394e1c8edb92d",
+      "allSixGateExitCodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fullSuiteTests": 821
+    }
+  },
+  "reviewerShellExecutions": [
+    {
+      "startEventId": "24f15b0a-9392-400a-9021-b35ceba1cd79",
+      "completionEventId": "5462b4b6-7302-40fc-b425-dc22803927e9",
+      "startEventRecordSha256": "278412a328c983bb272af7db0da733e6ee2148eb9d69bf0c0abc323c574c9e0c",
+      "completionEventRecordSha256": "33671eba20e9a2a1d556054d5566b5080a4713a021a2ba9473058c9ec6a7a4ce",
+      "actualReturnedContentUtf8Sha256": "60aa59f7b507c7fdf1d033d40d604f1a0312fa797cf80f8643fc3f9fbb56e8ad",
+      "actualReturnedContentUtf8Bytes": 920,
+      "toolSuccess": true,
+      "shellExecution": {
+        "exitCode": 0
+      },
+      "truncationNoticeObserved": true,
+      "description": "Inspect exact snapshot, W53 net scope and closure tests",
+      "command": "git --no-pager status --short; git rev-parse HEAD 'HEAD^{tree}'; git --no-pager diff --stat 89d2d3992c8d819f88fc499d391eee00b786cff3 cda518df5572e38021e868fa8a1515ead93064de; git --no-pager diff --name-status 89d2d3992c8d819f88fc499d391eee00b786cff3 cda518df5572e38021e868fa8a1515ead93064de; Get-ChildItem docs\\translation-batches\\w53-* | Select-Object Name,Length; Get-Content tools\\test_w53_closure.py"
+    },
+    {
+      "startEventId": "a0e7ca2e-771a-48a8-aff9-907560bd41dd",
+      "completionEventId": "32bdb252-8185-4f6f-9632-c17687f28a87",
+      "startEventRecordSha256": "929c5812bf3d12e1384007c758756c3f9d29bcca135a77286cb5d8c16c6b4cf1",
+      "completionEventRecordSha256": "aa0e0e9c05095c04fc398609bef4f28b412ef6304e3a0ebf4ccaea7c9644abce",
+      "actualReturnedContentUtf8Sha256": "093c44bbb45dcf2cb41faef4a6f32f59635fba1d0018954d7b138c2863fc7846",
+      "actualReturnedContentUtf8Bytes": 2521,
+      "toolSuccess": true,
+      "shellExecution": {
+        "exitCode": 0
+      },
+      "truncationNoticeObserved": false,
+      "description": "List bounded net scope and W53 artifact sizes",
+      "command": "git --no-pager diff --name-status 89d2d3992c8d819f88fc499d391eee00b786cff3 HEAD; Get-ChildItem docs\\translation-batches\\w53-* | ForEach-Object { '{0} {1}' -f $_.Name,$_.Length }; (Get-Content tools\\test_w53_closure.py).Length"
+    },
+    {
+      "startEventId": "a0c604be-46e7-4111-87d2-b37cc8b0e2cc",
+      "completionEventId": "6185c2d4-289b-4711-b555-3c36be9f8131",
+      "startEventRecordSha256": "bb612e5a947cd1d86ed54cfc3fc81ab98f50dd3f33e6a9768a6f168d461c5520",
+      "completionEventRecordSha256": "2d38ac9c46cadbeac9a294ff2e4116c0c374a6f7808cae3995ad308571a7d9a8",
+      "actualReturnedContentUtf8Sha256": "232a634a9fe1317734bf0608330a00b1408074f9f7d6935de30d180d2abfdc79",
+      "actualReturnedContentUtf8Bytes": 13160,
+      "toolSuccess": true,
+      "shellExecution": {
+        "exitCode": 0
+      },
+      "truncationNoticeObserved": false,
+      "description": "Read dispositions, application and generator entry points",
+      "command": "Get-Content docs\\translation-batches\\w53-controller-resolution-001.json; Get-Content docs\\translation-batches\\w53-controller-resolution-002.json; Get-Content docs\\translation-batches\\w53-vocabulary-application-001.json; Get-Content docs\\translation-batches\\w53-span-changes.json; Get-Content tools\\build_manifest.py -Tail 65; Get-Content tools\\check_content_budget.py -Tail 45"
+    },
+    {
+      "startEventId": "de828d6d-f7fa-43ee-9867-c5d3b60289af",
+      "completionEventId": "be3b9df8-9c9b-40d0-94af-189990818f5d",
+      "startEventRecordSha256": "122942d4b2f611cf068579221f37c54a47723c287980a8475d79f621d099d60b",
+      "completionEventRecordSha256": "967fbea46abf8cd91631d0c79461e0868a88102c6694569e6d355ac215334c68",
+      "actualReturnedContentUtf8Sha256": "a07c36d28c6b7c556a29488f22c51029c92149acdfce0463c25107fd42c680bf",
+      "actualReturnedContentUtf8Bytes": 3307,
+      "toolSuccess": true,
+      "shellExecution": {
+        "exitCode": 0
+      },
+      "truncationNoticeObserved": false,
+      "description": "Independently run closure, hermetic W53 tests, structure and vocabulary checks",
+      "command": "@'\nimport os, sys, json, subprocess, hashlib, time\nfrom pathlib import Path\nout=Path(os.path.relpath(r'[local temporary path]\\w53-technical-evidence-001.json'))\nassert not out.exists()\ne={'schemaVersion':1,'candidate':'cda518df5572e38021e868fa8a1515ead93064de','tree':'7fd05613c41aefe3506b9e971e43b4e2be68fe69','base':'89d2d3992c8d819f88fc499d391eee00b786cff3','source':'d63eadfadc0f2615c8266870c5c8a3d61ddf273f','commands':[]}\ncommands=[['git','status','--porcelain=v1'],['git','merge-base','--is-ancestor',e['base'],e['candidate']],['python','-X','utf8','-B','docs\\\\translation-batches\\\\w53-closure-check.py','--revision',e['candidate'],'--contract-only'],['python','-X','utf8','-B','docs\\\\translation-batches\\\\w53-closure-check.py','--revision',e['candidate'],'--ledger'],['python','-X','utf8','-B','-c',\"import sys,unittest; from unittest.mock import patch; sys.path.insert(0,'tools');\\nwith patch('subprocess.Popen',side_effect=AssertionError('External processes including Git forbidden during hermetic test')):\\n import test_w53_closure\\n result=unittest.TextTestRunner(verbosity=1).run(unittest.defaultTestLoader.loadTestsFromModule(test_w53_closure))\\n sys.exit(not result.wasSuccessful())\"],['python','-X','utf8','-B','tools\\\\validate.py'],['python','-X','utf8','-B','tools\\\\grammar_vocabulary.py','check','--require-complete']]\nfor cmd in commands:\n start=time.monotonic(); p=subprocess.run(cmd,capture_output=True); row={'command':cmd,'exitCode':p.returncode,'seconds':round(time.monotonic()-start,3),'stdout':p.stdout.decode('utf-8'),'stderr':p.stderr.decode('utf-8'),'stdoutRawSha256':hashlib.sha256(p.stdout).hexdigest(),'stderrRawSha256':hashlib.sha256(p.stderr).hexdigest()}; e['commands'].append(row)\n print(json.dumps(row,ensure_ascii=False))\n out.write_text(json.dumps(e,ensure_ascii=False,indent=2)+'\\n',encoding='utf-8',newline='\\n')\nassert all(x['exitCode']==0 for x in e['commands'])\n'@ | python -X utf8 -B -"
+    },
+    {
+      "startEventId": "3eaf72c2-4c1e-4a1a-8a9e-d0f2749b3b70",
+      "completionEventId": "5e89a744-cea6-4c86-9068-9a43fec48817",
+      "startEventRecordSha256": "deb6579d3631b913611e283c1e1b6214e05ee6ca5c04cc4d073ed7cfdfcf514c",
+      "completionEventRecordSha256": "4ceaabfbe76959a695ac50da72a672da8326f73d557809472e5d43c3e1fae78c",
+      "actualReturnedContentUtf8Sha256": "6cb551bebf4e112e6b907675733745fb13a069c77b2a6d7e97bd74bf63c426f7",
+      "actualReturnedContentUtf8Bytes": 355,
+      "toolSuccess": true,
+      "shellExecution": {
+        "exitCode": 1
+      },
+      "truncationNoticeObserved": false,
+      "description": "Inspect receipt schemas and available private evidence names",
+      "command": "@'\nimport json\nfrom pathlib import Path\nnames=['scope','learner-coverage-001','learner-coverage-002','learner-provenance-001','author-provenance-001','vocabulary-proposal-002','reviewer-cues-002','grammar-reviewed-source']\nfor name in names:\n path=Path('docs/translation-batches/w53-'+('grammar-scope' if name=='scope' else name)+'.json'); obj=json.loads(path.read_bytes()); print(path.name)\n for k,v in obj.items():\n  print(k, (str(v)[:450] if not isinstance(v,(dict,list)) else ('list '+str(len(v))+' itemKeys='+str(list(v[0]) if v and isinstance(v[0],dict) else str(v[:2])[:120]) if isinstance(v,list) else 'dict '+str(len(v))+' keys='+str(list(v)[:15])))\n print()\nprint('Private artifact names:')\nfor p in Path(r'[local temporary path]').glob('w53-*'):\n print(p.name,p.stat().st_size)\n'@ | python -X utf8 -B -"
+    },
+    {
+      "startEventId": "2dfbd7e6-6361-418c-a3ca-7136e3eb6097",
+      "completionEventId": "445ba451-d0ef-4b45-a04a-16b00a5040ec",
+      "startEventRecordSha256": "50f4090a0a2a992fcd3ac04f47ca8355c1861b8c9e39a62d613fd84ad5adc08c",
+      "completionEventRecordSha256": "3e72355b3a0c0187998119aed95a7f541179171d3415ef27efd969f30e31c862",
+      "actualReturnedContentUtf8Sha256": "58ee37a7d55f0c4698c7f3c28920c27d5de5690cfa28d52b99b6c7e48f81527d",
+      "actualReturnedContentUtf8Bytes": 920,
+      "toolSuccess": true,
+      "shellExecution": {
+        "exitCode": 0
+      },
+      "truncationNoticeObserved": true,
+      "description": "Inspect evidence schemas and independently count actual reading omissions",
+      "command": "@'\nimport json,subprocess\nfrom pathlib import Path\nnames=['grammar-scope','learner-coverage-001','learner-coverage-002','learner-provenance-001','author-provenance-001','vocabulary-proposal-002','reviewer-cues-002']\nfor name in names:\n path=Path('docs/translation-batches/w53-'+name+'.json'); obj=json.loads(path.read_bytes()); print(path.name)\n for k,v in obj.items():\n  if isinstance(v,dict): s='dict '+str(len(v))+' keys='+str(list(v)[:15])\n  elif isinstance(v,list): s='list '+str(len(v))+' firstKeys='+str(list(v[0]) if v and isinstance(v[0],dict) else str(v[:2])[:120])\n  else: s=str(v)[:450]\n  print(k,s)\n print()\nprint('Private artifact names:')\nfor p in Path(r'[local temporary path]').glob('w53-*'):\n print(p.name,p.stat().st_size)\nprint('Reading-omission values:')\nfor rev in ['89d2d3992c8d819f88fc499d391eee00b786cff3','cda518df5572e38021e868fa8a1515ead93064de']:\n obj=json.loads(subprocess.check_output(['git','show',rev+':docs/translation-tracking.json']))\n rows=[{k:r[k] for k in ['path','omittedQuizReadings'] if k in r} for r in obj['records'] if r.get('omittedQuizReadings')]\n print(rev,json.dumps(rows,ensure_ascii=False))\n print('entries',sum(len(r['omittedQuizReadings']) for r in rows),'owners',len(rows))\n'@ | python -X utf8 -B -"
+    },
+    {
+      "startEventId": "0a91145b-0485-4e59-87a2-3e41352e26ef",
+      "completionEventId": "b1e20609-a0ee-4af3-b01b-2bf54d2162a3",
+      "startEventRecordSha256": "b301dad951b6a1448725fd638d7a68c1748413d3885d5d2cb894ce6527134d66",
+      "completionEventRecordSha256": "9ed47b8c42be08543f952a626131056185d73c6f677d4412d29781745966e731",
+      "actualReturnedContentUtf8Sha256": "1e9bea6b64de828dc8562179ee4da4f1b48ac2df2d7009db144ea76ea85b5000",
+      "actualReturnedContentUtf8Bytes": 9476,
+      "toolSuccess": true,
+      "shellExecution": {
+        "exitCode": 0
+      },
+      "truncationNoticeObserved": false,
+      "description": "Return compact receipt schemas and private artifact inventory",
+      "command": "@'\nimport json,subprocess\nfrom pathlib import Path\nfor name in ['grammar-scope','learner-coverage-001','learner-coverage-002','learner-provenance-001','author-provenance-001','vocabulary-proposal-002','reviewer-cues-002']:\n obj=json.loads(Path('docs/translation-batches/w53-'+name+'.json').read_bytes()); print(name, {k: (str(type(v).__name__)+':'+str(len(v)) if isinstance(v,(dict,list)) else str(v)[:80]) for k,v in obj.items()})\nprint('Private artifact names:')\nfor p in Path(r'[local temporary path]').glob('w53-*'):\n print(p.name,p.stat().st_size)\n'@ | python -X utf8 -B -"
+    },
+    {
+      "startEventId": "33316037-628d-4fec-81ed-7a12f2c2a50b",
+      "completionEventId": "846cdbf8-f756-4ebf-8af6-2485eefa978d",
+      "startEventRecordSha256": "2e03e2e95824488e96e2aa259c8e89597edf0347b5d5efe4125f4145b839b9f0",
+      "completionEventRecordSha256": "ede958b700052d9a699c1b11b0c726fb50b372cacae6bc8e2c9507d9f794ac41",
+      "actualReturnedContentUtf8Sha256": "21688c8ca3bb61193aa0e1c4727acc65c5218709a592e954cce15376ed46044f",
+      "actualReturnedContentUtf8Bytes": 2105,
+      "toolSuccess": true,
+      "shellExecution": {
+        "exitCode": 0
+      },
+      "truncationNoticeObserved": false,
+      "description": "Read exact baseline and candidate omitted-reading owner values",
+      "command": "@'\nimport json,subprocess\nfor rev in ['89d2d3992c8d819f88fc499d391eee00b786cff3','cda518df5572e38021e868fa8a1515ead93064de']:\n obj=json.loads(subprocess.check_output(['git','show',rev+':docs/translation-tracking.json']))\n rows=[{k:r[k] for k in ['path','omittedQuizReadings'] if k in r} for r in obj['records'] if r.get('omittedQuizReadings')]\n print(rev)\n for r in rows: print(json.dumps(r,ensure_ascii=False))\n print('entries',sum(len(r['omittedQuizReadings']) for r in rows),'owners',len(rows))\n'@ | python -X utf8 -B -"
+    },
+    {
+      "startEventId": "c827a7c1-bdfb-4230-a4af-b10e34ff94f7",
+      "completionEventId": "a2091490-cbd1-4526-8541-86932512f5e0",
+      "startEventRecordSha256": "b3d076fec7729212573b9d93d3e2300793695a84c484065329633c21763f57f2",
+      "completionEventRecordSha256": "f4d306fa74dd3118af274a802fbdf02a17e0ba51956f28e015acc0600c8c7ec4",
+      "actualReturnedContentUtf8Sha256": "ad551ef67d833d8103ae2447e48160ba70ec28cfc0779f0106bf02dff1aa6fa1",
+      "actualReturnedContentUtf8Bytes": 13696,
+      "toolSuccess": true,
+      "shellExecution": {
+        "exitCode": 0
+      },
+      "truncationNoticeObserved": false,
+      "description": "Read representative provenance and coverage structures without bulk learner text",
+      "command": "@'\nimport json\nfrom pathlib import Path\nroot=Path('docs/translation-batches')\nfor name,keys in [('learner-coverage-001',['bindings','readPackets','canonicalReadAudit','readRecovery','exerciseContextReads']),('learner-coverage-002',['bindings','rawExerciseComparison','changedCompleteContexts','actualNewReturnedPackets','articleDelta','originalsPreserved']),('author-provenance-001',['authorReturn','privateReport','sourceAndFinalRuExerciseCoverage','articleReturnedCoverage']),('vocabulary-proposal-002',['exercises'])]:\n d=json.loads((root/('w53-'+name+'.json')).read_bytes()); print(name)\n for k in keys:\n  v=d[k]; text=json.dumps(v[0] if isinstance(v,list) else v,ensure_ascii=False)\n  print(k, text[:2100], '[PREVIEW]' if len(text)>2100 else '')\n'@ | python -X utf8 -B -"
+    },
+    {
+      "startEventId": "f5f9bd8c-0549-40d4-96ac-41137c732c16",
+      "completionEventId": "cd781d46-7e26-45af-a6fe-3a8de87b4be3",
+      "startEventRecordSha256": "3c9d74b166345a05db53a5bac2d1eb7061f828cba3611a1968a85fa43d274d0f",
+      "completionEventRecordSha256": "ad4805f29861054bb8c8b4172ebb40f527878c83bee9500fc8d11e1b8763217b",
+      "actualReturnedContentUtf8Sha256": "f7d1e150528d01ac04f4094c1f1bba447c84e9455fa1ad893bd962a3ed025396",
+      "actualReturnedContentUtf8Bytes": 6572,
+      "toolSuccess": true,
+      "shellExecution": {
+        "exitCode": 0
+      },
+      "truncationNoticeObserved": false,
+      "description": "Read complete owner diff and controller-only correction history",
+      "command": "git --no-pager diff 89d2d3992c8d819f88fc499d391eee00b786cff3 HEAD -- articles/japanese-verb-foundations.md articles/passive-and-affected-participants.md articles/sentence-composition-and-text-grammar.md grammar/connected-text-grammar-intermediate.json; git --no-pager show --format=fuller --stat a302ea44983425549719ecf3bba3c460446cc161; git --no-pager show --format=fuller --stat cda518df5572e38021e868fa8a1515ead93064de"
+    },
+    {
+      "startEventId": "f6c54d56-462d-409f-94bc-75d56cbbf8f7",
+      "completionEventId": "b56971ba-7b62-41a9-8b97-2223605ded6f",
+      "startEventRecordSha256": "3107e444dcf5f290802644da3b87304967618cf3c0d5d11675872de8aca2abf2",
+      "completionEventRecordSha256": "5d74b00418bf2b5031bcfb4d44ba12990f6f3ef1257bcd4a09cdedbb98673a8e",
+      "actualReturnedContentUtf8Sha256": "0af66bd721ef580e0680141624753cb02f2a3965124ea9c876c7dfd33982f10f",
+      "actualReturnedContentUtf8Bytes": 916,
+      "toolSuccess": true,
+      "shellExecution": {
+        "exitCode": 0
+      },
+      "truncationNoticeObserved": false,
+      "description": "Locate exact canonical execution records without rereading learner text",
+      "command": "@'\nfrom pathlib import Path\nimport json\np=Path(r'[local temporary path]\\events.jsonl')\nids={'25b9469c-a2b4-4202-ba01-0b265661b513','665f58c1-73e0-4b8e-b20b-e289fd4f2eb8','f6b8bbcd-f0e5-4435-b5c1-213761a66d6f'}\nprint('Log available',p.exists())\nfound=[]\nif p.exists():\n for raw in p.open('rb'):\n  if any(i.encode() in raw for i in ids):\n   d=json.loads(raw)\n   if d.get('id') not in ids: continue\n   found.append(d['id']); print(d['id'],d.get('type'),list(d.get('data',{})), 'resultKeys', list(d.get('data',{}).get('result',{})) if isinstance(d.get('data',{}).get('result'),dict) else '')\nprint('Found',found)\n'@ | python -X utf8 -B -"
+    },
+    {
+      "startEventId": "eedaca80-638b-4403-ad1a-ec817b6cea41",
+      "completionEventId": "729ace10-dcd4-466a-b2d1-ef33f02cb952",
+      "startEventRecordSha256": "866327999728bf6ddc9dbaecff88964074018035ce27045ba4bd4855df57777d",
+      "completionEventRecordSha256": "1c0ed4990af73987cf6391ac1406286f26438715c303376fdb4c8e2f7f70ac57",
+      "actualReturnedContentUtf8Sha256": "e2c4b0f664d974049b2213c7065321986eaf1f094bae281c6ecc2fcbd10cccea",
+      "actualReturnedContentUtf8Bytes": 5490,
+      "toolSuccess": true,
+      "shellExecution": {
+        "exitCode": 0
+      },
+      "truncationNoticeObserved": false,
+      "description": "Recompute production metadata and verify vocabulary, tracking, scope and accounting",
+      "command": "@'\nimport os,sys,json,subprocess,hashlib,runpy,re,collections,time\nfrom pathlib import Path\nsys.path.insert(0,'tools')\nimport grammar_vocabulary as gv\nimport build_manifest as bm\nimport translation_progress as tp\nimport check_content_budget as cb\nprivate=Path(os.path.relpath(r'[local temporary path]'))\nep=private/'w53-technical-evidence-001.json'; evidence=json.loads(ep.read_bytes()); start=time.monotonic()\nbase=evidence['base']; rev=evidence['candidate']; source=evidence['source']; pin='a302ea44983425549719ecf3bba3c460446cc161'; old='b23022d19caa9739453b9cee68cde0dab6daa955'\nsha=lambda b:hashlib.sha256(b).hexdigest()\ndef blob(r,p): return subprocess.check_output(['git','show',r+':'+p])\ndef read(p): return json.loads(Path(p).read_bytes())\ncheck=runpy.run_path('docs/translation-batches/w53-closure-check.py')\nchanged=subprocess.check_output(['git','diff','--name-only','--no-renames',base,rev]).decode().splitlines()\nassert not check['outside_scope'](changed)\nassert not any(p.startswith(('kanji/','words/','strokes/')) for p in changed)\nbindings=[]\nfor p in check['REVIEWED_PATHS']:\n b=blob(rev,p); en=blob(source,p); assert b==blob(pin,p)==Path(p).read_bytes()\n bindings.append({'path':p,'ruRawSha256':sha(b),'sourceBlob':subprocess.check_output(['git','rev-parse',source+':'+p]).decode().strip(),'sourceRawSha256':sha(en),'sourceLfSha256':sha(en.replace(b'\\r\\n',b'\\n')),'sourceCRLF':en.count(b'\\r\\n'),'sourceLines':len(en.splitlines())})\nfor p in check['OWNERS']: assert not check['owner_errors'](p,blob(source,p),blob(base,p),blob(rev,p))\nassert blob(base,check['REUSED'])==blob(rev,check['REUSED'])==blob(check['W51_REVIEWED'],check['REUSED'])\noldtrack=json.loads(blob(base,'docs/translation-tracking.json')); track=read('docs/translation-tracking.json')\noldrows={r['path']:r for r in oldtrack['records']}; rows={r['path']:r for r in track['records']}\nchangedrows=[p for p in oldrows if oldrows[p]!=rows[p]]; newrows=[p for p in rows if p not in oldrows]\nassert set(changedrows)==set(check['OWNERS']) and newrows==list(check['NEW'])\nassert oldrows[check['REUSED']]==rows[check['REUSED']]\nassert {k:v for k,v in track.items() if k!='records'}=={k:v for k,v in oldtrack.items() if k!='records'}\ninvpath='docs/grammar-vocabulary-review.json'; before=json.loads(blob(base,invpath)); after=read(invpath)\nkey=lambda r:(r['file'],r['exerciseId'])\noldkeys={key(r) for r in before['records']}; priorrows=[r for r in after['records'] if key(r) in oldkeys]\nassert priorrows==before['records']; assert {k:v for k,v in before.items() if k!='records'}=={k:v for k,v in after.items() if k!='records'}\nproposal=read('docs/translation-batches/w53-vocabulary-proposal-002.json'); current=gv.corpus(Path('.')); lookup={key(r):r for r in after['records']}; expected_new=set(); rawchanged=[]; hashchanged=[]; counts=collections.Counter()\nfor p in check['SETS']:\n ru=read(p); en=json.loads(blob(source,p)); prev=json.loads(blob(old,p)); counts.update({'exercises':len(ru['exercises']),'constructions':len(ru['constructions']),'relationships':len(ru['relationships']),'groups':len(ru['introductionGroups'])})\n for a,b in zip(prev['exercises'],ru['exercises']):\n  if a!=b: rawchanged.append(b['id'])\n  if gv.context_hash(a)!=gv.context_hash(b): hashchanged.append(b['id'])\n for e in ru['exercises']:\n  counts.update({'spans':len(e['vocabulary']['spans']),'options':len(e['options']),'acceptedStrings':len(e['acceptedAnswers']),'extraOptions':len(e.get('additionalCorrectOptions',[])),'wordButtons':sum('word' in s for s in e['vocabulary']['spans'])})\nfor r in proposal['exercises']:\n k=key(r); assert k not in expected_new; expected_new.add(k); exercise=current[k]\n assert r['contextSha256']==gv.context_hash(exercise)\n vocab,exclusions=gv.annotations(exercise['prompt'],r['segments']); assert vocab==exercise['vocabulary']\n expected={'file':k[0],'exerciseId':k[1],'promptSha256':gv.prompt_hash(exercise['prompt']),'contextSha256':gv.context_hash(exercise),'status':'reviewed','vocabularySha256':gv.digest(vocab),'reviewer':proposal['reviewer'],'notes':r['notes'],'exclusions':exclusions}\n assert lookup[k]==expected\nassert expected_new==set(lookup)-oldkeys and len(expected_new)==64\nassert len(rawchanged)==25 and len(hashchanged)==24\nmanifest=bm.build_manifest(Path('.')); manifestbytes=(json.dumps(manifest,ensure_ascii=False,indent=1,sort_keys=True)+'\\n').encode(); assert manifestbytes==Path('manifest.json').read_bytes()==blob(rev,'manifest.json')\nprogress=tp.current_report(Path('docs/translation-batches/w1-en-6af98cb-inventory.json'),Path('docs/translation-batches/w1-en-d63eadf-inventory.json'),Path('docs/translation-tracking.json'),Path('.').resolve())\nprogressbytes=(json.dumps(progress,ensure_ascii=False,indent=1,sort_keys=True)+'\\n').encode(); assert progressbytes==Path('docs/translation-progress.json').read_bytes()==blob(rev,'docs/translation-progress.json')\nbudget=cb.check(Path('.'),cb.archive_names(Path('.')))\nreceipt=read('docs/translation-batches/w53-adoption-verification-001.json'); assert budget==receipt['budgetAfterManifestGeneration']\naccounting={'entries':len(progress['entries']),'statuses':dict(collections.Counter(x['status'] for x in progress['entries'])),'adopted':sum(x['adopted'] for x in progress['entries']),'checkpointReady':progress['checkpointReady']}\nassert accounting['statuses']==receipt['accounting']['statuses']; assert accounting['adopted']==7694\nreadingowners=[]\nfor p,r in oldrows.items():\n if r.get('omittedQuizReadings'):\n  assert r==rows[p]; before_raw=blob(base,p); assert before_raw==blob(rev,p)\n  readingowners.append({'path':p,'omittedQuizReadings':r['omittedQuizReadings'],'rawSha256':sha(before_raw)})\nreadings=sum(len(v) for r in readingowners for v in r['omittedQuizReadings'].values()); categories=sum(len(r['omittedQuizReadings']) for r in readingowners)\nassert (readings,categories,len(readingowners))==(14,13,12)\nadj=private/'w53-adoption-accounting-adjudication-001.json'; a=json.loads(adj.read_bytes()); assert sha(adj.read_bytes())=='3361fc8a8217a11f6fe5cd3df5fb1af1faa6c0dd369cc2d9f567f8ed6c40553a'\nassert a['correctedBefore']==a['correctedAfter']==[readings,len(readingowners)]\nassert [{'path':r['path'],'omittedQuizReadings':r['omittedQuizReadings'],'rawSha256':r['runtimeRawSha256']} for r in a['owners']]==readingowners\nflags=[]\n# Inspect decoded string values, not JSON-escaped Windows-relative paths; only new occurrences versus baseline.\npattern=re.compile(r'(?<![A-Za-z0-9_])(?:[A-Za-z]:[\\\\/]|\\\\\\\\[^\\\\\\s]+\\\\|/(?:Users|home|tmp|var/tmp)/)')\ndef strings(x):\n if isinstance(x,str): yield x\n elif isinstance(x,list):\n  for v in x: yield from strings(v)\n elif isinstance(x,dict):\n  for k,v in x.items(): yield k; yield from strings(v)\nfor p in changed:\n b=blob(rev,p)\n try: oldb=blob(base,p)\n except subprocess.CalledProcessError: oldb=b''\n if p.endswith('.json'):\n  vals=collections.Counter(strings(json.loads(b))); prior=collections.Counter(strings(json.loads(oldb))) if oldb else collections.Counter()\n  new=vals-prior\n else:\n  new=collections.Counter(b.decode().splitlines())-collections.Counter(oldb.decode().splitlines())\n for s in new:\n  if pattern.search(s): flags.append({'path':p,'value':s[:150]})\nassert not flags,flags\nsummary={'exitCode':0,'seconds':round(time.monotonic()-start,3),'netChangedPaths':changed,'runtimeSourceBindings':bindings,'changedOldTrackingRows':changedrows,'appendedTrackingRows':newrows,'reuseTrackingEqual':True,'vocabulary':{'oldRecords':len(priorrows),'newRecords':len(expected_new),'total':len(after['records']),'oldRelativeOrderAndEnvelopeEqual':True,'all64ProposalSegmentsAndInventoryRecordsExact':True,'rawObjectChanges':len(rawchanged),'contextHashChanges':len(hashchanged)},'counts':dict(counts),'manifest':{'rawSha256':sha(manifestbytes),'bytes':len(manifestbytes),'contentVersion':manifest['contentVersion'],'productionRawEqual':True},'progress':{'rawSha256':sha(progressbytes),'bytes':len(progressbytes),'productionRawEqual':True,'accounting':accounting},'budgetAfterManifestEquality':budget,'readingAccounting':{'strings':readings,'categories':categories,'owners':readingowners,'privateAdjudicationHash':sha(adj.read_bytes()),'privateAdjudicationVerified':True,'pendingCommittedFinalDelta':True},'introducedAbsolutePathFlags':flags}\nevidence['independentInMemoryVerification']=summary; ep.write_text(json.dumps(evidence,ensure_ascii=False,indent=2)+'\\n',encoding='utf-8',newline='\\n')\nprint(json.dumps({k:v for k,v in summary.items() if k not in ('runtimeSourceBindings','readingAccounting','netChangedPaths')},ensure_ascii=False,indent=2)); print('Reading omissions:14strings/13categories/12owners; all12 rows and raw cards equal; proposed adjudication verified.')\n'@ | python -X utf8 -B -"
+    },
+    {
+      "startEventId": "9d21e20b-fc55-4e81-a9a2-4b34658c4784",
+      "completionEventId": "477cf72d-a97a-4b02-bd5a-18177e677bfe",
+      "startEventRecordSha256": "e096caf26a2f7717f5a2889ac089d9bcda0adedad96c6676217803f124024307",
+      "completionEventRecordSha256": "0b7af4f1cef4d8e6a41467d25af6b77f3b016a12da291f31a26d3795073f242f",
+      "actualReturnedContentUtf8Sha256": "4006a66f23bf413295f95921e487bd909c1d5dea1b3ea4f5b701ec8250fdb1ca",
+      "actualReturnedContentUtf8Bytes": 1795,
+      "toolSuccess": true,
+      "shellExecution": {
+        "exitCode": 0
+      },
+      "truncationNoticeObserved": false,
+      "description": "Read canonical provenance entry structure for independent hash validation",
+      "command": "@'\nimport json\nfrom pathlib import Path\nroot=Path('docs/translation-batches')\nfor name,keys in [('learner-provenance-001',['completePacketReturns','freshSourceReturns']),('learner-coverage-002',['rawExerciseComparison']),('author-provenance-001',['sourceAndFinalRuExerciseCoverage'])]:\n d=json.loads((root/('w53-'+name+'.json')).read_bytes())\n for k in keys:\n  v=d[k][0]\n  if k=='sourceAndFinalRuExerciseCoverage': print(name,k,list(v)); continue\n  print(name,k,json.dumps(v,ensure_ascii=False)[:3000])\n'@ | python -X utf8 -B -"
+    },
+    {
+      "startEventId": "9a08f147-3834-44f0-9013-d028d6bcd954",
+      "completionEventId": "997de854-9333-41f6-bff3-1293a9432570",
+      "startEventRecordSha256": "9f6b1d35f5aea563162dcdbdc625d0e1d7311a66a6321df3449dcd8d7e99c362",
+      "completionEventRecordSha256": "79ba5f79bbf12adc4482406b19c3ce4a61f85914a171221bd9ac3570253dd1d6",
+      "actualReturnedContentUtf8Sha256": "9762a598954f3126b51858df6a2e2ab031363b41e59fe06a4bedd3b5fcf16399",
+      "actualReturnedContentUtf8Bytes": 947,
+      "toolSuccess": true,
+      "shellExecution": {
+        "exitCode": 0
+      },
+      "truncationNoticeObserved": false,
+      "description": "Audit canonical returned evidence, original reports and real historical failure",
+      "command": "@'\nimport os,json,re,hashlib,subprocess,collections,runpy,sys\nfrom pathlib import Path\nprivate=Path(os.path.relpath(r'[local temporary path]')); ep=private/'w53-technical-evidence-001.json'; evidence=json.loads(ep.read_bytes()); sha=lambda b:hashlib.sha256(b).hexdigest()\nprovs={n:json.loads(Path('docs/translation-batches/w53-'+n+'.json').read_bytes()) for n in ['author-provenance-001','author-provenance-002','learner-provenance-001','learner-provenance-002']}\nrecords=[]\ndef walk(x,origin):\n if isinstance(x,dict):\n  if 'completionEventId' in x or ('eventId' in x and 'completionEventRecordSha256' in x): records.append((origin,x))\n  for v in x.values(): walk(v,origin)\n elif isinstance(x,list):\n  for v in x: walk(v,origin)\nfor n,d in provs.items(): walk(d,n)\nids={r.get('completionEventId',r.get('eventId')) for _,r in records}|{r['startEventId'] for _,r in records if 'startEventId' in r}\nevents={}; starts={}; gate_candidates=[]\nfor raw in (private.parent/'events.jsonl').open('rb'):\n d=json.loads(raw); data=d.get('data',{})\n if d.get('id') in ids: events[d['id']]=(d,raw.rstrip(b'\\r\\n'))\n if d.get('type')=='tool.execution_start':\n  starts[data.get('toolCallId')]=d\n elif d.get('type')=='tool.execution_complete':\n  s=starts.get(data.get('toolCallId'),{}); args=s.get('data',{}).get('arguments',{})\n  cmd=args.get('command','') if isinstance(args,dict) else ''\n  if d.get('timestamp','')>'2026-12-13T06:55:00' and ('grammar_vocabulary.py' in cmd or 'w53-final-gate' in cmd):\n   gate_candidates.append({'start':s,'completion':d})\nassert ids<=set(events),(ids-set(events))\npackets=[]; counts=collections.Counter()\nfor origin,r in records:\n ident=r.get('completionEventId',r.get('eventId')); d,raw=events[ident]; data=d['data']; content=data['result']['content']; counts[origin]+=1\n assert sha(raw)==r['completionEventRecordSha256'],(origin,ident,'record')\n expected=r.get('returnedContentStringSha256',r.get('decodedContentUtf8Sha256'))\n if expected: assert sha(content.encode())==expected,(origin,ident,'content')\n expectedlen=r.get('returnedContentStringBytes',r.get('decodedContentUtf8Bytes'))\n if expectedlen: assert len(content.encode())==expectedlen,(origin,ident,'length')\n if 'shellExecution' in r: assert data.get('shellExecution')==r['shellExecution'],(origin,ident,'shell')\n if 'success' in r: assert data['success']==r['success']\n if 'ownerNativeSessionId' in r: assert data.get('ownerNativeSessionId')==r['ownerNativeSessionId']\n if 'startEventRecordSha256' in r: assert sha(events[r['startEventId']][1])==r['startEventRecordSha256']\n if 'packetId' in r:\n  m=re.search(r'^PACKET ([^;]+); chars=(\\d+); utf8sha256=([a-f0-9]{64})\\n(.*?)\\nEND PACKET \\1(?:\\n|$)',content,re.S)\n  assert m,(origin,ident,'complete marker')\n  name,n,digest,body=m.groups(); lf=body.replace('\\r\\n','\\n'); assert name==r['packetId'] and len(lf)==int(n) and sha(lf.encode())==digest\n  assert sha(body.encode())==r['returnedPayloadRawSha256'] and digest==r.get('returnedPayloadLfSha256',r.get('payloadLfSha256'))\n  assert body.count('\\r\\n')==r['returnedPayloadCrlfCount']; assert data['success'] and data.get('shellExecution',{}).get('exitCode')==0\n  packets.append({'origin':origin,'packetId':name,'eventId':ident,'rawPayloadSha256':sha(body.encode()),'lfPayloadSha256':digest,'chars':int(n),'CRLF':body.count('\\r\\n')})\nfor name in ['learner-provenance-001','learner-provenance-002']:\n for a in provs[name]['artifacts']:\n  b=Path(a['path']).read_bytes(); assert len(b)==a['rawBytes'] and sha(b)==a['rawSha256']\n# Complete report stdout really included the corresponding report, separately from wrapper hash.\nfor n,filename in [('learner-provenance-001','w53-learner-review-001.md'),('learner-provenance-002','w53-learner-recheck-002.md')]:\n r=provs[n]['reportReturn']; c=events[r['completionEventId']][0]['data']['result']['content']; report=Path('docs/translation-batches',filename).read_text(encoding='utf-8'); assert report.rstrip() in c.replace('\\r\\n','\\n')\n# The author's original report survives as an exact prefix, not a rewritten replacement.\na=provs['author-provenance-001']; report=(private/'w53-author-report.md').read_bytes(); assert sha(report[:a['privateReport']['rawBytes']])==a['privateReport']['rawSha256']; assert sha(report)==provs['author-provenance-002']['privateReportRawSha256']\n# Independently reproduce historical red and current green with the final checker, no file mutation.\ncmd=['python','-X','utf8','-B','docs\\\\translation-batches\\\\w53-closure-check.py','--revision','098a80e13a48e1f57e13e59ee8d5910fb92d1bd0']\np=subprocess.run(cmd,capture_output=True); assert p.returncode==1; result=json.loads(p.stdout); assert any('missing reason/finding' in e for e in result['errors'])\nevidence['commands'].append({'command':cmd,'exitCode':p.returncode,'expectedExitCode':1,'stdout':p.stdout.decode(),'stderr':p.stderr.decode(),'stdoutRawSha256':sha(p.stdout),'stderrRawSha256':sha(p.stderr)})\ndelta=subprocess.check_output(['git','diff','--name-only','098a80e13a48e1f57e13e59ee8d5910fb92d1bd0','a302ea44983425549719ecf3bba3c460446cc161']).decode().splitlines(); assert set(delta)=={'docs/translation-batches/w53-span-changes.json','tools/test_w53_closure.py'}\n# Full suite and six controller gate logs: audit outputs rather than rerun the historical 821 suite.\ngates=json.loads(Path('docs/translation-batches/w53-adoption-verification-001.json').read_bytes())['commands']; gate_logs=[]\nfor i,g in enumerate(gates):\n b=(private/f'w53-final-gate-001-{i}.log').read_bytes(); assert sha(b)==g['capturedOutputRawSha256'] and len(b)==g['capturedOutputRawBytes']; gate_logs.append({'index':i,'command':g['command'],'capturedOutputRawSha256':sha(b),'bytes':len(b)})\nevidence['canonicalProvenanceAudit']={'exitCode':0,'recordCounts':dict(counts),'uniqueEventRecordsVerified':len(events),'returnedPacketCount':len(packets),'packets':packets,'allReferencedIndependentArtifactsRawMatch':True,'bothLearnerReportsObservedInCanonicalStdout':True,'originalAuthorReportPrefixPreserved':True,'authorRuntimeNotChangedByControllerRegistryFix':True,'controllerFixPaths':delta,'historicalAuthorClosureReproducedExit1':result,'controllerGateLogHashesVerified':gate_logs,'gateExecutionCandidates':len(gate_candidates),'limit':'Canonical records and complete packet markers/hashes were mechanically audited; no new semantic review or model-family attribution.'}\nep.write_text(json.dumps(evidence,ensure_ascii=False,indent=2)+'\\n',encoding='utf-8',newline='\\n')\nprint(json.dumps({'recordCounts':dict(counts),'uniqueEventRecordsVerified':len(events),'returnedPackets':len(packets),'packetCRLFCounts':dict(collections.Counter(x['CRLF'] for x in packets)),'historicalClosureExit':p.returncode,'historicalErrors':result['errors'],'controllerFixPaths':delta,'controllerGateLogsVerified':len(gate_logs),'gateExecutionCandidates':len(gate_candidates),'allAssertionsPassed':True},ensure_ascii=False,indent=2))\n'@ | python -X utf8 -B -"
+    },
+    {
+      "startEventId": "26db8fae-ac9e-4e9e-af35-b4d28e9910e3",
+      "completionEventId": "96dacd95-d298-4c63-ae43-5d4d45f0f42c",
+      "startEventRecordSha256": "a8d6f77ba7d97bc3abdb0f042ada235880bc55d98964676ac58284bb0adb128f",
+      "completionEventRecordSha256": "da1330baca4b056a08c080a888781e2b749a21e681459923db2441342697a411",
+      "actualReturnedContentUtf8Sha256": "d7556304bcbfd00f6c07bc553b07f815c54ac28dcf6fdfab901c3cdcb96038bb",
+      "actualReturnedContentUtf8Bytes": 3149,
+      "toolSuccess": true,
+      "shellExecution": {
+        "exitCode": 0
+      },
+      "truncationNoticeObserved": false,
+      "description": "Inspect exact author return framing to verify claimed completeness",
+      "command": "@'\nimport json\nfrom pathlib import Path\nroot=Path('docs/translation-batches'); a=json.loads((root/'w53-author-provenance-001.json').read_bytes()); ids={a['sourceAndFinalRuExerciseCoverage'][0][k][0]['completionEventId'] for k in ['sourceEvents','ruEvents']}\np=Path(r'[local temporary path]\\events.jsonl')\nfor raw in p.open('rb'):\n d=json.loads(raw)\n if d.get('id') in ids:\n  c=d['data']['result']['content']; print(d['id']); print('BEGIN',repr(c[:850])); print('END',repr(c[-220:]))\n'@ | python -X utf8 -B -"
+    },
+    {
+      "startEventId": "2643a919-794e-44b3-b869-24a25ca7d964",
+      "completionEventId": "61c78406-a793-4f03-b90e-5cfcce82b870",
+      "startEventRecordSha256": "0d1cf813244b9db999f4075ea43e18c8d9681870e3fafee0165ffe8f32b10fa3",
+      "completionEventRecordSha256": "041672e74ae578cbc1293165c5dabdb079b86ffca0d62c44e3aa0fbafe5c176a",
+      "actualReturnedContentUtf8Sha256": "e76f4cf99941797c6df44d248c171a5f1bfb25d5cad4511f0986ab02b050c979",
+      "actualReturnedContentUtf8Bytes": 143,
+      "toolSuccess": true,
+      "shellExecution": {
+        "exitCode": 1
+      },
+      "truncationNoticeObserved": false,
+      "description": "Verify raw reviewed deltas, exact packet coverage and author returned object completeness",
+      "command": "@'\nimport os,json,re,hashlib,subprocess,collections,sys\nfrom pathlib import Path\nsys.path.insert(0,'tools'); import grammar_vocabulary as gv\nprivate=Path(os.path.relpath(r'[local temporary path]')); ep=private/'w53-technical-evidence-001.json'; evidence=json.loads(ep.read_bytes()); sha=lambda b:hashlib.sha256(b).hexdigest()\nblob=lambda r,p:subprocess.check_output(['git','show',r+':'+p]); old='b23022d19caa9739453b9cee68cde0dab6daa955'; pin='a302ea44983425549719ecf3bba3c460446cc161'; rev=evidence['candidate']; source=evidence['source']; base=evidence['base']\ncoverage=json.loads(Path('docs/translation-batches/w53-learner-coverage-002.json').read_bytes())\ndef raw_objects(b):\n text=b.decode(); pos=re.search(r'\"exercises\"\\s*:\\s*\\[',text).end(); dec=json.JSONDecoder(); rows=[]\n while True:\n  while text[pos] in ' \\r\\n\\t,': pos+=1\n  if text[pos]==']': return rows\n  obj,end=dec.raw_decode(text,pos); rows.append((obj,text[pos:end].encode())); pos=end\nraw_by={}; changed=[]; unchanged=[]\nfor p in ['grammar/causative-perspective.json','grammar/hopes-wishes.json']:\n a=raw_objects(blob(old,p)); b=raw_objects(blob(pin,p)); assert len(a)==len(b)\n for i,((x,xb),(y,yb)) in enumerate(zip(a,b)):\n  assert x['id']==y['id']; raw_by[(p,y['id'])]=(sha(xb),sha(yb),xb==yb,i)\n  (unchanged if xb==yb else changed).append(y['id'])\nfor row in coverage['rawExerciseComparison']:\n before,after,equal,index=raw_by[(row['file'],row['exerciseId'])]; assert (before,after,equal,index)==(row['previousRawObjectSha256'],row['rawObjectSha256'],row['rawBytesEqual'],row['physicalIndex'])\nassert len(changed)==25 and len(unchanged)==39\npacket_indices=collections.defaultdict(set)\nfor p in coverage['actualNewReturnedPackets']:\n _,stem,bounds=p['packetId'].split(':'); lo,hi=map(int,bounds.split('-')); packet_indices['grammar/'+stem+'.json'].update(range(lo,hi))\nassert {(r['file'],r['index']) for r in coverage['changedCompleteContexts']}=={(p,i) for p,indices in packet_indices.items() for i in indices}\narticle='articles/making-letting-and-being-made-to-act.md'; lines=blob(pin,article).splitlines(keepends=True); insert=b''.join(lines[212:216]); assert sha(insert)==coverage['articleDelta']['insertedRawSha256']; assert b''.join(lines[:212]+lines[216:])==blob(old,article)\n# Four owner/reuse bytes unchanged between initial learner review and accepted learner revision.\nfor r in coverage['carriedArticlesAndOwners']:\n p=r['path'] if 'path' in r else r['file']; assert blob(old,p)==blob(pin,p)\n# Source count and accepted cue shape are independently summed from stored sets.\npartitions=[]\nfor p in ['grammar/causative-perspective.json','grammar/hopes-wishes.json']:\n en=json.loads(blob(source,p)); ru=json.loads(blob(rev,p)); enparts=collections.defaultdict(set); rparts=collections.defaultdict(set)\n for x in en['exercises']: enparts[x['translation']].add(x['id'])\n for x in ru['exercises']: rparts[x['translation']].add(x['id'])\n assert set(map(frozenset,enparts.values()))==set(map(frozenset,rparts.values())); partitions.extend(rparts.values())\nassert len(partitions)==58 and sum(len(s)==1 for s in partitions)==56\n# The last candidate change only changes tracking formatting, and adds the historical closure output.\nparent=subprocess.check_output(['git','rev-parse',rev+'^']).decode().strip(); parentdelta=subprocess.check_output(['git','diff','--name-only',parent,rev]).decode().splitlines(); assert set(parentdelta)=={'docs/translation-tracking.json','docs/translation-batches/w53-adoption-closure-001.json'}\nassert json.loads(blob(parent,'docs/translation-tracking.json'))==json.loads(blob(rev,'docs/translation-tracking.json'))\nassert blob(parent,'docs/translation-progress.json')==blob(rev,'docs/translation-progress.json')\n# Other omission totals retain the list-item/owner unit, unlike nested readings.\nomission_totals={}\nfor r in [base,rev]:\n d=json.loads(blob(r,'docs/translation-tracking.json')); omission_totals[r]={k:[sum(len(x.get(k,[])) for x in d['records']),sum(bool(x.get(k)) for x in d['records'])] for k in ['omittedOptionalLinks','omittedQuizExclusions']}\nassert omission_totals[base]==omission_totals[rev]\n# Author full-source objects and rendered final learner fields actually occur in their returned chunks.\nauthor=json.loads(Path('docs/translation-batches/w53-author-provenance-001.json').read_bytes()); ids={e['completionEventId'] for row in author['sourceAndFinalRuExerciseCoverage'] for typ in ['sourceEvents','ruEvents'] for e in row[typ]}; found={}; gate=[]; starts={}\nfor raw in (private.parent/'events.jsonl').open('rb'):\n e=json.loads(raw); d=e.get('data',{})\n if e.get('id') in ids: found[e['id']]=d['result']['content']\n if e.get('type')=='tool.execution_start': starts[d['toolCallId']]=e\n elif e.get('type')=='tool.execution_complete':\n  s=starts.get(d.get('toolCallId'),{}); args=s.get('data',{}).get('arguments',{}); cmd=args.get('command','') if isinstance(args,dict) else ''\n  if 'w53-final-gate-001-' in cmd and e.get('timestamp','')>'2026-12-13T06:55:00' and not cmd.startswith(\"@'\\nimport os,json,re\"):\n   gate.append({'startId':s['id'],'completionId':e['id'],'success':d.get('success'),'shellExecution':d.get('shellExecution'),'command':cmd,'output':d.get('result',{}).get('content','')})\nauthor_counts=[]\nfor row in author['sourceAndFinalRuExerciseCoverage']:\n en=json.loads(blob(source,row['path']))['exercises']; ru=json.loads(blob(author['authorRevision'],row['path']))['exercises']; seen_en=set(); seen_ru=set()\n for r in row['sourceEvents']:\n  text=found[r['completionEventId']]; actual={int(m.group(1)):json.loads(m.group(2)) for m in re.finditer(r'^(\\d+) (\\{[^\\n]*\\})$',text,re.M)}\n  for i in r['exerciseIndexes']: assert actual[i]==en[i]; seen_en.add(i)\n for r in row['ruEvents']:\n  text=found[r['completionEventId']]\n  for i in r['exerciseIndexes']:\n   x=ru[i]; marker=str(i)+' '+x['id']+'\\n'; assert marker in text; chunk=text.split(marker,1)[1]; chunk=re.split(r'\\n\\d+ [^\\n]+\\n',chunk,1)[0]\n   for k in ['prompt','translation','evidence','explanation']: assert x[k] in chunk,(row['path'],i,k)\n   assert ' | '.join(x['acceptedAnswers']) in chunk\n   for opt in x['options']: assert opt['label'] in chunk and opt['rationale'] in chunk\n   for span in x['vocabulary']['spans']: assert all(span[k] in chunk for k in ['text','reading','headword','gloss'])\n   seen_ru.add(i)\n assert seen_en==seen_ru==set(range(len(en))); author_counts.append({'path':row['path'],'completeSourceObjectsReturned':len(seen_en),'completeRuLearnerFieldSetsReturned':len(seen_ru)})\nsummary={'exitCode':0,'rawObjectComparisonsVerified':64,'changedRawObjects':25,'unchangedRawObjects':39,'tenReturnedPacketRangesCoverExactly25ChangedObjects':True,'fourLineArticleInsertionReversesToPriorBytes':True,'cuePartitions':58,'singletonMemberships':56,'parentRevision':parent,'lastCandidateDeltaPaths':parentdelta,'lastTrackingDeltaValueEqual':True,'lastProgressRawEqual':True,'otherOmissionCounts':omission_totals,'authorActualReturnedCoverage':author_counts,'controllerFullGateExecutionsFound':len(gate)}\nevidence['additionalIdentityAndCoverageVerification']=summary\n# Save exact historical commands only with local absolute path strings sanitized.\nfor g in gate:\n g['command']=re.sub(r'C:[^\\n\\\"\\']*?(?=w53-final-gate)', '[local temporary path]\\\\\\\\',g['command'])\nevidence['controllerGateExecutionAudit']=gate\nep.write_text(json.dumps(evidence,ensure_ascii=False,indent=2)+'\\n',encoding='utf-8',newline='\\n'); print(json.dumps(summary,ensure_ascii=False,indent=2))\n'@ | python -X utf8 -B -"
+    },
+    {
+      "startEventId": "c42a6137-36bf-4389-a14f-a5070d6853e3",
+      "completionEventId": "fa48c984-8552-4026-b0a1-f71ffc18f57e",
+      "startEventRecordSha256": "fba98b8416d6dfd770ffa0e0fbb65af90be62f0a502d704256f923cfdc943f55",
+      "completionEventRecordSha256": "d4effec6ad982f3b6268a45626165ef67f2b56f839d38a96a4af6389c41db83a",
+      "actualReturnedContentUtf8Sha256": "aeb02a008ac54d5146b8e7f707d7e103e4c41db5147baf4e7d12aafdbfc1b747",
+      "actualReturnedContentUtf8Bytes": 3853,
+      "toolSuccess": true,
+      "shellExecution": {
+        "exitCode": 0
+      },
+      "truncationNoticeObserved": false,
+      "description": "Resolve actual source and final-Russian coverage range field names",
+      "command": "@'\nimport json\nfrom pathlib import Path\nx=json.loads(Path('docs/translation-batches/w53-author-provenance-001.json').read_bytes())\nfor row in x['sourceAndFinalRuExerciseCoverage']:\n for typ in ['sourceEvents','ruEvents']:\n  print(row['path'],typ,[(r['description'],{k:v for k,v in r.items() if 'ndex' in k or 'ange' in k}) for r in row[typ]])\n'@ | python -X utf8 -B -"
+    },
+    {
+      "startEventId": "1fd64c48-b80c-4df4-b181-35780e759a99",
+      "completionEventId": "f187a863-cec2-411f-b6c3-9aa994d80b70",
+      "startEventRecordSha256": "b427e21497d87bcaa1bb0d6f474b612c59259c28dd3ecd749df65de5c4a896d0",
+      "completionEventRecordSha256": "c1f16e794b7e02ad7e2ca0a9c1a3750529d7643f5c7dd8969a56dbc9310ebe69",
+      "actualReturnedContentUtf8Sha256": "33348be9e470cd997a8f1bcc31cbb3e353b95e8adeea2e3cf40b44d7c10ef1da",
+      "actualReturnedContentUtf8Bytes": 1823,
+      "toolSuccess": true,
+      "shellExecution": {
+        "exitCode": 0
+      },
+      "truncationNoticeObserved": false,
+      "description": "Verify real raw-object and author field coverage using observed range schema",
+      "command": "@'\nimport os,json,re,hashlib,subprocess,collections,sys\nfrom pathlib import Path\nprivate=Path(os.path.relpath(r'[local temporary path]')); ep=private/'w53-technical-evidence-001.json'; evidence=json.loads(ep.read_bytes()); sha=lambda b:hashlib.sha256(b).hexdigest(); blob=lambda r,p:subprocess.check_output(['git','show',r+':'+p]); old='b23022d19caa9739453b9cee68cde0dab6daa955'; pin='a302ea44983425549719ecf3bba3c460446cc161'; rev=evidence['candidate']; source=evidence['source']; base=evidence['base']\ncoverage=json.loads(Path('docs/translation-batches/w53-learner-coverage-002.json').read_bytes())\ndef raw_objects(b):\n text=b.decode(); pos=re.search(r'\"exercises\"\\s*:\\s*\\[',text).end(); dec=json.JSONDecoder(); rows=[]\n while True:\n  while text[pos] in ' \\r\\n\\t,': pos+=1\n  if text[pos]==']': return rows\n  obj,end=dec.raw_decode(text,pos); rows.append((obj,text[pos:end].encode())); pos=end\nraw_by={}; changed=[]; unchanged=[]; partitions=[]\nfor p in ['grammar/causative-perspective.json','grammar/hopes-wishes.json']:\n a=raw_objects(blob(old,p)); b=raw_objects(blob(pin,p)); assert len(a)==len(b)\n for i,((x,xb),(y,yb)) in enumerate(zip(a,b)):\n  assert x['id']==y['id']; raw_by[(p,y['id'])]=(sha(xb),sha(yb),xb==yb,i); (unchanged if xb==yb else changed).append(y['id'])\n en=json.loads(blob(source,p)); ru=json.loads(blob(rev,p)); enparts=collections.defaultdict(set); rparts=collections.defaultdict(set)\n for x in en['exercises']: enparts[x['translation']].add(x['id'])\n for x in ru['exercises']: rparts[x['translation']].add(x['id'])\n assert set(map(frozenset,enparts.values()))==set(map(frozenset,rparts.values())); partitions.extend(rparts.values())\nfor row in coverage['rawExerciseComparison']:\n assert raw_by[(row['file'],row['exerciseId'])]==(row['previousRawObjectSha256'],row['rawObjectSha256'],row['rawBytesEqual'],row['physicalIndex'])\nassert len(changed)==25 and len(unchanged)==39 and len(partitions)==58 and sum(len(s)==1 for s in partitions)==56\npacket_indices=collections.defaultdict(set)\nfor p in coverage['actualNewReturnedPackets']:\n _,stem,bounds=p['packetId'].split(':'); lo,hi=map(int,bounds.split('-')); packet_indices['grammar/'+stem+'.json'].update(range(lo,hi))\nassert {(r['file'],r['index']) for r in coverage['changedCompleteContexts']}=={(p,i) for p,indices in packet_indices.items() for i in indices}\narticle='articles/making-letting-and-being-made-to-act.md'; lines=blob(pin,article).splitlines(keepends=True); assert sha(b''.join(lines[212:216]))==coverage['articleDelta']['insertedRawSha256']; assert b''.join(lines[:212]+lines[216:])==blob(old,article)\nfor r in coverage['carriedArticlesAndOwners']:\n p=r.get('path',r.get('file')); assert blob(old,p)==blob(pin,p)\nparent=subprocess.check_output(['git','rev-parse',rev+'^']).decode().strip(); parentdelta=subprocess.check_output(['git','diff','--name-only',parent,rev]).decode().splitlines(); assert set(parentdelta)=={'docs/translation-tracking.json','docs/translation-batches/w53-adoption-closure-001.json'}\nassert json.loads(blob(parent,'docs/translation-tracking.json'))==json.loads(blob(rev,'docs/translation-tracking.json')); assert blob(parent,'docs/translation-progress.json')==blob(rev,'docs/translation-progress.json')\nomission_totals={}\nfor r in [base,rev]:\n d=json.loads(blob(r,'docs/translation-tracking.json')); omission_totals[r]={k:[sum(len(x.get(k,[])) for x in d['records']),sum(bool(x.get(k)) for x in d['records'])] for k in ['omittedOptionalLinks','omittedQuizExclusions']}\nassert omission_totals[base]==omission_totals[rev]\nauthor=json.loads(Path('docs/translation-batches/w53-author-provenance-001.json').read_bytes()); ids={e['completionEventId'] for row in author['sourceAndFinalRuExerciseCoverage'] for typ in ['sourceEvents','ruEvents'] for e in row[typ]}; found={}\nfor raw in (private.parent/'events.jsonl').open('rb'):\n e=json.loads(raw)\n if e.get('id') in ids: found[e['id']]=e['data']['result']['content']\nauthor_counts=[]\nfor row in author['sourceAndFinalRuExerciseCoverage']:\n en=json.loads(blob(source,row['path']))['exercises']; ru=json.loads(blob(author['authorRevision'],row['path']))['exercises']; seen_en=set(); seen_ru=set()\n for r in row['sourceEvents']:\n  actual={int(m.group(1)):json.loads(m.group(2)) for m in re.finditer(r'^(\\d+) (\\{[^\\n]*\\})$',found[r['completionEventId']],re.M)}\n  for i in r['exerciseIndexes']: assert actual[i]==en[i]; seen_en.add(i)\n for r in row['ruEvents']:\n  text=found[r['completionEventId']]\n  for i in range(*r['halfOpenExerciseRange']):\n   x=ru[i]; marker=str(i)+' '+x['id']+'\\n'\n   if marker not in text: continue\n   chunk=re.split(r'\\n\\d+ [^\\n]+\\n',text.split(marker,1)[1],1)[0]\n   values=[x[k] for k in ['prompt','translation','evidence','explanation']]+[' | '.join(x['acceptedAnswers'])]\n   values += [o[k] for o in x['options'] for k in ['label','rationale']]\n   values += [s[k] for s in x['vocabulary']['spans'] for k in ['text','reading','headword','gloss']]\n   if all(v in chunk for v in values): seen_ru.add(i)\n assert seen_en==seen_ru==set(range(len(en))),(row['path'],set(range(len(en)))-seen_en,set(range(len(en)))-seen_ru)\n author_counts.append({'path':row['path'],'completeSourceObjectsReturned':len(seen_en),'completeFinalRuLearnerFieldSetsReturned':len(seen_ru),'qualification':'Earlier pre-correction reads were not substituted for exact final-field returns.'})\nsummary={'exitCode':0,'rawObjectComparisonsVerified':64,'changedRawObjects':25,'unchangedRawObjects':39,'tenReturnedPacketRangesCoverExactly25ChangedObjects':True,'fourLineArticleInsertionReversesToPriorBytes':True,'cuePartitions':58,'singletonMemberships':56,'parentRevision':parent,'lastCandidateDeltaPaths':parentdelta,'lastTrackingDeltaValueEqual':True,'lastProgressRawEqual':True,'otherOmissionCounts':omission_totals,'authorActualReturnedCoverage':author_counts,'recoveredReviewerProbe':'Prior inline probe exited1 because it assumed ruEvents exerciseIndexes; real field is halfOpenExerciseRange. No candidate failure or mutation.'}\nevidence['additionalIdentityAndCoverageVerification']=summary; ep.write_text(json.dumps(evidence,ensure_ascii=False,indent=2)+'\\n',encoding='utf-8',newline='\\n'); print(json.dumps(summary,ensure_ascii=False,indent=2))\n'@ | python -X utf8 -B -"
+    },
+    {
+      "startEventId": "cee88ecc-9713-4d92-9f38-575bd1048c9e",
+      "completionEventId": "44040688-3fe9-41f2-8b75-3ff51a578563",
+      "startEventRecordSha256": "68609484928b650e24247d364fa3900ada08c845e12bf92bb6132a36b0846ceb",
+      "completionEventRecordSha256": "30b1b6a688cc31c52da67897b02d80aee9c09eb2ab65787dfcdb39b1c88a0028",
+      "actualReturnedContentUtf8Sha256": "f969d648f564c7d884d02e7237db07af9f1cf10ae9015f52259ee88f588e7ad6",
+      "actualReturnedContentUtf8Bytes": 42,
+      "toolSuccess": true,
+      "shellExecution": {
+        "exitCode": 0
+      },
+      "truncationNoticeObserved": false,
+      "description": "Locate bounded canonical controller gate invocation and actual outcomes",
+      "command": "@'\nimport json\nfrom pathlib import Path\np=Path(r'[local temporary path]\\events.jsonl'); starts={}\nfor raw in p.open('rb'):\n e=json.loads(raw); d=e.get('data',{})\n if e.get('type')=='tool.execution_start': starts[d['toolCallId']]=e\n elif e.get('type')=='tool.execution_complete':\n  s=starts.get(d.get('toolCallId'),{}); args=s.get('data',{}).get('arguments',{}); cmd=args.get('command','') if isinstance(args,dict) else ''\n  if 'w53-final-gate-001-' in cmd and e.get('timestamp','')>'2026-12-13T06:55:00' and not cmd.startswith(\"@'\"):\n   print('event',e['id'],'description',args.get('description'),'exit',d.get('shellExecution'))\n   print('command',cmd[:1500]); print('output',str(d.get('result',{}).get('content',''))[:1200])\n'@ | python -X utf8 -B -"
+    },
+    {
+      "startEventId": "babbfcf0-b87e-4a71-922e-23e762af90ac",
+      "completionEventId": "f89172b9-0f62-4c6f-be51-e3e54faf6832",
+      "startEventRecordSha256": "00a379cf1576dbfacf74f80463d316db065ad60ae76a995134ca01f04ddde069",
+      "completionEventRecordSha256": "a3e1601ed5eed4bd9e60d9e7180fdb0f81451bbc392ed5938a5258e84013274f",
+      "actualReturnedContentUtf8Sha256": "240fd57ece889154e65a96a9214df86f04ba059223ec5ea9e21b2651ce36e541",
+      "actualReturnedContentUtf8Bytes": 3815,
+      "toolSuccess": true,
+      "shellExecution": {
+        "exitCode": 0
+      },
+      "truncationNoticeObserved": false,
+      "description": "Locate historical apply and full-suite canonical start records only",
+      "command": "@'\nimport json\nfrom pathlib import Path\np=Path(r'[local temporary path]\\events.jsonl')\nfor raw in p.open('rb'):\n e=json.loads(raw); d=e.get('data',{})\n if e.get('type')=='tool.execution_start' and '2026-12-13T06:55:00'<e.get('timestamp','')<'2026-12-13T07:12:06':\n  args=d.get('arguments',{}); cmd=args.get('command','') if isinstance(args,dict) else ''\n  if any(s in cmd for s in ['grammar_vocabulary','test_*.py','final-gate','adoption']): print(e['id'],e['timestamp'],args.get('description'),cmd[:800])\n'@ | python -X utf8 -B -"
+    },
+    {
+      "startEventId": "73b73a6c-423e-42b0-96de-900991730bbc",
+      "completionEventId": "54a8d7eb-946c-42fa-aa13-2c64a9294ae8",
+      "startEventRecordSha256": "07ea0bf00dd6ac013210bfe0eae92f222904ffca8a177165aa1fbb3ccb42b87e",
+      "completionEventRecordSha256": "f26820dc44c84fa86f3334a0ca1116c97bc8c767e3f23dfe9a5fc4fe7b3ea711",
+      "actualReturnedContentUtf8Sha256": "896a0c965ec148326c3a2baa1086df82534bb7c7a06b595b50e0b2b5c312497a",
+      "actualReturnedContentUtf8Bytes": 2402,
+      "toolSuccess": true,
+      "shellExecution": {
+        "exitCode": 0
+      },
+      "truncationNoticeObserved": false,
+      "description": "Locate actual adoption and bounded gate controller executions",
+      "command": "@'\nimport json\nfrom pathlib import Path\np=Path(r'[local temporary path]\\events.jsonl')\nfor raw in p.open('rb'):\n e=json.loads(raw); d=e.get('data',{})\n if e.get('type')=='tool.execution_start' and '2026-12-13T07:02:00'<e.get('timestamp','')<'2026-12-13T07:09:55':\n  a=d.get('arguments',{}); desc=a.get('description','') if isinstance(a,dict) else ''\n  if desc: print(e['id'],e['timestamp'],desc,str(a.get('command',''))[:220])\n'@ | python -X utf8 -B -"
+    },
+    {
+      "startEventId": "a344d4d8-3c69-4fd9-9f18-da6c9de46dbd",
+      "completionEventId": "ce0d1513-af7f-415d-b0b0-44e9ad0b5e42",
+      "startEventRecordSha256": "5f623ff189429196ae10bce6d140ed9d15ae9f1ac096e6fe68e493157626d04e",
+      "completionEventRecordSha256": "2129a12802a3ed6244237d25bf84beddcd9a92ca53643eb5a242b393dbc79def",
+      "actualReturnedContentUtf8Sha256": "3953b058a2716cec00327f29c1d36100603dc450f24f6a0fb6dbc54568723ed9",
+      "actualReturnedContentUtf8Bytes": 1543,
+      "toolSuccess": true,
+      "shellExecution": {
+        "exitCode": 0
+      },
+      "truncationNoticeObserved": false,
+      "description": "Read canonical adoption application and gate completion outputs",
+      "command": "@'\nimport json\nfrom pathlib import Path\nids={'c6253c9f-2d6e-4e31-93e1-e767dcd4ebf6','bde6eac0-26a6-4098-b8a7-49291da50470'}; calls=set()\nfor raw in Path(r'[local temporary path]\\events.jsonl').open('rb'):\n e=json.loads(raw); d=e.get('data',{})\n if e.get('id') in ids: calls.add(d['toolCallId'])\n elif e.get('type')=='tool.execution_complete' and d.get('toolCallId') in calls:\n  print(e['id'],e['timestamp'],'exit',d.get('shellExecution')); print(d.get('result',{}).get('content','')[:6500])\n'@ | python -X utf8 -B -"
+    },
+    {
+      "startEventId": "5e45c6fa-9ffa-48b1-b469-76a26971ac14",
+      "completionEventId": "be7c4cff-43b3-4884-b944-803302ed68a5",
+      "startEventRecordSha256": "66470cb135b40fa335d5bfce1a2df5f85b024c6709b33c2ef9483fe9dee7db07",
+      "completionEventRecordSha256": "10133af3c72319d0e95817ad20171dca8abc971510c0417a70f9261a3306dfce",
+      "actualReturnedContentUtf8Sha256": "6eada5ba5f0d1697204a997a86049bec0f541a2246cf865153892246bbeb853f",
+      "actualReturnedContentUtf8Bytes": 2835,
+      "toolSuccess": true,
+      "shellExecution": {
+        "exitCode": 0
+      },
+      "truncationNoticeObserved": false,
+      "description": "Verify gate process termination and actual returned full-suite result",
+      "command": "@'\nimport json\nfrom pathlib import Path\ncalls=set()\nfor raw in Path(r'[local temporary path]\\events.jsonl').open('rb'):\n e=json.loads(raw); d=e.get('data',{})\n if e.get('type')=='tool.execution_start' and isinstance(d.get('arguments'),dict) and str(d['arguments'].get('shellId'))=='282': calls.add(d['toolCallId']); print('start',e['id'],e['timestamp'],d['arguments'])\n elif e.get('type')=='tool.execution_complete' and d.get('toolCallId') in calls:\n  print('completion',e['id'],e['timestamp'],d.get('shellExecution'));print(d.get('result',{}).get('content','')[:6500])\n'@ | python -X utf8 -B -"
+    },
+    {
+      "startEventId": "03848915-e598-4165-81fb-231011932b99",
+      "completionEventId": "a7e2d65d-935e-458a-ad02-db4307f82ae3",
+      "startEventRecordSha256": "de13ca25f926cbff1024cbfe0335d8e8c29ca137823cc131cc639337934c9094",
+      "completionEventRecordSha256": "73578b00e5e365a51d09a36ac0a4bf5a1093e9e3308e7e66c03c46f7b64fa804",
+      "actualReturnedContentUtf8Sha256": "bcf5e62d2e2702079ca6d20f4e820ba06dce48655c1b3a05b504c09cd644abf5",
+      "actualReturnedContentUtf8Bytes": 671,
+      "toolSuccess": true,
+      "shellExecution": {
+        "exitCode": 0
+      },
+      "truncationNoticeObserved": false,
+      "description": "Identify reviewer execution owner and exact fully read file boundaries",
+      "command": "@'\nimport json\nfrom pathlib import Path\nroot=Path(r'[local temporary path]'); events=[]\nfor raw in (root/'events.jsonl').open('rb'):\n d=json.loads(raw)\n if d.get('timestamp','')<'2026-12-13T07:12:06': continue\n a=d.get('data',{}).get('arguments',{})\n if d.get('type')=='tool.execution_start' and isinstance(a,dict) and a.get('description')=='Inspect exact snapshot, W53 net scope and closure tests': print('Our event metadata',d['id'],d['timestamp'],{k:v for k,v in d['data'].items() if k not in ['arguments','model']}); break\nfor p in ['docs/translation-batches/w53-closure-check.py','tools/test_w53_closure.py']:\n b=Path(p).read_bytes(); print(p,len(b.splitlines()),len(b))\n'@ | python -X utf8 -B -"
+    },
+    {
+      "startEventId": "0e7ce41c-5d7d-4076-a5c0-4c9d6b8de66a",
+      "completionEventId": "44ec8c10-2d66-4057-9c41-4c05abdcb8a2",
+      "startEventRecordSha256": "796a0192f3d2b4a930c7e1e05f258c63bc53534468b53b5f3fc36537a6938ab8",
+      "completionEventRecordSha256": "d83d16fb2de455123e728759dbb71b099b02851d1b331fae25806a92926c971f",
+      "actualReturnedContentUtf8Sha256": "387396786e18575ad7bfa53a03f675625d559831e7921e2c8837d3696f88ef44",
+      "actualReturnedContentUtf8Bytes": 773,
+      "toolSuccess": true,
+      "shellExecution": {
+        "exitCode": 1
+      },
+      "truncationNoticeObserved": false,
+      "description": "Finalize evidence, verify accounting controls and ensure private artifacts and checkout are clean",
+      "command": "@'\nimport os,json,re,ast,hashlib,subprocess,runpy\nfrom pathlib import Path\nprivate=Path(os.path.relpath(r'[local temporary path]')); ep=private/'w53-technical-evidence-001.json'; evidence=json.loads(ep.read_bytes()); sha=lambda b:hashlib.sha256(b).hexdigest()\n# Run only the approved pure counting function, never the controller script's write path.\nscript=private/'w53_reading_accounting.py'; tree=ast.parse(script.read_text(encoding='utf-8')); node=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='reading_totals'); ns={}; exec(compile(ast.Module(body=[node],type_ignores=[]),'reading_totals-extracted','exec'),ns)\ncontrols=[([{'omittedQuizReadings':{'quizKunyomi':['a','b']}}],[2,1]),([{'omittedQuizReadings':{'quizKunyomi':['a'],'quizOnyomi':['b']}}],[2,1]),([{}, {'omittedQuizReadings':{}}],[0,0])]\nfor value,expected in controls: assert ns['reading_totals'](value)==expected\nassert ns['reading_totals'](json.loads(Path('docs/translation-tracking.json').read_bytes())['records'])==[14,12]\ncheck=runpy.run_path('docs/translation-batches/w53-closure-check.py'); historical=json.loads(Path('docs/translation-batches/w53-adoption-closure-001.json').read_bytes()); assert check['snapshot'](historical['revision'],True)==historical\nsurface={'grammarSets':len(list(Path('grammar').glob('*.json'))),'exercises':sum(len(json.loads(p.read_bytes())['exercises']) for p in Path('grammar').glob('*.json')),'articles':len(list(Path('articles').glob('*.md')))}; assert surface=={'grammarSets':31,'exercises':1023,'articles':23}\n# Capture real reviewer tool-return boundaries and exact submitted shell commands, not inferred request success.\nowner='7e3f9652-ab1f-471b-b4cb-65cfc00a6533'; starts={}; shell=[]; reads=[]; canonical_gates={}; gate_ids={'c6253c9f-2d6e-4e31-93e1-e767dcd4ebf6','05b655ea-855a-4f97-b6b1-8f0eb9d1b15d','bde6eac0-26a6-4098-b8a7-49291da50470','70876784-b87d-48b6-99b7-dee642f53102'}\nroot=str(Path.cwd().resolve()); absolute_private=str(private.resolve())\ndef sanitize(s): return s.replace(root,'[review checkout]').replace(absolute_private,'[local temporary path]')\nfor raw in (private.parent/'events.jsonl').open('rb'):\n e=json.loads(raw); d=e.get('data',{})\n if e.get('id') in gate_ids:\n  canonical_gates[e['id']]={'eventRecordSha256':sha(raw.rstrip(b'\\r\\n')),'type':e['type'],'timestamp':e['timestamp'],'ownerNativeSessionId':d.get('ownerNativeSessionId'),'shellExecution':d.get('shellExecution')}\n  if e['type']=='tool.execution_complete':\n   c=d['result']['content']; canonical_gates[e['id']]['returnedContentStringSha256']=sha(c.encode())\n   if e['id']=='70876784-b87d-48b6-99b7-dee642f53102':\n    gates=[json.loads(line) for line in c.splitlines() if line.startswith('{\"gate\"')]; assert [g['gate'] for g in gates]==list(range(6)); assert all(g['exitCode']==0 for g in gates); assert 'Ran 821 tests' in gates[4]['stderrTail']; assert d['shellExecution']['exitCode']==0\n    canonical_gates[e['id']]['allSixGateExitCodes']=[g['exitCode'] for g in gates]; canonical_gates[e['id']]['fullSuiteTests']=821\n if d.get('ownerNativeSessionId')!=owner: continue\n if e['type']=='tool.execution_start': starts[d['toolCallId']]=(e,raw.rstrip(b'\\r\\n'))\n elif e['type']=='tool.execution_complete' and d['toolCallId'] in starts:\n  start,start_raw=starts[d['toolCallId']]; a=start['data'].get('arguments',{}); tool=start['data']['toolName']; result=d.get('result',{}); content=result.get('content','') if isinstance(result,dict) else str(result)\n  if not isinstance(content,str): content=json.dumps(content,ensure_ascii=False)\n  row={'startEventId':start['id'],'completionEventId':e['id'],'startEventRecordSha256':sha(start_raw),'completionEventRecordSha256':sha(raw.rstrip(b'\\r\\n')),'actualReturnedContentUtf8Sha256':sha(content.encode()),'actualReturnedContentUtf8Bytes':len(content.encode()),'toolSuccess':d.get('success'),'shellExecution':d.get('shellExecution'),'truncationNoticeObserved':bool(re.search(r'Output too large|Content truncated|truncated to',content,re.I))}\n  if tool=='powershell': row.update(description=a.get('description'),command=sanitize(a.get('command',''))); shell.append(row)\n  elif tool=='view':\n   path=a.get('path',''); row.update(path=sanitize(path),requestedRange=a.get('view_range'),'returnedContentLines':len(content.splitlines()),'qualification':'Line counts describe the actual returned content string, not automatically source lines; explicit source ranges below record verified coverage.'}); reads.append(row)\nreport=private/'w53-technical-review-001.md'; b=report.read_bytes(); assert len(b)<=11000 and b'\\r' not in b; assert not re.search(rb'[A-Za-z]:\\\\',b)\nstatus=subprocess.run(['git','status','--porcelain=v1'],capture_output=True); assert status.returncode==0 and not status.stdout\nhead=subprocess.check_output(['git','rev-parse','HEAD','HEAD^{tree}']).decode().splitlines(); assert head==[evidence['candidate'],evidence['tree']]\nevidence['finalChecks']={'exitCode':0,'readingAccountingControlsPassed':3,'readingAccountingScriptRawSha256':sha(script.read_bytes()),'historicalCommittedClosureExactlyReproduced':True,'surface':surface,'workingTreeStatus':'clean','HEAD':head[0],'tree':head[1]}\nevidence['controllerCanonicalGates']=canonical_gates\nevidence['reviewerShellExecutions']=shell; evidence['reviewerViewReturns']=reads\nevidence['readCoverage']={'completeCode':[{'path':'docs/translation-batches/w53-closure-check.py','rangesInclusive':[[1,180],[180,340],[341,510],[511,532]]},{'path':'tools/test_w53_closure.py','rangesInclusive':[[1,180],[180,330],[331,445]]},{'path':'tools/grammar_vocabulary.py','rangesInclusive':[[1,178]]}],'helperReads':[{'path':'docs/translation-batches/w33-closure-check.py','rangesInclusive':[[1,135]]},{'path':'docs/translation-batches/w37-closure-check.py','rangesInclusive':[[35,125]]},{'path':'docs/translation-batches/w39-closure-check.py','rangesInclusive':[[90,225]]},{'path':'tools/translation_progress.py','rangesInclusive':[[294,362]]}],'dataBoundary':'All affected/source eight-file bindings and full JSON objects processed for structural/hash/coverage checks. Whole learner semantic content not independently rereviewed. Full owner net diff directly read. Actual report/receipt reads are individually recorded above.','oversizedReturnRecovery':'Two aggregate returns (38.8KB and21.6KB tool notices) were not claimed fully read; bounded direct rereads recovered required code/inventories. No saved temporary output was opened.','probeFailures':[{'description':'Initial compact schema preview','exitCode':1,'reason':'Reviewer inline SyntaxError; no writes.'},{'description':'First raw/source coverage probe','exitCode':1,'reason':'Reviewer assumed exerciseIndexes instead of halfOpenExerciseRange for RU events; corrected and passed.'}],'expectedGitMissingPaths':'During new-path absolute-string scan, git show baseline:newpath exited128 for26 additions; caught as absent baseline, not candidate validation failures.','outputDomains':'Raw canonical event hashes exclude line endings; returned-content hashes are UTF-8 reencodings, not network hashes. Commands sanitize local absolute roots for publication; original event hashes retain the unsanitized record domain.'}\nevidence['findings']=[{'id':'W53-T1','severity':'low','facet':'accounting','path':'docs/translation-batches/w53-adoption-verification-001.json','lines':[169,180],'status':'unresolved-in-candidate-private-correction-verified','correctedUnit':'14reading strings/12owners;13category fields','confidence':'high','pendingFinalDelta':'Append approved adjudication without rewriting historical receipt.'}]\nevidence['report']={'path':report.name,'rawBytes':len(b),'rawSha256':sha(b),'LFOnly':True}\nevidence['limits']=['No linguistic re-review, reader/rendering/Android/device/media/activation/release testing or model-family assertion.','821-test full suite audited from canonical completion and original raw log; not rerun.22W53tests independently executed with external process creation denied.','Final accounting adjudication only private; final committed delta not yet cleared.','No repository edits or inventory mutation; only two designated private review artifacts written.']\nep.write_text(json.dumps(evidence,ensure_ascii=False,indent=2)+'\\n',encoding='utf-8',newline='\\n')\nprint(json.dumps({'reportBytes':len(b),'reportSha256':sha(b),'evidenceBytes':ep.stat().st_size,'evidenceSha256':sha(ep.read_bytes()),'reviewerShellExecutionsCaptured':len(shell),'reviewerViewReturnsCaptured':len(reads),'regressionControls':3,'surface':surface,'status':'clean','canonicalGates':list(canonical_gates)},ensure_ascii=False))\n'@ | python -X utf8 -B -"
+    },
+    {
+      "startEventId": "4169b281-969a-4034-9d7a-86045e1aa678",
+      "completionEventId": "8e3e5a6d-7dd4-4435-99c4-9c64fc65e1f1",
+      "startEventRecordSha256": "50b7e149edfb3dfade35fdf7f5d8b251abfa0ae569d780abab0c349fdd5e4e92",
+      "completionEventRecordSha256": "039028f9dc619a23b2dd60c7523cc84d2d69fa5680e0ae88d4dd89e2b95ce876",
+      "actualReturnedContentUtf8Sha256": "fa482505517885ea395e5aca009b47ab7db4b91914cd3de35799d3323e0d2080",
+      "actualReturnedContentUtf8Bytes": 193,
+      "toolSuccess": true,
+      "shellExecution": {
+        "exitCode": 1
+      },
+      "truncationNoticeObserved": false,
+      "description": "Recover reviewer finalization syntax and verify private evidence without repository edits",
+      "command": "@'\nimport json\nfrom pathlib import Path\nowner='7e3f9652-ab1f-471b-b4cb-65cfc00a6533'; scripts=[]\nfor line in Path(r'[local temporary path]\\events.jsonl').open(encoding='utf-8'):\n e=json.loads(line); d=e.get('data',{}); a=d.get('arguments',{})\n if e.get('type')=='tool.execution_start' and d.get('ownerNativeSessionId')==owner and isinstance(a,dict) and a.get('description')=='Finalize evidence, verify accounting controls and ensure private artifacts and checkout are clean': scripts.append(a['command'])\nassert len(scripts)==1\ncode=scripts[0].split(\"@'\\n\",1)[1].rsplit(\"\\n'@ | python\",1)[0]\nold=\"row.update(path=sanitize(path),requestedRange=a.get('view_range'),'returnedContentLines':len(content.splitlines()),'qualification':'Line counts describe the actual returned content string, not automatically source lines; explicit source ranges below record verified coverage.'})\"\nnew=\"row.update(path=sanitize(path),requestedRange=a.get('view_range'),returnedContentLines=len(content.splitlines()),qualification='Line counts describe the actual returned content string, not automatically source lines; explicit source ranges below record verified coverage.')\"\nassert old in code; code=code.replace(old,new)\nexec(compile(code,'reviewer-finalization-corrected','exec'))\n'@ | python -X utf8 -B -"
+    },
+    {
+      "startEventId": "ee797c59-a473-47ae-9c4a-475ca1a11e3b",
+      "completionEventId": "f0fd2469-162b-4b11-b8da-53dc4361f7e9",
+      "startEventRecordSha256": "f76999d006f63914b7c864f21ffc9628201d52f22f28fb385d244dfd65e5b836",
+      "completionEventRecordSha256": "a52f7dfbfaa069d6ec8a15eb7c608e460d7087deb35d10ee00428389c782dffe",
+      "actualReturnedContentUtf8Sha256": "e7dacf15db853648506f06cca7fc145fc02cccc4a05e25a17a2ceb1a0b04580c",
+      "actualReturnedContentUtf8Bytes": 53,
+      "toolSuccess": true,
+      "shellExecution": {
+        "exitCode": 0
+      },
+      "truncationNoticeObserved": false,
+      "description": "Measure private report against required UTF-8 byte limit",
+      "command": "@'\nfrom pathlib import Path\np=Path(r'[local temporary path]\\w53-technical-review-001.md');b=p.read_bytes();print(len(b),'CR',b.count(b'\\r'))\n'@ | python -X utf8 -B -"
+    }
+  ],
+  "reviewerViewReturns": [
+    {
+      "startEventId": "803d50b8-6da3-4dc1-948c-e0b4d16b4f57",
+      "completionEventId": "991b4f74-43be-419b-ae56-3d91fd51fb78",
+      "startEventRecordSha256": "3080fcfecca9add774484943a87d7e822540b4d63d8afc14da5ab37017075770",
+      "completionEventRecordSha256": "86e99b15e04f4972f0a8904d3286a79dff98cdf1adbaf9925623940e23c00a2a",
+      "actualReturnedContentUtf8Sha256": "f8189a46396f4a1c21c7d97f015de97ddb18f28b718e47dbd6d05b018c3d4d87",
+      "actualReturnedContentUtf8Bytes": 6811,
+      "toolSuccess": true,
+      "shellExecution": null,
+      "truncationNoticeObserved": false,
+      "path": "[local temporary path]\\w53-technical-brief.md",
+      "requestedRange": null,
+      "returnedContentLines": 43,
+      "qualification": "Line counts describe the actual returned content string, not automatically source lines; explicit source ranges below record verified coverage."
+    },
+    {
+      "startEventId": "e99c728a-1284-4e93-bb6f-92d61ccbd280",
+      "completionEventId": "a3cb5bac-c21c-427a-a2cd-4b72a0ed76c4",
+      "startEventRecordSha256": "d19fae78490b2387ba4e2defe27113ceaac1f6eca26565ff8cc7d2131d32b07c",
+      "completionEventRecordSha256": "2bde39d0337bd4b9ff53e8aa90ce7b0ae067179fc676781f31d45a36789025b6",
+      "actualReturnedContentUtf8Sha256": "db62b1633ec1a81221816b7621751f51a9644955d2b35e09ddd5e184f4812410",
+      "actualReturnedContentUtf8Bytes": 15551,
+      "toolSuccess": true,
+      "shellExecution": null,
+      "truncationNoticeObserved": false,
+      "path": "[review checkout]\\tools\\test_w53_closure.py",
+      "requestedRange": [
+        1,
+        180
+      ],
+      "returnedContentLines": 180,
+      "qualification": "Line counts describe the actual returned content string, not automatically source lines; explicit source ranges below record verified coverage."
+    },
+    {
+      "startEventId": "799315af-f62f-44ac-be18-943c18f2e70d",
+      "completionEventId": "c325b82b-80a4-40f5-b84d-49a6aec9a141",
+      "startEventRecordSha256": "ab811a6f5dd43d37c428f6426d176fd64402c88a21008bb6bcfc10abb1c08a8e",
+      "completionEventRecordSha256": "4926b6eecb49db8427eb9e447d7ad797ecea98e32514ecdafb15b890ba440426",
+      "actualReturnedContentUtf8Sha256": "cc7f6f96d306f77da33514b742f537db610cc05c72ab0030fa84db15c1c75508",
+      "actualReturnedContentUtf8Bytes": 10920,
+      "toolSuccess": true,
+      "shellExecution": null,
+      "truncationNoticeObserved": false,
+      "path": "[review checkout]\\tools\\test_w53_closure.py",
+      "requestedRange": [
+        180,
+        330
+      ],
+      "returnedContentLines": 151,
+      "qualification": "Line counts describe the actual returned content string, not automatically source lines; explicit source ranges below record verified coverage."
+    },
+    {
+      "startEventId": "f4592bf0-fac0-488a-80e4-baae921bd71f",
+      "completionEventId": "076ec95b-7598-4abb-89e4-e9bf98e4b5c4",
+      "startEventRecordSha256": "4265c7587526e4788cab8f70e935b762ac0147494c5c58e667938077d2cc1c7d",
+      "completionEventRecordSha256": "f83fbddc506c54f79f0885900748433df98abb1e260ee71c06d3b54d7c0e22f7",
+      "actualReturnedContentUtf8Sha256": "0b5767080d26afa312cb268d508dff9214f9d3fce679ff5d53d9b989eeabdd0c",
+      "actualReturnedContentUtf8Bytes": 8479,
+      "toolSuccess": true,
+      "shellExecution": null,
+      "truncationNoticeObserved": false,
+      "path": "[review checkout]\\tools\\test_w53_closure.py",
+      "requestedRange": [
+        331,
+        445
+      ],
+      "returnedContentLines": 115,
+      "qualification": "Line counts describe the actual returned content string, not automatically source lines; explicit source ranges below record verified coverage."
+    },
+    {
+      "startEventId": "8919bf37-d0f3-4de3-987d-188c8fdfdfdd",
+      "completionEventId": "4b67d086-9db0-4c78-be53-14122c16e4bd",
+      "startEventRecordSha256": "84096f1fd81f218d1984bf70da836a5c74b3e70e3bebe3e1a14b3914618927ed",
+      "completionEventRecordSha256": "3b2dee8cc0491a0577bba69e507a577ca54897a93057f98418dbe347e9f14d5e",
+      "actualReturnedContentUtf8Sha256": "99528748e8f9831a28893c3c3c5849e155cde105c109dbfa75c99f762c984638",
+      "actualReturnedContentUtf8Bytes": 10153,
+      "toolSuccess": true,
+      "shellExecution": null,
+      "truncationNoticeObserved": false,
+      "path": "[review checkout]\\docs\\translation-batches\\w53-closure-check.py",
+      "requestedRange": [
+        1,
+        180
+      ],
+      "returnedContentLines": 180,
+      "qualification": "Line counts describe the actual returned content string, not automatically source lines; explicit source ranges below record verified coverage."
+    },
+    {
+      "startEventId": "ec3e0d14-5653-443c-8363-b89d32c211c6",
+      "completionEventId": "8cdb5dd3-86fd-49c0-80d8-60d29a049b0f",
+      "startEventRecordSha256": "bee89167b14a344570edd485cdade1822ad2c8143fa0285cef05d4771972c825",
+      "completionEventRecordSha256": "095de79a7ab0756a5707a505a221e3bd22874817d84d4ced5194a1529f370082",
+      "actualReturnedContentUtf8Sha256": "fb7818393e63b3db50beae3bce178253194397d3b0385f5b1e19b7df5a29c978",
+      "actualReturnedContentUtf8Bytes": 11270,
+      "toolSuccess": true,
+      "shellExecution": null,
+      "truncationNoticeObserved": false,
+      "path": "[review checkout]\\docs\\translation-batches\\w53-closure-check.py",
+      "requestedRange": [
+        341,
+        510
+      ],
+      "returnedContentLines": 170,
+      "qualification": "Line counts describe the actual returned content string, not automatically source lines; explicit source ranges below record verified coverage."
+    },
+    {
+      "startEventId": "bccda224-7bb5-466c-ad93-abd650cf052b",
+      "completionEventId": "93d3c7d7-cd7f-4fff-8587-105f75ca93e3",
+      "startEventRecordSha256": "c07097c68fb6cc3e8db4c6ab7d26ef57c38cdc4a16b2d985b866a85936c8c5c1",
+      "completionEventRecordSha256": "7c294abde0e44334f53195e335a386c25062b0a40edee0e222fed989ddfa6ee8",
+      "actualReturnedContentUtf8Sha256": "c65102c0ddcd18be34507173c59627df75bfa1ac3016bd89711a5cbc35e631e8",
+      "actualReturnedContentUtf8Bytes": 9637,
+      "toolSuccess": true,
+      "shellExecution": null,
+      "truncationNoticeObserved": false,
+      "path": "[review checkout]\\docs\\translation-batches\\w53-closure-check.py",
+      "requestedRange": [
+        180,
+        340
+      ],
+      "returnedContentLines": 161,
+      "qualification": "Line counts describe the actual returned content string, not automatically source lines; explicit source ranges below record verified coverage."
+    },
+    {
+      "startEventId": "079f3103-d90d-4430-a0cb-5314fd59e837",
+      "completionEventId": "5b75b7d0-5ed9-4e38-9782-5bbf510c8d84",
+      "startEventRecordSha256": "c654a262cd95624f2dab2bfd49f115956d4350fce5d0787b833fdcae82cd8e1e",
+      "completionEventRecordSha256": "e8145be30fb9b6b7bd765a97e427f96fa9690de9b79edc93f253dcb0030cb2d2",
+      "actualReturnedContentUtf8Sha256": "32534f56f3637eabd87172241bf9773b62c68148a9f525e4eb260bbb0195ccbf",
+      "actualReturnedContentUtf8Bytes": 8024,
+      "toolSuccess": true,
+      "shellExecution": null,
+      "truncationNoticeObserved": false,
+      "path": "[review checkout]\\docs\\translation-batches\\w53-adoption-verification-001.json",
+      "requestedRange": null,
+      "returnedContentLines": 233,
+      "qualification": "Line counts describe the actual returned content string, not automatically source lines; explicit source ranges below record verified coverage."
+    },
+    {
+      "startEventId": "4cd42a5e-84eb-4215-bfac-494960e55a87",
+      "completionEventId": "f3ecdca9-69d9-4a23-bfc7-8728db8c8af1",
+      "startEventRecordSha256": "cc78949cdb0c4b85222e13bcc5819d986b604f95277d6ef77f7a369f6c9957a9",
+      "completionEventRecordSha256": "fed6932e147efa67aeffe1beeb75fe5e1fdf6ab79a93e8f8f1abdeaa535ef6df",
+      "actualReturnedContentUtf8Sha256": "12c94374eb9736f094325084b79cd8a1e4fd760db55cea7843116bc8a358ce40",
+      "actualReturnedContentUtf8Bytes": 1002,
+      "toolSuccess": true,
+      "shellExecution": null,
+      "truncationNoticeObserved": false,
+      "path": "[review checkout]\\docs\\translation-batches\\w53-closure-check.py",
+      "requestedRange": [
+        511,
+        560
+      ],
+      "returnedContentLines": 22,
+      "qualification": "Line counts describe the actual returned content string, not automatically source lines; explicit source ranges below record verified coverage."
+    },
+    {
+      "startEventId": "52bfd041-e9d0-4fda-858f-b448f58be89a",
+      "completionEventId": "c08f502e-cc82-4afe-9570-11b76bee2472",
+      "startEventRecordSha256": "22972d3954d592f1707241aaad05fe2ac6924ef437480b9ce6f0baa2bfbf1536",
+      "completionEventRecordSha256": "78fe2214a8b2834b960bc2402418e5ede907d1584c7b48fcbbe62e2f5383e581",
+      "actualReturnedContentUtf8Sha256": "0f6b32c5b8ceb7926590c9d05a7bfd19b79046d40a2bd9363c1ed55f04531ba7",
+      "actualReturnedContentUtf8Bytes": 12129,
+      "toolSuccess": true,
+      "shellExecution": null,
+      "truncationNoticeObserved": false,
+      "path": "[review checkout]\\docs\\translation-batches\\w53-learner-provenance-002.json",
+      "requestedRange": null,
+      "returnedContentLines": 241,
+      "qualification": "Line counts describe the actual returned content string, not automatically source lines; explicit source ranges below record verified coverage."
+    },
+    {
+      "startEventId": "430bacd3-14f5-44ca-8470-795a01cb7709",
+      "completionEventId": "ff9554fc-dc01-4173-97ab-d6b4b4f5bcf5",
+      "startEventRecordSha256": "20d8e708bed843fdf0bc08c7d2e145cbb118922d684d43ba24a34288a8f317dc",
+      "completionEventRecordSha256": "bd1eebb3bf6fbf0c55be6e38620a8e115b9314a7472a38e3789d4703ee421aa0",
+      "actualReturnedContentUtf8Sha256": "695b2a2c2b2bcd7bb4057bf5b8f4a28f9a0f639103398a4c66771c6f85617031",
+      "actualReturnedContentUtf8Bytes": 12616,
+      "toolSuccess": true,
+      "shellExecution": null,
+      "truncationNoticeObserved": false,
+      "path": "[review checkout]\\docs\\translation-batches\\w53-author-provenance-002.json",
+      "requestedRange": null,
+      "returnedContentLines": 244,
+      "qualification": "Line counts describe the actual returned content string, not automatically source lines; explicit source ranges below record verified coverage."
+    },
+    {
+      "startEventId": "2964ef46-39d1-4ca4-b44d-5aeee21b3c6e",
+      "completionEventId": "aa52f32d-c6b3-4ac4-9b0c-63686cb9737a",
+      "startEventRecordSha256": "01efcb57624d1f64b85696834333d026ca8b5f9bbc99b6bb09bb727a60a743d2",
+      "completionEventRecordSha256": "9c08d6b68349cdc2fc04b04a5f90117b4addffa196eaf373d39c3efd1ee42fd7",
+      "actualReturnedContentUtf8Sha256": "282613da4c4f17254e1ffc339ecd789cff53300f5158a7bc3192174c3f7603a8",
+      "actualReturnedContentUtf8Bytes": 9286,
+      "toolSuccess": true,
+      "shellExecution": null,
+      "truncationNoticeObserved": false,
+      "path": "[review checkout]\\docs\\translation-batches\\w53-learner-recheck-002.md",
+      "requestedRange": null,
+      "returnedContentLines": 110,
+      "qualification": "Line counts describe the actual returned content string, not automatically source lines; explicit source ranges below record verified coverage."
+    },
+    {
+      "startEventId": "c9203e91-addd-466b-808f-40a9740cb2cb",
+      "completionEventId": "29fbbcbf-225c-4643-9fc3-d7d9e33fbac9",
+      "startEventRecordSha256": "5e0f2b76e1882036e5e58adf3b75702ff04e22d9ebbe6ff9b21025fb29a73c99",
+      "completionEventRecordSha256": "11933a64f4d6e17ad6f56ee41e93c6b19505dac9ea0fc020e5c13816a5c60a6c",
+      "actualReturnedContentUtf8Sha256": "9a5ca9711da71aff37162e1884ec6c834934ce30e22c12b54291a96bd93032cf",
+      "actualReturnedContentUtf8Bytes": 9924,
+      "toolSuccess": true,
+      "shellExecution": null,
+      "truncationNoticeObserved": false,
+      "path": "[review checkout]\\docs\\translation-batches\\w53-learner-review-001.md",
+      "requestedRange": null,
+      "returnedContentLines": 82,
+      "qualification": "Line counts describe the actual returned content string, not automatically source lines; explicit source ranges below record verified coverage."
+    },
+    {
+      "startEventId": "b8d98c78-4993-4fa5-9818-60d1e9b21108",
+      "completionEventId": "d0df59eb-6053-4964-a622-1ce4025b396a",
+      "startEventRecordSha256": "b3221ddaa770ea268ea1feb8749c999ad0862c701b1dcbf3607b4621872bfe27",
+      "completionEventRecordSha256": "e2e5785b635de5bddc0bcc9135e1bd9a5643ebfffb32ad388c3fab6026f7c20b",
+      "actualReturnedContentUtf8Sha256": "a96338551f2819bbcdda44f6bd22938cc91ca877dec80a37b70b2ae7a0c9916e",
+      "actualReturnedContentUtf8Bytes": 3281,
+      "toolSuccess": true,
+      "shellExecution": null,
+      "truncationNoticeObserved": false,
+      "path": "[review checkout]\\tools\\translation_progress.py",
+      "requestedRange": [
+        294,
+        362
+      ],
+      "returnedContentLines": 69,
+      "qualification": "Line counts describe the actual returned content string, not automatically source lines; explicit source ranges below record verified coverage."
+    },
+    {
+      "startEventId": "2c7e9738-c145-41d9-adaa-1702700b223f",
+      "completionEventId": "8be3a07c-4307-415f-83c2-abe8a6941596",
+      "startEventRecordSha256": "5da2d9af5b4be0235d67823bc36459962f67a07876e5f7fbe67de7a2f762c4df",
+      "completionEventRecordSha256": "680c395d5211bac94599fb07fae1e8f2abe10022c39bd52ee79425166142d880",
+      "actualReturnedContentUtf8Sha256": "aa0ca9e10305d8651dbd8348fa3694159312844361a0aee3bb3ff630801a6d6a",
+      "actualReturnedContentUtf8Bytes": 7212,
+      "toolSuccess": true,
+      "shellExecution": null,
+      "truncationNoticeObserved": false,
+      "path": "[review checkout]\\docs\\translation-batches\\w39-closure-check.py",
+      "requestedRange": [
+        90,
+        225
+      ],
+      "returnedContentLines": 136,
+      "qualification": "Line counts describe the actual returned content string, not automatically source lines; explicit source ranges below record verified coverage."
+    },
+    {
+      "startEventId": "0541ad6b-fe8f-45d8-8746-9e91e4c92b89",
+      "completionEventId": "59681b96-a419-4f5b-a356-5fdc29b4a816",
+      "startEventRecordSha256": "afe21eb64f37f94cddfe09d6b413d51d3f8263d026a932f5a2da0ea1f9ae4428",
+      "completionEventRecordSha256": "d18b6c458c0e14f196bfc77c596fe4a92d5344d3d733c9f933c667b174110811",
+      "actualReturnedContentUtf8Sha256": "747da02d7d20139b13f5731c30b1fbe368105556f171126b596dcca062163645",
+      "actualReturnedContentUtf8Bytes": 6923,
+      "toolSuccess": true,
+      "shellExecution": null,
+      "truncationNoticeObserved": false,
+      "path": "[review checkout]\\docs\\translation-batches\\w33-closure-check.py",
+      "requestedRange": [
+        1,
+        135
+      ],
+      "returnedContentLines": 135,
+      "qualification": "Line counts describe the actual returned content string, not automatically source lines; explicit source ranges below record verified coverage."
+    },
+    {
+      "startEventId": "51910b86-08c7-4983-851a-3f69d649afa2",
+      "completionEventId": "98117f29-c590-4b3c-9051-490ebea4d88a",
+      "startEventRecordSha256": "d18289bd4ec3c4cb2ffd00442bed3a22421709b7a4a826c835eaf3a426261f09",
+      "completionEventRecordSha256": "6964e2268056008757603be46dcf553afdcff8047d416ffcd4312fde1acb3870",
+      "actualReturnedContentUtf8Sha256": "83bf83bda5eaf2b1b83c3cf6fccdc9995dcdf14b0f2bd6318d2240e518533648",
+      "actualReturnedContentUtf8Bytes": 4817,
+      "toolSuccess": true,
+      "shellExecution": null,
+      "truncationNoticeObserved": false,
+      "path": "[review checkout]\\docs\\translation-batches\\w37-closure-check.py",
+      "requestedRange": [
+        35,
+        125
+      ],
+      "returnedContentLines": 91,
+      "qualification": "Line counts describe the actual returned content string, not automatically source lines; explicit source ranges below record verified coverage."
+    },
+    {
+      "startEventId": "45a76b50-0f80-448f-9d79-9f0922191da6",
+      "completionEventId": "4590d19f-7916-480c-a4a3-a5c5ef374aa4",
+      "startEventRecordSha256": "6fdb4cd2d5aca7d617c74da3c0e05780bdc882636ee12b463a4b61b37a6224aa",
+      "completionEventRecordSha256": "e25be936a538fdf4ebb80eeecd854a3d36e5f79f137c36ece8e5f9dd6eaf8223",
+      "actualReturnedContentUtf8Sha256": "a7ba5e07f1251eb6bfc198f5cddd08efc48be77744e43e2936513b1395aeac0b",
+      "actualReturnedContentUtf8Bytes": 9561,
+      "toolSuccess": true,
+      "shellExecution": null,
+      "truncationNoticeObserved": false,
+      "path": "[review checkout]\\docs\\translation-batches\\w53-grammar-reviewed-source.json",
+      "requestedRange": null,
+      "returnedContentLines": 165,
+      "qualification": "Line counts describe the actual returned content string, not automatically source lines; explicit source ranges below record verified coverage."
+    },
+    {
+      "startEventId": "1cf84b1d-79ef-47bf-88a9-87a5ca32256a",
+      "completionEventId": "1d2fa4fa-1337-4af1-8f59-f83abe85521f",
+      "startEventRecordSha256": "4c54f3bb61793d804a136fcc1336df1c20bd93b6778fbd5225c0167bd4eab9be",
+      "completionEventRecordSha256": "ff7459a5a8401b7560c3df8e526e19b6240e1e271ac188d3c849a290b462dce3",
+      "actualReturnedContentUtf8Sha256": "d4d87831004935e33275c4c3e5660625d819abea8189dca00de370390fc6a03c",
+      "actualReturnedContentUtf8Bytes": 8473,
+      "toolSuccess": true,
+      "shellExecution": null,
+      "truncationNoticeObserved": false,
+      "path": "[review checkout]\\tools\\grammar_vocabulary.py",
+      "requestedRange": [
+        1,
+        180
+      ],
+      "returnedContentLines": 179,
+      "qualification": "Line counts describe the actual returned content string, not automatically source lines; explicit source ranges below record verified coverage."
+    },
+    {
+      "startEventId": "c1454c33-11aa-4c81-b292-92fe095ea02b",
+      "completionEventId": "2df6a7c6-4959-4330-ae5b-66d40c543e39",
+      "startEventRecordSha256": "d84a82e51024d38d4ceffa8cc89b63ac941fd2696106cd360c72ed8c72e031bc",
+      "completionEventRecordSha256": "a91e746cb75a6f327281a5a6ffffaf009072b24ae27cb370586bd7dbee318d29",
+      "actualReturnedContentUtf8Sha256": "a3ca59153c3e1d71880f832506ac9b2af59fd7ad608b202ddb8df7b585ec9ba0",
+      "actualReturnedContentUtf8Bytes": 3588,
+      "toolSuccess": true,
+      "shellExecution": null,
+      "truncationNoticeObserved": false,
+      "path": "[local temporary path]\\w53-private-recheck-artifacts.py",
+      "requestedRange": [
+        146,
+        195
+      ],
+      "returnedContentLines": 50,
+      "qualification": "Line counts describe the actual returned content string, not automatically source lines; explicit source ranges below record verified coverage."
+    },
+    {
+      "startEventId": "02f2f9b1-e799-4c7f-916f-406f7a86f644",
+      "completionEventId": "e2767971-4bc0-4442-91a0-29fadae54b54",
+      "startEventRecordSha256": "bf9c0e9d98e2a57d45756ab0acfafa738d7befec18602fec51c2d16f44a2231b",
+      "completionEventRecordSha256": "e8617e8bb41b00335b17f0821fbdcc45ec79ffe9b50d612e972893d81b78618e",
+      "actualReturnedContentUtf8Sha256": "534bdf687bbd281516e7f7b24355eb41890031024de648ac34f6f0fc4286b965",
+      "actualReturnedContentUtf8Bytes": 1578,
+      "toolSuccess": true,
+      "shellExecution": null,
+      "truncationNoticeObserved": false,
+      "path": "[local temporary path]\\w53-private-recheck-artifacts.py",
+      "requestedRange": [
+        1,
+        40
+      ],
+      "returnedContentLines": 40,
+      "qualification": "Line counts describe the actual returned content string, not automatically source lines; explicit source ranges below record verified coverage."
+    },
+    {
+      "startEventId": "f0aa2550-1bd4-4f84-a5c0-d20cf8ff8bb9",
+      "completionEventId": "6b6ba759-dc36-4ac8-ac64-4ff600dc5757",
+      "startEventRecordSha256": "4c35aca11aca52bf7f643aebee13bcb74f2d4a9a8aba858c84f6a795c01c6b9d",
+      "completionEventRecordSha256": "5514246f8455d9c4b9c6a5fe2091218da859e8277ce52fd69629476110cd54a5",
+      "actualReturnedContentUtf8Sha256": "6444e5ab5fb05d823fec431f2917049fe8dba7959ccf92be56f36554f20bae40",
+      "actualReturnedContentUtf8Bytes": 2731,
+      "toolSuccess": true,
+      "shellExecution": null,
+      "truncationNoticeObserved": true,
+      "path": "[local temporary path]\\w53-private-artifacts.py",
+      "requestedRange": [
+        398,
+        443
+      ],
+      "returnedContentLines": 46,
+      "qualification": "Line counts describe the actual returned content string, not automatically source lines; explicit source ranges below record verified coverage."
+    },
+    {
+      "startEventId": "ed79b634-8958-46a4-a7d0-565227f37688",
+      "completionEventId": "3f2da0a4-9977-469b-a257-dd5f05913324",
+      "startEventRecordSha256": "026b106a285660ed5fdfb165363d0cb67f49f53150523140ccbf1e6fc3710426",
+      "completionEventRecordSha256": "6a67ab00845aa2b53188a66d5ff411d7442f5fd8bce160665fd59fa8525ea5cf",
+      "actualReturnedContentUtf8Sha256": "90477bd67243c807871ef24700fc7197e8e701aa975994e523370adb655af4af",
+      "actualReturnedContentUtf8Bytes": 4119,
+      "toolSuccess": true,
+      "shellExecution": null,
+      "truncationNoticeObserved": false,
+      "path": "[local temporary path]\\w53_reading_accounting.py",
+      "requestedRange": null,
+      "returnedContentLines": 73,
+      "qualification": "Line counts describe the actual returned content string, not automatically source lines; explicit source ranges below record verified coverage."
+    },
+    {
+      "startEventId": "3fcfbea5-f303-471f-9eec-cce2eb9b4167",
+      "completionEventId": "c31e38fd-329c-4b7d-b78d-161e69c8ea6d",
+      "startEventRecordSha256": "56569ebc56e30ef17e60b6f5cdb49fba2ade000f38de8cd482ca75cb4676398e",
+      "completionEventRecordSha256": "6f02b8f90484710b3d11b2202ad812655e1ce226d3203b64520c7767d6de55f4",
+      "actualReturnedContentUtf8Sha256": "3361fc8a8217a11f6fe5cd3df5fb1af1faa6c0dd369cc2d9f567f8ed6c40553a",
+      "actualReturnedContentUtf8Bytes": 5549,
+      "toolSuccess": true,
+      "shellExecution": null,
+      "truncationNoticeObserved": false,
+      "path": "[local temporary path]\\w53-adoption-accounting-adjudication-001.json",
+      "requestedRange": null,
+      "returnedContentLines": 205,
+      "qualification": "Line counts describe the actual returned content string, not automatically source lines; explicit source ranges below record verified coverage."
+    },
+    {
+      "startEventId": "fc51e008-4bba-4ab2-8bdf-8a68ff091573",
+      "completionEventId": "05e587ad-3e2f-4aa4-8fbc-bb8eb08e6400",
+      "startEventRecordSha256": "8a09b43a3ba41996eac84e73fb0deca2e123c9807f5ed4fb046d6eba1164db1c",
+      "completionEventRecordSha256": "209aa192a0631aecc37a3ebf8ba567318a16c8695562aacaca992502c0483fec",
+      "actualReturnedContentUtf8Sha256": "1a892c71f17f9f9b597dee9d4cacf34c5d0be4a9c4a7c06a1c0b05cdcccd3d32",
+      "actualReturnedContentUtf8Bytes": 6118,
+      "toolSuccess": true,
+      "shellExecution": null,
+      "truncationNoticeObserved": false,
+      "path": "[review checkout]\\docs\\translation-batches\\w53-adoption-closure-001.json",
+      "requestedRange": null,
+      "returnedContentLines": 128,
+      "qualification": "Line counts describe the actual returned content string, not automatically source lines; explicit source ranges below record verified coverage."
+    },
+    {
+      "startEventId": "62a14d14-e251-4c95-b692-1cc4d1e043ac",
+      "completionEventId": "742f6f0d-820b-466b-8c43-6e2da9acfb33",
+      "startEventRecordSha256": "8e7e04fd6af4f1a8bc349df820a4330fd3641af0c69feafe8ad41af89c07a3dd",
+      "completionEventRecordSha256": "1b86f43fdecfc80dc59c0a4a1bd9dec13b81292e250fdf6ce3709372473d5859",
+      "actualReturnedContentUtf8Sha256": "02fefce69eb5f14ead2bb824a92196e19c3660596b14ac5299e45259e5903b76",
+      "actualReturnedContentUtf8Bytes": 2292,
+      "toolSuccess": true,
+      "shellExecution": null,
+      "truncationNoticeObserved": false,
+      "path": "[local temporary path]\\w53_gates.py",
+      "requestedRange": null,
+      "returnedContentLines": 38,
+      "qualification": "Line counts describe the actual returned content string, not automatically source lines; explicit source ranges below record verified coverage."
+    },
+    {
+      "startEventId": "ae23193b-04c6-4d04-970c-35bc25376b10",
+      "completionEventId": "f95eea37-25a6-4712-b2bf-111f5a2c0f69",
+      "startEventRecordSha256": "560da72d8963c4b4e14eccfb7824f27a7d9968867c7aeaf555d2c8efd83fba8a",
+      "completionEventRecordSha256": "03d802516eba8a1b80e5e4fba37cb85c9831d406ba9bd5b69f89d6875dd4bd54",
+      "actualReturnedContentUtf8Sha256": "40af22b0310d4bc11c8e0145b7bd7058ae379dd913e63beaae6b8a367e23527a",
+      "actualReturnedContentUtf8Bytes": 4803,
+      "toolSuccess": true,
+      "shellExecution": null,
+      "truncationNoticeObserved": false,
+      "path": "[local temporary path]\\w53_adopt.py",
+      "requestedRange": [
+        1,
+        95
+      ],
+      "returnedContentLines": 95,
+      "qualification": "Line counts describe the actual returned content string, not automatically source lines; explicit source ranges below record verified coverage."
+    }
+  ],
+  "readCoverage": {
+    "completeCode": [
+      {
+        "path": "docs/translation-batches/w53-closure-check.py",
+        "rangesInclusive": [
+          [
+            1,
+            180
+          ],
+          [
+            180,
+            340
+          ],
+          [
+            341,
+            510
+          ],
+          [
+            511,
+            532
+          ]
+        ]
+      },
+      {
+        "path": "tools/test_w53_closure.py",
+        "rangesInclusive": [
+          [
+            1,
+            180
+          ],
+          [
+            180,
+            330
+          ],
+          [
+            331,
+            445
+          ]
+        ]
+      },
+      {
+        "path": "tools/grammar_vocabulary.py",
+        "rangesInclusive": [
+          [
+            1,
+            178
+          ]
+        ]
+      }
+    ],
+    "helperReads": [
+      {
+        "path": "docs/translation-batches/w33-closure-check.py",
+        "rangesInclusive": [
+          [
+            1,
+            135
+          ]
+        ]
+      },
+      {
+        "path": "docs/translation-batches/w37-closure-check.py",
+        "rangesInclusive": [
+          [
+            35,
+            125
+          ]
+        ]
+      },
+      {
+        "path": "docs/translation-batches/w39-closure-check.py",
+        "rangesInclusive": [
+          [
+            90,
+            225
+          ]
+        ]
+      },
+      {
+        "path": "tools/translation_progress.py",
+        "rangesInclusive": [
+          [
+            294,
+            362
+          ]
+        ]
+      }
+    ],
+    "dataBoundary": "All affected/source eight-file bindings and full JSON objects processed for structural/hash/coverage checks. Whole learner semantic content not independently rereviewed. Full owner net diff directly read. Actual report/receipt reads are individually recorded above.",
+    "oversizedReturnRecovery": "Two aggregate returns (38.8KB and21.6KB tool notices) were not claimed fully read; bounded direct rereads recovered required code/inventories. No saved temporary output was opened.",
+    "probeFailures": [
+      {
+        "description": "Initial compact schema preview",
+        "exitCode": 1,
+        "reason": "Reviewer inline SyntaxError; no writes."
+      },
+      {
+        "description": "First raw/source coverage probe",
+        "exitCode": 1,
+        "reason": "Reviewer assumed exerciseIndexes instead of halfOpenExerciseRange for RU events; corrected and passed."
+      },
+      {
+        "description": "Finalization script syntax",
+        "exitCode": 1,
+        "reason": "Reviewer keyword/dictionary syntax corrected before execution."
+      },
+      {
+        "description": "First corrected finalization",
+        "exitCode": 1,
+        "reason": "LF-only assertion caught apply_patch CRLF in private report; normalized and reverified."
+      }
+    ],
+    "expectedGitMissingPaths": "During new-path absolute-string scan, git show baseline:newpath exited128 for26 additions; caught as absent baseline, not candidate validation failures.",
+    "outputDomains": "Raw canonical event hashes exclude line endings; returned-content hashes are UTF-8 reencodings, not network hashes. Commands sanitize local absolute roots for publication; original event hashes retain the unsanitized record domain."
+  },
+  "findings": [
+    {
+      "id": "W53-T1",
+      "severity": "low",
+      "facet": "accounting",
+      "path": "docs/translation-batches/w53-adoption-verification-001.json",
+      "lines": [
+        169,
+        180
+      ],
+      "status": "unresolved-in-candidate-private-correction-verified",
+      "correctedUnit": "14reading strings/12owners;13category fields",
+      "confidence": "high",
+      "pendingFinalDelta": "Append approved adjudication without rewriting historical receipt."
+    }
+  ],
+  "report": {
+    "path": "w53-technical-review-001.md",
+    "rawBytes": 10449,
+    "rawSha256": "1332fe32a3c07841db91134ed72bd387838047085f59de916f8e3afd56bf2e64",
+    "LFOnly": true
+  },
+  "limits": [
+    "No linguistic re-review, reader/rendering/Android/device/media/activation/release testing or model-family assertion.",
+    "821-test full suite audited from canonical completion and original raw log; not rerun.22W53tests independently executed with external process creation denied.",
+    "Final accounting adjudication only private; final committed delta not yet cleared.",
+    "No repository edits or inventory mutation; only two designated private review artifacts written."
+  ]
+}
