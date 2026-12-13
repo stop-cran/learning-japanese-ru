@@ -1,0 +1,441 @@
+{
+  "authority": {
+    "checkpointAuthority": null,
+    "checkpointReady": false,
+    "deviceMediaReleaseOrOrdinaryActivationApproval": false,
+    "runtimePublication": false
+  },
+  "batch": "W50",
+  "checkerChanges": [
+    {
+      "change": "Added guard_finding_errors and called it from audit beside the byte binding.",
+      "commit": "b51295c3699db84c5b7cb117b4b05329a831aa89"
+    },
+    {
+      "change": "Extracted the receipt report-pin comparison into report_pin_errors without changing its condition or message.",
+      "commit": "b51295c3699db84c5b7cb117b4b05329a831aa89"
+    },
+    {
+      "change": "Added w50-adoption-verification-002.json to the exact ARTIFACTS allowlist for the reconciliation onto W53 main.",
+      "commit": "06ac8e6af3b9f30a746de2fd836eb711bd4b3c28"
+    }
+  ],
+  "checks": [
+    {
+      "command": "python -X utf8 -B -m unittest discover -s tools -p test_w50_closure.py",
+      "exitCode": 0,
+      "result": "OK; 21 tests"
+    },
+    {
+      "command": "python -X utf8 -B -m unittest discover -s tools -p test_*.py",
+      "exitCode": 0,
+      "result": "OK; 842 tests at the reconciliation merge; the test and checker bytes are unchanged since"
+    },
+    {
+      "command": "python -X utf8 -B tools\\validate.py",
+      "exitCode": 0,
+      "result": "0 error(s) at the reconciliation merge"
+    },
+    {
+      "command": "python -X utf8 -B docs\\translation-batches\\w50-closure-check.py --revision a3f4f85744eb03d16feb4e325c0e8a40146c65e2 --decisions-revision ff6f67262d73630d208c5ecde75e6333fae1250e --base b6329de4c0f024fee0f26ffdb5787c43ef8ae842 --ledger --output [local temporary path]",
+      "exitCode": 0,
+      "objects": 100,
+      "verifiedLedger": true
+    }
+  ],
+  "controllerSessionId": "4e75bd7c-ce18-4940-898e-59abfca22bd3",
+  "findingDispositions": [
+    {
+      "commit": "b51295c3699db84c5b7cb117b4b05329a831aa89",
+      "id": "T1",
+      "killedMutants": {
+        "M01": [
+          "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+        ],
+        "M02": [
+          "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+        ],
+        "M03": [
+          "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+        ],
+        "M04": [
+          "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+        ],
+        "M05": [
+          "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+        ],
+        "M06b": [
+          "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+        ]
+      },
+      "resolution": "New test keeps the candidate acceptance equal to the pinned independent copy and changes only the independent disposition or the receipt, asserting the exact single error of each acceptance rule: 4 scope cases, 2 independent reviewer/verdict cases, 2 source/baseline, 2 citation, 5 receipt-versus-independent fields and 3 runtime-identity cases. The original equality, authority and revision test is kept unchanged.",
+      "severity": "low",
+      "status": "resolved",
+      "tests": [
+        "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+      ]
+    },
+    {
+      "commit": "b51295c3699db84c5b7cb117b4b05329a831aa89",
+      "id": "T2",
+      "killedMutants": {
+        "M08": [
+          "test_registered_guard_index_follows_retained_guards_and_value_is_never_a_distractor"
+        ],
+        "M10": [
+          "test_registered_guard_index_follows_retained_guards_and_value_is_never_a_distractor"
+        ],
+        "M12": [
+          "test_ledger_preserves_other_lanes_history_and_drops_the_stale_omission"
+        ],
+        "M21": [
+          "test_approved_guards_require_the_unchanged_independent_finding"
+        ],
+        "M22": [
+          "test_approved_guards_require_the_unchanged_independent_finding"
+        ],
+        "M23": [
+          "test_historical_crlf_binding_is_path_and_byte_specific"
+        ],
+        "M26": [
+          "test_prose_owner_with_a_prose_only_source_delta_must_change"
+        ],
+        "M27": [
+          "test_adopted_receipt_binds_the_pinned_independent_report_commit"
+        ],
+        "M39": [
+          "test_russian_delta_map_and_dispositions_are_exact"
+        ]
+      },
+      "resolution": {
+        "M08,M10": "New test: a registered guard index must equal the number of retained source guards (rejected at indices 0 and 2 and after a retained guard's target becomes absent), and a guard value may not also be a source distractor.",
+        "M12": "Tracking is rebuilt from each nonconforming receipt, so only the W50 prefix rule can reject a wrong-lane, mixed, empty or non-string adaptation list.",
+        "M21,M22": "New checker rule guard_finding_errors binds each registry entry's finding ID and confidence, plus owner, value and card path, to w50-learner-result-001.json; audit calls it with the review bytes. The test accepts the real result, rejects absent review bytes, a changed confidence in the result bytes and five registry mutations.",
+        "M23": "A CR-bearing base with self-consistent qualification hashes is rejected with the exact byte-domain error.",
+        "M26": "New test: a prose-only source delta yields no link or metadata error, so only the untranslated-owner rule rejects unchanged Russian bytes.",
+        "M27": "The receipt comparison moved unchanged into report_pin_errors; audit still raises when no report is pinned. The new test binds the pin to the real adopted receipt and rejects two mismatching values.",
+        "M39": "Four source-hunk mutations (none, shifted range, other operation, duplicate) each yield exactly the source-hunk error."
+      },
+      "severity": "low",
+      "status": "resolved",
+      "tests": [
+        "test_registered_guard_index_follows_retained_guards_and_value_is_never_a_distractor",
+        "test_ledger_preserves_other_lanes_history_and_drops_the_stale_omission",
+        "test_approved_guards_require_the_unchanged_independent_finding",
+        "test_historical_crlf_binding_is_path_and_byte_specific",
+        "test_prose_owner_with_a_prose_only_source_delta_must_change",
+        "test_adopted_receipt_binds_the_pinned_independent_report_commit",
+        "test_russian_delta_map_and_dispositions_are_exact"
+      ]
+    },
+    {
+      "id": "O1",
+      "resolution": "w50-tooling-contract.md is review evidence cited by all 100 W50 tracking records and stays byte-unchanged. Its 1105/650 is the intake projection; the actual optional-link totals 1108/654 (base 1094/646, cohort 15/9, one stale value removed) are recorded in adoption verifications 001 and 002 and in every ledger closure output.",
+      "severity": "optional",
+      "status": "optional-not-applied"
+    }
+  ],
+  "issue": 243,
+  "limits": [
+    "Mutation testing covers only the listed single-rule mutants. Audit-level wiring of guard_finding_errors and report_pin_errors is exercised by ledger closure runs, not by the unit suite.",
+    "This controller resolution does not clear the findings by itself; same-reviewer final-delta clearance remains required.",
+    "No learner semantics were re-reviewed; no checkpoint, device, media, activation or release authority."
+  ],
+  "mutationEvidence": {
+    "controls": {
+      "originalSuite": "17 tests OK on the unmutated checker",
+      "resolvedSuite": "21 tests OK on the unmutated checker"
+    },
+    "measuredFiles": {
+      "docs/translation-batches/w50-closure-check.py": "29df216520774c4eec4cb3223f8f690a9cca215e994d9e525d8f0ea0e04e378f",
+      "docs/translation-batches/w50-intake.py": "e0a848e7822371c87eb4c7bd36791d6829c1c4ded9f383c91d0cfee451ce097a",
+      "tools/test_w50_closure.py": "bb4059caaad1c12e738ebaedcd92d21f98d27cd90ab1ca3768833292fdcd4f94"
+    },
+    "method": "Single textual mutation held in memory; runpy.run_path is patched so the W50 test suites load the mutated checker or intake source under its real path. No repository file is written.",
+    "mutants": [
+      {
+        "description": "drop independent 70-lesson/30-asset scope rule",
+        "file": "docs/translation-batches/w50-closure-check.py",
+        "from": "errors.append(\"70-lesson learner or 30-asset mechanical scope differs\")",
+        "id": "M01",
+        "killingTests": [
+          "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+        ],
+        "originalSuite": "survived",
+        "resolvedSuite": "killed",
+        "to": "pass"
+      },
+      {
+        "description": "drop receipt sourceCommit/publishedBaseline rule",
+        "file": "docs/translation-batches/w50-closure-check.py",
+        "from": "errors.append(\"receipt source or published baseline differs\")",
+        "id": "M02",
+        "killingTests": [
+          "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+        ],
+        "originalSuite": "survived",
+        "resolvedSuite": "killed",
+        "to": "pass"
+      },
+      {
+        "description": "drop receipt self/acceptance citation rule",
+        "file": "docs/translation-batches/w50-closure-check.py",
+        "from": "errors.append(\"receipt must cite itself and independent acceptance\")",
+        "id": "M03",
+        "killingTests": [
+          "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+        ],
+        "originalSuite": "survived",
+        "resolvedSuite": "killed",
+        "to": "pass"
+      },
+      {
+        "description": "drop receipt-versus-independent field loop rule",
+        "file": "docs/translation-batches/w50-closure-check.py",
+        "from": "errors.append(f\"receipt {receipt_key} contradicts the independent disposition\")",
+        "id": "M04",
+        "killingTests": [
+          "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+        ],
+        "originalSuite": "survived",
+        "resolvedSuite": "killed",
+        "to": "pass"
+      },
+      {
+        "description": "drop independent reviewer/verdict rule",
+        "file": "docs/translation-batches/w50-closure-check.py",
+        "from": "errors.append(\"independent learner acceptance missing\")",
+        "id": "M05",
+        "killingTests": [
+          "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+        ],
+        "originalSuite": "survived",
+        "resolvedSuite": "killed",
+        "to": "pass"
+      },
+      {
+        "description": "drop receipt runtime identity rule",
+        "file": "docs/translation-batches/w50-closure-check.py",
+        "from": "errors.append(\"receipt runtime identities differ\")",
+        "id": "M06b",
+        "killingTests": [
+          "test_each_acceptance_rule_rejects_drift_while_both_acceptance_copies_agree"
+        ],
+        "originalSuite": "survived",
+        "resolvedSuite": "killed",
+        "to": "pass"
+      },
+      {
+        "description": "drop registered guard position check",
+        "file": "docs/translation-batches/w50-closure-check.py",
+        "from": "if (len(guards) != amendment[\"position\"] or value in guards",
+        "id": "M08",
+        "killingTests": [
+          "test_registered_guard_index_follows_retained_guards_and_value_is_never_a_distractor"
+        ],
+        "originalSuite": "survived",
+        "resolvedSuite": "killed",
+        "to": "if (value in guards"
+      },
+      {
+        "description": "drop guard-not-a-distractor check",
+        "file": "docs/translation-batches/w50-closure-check.py",
+        "from": "not in present or value in expected.get(\"distractors\", [])):",
+        "id": "M10",
+        "killingTests": [
+          "test_registered_guard_index_follows_retained_guards_and_value_is_never_a_distractor"
+        ],
+        "originalSuite": "survived",
+        "resolvedSuite": "killed",
+        "to": "not in present):"
+      },
+      {
+        "description": "drop W50 adaptation prefix",
+        "file": "docs/translation-batches/w50-closure-check.py",
+        "from": "not isinstance(note, str) or not note.startswith(\"W50\")",
+        "id": "M12",
+        "killingTests": [
+          "test_ledger_preserves_other_lanes_history_and_drops_the_stale_omission"
+        ],
+        "originalSuite": "survived",
+        "resolvedSuite": "killed",
+        "to": "not isinstance(note, str)"
+      },
+      {
+        "description": "drop the whole W50 adaptation rule",
+        "file": "docs/translation-batches/w50-closure-check.py",
+        "from": "return [f\"{path}: missing W50 adaptation\"]",
+        "id": "M12b",
+        "killingTests": [
+          "test_ledger_preserves_other_lanes_history_and_drops_the_stale_omission"
+        ],
+        "originalSuite": "survived",
+        "resolvedSuite": "killed",
+        "to": "pass"
+      },
+      {
+        "description": "registry finding ID of 弐→二 changed",
+        "file": "docs/translation-batches/w50-closure-check.py",
+        "from": "_guard(\"二\", 0, \"F1\", \"high\",",
+        "id": "M21",
+        "killingTests": [
+          "test_approved_guards_require_the_unchanged_independent_finding"
+        ],
+        "originalSuite": "survived",
+        "resolvedSuite": "killed",
+        "to": "_guard(\"二\", 0, \"F2\", \"high\","
+      },
+      {
+        "description": "registry finding ID of 趣→要 changed",
+        "file": "docs/translation-batches/w50-closure-check.py",
+        "from": "_guard(\"要\", 8, \"F5\", \"medium-high\",",
+        "id": "M21b",
+        "killingTests": [
+          "test_approved_guards_require_the_unchanged_independent_finding"
+        ],
+        "originalSuite": "survived",
+        "resolvedSuite": "killed",
+        "to": "_guard(\"要\", 8, \"F4\", \"medium-high\","
+      },
+      {
+        "description": "drop the new finding/confidence binding rule",
+        "file": "docs/translation-batches/w50-closure-check.py",
+        "from": "errors.append(f\"{path}: Russian guard {entry['value']} finding or confidence differs from independent review\")",
+        "id": "M21c",
+        "killingTests": [
+          "test_approved_guards_require_the_unchanged_independent_finding"
+        ],
+        "originalSuite": "survived",
+        "resolvedSuite": "killed",
+        "to": "pass"
+      },
+      {
+        "description": "registry confidence of 弐→二 changed",
+        "file": "docs/translation-batches/w50-closure-check.py",
+        "from": "_guard(\"二\", 0, \"F1\", \"high\",",
+        "id": "M22",
+        "killingTests": [
+          "test_approved_guards_require_the_unchanged_independent_finding"
+        ],
+        "originalSuite": "survived",
+        "resolvedSuite": "killed",
+        "to": "_guard(\"二\", 0, \"F1\", \"medium\","
+      },
+      {
+        "description": "registry confidence of 壇→スタンド changed",
+        "file": "docs/translation-batches/w50-closure-check.py",
+        "from": "_guard(\"スタンド\", 4, \"F8\", \"medium\",",
+        "id": "M22b",
+        "killingTests": [
+          "test_approved_guards_require_the_unchanged_independent_finding"
+        ],
+        "originalSuite": "survived",
+        "resolvedSuite": "killed",
+        "to": "_guard(\"スタンド\", 4, \"F8\", \"high\","
+      },
+      {
+        "description": "drop no-CR condition of the historical raw qualification",
+        "file": "docs/translation-batches/w50-intake.py",
+        "from": "b\"\\r\" not in base",
+        "id": "M23",
+        "killingTests": [
+          "test_historical_crlf_binding_is_path_and_byte_specific"
+        ],
+        "originalSuite": "survived",
+        "resolvedSuite": "killed",
+        "to": "True"
+      },
+      {
+        "description": "drop unchanged prose owner rule",
+        "file": "docs/translation-batches/w50-closure-check.py",
+        "from": "errors.append(f\"{path}: source delta was not translated\")",
+        "id": "M26",
+        "killingTests": [
+          "test_prose_owner_with_a_prose_only_source_delta_must_change"
+        ],
+        "originalSuite": "survived",
+        "resolvedSuite": "killed",
+        "to": "pass"
+      },
+      {
+        "description": "report pin moved to the not-accepted learner review commit",
+        "file": "docs/translation-batches/w50-closure-check.py",
+        "from": "REVIEW_REPORT_COMMIT = \"9a82188f082373b29faade26c982a24c840fabb9\"",
+        "id": "M27",
+        "killingTests": [
+          "test_adopted_receipt_binds_the_pinned_independent_report_commit"
+        ],
+        "originalSuite": "survived",
+        "resolvedSuite": "killed",
+        "to": "REVIEW_REPORT_COMMIT = \"039e6c3586c9dc807f8019ed5315b216db2cf7b9\""
+      },
+      {
+        "description": "drop receipt report-pin comparison",
+        "file": "docs/translation-batches/w50-closure-check.py",
+        "from": "return [] if receipt.get(\"reviewReportCommit\") == REVIEW_REPORT_COMMIT else [",
+        "id": "M27b",
+        "killingTests": [
+          "test_adopted_receipt_binds_the_pinned_independent_report_commit"
+        ],
+        "originalSuite": "survived",
+        "resolvedSuite": "killed",
+        "to": "return [] if True else ["
+      },
+      {
+        "description": "drop exact sourceHunks rule",
+        "file": "docs/translation-batches/w50-closure-check.py",
+        "from": "errors.append(f\"{path}: exact source hunks not covered\")",
+        "id": "M39",
+        "killingTests": [
+          "test_russian_delta_map_and_dispositions_are_exact"
+        ],
+        "originalSuite": "survived",
+        "resolvedSuite": "killed",
+        "to": "pass"
+      }
+    ],
+    "originalSuite": {
+      "rawSha256": "72e8d9a2d436d0eb05ece037d4818d732d6e17f58b85661d5a1c936f6dc7a95e",
+      "revision": "b363c309c29ef22725777b141ea6daed363e99d1",
+      "tests": 17
+    },
+    "qualification": "Mutant texts reconstruct the reviewer's described single-rule mutants from their descriptions; they are not the reviewer's exact edits. M12b, M21b, M21c, M22b and M27b are added controller variants."
+  },
+  "programTracker": 7,
+  "reconciliation": {
+    "mergeCommit": "06ac8e6af3b9f30a746de2fd836eb711bd4b3c28",
+    "publishedBaseline": "b6329de4c0f024fee0f26ffdb5787c43ef8ae842",
+    "verification": {
+      "commit": "a3f4f85744eb03d16feb4e325c0e8a40146c65e2",
+      "path": "docs/translation-batches/w50-adoption-verification-002.json",
+      "rawSha256": "0e813ca211d788abfe84bd29a9828080c03c8890afb13efbcc059f1322edb4d1"
+    }
+  },
+  "reviewReportCommit": "9a82188f082373b29faade26c982a24c840fabb9",
+  "runtimeAndReviewPreservation": {
+    "acceptedRuntimeAndDecisions": "ff6f67262d73630d208c5ecde75e6333fae1250e",
+    "changedLearnerArtifacts": [],
+    "changedRuntimePaths": [],
+    "learnerArtifactsEqualReportCommit": 7,
+    "receiptChange": "publishedBaseline only, from the reconciliation onto W53 main.",
+    "runtimeAndDecisionsEqualAccepted": [
+      101,
+      101
+    ]
+  },
+  "schemaVersion": 1,
+  "technicalReview": {
+    "commit": "b363c309c29ef22725777b141ea6daed363e99d1",
+    "evidence": {
+      "path": "docs/translation-batches/w50-technical-evidence-001.json",
+      "rawSha256": "7106b84622528cbd4501a750bbf0dfaf0f26d3abe0143ff84521c9ebefd0eb5b"
+    },
+    "report": {
+      "path": "docs/translation-batches/w50-technical-review-001.md",
+      "rawSha256": "7c5402e17d526be24b193bcdcfd0a636fc3e1ab82ea61030f2e119d6864cb4cc"
+    },
+    "reviewedHead": "229f8c7ff97fa2e9fffc82b88d06bd35f0b2919f",
+    "unchangedAtResolutionHead": true
+  },
+  "technicalReviewerSessionId": "20fab8e7-bd89-47b8-9853-0e63c6bc9213"
+}

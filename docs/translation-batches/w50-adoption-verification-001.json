@@ -1,0 +1,225 @@
+{
+  "acceptedRuntimeAndDecisionsRevision": "ff6f67262d73630d208c5ecde75e6333fae1250e",
+  "accounting": {
+    "after": {
+      "adoptedEntries": 7769,
+      "runtimeEntries": 11051,
+      "statuses": {
+        "draft-reviewed-runtime-blocked": 2,
+        "pending": 3280,
+        "reviewed-current": 7305,
+        "source-changed": 464
+      }
+    },
+    "before": {
+      "adoptedEntries": 7691,
+      "runtimeEntries": 11051,
+      "statuses": {
+        "draft-reviewed-runtime-blocked": 2,
+        "pending": 3358,
+        "reviewed-current": 7205,
+        "source-changed": 486
+      }
+    },
+    "newObjects": 78,
+    "reconciledExistingObjects": 22,
+    "reviewedCurrentGain": 100,
+    "unrelatedTrackingRecordsPreserved": 7669
+  },
+  "adoptionRevision": "8a2045cff58625131e4d728a6d3982bb532c0b5c",
+  "archiveBudgetAfterFinalManifest": {
+    "entries": 7787,
+    "files": 7778,
+    "inflatedBytes": 28390433,
+    "listeningTaskMediaBytes": 0,
+    "localZipBytes": 12293348,
+    "retainedBytes": 28372269
+  },
+  "artifactIdentities": {
+    "docs/translation-batches/w50-reviewed-source.json": {
+      "crlf": false,
+      "gitBlob": "35bf6a5609aa493e1efd88bde8a782688af2d345",
+      "rawSha256": "c4b09a23c9ab35af66ba8740d2ea9e218521d0276767f8a83d769ff8f87b5e45",
+      "sha256": "c4b09a23c9ab35af66ba8740d2ea9e218521d0276767f8a83d769ff8f87b5e45"
+    },
+    "docs/translation-progress.json": {
+      "crlf": false,
+      "gitBlob": "55420d995d239b56272d4d1b42e2f8c4ed69c3a8",
+      "rawSha256": "51a13712a00e40d57cddc4de68350957592d3634f6bf69c57fe7c65a373f1c4a",
+      "sha256": "51a13712a00e40d57cddc4de68350957592d3634f6bf69c57fe7c65a373f1c4a"
+    },
+    "docs/translation-tracking.json": {
+      "crlf": false,
+      "gitBlob": "ccd06ebc2cb16af93fc512f784b459abaad95db6",
+      "rawSha256": "90d6081a70d14e008bfec133e339e7724c36d951f24184c40f3bdc5494a2a555",
+      "sha256": "90d6081a70d14e008bfec133e339e7724c36d951f24184c40f3bdc5494a2a555"
+    },
+    "manifest.json": {
+      "crlf": false,
+      "gitBlob": "cbff3156f879588e1d8b49ebf047e23213997e16",
+      "rawSha256": "e3befb38d53c00a17f4b56a6b0671119ebb3e4343127553db2378123b7cbcff5",
+      "sha256": "e3befb38d53c00a17f4b56a6b0671119ebb3e4343127553db2378123b7cbcff5"
+    }
+  },
+  "authority": {
+    "checkpointAuthority": null,
+    "checkpointReady": false,
+    "deviceMediaReleaseOrOrdinaryActivationApproval": false,
+    "runtimePublication": false
+  },
+  "batch": "W50",
+  "checks": [
+    {
+      "command": "python -X utf8 -B tools\\validate.py",
+      "exitCode": 0,
+      "result": "0 error(s)",
+      "seconds": 36.346
+    },
+    {
+      "command": "python -X utf8 -B -m unittest discover -s tools -p test_*.py",
+      "exitCode": 0,
+      "result": "OK; 816 tests in 109.676s; no skips reported"
+    },
+    {
+      "command": "python -X utf8 -B tools\\build_manifest.py",
+      "exitCode": 0,
+      "result": "7769 files; version 2b34080c115278f7; byte-identical repeated generation"
+    },
+    {
+      "command": "python -X utf8 -B tools\\translation_progress.py report --before docs\\translation-batches\\w1-en-6af98cb-inventory.json --after docs\\translation-batches\\w1-en-d63eadf-inventory.json --ledger docs\\translation-tracking.json --russian-root . --output [local temporary path]",
+      "exitCode": 0,
+      "result": "Generated LF output copied byte-for-byte to docs/translation-progress.json; output path is new because CLI uses exclusive creation."
+    },
+    {
+      "command": "python -X utf8 -B tools\\check_content_budget.py",
+      "exitCode": 0,
+      "result": "Run after the final-manifest adoption commit and repeated; identical measurements."
+    },
+    {
+      "command": "python -X utf8 -B docs\\translation-batches\\w50-closure-check.py --revision 8a2045cff58625131e4d728a6d3982bb532c0b5c --decisions-revision ff6f67262d73630d208c5ecde75e6333fae1250e --base 89d2d3992c8d819f88fc499d391eee00b786cff3 --ledger --output [local temporary path]",
+      "exitCode": 0,
+      "objects": 100,
+      "verifiedLedger": true
+    }
+  ],
+  "guardRegistryCommit": "1f247bb3dc51eb60bb93ab3921506ad00ee5e40d",
+  "guardRegistryHardening": {
+    "basis": "Eight parent-approved RU-only guards from independent findings F1-F8 are bound by exact value, zero-based position, finding and evidence hash.",
+    "green": "W50 closure tests 17/17; all closure suites 665 tests OK before adoption; full suite 816 tests OK after adoption.",
+    "realBytesRed": "Closure on the uncorrected candidate 0009f4b5 failed only at the seven guarded cards (exit 1).",
+    "red": "With an empty registry, the two new W50 guard tests failed (17 tests, 2 failures; unittest exit 1)."
+  },
+  "identitySupplement": {
+    "basis": "Committed before adoption so that the receipt and all 100 W50 tracking records cite it; it states the author and reviewer session binding that W48 T1 found missing from a delta receipt.",
+    "bytes": 18081,
+    "commit": "aa17ada6e6e64661efe155f8b9395255e718ed66",
+    "gitBlob": "7454c61c8e816aadd7dc320370ab693898264bf9",
+    "path": "docs/translation-batches/w50-controller-delta-read-provenance-003.json",
+    "rawSha256": "257ec6cf3699cf0ed6e964337286654db8005b564b757c25641235b6f3acf7ab",
+    "reviewEvidenceRecords": 15
+  },
+  "independentLearnerReportCommit": "9a82188f082373b29faade26c982a24c840fabb9",
+  "introducedPathHygiene": {
+    "base": "89d2d3992c8d819f88fc499d391eee00b786cff3",
+    "fileCount": 0,
+    "fileFindings": [],
+    "findings": [],
+    "flaggedFileOccurrences": 0,
+    "flaggedIntroducedOccurrences": 0,
+    "head": "8a2045cff58625131e4d728a6d3982bb532c0b5c",
+    "introducedBlobCount": 136
+  },
+  "invocationNotes": [
+    "tools/build_manifest.py takes no options; a controller invocation with --help therefore regenerated manifest.json in the working tree. Those bytes equal the final committed manifest and its repeated generation. No tool change."
+  ],
+  "issue": 243,
+  "limits": [
+    "Measured against published main including W46-W49 and W51.",
+    "Structural and byte-identity checks do not extend learner acceptance or establish device, native, media, activation or release approval.",
+    "The eight RU-only guards are conservative direct Russian-answer protection; full-pool answer safety remains UNVERIFIED and unprimed reviewer ordering was not established, as recorded in the acceptance qualifications."
+  ],
+  "omissions": {
+    "omittedOptionalLinks": {
+      "after": [
+        1108,
+        654
+      ],
+      "before": [
+        1094,
+        646
+      ],
+      "cohort": [
+        15,
+        9
+      ],
+      "removed": [
+        1,
+        1
+      ]
+    },
+    "omittedQuizExclusions": {
+      "after": [
+        257,
+        138
+      ],
+      "before": [
+        248,
+        132
+      ],
+      "cohort": [
+        9,
+        6
+      ],
+      "removed": [
+        0,
+        0
+      ]
+    },
+    "omittedQuizReadings": {
+      "after": [
+        18,
+        14
+      ],
+      "before": [
+        14,
+        12
+      ],
+      "cohort": [
+        4,
+        2
+      ],
+      "removed": [
+        0,
+        0
+      ]
+    }
+  },
+  "publishedBaseline": "89d2d3992c8d819f88fc499d391eee00b786cff3",
+  "resolvedInvocationFailures": [
+    {
+      "exitCode": 2,
+      "reason": "The checker requires full immutable commit IDs; the controller's instruction was corrected by rerunning with the full candidate SHA. No tool change.",
+      "step": "Author closure invocation with HEAD as revision and decisions revision"
+    },
+    {
+      "exitCode": 1,
+      "reason": "The CLI takes inventory JSON paths, so it raised FileNotFoundError before writing output; rerun with the recorded W1 inventory paths. No tool change.",
+      "step": "Controller progress report invoked with EN commit IDs as --before and --after"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "supersededLocalAdoptions": [
+    {
+      "baseline": "fe6e9ec910d869ca59e5bd0bcbac36abac343004",
+      "reason": "W51 merged as 89d2d399 before publication; the never-pushed local adoption was discarded and regenerated on actual main from the same accepted revision. Its ledger closure had passed on its own baseline.",
+      "revision": "ce5c72d464a1ad2153d0c79e21290a6fc9a0fd93"
+    },
+    {
+      "baseline": "89d2d3992c8d819f88fc499d391eee00b786cff3",
+      "reason": "Discarded before publication so that the identity supplement could be committed first and cited by every W50 record. The regenerated receipt, tracking and progress differ from it only by the added supplement citation in the receipt and in each of the 100 W50 tracking records and progress entries; manifest bytes and budget measurements are identical. Its gates had passed.",
+      "revision": "d170dd84a6a6d29f8eb777649f5805e0af3e998f",
+      "verificationRevision": "537877be7603dd57caab2bee3dd21ad83cb6a3f8"
+    }
+  ]
+}

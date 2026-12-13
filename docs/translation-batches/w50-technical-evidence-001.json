@@ -1,0 +1,633 @@
+{
+  "schemaVersion": 1,
+  "review": "W50 technical review 001",
+  "batch": "W50",
+  "issue": 243,
+  "programTracker": 7,
+  "technicalReviewer": {
+    "sessionId": "20fab8e7-bd89-47b8-9853-0e63c6bc9213",
+    "projectSessionId": "b41bc081-e88a-488b-99fc-7db127214581",
+    "model": "Auto mode; concrete model not identified",
+    "controllerSessionId": "4e75bd7c-ce18-4940-898e-59abfca22bd3"
+  },
+  "snapshot": {
+    "reviewHead": "229f8c7ff97fa2e9fffc82b88d06bd35f0b2919f",
+    "adoptionRevision": "8a2045cff58625131e4d728a6d3982bb532c0b5c",
+    "identitySupplementCommit": "aa17ada6e6e64661efe155f8b9395255e718ed66",
+    "publishedBase": "89d2d3992c8d819f88fc499d391eee00b786cff3",
+    "remoteMainAtReview": "89d2d3992c8d819f88fc499d391eee00b786cff3",
+    "fixedSource": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+    "acceptedOwnerSource": "6af98cb717755690a9ca793e5454a96ebd7a8f9f",
+    "acceptedRuntimeAndDecisions": "ff6f67262d73630d208c5ecde75e6333fae1250e",
+    "independentReportCommit": "9a82188f082373b29faade26c982a24c840fabb9",
+    "guardRegistryCommit": "1f247bb3dc51eb60bb93ab3921506ad00ee5e40d",
+    "uncommittedChangesIncluded": "none"
+  },
+  "scope": {
+    "w50Artifacts": 21,
+    "reviewedFiles": [
+      "docs/translation-batches/w50-intake.py",
+      "docs/translation-batches/w50-intake.json",
+      "docs/translation-batches/w50-closure-check.py",
+      "docs/translation-batches/w50-tooling-contract.md",
+      "tools/test_w50_closure.py",
+      "all other w50-* author, learner, provenance and adoption records at the review head",
+      "W50-only net delta of docs/translation-tracking.json, docs/translation-progress.json and manifest.json"
+    ],
+    "netDiffFromBase": {
+      "paths": 124,
+      "runtime": 99,
+      "nonRuntime": 25,
+      "unchangedFrozenRuntime": [
+        "words/およそ.md"
+      ]
+    },
+    "frozenRuntime": {
+      "paths": 100,
+      "newKanji": 30,
+      "rawStrokes": 30,
+      "newWords": 18,
+      "existingOwners": 22,
+      "proseOwners": 11,
+      "presenceEdit": 1,
+      "linkOnly": 10,
+      "exactWrappers": 9
+    },
+    "notReviewed": [
+      "accepted learner semantics and Russian prose (not reread)",
+      "private event logs behind the provenance receipts",
+      "reader/UI, device, native, media, activation and release behaviour"
+    ]
+  },
+  "verdicts": {
+    "runtimeAndClosure": "CLEAN",
+    "rawDomains": "CLEAN",
+    "wrapperReplayAndRestoration": "CLEAN",
+    "omissionsAndPresence": "CLEAN",
+    "guardRegistryAndValues": "CLEAN",
+    "acceptanceBindingsAndReportPin": "CLEAN",
+    "accountingAndGeneratedArtifacts": "CLEAN",
+    "pathScopeDisjointnessAndHygiene": "CLEAN",
+    "provenancePublicConsistency": "CLEAN",
+    "provenancePrivateEventLogContents": "UNVERIFIED",
+    "testStrength": "NEEDS FIX (low): acceptance-binding and several isolated rules lack rejecting tests; guard registry and artifact allowlist tests are meaningful"
+  },
+  "findings": [
+    {
+      "id": "T1",
+      "severity": "low",
+      "facet": "test strength / independent acceptance bindings",
+      "confidence": "high",
+      "status": "unresolved",
+      "location": "tools/test_w50_closure.py:323-347 (test_acceptance_binds_reviewed_bytes_scope_and_no_authority); docs/translation-batches/w50-closure-check.py:250-281 (acceptance_errors)",
+      "defect": "Six acceptance_errors rules have no rejecting unit test. The test mutates only the candidate acceptance copy (its fourth argument), so each mutation is rejected solely by acceptance != independent; the independent artifact and most receipt fields are never mutated with acceptance == independent.",
+      "evidence": {
+        "survivingMutants": {
+          "M01": "drop 70-lesson/30-asset independent scope check",
+          "M02": "drop receipt sourceCommit/publishedBaseline check",
+          "M03": "drop receipt self and acceptance citation check",
+          "M04": "drop receipt-vs-independent reviewerSessionId/verdict/learnerFacets/findingDispositions/qualifications loop",
+          "M05": "drop independent-acceptance-missing/verdict check",
+          "M06b": "drop receipt runtime identity check"
+        },
+        "killedMutants": {
+          "M07": "drop acceptance == independent",
+          "M28": "drop authority check",
+          "M29": "drop acceptanceRevision/decisionsRevision binding"
+        },
+        "realAuditNegativeControls": "All corresponding tampering of the real receipt, independent acceptance or tracking was rejected by audit(ledger=True): N1-N6, N11, N12 (see negativeControls)."
+      },
+      "consequence": "No current data defect; a regression that weakens these checks would pass the suite. The contract's claim that the mutation tests exercise independent acceptance bindings holds only for equality, authority and revision binding.",
+      "fix": "Add cases that keep acceptance == independent and mutate independent reviewedPaths/verifiedAssets/verdict/reviewerSessionId, and receipt sourceCommit/publishedBaseline/reviewEvidence/reviewerSessionId/verdict/learnerFacets/findingDispositions/qualifications/records, asserting the specific error."
+    },
+    {
+      "id": "T2",
+      "severity": "low",
+      "facet": "test strength / isolated rules",
+      "confidence": "high",
+      "status": "unresolved",
+      "location": "docs/translation-batches/w50-closure-check.py:177-178 (guard position/distractor), 243 (W50 prefix), 54-76 (registry finding/confidence), 157-158 (unchanged prose owner), 219-220 (sourceHunks), 27 (report pin); docs/translation-batches/w50-intake.py:119 (no-CR qualification)",
+      "defect": "These rules are not isolated by a rejecting test: runtime guard position check (M08) and guard-not-in-distractors (M10); W50 adaptation prefix in ledger_errors (M12, masked by ledger equality); registry finding and confidence fields (M21, M22: unbound by tests and by audit); the no-CR condition of the おばあさん historical qualification (M23); prose owner left unchanged (M26, masked by link errors); exact sourceHunks equality in disposition_errors (M39); the REVIEW_REPORT_COMMIT pin (M27, enforced only when audit runs).",
+      "consequence": "No current data defect: registry positions are pinned by a test assertion on the registry, finding IDs and confidences equal result-001 and recheck coverage, and the real audit passes. Regression protection only.",
+      "fix": "Add one focused rejecting case per rule, or bind registry finding/confidence to w50-learner-result-001.json findings by owner and value."
+    }
+  ],
+  "optional": [
+    {
+      "id": "O1",
+      "note": "w50-tooling-contract.md:159 states 'Totals after W48+W50: optional links 1105/650' without marking it as the intake projection (projected base 1091/642). Actual base 89d2d399 is 1094/646, so the adopted totals are 1108/654 with the same cohort delta (+15/+9, -1/-1); the adoption record and closure report the actual values. No fix required."
+    }
+  ],
+  "runtime": {
+    "headRuntimeEqualsAccepted": true,
+    "strokeGitObjectsEqualSource": 30,
+    "headRuntimeCrLf": 0,
+    "sourceCrLfTargets": [
+      "kanji/匁.md",
+      "kanji/弐.md",
+      "kanji/母.md",
+      "words/匁.md"
+    ],
+    "strokeSourceCrLf": 0,
+    "obaasan": {
+      "baseGitRawSha256": "76dec6539ede232b28e7721ee09604262b81b2a4e91b9205229d1972436fe8e2",
+      "baseHasCr": false,
+      "crlfReplaySha256": "653f1b192f1fc340c9ed86d48fb1083712ea926db3ce9805d40fd2b36f08c994",
+      "baseLedgerRuRawSha256": "653f1b192f1fc340c9ed86d48fb1083712ea926db3ce9805d40fd2b36f08c994",
+      "baseLedgerRuGitRawSha256": null,
+      "headLedgerRuGitRawSha256": "6fa3e1e71c0ad25c97ef94725f0e33fe4e8260d69a3d66b2343c1b8968c15bbd"
+    },
+    "wrapperReplay": {
+      "sites": 9,
+      "independentStringReplayEqualsHead": 9
+    },
+    "restoration": {
+      "owner": "kanji/勇.md",
+      "destination": "words/勇ましい.md",
+      "accepted": 1,
+      "target": 1,
+      "base": 0,
+      "expected": 1,
+      "勇敢Linked": false,
+      "蛮勇Linked": false
+    },
+    "falsePresenceRemoved": [
+      "words/宴会.md",
+      "words/往復.md"
+    ],
+    "readingOmissions": {
+      "kanji/桟.md": {
+        "quizOnyomi": [
+          "サン"
+        ]
+      },
+      "kanji/煩.md": {
+        "quizOnyomi": [
+          "ハン",
+          "ボン"
+        ],
+        "quizKunyomi": [
+          "わずら.う"
+        ]
+      },
+      "dictionaryReadingsRetained": true
+    },
+    "optionalLinkOmissions": {
+      "values": 15,
+      "owners": 9
+    },
+    "exclusionOmissions": {
+      "values": 9,
+      "owners": 6
+    },
+    "staleOmissionRemoved": {
+      "owner": "words/うるさい.md",
+      "value": "静か.md"
+    },
+    "russianOnlyLinks": 4,
+    "russianOnlyWordGuards": 13
+  },
+  "guards": {
+    "registry": [
+      {
+        "owner": "kanji/弐.md",
+        "value": "二",
+        "index": 0,
+        "finding": "F1",
+        "confidence": "high",
+        "newField": true
+      },
+      {
+        "owner": "kanji/嗣.md",
+        "value": "紹",
+        "index": 1,
+        "finding": "F2",
+        "confidence": "high"
+      },
+      {
+        "owner": "kanji/煩.md",
+        "value": "悔",
+        "index": 4,
+        "finding": "F3",
+        "confidence": "medium"
+      },
+      {
+        "owner": "kanji/趣.md",
+        "value": "品",
+        "index": 7,
+        "finding": "F4",
+        "confidence": "medium"
+      },
+      {
+        "owner": "kanji/趣.md",
+        "value": "要",
+        "index": 8,
+        "finding": "F5",
+        "confidence": "medium-high"
+      },
+      {
+        "owner": "kanji/坪.md",
+        "value": "畝",
+        "index": 0,
+        "finding": "F6",
+        "confidence": "medium"
+      },
+      {
+        "owner": "words/叙情.md",
+        "value": "現れ",
+        "index": 3,
+        "finding": "F7",
+        "confidence": "medium"
+      },
+      {
+        "owner": "words/壇.md",
+        "value": "スタンド",
+        "index": 4,
+        "finding": "F8",
+        "confidence": "medium"
+      }
+    ],
+    "evidence": {
+      "path": "docs/translation-batches/w50-learner-result-001.json",
+      "rawSha256": "459505ff6733234dffbb15e885a9419894568e6f1b11030cbfd1413d1df569e2",
+      "unchangedSince": "039e6c3586c9dc807f8019ed5315b216db2cf7b9"
+    },
+    "headValuesAtIndices": true,
+    "ruOnlyAdditionsInNewCardsExactlyRegistry": true,
+    "partnerCardsByteUnchanged": 8,
+    "reverseOrTransitiveGuards": 0,
+    "unapprovedAbsent": [
+      "飼→持",
+      "往→昨/元",
+      "負債→義務"
+    ],
+    "rejectedAbsent": [
+      "婆→女/婦",
+      "奴→者",
+      "項→綱"
+    ],
+    "registryFindingAndConfidenceMatchEvidence": true
+  },
+  "acceptance": {
+    "reviewerSessionId": "3d3ca115-f97c-4a4d-9c22-a9b45fc71383",
+    "verdict": "accepted-qualified",
+    "titlePoolAnswerSafety": "UNVERIFIED",
+    "initialReport": "039e6c3586c9dc807f8019ed5315b216db2cf7b9 (review-not-acceptance, unchanged)",
+    "acceptanceRawSha256": "a25ed5de52b791a6bbcdfd26d99f1a54f0c4fe405cf5fc9ec1f9a3321abb81cf",
+    "acceptanceEqualsPinnedCommit": true,
+    "recheckArtifactsMatchDeclaredHashes": 3,
+    "carriedRuntimeObjectsByBlobId": 93,
+    "changedRuntimeObjects": 7,
+    "reportPinChange": "in the checker, 8a2045cf changes only REVIEW_REPORT_COMMIT from None to 9a82188f",
+    "receiptReviewEvidence": 15,
+    "allReviewEvidencePresent": true,
+    "authorityGranted": false
+  },
+  "provenance": {
+    "historyUnchangedSinceIntroduction": [
+      "w50-controller-read-provenance-001.json (ad65cc4b)",
+      "w50-controller-learner-read-provenance-001.json (aace23c6)",
+      "w50-controller-delta-read-provenance-002.json (83cd9496)",
+      "w50-learner-result-001.json (039e6c35)"
+    ],
+    "supplement003": {
+      "rawSha256": "257ec6cf3699cf0ed6e964337286654db8005b564b757c25641235b6f3acf7ab",
+      "receiptHashesVerified": [
+        "002 00231119…",
+        "author 001 b3cf1a63…",
+        "learner 001 8adb3396…",
+        "W48 precedent 77978654… introduced by fe6e9ec9"
+      ],
+      "snapshotChainsMatch001And002": true,
+      "byteRangesAndTimestampsMonotonic": true,
+      "returnedTextLinesReproduceHash": 5,
+      "gitCrossCheck": "parents, G signatures with 9D94B9D311BD26A7, subjects and ancestry match for 0009f4b5, ff6f6726, 039e6c35, 9a82188f; commit times precede logged returns by 1-2 s",
+      "citedReturnsCount": {
+        "author": 1,
+        "reviewer": 2,
+        "matches002": true
+      }
+    },
+    "receipt002PublicHashes": {
+      "decisionNotes": 7,
+      "correctedLines": 7,
+      "reconciliationAddedText": 1,
+      "registryHunks": 3,
+      "allReproduce": true
+    },
+    "unverified": "session.start identities, snapshot bytes/hashes, byte offsets, resume witnesses and the presence of cited call IDs in the private logs cannot be checked from Git."
+  },
+  "accounting": {
+    "before": {
+      "adopted": 7691,
+      "reviewedCurrent": 7205,
+      "sourceChanged": 486,
+      "pending": 3358,
+      "runtimeBlocked": 2,
+      "inventory": 11051
+    },
+    "after": {
+      "adopted": 7769,
+      "reviewedCurrent": 7305,
+      "sourceChanged": 464,
+      "pending": 3280,
+      "runtimeBlocked": 2,
+      "inventory": 11051
+    },
+    "tracking": {
+      "appended": 78,
+      "appendedSortedAtEnd": true,
+      "updated": 22,
+      "unrelatedUntouched": 7669,
+      "topLevelUnchanged": true,
+      "basePrefixOrderPreserved": true,
+      "w50HashesRecomputedIndependently": 100,
+      "priorEvidenceAndAdaptationsPrefixPreserved": true
+    },
+    "omissions": {
+      "omittedOptionalLinks": {
+        "before": [
+          1094,
+          646
+        ],
+        "after": [
+          1108,
+          654
+        ]
+      },
+      "omittedQuizExclusions": {
+        "before": [
+          248,
+          132
+        ],
+        "after": [
+          257,
+          138
+        ]
+      },
+      "omittedQuizReadings": {
+        "before": [
+          14,
+          12
+        ],
+        "after": [
+          18,
+          14
+        ]
+      }
+    },
+    "progressChangedEntries": 100,
+    "progressOnlyW50": true,
+    "manifest": {
+      "added": 78,
+      "changed": 21,
+      "removed": 0,
+      "onlyW50": true
+    }
+  },
+  "generatedArtifacts": {
+    "manifest": {
+      "regeneratedEqualsCheckedIn": true,
+      "contentVersion": "2b34080c115278f7",
+      "files": 7769,
+      "gitBlob": "cbff3156f879588e1d8b49ebf047e23213997e16",
+      "rawSha256": "e3befb38d53c00a17f4b56a6b0671119ebb3e4343127553db2378123b7cbcff5"
+    },
+    "progress": {
+      "regeneratedEqualsCheckedIn": true,
+      "gitBlob": "55420d995d239b56272d4d1b42e2f8c4ed69c3a8",
+      "rawSha256": "51a13712a00e40d57cddc4de68350957592d3634f6bf69c57fe7c65a373f1c4a"
+    },
+    "tracking": {
+      "gitBlob": "ccd06ebc2cb16af93fc512f784b459abaad95db6",
+      "rawSha256": "90d6081a70d14e008bfec133e339e7724c36d951f24184c40f3bdc5494a2a555"
+    },
+    "receipt": {
+      "gitBlob": "35bf6a5609aa493e1efd88bde8a782688af2d345",
+      "rawSha256": "c4b09a23c9ab35af66ba8740d2ea9e218521d0276767f8a83d769ff8f87b5e45",
+      "recordsEqualAuditRowsPlusAdaptations": true
+    },
+    "budgetAfterFinalManifest": {
+      "files": 7778,
+      "entries": 7787,
+      "retainedBytes": 28372269,
+      "inflatedBytes": 28390433,
+      "localZipBytes": 12293348,
+      "listeningTaskMediaBytes": 0,
+      "repeatedIdentical": true
+    }
+  },
+  "intake": {
+    "frozenReproducedRawSha256": "f809180597bc63d779f2be34fc3ee66c58b65dacc9fa340674f2ccdb8cbe15b5",
+    "remeasuredOnBaseRecordsEqualFrozen": true,
+    "disjointness": {
+      "W46": [],
+      "W48": [],
+      "W49": [],
+      "W51": [],
+      "formalNoun": []
+    },
+    "inboundOwners": 21,
+    "presenceDependencies": 9
+  },
+  "supersededAdoptions": {
+    "ce5c72d4": "local only, parent 83cd9496",
+    "d170dd84": "differs from 8a2045cf only by the 003 citation in receipt, 100 tracking records and 100 progress entries; manifest identical",
+    "537877be": "local only, child of d170dd84",
+    "onRemote": false
+  },
+  "pathHygiene": {
+    "base": "89d2d3992c8d819f88fc499d391eee00b786cff3",
+    "head": "229f8c7ff97fa2e9fffc82b88d06bd35f0b2919f",
+    "introducedBlobsScanned": 137,
+    "adoptionReceiptCountAt8a2045cf": 136,
+    "flaggedLocalPaths": 0,
+    "placeholderOccurrences": 7,
+    "genericMentionsOnly": "events.jsonl filename in the tooling contract",
+    "diffCheckExit": 0
+  },
+  "invocationRecords": {
+    "S1 HEAD as revisions": "exit 2, 'full immutable commit required: HEAD'",
+    "S2 progress with commit IDs": "exit 1, FileNotFoundError, no output written",
+    "S3 build_manifest --help": "exit 0, regenerated identical bytes, clean tree",
+    "recordsDistinguishSlipsFromContentFixes": true
+  },
+  "redGreen": {
+    "emptyRegistry": "17 tests, 2 failures (the two guard tests), exit 1",
+    "current": "17 tests OK"
+  },
+  "mutationTesting": {
+    "method": "Single textual mutation of a temporary copy of the checker or intake outside the repository; W50 test file run against it; original restored after each run.",
+    "killed": [
+      "M07",
+      "M09",
+      "M11",
+      "M13",
+      "M14",
+      "M15",
+      "M16",
+      "M17",
+      "M18",
+      "M19",
+      "M20",
+      "M24",
+      "M25",
+      "M28",
+      "M29",
+      "M31",
+      "M32",
+      "M33",
+      "M34",
+      "M35",
+      "M36",
+      "M37",
+      "M38",
+      "M40"
+    ],
+    "survived": [
+      "M01",
+      "M02",
+      "M03",
+      "M04",
+      "M05",
+      "M06b",
+      "M08",
+      "M10",
+      "M12",
+      "M21",
+      "M22",
+      "M23",
+      "M26",
+      "M27",
+      "M39"
+    ],
+    "discardedInvalid": [
+      "M06 (introduced a syntax error; replaced by M06b)"
+    ]
+  },
+  "negativeControls": [
+    {
+      "id": "N1",
+      "tamper": "receipt reviewerSessionId",
+      "result": "rejected: receipt reviewerSessionId contradicts the independent disposition"
+    },
+    {
+      "id": "N2",
+      "tamper": "receipt drops recheck coverage evidence",
+      "result": "rejected: missing or changed independent artifact; tracking differs"
+    },
+    {
+      "id": "N3",
+      "tamper": "receipt kanji/煩.md ruRawSha256",
+      "result": "rejected: receipt runtime identities differ"
+    },
+    {
+      "id": "N4",
+      "tamper": "pinned independent reviewedPaths minus one",
+      "result": "rejected: acceptance differs; 70-lesson or 30-asset scope differs"
+    },
+    {
+      "id": "N5",
+      "tamper": "unrelated tracking record kanji/隣.md",
+      "result": "rejected: tracking differs from exact W50-only update"
+    },
+    {
+      "id": "N6",
+      "tamper": "receipt publishedBaseline",
+      "result": "rejected: receipt source or published baseline differs"
+    },
+    {
+      "id": "N7",
+      "tamper": "--decisions-revision 0009f4b5",
+      "result": "exit 2: candidate author decisions differ from bound bytes"
+    },
+    {
+      "id": "N8",
+      "tamper": "--base abb4ec72 with --ledger",
+      "result": "exit 2: adoption requires an actual main first-parent baseline"
+    },
+    {
+      "id": "N10",
+      "tamper": "empty guard registry",
+      "result": "rejected: 7 guarded cards metadata differs"
+    },
+    {
+      "id": "N11",
+      "tamper": "receipt titlePoolAnswerSafety CLEAN",
+      "result": "rejected: receipt learnerFacets contradicts the independent disposition"
+    },
+    {
+      "id": "N12",
+      "tamper": "receipt drops one qualification",
+      "result": "rejected: receipt qualifications contradicts the independent disposition"
+    }
+  ],
+  "checks": [
+    {
+      "command": "python -X utf8 -B -m unittest discover -s tools -p test_w50_closure.py",
+      "exitCode": 0,
+      "result": "17 tests OK"
+    },
+    {
+      "command": "python -X utf8 -B docs\\translation-batches\\w50-closure-check.py --revision 229f8c7ff97fa2e9fffc82b88d06bd35f0b2919f --decisions-revision ff6f67262d73630d208c5ecde75e6333fae1250e --base 89d2d3992c8d819f88fc499d391eee00b786cff3 --ledger --output [local temporary path]",
+      "exitCode": 0,
+      "result": "100 objects; errors []; verifiedLedger true"
+    },
+    {
+      "command": "python -X utf8 -B docs\\translation-batches\\w50-intake.py --output [local temporary path]",
+      "exitCode": 0,
+      "result": "raw SHA-256 equals frozen intake"
+    },
+    {
+      "command": "python -X utf8 -B docs\\translation-batches\\w50-intake.py --base 89d2d3992c8d819f88fc499d391eee00b786cff3 --output [local temporary path]",
+      "exitCode": 0,
+      "result": "records equal frozen records; disjointness empty"
+    },
+    {
+      "command": "python -X utf8 -B -m unittest discover -s tools -p test_*.py",
+      "exitCode": 0,
+      "result": "816 tests OK"
+    },
+    {
+      "command": "python -X utf8 -B tools\\validate.py",
+      "exitCode": 0,
+      "result": "0 error(s)"
+    },
+    {
+      "command": "python -X utf8 -B tools\\build_manifest.py",
+      "exitCode": 0,
+      "result": "7769 files; version 2b34080c115278f7; working tree unchanged"
+    },
+    {
+      "command": "python -X utf8 -B tools\\translation_progress.py report --before docs\\translation-batches\\w1-en-6af98cb-inventory.json --after docs\\translation-batches\\w1-en-d63eadf-inventory.json --ledger docs\\translation-tracking.json --russian-root . --output [local temporary path]",
+      "exitCode": 0,
+      "result": "byte-identical to docs/translation-progress.json"
+    },
+    {
+      "command": "python -X utf8 -B tools\\check_content_budget.py",
+      "exitCode": 0,
+      "result": "run twice; identical to the adoption record"
+    },
+    {
+      "command": "git diff --check 89d2d3992c8d819f88fc499d391eee00b786cff3 229f8c7ff97fa2e9fffc82b88d06bd35f0b2919f",
+      "exitCode": 0
+    },
+    {
+      "command": "git ls-remote origin refs/heads/main",
+      "exitCode": 0,
+      "result": "89d2d3992c8d819f88fc499d391eee00b786cff3"
+    }
+  ],
+  "limits": [
+    "Technical review only; accepted learner semantics and unchanged Russian prose were not reread.",
+    "Private event-log contents behind provenance receipts 001-003 are UNVERIFIED; only their public internal consistency and Git-checkable claims were verified.",
+    "Mutation testing covered the listed rules only; it is not exhaustive.",
+    "No reader/UI, native-speaker, device, visual-stroke, media, activation or release check; no checkpoint or publication authority."
+  ],
+  "authority": {
+    "checkpointReady": false,
+    "checkpointAuthority": null,
+    "deviceMediaReleaseOrOrdinaryActivationApproval": false,
+    "runtimePublication": false
+  }
+}
