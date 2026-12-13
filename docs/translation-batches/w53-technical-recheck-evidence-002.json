@@ -1,0 +1,362 @@
+{
+  "schemaVersion": 1,
+  "scope": "Same-reviewer final six-file evidence delta only; no new semantic review",
+  "candidate": "a7c8d6d1478d033a9398c5be5418a58e1acdbe95",
+  "tree": "09af1bdd9884845ea2792b88648ade7c5b35e44d",
+  "priorReviewedCandidate": "cda518df5572e38021e868fa8a1515ead93064de",
+  "publishedMain": "89d2d3992c8d819f88fc499d391eee00b786cff3",
+  "source": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "commands": [
+    {
+      "command": [
+        "git",
+        "status",
+        "--porcelain=v1"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "stdoutRawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrRawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD",
+        "HEAD^{tree}"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stdout": "a7c8d6d1478d033a9398c5be5418a58e1acdbe95\n09af1bdd9884845ea2792b88648ade7c5b35e44d\n",
+      "stderr": "",
+      "stdoutRawSha256": "338279f9e1d82347a1aeccede5304ed5051349fd9ebdef7c05864c23edf8cda1",
+      "stderrRawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "cda518df5572e38021e868fa8a1515ead93064de",
+        "a7c8d6d1478d033a9398c5be5418a58e1acdbe95"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "stdoutRawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrRawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "89d2d3992c8d819f88fc499d391eee00b786cff3",
+        "a7c8d6d1478d033a9398c5be5418a58e1acdbe95"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "stdoutRawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrRawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--name-status",
+        "--no-renames",
+        "cda518df5572e38021e868fa8a1515ead93064de",
+        "a7c8d6d1478d033a9398c5be5418a58e1acdbe95"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stdout": "A\tdocs/translation-batches/w53-adoption-accounting-adjudication-001.json\nA\tdocs/translation-batches/w53-adoption-closure-002.json\nA\tdocs/translation-batches/w53-technical-evidence-001.json\nA\tdocs/translation-batches/w53-technical-provenance-001.json\nA\tdocs/translation-batches/w53-technical-resolution-001.json\nA\tdocs/translation-batches/w53-technical-review-001.md\n",
+      "stderr": "",
+      "stdoutRawSha256": "b408349dbfb2d3268256eeaa2793e595ccbdee97082dfffe39857735426752df",
+      "stderrRawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "ls-tree",
+        "-r",
+        "-z",
+        "cda518df5572e38021e868fa8a1515ead93064de"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stdout": "[Parsed entire NUL-delimited tree; raw output hash retained; listing omitted.]",
+      "stderr": "",
+      "stdoutRawSha256": "85a081cc06f57482a4584a550d6ad8aa1a8d137857daecd41b5810906e9fc5cf",
+      "stderrRawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "ls-tree",
+        "-r",
+        "-z",
+        "a7c8d6d1478d033a9398c5be5418a58e1acdbe95"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stdout": "[Parsed entire NUL-delimited tree; raw output hash retained; listing omitted.]",
+      "stderr": "",
+      "stdoutRawSha256": "eb6bb44c0d13ba26e86327ca6380bb1e590d7bcb49a13a173ccb808b2b0f2aa9",
+      "stderrRawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "-B",
+        "docs\\translation-batches\\w53-closure-check.py",
+        "--revision",
+        "a7c8d6d1478d033a9398c5be5418a58e1acdbe95",
+        "--ledger"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stdout": "{\"revision\": \"a7c8d6d1478d033a9398c5be5418a58e1acdbe95\", \"mode\": \"runtime\", \"errors\": [], \"verifiedLedger\": true}\r\n",
+      "stderr": "",
+      "stdoutRawSha256": "03f123c52f2ffb5591d9fd5049c885885cea9209259ac616d587d12012f6c0ac",
+      "stderrRawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "cda518df5572e38021e868fa8a1515ead93064de",
+        "a7c8d6d1478d033a9398c5be5418a58e1acdbe95"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "stdoutRawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrRawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "status",
+        "--porcelain=v1"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "stdoutRawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrRawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "addedArtifacts": [
+    {
+      "path": "docs/translation-batches/w53-adoption-accounting-adjudication-001.json",
+      "bytes": 5549,
+      "sha256": "3361fc8a8217a11f6fe5cd3df5fb1af1faa6c0dd369cc2d9f567f8ed6c40553a"
+    },
+    {
+      "path": "docs/translation-batches/w53-adoption-closure-002.json",
+      "bytes": 6118,
+      "sha256": "b857758a346c1c7c6edcffa95241712d41bb715184d5ea6ab715b99f15127c69"
+    },
+    {
+      "path": "docs/translation-batches/w53-technical-evidence-001.json",
+      "bytes": 146690,
+      "sha256": "cf0dae0c2d148b5cca862483384f3bac134b1e4ef08ac8f6fb57e237dda3cef9"
+    },
+    {
+      "path": "docs/translation-batches/w53-technical-provenance-001.json",
+      "bytes": 27814,
+      "sha256": "a6ef96ff57762252402514443a1a186959436449af5486ddd1e95dae540b562d"
+    },
+    {
+      "path": "docs/translation-batches/w53-technical-resolution-001.json",
+      "bytes": 1934,
+      "sha256": "885faca7ed4dcb24583f001ba8acf5bd09d9a5f2c12aec8a75970dd7a0e4a1a1"
+    },
+    {
+      "path": "docs/translation-batches/w53-technical-review-001.md",
+      "bytes": 10449,
+      "sha256": "1332fe32a3c07841db91134ed72bd387838047085f59de916f8e3afd56bf2e64"
+    }
+  ],
+  "allPriorTreeEntriesUnchanged": true,
+  "derivation": {
+    "originalRawSha256": "a5cd9ed51c68366d9a6ec5f86ce6931839d207c4baedf6aa6344d3c3b1d8d845",
+    "publicRawSha256": "cf0dae0c2d148b5cca862483384f3bac134b1e4ef08ac8f6fb57e237dda3cef9",
+    "exactSerializedReplacementOnly": true,
+    "fields": [
+      {
+        "field": "reviewerShellExecutions[10].command",
+        "occurrences": 1
+      },
+      {
+        "field": "reviewerShellExecutions[14].command",
+        "occurrences": 1
+      },
+      {
+        "field": "reviewerShellExecutions[18].command",
+        "occurrences": 1
+      },
+      {
+        "field": "reviewerShellExecutions[19].command",
+        "occurrences": 1
+      },
+      {
+        "field": "reviewerShellExecutions[20].command",
+        "occurrences": 1
+      },
+      {
+        "field": "reviewerShellExecutions[21].command",
+        "occurrences": 1
+      },
+      {
+        "field": "reviewerShellExecutions[22].command",
+        "occurrences": 1
+      },
+      {
+        "field": "reviewerShellExecutions[23].command",
+        "occurrences": 1
+      },
+      {
+        "field": "reviewerShellExecutions[25].command",
+        "occurrences": 1
+      }
+    ],
+    "originalPrivatePreserved": true
+  },
+  "canonicalProvenance": {
+    "priorReturnsVerified": 54,
+    "reportReturnVerified": {
+      "completionEventId": "81f24267-3489-4eb6-9d4c-4b01309a2080",
+      "completionEventRecordSha256": "1df7764c2e2300c31046809ef2960ec3f504574e4d44c0afb9d59b9ae54fa669",
+      "returnedContentStringSha256": "6d46adf1512726bd38eba3236daafd93e72fe7abf2c188ddc026b299e3e9ff54",
+      "shellExecution": {
+        "exitCode": 0
+      }
+    },
+    "totalRecordsReverified": 55,
+    "ownerNativeSessionId": "7e3f9652-ab1f-471b-b4cb-65cfc00a6533",
+    "agentId": "ad32def9-d191-4265-b06d-3969ab8042a5",
+    "hashDomain": "Canonical event hashes exclude line endings; returned-content hashes are UTF-8 strings, not network bytes."
+  },
+  "accounting": {
+    "finding": "W53-T1",
+    "disposition": "resolved",
+    "readingsBeforeAfter": [
+      14,
+      14
+    ],
+    "ownersBeforeAfter": [
+      12,
+      12
+    ],
+    "delta": [
+      0,
+      0
+    ],
+    "historicalWrongReceiptPreserved": true,
+    "committedAdjudicationRawEqualVerifiedPrivate": true
+  },
+  "pathHygiene": {
+    "surface": "All decoded string values in all six additions; entire Markdown report",
+    "introducedAbsoluteFilesystemPaths": [],
+    "classification": "Relative paths, placeholders and code colon/newline syntax are not absolute paths."
+  },
+  "closure": {
+    "revision": "a7c8d6d1478d033a9398c5be5418a58e1acdbe95",
+    "mode": "runtime",
+    "errors": [],
+    "verifiedLedger": true
+  },
+  "historicalClosure002MatchesPriorCandidate": true,
+  "verdict": "CLEAN; exact final evidence delta clears",
+  "limits": [
+    "No learner semantic rereview or full821suite rerun; all prior tree entries unchanged.",
+    "No actual-reader,Android,device,media,activation,release or model-family claim.",
+    "Controller resolution/provenance preserve pre-clearance pending wording; this exact recheck resolves W53-T1."
+  ],
+  "report": {
+    "file": "w53-technical-recheck-002.md",
+    "rawBytes": 5899,
+    "rawSha256": "91e885841336ff3afc8641c856a2c9ccf2308793be7f3ed45d35f699affba551",
+    "LFOnly": true
+  },
+  "readBoundaries": {
+    "directReads": [
+      {
+        "path": "docs/translation-batches/w53-technical-provenance-001.json",
+        "inclusiveRanges": [
+          [
+            1,
+            180
+          ],
+          [
+            575,
+            597
+          ]
+        ],
+        "remainder": "All54canonical return rows and55completion records parsed and hash-verified, not claimed as fresh semantic reading."
+      },
+      {
+        "path": "docs/translation-batches/w53-technical-resolution-001.json",
+        "scope": "complete file"
+      }
+    ],
+    "byteVerifiedCarryForwards": [
+      "w53-technical-review-001.md",
+      "w53-adoption-accounting-adjudication-001.json"
+    ],
+    "completeMechanicalReads": [
+      "Allsixnewfiles; all decoded string values",
+      "Both complete Git recursive trees",
+      "Original and public technical evidence; exact serialized derivation",
+      "Historical closure002 and independently recomputed prior-candidate result"
+    ],
+    "limits": "No learner text rereview or fullsuite rerun."
+  },
+  "reviewerProbeRecoveries": [
+    {
+      "description": "Initial exact-prefix probe",
+      "exitCode": 0,
+      "observed": "No matches for incorrectly chosen files-directory prefix; equality false, not claimed successful."
+    },
+    {
+      "description": "Literal files-prefix assertion",
+      "exitCode": 1,
+      "observed": "Reviewer prefix boundary mistaken; actual requested prefix is session root. No artifacts written."
+    },
+    {
+      "description": "Session-root exact reconstruction",
+      "exitCode": 0,
+      "observed": "Nine expected fields, one replacement each, exact value and byte equality."
+    }
+  ],
+  "verificationScriptReturn": {
+    "startEventId": "a8a460da-35f2-4fcc-bf78-00022d45c731",
+    "completionEventId": "e142d395-dbb3-4ce9-800b-7bc7a425a561",
+    "startEventRecordSha256": "36c1805177ea6aa13dfe77adfebc02fbddf5d4f422da21de6f934a78efc573cc",
+    "completionEventRecordSha256": "c65ca012b1c74b3ee73cdd27759871694a4d2aa81b3924848aa1b458728cfaed",
+    "command": "@'\nimport json,hashlib,subprocess,re,copy,runpy\nfrom pathlib import Path\nprivate=Path(r'..\\..\\..\\..\\.copilot\\session-state\\6452b758-50da-4953-bb0b-40003c006bb8\\files'); out=private/'w53-technical-recheck-evidence-002.json'; assert not out.exists()\nbase='cda518df5572e38021e868fa8a1515ead93064de'; rev='a7c8d6d1478d033a9398c5be5418a58e1acdbe95'; tree='09af1bdd9884845ea2792b88648ade7c5b35e44d'; main='89d2d3992c8d819f88fc499d391eee00b786cff3'; source='d63eadfadc0f2615c8266870c5c8a3d61ddf273f'; sha=lambda b:hashlib.sha256(b).hexdigest(); commands=[]\ndef run(cmd,expected=0):\n p=subprocess.run(cmd,capture_output=True); commands.append({'command':cmd,'exitCode':p.returncode,'expectedExitCode':expected,'stdout':p.stdout.decode('utf-8'),'stderr':p.stderr.decode('utf-8'),'stdoutRawSha256':sha(p.stdout),'stderrRawSha256':sha(p.stderr)}); assert p.returncode==expected; return p.stdout\nassert run(['git','status','--porcelain=v1'])==b''; assert run(['git','rev-parse','HEAD','HEAD^{tree}']).decode().splitlines()==[rev,tree]\nrun(['git','merge-base','--is-ancestor',base,rev]); run(['git','merge-base','--is-ancestor',main,rev])\ndiff=run(['git','diff','--name-status','--no-renames',base,rev]).decode().splitlines(); paths=[x.split('\\t')[1] for x in diff]\nexpected=['w53-adoption-accounting-adjudication-001.json','w53-adoption-closure-002.json','w53-technical-evidence-001.json','w53-technical-provenance-001.json','w53-technical-resolution-001.json','w53-technical-review-001.md']; assert paths==['docs/translation-batches/'+x for x in expected] and all(x.startswith('A\\t') for x in diff)\n# Check tree entries, not just a claimed list of unchanged files.\ndef entries(r):\n raw=run(['git','ls-tree','-r','-z',r]); return {row.split(b'\\t',1)[1].decode():row.split(b'\\t',1)[0].decode() for row in raw.split(b'\\0') if row}\na=entries(base); b=entries(rev); assert all(b.get(p)==v for p,v in a.items()); assert set(b)-set(a)==set(paths)\n# Avoid retaining the large, irrelevant tree inventories in the compact evidence output.\nfor c in commands:\n if c['command'][1]=='ls-tree': c['stdout']='[Parsed entire NUL-delimited tree; raw output hash retained; listing omitted.]'\noriginal_raw=(private/'w53-technical-evidence-001.json').read_bytes(); original=json.loads(original_raw); pubraw=Path(paths[2]).read_bytes(); pub=json.loads(pubraw); proposed=copy.deepcopy(original)\nroot=str(private.parent.resolve()); root=root[4:] if root.startswith('\\\\\\\\?\\\\') else root\nchanged=[]\nfor i,r in enumerate(proposed['reviewerShellExecutions']):\n count=r['command'].count(root)\n if count: changed.append({'field':f'reviewerShellExecutions[{i}].command','occurrences':count}); r['command']=r['command'].replace(root,'[local temporary path]')\nassert [r['field'] for r in changed]==[f'reviewerShellExecutions[{i}].command' for i in [10,14,18,19,20,21,22,23,25]] and all(r['occurrences']==1 for r in changed)\nassert proposed==pub and (json.dumps(proposed,ensure_ascii=False,indent=2)+'\\n').encode()==pubraw\nassert sha(original_raw)=='a5cd9ed51c68366d9a6ec5f86ce6931839d207c4baedf6aa6344d3c3b1d8d845'\nreport=Path(paths[-1]).read_bytes(); assert report==(private/'w53-technical-review-001.md').read_bytes() and sha(report)=='1332fe32a3c07841db91134ed72bd387838047085f59de916f8e3afd56bf2e64'\nprov=json.loads(Path(paths[3]).read_bytes()); assert prov['publicEvidenceDerivation']['fields']==[x['field'] for x in changed]\nfor artifact in prov['artifacts']:\n raw=Path(artifact['path']).read_bytes(); original_artifact=private/Path(artifact['path']).name\n assert len(raw)==artifact['rawBytes'] and sha(raw)==artifact['rawSha256']; assert len(original_artifact.read_bytes())==artifact['independentPrivateDeliveryRawBytes'] and sha(original_artifact.read_bytes())==artifact['independentPrivateDeliveryRawSha256']\nold_returns={r['completionEventId']:r for r in original['reviewerShellExecutions']+original['reviewerViewReturns']}; assert len(old_returns)==len(prov['canonicalReturns'])==54\nfor r in prov['canonicalReturns']:\n old=old_returns[r['completionEventId']]; assert all(old[k]==v for k,v in r.items())\nrequired={r['completionEventId'] for r in prov['canonicalReturns']}|{prov['reportReturn']['completionEventId']}; events={}\nfor raw in (private.parent/'events.jsonl').open('rb'):\n e=json.loads(raw)\n if e.get('id') in required: events[e['id']]=(e,raw.rstrip(b'\\r\\n'))\nassert set(events)==required\nfor r in prov['canonicalReturns']+[prov['reportReturn']]:\n e,raw=events[r['completionEventId']]; d=e['data']; content=d['result']['content']; assert sha(raw)==r['completionEventRecordSha256']; assert sha(content.encode())==r.get('actualReturnedContentUtf8Sha256',r.get('returnedContentStringSha256')); assert d.get('shellExecution')==r['shellExecution']; assert d['ownerNativeSessionId']==prov['canonicalOwnerNativeSessionId']\n if 'toolSuccess' in r: assert d['success']==r['toolSuccess']\n if 'truncationNoticeObserved' in r: assert bool(re.search(r'Output too large|Content truncated|truncated to',content,re.I))==r['truncationNoticeObserved']\ncontent=events[prov['reportReturn']['completionEventId']][0]['data']['result']['content']; assert report.decode().rstrip() in content.replace('\\r\\n','\\n')\n# New correction is exactly the independently accepted private receipt; its old receipt remains unchanged by tree equality.\nadjraw=Path(paths[0]).read_bytes(); assert adjraw==(private/expected[0]).read_bytes(); assert sha(adjraw)=='3361fc8a8217a11f6fe5cd3df5fb1af1faa6c0dd369cc2d9f567f8ed6c40553a'; adj=json.loads(adjraw)\nassert adj['correctedBefore']==adj['correctedAfter']==[14,12] and adj['correctedDelta']==[0,0]\nprior=evidence001=original['independentInMemoryVerification']['readingAccounting']; assert len(adj['owners'])==len(prior['owners'])==12\nfor x,y in zip(adj['owners'],prior['owners']): assert (x['path'],x['omittedQuizReadings'],x['runtimeRawSha256'])==(y['path'],y['omittedQuizReadings'],y['rawSha256'])\nresolution=json.loads(Path(paths[4]).read_bytes()); assert resolution['findings'][0]['id']=='W53-T1' and resolution['findings'][0]['correction']==paths[0]\n# Decode JSON strings before filesystem checks. Code syntax/regex source and relative Windows paths are not UNC roots.\ndef strings(v,p=''):\n if isinstance(v,str): yield p,v\n elif isinstance(v,list):\n  for i,x in enumerate(v): yield from strings(x,f'{p}[{i}]')\n elif isinstance(v,dict):\n  for k,x in v.items(): yield from strings(x,p+'.'+k)\npatterns=[re.compile(r'(?<![A-Za-z0-9_])[A-Za-z]:[\\\\/]+[A-Za-z0-9_.-]+[\\\\/]'),re.compile(r'(?<![\\\\A-Za-z0-9_])\\\\\\\\[A-Za-z0-9][A-Za-z0-9.-]*\\\\[A-Za-z0-9_$.-]+'),re.compile(r'(?<![A-Za-z0-9_])/(?:Users|home|tmp|var/tmp)/')]\nflags=[]\nfor p in paths:\n raw=Path(p).read_bytes(); obj=json.loads(raw) if p.endswith('.json') else raw.decode()\n for field,text in strings(obj):\n  for pat in patterns:\n   for m in pat.finditer(text): flags.append({'file':p,'field':field,'match':m.group(),'context':text[max(0,m.start()-20):m.end()+35]})\nassert not flags,flags\nclosure=json.loads(run(['python','-X','utf8','-B','docs\\\\translation-batches\\\\w53-closure-check.py','--revision',rev,'--ledger'])); assert closure['verifiedLedger'] and not closure['errors']\nhistorical=json.loads(Path(paths[1]).read_bytes()); assert historical['revision']==base and historical['verifiedLedger']; checker=runpy.run_path('docs/translation-batches/w53-closure-check.py'); assert checker['snapshot'](base,True)==historical\nrun(['git','diff','--check',base,rev]); assert run(['git','status','--porcelain=v1'])==b''\nevidence={'schemaVersion':1,'scope':'Same-reviewer final six-file evidence delta only; no new semantic review','candidate':rev,'tree':tree,'priorReviewedCandidate':base,'publishedMain':main,'source':source,'commands':commands,'addedArtifacts':[{'path':p,'bytes':len(Path(p).read_bytes()),'sha256':sha(Path(p).read_bytes())} for p in paths],'allPriorTreeEntriesUnchanged':True,'derivation':{'originalRawSha256':sha(original_raw),'publicRawSha256':sha(pubraw),'exactSerializedReplacementOnly':True,'fields':changed,'originalPrivatePreserved':True},'canonicalProvenance':{'priorReturnsVerified':54,'reportReturnVerified':prov['reportReturn'],'totalRecordsReverified':55,'ownerNativeSessionId':prov['canonicalOwnerNativeSessionId'],'agentId':prov['reviewerAgentId'],'hashDomain':'Canonical event hashes exclude line endings; returned-content hashes are UTF-8 strings, not network bytes.'},'accounting':{'finding':'W53-T1','disposition':'resolved','readingsBeforeAfter':[14,14],'ownersBeforeAfter':[12,12],'delta':[0,0],'historicalWrongReceiptPreserved':True,'committedAdjudicationRawEqualVerifiedPrivate':True},'pathHygiene':{'surface':'All decoded string values in all six additions; entire Markdown report','introducedAbsoluteFilesystemPaths':flags,'classification':'Relative paths, placeholders and code colon/newline syntax are not absolute paths.'},'closure':closure,'historicalClosure002MatchesPriorCandidate':True,'verdict':'CLEAN; exact final evidence delta clears','limits':['No learner semantic rereview or full821suite rerun; all prior tree entries unchanged.','No actual-reader,Android,device,media,activation,release or model-family claim.','Controller resolution/provenance preserve pre-clearance pending wording; this exact recheck resolves W53-T1.']}\nout.write_text(json.dumps(evidence,ensure_ascii=False,indent=2)+'\\n',encoding='utf-8',newline='\\n'); print(json.dumps({'addedFiles':len(paths),'priorEntriesUnchanged':len(a),'exactPrefixReplacements':len(changed),'canonicalReturns':54,'reportStdoutVerified':True,'absolutePathFlags':flags,'closure':closure,'W53-T1':'resolved','verdict':'CLEAN'},ensure_ascii=False))\n'@ | python -X utf8 -B -",
+    "returnedContentUtf8Sha256": "a1ed46e17545a4d67c383ddcafe235374abf5f1fa9ba7aac5da918dabe6d8b26",
+    "shellExecution": {
+      "exitCode": 0
+    },
+    "domain": "Event record hashes omit line terminators; returned content is decoded UTF-8, not network bytes."
+  },
+  "finalState": {
+    "HEAD": "a7c8d6d1478d033a9398c5be5418a58e1acdbe95",
+    "tree": "09af1bdd9884845ea2792b88648ade7c5b35e44d",
+    "workingTree": "clean",
+    "exitCode": 0
+  }
+}

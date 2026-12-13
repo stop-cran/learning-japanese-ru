@@ -28,7 +28,7 @@ REVIEW_REPORT_COMMIT = "9a82188f082373b29faade26c982a24c840fabb9"
 # Exact non-runtime W50 inventory; a new artifact name needs a checker change, not a prefix match.
 ARTIFACTS = {INTAKE, DECISIONS, RECEIPT, ACCEPTANCE} | {
     f"docs/translation-batches/w50-{name}" for name in """
-adoption-verification-001.json author-reading-provenance-001.json closure-check.py
+adoption-verification-001.json adoption-verification-002.json author-reading-provenance-001.json closure-check.py
 controller-author-launch-001.json controller-preflight-001.json controller-read-provenance-001.json
 controller-learner-read-provenance-001.json controller-delta-read-provenance-002.json
 controller-delta-read-provenance-003.json intake.py learner-coverage-001.json learner-result-001.json
