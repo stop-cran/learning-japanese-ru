@@ -1,0 +1,123 @@
+{
+  "wave": "W47",
+  "issue": "https://github.com/stop-cran/learning-japanese-ru/issues/234",
+  "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "reviewedRevision": "892be31c37babf43a30b5ae3c2d74a351c78f7c0",
+  "reviewedTree": "9cdc2e007ea3346610880e43b71d21548235a972",
+  "status": "needs-author-correction-and-independent-recheck",
+  "independentReviewer": {
+    "activeSession": "15f1471c-cd7a-4774-a75c-4176c7f093a8",
+    "workspace": "65bb6263-7625-4eb4-89d4-18bd224d2bd0",
+    "modelQualification": "The report's model label is self-reported here, not evidence of a model-family comparison."
+  },
+  "delivery": {
+    "report": {
+      "path": "docs/translation-batches/w47-learner-review-001.md",
+      "rawDeliveredBytes": 7983,
+      "rawDeliveredSha256": "a2648ff5f60292e29d8566cb653d42652fe1b2b1d29dc99c8ef820afe2b33ea5",
+      "rawDeliveredCRLF": 42,
+      "committedLFBytes": 7941,
+      "committedLFSha256": "a65c8316dec59652f31c62971e0421feea50c6e716f5b3a264ea055bbdb3871a",
+      "transformation": "CRLF to LF only; reviewer content is unchanged."
+    },
+    "coverage": {
+      "path": "docs/translation-batches/w47-learner-coverage-001.json",
+      "rawBytes": 112413,
+      "rawSha256": "348c3c554e1cc341175d6b153552fd272424306d639205dd331faecf440e363a"
+    },
+    "proposal": {
+      "path": "docs/translation-batches/w47-vocabulary-proposal-001.json",
+      "rawBytes": 63669,
+      "rawSha256": "f3caba2af54f21cd609d019348a6e5ac1114b62140239064faa75d151ebb2de6",
+      "status": "non-final; not applied",
+      "contexts": 60,
+      "fullPromptSegmentationsChecked": 60,
+      "sourceSpans": 137,
+      "proposedSpans": 127,
+      "proposedMembershipChanges": 10,
+      "proposedRussianGlossChanges": 2
+    },
+    "cueRegistry": {
+      "path": "docs/translation-batches/w47-reviewer-cues-001.json",
+      "rawBytes": 9224,
+      "rawSha256": "b22dff8b6a016ba17eabbe774c84ceed2fe82b679b4a8b7d90dbcac356204a31",
+      "status": "non-final pending contextual corrections",
+      "partitionsBySet": [18, 25],
+      "singletonIdsBySet": [14, 18]
+    },
+    "canonicalReturnCorroboration": "Pending controller corroboration; returned-coverage claims in the initial report are not promoted to final acceptance by this receipt."
+  },
+  "authority": {
+    "ruling": "https://github.com/stop-cran/learning-japanese-ru/issues/195#issuecomment-7570718913",
+    "observedLaterUnitClause": "Later grammar units may apply the same test (an answer-bearing span is removed, or a missing lexical span is added, with no prompt or key change) under the same recording and checker conditions.",
+    "application": "The controller checked all nine affected Russian exercise objects and the ten exact immutable-source spans. F1 and F2 satisfy the answer-bearing-occurrence test. This authorizes only the recorded correction, not publication or independent acceptance.",
+    "deviationRecord": "docs/translation-batches/w47-span-changes.json"
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "status": "unresolved",
+      "disposition": "Confirmed; authorize nine exact removals in the six basis exercises.",
+      "reason": "The hints translate the fact that distinguishes acquired skill from stated access/arrangements, including neighboring hints that jointly translate the deciding final-sentence fact.",
+      "preservation": "Keep the Japanese text, all grading, neutral scene help, first-sentence practice-place/driving context and answer-side lexical meaning. The same words in other operations are not covered."
+    },
+    {
+      "id": "F2",
+      "status": "unresolved",
+      "disposition": "Confirmed; authorize only the recording-machine hint at [2,4).",
+      "reason": "Its displayed reading is an accepted kana response for the opportunity category, even though its lexical gloss is correct.",
+      "preservation": "Keep the expressly printed category reading, kana accepted answer and past/recording hints."
+    },
+    {
+      "id": "F3",
+      "status": "unresolved",
+      "disposition": "Confirmed textual sequential disclosure; authorize own-statement-only feedback in both library exercises.",
+      "fields": ["explanation", "every options[].rationale"],
+      "reason": "Both feedback paths translate and classify the companion statement. The phrase assigning the other statement's meaning also reveals a companion category in the binary menu and must not survive as an indirect clue.",
+      "preservation": "Keep the shared Japanese passage, cues, grading, ordering and each question's own teaching. Do not claim independent transfer or a demonstrated Android defect."
+    },
+    {
+      "id": "optional-library-past-gloss",
+      "status": "optional",
+      "disposition": "Include the reviewer's already-proposed noun-oriented gloss in these same two corrected objects only.",
+      "exerciseIds": ["transfer-library-announcement", "transfer-library-recording"],
+      "interval": [25, 26],
+      "before": "давно",
+      "after": "прошлое; давние времена",
+      "preservation": "No span membership, reading or headword change."
+    }
+  ],
+  "correctionBoundary": {
+    "authorSession": "c5b11451-2cd3-4595-9259-b7aac43634bc",
+    "runtimePath": "grammar/ability-perception.json",
+    "affectedExerciseObjects": 9,
+    "unchangedExerciseObjects": 51,
+    "otherRuntimeFilesRawUnchanged": 8,
+    "cuesUnchanged": 60,
+    "nextStep": "Same retained learner rechecks corrected/regenerated content and immediate regressions, not already verified unchanged material."
+  },
+  "rejectingControls": {
+    "file": "tools/test_w47_closure.py",
+    "red": {
+      "command": "python -X utf8 -B -m unittest tools.test_w47_closure.W47ProjectionAndNavigation.test_reviewed_hint_exceptions_require_all_ten_exact_occurrences tools.test_w47_closure.W47ProjectionAndNavigation.test_registered_removals_preserve_scene_help_and_other_uses_of_the_same_word -q",
+      "exitCode": 1,
+      "tests": 2,
+      "failures": 1,
+      "observedFailure": "The old empty whitelist rejects the ten independently identified occurrences."
+    },
+    "green": {
+      "command": "python -X utf8 -B -m unittest tools.test_w45_closure tools.test_w47_closure -q",
+      "exitCode": 0,
+      "tests": 34,
+      "failures": 0
+    },
+    "boundary": "Reject incomplete/duplicate registrations, another set, another exercise, add operations, moved offsets and changed text; reject additional neutral-hint removals and changes to surviving identity/offset/reading/headword fields; reject mutated source removal objects. Formation and polarity ticket hints remain protected.",
+    "fixtureQualification": "Bounded in-memory fixtures, not Git-history-dependent test data. Complete immutable source/runtime comparisons remain the closure CLI's responsibility."
+  },
+  "limits": [
+    "No final learner acceptance, vocabulary application, actual-main adoption or publication is asserted.",
+    "The controller has not independently reopened every external linguistic source.",
+    "No native-speaker, proficiency, learning-effectiveness, reader/device, media, activation or release acceptance.",
+    "English-source concerns remain private; no upstream content change is requested."
+  ]
+}

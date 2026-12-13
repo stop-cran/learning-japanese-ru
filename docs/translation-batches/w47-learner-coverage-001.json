@@ -1,0 +1,3233 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "GPT-6.1 Sol (gpt-6.1-sol); retained independent W47 learner reviewer; project session 65bb6263-7625-4eb4-89d4-18bd224d2bd0",
+  "reviewedRevision": "892be31c37babf43a30b5ae3c2d74a351c78f7c0",
+  "reviewedTree": "9cdc2e007ea3346610880e43b71d21548235a972",
+  "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "uncommittedChangesIncluded": [],
+  "scope": "Four new complete runtime files plus six wrappers and one next entry in five old owners, not rereview of older unchanged bodies",
+  "verdicts": {
+    "correctness": "NEEDS FIX",
+    "assignedScopeCoverage": "CLEAN",
+    "russianComprehensibility": "CLEAN"
+  },
+  "actualReturnEvidence": {
+    "canonicalCompletionEventIds": null,
+    "limit": "Tool results expose shell IDs, not canonical completion-event IDs. Shell locators below are not canonical IDs; controller must corroborate its canonical tool.execution_complete events.",
+    "failedReturnsNotCountedAsRead": [
+      "Initial unrestricted instruction view refused due to 41.4 KB size.",
+      "Initial metadata and N5 [0:4] Python reads (shell IDs 1/2) failed on cp1252 before returning Japanese/Russian text; successful UTF-8 reads replaced them.",
+      "Instruction [1:150] view was truncated after line 140; later [141:175] returned the gap."
+    ]
+  },
+  "grammar": {
+    "grammar/n5-requests-rules.json": {
+      "ruWorkingRawSha256": "bd43bf74c39760571d3e33eb59b52fe7d8cbbe09e3495cf7a96615125bdfeea0",
+      "metadataActualFieldsRead": [
+        "schemaVersion",
+        "id",
+        "title",
+        "article",
+        "constructions",
+        "relationships",
+        "introductionGroups",
+        "foundationRequirements"
+      ],
+      "metadataShellId": "8",
+      "metadataPayloadUtf8Bytes": 5931,
+      "metadataPayloadSha256": "57d3a7f9c45269e17be30baaa3e228116bb9184e2693223b04aca67d81405e8a",
+      "metadataActualReturnedInFull": true,
+      "returnedChunks": [
+        {
+          "shellId": "4",
+          "exerciseIndexRangeZeroBasedHalfOpen": [
+            0,
+            4
+          ],
+          "exerciseIds": [
+            "n5-rules-write-request",
+            "n5-rules-read-request",
+            "n5-rules-write-negative-request",
+            "n5-rules-open-negative-request"
+          ],
+          "readKind": "complete JSON object serialization; no fields elided",
+          "renderedObjectPayloadUtf8Bytes": 6539,
+          "renderedObjectPayloadSha256": "053bbdbc7a1498a18a86af58dee8f9a05c2b6901c77f7ec9baf4a3f5b96521b2",
+          "hashDomain": "serializer payload, not canonical tool wrapper/network return",
+          "actualReturnedInFull": true,
+          "canonicalCompletionEventId": null
+        },
+        {
+          "shellId": "3",
+          "exerciseIndexRangeZeroBasedHalfOpen": [
+            4,
+            8
+          ],
+          "exerciseIds": [
+            "n5-rules-sit-permission",
+            "n5-rules-photo-permission",
+            "n5-rules-enter-prohibition",
+            "n5-rules-drink-prohibition"
+          ],
+          "readKind": "complete JSON object serialization; no fields elided",
+          "renderedObjectPayloadUtf8Bytes": 7117,
+          "renderedObjectPayloadSha256": "fe60a8248d56baf9f4b1d24e8e9763afe2a86e98b2067e694eee46e7cf669156",
+          "hashDomain": "serializer payload, not canonical tool wrapper/network return",
+          "actualReturnedInFull": true,
+          "canonicalCompletionEventId": null
+        },
+        {
+          "shellId": "6",
+          "exerciseIndexRangeZeroBasedHalfOpen": [
+            8,
+            12
+          ],
+          "exerciseIds": [
+            "n5-rules-write-obligation",
+            "n5-rules-return-obligation",
+            "n5-rules-cheap-acceptable",
+            "n5-rules-large-acceptable"
+          ],
+          "readKind": "complete JSON object serialization; no fields elided",
+          "renderedObjectPayloadUtf8Bytes": 7023,
+          "renderedObjectPayloadSha256": "ef3f1ccbd08ceb2b49f3b6a85a62bc38b74a1108ec23826646f0877552453fd1",
+          "hashDomain": "serializer payload, not canonical tool wrapper/network return",
+          "actualReturnedInFull": true,
+          "canonicalCompletionEventId": null
+        },
+        {
+          "shellId": "7",
+          "exerciseIndexRangeZeroBasedHalfOpen": [
+            12,
+            17
+          ],
+          "exerciseIds": [
+            "n5-rules-quiet-acceptable",
+            "n5-rules-pencil-acceptable",
+            "n5-rules-short-no-eating",
+            "n5-rules-short-no-drinking",
+            "n5-rules-short-homework"
+          ],
+          "readKind": "complete JSON object serialization; no fields elided",
+          "renderedObjectPayloadUtf8Bytes": 8040,
+          "renderedObjectPayloadSha256": "a8cef4162bc4ba3e1a4ad3a916a73b3803bb654a7fbabe51540189f57086d06b",
+          "hashDomain": "serializer payload, not canonical tool wrapper/network return",
+          "actualReturnedInFull": true,
+          "canonicalCompletionEventId": null
+        },
+        {
+          "shellId": "5",
+          "exerciseIndexRangeZeroBasedHalfOpen": [
+            17,
+            22
+          ],
+          "exerciseIds": [
+            "n5-rules-short-go",
+            "n5-rules-strong-enter",
+            "n5-rules-strong-touch",
+            "n5-rules-polite-enter",
+            "n5-rules-polite-touch"
+          ],
+          "readKind": "complete JSON object serialization; no fields elided",
+          "renderedObjectPayloadUtf8Bytes": 8313,
+          "renderedObjectPayloadSha256": "78414e3eba9bed93566a776396398216875fbe823950d9b2ae0d641707f2f3ab",
+          "hashDomain": "serializer payload, not canonical tool wrapper/network return",
+          "actualReturnedInFull": true,
+          "canonicalCompletionEventId": null
+        }
+      ],
+      "exercises": [
+        {
+          "exerciseId": "n5-rules-write-request",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "65b0079cdf752b6031664f0b1eeb11a3e148a0e29184229b7a04d0a7df765a54",
+          "promptSha256": "9d5e17e6b629bd577f02346ae5e617026c0d090753fd16defdbb015753943dc8",
+          "allOrdinaryOptionsRead": [
+            "request",
+            "negative-request",
+            "prohibition"
+          ],
+          "acceptedStringsRead": 4,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 2,
+          "proposedHintCount": 2,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "ここ/名前 only locate the action and participant; に/を are function items and the whole 書く request stays in the blank. The supplied てください scaffolding is intentional formation."
+        },
+        {
+          "exerciseId": "n5-rules-read-request",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "56816e95b6d3ef6667cef371a2a9e34b1ad99a519e40a5652edb921260bf131b",
+          "promptSha256": "6e0f75d0ae048d168165ca578f7f8db74f9f1c2ccf97905ab56de4d4551bd007",
+          "allOrdinaryOptionsRead": [
+            "request",
+            "negative-request",
+            "prohibition"
+          ],
+          "acceptedStringsRead": 4,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 2,
+          "proposedHintCount": 2,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "この/手紙 do not supply 読んで; protect the whole predicate blank. All four accepted 書式 variants for 読んでください and all three choices were read."
+        },
+        {
+          "exerciseId": "n5-rules-write-negative-request",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "81bb616d5408670717287b02065baf9607aa540bff06370b0feae2940a70344f",
+          "promptSha256": "11e59a444423faf5b5941edb1be99e8c419f6a9bcd741faf2ce4b66fdaa19a39",
+          "allOrdinaryOptionsRead": [
+            "negative-request",
+            "request",
+            "permission"
+          ],
+          "acceptedStringsRead": 4,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 2,
+          "proposedHintCount": 2,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "ここ/名前 remain neutral; protect blank, keep には/を functional. The cue expressly requires a negative request rather than asking the learner to infer one."
+        },
+        {
+          "exerciseId": "n5-rules-open-negative-request",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "4164c77e04897ed18472cbcf1141bada7c6d783a522b9bbaea0a753d41dffcea",
+          "promptSha256": "90ad5f67a7a31bd8367ca877a6e4e07e6eab46abea389c6ca121f1c543c195f6",
+          "allOrdinaryOptionsRead": [
+            "negative-request",
+            "request",
+            "permission"
+          ],
+          "acceptedStringsRead": 4,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 1,
+          "proposedHintCount": 1,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "窓 is a neutral object; 開けないでください must be assembled in the blank. Negative-request versus request/permission alternatives preserve the stated operation."
+        },
+        {
+          "exerciseId": "n5-rules-sit-permission",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "644885401b742dd50a0ed00bddf6eecf636a3d79f29599ec988a78dcc504ccd1",
+          "promptSha256": "8f92d7adf989710b643ac733def5610d7cb63536da6cb7eb32ea4c80f8d0acaf",
+          "allOrdinaryOptionsRead": [
+            "permission",
+            "prohibition",
+            "obligation"
+          ],
+          "acceptedStringsRead": 6,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 2,
+          "proposedHintCount": 2,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "この/椅子 do not give 座って; all いい/よい/良い spelling alternatives fit the requested permission, not an obligation."
+        },
+        {
+          "exerciseId": "n5-rules-photo-permission",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "668ee9d978f0bef3bfaddd96cdbdb8a2d821ff7737c488d5a199c0a4ebf5bdbd",
+          "promptSha256": "e374c34a489564f42a967b18e223c45c989f0a588281315fda1f8cf3be9d928e",
+          "allOrdinaryOptionsRead": [
+            "permission",
+            "prohibition",
+            "obligation"
+          ],
+          "acceptedStringsRead": 6,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 2,
+          "proposedHintCount": 2,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "ここ/写真 are neutral to forming 撮ってもいいです; requested ending scaffolding does not excuse a wrong 撮る te-form."
+        },
+        {
+          "exerciseId": "n5-rules-enter-prohibition",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "48fa1b130bd2f5a6fd9254b451b965e582d3a2cecd8c78479bc927fbf59c6d15",
+          "promptSha256": "5e7be7989df9f4255fa22e98ce054b0f7124181581d800436822686f370148d2",
+          "allOrdinaryOptionsRead": [
+            "prohibition",
+            "permission",
+            "obligation"
+          ],
+          "acceptedStringsRead": 4,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 2,
+          "proposedHintCount": 2,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "この/部屋 locate entry; protected predicate must combine 入っては with a permitted polite prohibition ending, including なりません."
+        },
+        {
+          "exerciseId": "n5-rules-drink-prohibition",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "032d1e1b1c2cefddc2838fdad0e33b746aa71f4809c5748a5d10407d08b02240",
+          "promptSha256": "e815996b856631fb3ec9b51e8c4839b04c8a5ff8e61e48e3dd46a28b0f8a398d",
+          "allOrdinaryOptionsRead": [
+            "prohibition",
+            "permission",
+            "obligation"
+          ],
+          "acceptedStringsRead": 4,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 2,
+          "proposedHintCount": 2,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "この/水 remain neutral in this formation operation; 飲んでは must still be formed and the いけません/なりません alternatives stay accepted."
+        },
+        {
+          "exerciseId": "n5-rules-write-obligation",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "d3322cd008bd3589b904b23951e8f2b7037f736c18f6e47d2989758bbe2a6f92",
+          "promptSha256": "9d5e17e6b629bd577f02346ae5e617026c0d090753fd16defdbb015753943dc8",
+          "allOrdinaryOptionsRead": [
+            "obligation",
+            "prohibition",
+            "permission"
+          ],
+          "acceptedStringsRead": 4,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 2,
+          "proposedHintCount": 2,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "The repeated name prompt has a different specified operation: 書かなくては plus polite obligation ending. ここ/名前 hints do not perform it."
+        },
+        {
+          "exerciseId": "n5-rules-return-obligation",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "7f285fabe6e5867f510430cc11474eb799af8a8e73f2af3160aa5212b414c79b",
+          "promptSha256": "8c17d25d9ca2911c1f7d5835fed1dd28153b0bc79cd6ddfe42f656b36e8fbd49",
+          "allOrdinaryOptionsRead": [
+            "obligation",
+            "prohibition",
+            "permission"
+          ],
+          "acceptedStringsRead": 4,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 2,
+          "proposedHintCount": 2,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "今日/家 locate the return; no hint supplies 帰らなくては. Godan 帰る and prohibition/permission foils remain distinct under the given requirement."
+        },
+        {
+          "exerciseId": "n5-rules-cheap-acceptable",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "642a400a292db795454da2723bae3b49b5663cb906c460defaade2df7af38d2c",
+          "promptSha256": "55ed2a8c910b11d9a26fd8b017e23eb82ae29e2995a1faa1a75e98ce53632b0d",
+          "allOrdinaryOptionsRead": [
+            "i-acceptable",
+            "nominal-acceptable"
+          ],
+          "acceptedStringsRead": 6,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 1,
+          "proposedHintCount": 1,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "ホテル is neutral; 安い and meaning are expressly given as formation input. Protect blank, retain no-final-です and くても attachment requirement."
+        },
+        {
+          "exerciseId": "n5-rules-large-acceptable",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "0a5df4b63e6e717e4ba9f9b1bb54491c252fbd00fa7c7305bfe3b2e13101c7e8",
+          "promptSha256": "01145a9bd99af753cb64f3c0a62ac115502509b87058c4027579225b01a6cc3e",
+          "allOrdinaryOptionsRead": [
+            "i-acceptable",
+            "nominal-acceptable"
+          ],
+          "acceptedStringsRead": 6,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 1,
+          "proposedHintCount": 1,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "箱 does not give 大きくてもいい; the supplied 大きい is the source to transform, not an interpretation leak. All six accepted strings were read."
+        },
+        {
+          "exerciseId": "n5-rules-quiet-acceptable",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "6e6a25cb38e391fbf7d14bdec2260323f99ebd51b58f329f84c617d59cbfc992",
+          "promptSha256": "d1e2f5b41d92b84f83b2afbe9dda550bfff73fe1c2d11a6afa539073f0a49017",
+          "allOrdinaryOptionsRead": [
+            "nominal-acceptable",
+            "i-acceptable"
+          ],
+          "acceptedStringsRead": 6,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 1,
+          "proposedHintCount": 1,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "部屋 is neutral; 静か must use nominal でもいい rather than くても. Reading and source adjective are legitimately supplied for formation."
+        },
+        {
+          "exerciseId": "n5-rules-pencil-acceptable",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "a97fe354c9b9de1509bdf84cb3ed5e50a660f57ef121bff6d009599fda7fdf04",
+          "promptSha256": "69029e22388a81a37ebedc34e06fd7f8117716f258e0a69b746dc2900afbe9ee",
+          "allOrdinaryOptionsRead": [
+            "nominal-acceptable",
+            "i-acceptable"
+          ],
+          "acceptedStringsRead": 6,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 0,
+          "proposedHintCount": 0,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "The entire Japanese prompt is only blank plus punctuation. 鉛筆 is supplied in the instruction; no lexical prompt hint can or should be fabricated."
+        },
+        {
+          "exerciseId": "n5-rules-short-no-eating",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "062a0c8f1a3dbebd12009459e6d90b31143e21f036db454fb09096b01e059edc",
+          "promptSha256": "fdcb6a8d188afa87049d0f45e15af5a46630d1b9048cd312938a567ae5ccf326",
+          "allOrdinaryOptionsRead": [
+            "short-prohibition",
+            "short-obligation"
+          ],
+          "acceptedStringsRead": 2,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 1,
+          "proposedHintCount": 1,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "ここ locates the eating; protect 食べちゃいけない as the classified construction. The neutral Russian menu no longer pre-translates the prohibition."
+        },
+        {
+          "exerciseId": "n5-rules-short-no-drinking",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "c6753880d278dea64ca0c1c843dc72c498ca423367a0d6bfce322473a92604c6",
+          "promptSha256": "4055a23b8f711761f47c47f56b0b6265be2db5ed65eef51453ec4807799599ed",
+          "allOrdinaryOptionsRead": [
+            "short-prohibition",
+            "short-obligation"
+          ],
+          "acceptedStringsRead": 2,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 2,
+          "proposedHintCount": 2,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "この/水 name the water, not the classified prohibition. Protect 飲んじゃいけない; keep both 禁止/義務 readings in the neutral response menu."
+        },
+        {
+          "exerciseId": "n5-rules-short-homework",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "43a28a09f9616c5f1358f94375ae9ffc8aab008c66aa3ace64b9e98af6b2f72b",
+          "promptSha256": "ba8e2f66527f8962fb26480861ae446f0b9d4e7c986ff9a4c29e8fb13ffc23d2",
+          "allOrdinaryOptionsRead": [
+            "short-prohibition",
+            "short-obligation"
+          ],
+          "acceptedStringsRead": 2,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 1,
+          "proposedHintCount": 1,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "宿題 names the task, not whether it is obligatory. Protect しなくちゃ and retain standalone-scene qualification rather than asserting every fragment is obligation."
+        },
+        {
+          "exerciseId": "n5-rules-short-go",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "9014f936c273f81b9b2aae58fe71131c6e5ccb497e522da22b6a17edf64b55a9",
+          "promptSha256": "1a6a2e88babf3446604dec24939f1252dedec388ef1200751ab48a610b157c83",
+          "allOrdinaryOptionsRead": [
+            "short-prohibition",
+            "short-obligation"
+          ],
+          "acceptedStringsRead": 2,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 0,
+          "proposedHintCount": 0,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "No lexical spans are required for this bounded classified utterance: protect もう and 行かなきゃ as the utterance under interpretation. Neutral menu preserves obligation recognition."
+        },
+        {
+          "exerciseId": "n5-rules-strong-enter",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "eaf43245bce248c54c5365c13af7d75c89862ba6de6af8323f5ee23f9fb71f3b",
+          "promptSha256": "f83a44103b71a19895b9601ed0061d180f2c04f5f0a6dbd4e275fbf1cf92bc2c",
+          "allOrdinaryOptionsRead": [
+            "strong-stop",
+            "polite-stop"
+          ],
+          "acceptedStringsRead": 2,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 1,
+          "proposedHintCount": 1,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "中 only identifies inside; protect 入るな. Cue names both register labels without calling this specific utterance forceful before the answer."
+        },
+        {
+          "exerciseId": "n5-rules-strong-touch",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "4a5dc435bf4bc3828decf8d3c538325ba703cd215699937ce8851f204b8d7b62",
+          "promptSha256": "7e09bf7ea749b31d303f2584287d0877eb45782cf51fb16e39afa6b5c6dc9cec",
+          "allOrdinaryOptionsRead": [
+            "strong-stop",
+            "polite-stop"
+          ],
+          "acceptedStringsRead": 2,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 0,
+          "proposedHintCount": 0,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "Protect 触るな as the classified expression; the instruction already supplies 触る/さわる. No redundant prompt hint or pre-answer strong-prohibition translation."
+        },
+        {
+          "exerciseId": "n5-rules-polite-enter",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "e114f8d597853924c4c758287ca5702c106dd4715842168f174709e4f8886781",
+          "promptSha256": "1bcd3a1bd2aba71eff7fdd222c2f46455a94fcbcc81a4e0ed9f6139867660135",
+          "allOrdinaryOptionsRead": [
+            "strong-stop",
+            "polite-stop"
+          ],
+          "acceptedStringsRead": 2,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 1,
+          "proposedHintCount": 1,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "中 is neutral to recognizing 入らないでください. Protect the whole request; directness can coexist with polite form, as the explanation qualifies."
+        },
+        {
+          "exerciseId": "n5-rules-polite-touch",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "045e4d7eacaa8ee55655b9aad44ba14cb298071dc7475241d4561476a613697d",
+          "promptSha256": "474d98c2970ad90f0ff5884080afe3fab5617e4345caf75ac168c85b1fb19a5b",
+          "allOrdinaryOptionsRead": [
+            "strong-stop",
+            "polite-stop"
+          ],
+          "acceptedStringsRead": 2,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 0,
+          "proposedHintCount": 0,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "Protect 触らないでください; supplied lexical reading さわる does not classify the ending. Both register labels remain usable without giving the key."
+        }
+      ],
+      "cuePartitions": 18,
+      "singletonCues": 14
+    },
+    "grammar/ability-perception.json": {
+      "ruWorkingRawSha256": "1dd0c51c7b250c6ec14cbd2a1c8b006515ea0a28b117a3b3ed8ce4f76d5c5703",
+      "metadataActualFieldsRead": [
+        "schemaVersion",
+        "id",
+        "title",
+        "article",
+        "constructions",
+        "relationships",
+        "introductionGroups",
+        "foundationRequirements"
+      ],
+      "metadataShellId": "13",
+      "metadataPayloadUtf8Bytes": 10022,
+      "metadataPayloadSha256": "8c5014670898f4d328a0c8dcd4e77e9b794f1c565b0d3fd992d47859a4a8f011",
+      "metadataActualReturnedInFull": true,
+      "returnedChunks": [
+        {
+          "shellId": "9",
+          "exerciseIndexRangeZeroBasedHalfOpen": [
+            0,
+            4
+          ],
+          "exerciseIds": [
+            "ability-perception-buy-ticket",
+            "ability-perception-wait-reception",
+            "ability-perception-eat-food",
+            "ability-perception-wake-morning"
+          ],
+          "readKind": "complete JSON object serialization; no fields elided",
+          "renderedObjectPayloadUtf8Bytes": 7339,
+          "renderedObjectPayloadSha256": "d93faffb3d9ad136c5500a843f11cfeb1fe29e6d3d8208b143b2c915336e566b",
+          "hashDomain": "serializer payload, not canonical tool wrapper/network return",
+          "actualReturnedInFull": true,
+          "canonicalCompletionEventId": null
+        },
+        {
+          "shellId": "11",
+          "exerciseIndexRangeZeroBasedHalfOpen": [
+            4,
+            8
+          ],
+          "exerciseIds": [
+            "ability-perception-practise-garden",
+            "ability-perception-reserve-room",
+            "ability-perception-come-tomorrow",
+            "ability-perception-come-sunday"
+          ],
+          "readKind": "complete JSON object serialization; no fields elided",
+          "renderedObjectPayloadUtf8Bytes": 7657,
+          "renderedObjectPayloadSha256": "c1ba53c32263408508a1e7a614f4d1169574fb00dbb1ad83d3a40e42922d0787",
+          "hashDomain": "serializer payload, not canonical tool wrapper/network return",
+          "actualReturnedInFull": true,
+          "canonicalCompletionEventId": null
+        },
+        {
+          "shellId": "12",
+          "exerciseIndexRangeZeroBasedHalfOpen": [
+            8,
+            12
+          ],
+          "exerciseIds": [
+            "ability-perception-buy-book-action",
+            "ability-perception-wait-station-action",
+            "ability-perception-buy-negative",
+            "ability-perception-eat-negative"
+          ],
+          "readKind": "complete JSON object serialization; no fields elided",
+          "renderedObjectPayloadUtf8Bytes": 7283,
+          "renderedObjectPayloadSha256": "7935c64cf3050ede74017e38588f5cee1274a5daf4acf7fc891b7267c473fcc3",
+          "hashDomain": "serializer payload, not canonical tool wrapper/network return",
+          "actualReturnedInFull": true,
+          "canonicalCompletionEventId": null
+        },
+        {
+          "shellId": "10",
+          "exerciseIndexRangeZeroBasedHalfOpen": [
+            12,
+            16
+          ],
+          "exerciseIds": [
+            "ability-perception-wait-negative-past",
+            "ability-perception-come-negative-past",
+            "ability-perception-wake-affirmative-past",
+            "ability-perception-practise-affirmative-past"
+          ],
+          "readKind": "complete JSON object serialization; no fields elided",
+          "renderedObjectPayloadUtf8Bytes": 8378,
+          "renderedObjectPayloadSha256": "12bf50079b04f38c1c22d88f4b7776442fe7e821dc8e3dff1b8f4f44268c2202",
+          "hashDomain": "serializer payload, not canonical tool wrapper/network return",
+          "actualReturnedInFull": true,
+          "canonicalCompletionEventId": null
+        },
+        {
+          "shellId": "20",
+          "exerciseIndexRangeZeroBasedHalfOpen": [
+            16,
+            20
+          ],
+          "exerciseIds": [
+            "ability-perception-swim-training",
+            "ability-perception-play-training",
+            "ability-perception-room-reservation",
+            "ability-perception-airport-ticket"
+          ],
+          "readKind": "complete JSON object serialization; no fields elided",
+          "renderedObjectPayloadUtf8Bytes": 10379,
+          "renderedObjectPayloadSha256": "0b1a76802011b5ddaf57e81b752d3f974b38666bac99031fbea5fd43341dc02d",
+          "hashDomain": "serializer payload, not canonical tool wrapper/network return",
+          "actualReturnedInFull": true,
+          "canonicalCompletionEventId": null
+        },
+        {
+          "shellId": "17",
+          "exerciseIndexRangeZeroBasedHalfOpen": [
+            20,
+            24
+          ],
+          "exerciseIds": [
+            "ability-perception-stage-visible",
+            "ability-perception-lighthouse-visible",
+            "ability-perception-steps-audible",
+            "ability-perception-bell-audible"
+          ],
+          "readKind": "complete JSON object serialization; no fields elided",
+          "renderedObjectPayloadUtf8Bytes": 9084,
+          "renderedObjectPayloadSha256": "66f85172e156aa0202ab19883235e5bf43c0c75bc68065723c87263bcbab5fb3",
+          "hashDomain": "serializer payload, not canonical tool wrapper/network return",
+          "actualReturnedInFull": true,
+          "canonicalCompletionEventId": null
+        },
+        {
+          "shellId": "15",
+          "exerciseIndexRangeZeroBasedHalfOpen": [
+            24,
+            28
+          ],
+          "exerciseIds": [
+            "ability-perception-film-service",
+            "ability-perception-archive-video",
+            "ability-perception-program-site",
+            "ability-perception-recording-machine"
+          ],
+          "readKind": "complete JSON object serialization; no fields elided",
+          "renderedObjectPayloadUtf8Bytes": 10122,
+          "renderedObjectPayloadSha256": "1cea56eb110f11372d91fbf545672b14b723be3df4b10c6e17b14ad4ace3ebfd",
+          "hashDomain": "serializer payload, not canonical tool wrapper/network return",
+          "actualReturnedInFull": true,
+          "canonicalCompletionEventId": null
+        },
+        {
+          "shellId": "19",
+          "exerciseIndexRangeZeroBasedHalfOpen": [
+            28,
+            31
+          ],
+          "exerciseIds": [
+            "ability-perception-tea-aroma-sensory-current",
+            "ability-perception-tea-aroma-sensory-past",
+            "ability-perception-tea-aroma-sensory-negative"
+          ],
+          "readKind": "complete JSON object serialization; no fields elided",
+          "renderedObjectPayloadUtf8Bytes": 6072,
+          "renderedObjectPayloadSha256": "de6341b662f98b39446a62f225ef34e17ef34a60eb69a2db4334c1c24e868bb4",
+          "hashDomain": "serializer payload, not canonical tool wrapper/network return",
+          "actualReturnedInFull": true,
+          "canonicalCompletionEventId": null
+        },
+        {
+          "shellId": "14",
+          "exerciseIndexRangeZeroBasedHalfOpen": [
+            31,
+            34
+          ],
+          "exerciseIds": [
+            "ability-perception-next-room-sound-sensory-current",
+            "ability-perception-next-room-sound-sensory-past",
+            "ability-perception-next-room-sound-sensory-negative"
+          ],
+          "readKind": "complete JSON object serialization; no fields elided",
+          "renderedObjectPayloadUtf8Bytes": 6591,
+          "renderedObjectPayloadSha256": "f714ff1470eb9d208aad317fbe2548b8b09429dd0635cb46d871e09436939472",
+          "hashDomain": "serializer payload, not canonical tool wrapper/network return",
+          "actualReturnedInFull": true,
+          "canonicalCompletionEventId": null
+        },
+        {
+          "shellId": "18",
+          "exerciseIndexRangeZeroBasedHalfOpen": [
+            34,
+            36
+          ],
+          "exerciseIds": [
+            "transfer-piano-training",
+            "transfer-road-access"
+          ],
+          "readKind": "complete JSON object serialization; no fields elided",
+          "renderedObjectPayloadUtf8Bytes": 7906,
+          "renderedObjectPayloadSha256": "caf58c36df98d784bf1dcc6dad065b4353e32d54a742380c3f9985ef25f8ce0b",
+          "hashDomain": "serializer payload, not canonical tool wrapper/network return",
+          "actualReturnedInFull": true,
+          "canonicalCompletionEventId": null
+        },
+        {
+          "shellId": "16",
+          "exerciseIndexRangeZeroBasedHalfOpen": [
+            36,
+            38
+          ],
+          "exerciseIds": [
+            "transfer-library-announcement",
+            "transfer-library-recording"
+          ],
+          "readKind": "complete JSON object serialization; no fields elided",
+          "renderedObjectPayloadUtf8Bytes": 7905,
+          "renderedObjectPayloadSha256": "31f9791c53921267e170dfbbbd60ab7ba7f113ea89fd5f09267336b43f97d2d8",
+          "hashDomain": "serializer payload, not canonical tool wrapper/network return",
+          "actualReturnedInFull": true,
+          "canonicalCompletionEventId": null
+        }
+      ],
+      "exercises": [
+        {
+          "exerciseId": "ability-perception-buy-ticket",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "15d9f768dc33b2869e85adbfd4bceb99c32ec3fe1852d0665422d5cbfee045b4",
+          "promptSha256": "a0787cee08b33aea423a7ec9886e8612782c6d4ea6847c3411087c6846790367",
+          "allOrdinaryOptionsRead": [
+            "potential-form",
+            "action-form"
+          ],
+          "acceptedStringsRead": 2,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 2,
+          "proposedHintCount": 2,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "店/切符 are neutral in forward morphology; この/で/が are function coverage and the blank protects 買える. No blanket removal of ticket vocabulary across operations."
+        },
+        {
+          "exerciseId": "ability-perception-wait-reception",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "1a545b40db69b4fc3507dfe3062c5c932078ef7d8c614694348be0490ca11e5d",
+          "promptSha256": "64b33cdc2293bbda4ad16a13eceb04f5cbeb9f25a8b5dc5bcd514bad74876830",
+          "allOrdinaryOptionsRead": [
+            "potential-form",
+            "action-form"
+          ],
+          "acceptedStringsRead": 3,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 1,
+          "proposedHintCount": 1,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "受付 locates waiting without supplying 待てる. Read all three accepted spellings including 俟てる; standard potential and plain-form boundary preserved."
+        },
+        {
+          "exerciseId": "ability-perception-eat-food",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "4fe1eeb7420d3bfae961e2a855f1deda22c986960d5da910a9d8e6f2a57b4f99",
+          "promptSha256": "dc8c86e3aca69e315cd366163507e20a52e5ddabe12ada31585388978410de9c",
+          "allOrdinaryOptionsRead": [
+            "potential-form",
+            "action-form"
+          ],
+          "acceptedStringsRead": 2,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 1,
+          "proposedHintCount": 1,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "料理 identifies food; potential 食べられる must still be formed. Retain the explicit unshortened-ら boundary; do not make particle choice the target."
+        },
+        {
+          "exerciseId": "ability-perception-wake-morning",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "1e03e38c691015883e5602c54b88d8b7d3cdb5ac897194affeaf63db0beb34be",
+          "promptSha256": "0eed7a43af3c10a8d695b3cf8a4e79a5f2e27cbf1adb0ef96e6e77e430d3608c",
+          "allOrdinaryOptionsRead": [
+            "potential-form",
+            "action-form"
+          ],
+          "acceptedStringsRead": 2,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 1,
+          "proposedHintCount": 1,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "朝 is neutral to forming 起きられる. The source verb is provided in the cue, and the ordinary action foil does not satisfy the potential operation."
+        },
+        {
+          "exerciseId": "ability-perception-practise-garden",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "b256284ac7de11a457f6980b9468f8b1c95d2d2f7f9f610e9151b0a07e058836",
+          "promptSha256": "7624a19a7464aa90087270a1d2709e291bdf2a1d81d511b8a7b98df4773e18e3",
+          "allOrdinaryOptionsRead": [
+            "potential-form",
+            "action-form"
+          ],
+          "acceptedStringsRead": 4,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 1,
+          "proposedHintCount": 1,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "庭 is neutral; 練習する must become 練習できる, with both 出来る spellings accepted. No hint provides the transformation."
+        },
+        {
+          "exerciseId": "ability-perception-reserve-room",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "d8fcdfad77ae4cbbcd6487bb0697642e08a401c039d0e8572d56cb1eee3ee927",
+          "promptSha256": "7f7d2897ef488947a89561474690a8377840803af6a930adcfa4f4b4d2d62248",
+          "allOrdinaryOptionsRead": [
+            "potential-form",
+            "action-form"
+          ],
+          "acceptedStringsRead": 4,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 1,
+          "proposedHintCount": 1,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "会議室 identifies the room, not 予約できる. A supplied を does not make the construction invalid; protect the whole verb blank."
+        },
+        {
+          "exerciseId": "ability-perception-come-tomorrow",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "0879e0222d1c50903b9996cee0237d47a1e0fdd32f9052beba41fffd4334ac32",
+          "promptSha256": "012adb3f94110a1da861d8c6b85d7af6492bb91c9832ef273c2bc053dd80e8dd",
+          "allOrdinaryOptionsRead": [
+            "potential-form",
+            "action-form"
+          ],
+          "acceptedStringsRead": 2,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 2,
+          "proposedHintCount": 2,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "先生/明日 do not supply 来られる; the generic Russian verb gloss is formation input, not a purported translation of the teacher's whole sentence."
+        },
+        {
+          "exerciseId": "ability-perception-come-sunday",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "4a7839a214fb599f8822cae1e44c76f4f20c17558ba31d5a4ec6db3a2215ca66",
+          "promptSha256": "7c5faa42978eee10e49f5ffe1c7c2fdfac3ed22409b7666f7686c507f6e3f818",
+          "allOrdinaryOptionsRead": [
+            "potential-form",
+            "action-form"
+          ],
+          "acceptedStringsRead": 2,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 2,
+          "proposedHintCount": 2,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "母/日曜日 identify who/when; 来られる remains to be formed. Same exact cue as tomorrow example is recorded as one partition, not falsely counted independent."
+        },
+        {
+          "exerciseId": "ability-perception-buy-book-action",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "eb802c689d2d3b115a199be768190d8e31b16f3116b2382d21a9361924afac77",
+          "promptSha256": "a3443fdcfb6bb0933baa44916513cc20242fe5057b6caf3e90dc0f29d08f461d",
+          "allOrdinaryOptionsRead": [
+            "action-form",
+            "potential-form"
+          ],
+          "acceptedStringsRead": 2,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 2,
+          "proposedHintCount": 2,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "私/本 are neutral to reverse morphology. The instruction must remove potential meaning as well as ます: 買う, not 買える. No word-article button."
+        },
+        {
+          "exerciseId": "ability-perception-wait-station-action",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "b68baf0bd0fb218490cd2578fe248e6a6e55f7fcebb1ff8b8ec66f1096105b03",
+          "promptSha256": "616c5e0bfe95af89668d86dd58c2853adba0a1d3ae7a332a04ac08d85b600baf",
+          "allOrdinaryOptionsRead": [
+            "action-form",
+            "potential-form"
+          ],
+          "acceptedStringsRead": 3,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 1,
+          "proposedHintCount": 1,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "駅 locates the ordinary underlying action. Recover 待つ/俟つ, not merely plain 待てる; candidate kana and spelling alternatives were read."
+        },
+        {
+          "exerciseId": "ability-perception-buy-negative",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "6b23f9c2a29f7e41b813f8fcdb34f688bce1312401bf49d9cc944588ceff88d3",
+          "promptSha256": "a0787cee08b33aea423a7ec9886e8612782c6d4ea6847c3411087c6846790367",
+          "allOrdinaryOptionsRead": [
+            "potential-negative",
+            "potential-affirmative"
+          ],
+          "acceptedStringsRead": 2,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 2,
+          "proposedHintCount": 2,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "店/切符 remain safe in negative-potential formation; blank protects 買えない. This is a rejecting control against deleting the F1 ticket span outside its classified-basis occurrence."
+        },
+        {
+          "exerciseId": "ability-perception-eat-negative",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "bd870dbe66e46b47b3256a54debe9ad43a4b91964668d0db7245ca500433fbb9",
+          "promptSha256": "dc8c86e3aca69e315cd366163507e20a52e5ddabe12ada31585388978410de9c",
+          "allOrdinaryOptionsRead": [
+            "potential-negative",
+            "potential-affirmative"
+          ],
+          "acceptedStringsRead": 2,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 1,
+          "proposedHintCount": 1,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "料理 does not disclose 食べられない; retain negative nonpast and unshortened standard form. Affirmative foil changes the requested polarity."
+        },
+        {
+          "exerciseId": "ability-perception-wait-negative-past",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "a5d0fb900421e84614058471a3d7cd0b7bf9784ea637252aae0c9888e387d1f3",
+          "promptSha256": "64b33cdc2293bbda4ad16a13eceb04f5cbeb9f25a8b5dc5bcd514bad74876830",
+          "allOrdinaryOptionsRead": [
+            "potential-negative",
+            "potential-affirmative"
+          ],
+          "acceptedStringsRead": 3,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 1,
+          "proposedHintCount": 1,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "受付 is neutral; blank requires 待てなかった with past negation of potential. Do not reduce to ordinary action 待たなかった."
+        },
+        {
+          "exerciseId": "ability-perception-come-negative-past",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "f4c71eaa23ac4216cfc4d7d65bae3a7aad5c8e1d356397c94ab92f70dedaf070",
+          "promptSha256": "e51e21a9747817c75f5c3c76ec4127f7d43fdf2e3fbbbc99a092fbf4e1de18e3",
+          "allOrdinaryOptionsRead": [
+            "potential-negative",
+            "potential-affirmative"
+          ],
+          "acceptedStringsRead": 2,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 2,
+          "proposedHintCount": 2,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "先生/昨日 do not supply 来られなかった; preserve negative past, unshortened ら and plain form. No gender-role interpretation is being tested."
+        },
+        {
+          "exerciseId": "ability-perception-wake-affirmative-past",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "354afc84b6de34f54cec0e898d39f27c41a233f05d0192f7be9c667809357655",
+          "promptSha256": "d751ef73c5ccc5fa1c24a4d40a43bd6a8e91504aa25f42d4c0d5469262cc7ec2",
+          "allOrdinaryOptionsRead": [
+            "potential-affirmative",
+            "potential-negative"
+          ],
+          "acceptedStringsRead": 2,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 2,
+          "proposedHintCount": 2,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "昨日/朝 locate the event without forming 起きられた. Affirmative past potential can describe successful performance; no never-happened rule is accepted."
+        },
+        {
+          "exerciseId": "ability-perception-practise-affirmative-past",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "0a7494065474542298adda5741a9bcc999c2bf9675ff80ded5eb76c3412048f9",
+          "promptSha256": "7624a19a7464aa90087270a1d2709e291bdf2a1d81d511b8a7b98df4773e18e3",
+          "allOrdinaryOptionsRead": [
+            "potential-affirmative",
+            "potential-negative"
+          ],
+          "acceptedStringsRead": 4,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 1,
+          "proposedHintCount": 1,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "庭 is neutral to forming 練習できた. Both kana and 出来た variants satisfy the stated affirmative-past potential, not an ordinary practice statement."
+        },
+        {
+          "exerciseId": "ability-perception-swim-training",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "b1f3a2df0a8ca3d11dd26e12673c9994d2f186eef7a887220707eb12552b859d",
+          "promptSha256": "b4d930129a5ab8d998ebcf462a399dd39675456b4392701677731e7315d4c79a",
+          "allOrdinaryOptionsRead": [
+            "learned-skill",
+            "available-circumstance"
+          ],
+          "acceptedStringsRead": 2,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 5,
+          "proposedHintCount": 4,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "F1 NON-FINAL: protect 習った[5:8], the explicit learned-skill evidence, rather than translating the very fact being classified. Retain 弟/水泳/長い/距離. Basis labels and the coexistence qualification remain given."
+        },
+        {
+          "exerciseId": "ability-perception-play-training",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "6a347da5aa473b62e0d13af35f2b0a48699894c28525cf10faa1515aaeb8bd35",
+          "promptSha256": "3b525b958f0c0ca2190063659d363ec063acf722779a7179fe60fd82c8e04648",
+          "allOrdinaryOptionsRead": [
+            "learned-skill",
+            "available-circumstance"
+          ],
+          "acceptedStringsRead": 2,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 5,
+          "proposedHintCount": 4,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "F1 NON-FINAL: protect 練習[4:6] together with its inflection, since practice supplies the learned-skill classification. Retain 兄/毎日/難しい/曲; do not translate 弾けます as a pre-answer category."
+        },
+        {
+          "exerciseId": "ability-perception-room-reservation",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "68d741bfac5c39fd1e6f74af7f335747c2448151617e3c9eef6f5d9a3b33ca2c",
+          "promptSha256": "4f5b3dc68e684e3dda55e9df15bf3e9ffaa6e92e84ca3ab5c2fc54a87dd9b60d",
+          "allOrdinaryOptionsRead": [
+            "available-circumstance",
+            "learned-skill"
+          ],
+          "acceptedStringsRead": 2,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 3,
+          "proposedHintCount": 2,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "F1 NON-FINAL: 予約[2:4] translated as бронь supplies the access/arrangement basis; propose protecting that occurrence. Retain 夕方/会議室 and do not infer absence of all skill."
+        },
+        {
+          "exerciseId": "ability-perception-airport-ticket",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "ffad842af6f24c2959daefb5eb3278966612d91df630b0d6e5e916645b03d995",
+          "promptSha256": "0149ed4fdea079a0239f1884cf064a1adcdce4f940d9a78bfab0c9061b228bee",
+          "allOrdinaryOptionsRead": [
+            "available-circumstance",
+            "learned-skill"
+          ],
+          "acceptedStringsRead": 2,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 2,
+          "proposedHintCount": 1,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "F1 NON-FINAL: 切符[2:4] supplies the access rather than learned-skill distinction here. Protect this occurrence only; retain 空港 and ticket hints in morphology exercises."
+        },
+        {
+          "exerciseId": "ability-perception-stage-visible",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "7c0d0333cf1508eae61721febf5d0ee70a6c0be71875d9e5eb813ad9d65edbe4",
+          "promptSha256": "67f8b35475edeb1a8af2bcbdc2d5e87de0f93a02b12ae9c7de8d3a47de077a1d",
+          "allOrdinaryOptionsRead": [
+            "perceived-signal",
+            "available-experience"
+          ],
+          "acceptedStringsRead": 2,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 2,
+          "proposedHintCount": 2,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "席/舞台 name scene entities, not the predicate category. Protect 見えます; do not equate every visible situation with lack of access or attention."
+        },
+        {
+          "exerciseId": "ability-perception-lighthouse-visible",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "636ba44b6b043f4954efaa9aa24f9964fa12ec78e3ea547e46b674a2575125d4",
+          "promptSha256": "bcdce80b5785b61b851412e9ed3f0e69f8848660f3e4c36b89a1663e0f541583",
+          "allOrdinaryOptionsRead": [
+            "perceived-signal",
+            "available-experience"
+          ],
+          "acceptedStringsRead": 2,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 2,
+          "proposedHintCount": 2,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "窓/灯台 locate the visible thing; 見えます remains unglossed as the classified predicate. Both interpretations' real-world coexistence remains possible."
+        },
+        {
+          "exerciseId": "ability-perception-steps-audible",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "6d57651156180ffe8d709954f8721e310e38d9d1c0320c1c80e69f37d6033d84",
+          "promptSha256": "956827fbfd5b75884da5c7ea69361c61ca49466408fef20542d56cab8bb12434",
+          "allOrdinaryOptionsRead": [
+            "perceived-signal",
+            "available-experience"
+          ],
+          "acceptedStringsRead": 2,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 2,
+          "proposedHintCount": 2,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "廊下/足音 identify place and sound, not audibility versus access. Protect 聞こえます rather than turning a sound noun itself into a forbidden hint."
+        },
+        {
+          "exerciseId": "ability-perception-bell-audible",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "131912ee036b81f0d5cdd62cd5bc66790019b6c313c662d0a0e538ac7ef20657",
+          "promptSha256": "20e04d08fddbfadaa55da369296b98606758a176cc060827bf9e671df4dddc21",
+          "allOrdinaryOptionsRead": [
+            "perceived-signal",
+            "available-experience"
+          ],
+          "acceptedStringsRead": 2,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 2,
+          "proposedHintCount": 2,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "遠く/鐘 do not translate 聞こえました; retain the past predicate for classification. Audibility is not a universal test of deliberate attention."
+        },
+        {
+          "exerciseId": "ability-perception-film-service",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "80ce15774f2379ce4af31d9c103b65c7684a40130a316bc54d3db701b2af216c",
+          "promptSha256": "9b9df90e83426f4381dcb9c1fb11de078db8113307e8697a64a4e5c146d3be32",
+          "allOrdinaryOptionsRead": [
+            "available-experience",
+            "perceived-signal"
+          ],
+          "acceptedStringsRead": 2,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 3,
+          "proposedHintCount": 3,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "サービス/昔/映画 are ordinary scene hints; the supplied 見られます is what is classified. Unlike basis tasks, service context alone is not the stated operation."
+        },
+        {
+          "exerciseId": "ability-perception-archive-video",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "482a5209de448fd8dd594f33d1b7d41378d2a7e2b136f3418e3f8fe1744a90b4",
+          "promptSha256": "e9779e583c664b5d1dace86c7d4e8e4c2cb52467ed7c5b03cdf31876bd41b58d",
+          "allOrdinaryOptionsRead": [
+            "available-experience",
+            "perceived-signal"
+          ],
+          "acceptedStringsRead": 2,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 3,
+          "proposedHintCount": 3,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "資料室/昔/映像 identify the archive setting; no hint translates 見られます. The task classifies the predicate, not an exclusively available situation."
+        },
+        {
+          "exerciseId": "ability-perception-program-site",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "130abf8857ccdcbf51951a3dc67ea82a671703d4de53f7dc2cafdf6c0481da08",
+          "promptSha256": "ef40f4ce11f7576d2c4e9859de147d55266d39be11804bd0ded1a517b2dbe86f",
+          "allOrdinaryOptionsRead": [
+            "available-experience",
+            "perceived-signal"
+          ],
+          "acceptedStringsRead": 2,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 3,
+          "proposedHintCount": 3,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "サイト/昨日/番組 identify the listening material; 聞けます stays protected. Do not remove a neutral site noun solely because the wider scene affords access."
+        },
+        {
+          "exerciseId": "ability-perception-recording-machine",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "44ba3666fd3e6c3edfd0fa6ca2a4410c5c3a36b40fd0b2ba7526b4255720aa9a",
+          "promptSha256": "c6a7f20efed90966fdf0b63d024f9e423a6757762cf87acdee18f2edb5f3d537",
+          "allOrdinaryOptionsRead": [
+            "available-experience",
+            "perceived-signal"
+          ],
+          "acceptedStringsRead": 2,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 3,
+          "proposedHintCount": 2,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "F2 NON-FINAL: protect 機械[2:4], whose hint reading きかい equals an accepted answer; retain 昔/録音. Do not delete the expressly allowed kana response or all homophonous words globally."
+        },
+        {
+          "exerciseId": "ability-perception-tea-aroma-sensory-current",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "95d8bf7aaae1da75fc93f5ea36fac2d3e35f7d93dc30db693193be519fd3ecb2",
+          "promptSha256": "88e8cdf8272b4ebb3aad0a911d2d71f670e4debac2ec883ef87aa8b5b1c4af1f",
+          "allOrdinaryOptionsRead": [
+            "sensory-current",
+            "sensory-past"
+          ],
+          "acceptedStringsRead": 1,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 3,
+          "proposedHintCount": 3,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "お茶/花/香り identify sensory nouns without supplying がします. Protect blank; function は/の may remain unhinted, and the cue must request particle plus polite nonpast する."
+        },
+        {
+          "exerciseId": "ability-perception-tea-aroma-sensory-past",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "f6b7d72616c9ffba344262b7a3022330709f104eb1e7364a4ccf6c4e65b1baba",
+          "promptSha256": "88e8cdf8272b4ebb3aad0a911d2d71f670e4debac2ec883ef87aa8b5b1c4af1f",
+          "allOrdinaryOptionsRead": [
+            "sensory-past",
+            "sensory-negative"
+          ],
+          "acceptedStringsRead": 1,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 3,
+          "proposedHintCount": 3,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "Same tea prompt but past operation: nouns remain neutral and blank must be がしました, not a replacement perception verb. The source-shared prompt is not a new independent context."
+        },
+        {
+          "exerciseId": "ability-perception-tea-aroma-sensory-negative",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "dbf574f60637291e5d7712fc6c3867300432ea75abc258b5c07e84a3a954558b",
+          "promptSha256": "88e8cdf8272b4ebb3aad0a911d2d71f670e4debac2ec883ef87aa8b5b1c4af1f",
+          "allOrdinaryOptionsRead": [
+            "sensory-negative",
+            "sensory-current"
+          ],
+          "acceptedStringsRead": 1,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 3,
+          "proposedHintCount": 3,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "Same tea prompt but negative nonpast: noun glosses do not supply がしません. Do not infer Russian aspect mechanically from Japanese tense."
+        },
+        {
+          "exerciseId": "ability-perception-next-room-sound-sensory-current",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "219cb50deeb4fd8260f3c64faf1d239c4f38daf8f7abe63940d700f056bdb0dc",
+          "promptSha256": "1b9827a73f44f2c0dc887b4892af1f1355386c1595eb7a061703a2bea7c737ac",
+          "allOrdinaryOptionsRead": [
+            "sensory-current",
+            "sensory-past"
+          ],
+          "acceptedStringsRead": 1,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 4,
+          "proposedHintCount": 4,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "隣/部屋/小さな/音 identify the faint-sound scene; blank protects both particle and します. Small about sound is naturally тихий, not a statement classifying perception."
+        },
+        {
+          "exerciseId": "ability-perception-next-room-sound-sensory-past",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "42cf9b31f36eb74fde63cb2ce6fd79d74ddc62de12a8ca7b1877df31792ce4c2",
+          "promptSha256": "1b9827a73f44f2c0dc887b4892af1f1355386c1595eb7a061703a2bea7c737ac",
+          "allOrdinaryOptionsRead": [
+            "sensory-past",
+            "sensory-negative"
+          ],
+          "acceptedStringsRead": 1,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 4,
+          "proposedHintCount": 4,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "Sound nouns remain neutral for past assembly がしました. The repeated prompt is one context reused across endings, not a new transfer scenario."
+        },
+        {
+          "exerciseId": "ability-perception-next-room-sound-sensory-negative",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "42bceae615dfeb40196cceb03e521ab7d976b420642df77d386836a0975f5593",
+          "promptSha256": "1b9827a73f44f2c0dc887b4892af1f1355386c1595eb7a061703a2bea7c737ac",
+          "allOrdinaryOptionsRead": [
+            "sensory-negative",
+            "sensory-current"
+          ],
+          "acceptedStringsRead": 1,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 4,
+          "proposedHintCount": 4,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "Sound nouns remain neutral for negative assembly がしません. Other descriptions with 聞こえる may be possible but do not perform the requested construction."
+        },
+        {
+          "exerciseId": "transfer-piano-training",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "b9b0e5ecd678391a44aa63004a4196f64729fa6c3e2c6e8a3f54c22be8aafe46",
+          "promptSha256": "834659f087572018a60e297ed0de02e4c10365d60b5508c02ffcd8f956acaaa5",
+          "allOrdinaryOptionsRead": [
+            "learned-skill",
+            "available-circumstance"
+          ],
+          "acceptedStringsRead": 2,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 6,
+          "proposedHintCount": 4,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "F1 NON-FINAL: FINAL-sentence 練習[14:16]/続けた[17:20] translates the decisive training basis; propose protecting both. First-sentence 練習場所/前 and 今/両手 remain neutral supports; no claim that venue is irrelevant."
+        },
+        {
+          "exerciseId": "transfer-road-access",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "efba6657b4f60c362dcc8451eb6d6c7859c662bc4be29f9b0650ae125cb04c0e",
+          "promptSha256": "ea5e61cdba5c6971fed5c944a136f82c8d380ed40d9b68f95c9b1c85d21290cf",
+          "allOrdinaryOptionsRead": [
+            "learned-skill",
+            "available-circumstance"
+          ],
+          "acceptedStringsRead": 2,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 8,
+          "proposedHintCount": 5,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "F1 NON-FINAL: FINAL-sentence 新しい[12:15]/道[15:16]/できた[17:20] jointly give the changed access condition. Protect all three exact spans, retain earlier 運転/前 and 今/村/車. This is not a ban on road nouns elsewhere."
+        },
+        {
+          "exerciseId": "transfer-library-announcement",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "cc5f51dc2221da1a7fbe8bf324a4355badf734dcd6dff44d5115b0519b1eb3aa",
+          "promptSha256": "f1435038c7d2761e8987566fc78391e5cbfbab7aa94e0c386639543d01b1cd42",
+          "allOrdinaryOptionsRead": [
+            "perceived-signal",
+            "available-experience"
+          ],
+          "acceptedStringsRead": 2,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 8,
+          "proposedHintCount": 8,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "F3 NON-FINAL: prompt segmentation keeps 図書館/館内放送/予約した/端末/昔/録音/説明 and protects both predicates. These nouns alone do not classify the supplied predicate. Current feedback also translates/classifies the companion recording statement, disclosing a later attempt. Optional 昔 noun-oriented gloss included."
+        },
+        {
+          "exerciseId": "transfer-library-recording",
+          "allActualFieldsRead": [
+            "id",
+            "jlpt",
+            "target",
+            "relationship",
+            "prompt",
+            "translation",
+            "evidence",
+            "explanation",
+            "answer",
+            "acceptedAnswers",
+            "options",
+            "vocabulary"
+          ],
+          "contextSha256": "c035067993116659c3e863325b4da95baa8f5eccfc6f80f91036bd3783ed564f",
+          "promptSha256": "ab742224a8a8dc0cf9a5c6cccbb16026bf766c645b609d47063730515f55b55d",
+          "allOrdinaryOptionsRead": [
+            "perceived-signal",
+            "available-experience"
+          ],
+          "acceptedStringsRead": 2,
+          "hintFieldsRead": [
+            "start",
+            "end",
+            "text",
+            "reading",
+            "headword",
+            "gloss"
+          ],
+          "candidateHintCountRead": 8,
+          "proposedHintCount": 8,
+          "facets": [
+            "Japanese construction",
+            "operation and grading",
+            "all cues and feedback",
+            "Russian comprehensibility",
+            "hidden/shown-option hint disclosure",
+            "full prompt segmentation"
+          ],
+          "notes": "F3 NON-FINAL: preserve both predicate exclusions and the actual 録音 reference; ordinary passage nouns remain hints. Current feedback discloses the companion announcement's meaning, so contextual acceptance awaits narrowed feedback or separated worked comparison. Optional 昔 noun-oriented gloss included."
+        }
+      ],
+      "cuePartitions": 25,
+      "singletonCues": 18
+    }
+  },
+  "articles": [
+    {
+      "path": "articles/japanese-requests-permission-and-rules.md",
+      "ruWorkingRawSha256": "067f307c7c25ae866d6235ce7d1f5b32bbd5a3f4f377cf02518803624fde81e6",
+      "actualReturnedInclusiveLineRanges": [
+        [
+          1,
+          60
+        ],
+        [
+          61,
+          116
+        ]
+      ],
+      "returnedBy": "functions.view, explicit bounded ranges",
+      "completeArticleActuallyReturned": true,
+      "facets": [
+        "complete explanations",
+        "Japanese examples and readings",
+        "Russian translations",
+        "tables",
+        "all links and presence claims",
+        "practice and source limits"
+      ],
+      "sourceArticleRead": {
+        "revision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+        "shellId": "25",
+        "actualReturnedInclusiveLineRange": [
+          1,
+          116
+        ],
+        "sourceGitRawSha256": "0bd191dbeb381c338993b0d72c2c8667c4210dc60009838e659a2edf894fb786",
+        "sourceLfSha256": "435819c5ccb79315471dfd276e2c80960291f8ac8dfd27e3371e9db4b294d4c8",
+        "sourceRawBytes": 7577,
+        "completeArticleReturned": true,
+        "hashDomain": "immutable Git object, not canonical return wrapper"
+      },
+      "verdict": "CLEAN within stated source-grounded learner scope"
+    },
+    {
+      "path": "articles/ability-and-perception.md",
+      "ruWorkingRawSha256": "f2a7a376a699f6fe562fa8c4b3af7b1d40953a4db21ab73852b799a43de9a35f",
+      "actualReturnedInclusiveLineRanges": [
+        [
+          1,
+          85
+        ],
+        [
+          86,
+          174
+        ]
+      ],
+      "returnedBy": "functions.view, explicit bounded ranges",
+      "completeArticleActuallyReturned": true,
+      "facets": [
+        "complete explanations",
+        "Japanese examples and readings",
+        "Russian translations",
+        "tables",
+        "all links and presence claims",
+        "practice and source limits"
+      ],
+      "sourceArticleRead": {
+        "revision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+        "shellId": "23",
+        "actualReturnedInclusiveLineRange": [
+          1,
+          174
+        ],
+        "sourceGitRawSha256": "2c23124bbef225a5568cbae283e7bb0b603302e0cd8025dcbb8e9a215c9294f1",
+        "sourceLfSha256": "cc1c8554d61cb61aaced049ac316b6e1b2d4da3b14c56ffeec02fd89d16ea9de",
+        "sourceRawBytes": 11213,
+        "completeArticleReturned": true,
+        "hashDomain": "immutable Git object, not canonical return wrapper"
+      },
+      "verdict": "CLEAN within stated source-grounded learner scope"
+    }
+  ],
+  "ownerDeltas": [
+    {
+      "path": "articles/benefactive-actions.md",
+      "actualReturnedInclusiveLineRanges": [
+        [
+          112,
+          140
+        ]
+      ],
+      "shellId": "27",
+      "baselineDiffReadShellId": "22",
+      "changes": [
+        "line 121: просьб и правил wrapper",
+        "line 136: способности и возможности wrapper"
+      ],
+      "verdict": "CLEAN for assigned navigation delta and immediate context only",
+      "unchangedBodyReaccepted": false
+    },
+    {
+      "path": "articles/japanese-actions-states-and-time.md",
+      "actualReturnedInclusiveLineRanges": [
+        [
+          170,
+          183
+        ]
+      ],
+      "shellId": "27",
+      "baselineDiffReadShellId": "22",
+      "changes": [
+        "line 180: Отрицательные просьбы wrapper"
+      ],
+      "verdict": "CLEAN for assigned navigation delta and immediate context only",
+      "unchangedBodyReaccepted": false
+    },
+    {
+      "path": "articles/ease-methods-and-descriptive-forms.md",
+      "actualReturnedInclusiveLineRanges": [
+        [
+          33,
+          47
+        ]
+      ],
+      "shellId": "27",
+      "baselineDiffReadShellId": "22",
+      "changes": [
+        "line 44: способности и восприятия wrapper"
+      ],
+      "verdict": "CLEAN for assigned navigation delta and immediate context only",
+      "unchangedBodyReaccepted": false
+    },
+    {
+      "path": "articles/japanese-verb-foundations.md",
+      "actualReturnedInclusiveLineRanges": [
+        [
+          110,
+          121
+        ]
+      ],
+      "shellId": "27",
+      "baselineDiffReadShellId": "22",
+      "changes": [
+        "line 116: Просьбы, разрешение и правила wrapper",
+        "line 117: Возможность, доступность и восприятие wrapper"
+      ],
+      "verdict": "CLEAN for assigned navigation delta and immediate context only",
+      "unchangedBodyReaccepted": false
+    },
+    {
+      "path": "grammar/n5-adjective-foundations.json",
+      "actualReturnedInclusiveLineRanges": [
+        [
+          1402,
+          1424
+        ]
+      ],
+      "shellId": "27",
+      "baselineDiffReadShellId": "22",
+      "changes": [
+        "next[0] of n5-adjective-foundations-forms; target n5-requests-rules-acceptability; importance 1; complete new Russian reason"
+      ],
+      "verdict": "CLEAN for assigned navigation delta and immediate context only",
+      "unchangedBodyReaccepted": false
+    }
+  ],
+  "sourceEvidence": [
+    {
+      "path": "docs/grammar-ability-perception-sources.json",
+      "revision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+      "shellId": "26",
+      "actualReturnedFields": [
+        "primarySources",
+        "supplementarySources",
+        "dictionaryChecks",
+        "dictionaryQualification",
+        "dispositions",
+        "boundaries",
+        "levelDecisions"
+      ],
+      "payloadBytes": 8700,
+      "claim": "Complete returned field projection, not full historical ledger"
+    },
+    {
+      "path": "docs/grammar-n5-foundations-sources.json",
+      "revision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+      "shellIds": [
+        "24",
+        "29"
+      ],
+      "actualReturnedFields": [
+        "sources: relevant requests/rules constructions",
+        "coverageAnchors: relevant requests/rules/acceptability/register/advice entries",
+        "levelDecisions: n5-requests-rules",
+        "practiceBoundaries",
+        "supplementCoverage filtered output (empty)"
+      ],
+      "filteredPayloadBytes": 12734,
+      "claim": "Bounded content-based relevant-field projection, not full historical ledger"
+    },
+    {
+      "paths": [
+        "grammar/n5-requests-rules.json",
+        "grammar/ability-perception.json"
+      ],
+      "revision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+      "shellId": "28",
+      "claim": "Mechanical exact comparison only: all Japanese prompts, IDs, targets, relationships, option IDs/labels, keys and accepted strings agree; not a claim to have reread every English exercise field"
+    },
+    {
+      "path": "docs/translation-batches/w47-grammar-scope.json",
+      "claim": "Complete forceReadLargeFiles view returned scope, operation guards, owner deltas, source bindings, omissions and exception policy"
+    },
+    {
+      "path": "docs/translation-batches/w47-span-changes.json",
+      "claim": "Complete returned object: both sets' exception lists empty; no proposed changes already approved"
+    },
+    {
+      "path": "docs/translation-batches/w47-closure-check.py",
+      "actualReturnedInclusiveLineRanges": [
+        [
+          1,
+          115
+        ],
+        [
+          328,
+          374
+        ]
+      ],
+      "claim": "Read exact occurrence/provenance boundaries, not technical-review acceptance"
+    },
+    {
+      "path": "docs/translation-batches/w47-author-provenance-001.json",
+      "actualReturnedInclusiveLineRanges": [
+        [
+          1,
+          100
+        ],
+        [
+          100,
+          160
+        ],
+        [
+          160,
+          240
+        ],
+        [
+          470,
+          550
+        ],
+        [
+          550,
+          640
+        ]
+      ],
+      "claim": "Read receipt bindings and samples of canonical source-return corroboration. Do not claim this reviewer's returns have the author's canonical IDs or that the whole receipt was read."
+    },
+    {
+      "url": "https://github.com/stop-cran/learning-japanese-ru/issues/195#issuecomment-7570718913",
+      "shellId": "22",
+      "claim": "Complete comment body returned by gh api; later-unit exact-occurrence exception test retained, not automatic permission for unrecorded edits"
+    }
+  ],
+  "limits": [
+    "No native speaker, proficiency, device, visual renderer, audio, activation or release acceptance.",
+    "No independent reopening of every cited external source; fixed EN and its explicit evidence qualifications are the starting point.",
+    "Historical source ledgers read only in named relevant field projections, not claimed read in full.",
+    "Public/runtime publication closure and technical-review responsibilities are not part of this learner review.",
+    "Sequential library disclosure is demonstrated in text; actual app ordering/execution was not tested."
+  ],
+  "repositoryEffects": {
+    "runtimeIndexHeadContent": "unchanged",
+    "branchMetadata": "App-mandated rename before private artifact creation: romanko-microsoft-congenial-engine -> romanko-microsoft-w47-learner-review",
+    "commitsPushesGithubWrites": false,
+    "vocabularyInitOrApply": false
+  }
+}

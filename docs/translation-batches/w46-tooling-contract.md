@@ -205,6 +205,16 @@ issuing acceptance.
    closure, obtain one technical review and final-delta clearance, then
    request serialized parent publication.
 
+The checker's `ARTIFACTS` inventory bounds non-runtime W46 paths explicitly.
+Technical finding W46-T1 showed that the former prefix exception admitted
+unregistered JSON and Python files; the reviewed tree contained neither.
+The inventory preserves the existing artifacts and the author's optional
+reading-provenance path. For this correction it reserves only
+`w46-technical-resolution-001.json`, `w46-technical-recheck-002.md` and
+`w46-technical-recheck-002-evidence.json` as additional artifacts.
+Other W46-prefixed names, backup suffixes and review numbers are not admitted.
+An allowed path is not acceptance, publication or release authority.
+
 `w46-author-decisions.json` has `batch: "W46"`, initial `base`
 `8ded5ad6697db2f3cc88976502a644bb5448be63`, fixed `source`, and `cards`
 covering exactly the 66 lesson paths. Every entry has a nonempty
