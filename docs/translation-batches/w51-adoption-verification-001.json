@@ -1,0 +1,358 @@
+{
+  "workingTreeBaseCommit": "020a84a1b5808892566d85b78008007ea9ad0e25",
+  "publicationBaseline": "fe6e9ec910d869ca59e5bd0bcbac36abac343004",
+  "reviewedRevision": "45bdea08ed83cfe7a4a29add59c93e15759f9cf3",
+  "reviewedTree": "951d17a54c083fef0fed1a0f3fc89ee6ec416d52",
+  "commands": [
+    {
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "tools\\build_manifest.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 150.956,
+      "stdout": "manifest.json: 7691 files incl. 3 images, 2 scene catalogs, 0 listening passages, 0 curriculum catalogs, 0 listening tasks, version 2870a1e8f16dcb5a\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "tools\\translation_progress.py",
+        "report",
+        "--before",
+        "docs\\translation-batches\\w1-en-6af98cb-inventory.json",
+        "--after",
+        "docs\\translation-batches\\w1-en-d63eadf-inventory.json",
+        "--ledger",
+        "docs\\translation-tracking.json",
+        "--output",
+        "[local temporary path]"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 18.381,
+      "stdout": "report: [local temporary path]\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "tools\\validate.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 52.686,
+      "stdout": "0 error(s)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "tools\\grammar_vocabulary.py",
+        "check",
+        "--require-complete"
+      ],
+      "exitCode": 0,
+      "stdout": "Vocabulary coverage: 959/959 reviewed prompts; stage=pilot\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_*.py",
+        "-q"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 194.671,
+      "stdout": "",
+      "stderr": "----------------------------------------------------------------------\nRan 799 tests in 190.199s\n\nOK\n"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "tools\\check_content_budget.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 11.533,
+      "stdout": "{'files': 7700, 'entries': 7709, 'retainedBytes': 28116959, 'inflatedBytes': 28135123, 'localZipBytes': 12171921, 'listeningTaskMediaBytes': 0}\n",
+      "stderr": "",
+      "manifestAlreadyGenerated": true
+    }
+  ],
+  "fullSuiteTests": 799,
+  "budgetAfterManifestGeneration": {
+    "files": 7700,
+    "entries": 7709,
+    "retainedBytes": 28116959,
+    "inflatedBytes": 28135123,
+    "localZipBytes": 12171921,
+    "listeningTaskMediaBytes": 0
+  },
+  "generatedArtifacts": {
+    "manifest.json": {
+      "rawBytes": 690175,
+      "rawSha256": "85379dffdce194188d39e728a63634def1f3e87004643d1df81d26977df0e12e"
+    },
+    "docs/translation-progress.json": {
+      "rawBytes": 11665311,
+      "rawSha256": "38b77ef5d645d9b5246ff37a84f7d7544ebc2a234a01745fbf7abbc404d4e7e4"
+    }
+  },
+  "generationBoundary": "Manifest and progress were generated with the production commands above. Progress was installed byte-for-byte from its fresh output. A second production recomputation is not claimed here.",
+  "accounting": {
+    "adoptedEntries": 7691,
+    "statuses": {
+      "draft-reviewed-runtime-blocked": 2,
+      "pending": 3358,
+      "reviewed-current": 7205,
+      "source-changed": 486
+    },
+    "checkpointReady": false,
+    "checkpointAuthority": null
+  },
+  "omissions": {
+    "omittedOptionalLinks": {
+      "before": [
+        1089,
+        644
+      ],
+      "after": [
+        1094,
+        646
+      ],
+      "delta": [
+        5,
+        2
+      ]
+    },
+    "omittedQuizExclusions": {
+      "before": [
+        248,
+        132
+      ],
+      "after": [
+        248,
+        132
+      ],
+      "delta": [
+        0,
+        0
+      ]
+    },
+    "omittedQuizReadings": {
+      "before": [
+        13,
+        12
+      ],
+      "after": [
+        13,
+        12
+      ],
+      "delta": [
+        0,
+        0
+      ]
+    }
+  },
+  "repositorySurface": {
+    "grammarSets": 29,
+    "exercises": 959,
+    "articles": 22,
+    "contentVersion": "2870a1e8f16dcb5a"
+  },
+  "allSevenRuntimeFilesRawEqualAcceptedRevision": true,
+  "hermeticW51Tests": {
+    "command": [
+      "python",
+      "-B",
+      "-X",
+      "utf8",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tools",
+      "-p",
+      "test_w51_closure.py",
+      "-q"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\nRan 24 tests in 0.040s\n\nOK\n",
+    "absentObjectProbeExits": {
+      "d63eadfadc0f2615c8266870c5c8a3d61ddf273f": 128,
+      "45bdea08ed83cfe7a4a29add59c93e15759f9cf3": 128
+    },
+    "condition": "GIT_OBJECT_DIRECTORY is an empty temporary directory; alternate-object environment is unset."
+  },
+  "pathHygiene": {
+    "scannedNetPaths": [
+      "articles/benefactive-actions.md",
+      "articles/honorifics-humble-and-polite-language.md",
+      "articles/japanese-requests-permission-and-rules.md",
+      "articles/sentence-composition-and-text-grammar.md",
+      "articles/volition-plans-and-goals.md",
+      "docs/grammar-vocabulary-review.json",
+      "docs/translation-batches/w51-author-provenance-001.json",
+      "docs/translation-batches/w51-authoring-base-001.json",
+      "docs/translation-batches/w51-closure-check.py",
+      "docs/translation-batches/w51-controller-resolution-001.json",
+      "docs/translation-batches/w51-controller-resolution-002.json",
+      "docs/translation-batches/w51-cue-review.json",
+      "docs/translation-batches/w51-grammar-reviewed-source.json",
+      "docs/translation-batches/w51-grammar-scope.json",
+      "docs/translation-batches/w51-learner-coverage-001.json",
+      "docs/translation-batches/w51-learner-provenance-001.json",
+      "docs/translation-batches/w51-learner-provenance-002.json",
+      "docs/translation-batches/w51-learner-recheck-002.md",
+      "docs/translation-batches/w51-learner-recheck-coverage-002.json",
+      "docs/translation-batches/w51-learner-review-001.md",
+      "docs/translation-batches/w51-reviewer-cues-001.json",
+      "docs/translation-batches/w51-reviewer-cues-002.json",
+      "docs/translation-batches/w51-span-changes.json",
+      "docs/translation-batches/w51-tooling-contract.json",
+      "docs/translation-batches/w51-vocabulary-application-001.json",
+      "docs/translation-batches/w51-vocabulary-proposal-001.json",
+      "docs/translation-batches/w51-vocabulary-proposal-002.json",
+      "docs/translation-batches/w51-w49-publication-comparison-001.json",
+      "docs/translation-progress.json",
+      "docs/translation-tracking.json",
+      "grammar/honorific-humble.json",
+      "grammar/plans-goals.json",
+      "manifest.json",
+      "tools/test_w51_closure.py"
+    ],
+    "introducedAbsoluteFilesystemPathFlags": 0,
+    "allPathsLF": true,
+    "method": "Decode JSON string values; scan other text directly; exclude HTTP(S) URLs."
+  },
+  "whitespace": {
+    "defaultDiffCheckExit": 2,
+    "sourceIdenticalMarkdownHardBreaks": {
+      "articles/honorifics-humble-and-polite-language.md": [
+        5,
+        6,
+        11,
+        12,
+        89,
+        90,
+        126,
+        127,
+        136,
+        137,
+        167,
+        168,
+        173,
+        174,
+        197,
+        199,
+        201,
+        203,
+        213,
+        214
+      ],
+      "articles/volition-plans-and-goals.md": [
+        33,
+        34,
+        50,
+        51,
+        57,
+        58,
+        65,
+        66,
+        98,
+        99,
+        102,
+        103,
+        121,
+        122,
+        176,
+        177,
+        180,
+        181,
+        213,
+        214,
+        217,
+        218,
+        225,
+        226,
+        232,
+        233,
+        250,
+        251,
+        265,
+        266,
+        269,
+        270
+      ]
+    },
+    "qualifiedCommand": [
+      "git",
+      "-c",
+      "core.whitespace=-blank-at-eol",
+      "diff",
+      "--check",
+      "fe6e9ec910d869ca59e5bd0bcbac36abac343004"
+    ],
+    "qualifiedExit": 0,
+    "qualification": "52 source-identical Markdown hard breaks; no Git configuration changed."
+  },
+  "operationalAdjustments": [
+    {
+      "observation": "The successful vocabulary apply expanded compact JSON objects; the controller's immediate raw-equality assertion exited 1.",
+      "resolution": "After complete JSON-value and non-whitespace-token equality, restore exact reviewed formatting and retain the successfully updated inventory. Apply was not repeated.",
+      "evidence": "docs/translation-batches/w51-vocabulary-application-001.json"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "tools\\translation_progress.py",
+        "report",
+        "--before",
+        "docs\\translation-batches\\w1-en-6af98cb-inventory.json",
+        "--after",
+        "docs\\translation-batches\\w1-en-d63eadf-inventory.json",
+        "--ledger",
+        "docs\\translation-tracking.json",
+        "--output",
+        "docs\\translation-progress.json"
+      ],
+      "exitCode": 1,
+      "error": "FileExistsError: report write_new refuses to overwrite docs/translation-progress.json.",
+      "stderrRawSha256": "5fd82f2b3df291171df6a79272623feb231d4aa2655a88717c5c1b79b09ea3b6",
+      "resolution": "Generate once to a fresh private path, validate its counts and version, then install those exact bytes. No generator code changed."
+    }
+  ],
+  "limits": [
+    "Working-tree gates; immutable committed --ledger closure is separate.",
+    "Structural, inventory, hash and archive checks are not semantic, native, device, media, activation or release evidence.",
+    "Vocabulary inventory stage and checkpoint authority retain their published baseline values.",
+    "Technical review and parent-controlled publication remain pending."
+  ],
+  "commandPathQualification": "Only the successful progress command's private output argument and stdout spelling are replaced with [local temporary path]. Exact original returns are retained in session evidence."
+}
