@@ -1,0 +1,105 @@
+{
+  "batch": "W48",
+  "phase": "controller tooling preparation; no authored runtime or review acceptance",
+  "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "initialRussianMain": "e799afccfcaac20945853488c94c740fd96cde6c",
+  "projectedW46RuntimeHead": "46314aa0789a91b424acd81cda83c8c993fc201d",
+  "intake": {
+    "path": "docs/translation-batches/w48-intake.json",
+    "bytes": 140593,
+    "rawSha256": "8041ea68e89248c62356fafc3599a59780bea48eaba1363c87f12e3c24ddc45e",
+    "runtimeObjects": 100,
+    "newKanji": 34,
+    "rawStrokes": 34,
+    "wordOwners": 32,
+    "wordWrappers": 34,
+    "prospectiveReviewedCurrentGain": 100,
+    "substantiveProseObjects": 34
+  },
+  "commands": [
+    {
+      "command": "python -X utf8 -B -m unittest discover -s tools -p test_w44_closure.py",
+      "exitCode": 0,
+      "tests": 14,
+      "purpose": "nearest published card-lane baseline"
+    },
+    {
+      "command": "python -X utf8 -B -m unittest discover -s tools -p test_w48_closure.py",
+      "exitCode": 1,
+      "tests": 13,
+      "purpose": "RED before implementation",
+      "failure": "all 13 tests failed with missing W48 closure implementation"
+    },
+    {
+      "command": "python -X utf8 -B -m unittest discover -s tools -p test_w48_closure.py",
+      "exitCode": 0,
+      "tests": 13,
+      "purpose": "GREEN after implementation"
+    },
+    {
+      "command": "python -X utf8 -B docs\\translation-batches\\w48-intake.py --output docs\\translation-batches\\w48-intake.json",
+      "exitCode": 0,
+      "purpose": "generate immutable-source freeze"
+    },
+    {
+      "command": "python -X utf8 -B -m unittest discover -s tools -p 'test_w4[048]_closure.py'",
+      "exitCode": 0,
+      "tests": 38,
+      "purpose": "related W40/W44/W48 regression controls"
+    },
+    {
+      "command": "python -X utf8 -B [local temporary path]",
+      "exitCode": 0,
+      "purpose": "exact private-intake comparison, regenerated freeze, all 32 word replays, raw stroke domains and prepared-file path scan"
+    }
+  ],
+  "additionalObservedChecks": {
+    "freezeRegenerationByteIdentical": true,
+    "all100SourceAndBaseRawIdentitiesMatchApprovedPrivateIntake": true,
+    "inMemoryWordReplayProbe": {
+      "owners": 32,
+      "wrappers": 34,
+      "errors": [],
+      "runtimeFilesWritten": 0
+    },
+    "unrecordedLinkRestoration": {
+      "owner": "words/茉莉花.md",
+      "target": "kanji/莉.md",
+      "acceptedSourceOccurrences": 1,
+      "targetSourceOccurrences": 1,
+      "baseOccurrences": 0,
+      "expectedOccurrences": 1,
+      "ledgerEntryRemoved": false
+    },
+    "introducedLocalPathFlagsInFivePreparedRepositoryFilesAndIssueBody": 0,
+    "preparedFilesAndIssueBodyLF": true,
+    "runtimeIntersections": {
+      "W46": [],
+      "W47": [],
+      "W49": [],
+      "formalNoun": []
+    }
+  },
+  "rawDomainQualification": {
+    "path": "words/隣.md",
+    "actualGitRawSha256": "0e9f48395e51457ae42473133780260cd5b666f633b273e0b1e6f90a1357bd73",
+    "historicalRawSha256": "529b9582160131fa372850f9cddea1fd1acb9a18ab5510fa0262bd2f30074233",
+    "relation": "historical raw equals exact CRLF replay of current LF Git bytes",
+    "historyPolicy": "preserve immutable receipts and prior evidence/adaptations; bind the new wrapper to actual Git bytes"
+  },
+  "laneGates": {
+    "authorStarted": false,
+    "learnerReviewerStarted": false,
+    "authorRelease": "await parent W46 learner-acceptance signal and final title pool",
+    "learnerRelease": "await W46 technical reviewer completion",
+    "adoptionRelease": "actual main after W46 merge plus W48 independent learner acceptance"
+  },
+  "limits": [
+    "Preparation and rejecting structural controls are not acceptance of authored Russian lessons.",
+    "The W46 projection is not acceptance or publication of W46; refresh its actual accepted titles before authoring.",
+    "No new RU-only kanji guard has been approved.",
+    "Full validator, corpus tests, ledger proof and final-manifest budget follow authored acceptance and adoption.",
+    "Exact subprocess logs remain private; the public command spelling redacts local executable and temporary-file paths.",
+    "No checkpoint, device, paid media, ordinary RU activation or release authority."
+  ]
+}
