@@ -1,0 +1,349 @@
+{
+  "schemaVersion": 1,
+  "review": "W48 technical review 001",
+  "snapshot": {
+    "head": "3398ed2b50fa47944e18333c7ef35fb6d6f783fd",
+    "publishedBase": "e7f354f4b0458f535427ba46d25d01d0c92ed4f7",
+    "adoptionRevision": "47eab7f586eec2add75abad84b2687a2dd189ae0",
+    "recordingCommit": "3398ed2b50fa47944e18333c7ef35fb6d6f783fd",
+    "fixedSource": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+    "acceptedRuntimeAndDecisions": "381aa829c9339c4d310d22842ca890fda1bc2acc",
+    "acceptedWordSource": "6af98cb717755690a9ca793e5454a96ebd7a8f9f",
+    "intakeRawSha256": "8041ea68e89248c62356fafc3599a59780bea48eaba1363c87f12e3c24ddc45e"
+  },
+  "scope": {
+    "reviewedAreas": [
+      "docs/translation-batches/w48-intake.py",
+      "docs/translation-batches/w48-intake.json",
+      "docs/translation-batches/w48-closure-check.py",
+      "docs/translation-batches/w48-tooling-contract.md",
+      "W48 author, learner, provenance, and adoption records",
+      "tools/test_w48_closure.py",
+      "W48-only deltas to docs/translation-tracking.json, docs/translation-progress.json, manifest.json"
+    ],
+    "runtimePaths": {
+      "total": 100,
+      "newKanji": 34,
+      "rawStrokes": 34,
+      "wordOwners": 32,
+      "wrapperSites": 34
+    },
+    "disjointness": {
+      "W46": true,
+      "W47": true,
+      "W49": true,
+      "formalNounReservation20": true
+    },
+    "freshLearnerReview": false
+  },
+  "findings": [
+    {
+      "id": "T1",
+      "severity": "low",
+      "facet": "provenance / same-author continuity",
+      "verdict": "UNVERIFIED",
+      "confidence": "high",
+      "status": "unresolved",
+      "evidence": {
+        "initialAuthorReceipt": "docs/translation-batches/w48-controller-read-provenance-001.json",
+        "initialAuthorSessionId": "728a199a-468c-422b-838a-a7dbef022c3c",
+        "initialCandidate": "279f3f7837bd1376ee96b3b878a8dd16ed9cc296",
+        "correctionReceipt": "docs/translation-batches/w48-controller-delta-read-provenance-002.json",
+        "correctedCandidateAndDecisions": "381aa829c9339c4d310d22842ca890fda1bc2acc",
+        "correctionReceiptContainsAuthorSessionId": false
+      },
+      "impact": "Corrected bytes and returned diff evidence are bound, but the record does not establish that the correction was made by the original author session.",
+      "resolutionNeeded": "Bind the correction to the original author session or equivalent immutable author provenance; do not infer a different author."
+    }
+  ],
+  "provenance": {
+    "initialLearnerVerdict": "complete-assigned-review-not-acceptance",
+    "initialAcceptanceIssued": false,
+    "acceptedRecheckVerdict": "accepted-qualified",
+    "learnerAcceptanceRevision": "381aa829c9339c4d310d22842ca890fda1bc2acc",
+    "reviewReportCommit": "c6f261f9200cd0455d4eeb00bd7eeda38bed566a",
+    "sameReviewerAcrossInitialRecheckAndAdoption": true,
+    "reviewerSessionId": "3fe22a9e-b361-42d6-8967-52addf276674",
+    "carriedByRawIdentity": {
+      "unchangedTextObjects": 64,
+      "rawAssets": 34
+    },
+    "reviewEvidencePathCount": 14,
+    "allReviewEvidencePathsExist": true,
+    "reviewEvidenceBlobsAtHead": [
+      {
+        "path": "docs/translation-batches/w48-author-decisions.json",
+        "gitBlob": "e43058d828656cb5bc89144ea4796414b0189113"
+      },
+      {
+        "path": "docs/translation-batches/w48-controller-delta-read-provenance-002.json",
+        "gitBlob": "2fea1792d0fb6a319da05d99b17af53430f2020b"
+      },
+      {
+        "path": "docs/translation-batches/w48-controller-learner-read-provenance-001.json",
+        "gitBlob": "d08b548bc7ec1be2cab7938a0a6b1eb9ef84849f"
+      },
+      {
+        "path": "docs/translation-batches/w48-controller-read-provenance-001.json",
+        "gitBlob": "ff2396ebdc5dcaf05200d79601186180ae760fda"
+      },
+      {
+        "path": "docs/translation-batches/w48-learner-acceptance.json",
+        "gitBlob": "57e82baa5da67bdf1f3f8887086a337a81b76c92"
+      },
+      {
+        "path": "docs/translation-batches/w48-learner-coverage-001.json",
+        "gitBlob": "bf19208d27a957eebe47ee5d6a413c5395d1a08d"
+      },
+      {
+        "path": "docs/translation-batches/w48-learner-recheck-002-coverage.json",
+        "gitBlob": "e6f7bf19c98771178286f3153d4eb500a37606dd"
+      },
+      {
+        "path": "docs/translation-batches/w48-learner-recheck-002-result.json",
+        "gitBlob": "eb4a15e853bd49c118e2c4900a48f7c76adcb3a6"
+      },
+      {
+        "path": "docs/translation-batches/w48-learner-recheck-002.md",
+        "gitBlob": "cb41adadfcd420b3b570f339b1cb9b58efd08098"
+      },
+      {
+        "path": "docs/translation-batches/w48-learner-result-001.json",
+        "gitBlob": "fc04210282308f3d11ddb4aa5b0f833c7aef2639"
+      },
+      {
+        "path": "docs/translation-batches/w48-learner-review-001.md",
+        "gitBlob": "1ca2056284a0920582fb014d8f56a97b38b77585"
+      },
+      {
+        "path": "docs/translation-batches/w48-reconciliation.md",
+        "gitBlob": "45294267045295a5fca00469fcdc8577129c636c"
+      },
+      {
+        "path": "docs/translation-batches/w48-reviewed-source.json",
+        "gitBlob": "f421c3a174f4cd04eb6253a5a3e8fe0441f7d67f"
+      },
+      {
+        "path": "docs/translation-batches/w48-tooling-contract.md",
+        "gitBlob": "fa419d26405747dd0d9fe428adcf97aba88be754"
+      }
+    ],
+    "pinnedRecheckArtifacts": {
+      "report": {
+        "path": "docs/translation-batches/w48-learner-recheck-002.md",
+        "sha256": "88a5d92a39163fa9cfa19cfbd57b23f937c21b058e8b75453afd920e3b717492",
+        "matchesPinnedCommitAndDeclaredHash": true
+      },
+      "coverage": {
+        "path": "docs/translation-batches/w48-learner-recheck-002-coverage.json",
+        "sha256": "130d770c049e4f6a27a22fc2d7728f3500c6d87615ac5113d770d58e3b67e507",
+        "matchesPinnedCommitAndDeclaredHash": true
+      },
+      "result": {
+        "path": "docs/translation-batches/w48-learner-recheck-002-result.json",
+        "sha256": "63f9c7bc1b1e4afc0341f1eb5530e91ba8fa0e842aa47333bcb3ae226b0c1876",
+        "matchesPinnedCommitAndDeclaredHash": true
+      }
+    },
+    "authority": {
+      "checkpoint": false,
+      "device": false,
+      "media": false,
+      "activation": false,
+      "release": false
+    }
+  },
+  "guardRegistry": [
+    {
+      "owner": "kanji/譲.md",
+      "value": "渡",
+      "zeroBasedIndex": 14,
+      "evidenceRawSha256": "fc11af76352c7fdabcbbdad0b42e0ba994f789c6c74de44d92090e529da39b26"
+    },
+    {
+      "owner": "kanji/豪.md",
+      "value": "英",
+      "zeroBasedIndex": 9,
+      "evidenceRawSha256": "fc11af76352c7fdabcbbdad0b42e0ba994f789c6c74de44d92090e529da39b26"
+    },
+    {
+      "owner": "kanji/豪.md",
+      "value": "優",
+      "zeroBasedIndex": 10,
+      "evidenceRawSha256": "fc11af76352c7fdabcbbdad0b42e0ba994f789c6c74de44d92090e529da39b26"
+    }
+  ],
+  "rawDomains": {
+    "strokes": {
+      "count": 34,
+      "sourceCrLfOnly": "strokes/莉.json",
+      "sourceRawSha256": "122b6b1d9c545b5cce30fc4b7459fe12419264c4eee64ad9e79e56c3f019480a",
+      "sourceLfSha256": "b6abb5202f97b48a919245426864b27a169709edd95c3c0cc85abb6de7ed529e",
+      "allSourceAcceptedHeadRawIdentical": true
+    },
+    "words/隣.md": {
+      "publishedBaseGitRawSha256": "0e9f48395e51457ae42473133780260cd5b666f633b273e0b1e6f90a1357bd73",
+      "historicalLedgerRawSha256": "529b9582160131fa372850f9cddea1fd1acb9a18ab5510fa0262bd2f30074233",
+      "qualifiedCrLfReconstructionMatches": true
+    }
+  },
+  "wordOwnerPreservation": {
+    "exactWrapperReplayBeyondSitesUnchanged": true,
+    "wrapperSites": 34,
+    "oldUnrecordedOptionalLinkRestoration": {
+      "owner": "words/茉莉花.md",
+      "destination": "kanji/莉.md",
+      "accepted": 1,
+      "target": 1,
+      "base": 0,
+      "expected": 1
+    },
+    "retainedRussianSurplusLinks": [
+      "酢→酸っぱい",
+      "隣→横",
+      "隣→近く"
+    ],
+    "retainedRussianOnlyWordGuards": {
+      "ownerCount": 14,
+      "valueCount": 21,
+      "values": {
+        "余裕": ["暇"],
+        "公衆": ["観客"],
+        "故郷": ["田舎", "生まれ"],
+        "活躍": ["役割", "役"],
+        "舌": ["言葉"],
+        "衝突": ["喧嘩"],
+        "訴える": ["文句", "不平"],
+        "譲る": ["負ける"],
+        "迫る": ["収める"],
+        "遂に": ["とうとう", "末"],
+        "金融": ["経済", "金銭", "お金", "金"],
+        "鉢": ["植木"],
+        "隣": ["横"],
+        "霧": ["もやもや"]
+      },
+      "verifiedInQuizExclusionsAtPublishedBase": true
+    }
+  },
+  "accounting": {
+    "before": {
+      "adopted": 7619,
+      "reviewedCurrent": 7101,
+      "sourceChanged": 518,
+      "pending": 3430,
+      "runtimeBlocked": 2,
+      "inventory": 11051
+    },
+    "after": {
+      "adopted": 7687,
+      "reviewedCurrent": 7201,
+      "sourceChanged": 486,
+      "pending": 3362,
+      "runtimeBlocked": 2,
+      "inventory": 11051
+    },
+    "newObjects": 68,
+    "updatedObjects": 32,
+    "unrelatedRecordsPreservedInOrderAndValue": 7587,
+    "directComparisonPassed": true,
+    "omissions": {
+      "optionalLinks": {
+        "before": [1036, 620],
+        "cohort": [53, 24],
+        "after": [1089, 644]
+      },
+      "quizExclusions": {
+        "before": [202, 108],
+        "cohort": [46, 24],
+        "after": [248, 132]
+      },
+      "selectedReadings": {
+        "before": [14, 12],
+        "cohort": [0, 0],
+        "after": [14, 12]
+      }
+    }
+  },
+  "generatedArtifacts": {
+    "manifest": {
+      "generatedEqualsCheckedIn": true,
+      "contentVersion": "2623d474da6e8142",
+      "files": 7687,
+      "gitBlob": "90c48f85fd8fa7dc3f4d9ec82384e3ae514e11b7",
+      "rawSha256": "1f7f878aafa4fd3233045362a6221794061b7e06c31dcb6ed6a119eee6ee853f"
+    },
+    "progress": {
+      "supportedCliGeneratedEqualsCheckedIn": true,
+      "rawSha256": "99878ad30652d5344e33e33607d4d81e352c3fd32f27e6c8afaff57c1fd413df",
+      "targetCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+      "entries": 11051
+    },
+    "budget": {
+      "exitCode": 0,
+      "files": 7696,
+      "entries": 7705,
+      "retainedBytes": 27821942,
+      "inflatedBytes": 27840106,
+      "localZipBytes": 12125587,
+      "listeningTaskMediaBytes": 0
+    }
+  },
+  "pathHygiene": {
+    "base": "e7f354f4b0458f535427ba46d25d01d0c92ed4f7",
+    "reviewHead": "3398ed2b50fa47944e18333c7ef35fb6d6f783fd",
+    "uniqueNewReachableBlobsScanned": 147,
+    "flaggedLocalAbsolutePaths": 0,
+    "priorAdoptionScan": {
+      "head": "47eab7f586eec2add75abad84b2687a2dd189ae0",
+      "blobsScanned": 146
+    },
+    "laterCommitAddsOnly": "docs/translation-batches/w48-adoption-verification-002.json"
+  },
+  "checks": [
+    {
+      "command": "python -X utf8 -B -m unittest discover -s tools -p test_w48_closure.py",
+      "exitCode": 0,
+      "result": "18 tests passed"
+    },
+    {
+      "command": "python -X utf8 -B docs\\translation-batches\\w48-closure-check.py --revision 3398ed2b50fa47944e18333c7ef35fb6d6f783fd --decisions-revision 381aa829c9339c4d310d22842ca890fda1bc2acc --base e7f354f4b0458f535427ba46d25d01d0c92ed4f7 --ledger",
+      "exitCode": 0,
+      "result": "100 objects; no errors; verifiedLedger true"
+    },
+    {
+      "command": "python -X utf8 -B tools\\validate.py",
+      "exitCode": 0,
+      "result": "0 errors"
+    },
+    {
+      "command": "python -X utf8 -B -m unittest discover -s tools -p test_*.py",
+      "exitCode": 0,
+      "result": "775 tests passed; no skips reported"
+    },
+    {
+      "command": "python -X utf8 -B tools\\check_content_budget.py",
+      "exitCode": 0,
+      "result": "Matches final-manifest measurements above"
+    },
+    {
+      "command": "python -X utf8 -B tools\\translation_progress.py report --before docs\\translation-batches\\w1-en-6af98cb-inventory.json --after docs\\translation-batches\\w1-en-d63eadf-inventory.json --ledger docs\\translation-tracking.json --russian-root . --output [local temporary path]",
+      "exitCode": 0,
+      "result": "Generated LF bytes equal checked-in docs/translation-progress.json"
+    },
+    {
+      "command": "Read-only build_manifest(root) comparison using tools/build_manifest.py",
+      "exitCode": 0,
+      "result": "Generated object equals checked-in manifest.json"
+    },
+    {
+      "command": "git diff --check e7f354f4b0458f535427ba46d25d01d0c92ed4f7 3398ed2b50fa47944e18333c7ef35fb6d6f783fd",
+      "exitCode": 0,
+      "result": "No whitespace errors"
+    }
+  ],
+  "limits": [
+    "No learner corpus was rereviewed; accepted learner scope and qualifications were carried by pinned bytes.",
+    "No reader/UI, native-speaker, device, visual-stroke, media, activation, or release checks were performed.",
+    "T1 is an evidence-continuity gap only; the receipts do not establish that another author made the correction."
+  ]
+}

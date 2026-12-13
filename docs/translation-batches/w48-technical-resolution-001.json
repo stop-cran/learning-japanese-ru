@@ -1,0 +1,106 @@
+{
+ "authorSessionId": "728a199a-468c-422b-838a-a7dbef022c3c",
+ "authority": {
+  "checkpointAuthority": null,
+  "checkpointReady": false,
+  "deviceMediaReleaseOrOrdinaryActivationApproval": false
+ },
+ "batch": "W48",
+ "canonicalSessionIdentity": {
+  "eventId": "74f65a38-3249-426d-a2f1-b1843dd7d668",
+  "eventType": "session.start",
+  "sessionId": "728a199a-468c-422b-838a-a7dbef022c3c",
+  "timestamp": "2026-12-13T02:07:19.544Z"
+ },
+ "controllerSessionId": "44018190-2e85-49f6-9024-fa253154c5e3",
+ "correctionCommitReturn": {
+  "callId": "call_qRFxX8QyqkOJhTYBHShMIWiG",
+  "commit": "381aa829c9339c4d310d22842ca890fda1bc2acc",
+  "completionEventId": "1582e118-9beb-4065-b590-8f400d8a5095",
+  "returnedCommitLines": [
+   "[romanko-microsoft-w48-card-author 381aa829c] Apply three approved W48 Russian answer guards",
+   " 4 files changed, 38 insertions(+), 4 deletions(-)",
+   "381aa829c9339c4d310d22842ca890fda1bc2acc G 9D94B9D311BD26A7"
+  ],
+  "returnedTextUtf8Sha256": "bd919e64eebd3b0da881e57d0373bab078d7a4c83b2adf9398471591b477ae78",
+  "startEventId": "a5ee1af6-7ff3-4cd5-bbae-80e43201a50a",
+  "successful": true,
+  "timestamp": "2026-12-13T04:02:04.782Z",
+  "toolName": "powershell"
+ },
+ "correctionMutationReturn": {
+  "callId": "custom_call_GotsQKQcD8BBTT46hBFF1s95",
+  "completionEventId": "337e4abf-1428-460a-86d5-538dbf0fe3e7",
+  "qualification": "Actual successful apply_patch result names these four paths. Identifying workspace prefixes are omitted from this public record, not from the hashed canonical return.",
+  "relativePaths": [
+   "kanji/譲.md",
+   "kanji/豪.md",
+   "docs/translation-batches/w48-author-decisions.json",
+   "docs/translation-batches/w48-reconciliation.md"
+  ],
+  "returnedTextUtf8Sha256": "a246bcab8be129f9814fb97f00297bac76cf21850f72b3133c27779a79cbeb57",
+  "startEventId": "cf0cc9bf-0846-4176-b2d8-47d9cafbd139",
+  "successful": true,
+  "timestamp": "2026-12-13T03:57:54.650Z",
+  "toolName": "apply_patch"
+ },
+ "findingDispositions": [
+  {
+   "facet": "same-author correction continuity",
+   "id": "T1",
+   "resolution": "Supplement the historical correction receipt with the original author-session identity, exact append-only snapshot continuity, and successful original/correction commit plus correction mutation returns. Independent same-reviewer clearance remains required.",
+   "status": "resolved"
+  }
+ ],
+ "historicalCorrectionReceipt": {
+  "candidateAndDecisionsRevision": "381aa829c9339c4d310d22842ca890fda1bc2acc",
+  "changed": false,
+  "path": "docs/translation-batches/w48-controller-delta-read-provenance-002.json",
+  "rawSha256": "0f5ec260feefec28825d883dd053ee8fe534b05dfd2f8dda316a9c806439739a",
+  "snapshot": {
+   "bytes": 5444634,
+   "completeLinePrefixBytes": 5444634,
+   "completeLinePrefixRawSha256": "974c638f1c3212dfe62d65d250cd02a6a755954ae1f3ef7142827ac6c0310514",
+   "domain": "Raw preserved event-log snapshot and its complete-line prefix; not transport bytes.",
+   "rawSha256": "974c638f1c3212dfe62d65d250cd02a6a755954ae1f3ef7142827ac6c0310514",
+   "unparsedTrailingBytes": 0
+  }
+ },
+ "initialAuthorReceipt": {
+  "initialCandidate": "279f3f7837bd1376ee96b3b878a8dd16ed9cc296",
+  "path": "docs/translation-batches/w48-controller-read-provenance-001.json",
+  "rawSha256": "144caecb56b167f360d4513df2540a4030c4ef23f2eadfc902c9f8877245e5fd",
+  "snapshotBytes": 4682376,
+  "snapshotRawSha256": "81acf63b2ebc4e5eadaea26c6b5aaeb9ebc13becb444b853bf20eb318353ff71"
+ },
+ "limits": [
+  "This supplement binds recorded tool execution to the same canonical author session; it is not independent linguistic acceptance or proof of a human identity.",
+  "No private event-log path, full event arguments or identifying workspace prefix is published. Returned-text hashes cover actual logged UTF-8 result.content, not transport bytes.",
+  "Initial receipts and T1 remain unchanged historical records; this later evidence resolves their missing explicit identity binding without claiming the original public receipt contained it."
+ ],
+ "originalAuthorCommitReturn": {
+  "callId": "call_8702a60950b64a0d9f7cafd79ab0e5db",
+  "commit": "279f3f7837bd1376ee96b3b878a8dd16ed9cc296",
+  "completionEventId": "2958b7ed-c3fe-45bf-a6a4-a00d9abf9e24",
+  "returnedTextUtf8Sha256": "338cbf3b8ddcf561648ca4b73dc9ecc3f7c034802d1de4e0e7795ae9e0636ad2",
+  "startEventId": "aa3a86ae-b536-4272-897b-cb28b4ba093e",
+  "successful": true,
+  "timestamp": "2026-12-13T02:36:02.623Z",
+  "toolName": "powershell"
+ },
+ "reviewReportCommit": "25eb9dae692d7b1bbcdcf09923b6546f2edaaf03",
+ "runtimeAndReviewPreservation": {
+  "acceptedRuntimeAndDecisions": "381aa829c9339c4d310d22842ca890fda1bc2acc",
+  "changedLearnerArtifacts": [],
+  "changedRuntimePaths": [],
+  "historicalTechnicalFindingUnchanged": true,
+  "learnerAcceptanceReportCommit": "c6f261f9200cd0455d4eeb00bd7eeda38bed566a"
+ },
+ "schemaVersion": 1,
+ "snapshotContinuity": {
+  "initialPrefixBytes": 4682376,
+  "initialPrefixRawSha256": "81acf63b2ebc4e5eadaea26c6b5aaeb9ebc13becb444b853bf20eb318353ff71",
+  "initialSnapshotIsExactBytePrefixOfCorrectionSnapshot": true,
+  "interpretation": "The original and correction execution records occur in the same preserved canonical session log. It is not inferred from a Git author string or shared signing key."
+ }
+}
