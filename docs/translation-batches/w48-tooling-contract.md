@@ -27,9 +27,10 @@ main after W46 merges. Do not repin the English source.
 
 The parent released W48 authoring after W46's qualified acceptance of
 `4bb4c7060a4ff7a7fa0cbbbb20921ceb67744f87`, integrated in W46 controller
-`5e1f05c6607b8aaae60e859e7fbf599d752c787e`.
+`5e1f05c6607b8aaae60e859e7fbf599d752c787e` and then reconciled in
+`2cb894afd994ed69a87e61570cc6c0ea51ae1ace`.
 The real W48 authoring baseline is
-`58d6c6b30eff87765a5e2e2a555364e9155e89e2`.
+`e125877158f52b4cbbfc613331df570b75536de4`.
 The [launch preflight](w48-controller-author-launch-001.json) remeasures all
 100 frozen W48 records and repeats all 34 title screens against 1,266 existing
 titles. W46's titles are unchanged; its only runtime change from the initial
