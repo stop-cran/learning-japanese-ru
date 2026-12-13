@@ -1,0 +1,193 @@
+{
+ "acceptedRuntimeAndDecisionsRevision": "381aa829c9339c4d310d22842ca890fda1bc2acc",
+ "accounting": {
+  "after": {
+   "adoptedEntries": 7687,
+   "runtimeEntries": 11051,
+   "statuses": {
+    "draft-reviewed-runtime-blocked": 2,
+    "pending": 3362,
+    "reviewed-current": 7201,
+    "source-changed": 486
+   }
+  },
+  "before": {
+   "adoptedEntries": 7619,
+   "runtimeEntries": 11051,
+   "statuses": {
+    "draft-reviewed-runtime-blocked": 2,
+    "pending": 3430,
+    "reviewed-current": 7101,
+    "source-changed": 518
+   }
+  },
+  "newObjects": 68,
+  "reconciledExistingObjects": 32,
+  "reviewedCurrentGain": 100,
+  "unrelatedTrackingRecordsPreserved": 7587
+ },
+ "adoptionRevision": "47eab7f586eec2add75abad84b2687a2dd189ae0",
+ "archiveBudgetAfterFinalManifest": {
+  "entries": 7705,
+  "files": 7696,
+  "inflatedBytes": 27840106,
+  "listeningTaskMediaBytes": 0,
+  "localZipBytes": 12125587,
+  "retainedBytes": 27821942
+ },
+ "artifactIdentities": {
+  "docs/translation-batches/w48-reviewed-source.json": {
+   "crlf": false,
+   "gitBlob": "f421c3a174f4cd04eb6253a5a3e8fe0441f7d67f",
+   "rawSha256": "82d7267d1a03ba07287eedf4cad493852cc886a4aa07a8b8e39f391e754e1299",
+   "sha256": "82d7267d1a03ba07287eedf4cad493852cc886a4aa07a8b8e39f391e754e1299"
+  },
+  "docs/translation-progress.json": {
+   "crlf": false,
+   "gitBlob": "10c11d519ca2bdefa7a014391e533af171366b8d",
+   "rawSha256": "99878ad30652d5344e33e33607d4d81e352c3fd32f27e6c8afaff57c1fd413df",
+   "sha256": "99878ad30652d5344e33e33607d4d81e352c3fd32f27e6c8afaff57c1fd413df"
+  },
+  "docs/translation-tracking.json": {
+   "crlf": false,
+   "gitBlob": "d71b0438eb3d1eaf54c9495132e95496e18e5ab2",
+   "rawSha256": "9b19bdc06537e3456babd94aa16c2581835478c243cac9bb338df04b57a2da23",
+   "sha256": "9b19bdc06537e3456babd94aa16c2581835478c243cac9bb338df04b57a2da23"
+  },
+  "manifest.json": {
+   "crlf": false,
+   "gitBlob": "90c48f85fd8fa7dc3f4d9ec82384e3ae514e11b7",
+   "rawSha256": "1f7f878aafa4fd3233045362a6221794061b7e06c31dcb6ed6a119eee6ee853f",
+   "sha256": "1f7f878aafa4fd3233045362a6221794061b7e06c31dcb6ed6a119eee6ee853f"
+  }
+ },
+ "authority": {
+  "checkpointAuthority": null,
+  "checkpointReady": false,
+  "deviceMediaReleaseOrOrdinaryActivationApproval": false,
+  "runtimePublication": false
+ },
+ "batch": "W48",
+ "checks": [
+  {
+   "command": "python -X utf8 -B tools\\validate.py",
+   "exitCode": 0,
+   "result": "0 error(s)",
+   "seconds": 50.326
+  },
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p test_*.py",
+   "exitCode": 0,
+   "result": "OK; 775 tests; no skips reported",
+   "seconds": 149.147
+  },
+  {
+   "command": "python -X utf8 -B tools\\build_manifest.py",
+   "exitCode": 0,
+   "result": "7687 files; 2623d474da6e8142; byte-identical second generation"
+  },
+  {
+   "command": "python -X utf8 -B tools\\translation_progress.py report --before docs\\translation-batches\\w1-en-6af98cb-inventory.json --after docs\\translation-batches\\w1-en-d63eadf-inventory.json --ledger docs\\translation-tracking.json --russian-root . --output [local temporary path]",
+   "exitCode": 0,
+   "result": "Generated LF output copied byte-for-byte to docs/translation-progress.json; output path is new because CLI uses exclusive creation."
+  },
+  {
+   "command": "python -X utf8 -B tools\\check_content_budget.py",
+   "exitCode": 0,
+   "result": "Repeated after the final-manifest adoption commit; identical measurements."
+  },
+  {
+   "command": "python -X utf8 -B docs\\translation-batches\\w48-closure-check.py --revision 47eab7f586eec2add75abad84b2687a2dd189ae0 --decisions-revision 381aa829c9339c4d310d22842ca890fda1bc2acc --base e7f354f4b0458f535427ba46d25d01d0c92ed4f7 --ledger --output [local temporary path]",
+   "exitCode": 0,
+   "objects": 100,
+   "verifiedLedger": true
+  }
+ ],
+ "independentLearnerReportCommit": "c6f261f9200cd0455d4eeb00bd7eeda38bed566a",
+ "introducedPathHygiene": {
+  "base": "e7f354f4b0458f535427ba46d25d01d0c92ed4f7",
+  "fileCount": 0,
+  "fileFindings": [],
+  "findings": [],
+  "flaggedFileOccurrences": 0,
+  "flaggedIntroducedOccurrences": 0,
+  "head": "47eab7f586eec2add75abad84b2687a2dd189ae0",
+  "introducedBlobCount": 146
+ },
+ "limits": [
+  "Measured against published main e7f354f4, including W46, W47 and W49.",
+  "Structural and byte-identity checks do not extend learner acceptance or establish device, native, media, activation or release approval.",
+  "Verification 001 is historical on23fda3a4. This record binds the regenerated shared files to e7f354f4 and keeps the independent learner acceptance unchanged."
+ ],
+ "omissions": {
+  "omittedOptionalLinks": {
+   "after": [
+    1089,
+    644
+   ],
+   "before": [
+    1036,
+    620
+   ],
+   "cohort": [
+    53,
+    24
+   ]
+  },
+  "omittedQuizExclusions": {
+   "after": [
+    248,
+    132
+   ],
+   "before": [
+    202,
+    108
+   ],
+   "cohort": [
+    46,
+    24
+   ]
+  },
+  "omittedQuizReadings": {
+   "after": [
+    14,
+    12
+   ],
+   "before": [
+    14,
+    12
+   ],
+   "cohort": [
+    0,
+    0
+   ]
+  }
+ },
+ "priorInvocationHistory": "The three earlier resolved progress-invocation mistakes remain recorded unchanged in verification 001.",
+ "publishedBaseline": "e7f354f4b0458f535427ba46d25d01d0c92ed4f7",
+ "resolvedInvocationFailures": [
+  {
+   "exitCode": 2,
+   "reason": "Flags were inherited W49 Markdown hard-break spaces, unchanged from main. The W48-only staged diff against e7f354f4 exited 0; no W49 learner bytes were changed.",
+   "step": "git diff --cached --check against the old W48 HEAD during W49 merge"
+  }
+ ],
+ "schemaVersion": 1,
+ "scopeHardening": {
+  "basis": "Carries W46 observed prefix-allowlist gap into W48 exact-artifact enforcement; no learner bytes changed.",
+  "cases": [
+   "unknown JSON",
+   "unreviewed Python",
+   "unregistered review number",
+   "backup extension"
+  ],
+  "green": "Initial W48/W46 targeted suites passed 34 tests; the reconciled full suite passed 775.",
+  "modes": [
+   "pre-adoption",
+   "ledger"
+  ],
+  "red": "8 negative cases failed before the fix; unittest exit 1."
+ },
+ "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "supersedesPublicationBaseProof": "docs/translation-batches/w48-adoption-verification-001.json"
+}

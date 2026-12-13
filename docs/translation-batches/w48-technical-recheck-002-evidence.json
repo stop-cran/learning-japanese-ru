@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "review": "W48 technical recheck 002",
+  "snapshot": {
+    "testedHead": "a926688e39f50a85e39912e53ed79a5caaa750bd",
+    "publishedBase": "e7f354f4b0458f535427ba46d25d01d0c92ed4f7",
+    "priorReviewHead": "3398ed2b50fa47944e18333c7ef35fb6d6f783fd",
+    "priorReviewReportCommit": "25eb9dae692d7b1bbcdcf09923b6546f2edaaf03",
+    "fixedSource": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+    "acceptedRuntimeAndDecisions": "381aa829c9339c4d310d22842ca890fda1bc2acc"
+  },
+  "finalDelta": {
+    "onlyPathsAddedSincePriorReviewHead": [
+      "docs/translation-batches/w48-technical-review-001.md",
+      "docs/translation-batches/w48-technical-evidence-001.json",
+      "docs/translation-batches/w48-technical-resolution-001.json"
+    ],
+    "priorReviewReport": {
+      "rawSha256": "ffbafabf76bb7dfd6730d5693fb2467813a0892973ef4c02f8477ae1bf21fb24",
+      "unchangedFromReportCommit": true
+    },
+    "priorReviewEvidence": {
+      "rawSha256": "35ee4d1c025e60bae4467390c3dc0d8057c13f917adab6ca060603b16130bcc1",
+      "unchangedFromReportCommit": true
+    },
+    "resolutionReceipt": {
+      "rawSha256": "77978654f44ceda87152324bb260af70dec5a8f697f7706bc0253ba32c557b70",
+      "status": "T1 resolved"
+    },
+    "runtimePathsChanged": [],
+    "learnerArtifactsChanged": [],
+    "accountingOrToolingChanged": [],
+    "gitDiffCheckExitCode": 0
+  },
+  "findingDispositions": [
+    {
+      "id": "T1",
+      "facet": "same-author-session correction continuity",
+      "status": "resolved",
+      "verdict": "CLEAN within preserved event provenance",
+      "evidence": "The original author and both correction operations are recorded in the same canonical session log, with exact snapshot-prefix continuity and matching successful tool execution returns.",
+      "limitation": "This binds a recorded app session, not a human identity, linguistic correctness, or new learner acceptance."
+    }
+  ],
+  "sameSessionProvenance": {
+    "canonicalSessionStart": {
+      "eventId": "74f65a38-3249-426d-a2f1-b1843dd7d668",
+      "eventType": "session.start",
+      "sessionId": "728a199a-468c-422b-838a-a7dbef022c3c"
+    },
+    "initialSnapshot": {
+      "bytes": 4682376,
+      "rawSha256": "81acf63b2ebc4e5eadaea26c6b5aaeb9ebc13becb444b853bf20eb318353ff71"
+    },
+    "laterSnapshot": {
+      "bytes": 5444634,
+      "rawSha256": "974c638f1c3212dfe62d65d250cd02a6a755954ae1f3ef7142827ac6c0310514"
+    },
+    "prefix": {
+      "initialIsExactBytePrefix": true,
+      "bytes": 4682376,
+      "rawSha256": "81acf63b2ebc4e5eadaea26c6b5aaeb9ebc13becb444b853bf20eb318353ff71"
+    },
+    "executions": [
+      {
+        "purpose": "original author commit",
+        "tool": "powershell",
+        "callId": "call_8702a60950b64a0d9f7cafd79ab0e5db",
+        "startEventId": "aa3a86ae-b536-4272-897b-cb28b4ba093e",
+        "completionEventId": "2958b7ed-c3fe-45bf-a6a4-a00d9abf9e24",
+        "successful": true,
+        "returnedResultContentUtf8Sha256": "338cbf3b8ddcf561648ca4b73dc9ecc3f7c034802d1de4e0e7795ae9e0636ad2"
+      },
+      {
+        "purpose": "correction mutation",
+        "tool": "apply_patch",
+        "callId": "custom_call_GotsQKQcD8BBTT46hBFF1s95",
+        "startEventId": "cf0cc9bf-0846-4176-b2d8-47d9cafbd139",
+        "completionEventId": "337e4abf-1428-460a-86d5-538dbf0fe3e7",
+        "successful": true,
+        "returnedResultContentUtf8Sha256": "a246bcab8be129f9814fb97f00297bac76cf21850f72b3133c27779a79cbeb57"
+      },
+      {
+        "purpose": "correction commit",
+        "tool": "powershell",
+        "callId": "call_qRFxX8QyqkOJhTYBHShMIWiG",
+        "startEventId": "a5ee1af6-7ff3-4cd5-bbae-80e43201a50a",
+        "completionEventId": "1582e118-9beb-4065-b590-8f400d8a5095",
+        "successful": true,
+        "returnedResultContentUtf8Sha256": "bd919e64eebd3b0da881e57d0373bab078d7a4c83b2adf9398471591b477ae78"
+      }
+    ],
+    "chronologyVerified": true,
+    "correctionEventsAbsentFromInitialSnapshot": true
+  },
+  "technicalChecks": [
+    {
+      "command": "python -X utf8 -B docs\\translation-batches\\w48-closure-check.py --revision a926688e39f50a85e39912e53ed79a5caaa750bd --decisions-revision 381aa829c9339c4d310d22842ca890fda1bc2acc --base e7f354f4b0458f535427ba46d25d01d0c92ed4f7 --ledger",
+      "exitCode": 0,
+      "result": "100 objects; no errors; verifiedLedger true"
+    },
+    {
+      "command": "git diff --check 3398ed2b50fa47944e18333c7ef35fb6d6f783fd a926688e39f50a85e39912e53ed79a5caaa750bd",
+      "exitCode": 0,
+      "result": "No whitespace errors"
+    },
+    {
+      "command": "Targeted Python assertions over the two authorized event snapshots and exact event IDs",
+      "exitCode": 0,
+      "result": "Snapshot hashes and prefix, canonical session identity, successful start/complete event pairs, result.content hashes, and chronology matched the pinned resolution."
+    },
+    {
+      "command": "Targeted Python assertions over final-delta paths, prior-artifact hashes, and resolution receipt",
+      "exitCode": 0,
+      "result": "Only the three listed documentary paths were added; prior review files are unchanged; resolution receipt hash and T1 status matched."
+    },
+    {
+      "command": "PowerShell inline Python scan of changed-tree content from the published base through the tested head, plus both recheck artifacts",
+      "exitCode": 0,
+      "result": "130 changed-tree paths and unique content blobs scanned; zero private absolute-path matches."
+    }
+  ],
+  "carriedForward": {
+    "source": "w48-technical-evidence-001.json at its unchanged pinned bytes",
+    "runtimeObjectCount": 100,
+    "freshLearnerReview": false,
+    "fullSuiteRerun": false
+  },
+  "privacy": {
+    "base": "e7f354f4b0458f535427ba46d25d01d0c92ed4f7",
+    "testedHead": "a926688e39f50a85e39912e53ed79a5caaa750bd",
+    "changedTreePathsScanned": 130,
+    "uniqueContentBlobsScanned": 130,
+    "privateAbsolutePathMatches": 0,
+    "recheckArtifactsIncluded": true,
+    "privateEventPathsOrFullLogsIncluded": false,
+    "eventContentCopied": false
+  },
+  "limits": [
+    "This recheck covers documentary provenance and final-delta technical scope only.",
+    "No learner corpus or Japanese/Russian semantics were re-reviewed.",
+    "No full suite, reader/UI, device, media, activation, or release checks were run."
+  ]
+}
