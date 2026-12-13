@@ -24,7 +24,7 @@ INTAKE_HASH = "f809180597bc63d779f2be34fc3ee66c58b65dacc9fa340674f2ccdb8cbe15b5"
 DECISIONS = "docs/translation-batches/w50-author-decisions.json"
 RECEIPT = "docs/translation-batches/w50-reviewed-source.json"
 ACCEPTANCE = "docs/translation-batches/w50-learner-acceptance.json"
-REVIEW_REPORT_COMMIT = None
+REVIEW_REPORT_COMMIT = "9a82188f082373b29faade26c982a24c840fabb9"
 # Exact non-runtime W50 inventory; a new artifact name needs a checker change, not a prefix match.
 ARTIFACTS = {INTAKE, DECISIONS, RECEIPT, ACCEPTANCE} | {
     f"docs/translation-batches/w50-{name}" for name in """
