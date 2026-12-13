@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "wave": "W49",
-  "status": "prepared-contract; authoring waits for W47 learner acceptance",
+  "status": "authoring authorized; independent W49 learner acceptance pending",
   "sourceRepository": "stop-cran/learning-japanese",
   "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
   "intakeBaselineCommit": "93e063d80c29da1523ad7c098b8875df232c0192",
   "toolingBaselineCommit": "e799afccfcaac20945853488c94c740fd96cde6c",
   "dispatchBaselineCommit": "8ded5ad6697db2f3cc88976502a644bb5448be63",
   "projectedW47ControllerCommit": "892be31c37babf43a30b5ae3c2d74a351c78f7c0",
-  "w47AcceptedRevision": null,
-  "authoringStackCommit": null,
+  "w47AcceptedRevision": "d96a019756ffe154d33a52aa62ef58977ebdd6f1",
+  "authoringStackCommit": "34d578f5abf8f7aa83e47701960c93b25cf5a5e7",
   "publicationBaselineCommit": null,
   "authority": {
     "program": "https://github.com/stop-cran/learning-japanese-ru/issues/7",
@@ -188,28 +188,28 @@
   },
   "ownerBindings": {
     "articles/ability-and-perception.md": {
-      "baseCommit": "892be31c37babf43a30b5ae3c2d74a351c78f7c0",
+      "baseCommit": "d96a019756ffe154d33a52aa62ef58977ebdd6f1",
       "gitBlob": "dc22ce743f7941f83950ed9cbaa4fd546d47c1cf",
       "ruRawSha256": "f2a7a376a699f6fe562fa8c4b3af7b1d40953a4db21ab73852b799a43de9a35f",
       "ruSha256": "f2a7a376a699f6fe562fa8c4b3af7b1d40953a4db21ab73852b799a43de9a35f",
       "rawBytes": 18220,
-      "status": "provisional-W47-controller; not accepted"
+      "status": "accepted-W47-learner-bytes; not yet published"
     },
     "articles/ease-methods-and-descriptive-forms.md": {
-      "baseCommit": "892be31c37babf43a30b5ae3c2d74a351c78f7c0",
+      "baseCommit": "d96a019756ffe154d33a52aa62ef58977ebdd6f1",
       "gitBlob": "ed912600212876b359fda8df8fe097298592bf58",
       "ruRawSha256": "6991ce5275e3f03cc66775c807d55ae4bc549098f12ff7cc7a5773b7a61ec9e5",
       "ruSha256": "6991ce5275e3f03cc66775c807d55ae4bc549098f12ff7cc7a5773b7a61ec9e5",
       "rawBytes": 35605,
-      "status": "provisional-W47-controller; not accepted"
+      "status": "accepted-W47-learner-bytes; not yet published"
     },
     "articles/japanese-actions-states-and-time.md": {
-      "baseCommit": "892be31c37babf43a30b5ae3c2d74a351c78f7c0",
+      "baseCommit": "d96a019756ffe154d33a52aa62ef58977ebdd6f1",
       "gitBlob": "c0668610d07892c2d4093df2c65453c1dffbf56c",
       "ruRawSha256": "65249b0eaf7cbe8a4347931b8c6a8283f513696c8ebbe8d527460590f71450e0",
       "ruSha256": "65249b0eaf7cbe8a4347931b8c6a8283f513696c8ebbe8d527460590f71450e0",
       "rawBytes": 25509,
-      "status": "provisional-W47-controller; not accepted"
+      "status": "accepted-W47-learner-bytes; not yet published"
     },
     "articles/japanese-nouns-and-basic-particles.md": {
       "baseCommit": "e799afccfcaac20945853488c94c740fd96cde6c",
@@ -220,12 +220,12 @@
       "status": "published-main"
     },
     "articles/japanese-verb-foundations.md": {
-      "baseCommit": "892be31c37babf43a30b5ae3c2d74a351c78f7c0",
+      "baseCommit": "d96a019756ffe154d33a52aa62ef58977ebdd6f1",
       "gitBlob": "237f4e1618f826b8d56d3ac67ea81b8f2a40c6e5",
       "ruRawSha256": "2f4a911a9651df667afca3bc21b4dc5f99e31ee9c80cce66f3b309a779684a5e",
       "ruSha256": "2f4a911a9651df667afca3bc21b4dc5f99e31ee9c80cce66f3b309a779684a5e",
       "rawBytes": 13862,
-      "status": "provisional-W47-controller; not accepted"
+      "status": "accepted-W47-learner-bytes; not yet published"
     },
     "articles/sentence-composition-and-text-grammar.md": {
       "baseCommit": "e799afccfcaac20945853488c94c740fd96cde6c",
@@ -1575,7 +1575,7 @@
     "postW47": "Draft only against accepted W47 bytes. Compare actual published raw bytes, replay changed owners and recheck only changed spans with the same learner reviewer."
   },
   "lifecycle": {
-    "author": "Do not start until the parent signals W47 learner acceptance.",
+    "author": "W47 learner acceptance confirmed by the parent on the recorded exact revision; one W49 author may start.",
     "learner": "Do not start until W47 technical reviewer is done.",
     "adoption": "Actual main after W47 merge, exact-byte acceptance and all gates.",
     "publication": "One technical reviewer plus final-delta clearance, then parent publication request and LF tracker closeout."
@@ -1669,5 +1669,7 @@
         "articles": 20
       }
     ]
-  }
+  },
+  "issue": "https://github.com/stop-cran/learning-japanese-ru/issues/237",
+  "acceptedW47ControllerCommit": "aebeff5320e1fed0e1996ba7f6a199ee323704da"
 }

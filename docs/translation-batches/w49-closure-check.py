@@ -74,7 +74,7 @@ ANCHORS = {
 }
 # Intake pointers authorize no exceptions or acceptance pins.
 SPAN_EXCEPTIONS = {}
-W47_REVIEWED = None
+W47_REVIEWED = "d96a019756ffe154d33a52aa62ef58977ebdd6f1"
 REVIEW_PIN = None
 JAPANESE = re.compile(r"[ぁ-ゖァ-ヺ一-龯々〆ー]+")
 RUSSIAN = re.compile("[А-Яа-яЁё]")
