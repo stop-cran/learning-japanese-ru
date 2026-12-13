@@ -1,0 +1,73 @@
+{
+  "status": "verified-tooling-addendum-not-learner-acceptance",
+  "issue": "https://github.com/stop-cran/learning-japanese-ru/issues/248",
+  "priorToolingCommit": "7767635b9882bda4935c068e11f7b549981aee95",
+  "priorReceipt": "docs/translation-batches/w55-tooling-contract.json",
+  "basis": {
+    "revision": "b6329de4c0f024fee0f26ffdb5787c43ef8ae842",
+    "finding": "W53-T1",
+    "evidence": "docs/translation-batches/w53-technical-review-001.md",
+    "lesson": "Count individual strings inside omittedQuizReadings arrays, not the number of category fields."
+  },
+  "change": "Add a pure omission counter and expose actual baseline/candidate before-after-delta counts in the adoption snapshot. Empty categories are not owners. Preserve the original tooling receipt and all historical checkers.",
+  "red": {
+    "command": "python -B -X utf8 -m unittest tools.test_w55_closure.W55Adoption.test_omission_accounting_counts_reading_strings_not_categories -q",
+    "toolCallId": "call_vrGOIxn7cT1SFwf4dHfzrPG4",
+    "completionEventId": "95740a17-bdb5-43a6-9ab4-93424f33226c",
+    "completedAt": "2026-12-13T07:47:27.569Z",
+    "exitCode": 1,
+    "canonicalReturnedContentUtf8Sha256": "fc051c87e5d50dc1d64a11091e28aaf7ea62ada99182f3c708ca653944d985ba"
+  },
+  "green": {
+    "command": "python -B -X utf8 -m unittest tools.test_w39_closure tools.test_w45_closure tools.test_w49_closure tools.test_w51_closure tools.test_w55_closure -q; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; @'\nimport json,runpy,subprocess\nc=runpy.run_path('docs/translation-batches/w55-closure-check.py')\nbase='b6329de4c0f024fee0f26ffdb5787c43ef8ae842'\nledger=json.loads(subprocess.check_output(['git','show',f'{base}:docs/translation-tracking.json']))\ncounts=c['omission_counts'](ledger['records'])\nassert counts=={'omittedOptionalLinks':[1094,646],'omittedQuizExclusions':[248,132],'omittedQuizReadings':[14,12]},counts\nprint(json.dumps({'baseline':base,'omissions':counts},ensure_ascii=False))\n'@ | python -B -X utf8 -",
+    "toolCallId": "call_uDcA9k86l00trLhrxB6ZXU9c",
+    "completionEventId": "aa83528c-7550-46d5-b46b-3bcd92eff634",
+    "completedAt": "2026-12-13T07:47:54.409Z",
+    "exitCode": 0,
+    "canonicalReturnedContentUtf8Sha256": "ca43f7b8252d77f0c6e9c909b4f51be46dbc24299c3c8894e7db2e7760a85066",
+    "tests": 92,
+    "actualBaselineCounts": {
+      "omittedOptionalLinks": [
+        1094,
+        646
+      ],
+      "omittedQuizExclusions": [
+        248,
+        132
+      ],
+      "omittedQuizReadings": [
+        14,
+        12
+      ]
+    }
+  },
+  "hermeticRun": {
+    "command": "@'\nimport os,unittest\nos.environ['PATH']=''\nsuite=unittest.defaultTestLoader.loadTestsFromName('tools.test_w55_closure')\nresult=unittest.TextTestRunner(verbosity=1).run(suite)\nprint('W55_HERMETIC_WITHOUT_GIT',result.testsRun,'tests',len(result.failures),'failures',len(result.errors),'errors')\nraise SystemExit(not result.wasSuccessful())\n'@ | python -B -X utf8 -; git --no-pager diff --check; git --no-pager diff --stat",
+    "toolCallId": "call_uyYgeA0kmZpCYSJ8EXEMucRD",
+    "completionEventId": "c816a573-14a2-4a48-9d15-a5a6a4ab6bbc",
+    "completedAt": "2026-12-13T07:48:28.680Z",
+    "exitCode": 0,
+    "canonicalReturnedContentUtf8Sha256": "0df556312ee57b913cbef2ad7d0b1426acd5210f29e17b0869da4dff4701852b",
+    "tests": 16,
+    "failures": 0,
+    "errors": 0
+  },
+  "bindings": {
+    "docs/translation-batches/w55-closure-check.py": {
+      "rawBytes": 26927,
+      "rawSha256": "1f0cc6c4b87f0dd14f9d72aa86c797dda2223ffb6e8b7ed47bb1977fdd2840b6",
+      "CRLF": 0
+    },
+    "tools/test_w55_closure.py": {
+      "rawBytes": 22012,
+      "rawSha256": "00f2980fd9965944d4356106a7da0444a1e8d425718531a5b2c698e5a361b95c",
+      "CRLF": 0
+    }
+  },
+  "diagnosticCorrection": "The first missing-function test used assertIn on the full runpy namespace, producing an oversized diagnostic. The helper now uses a bounded boolean assertion; the red case was rerun and its full returned failure is bound above.",
+  "limits": [
+    "No runtime or learner bytes changed.",
+    "The earlier 814-test full-suite result belongs to the prior tooling commit; this addendum reruns the directly related 92-test suites and the 16-test empty-PATH suite.",
+    "Adoption and independent learner/technical acceptance remain pending."
+  ]
+}

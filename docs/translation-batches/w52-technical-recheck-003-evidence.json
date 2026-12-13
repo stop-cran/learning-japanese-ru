@@ -1,0 +1,293 @@
+{
+ "batch": "W52",
+ "recheck": "003",
+ "reviewedCommit": "4d28689479a7641ee9fe414e9d4dd4b8aab51bf4",
+ "reviewedTree": "48d941b6621fabfbbdfdc2232cfff693ceb1e47c",
+ "reviewerModel": "claude-opus-5.5 (as recorded in the controller event log for this reviewer agent)",
+ "verdict": "cleared",
+ "verdicts": {
+  "1-commits": "CLEAN",
+  "2-acceptance": "CLEAN",
+  "3-receipt": "CLEAN",
+  "4-checker": "CLEAN",
+  "5-ledger-closure": "CLEAN",
+  "6-records": "CLEAN",
+  "7-runs": "CLEAN",
+  "R-reconciliation": "CLEAN",
+  "overall": "CLEAN"
+ },
+ "findings": [],
+ "optional": [
+  {
+   "id": "Q1",
+   "location": "docs/translation-batches/w52-adoption-verification-003.json adoptionMerge",
+   "note": "Parents (2cf9fa7238659d13c594265ebc6eb0ca080ab954, cbc760981d12893cd9396321d3bb4e0eecf8bcf1) carry the superseded Cm/Cv chain into history; disclosed; W50 precedent; no action."
+  },
+  {
+   "id": "Q2",
+   "location": "docs/translation-batches/w52-adoption-verification-003.json reconciliation.overlapResolution",
+   "note": "Regeneration order is not observable; only byte-identical regeneration was verified."
+  },
+  {
+   "id": "Q3",
+   "location": "private receipt draft",
+   "note": "Its publishedBaseline is still 1e036f0c95f55d5ebec6dffeece0ee0459e23f30; only records and reviewEvidence are compared."
+  },
+  {
+   "id": "Q4",
+   "location": "path hygiene",
+   "note": "146 introduced blobs vs 121 changed paths: superseded intermediate blobs are counted; expected."
+  }
+ ],
+ "checks": [
+  {
+   "command": "git diff --quiet; git diff --cached --quiet HEAD; git status --porcelain --untracked-files=all",
+   "exitCode": 0,
+   "result": "HEAD = index = working tree = 4d28689479a7641ee9fe414e9d4dd4b8aab51bf4; no untracked files (before outputs)"
+  },
+  {
+   "command": "git ls-remote origin refs/heads/main; git rev-parse origin/main",
+   "exitCode": 0,
+   "result": "2cf9fa7238659d13c594265ebc6eb0ca080ab954"
+  },
+  {
+   "command": "git log -1 --format='%T %P %G? %GK' <C0 C1 C2 C3 Cm Cv Cm2 Cv2>",
+   "exitCode": 0,
+   "result": "All G, key 9D94B9D311BD26A7; trees and parents as listed in identities"
+  },
+  {
+   "command": "git merge-tree --write-tree 2cf9fa7238659d13c594265ebc6eb0ca080ab954 148f67cf99d79d30983927ac5bb6e24e2a34f176",
+   "exitCode": 0,
+   "result": "6ee5c7c34f71e194433f1d4f0772333b79effc73; Cm2 tree differs by exactly the 12 listed paths"
+  },
+  {
+   "command": "git merge-tree --write-tree 2cf9fa7238659d13c594265ebc6eb0ca080ab954 cbc760981d12893cd9396321d3bb4e0eecf8bcf1",
+   "exitCode": 1,
+   "result": "Conflicts only in docs/translation-progress.json, docs/translation-tracking.json, manifest.json"
+  },
+  {
+   "command": "git diff --name-status (T1 C2; R2 C3; A1c Cm; Cm Cv; Cv Cm2; Cm2 Cv2; 2cf9fa72 Cv2)",
+   "exitCode": 0,
+   "result": "acceptance + 3 recheck-002 files; acceptance; checker/acceptance/receipt; verification-002; W55 40 + checker + receipt; verification-003; 121 paths"
+  },
+  {
+   "command": "python -X utf8 -B docs\\translation-batches\\w52-closure-check.py --revision 3c442f0a8c032b0fce05162bb945ff428ad84a93 --decisions-revision 6e54110b825890f14423756c9b61fcae15960b9a --base 1e036f0c95f55d5ebec6dffeece0ee0459e23f30 --ledger --output [local temporary path]",
+   "exitCode": 0,
+   "result": "verifiedLedger true; 0 errors; 100 objects (historical base)"
+  },
+  {
+   "command": "python -X utf8 -B docs\\translation-batches\\w52-closure-check.py --revision cbc760981d12893cd9396321d3bb4e0eecf8bcf1 --decisions-revision 6e54110b825890f14423756c9b61fcae15960b9a --base 1e036f0c95f55d5ebec6dffeece0ee0459e23f30 --ledger --output [local temporary path]",
+   "exitCode": 0,
+   "result": "verifiedLedger true; 0 errors; 100 objects (historical base)"
+  },
+  {
+   "command": "python -X utf8 -B docs\\translation-batches\\w52-closure-check.py --revision 53bb8f257b19952e2605386fda85262c6d8bddab --decisions-revision 6e54110b825890f14423756c9b61fcae15960b9a --base 2cf9fa7238659d13c594265ebc6eb0ca080ab954 --ledger --output [local temporary path]",
+   "exitCode": 0,
+   "result": "verifiedLedger true; errors []; 100 objects; links before [1113,655] removed [3,3] cohort [29,22] after [1139,674]; exclusions before [257,138] cohort [12,6] after [269,144]; readings before [18,14] cohort [9,7] after [27,21]"
+  },
+  {
+   "command": "python -X utf8 -B docs\\translation-batches\\w52-closure-check.py --revision 4d28689479a7641ee9fe414e9d4dd4b8aab51bf4 --decisions-revision 6e54110b825890f14423756c9b61fcae15960b9a --base 2cf9fa7238659d13c594265ebc6eb0ca080ab954 --ledger --output [local temporary path]",
+   "exitCode": 0,
+   "result": "verifiedLedger true; errors []; 100 objects; links before [1113,655] removed [3,3] cohort [29,22] after [1139,674]; exclusions before [257,138] cohort [12,6] after [269,144]; readings before [18,14] cohort [9,7] after [27,21]"
+  },
+  {
+   "command": "receipt/acceptance/draft comparison (private script)",
+   "exitCode": 0,
+   "result": "Receipt differs from Cv only in publishedBaseline; records (100) and reviewEvidence (14) equal the draft; 8 mirrored fields equal the acceptance; authority exactly 3 keys"
+  },
+  {
+   "command": "tracking composition (private script)",
+   "exitCode": 0,
+   "result": "7841 records; 100 W52 equal Cv; 7741 others equal 2cf9fa72 in base order; non-record keys unchanged"
+  },
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p test_*.py",
+   "exitCode": 0,
+   "result": "Ran 880 tests in 194.305s OK"
+  },
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p test_w52_closure.py",
+   "exitCode": 0,
+   "result": "Ran 19 tests OK"
+  },
+  {
+   "command": "python -X utf8 -B tools\\validate.py",
+   "exitCode": 0,
+   "result": "0 error(s)"
+  },
+  {
+   "command": "python -X utf8 -B tools\\translation_progress.py report --before docs\\translation-batches\\w1-en-6af98cb-inventory.json --after docs\\translation-batches\\w1-en-d63eadf-inventory.json --ledger docs\\translation-tracking.json --russian-root . --output [local temporary path]",
+   "exitCode": 0,
+   "result": "Byte-identical (11877837 B, c6ccd0fe5a5901fa9a2e37cbd80f811860ad5b50a7b65a836be3da2cf4731829)"
+  },
+  {
+   "command": "python -X utf8 -B tools\\build_manifest.py; git diff --quiet",
+   "exitCode": 0,
+   "result": "7841 files, version ef8710fe9c231be5, byte-identical (eeecfc9feb9858b50775cd1140fa2f2685f5fc2d6e89ef9aa5a41fca7cd7b20c); git diff --quiet 0"
+  },
+  {
+   "command": "python -X utf8 -B tools\\check_content_budget.py (twice)",
+   "exitCode": 0,
+   "result": "files 7850, entries 7859, retainedBytes 29080511, inflatedBytes 29098675, localZipBytes 12460668, listeningTaskMediaBytes 0; identical; before outputs"
+  },
+  {
+   "command": "git diff --check 2cf9fa7238659d13c594265ebc6eb0ca080ab954 53bb8f257b19952e2605386fda85262c6d8bddab; git diff --check 2cf9fa7238659d13c594265ebc6eb0ca080ab954 4d28689479a7641ee9fe414e9d4dd4b8aab51bf4",
+   "exitCode": 0,
+   "result": "no whitespace errors"
+  },
+  {
+   "command": "private path-hygiene scanner --base 2cf9fa7238659d13c594265ebc6eb0ca080ab954 --head <Cm2|Cv2> --output [local temporary path]",
+   "exitCode": 0,
+   "result": "Cm2 145 blobs, Cv2 146 blobs, 0 flags; main 1e036f0c -> Cv 140 blobs, 0 flags; own scan: no local path"
+  }
+ ],
+ "identities": {
+  "Cv2": {
+   "commit": "4d28689479a7641ee9fe414e9d4dd4b8aab51bf4",
+   "tree": "48d941b6621fabfbbdfdc2232cfff693ceb1e47c",
+   "parents": [
+    "53bb8f257b19952e2605386fda85262c6d8bddab"
+   ]
+  },
+  "Cm2": {
+   "commit": "53bb8f257b19952e2605386fda85262c6d8bddab",
+   "tree": "98ec2a0469a0ea707f0a157520993bb78cbc7a80",
+   "parents": [
+    "2cf9fa7238659d13c594265ebc6eb0ca080ab954",
+    "cbc760981d12893cd9396321d3bb4e0eecf8bcf1"
+   ]
+  },
+  "Cv": {
+   "commit": "cbc760981d12893cd9396321d3bb4e0eecf8bcf1",
+   "tree": "900340647a363821f970b4e5ba2fa2df57cd2ddc",
+   "parents": [
+    "3c442f0a8c032b0fce05162bb945ff428ad84a93"
+   ]
+  },
+  "Cm": {
+   "commit": "3c442f0a8c032b0fce05162bb945ff428ad84a93",
+   "tree": "1e18f80724b745603faf68208d7e24700932abd3",
+   "parents": [
+    "1e036f0c95f55d5ebec6dffeece0ee0459e23f30",
+    "148f67cf99d79d30983927ac5bb6e24e2a34f176"
+   ]
+  },
+  "C3": {
+   "commit": "148f67cf99d79d30983927ac5bb6e24e2a34f176",
+   "tree": "dd1f88eb7856bbc45cd60f7f15cdff42330358c7",
+   "parents": [
+    "6d7b58ba68f99b3637d5a503fcc44aae408178bf"
+   ]
+  },
+  "C2": {
+   "commit": "6d7b58ba68f99b3637d5a503fcc44aae408178bf",
+   "tree": "053e1673aeb15b67a18e7f78c444855f6b0b6a58",
+   "parents": [
+    "6e54110b825890f14423756c9b61fcae15960b9a"
+   ]
+  },
+  "C1": {
+   "commit": "6e54110b825890f14423756c9b61fcae15960b9a",
+   "tree": "15dc63b13bda1ff2c88301e60072b92314755ce4",
+   "parents": [
+    "14de204281007bddcbcf4869a446e5742d680356"
+   ]
+  },
+  "C0": {
+   "commit": "14de204281007bddcbcf4869a446e5742d680356",
+   "tree": "ea1d84c7f1fcc636ef2b4ad7a059f59d690ceaf4",
+   "parents": [
+    "af77e11c697109d11558e633e370b7a3d34c7999"
+   ]
+  },
+  "signingKey": "9D94B9D311BD26A7",
+  "publishedMain": "2cf9fa7238659d13c594265ebc6eb0ca080ab954",
+  "pureMergeTree": "6ee5c7c34f71e194433f1d4f0772333b79effc73",
+  "previousMain": "1e036f0c95f55d5ebec6dffeece0ee0459e23f30",
+  "clearedTreeA1c": "b2e8effec473ac9e2452f606c0d051650fd2ea7e",
+  "R2": "e4e14a76a999ebdc81400dbc3e5f9945cbb0b376",
+  "fixedSource": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "learnerReviewer": "cc81354c-e3aa-463a-b195-697e69b779aa",
+  "blobs": {
+   "docs/translation-batches/w52-adoption-verification-003.json": {
+    "gitBlob": "a40372eb092d5f9dd9cea9c2ab5a9951e5d1e95d",
+    "bytes": 8781,
+    "rawSha256": "bd6a2f4ac6fa31d6c0e28fc5bd38a2cf503249e47bcd978d64f628aee4dc3742"
+   },
+   "docs/translation-batches/w52-adoption-verification-002.json": {
+    "gitBlob": "bd7b9836796aa867aae3bf6f66f415ce8f7c1eb2",
+    "bytes": 8721,
+    "rawSha256": "9eaa5c45a74cab91a57dcd4eacb713d9462e62ad976e0816e3cc08b6c3c22323"
+   },
+   "docs/translation-batches/w52-learner-acceptance.json": {
+    "gitBlob": "4b6ae8b4872f17c310bab517919b115e9ca8bdc2",
+    "bytes": 10763,
+    "rawSha256": "3fc11893737f03566ffb7d532007f7298ec2e5f8f7cc70991789a84011f0d84c"
+   },
+   "docs/translation-batches/w52-reviewed-source.json": {
+    "gitBlob": "c4a18fa8031df5167ee60291d1691adf85686f10",
+    "bytes": 126139,
+    "rawSha256": "0d22a20783c04e1b8d2a8cc9f32ef892cc8439bd253b1196a935a948f71ab563",
+    "supersededGitBlob": "9ec97362f69c19379cf6822e3f0601315dce28ff"
+   },
+   "docs/translation-batches/w52-closure-check.py": {
+    "gitBlob": "c5cdacab995bd124495bb55d40bf99fc43d42099",
+    "bytes": 27142,
+    "rawSha256": "d57f67adeab9567776183b6f679337128f25c1069aecee8c690a5b86a53d1c48",
+    "supersededGitBlob": "5aaddaf3113f80530605022d2df0520525ebb37e"
+   },
+   "tools/test_w52_closure.py": {
+    "gitBlob": "7cd5a119b358fccf2fc056c79bcdeb23460e704c",
+    "bytes": 32877,
+    "rawSha256": "73b632e4815de3db388f361a63080f3871baa4d10ec8e9bf027b210bc527229f"
+   },
+   "docs/translation-tracking.json": {
+    "gitBlob": "ee14f437b020a7543a41ba92e43d23c0b737a26c",
+    "bytes": 17690434,
+    "rawSha256": "fca2b0c3c0ff33567b9ffc388fd9f4382a4c023cc3b807c1dbc917199e61a83a",
+    "records": 7841
+   },
+   "docs/translation-progress.json": {
+    "gitBlob": "1a05d5648927a9fa69447d1101ba383b55d4cbfb",
+    "bytes": 11877837,
+    "rawSha256": "c6ccd0fe5a5901fa9a2e37cbd80f811860ad5b50a7b65a836be3da2cf4731829"
+   },
+   "manifest.json": {
+    "gitBlob": "91f1bc5b6d4694831bc6e9ea8dd5375cefd4559d",
+    "bytes": 703496,
+    "rawSha256": "eeecfc9feb9858b50775cd1140fa2f2685f5fc2d6e89ef9aa5a41fca7cd7b20c",
+    "version": "ef8710fe9c231be5",
+    "files": 7841
+   }
+  },
+  "accounting": {
+   "before": {
+    "adopted": 7774,
+    "runtime": 11051,
+    "reviewedCurrent": 7310,
+    "pending": 3275,
+    "sourceChanged": 464,
+    "blocked": 2
+   },
+   "after": {
+    "adopted": 7841,
+    "runtime": 11051,
+    "reviewedCurrent": 7410,
+    "pending": 3208,
+    "sourceChanged": 431,
+    "blocked": 2
+   }
+  },
+  "privateToolRawSha256": {
+   "pathHygieneScanner": "3484ecb53e59383652cbe237254d81e17b92b606b031547d861a6a3b99f42665",
+   "receiptDraft": "2b5acb589171158000e0d564c86a75fcbd2bdd0e6bfcb9a28eb7750719e41386"
+  }
+ },
+ "limits": [
+  "No Russian-language, device, app, media, native or release review; learner acceptance is not extended.",
+  "Signatures checked with the local keyring only; GitHub verification not queried for unpushed commits; W55 merge shows E locally (GitHub key), as expected.",
+  "Private receipt draft and hygiene scanner are not public; raw SHA-256 recorded. Suite timing 194.305 s vs recorded 163.297 s, same 880 OK.",
+  "The overlapResolution order is not observable; only byte-identical regeneration was verified.",
+  "origin/main observed at review time only; publication by the parent pending; clearance covers Cv2 and, beyond it, only a commit adding exactly these two files."
+ ]
+}

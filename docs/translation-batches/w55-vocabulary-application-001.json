@@ -1,0 +1,49 @@
+{
+  "reviewedRevision": "ffc8a04eb027f6f712aaa34214aa3f0387dbffad",
+  "reviewedTree": "23f8a636340c85d9f1a596a3e2f62f89856b2bf0",
+  "publicationBaseline": "b6329de4c0f024fee0f26ffdb5787c43ef8ae842",
+  "proposal": {
+    "path": "docs/translation-batches/w55-vocabulary-proposal-002.json",
+    "rawBytes": 104460,
+    "rawSha256": "9bf5612e222d2c6f39386603581315e2fea63e193617e96ef39f1663b335f7a7"
+  },
+  "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "tools\\grammar_vocabulary.py",
+    "apply",
+    "--proposal",
+    "docs\\translation-batches\\w55-vocabulary-proposal-002.json",
+    "--require-complete"
+  ],
+  "exitCode": 0,
+  "stdout": "Vocabulary coverage: 1085/1085 reviewed prompts; stage=pilot\r\n",
+  "stderr": "",
+  "inventoryBeforeRawSha256": "56d88bb60fc9b1886f7e0d75cbed7522c543d66c089ca8959163b55673542079",
+  "inventoryAfterRawSha256": "b2e65e8cbf34a6fdc58d6175bfc632cec8fa352819d7a388b812d179e8429920",
+  "beforeRecords": 1023,
+  "afterRecords": 1085,
+  "addedRecords": 62,
+  "contexts": 62,
+  "hintOccurrences": 251,
+  "allPriorRecordsValueAndRelativeOrderEqual": true,
+  "inventoryEnvelopeEqual": true,
+  "allThreeRuntimeFilesRawEqualImmediatelyAfterApply": true,
+  "check": {
+    "command": [
+      "python",
+      "-B",
+      "-X",
+      "utf8",
+      "tools\\grammar_vocabulary.py",
+      "check",
+      "--require-complete"
+    ],
+    "exitCode": 0,
+    "stdout": "Vocabulary coverage: 1085/1085 reviewed prompts; stage=pilot\r\n",
+    "stderr": ""
+  },
+  "limits": "Mechanical application of the independently pinned segmentation; no additional semantic or reader/device claim."
+}

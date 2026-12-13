@@ -1,0 +1,271 @@
+{
+  "status": "working-tree-publication-gates-passed-not-published",
+  "workingBaseHead": "c52ab875906d0e58f23895cc8eb685a495ee54f5",
+  "publicationBaseline": "1e036f0c95f55d5ebec6dffeece0ee0459e23f30",
+  "reviewedRevision": "ffc8a04eb027f6f712aaa34214aa3f0387dbffad",
+  "reviewedTree": "23f8a636340c85d9f1a596a3e2f62f89856b2bf0",
+  "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "runtimePaths": [
+    "articles/tendency-and-noun-suffixes.md",
+    "grammar/tendency-noun-suffixes.json",
+    "articles/ease-methods-and-descriptive-forms.md"
+  ],
+  "validatedFileBytes": {
+    "articles/tendency-and-noun-suffixes.md": {
+      "rawBytes": 25950,
+      "rawSha256": "131c1f1033329b00ebcacaea5fd9a0b9461f35198002bdc8f767eb56748cd3ef"
+    },
+    "grammar/tendency-noun-suffixes.json": {
+      "rawBytes": 186286,
+      "rawSha256": "eaff150aabe1eb0a8bfe510df07c58c0c8060b0313eb09f36971afd5d0c24740"
+    },
+    "articles/ease-methods-and-descriptive-forms.md": {
+      "rawBytes": 35704,
+      "rawSha256": "a8392f8f7bddfa85a553650b7c607dbff73e5e306dd92dad9d0dcaef5557fa4b"
+    },
+    "docs/translation-tracking.json": {
+      "rawBytes": 17519404,
+      "rawSha256": "b2da363828c417eb0c37c272848ce8796182e9e8e274fcf8d9b416c115f9bce7"
+    },
+    "docs/translation-progress.json": {
+      "rawBytes": 11779660,
+      "rawSha256": "e0a456122bcec4eb9a7f2c67f084ba69e3ede13de74ad0049cff55b426589063"
+    },
+    "docs/grammar-vocabulary-review.json": {
+      "rawBytes": 2168694,
+      "rawSha256": "b2e65e8cbf34a6fdc58d6175bfc632cec8fa352819d7a388b812d179e8429920"
+    },
+    "manifest.json": {
+      "rawBytes": 697586,
+      "rawSha256": "566ccb497f0783490090f01db94f43180d35a9bdd2f746c0159db82e2cb7288f"
+    },
+    "docs/translation-batches/w55-closure-check.py": {
+      "rawBytes": 29878,
+      "rawSha256": "309ebc953701519eab0de38820bc69722b8e98445060ba8edc42e29214a7c2ab"
+    },
+    "tools/test_w55_closure.py": {
+      "rawBytes": 27186,
+      "rawSha256": "bf022c7ccc0d87c6847010cb08d793bdbbee301a6717c1482301970cb38f5dfa"
+    },
+    "docs/translation-batches/w55-grammar-reviewed-source.json": {
+      "rawBytes": 5417,
+      "rawSha256": "bef1cc0205288e9eb204e3f3753264c504b0736e0430a2e2d5878a956407e58b"
+    },
+    "docs/translation-batches/w55-cue-review.json": {
+      "rawBytes": 12141,
+      "rawSha256": "4b2bedfd89d5f75c85f2fe6d74a67c44077486a85b1cc0fd3e4eb46a5fec454e"
+    }
+  },
+  "gates": {
+    "manifest": {
+      "gate": "manifest",
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "tools\\build_manifest.py"
+      ],
+      "startedAt": "2026-12-13T09:32:35.548413+00:00",
+      "completedAt": "2026-12-13T09:35:40.843380+00:00",
+      "exitCode": 0,
+      "stdout": "manifest.json: 7774 files incl. 3 images, 2 scene catalogs, 0 listening passages, 0 curriculum catalogs, 0 listening tasks, version c226e465b4041e43\r\n",
+      "stderr": "",
+      "stdoutRawSha256": "1e640f531fbf2120746835b4f558f231097b12c9dc1162dd921bfc00f6595d1b",
+      "stderrRawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "hashDomain": "Captured subprocess stream bytes, not the tool-return wrapper or normalized report text."
+    },
+    "progress": {
+      "gate": "progress",
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "tools\\translation_progress.py",
+        "report",
+        "--before",
+        "docs\\translation-batches\\w1-en-6af98cb-inventory.json",
+        "--after",
+        "docs\\translation-batches\\w1-en-d63eadf-inventory.json",
+        "--ledger",
+        "docs\\translation-tracking.json",
+        "--output",
+        "[local temporary path]\\w55-current-progress-002.json"
+      ],
+      "startedAt": "2026-12-13T09:35:41.064380+00:00",
+      "completedAt": "2026-12-13T09:35:52.076668+00:00",
+      "exitCode": 0,
+      "stdout": "report: [local temporary path]\\w55-current-progress-002.json\r\n",
+      "stderr": "",
+      "stdoutRawSha256": "7a34affe65a279d5cc98d87b269104463ee79ba6183d83f30de08db1814447d6",
+      "stderrRawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "hashDomain": "Captured subprocess stream bytes, not the tool-return wrapper or normalized report text.",
+      "generatedOutputCopiedByteForByte": true,
+      "generatedOutput": {
+        "rawBytes": 11779660,
+        "rawSha256": "e0a456122bcec4eb9a7f2c67f084ba69e3ede13de74ad0049cff55b426589063"
+      }
+    },
+    "vocabulary": {
+      "gate": "vocabulary",
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "tools\\grammar_vocabulary.py",
+        "check",
+        "--require-complete"
+      ],
+      "startedAt": "2026-12-13T09:37:05.462875+00:00",
+      "completedAt": "2026-12-13T09:37:05.965631+00:00",
+      "exitCode": 0,
+      "stdout": "Vocabulary coverage: 1085/1085 reviewed prompts; stage=pilot\r\n",
+      "stderr": "",
+      "stdoutRawSha256": "fdf549e7c8c8a873c819cf64d04ce35e98600db4cfb58932b943d0a736a48678",
+      "stderrRawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "hashDomain": "Captured subprocess stream bytes, not the tool-return wrapper or normalized report text."
+    },
+    "validator": {
+      "gate": "validator",
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "tools\\validate.py"
+      ],
+      "startedAt": "2026-12-13T09:37:05.386645+00:00",
+      "completedAt": "2026-12-13T09:37:59.608362+00:00",
+      "exitCode": 0,
+      "stdout": "0 error(s)\r\n",
+      "stderr": "",
+      "stdoutRawSha256": "c87d0897e6616b01474906213df2ff35e9e0eeb5e6e86eaa0367145b271abcc5",
+      "stderrRawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "hashDomain": "Captured subprocess stream bytes, not the tool-return wrapper or normalized report text."
+    },
+    "tests": {
+      "gate": "tests",
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_*.py",
+        "-q"
+      ],
+      "startedAt": "2026-12-13T09:37:05.503734+00:00",
+      "completedAt": "2026-12-13T09:39:58.440921+00:00",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "----------------------------------------------------------------------\r\nRan 861 tests in 168.991s\r\n\r\nOK\r\n",
+      "stdoutRawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrRawSha256": "fa05e091aac83137c6d2482ab6c7a4c84128587288b38e7f28706fb75f98fca9",
+      "hashDomain": "Captured subprocess stream bytes, not the tool-return wrapper or normalized report text."
+    },
+    "budget": {
+      "gate": "budget",
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "tools\\check_content_budget.py"
+      ],
+      "startedAt": "2026-12-13T09:37:05.695739+00:00",
+      "completedAt": "2026-12-13T09:37:16.322343+00:00",
+      "exitCode": 0,
+      "stdout": "{'files': 7783, 'entries': 7792, 'retainedBytes': 28878728, 'inflatedBytes': 28896892, 'localZipBytes': 12362435, 'listeningTaskMediaBytes': 0}\r\n",
+      "stderr": "",
+      "stdoutRawSha256": "864954149d90c2cb51a3be4c5b3b3a9711a393f4614c74791aa6914cb3bd1871",
+      "stderrRawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "hashDomain": "Captured subprocess stream bytes, not the tool-return wrapper or normalized report text."
+    }
+  },
+  "hermeticW55": {
+    "command": [
+      "sys.executable",
+      "-B",
+      "-X",
+      "utf8",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tools",
+      "-p",
+      "test_w55_closure.py",
+      "-q"
+    ],
+    "environmentOverride": {
+      "PATH": ""
+    },
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": "----------------------------------------------------------------------\r\nRan 19 tests in 0.018s\r\n\r\nOK\r\n"
+  },
+  "streamQualification": "Only local path text is replaced in this public command/output view. Stream SHA256 values still bind original captured subprocess bytes, preserved privately.",
+  "accounting": {
+    "adopted": 7774,
+    "draft-reviewed-runtime-blocked": 2,
+    "pending": 3275,
+    "reviewed-current": 7310,
+    "source-changed": 464,
+    "grammarSets": 32,
+    "exercises": 1085,
+    "articles": 24,
+    "omissions": {
+      "omittedOptionalLinks": [
+        1113,
+        655
+      ],
+      "omittedQuizExclusions": [
+        257,
+        138
+      ],
+      "omittedQuizReadings": [
+        18,
+        14
+      ]
+    }
+  },
+  "programQualification": {
+    "checkpointReady": false,
+    "unreconciledGuidance": 37,
+    "targetChangedDuringBatch": true,
+    "meaning": "Existing program-wide historical-source/drift state; W55 did not re-pin the fixed source or declare an ordinary RU activation."
+  },
+  "budget": {
+    "files": 7783,
+    "entries": 7792,
+    "retainedBytes": 28878728,
+    "inflatedBytes": 28896892,
+    "localZipBytes": 12362435,
+    "listeningTaskMediaBytes": 0
+  },
+  "budgetQualification": "Publishable working tree after final manifest, including that manifest; local ZIP estimate, not public-download or device-byte evidence.",
+  "runtimeDisjointness": {
+    "w50RuntimePaths": [],
+    "w52RuntimePaths": [],
+    "w53RuntimePaths": [],
+    "formalNounCardReservation": []
+  },
+  "pathHygiene": {
+    "introducedFlags": 0,
+    "scope": "Changed text against actual baseline; JSON strings decoded before comparison; this record checked separately.",
+    "approvedPlaceholder": "[local temporary path]",
+    "branchNamesAreNotFilesystemPaths": true
+  },
+  "limits": [
+    "No actual-reader, device, media, native-speaker or learning-effectiveness claim.",
+    "Independent technical review and parent-serialized publication are still pending.",
+    "Immutable Git ledger closure is run separately after the adoption commit."
+  ]
+}
