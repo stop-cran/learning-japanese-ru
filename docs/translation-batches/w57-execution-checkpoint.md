@@ -24,8 +24,9 @@ reserved paths are in [w57-grammar-scope.json](w57-grammar-scope.json).
 | Combined review checkpoint | `93925d291b4967b1d2f4fa4fa11957efc1a5da0a` | `db59c252f17ed8c2c6bb4b8a7eb7058c51d5a804` |
 | Author correction 002 | `43c18b21f5841e924719df26e28e676986a92aef` | `3895de8b9154744353db08b8810b6550e1e235ad` |
 | Combined correction 002 | `192c1758c181febdd13da476354428eae9a45280` | `0313031033d0ad485aa93bc3541c0dcaf0d95dfa` |
+| Typed predecessor-clearance support | `9a42af0a2fefadf37167a1f201c8771808645c00` | `5a8578cf1267871b6bd9404e7fd81a77ba7134d9` |
 
-All six were locally verified with signature status `G` and key
+All seven were locally verified with signature status `G` and key
 `9D94B9D311BD26A7`; no remote verification is claimed. The first combined commit has
 the support and runtime commits as its two parents. The second combines
 the signed takeover checkpoint `749dd2334d67076d216ffd043f3df6db0fc2c413`
@@ -67,12 +68,12 @@ unavailable process is stopped.
 The first slice was read on tree
 `14edbcc6376c368773717f25b6d4b5f7b8834af0`: exercises 1–24, 116 original
 spans and article L1–98. Its two findings were implemented by the same author
-but **have not yet received the retained reviewer's corrected-byte recheck**:
+and **resolved by the retained reviewer's corrected-byte recheck**:
 
 | Finding | Exact correction | Current status |
 |---|---|---|
-| W57-L1-F01 | Article L18: `если уж на то пошло` → `скорее; если выбирать` for `どちらかというと` only | Mechanically verified; recheck pending |
-| W57-L1-F02 | Remove only `じゃあ` [25,28) in `hearsay-naming-frames-three-hours` | Mechanically verified; recheck pending |
+| W57-L1-F01 | Article L18: `если уж на то пошло` → `скорее; если выбирать` for `どちらかというと` only | Resolved within the L18 overview-cell scope |
+| W57-L1-F02 | Remove only `じゃあ` [25,28) in `hearsay-naming-frames-three-hours` | Resolved; six remaining taps and controls retained |
 
 The second is an occurrence-specific #195 answer-bearing removal, not a
 general reclassification of function words. Its registry and rejecting/retained
@@ -88,19 +89,35 @@ author in exactly nine string fields across seven contexts:
 
 | Finding | Exact correction | Current status |
 |---|---|---|
-| W57-L2-F01 | Qualify the usual final `から` pattern in the kotatsu rationale; preserve the later `のだ` counterexample | Recheck pending |
-| W57-L2-F02 | Distinguish reporting Yamada's marriage from discussing Yamada; assign no gender | Recheck pending |
-| W57-L2-F03 | All five shared cues identify the verbal construction, not the sentence ending; correct two hot-spring feedback fields | Recheck pending |
+| W57-L2-F01 | Qualify the usual final `から` pattern in the kotatsu rationale; preserve the later `のだ` counterexample | Resolved |
+| W57-L2-F02 | Distinguish reporting Yamada's marriage from discussing Yamada; assign no gender | Resolved |
+| W57-L2-F03 | All five shared cues identify the verbal construction, not the sentence ending; correct two hot-spring feedback fields | Resolved in all five current contexts |
 
 No Japanese run, key, accepted string, span, article or cue partition changed
 in correction 002. All eight hot-spring taps remain, including the later
-uncertainty. The active assignment is the **targeted corrected-byte recheck**
-on signed `192c1758c181febdd13da476354428eae9a45280`, followed by:
+uncertainty. The targeted recheck on signed
+`192c1758c181febdd13da476354428eae9a45280` returned all five findings resolved,
+with no new consequential regression. Its correctness, coverage and Russian
+verdicts are CLEAN **only within that assigned recheck**, not across all 61
+exercises. The report, coverage, segmentation and cues are committed as
+raw-identical LF copies:
+[report](w57-learner-recheck-001-report.json),
+[coverage](w57-learner-recheck-001-coverage.json),
+[eight segmentations](w57-learner-recheck-001-segmentation.json) and
+[four cue memberships](w57-learner-recheck-001-cues.json).
+[Controller provenance](w57-learner-recheck-001-provenance.json) verifies the
+actual lossless report return, eleven complete current contexts/projections,
+the seven changed slice-2 ordered replays and four article blocks. The late
+complete three-hours reread is explicitly non-blind; no missing earlier
+hidden-return identity is invented. The terminal blank source line's `20:`
+marker lacks a trailing space, not content.
 
-1. Receive the same reviewer's recheck of the five findings; do not infer
-   resolution from an author's return or a passing checker.
-2. Slice 3: exercises 51–61 / 92 spans, article L147–224 and owner L219–220.
-3. Obtain the same reviewer's whole-scope seal, complete vocabulary proposal,
+The same retained reviewer is now assigned **slice 3 only** on that same
+runtime snapshot, with no new reviewer:
+
+1. Receive slice 3: exercises 51–61 / 92 spans, article L147–224 and owner
+   L219–220; resolve any actual findings with the same author and reviewer.
+2. Obtain the same reviewer's whole-scope seal, complete vocabulary proposal,
    cue registry and exact revision/tree/hash attribution.
 
 The original slice-2 report's U01 uncertainty is preserved. The coordinator
