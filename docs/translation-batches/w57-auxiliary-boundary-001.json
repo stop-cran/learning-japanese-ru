@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "wave": "W57",
+  "finding": "W57-L3-P01",
+  "status": "Controller support verified; runtime correction and learner recheck remain separate.",
+  "approval": "w57-walked-home-ruling-001.json",
+  "change": "Add only walked-home/remove/[48,52)/しまって to W57's exact occurrence registry and checker.",
+  "behavior": [
+    "The approved removal passes without mutating source and preserves all twelve other taps and five accepted forms.",
+    "Collateral tap loss, wrong occurrence, changed source span fields, restoration of the removed tap and missing disposition fail.",
+    "The final registry requires both distinct approved occurrences exactly once; it rejects incomplete, duplicate, add and replace records.",
+    "Existing single-occurrence fixtures remain partial-mode checks; the new complete-registry test owns final-mode completeness."
+  ],
+  "checks": [
+    {
+      "shellId": "364",
+      "exitCode": 1,
+      "tests": 2,
+      "startEventId": "ef20342b-0d6d-48a3-908a-bfd7b130ef8f",
+      "completeEventId": "3bd79aab-9f9a-454b-849d-71ee297148c3",
+      "toolCallId": "call_Ql1maIHx44KL9ikZWc3N9Aex",
+      "commandSanitized": "python -X utf8 -B -m unittest tools.test_w57_closure.W57SourceClosure.test_auxiliary_removal_preserves_all_twelve_other_walked_home_taps tools.test_w57_closure.W57SourceClosure.test_final_registry_requires_both_distinct_dispositioned_occurrences_once -q",
+      "returnedContentUtf8": {
+        "rawBytes": 2305,
+        "rawSha256": "173d98128bed97ef0b3b81442b1cdef8344c34be5e1f14a73a4d1c950d5e6f11"
+      },
+      "returnedContentSanitized": "======================================================================\nFAIL: test_auxiliary_removal_preserves_all_twelve_other_walked_home_taps (tools.test_w57_closure.W57SourceClosure.test_auxiliary_removal_preserves_all_twelve_other_walked_home_taps)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File '[local temporary path]', line 515, in test_auxiliary_removal_preserves_all_twelve_other_walked_home_taps\n    self.assertEqual(errors, [])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: Lists differ: ['grammar/hearsay-naming-frames.json: unre[76 chars]rce'] != []\n\nFirst list contains 2 additional elements.\nFirst extra element 0:\n'grammar/hearsay-naming-frames.json: unregistered span change'\n\n+ []\n- ['grammar/hearsay-naming-frames.json: unregistered span change',\n-  'non-learner projection differs from the adjusted source']\n\n======================================================================\nFAIL: test_final_registry_requires_both_distinct_dispositioned_occurrences_once (tools.test_w57_closure.W57SourceClosure.test_final_registry_requires_both_distinct_dispositioned_occurrences_once)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File '[local temporary path]', line 546, in test_final_registry_requires_both_distinct_dispositioned_occurrences_once\n    self.assertEqual(invoke(self, \"span_change_errors\", {SET: changes}, True), [])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Lists differ: ['grammar/hearsay-naming-frames.json: unre[106 chars]ded'] != []\n\nFirst list contains 2 additional elements.\nFirst extra element 0:\n'grammar/hearsay-naming-frames.json: unregistered span change'\n\n+ []\n- ['grammar/hearsay-naming-frames.json: unregistered span change',\n-  'grammar/hearsay-naming-frames.json: reviewed span exceptions are not exactly '\n-  'recorded']\n\n----------------------------------------------------------------------\nRan 2 tests in 0.005s\n\nFAILED (failures=2)\n<shellId: 364 completed with exit code 1>",
+      "hashDomain": "Actual unnormalized result.content UTF-8, not the sanitized projection or network bytes."
+    },
+    {
+      "shellId": "365",
+      "exitCode": 0,
+      "tests": 69,
+      "startEventId": "5e19b4bd-c425-48cb-9ff5-0a2c4e902bbe",
+      "completeEventId": "f871f172-ed0a-4146-915e-cf7f71b50c2a",
+      "toolCallId": "call_YVRvysxpTpU6VF3wyJ2CAmfQ",
+      "commandSanitized": "python -X utf8 -B -m unittest tools.test_w39_closure tools.test_w53_closure tools.test_w57_closure -q",
+      "returnedContentUtf8": {
+        "rawBytes": 139,
+        "rawSha256": "7eec7f13d41c80e64a331c3383b7e1b2d0871eb531cd1125c5f9d76c3504a2ef"
+      },
+      "returnedContentSanitized": "----------------------------------------------------------------------\nRan 69 tests in 0.122s\n\nOK\n<shellId: 365 completed with exit code 0>",
+      "hashDomain": "Actual unnormalized result.content UTF-8, not the sanitized projection or network bytes."
+    },
+    {
+      "shellId": "367",
+      "exitCode": 0,
+      "tests": 32,
+      "startEventId": "08f004c1-f31f-4d96-825f-b8f2ef66aa9c",
+      "completeEventId": "0cedaa9f-d352-4995-92f5-99fa93582ef5",
+      "toolCallId": "call_qBAW1aYNTlnbP2PFeuExWYgl",
+      "commandSanitized": "@'\nimport os,sys,unittest\nos.environ['PATH']=''\nsuite=unittest.defaultTestLoader.loadTestsFromName('tools.test_w57_closure')\nresult=unittest.TextTestRunner(verbosity=1).run(suite)\nprint('Hermetic W57 controls: PATH empty; no Git executable available.')\nsys.exit(not result.wasSuccessful())\n'@ | python -X utf8 -B -",
+      "returnedContentUtf8": {
+        "rawBytes": 236,
+        "rawSha256": "672fc978fff5f53c0fd030346d4822211f532b7f513bb114e2575522cbbfc420"
+      },
+      "returnedContentSanitized": "................................\n----------------------------------------------------------------------\nRan 32 tests in 0.088s\n\nOK\nHermetic W57 controls: PATH empty; no Git executable available.\n<shellId: 367 completed with exit code 0>",
+      "hashDomain": "Actual unnormalized result.content UTF-8, not the sanitized projection or network bytes."
+    },
+    {
+      "shellId": "368",
+      "exitCode": 0,
+      "tests": 69,
+      "startEventId": "b9dc0afd-f5ea-463d-89c8-f9682ec1cb30",
+      "completeEventId": "f8b06f19-f86c-4b21-858a-c105b6bd9e01",
+      "toolCallId": "call_JvO5Dqtg0nF1s4TmLlJzdJLy",
+      "commandSanitized": "@'\nfrom pathlib import Path\nimport json\npaths=[Path('docs\\\\translation-batches\\\\w57-closure-check.py'),Path('docs\\\\translation-batches\\\\w57-span-changes.json'),Path('docs\\\\translation-batches\\\\w57-walked-home-ruling-001.json'),Path('tools\\\\test_w57_closure.py')]\nfor p in paths:\n    before=p.read_bytes();after=before.replace(b'\\r\\n',b'\\n');assert b'\\r' not in after\n    if before!=after:p.write_bytes(after)\n    print(json.dumps({'file':p.name,'normalizedCRLF':before.count(b'\\r\\n'),'LFOnly':True}))\n'@ | python -X utf8 -B - && python -X utf8 -B '[local temporary path]' && python -X utf8 -B -m unittest tools.test_w39_closure tools.test_w53_closure tools.test_w57_closure -q",
+      "returnedContentUtf8": {
+        "rawBytes": 654,
+        "rawSha256": "c4b4bc86b9f6c3451d951c8cf39c4e18fc6180c052a0566998fe9a42b2817b38"
+      },
+      "returnedContentSanitized": "{\"file\": \"w57-closure-check.py\", \"normalizedCRLF\": 0, \"LFOnly\": true}\n{\"file\": \"w57-span-changes.json\", \"normalizedCRLF\": 0, \"LFOnly\": true}\n{\"file\": \"w57-walked-home-ruling-001.json\", \"normalizedCRLF\": 0, \"LFOnly\": true}\n{\"file\": \"test_w57_closure.py\", \"normalizedCRLF\": 0, \"LFOnly\": true}\n{\"file\": \"w57-learner-slice-03-record.json\", \"rawBytes\": 188687, \"rawSha256\": \"50f9217280e31e328442828c285805f37765628e2e29f9d4b02a2644ecef08f4\", \"LFOnly\": true, \"introducedPathFlags\": 0, \"originalArtifactsUnchanged\": true}\n----------------------------------------------------------------------\nRan 69 tests in 0.101s\n\nOK\n<shellId: 368 completed with exit code 0>",
+      "hashDomain": "Actual unnormalized result.content UTF-8, not the sanitized projection or network bytes."
+    }
+  ],
+  "supportRawBindings": {
+    "docs/translation-batches/w57-closure-check.py": {
+      "rawBytes": 35622,
+      "rawSha256": "4fd75b88db8dd076dad37d06af243267de1c5f0b40ca34019af94ef8ff8f8607"
+    },
+    "docs/translation-batches/w57-span-changes.json": {
+      "rawBytes": 1555,
+      "rawSha256": "e9a71de5e1c33f731bca03d4bb2a76ca038f8f4a61b3bc29c0f2e03411f9226b"
+    },
+    "docs/translation-batches/w57-walked-home-ruling-001.json": {
+      "rawBytes": 2756,
+      "rawSha256": "199a34ab42eaf28d042af958f3d610ca7c8cd17bc461c886555bee07be6c9bac"
+    },
+    "tools/test_w57_closure.py": {
+      "rawBytes": 62932,
+      "rawSha256": "747094fab52b14e44a533c6459717478a9a68f367e69824f4d0a06c0fe7526e8"
+    }
+  },
+  "projectionRecovery": "First generator exited 1 before writing: an escaped closing quote after a retained relative Windows path tail matched the serialized-JSON UNC detector. Diagnostic371 confirmed it. Full quoted absolute paths are now masked before directory-prefix replacement; raw returned-content hashes and the unchanged hygiene gate remain.",
+  "limits": [
+    "No historical checker changed; no blanket auxiliary policy or gloss guard.",
+    "This is function classification, not a #195 answer-bearing removal.",
+    "These controls are mechanical, not semantic acceptance or an actual-reader test.",
+    "The pre-import runtime still has 364 spans; the separately authorized author correction must establish 363 before closure."
+  ]
+}

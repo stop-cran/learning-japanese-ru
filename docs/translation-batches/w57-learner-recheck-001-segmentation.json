@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "w57-hearsay-learner",
+  "snapshotKind": "commit",
+  "reviewedRevision": "192c1758c181febdd13da476354428eae9a45280",
+  "reviewedTree": "0313031033d0ad485aa93bc3541c0dcaf0d95dfa",
+  "baselineCommit": "b6329de4c0f024fee0f26ffdb5787c43ef8ae842",
+  "sourceRevision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "status": "Eight corrected contexts rechecked; partial proposal only, not for apply or whole-scope acceptance.",
+  "scope": [23, 37, 43, 46, 47, 48, 49, 50],
+  "policy": "Complete previously human-reviewed segmentations were reread against these current prompts and taps. The only segmentation change is three-hours じゃあ [25,28) becoming protected grammar-target evidence under the approved exact-occurrence removal. This is not auxiliary/function reclassification. No automatic classification of unread gaps, new gloss guard, other removal, lexical addition or card button is authorized. Context hashes use the immutable tools/grammar_vocabulary.py context_hash; vocabulary hashes use its digest. Because context_hash excludes vocabulary, three-hours additionally binds its changed vocabulary and the current raw grammar file.",
+  "originalSegmentationBindings": [
+    {"file": "w57-learner-slice-01-segmentation.json", "bytes": 25270, "sha256": "a601d5ad993def5564c0866483f9e22cd261309df37560a63ee07e70a6c85438", "lineEndings": "CRLF"},
+    {"file": "w57-learner-slice-02-segmentation.json", "bytes": 34444, "sha256": "2d87bf31301a00084cbdb98806fd129fb3367a1762b4da39d9ffec8f71d1ebb9", "lineEndings": "LF"}
+  ],
+  "exercises": [
+    {
+      "file": "hearsay-naming-frames.json",
+      "exerciseId": "hearsay-naming-frames-three-hours",
+      "contextSha256": "c7f70a9c1b001976b8357ec5f6c1893093242fddafb1dc4c2d0e767722f061ad",
+      "vocabularySha256": "1e279236a1dd50cfc232835f43295cd9cdef4522d674d2b2204dfd19cbb3ca57",
+      "notes": "W57-L1-F02 resolved on the corrected bytes. The six time/action/duration taps remain: 三時 [3,5), 始まって [6,10), 六時 [11,13), 終わります [14,19), 三時間 [29,32), かかる [33,36). Only the answer-bearing inference tap じゃあ [25,28) is absent. The Japanese transition remains visible and is still explained after answering. The task asks the relation, not the numeral, so removing the time premises would be excessive. grammar-target protects this occurrence's tested evidence; it does not call じゃあ an auxiliary or function word. Both category names, both accepted strings, all feedback and the complete A/B prompt were rechecked. The context hash legitimately stays unchanged while the vocabulary hash changes.",
+      "segments": [
+        ["A：「", "punctuation"], ["三時", "さんじ", "三時", "три часа (время на часах)"],
+        ["に", "function"], ["始まって", "はじまって", "始まる", "начинаться; здесь — て-форма"],
+        ["、", "punctuation"], ["六時", "ろくじ", "六時", "шесть часов (время на часах)"],
+        ["に", "function"], ["終わります", "おわります", "終わる", "заканчиваться"],
+        ["。」\nB：「", "punctuation"], ["じゃあ", "grammar-target"], ["、", "punctuation"],
+        ["三時間", "さんじかん", "三時間", "три часа (продолжительность)"], ["も", "function"],
+        ["かかる", "かかる", "かかる", "занимать (время)"], ["ということですね", "grammar-target"],
+        ["。」→", "punctuation"], ["____", "grammar-target"]
+      ]
+    },
+    {
+      "file": "hearsay-naming-frames.json",
+      "exerciseId": "hearsay-naming-frames-kotatsu-def",
+      "contextSha256": "e107cb9e7e2149a1b880117b933d715670de442a2f79c8ace8b6fb52a7d165ae",
+      "vocabularySha256": "49d8303884f08dd940a8f374a7dd4095f69a157f2892d55c7c0ab92f0aee7118",
+      "notes": "All seven taps, hidden/shown modes and both rationales rechecked. ついた still means fitted/installed here, not switched on. The item classifies the defining frame rather than asks for the furniture's name. The changed rationale says обычно заканчивается, matching the article's qualified pattern and allowing the unchanged dog-walk-reason explanation ending in のだ. W57-L2-F01 resolved without changing any segmentation or tap.",
+      "segments": [
+        ["「", "punctuation"], ["こたつ", "こたつ", "こたつ", "котацу (стол с обогревателем)"],
+        ["というのは", "grammar-target"], ["、", "punctuation"], ["テーブル", "てーぶる", "テーブル", "стол"],
+        ["の", "function"], ["下", "した", "下", "низ; под"], ["に", "function"],
+        ["ヒーター", "ひーたー", "ヒーター", "обогреватель"], ["が", "function"],
+        ["ついた", "ついた", "つく", "прикреплённый; установленный"], ["日本", "にほん", "日本", "Япония"],
+        ["の", "function"], ["家具", "かぐ", "家具", "мебель"], ["のことです", "grammar-target"],
+        ["。」→", "punctuation"], ["____", "grammar-target"]
+      ]
+    },
+    {
+      "file": "hearsay-naming-frames.json",
+      "exerciseId": "hearsay-naming-frames-yamada-wedding",
+      "contextSha256": "c04e02145bb9bf92734c5fe45f55fa9a055cf7aa4a2a21cfdd1697d9a195f822",
+      "vocabularySha256": "625e7cde6136c2a443911b1dfd674225b42d7610cecacec6ccfa99b4886c51be",
+      "notes": "All six taps, six accepted strings and both rationales rechecked. Both 山田さん occurrences remain surnames without assigned sex. 会った stays neutral past; 結婚する explains either marriage rendering without choosing a gender. The revised rationale contrasts reporting Yamada's marriage with discussing Yamada; it no longer denies that the event concerns Yamada. The insertion operands and recognized alternatives remain legitimate task operands. W57-L2-F02 resolved; no segmentation change.",
+      "segments": [
+        ["「", "punctuation"], ["さっき", "さっき", "さっき", "только что; недавно"],
+        ["山田さん", "やまださん", "山田さん", "Ямада-сан (фамилия)"], ["に", "function"],
+        ["会った", "あった", "会う", "встретиться; здесь — прошедшее время"], ["よ", "function"],
+        ["。」\n「", "punctuation"], ["山田さん", "やまださん", "山田さん", "Ямада-сан (фамилия)"],
+        ["____", "grammar-target"], ["、", "punctuation"],
+        ["来月", "らいげつ", "来月", "следующий месяц; в следующем месяце"],
+        ["結婚する", "けっこんする", "結婚する", "вступать в брак (жениться или выходить замуж)"],
+        ["らしいね", "function"], ["。」", "punctuation"]
+      ]
+    },
+    {
+      "file": "hearsay-naming-frames.json",
+      "exerciseId": "hearsay-naming-frames-breakfast-survey",
+      "contextSha256": "02da81a50f98e9b0c9319f3434314dcbf00a7dc73e784ff8f75d758a99d02102",
+      "vocabularySha256": "941242217b82ffb4eb6d9ebbae6e75f81ea76f32b8f4747ecf32105d64594bc6",
+      "notes": "Eight unchanged taps and the new shared cue rechecked in both modes. 調査/結果 support the evidence without automatically deciding whose assessment is reported; 多く is not the category answer. 食べて remains lexical, with untapped negative いない. The new cue identifies the saying construction rather than the last words. と言えるだろう remains protected; the feedback explicitly preserves the tentative だろう. The labels are symmetric interpretation operands, not leakage. This is the first of the five freshly rechecked F03 members.",
+      "segments": [
+        ["「", "punctuation"], ["この", "この", "この", "этот"], ["調査", "ちょうさ", "調査", "опрос; исследование"],
+        ["の", "function"], ["結果", "けっか", "結果", "результат"], ["から", "function"], ["、", "punctuation"],
+        ["若い", "わかい", "若い", "молодой"], ["人", "ひと", "人", "люди"], ["の", "function"],
+        ["多く", "おおく", "多く", "многие; большинство"], ["は", "function"],
+        ["朝ご飯", "あさごはん", "朝ご飯", "завтрак"], ["を", "function"],
+        ["食べて", "たべて", "食べる", "есть (пищу)"], ["いない", "function"],
+        ["と言えるだろう", "grammar-target"], ["。」→", "punctuation"], ["____", "grammar-target"]
+      ]
+    },
+    {
+      "file": "hearsay-naming-frames.json",
+      "exerciseId": "hearsay-naming-frames-overall-success",
+      "contextSha256": "848a3051dd8746ee24f1d7fbc9245cd1c37ac2ff4b18b29f89dd7fa42e34a270",
+      "vocabularySha256": "d97811e889707e04565a76c13dec029b5f0e86c74a218f416a5ac65ec9c0f341",
+      "notes": "Five unchanged taps, both accepted strings and all feedback rechecked with the new cue. いくつか supplies quantity; 全体/成功 do not supply a category answer. The protected saying construction includes tentative でしょう. Exercise 46 already maps と言える to the same category; the instruction remains clear but this is scaffolded recognition, not independent transfer. F03 shared-cue correction is accepted for this member; no segmentation change.",
+      "segments": [
+        ["「", "punctuation"], ["問題", "もんだい", "問題", "проблема"], ["も", "function"],
+        ["いくつか", "いくつか", "いくつか", "несколько"],
+        ["あった", "あった", "ある", "быть, иметься; здесь — прошедшее время"], ["が", "function"],
+        ["、", "punctuation"], ["全体", "ぜんたい", "全体", "целое; в целом"], ["としては", "function"],
+        ["成功", "せいこう", "成功", "успех"], ["だった", "function"], ["と言えるでしょう", "grammar-target"],
+        ["。」→", "punctuation"], ["____", "grammar-target"]
+      ]
+    },
+    {
+      "file": "hearsay-naming-frames.json",
+      "exerciseId": "hearsay-naming-frames-practice-enough",
+      "contextSha256": "3f39f9c80ffb057d0392ba22ebe6d8a3bead2bc7751a7cb982aee43c8c038258",
+      "vocabularySha256": "23f49f93a78ebff0519a25d21415e72fa0bd87e3c102919ad0b478dae76a43d0",
+      "notes": "All eleven unchanged taps and all answer-side fields rechecked. 三回/全員 concern evidence, not the category answer. 見て [22,24) keeps its contextual gloss: reference to evidence alone does not identify whose assessment the saying construction presents. 十分 is not a permission answer here. Companion L144-146 and the two previous exercises directly scaffold this classification. The corrected cue preserves that operation in both modes; no auxiliary/function reclassification, guard or segmentation change.",
+      "segments": [
+        ["「", "punctuation"], ["三回", "さんかい", "三回", "три раза"], ["の", "function"],
+        ["テスト", "てすと", "テスト", "тест"], ["で", "function"], ["全員", "ぜんいん", "全員", "все (участники)"],
+        ["が", "function"], ["合格した", "ごうかくした", "合格する", "сдать (экзамен); здесь — прошедшее время"],
+        ["。", "punctuation"], ["この", "この", "この", "этот"], ["結果", "けっか", "結果", "результат"],
+        ["から", "function"], ["見て", "みて", "見る", "судя (по)"], ["、", "punctuation"],
+        ["今", "いま", "今", "нынешний; сейчас"], ["の", "function"],
+        ["練習", "れんしゅう", "練習", "тренировка; практика"], ["方法", "ほうほう", "方法", "способ; метод"],
+        ["で", "function"], ["十分", "じゅうぶん", "十分", "достаточно"], ["だ", "function"],
+        ["と言える", "grammar-target"], ["。」→", "punctuation"], ["____", "grammar-target"]
+      ]
+    },
+    {
+      "file": "hearsay-naming-frames.json",
+      "exerciseId": "hearsay-naming-frames-early-bird",
+      "contextSha256": "759cd84413c7715140902c73ffde0344918f7843921c09598283b98b02416ab2",
+      "vocabularySha256": "ec882b3d4d870e7b8f87692901ead0e81cb7d3dd01636ac8c9131c8f4866775d",
+      "notes": "All five unchanged taps and both rationales rechecked with the same new cue. 三文 remains a historical monetary amount, not an answer-count cue; 昔 supplies lexical time support. と言われている is protected. The Russian proverb remains an explicit comparison, not Japanese theological content. Earlier distractor feedback already introduced the reported-view label, and this feedback scaffolds exercise 50. F03 cue correction accepted without a span change.",
+      "segments": [
+        ["「", "punctuation"], ["日本", "にほん", "日本", "Япония"], ["では", "function"],
+        ["昔", "むかし", "昔", "давние времена"], ["から", "function"], ["、『", "punctuation"],
+        ["早起き", "はやおき", "早起き", "ранний подъём"], ["は", "function"],
+        ["三文", "さんもん", "三文", "три мона (мелкая сумма)"], ["の", "function"],
+        ["得", "とく", "得", "выгода"], ["』", "punctuation"], ["と言われている", "grammar-target"],
+        ["。」→", "punctuation"], ["____", "grammar-target"]
+      ]
+    },
+    {
+      "file": "hearsay-naming-frames.json",
+      "exerciseId": "hearsay-naming-frames-hot-spring-skin",
+      "contextSha256": "ea48ea14a9d6c46aff93b311cf86c2cb8aaece14a7f4a7168dc7be5fafe0295d",
+      "vocabularySha256": "854ad3c1c9b9749d74440ccb5bcb779d533c767588d4ba247f8b36a419161b6a",
+      "notes": "All eight unchanged taps, the full contrasting tail, accepted strings and both rationales rechecked. The corrected cue now targets と言われている [17,24), not the sentence's final uncertainty. Corrected evidence and the 話し手 rationale explicitly distinguish these two parts and bound the comparison to the two taught constructions. Keep 本当 [26,28), 分からない [32,37), and all six other taps: hiding the uncertainty would remove relevant context. No health claim is endorsed. W57-L2-F03 is resolved for this member and the complete five-member revised cue partition, without span or segmentation changes.",
+      "segments": [
+        ["「", "punctuation"], ["この", "この", "この", "этот"], ["温泉", "おんせん", "温泉", "горячий источник"],
+        ["に", "function"], ["入る", "はいる", "入る", "купаться (в источнике)"], ["と", "function"],
+        ["肌", "はだ", "肌", "кожа"], ["が", "function"], ["きれいに", "きれいに", "きれい", "красивый"],
+        ["なる", "なる", "なる", "становиться"], ["と言われている", "grammar-target"],
+        ["が", "function"], ["、", "punctuation"], ["本当", "ほんとう", "本当", "правда"],
+        ["かどうか", "function"], ["分からない", "わからない", "分かる", "не знать"],
+        ["。」→", "punctuation"], ["____", "grammar-target"]
+      ]
+    }
+  ]
+}

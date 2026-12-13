@@ -1,0 +1,1035 @@
+{
+  "schemaVersion": 1,
+  "wave": "W57",
+  "status": "Corrections implemented and independently byte-verified; retained-learner recheck and seal pending.",
+  "projection": "LF parsed-value public projection. Original raw artifacts remain unchanged; only identifying local paths are masked and their original-field hashes recorded.",
+  "importantErratum": "Original003's denial of an occurrence-specific private P01 guard was inaccurate. The separate 003-repair erratum corrects it and reports removal of that private assertion. No runtime or commit changed. Preserve both records; do not silently adopt the superseded claim.",
+  "authorRecords": {
+    "003": {
+      "originalArtifact": {
+        "file": "w57-author-correction-return-003.json",
+        "rawBytes": 9044,
+        "rawSha256": "30bc0a9e44513e0ce467ae92b148f6d8f317c910bc86950cfa3a9a809f0045ec",
+        "LFOnly": true
+      },
+      "authorReportedRecord": {
+        "wave": "W57",
+        "correction": "003",
+        "role": "same single author",
+        "status": "Exact five-field correction; signed local checkpoint; implementation only, not retained-reviewer resolution or publication.",
+        "snapshot": {
+          "base": "43c18b21f5841e924719df26e28e676986a92aef",
+          "baseTree": "3895de8b9154744353db08b8810b6550e1e235ad",
+          "reviewedRuntimeEqualToBase": "192c1758",
+          "commit": "a0ee606071c10505a1091e817224ccf64988b724",
+          "precommitTree": "05ff7b8092c6f7c6b7014a04cb6aab8ecd7b1400",
+          "commitTree": "05ff7b8092c6f7c6b7014a04cb6aab8ecd7b1400",
+          "parent": "43c18b21f5841e924719df26e28e676986a92aef",
+          "treeEquality": true,
+          "source": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+          "signatureStatus": "G",
+          "keyId": "9D94B9D311BD26A7",
+          "fingerprint": "D4C9A275A218AF747B787AFA9D94B9D311BD26A7",
+          "verifyCommitExit": 0,
+          "commitAttempts": 1,
+          "coauthorTrailer": "Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>",
+          "statusPorcelain": ""
+        },
+        "changes": {
+          "fields": 5,
+          "changedPaths": [
+            "articles/hearsay-naming-and-topic-frames.md",
+            "grammar/hearsay-naming-frames.json"
+          ],
+          "ownerRawIdentical": true,
+          "deferred": [
+            "O01 optional",
+            "P01 walked-home しまって [48,52) unchanged, not reclassified or guarded"
+          ],
+          "fieldDiff": [
+            {
+              "finding": "W57-L3-F01",
+              "path": "articles/hearsay-naming-and-topic-frames.md",
+              "locator": "L161",
+              "before": "если уж на то пошло",
+              "after": "если выбирать"
+            },
+            {
+              "finding": "W57-L3-F01",
+              "path": "grammar/hearsay-naming-frames.json",
+              "locators": [
+                "exercises[film-boring].explanation",
+                "exercises[film-boring].options[kato-rather].rationale"
+              ],
+              "before": "Контекст: «Фильм был интересный?» Перевод: «Хм, если уж на то пошло, скорее скучный». どちらかというと смягчает мнение.",
+              "after": "Контекст: «Фильм был интересный?» Перевод: «Хм, пожалуй, скорее скучный». どちらかというと смягчает мнение."
+            },
+            {
+              "finding": "W57-L3-F01",
+              "path": "grammar/hearsay-naming-frames.json",
+              "locator": "introductionGroups[hearsay-naming-frames-kato].label",
+              "before": "かというと: ответить на свой вопрос или сказать «если уж на то пошло»",
+              "after": "かというと: ответить на свой вопрос или осторожно выразить предпочтение либо оценку"
+            },
+            {
+              "finding": "W57-L3-F02",
+              "path": "grammar/hearsay-naming-frames.json",
+              "locator": "exercises[arrived-early].options[cleft-other].rationale",
+              "before": "あなた здесь не подходит: B начинает с ううん, отклоняя извинение; обвинить A значило бы согласиться с ним, а опоздал(а) как раз A.",
+              "after": "あなた здесь не подходит: с этим вариантом B приписывает слишком ранний приход собеседнику A. Но B начинает с ううん, отклоняя извинение, и относит слишком ранний приход к себе."
+            }
+          ]
+        },
+        "files": [
+          {
+            "path": "articles/hearsay-naming-and-topic-frames.md",
+            "gitBlob": "af4aaa0b050bb6cd1d53c684fd53a4670bea8556",
+            "rawBytes": 20689,
+            "rawSha256": "104cb3e571dbcf312b30625549b334702187018ea4a6689c77e3cc67bcec396e"
+          },
+          {
+            "path": "grammar/hearsay-naming-frames.json",
+            "gitBlob": "06efb8911ac55c7c973cb4b32230905b54ad6286",
+            "rawBytes": 250504,
+            "rawSha256": "fb0d12265de4a94520411f588608f778ff8dc5eb4e9f604b4b2803e4905f6942"
+          },
+          {
+            "path": "articles/basis-field-and-viewpoint.md",
+            "gitBlob": "29d3e49d37c763286db769ee2e91d93d2c9c68c3",
+            "rawBytes": 19513,
+            "rawSha256": "3c5cc542f89900525737c2111f4345938dfc2a307f8ea0383d9c912ff78cbb9b"
+          }
+        ],
+        "coverage": {
+          "exercises": 61,
+          "candidateSpans": 364,
+          "sourceSpans": 365,
+          "acceptedStrings": 195,
+          "cuePartitions": 26,
+          "singletons": 17,
+          "wordLinks": 0
+        },
+        "checks": {
+          "rawDelta": "RED before edits (exit 1); GREEN after edits (exit 0). Exact L161 phrase substitution and exact JSON-string substitutions reconstruct all runtime bytes.",
+          "invariants": "Unchanged projection/partition functions from w57_verify_repair.py; operation verbs, source/group order, Japanese cue and changed-field runs, accepted strings, keys, labels, partitions, article Japanese runs/headings/links preserved. Earlier L18, three-hours removal and nine slice-two fields preserved; walked-home and Hanami unchanged.",
+          "invariantScriptSha256": "a8ce933ce2a63a8a01dc1f5b82c150fd075235fc564e2f6c2dfdc5980801fbe8",
+          "validatorExit": 0,
+          "validatorStdout": "0 error(s)",
+          "scriptSha256": "57e782b400f151a6d58f9a3f9366badbe5a5d68f44747c7b28edd439588d6b53"
+        },
+        "commands": [
+          {
+            "command": "git --no-optional-locks diff --cached --name-only",
+            "exit": 0
+          },
+          {
+            "command": "git --no-optional-locks -c core.quotePath=false status --porcelain=v1 --untracked-files=all",
+            "exit": 0
+          },
+          {
+            "command": "[local temporary path] -X utf8 -B tools\\validate.py",
+            "exit": 0
+          },
+          {
+            "command": "git --no-optional-locks config --get user.signingkey",
+            "exit": 0
+          },
+          {
+            "command": "git --no-optional-locks add -- articles\\hearsay-naming-and-topic-frames.md grammar\\hearsay-naming-frames.json",
+            "exit": 0
+          },
+          {
+            "command": "git --no-optional-locks write-tree",
+            "exit": 0
+          },
+          {
+            "command": "git --no-optional-locks diff --exit-code",
+            "exit": 0
+          },
+          {
+            "command": "git --no-optional-locks diff --cached --binary --full-index -- articles\\hearsay-naming-and-topic-frames.md grammar\\hearsay-naming-frames.json",
+            "exit": 0
+          },
+          {
+            "command": "git -c core.quotePath=false commit -S -m \"Correct five W57 slice-three Russian fields\" -m \"Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\"",
+            "exit": 0
+          },
+          {
+            "command": "git --no-optional-locks log -1 --format=%H%n%T%n%P%n%G?%n%GK%n%GF%n%GP",
+            "exit": 0
+          },
+          {
+            "command": "git --no-optional-locks verify-commit --raw a0ee606071c10505a1091e817224ccf64988b724",
+            "exit": 0
+          },
+          {
+            "command": "git --no-optional-locks diff --cached --exit-code",
+            "exit": 0
+          },
+          {
+            "command": "git --no-optional-locks log -1 --format=%B",
+            "exit": 0
+          },
+          {
+            "command": "git --no-optional-locks diff-tree --no-commit-id --name-only -r 43c18b21f5841e924719df26e28e676986a92aef a0ee606071c10505a1091e817224ccf64988b724",
+            "exit": 0
+          }
+        ],
+        "artifacts": [
+          {
+            "path": "w57-correction-003-precommit.json",
+            "rawBytes": 810,
+            "rawSha256": "9f0d9dd68319a4571447135c4c9ff911914fa4e83e0347fc69e281ec52291f65"
+          },
+          {
+            "path": "w57-correction-003.diff",
+            "rawBytes": 4677,
+            "rawSha256": "d4d2f41c5eb460698369e83e89f368c21a7b4b06a62cf5c825948a32cb53eb88"
+          }
+        ],
+        "priorReceiptsPreserved": {
+          "w57-author-correction-return-001.json": {
+            "rawBytes": 7952,
+            "rawSha256": "f146feb7e05db8a7f675a98e68cd39e3e7ffd127528ada5010e48e4af2594c62"
+          },
+          "w57-author-correction-return-002.json": {
+            "rawBytes": 7098,
+            "rawSha256": "e397abc03cf5f6a76e32d43d51169c9104ea1f440d7423cf38a1ffe406244c59"
+          },
+          "w57-author-proposals.json": {
+            "rawBytes": 3520,
+            "rawSha256": "d636dd23b4d8b0bb2090c5578601b59470bd3ad3ffc5d6bfc58ca6f90e0517ff"
+          },
+          "w57-author-return-repair.json": {
+            "rawBytes": 8708,
+            "rawSha256": "8091eed398f78eab4e68c3951f98922db0432db1c8dc8bb7a4e1008279dd9f63"
+          },
+          "w57-author-return.json": {
+            "rawBytes": 6700,
+            "rawSha256": "0d225da13b63f82631e7b78ada5aa41400637abadfcc4258a626536f220cf463"
+          },
+          "w57-correction-002-precommit.json": {
+            "rawBytes": 456,
+            "rawSha256": "de4ffd036746d0e6500c78c8834e6ee2a9de6c9033d82eeb4bb45cddc4cf193a"
+          },
+          "w57-signed-tree-mapping-001.json": {
+            "rawBytes": 7558,
+            "rawSha256": "dc2ad6958d8d139ccd11a523c792eace5ee960d5cc452362b700676f1c9f5f46"
+          }
+        },
+        "limits": [
+          "No support edits, generated-state changes, vocabulary init/apply, workers, GitHub writes, push or publication.",
+          "One signed commit attempt; no signing configuration or process change."
+        ],
+        "evidenceDomain": "Raw return hash differs from stdout wrapper and canonical returned-content bytes."
+      },
+      "actualHandoff": {
+        "eventId": "d7da6473-8211-4e24-9719-56535a6b7421",
+        "timestamp": "2026-12-13T13:31:43.508Z",
+        "fromSessionId": "a4edc3ca-53f4-4b54-80f5-38e3dceee0b9",
+        "sourceToolCallId": "toolu_015hen597ybCsgM3FVAN4YxG",
+        "messageId": "11ac74c7-d6af-40d8-a687-f9f64c24d63c",
+        "actualBodyUtf8": {
+          "rawBytes": 1687,
+          "rawSha256": "92d0dda0d291db2c8dec826962882cb817e0539f26c2aa4cbad2743f6691cc79"
+        },
+        "actualTransformedEnvelopeUtf8": {
+          "rawBytes": 3004,
+          "rawSha256": "d8ca639d9df80afe5269a573d3d1379b06d1c680a949bbead55b351ff2ac9d53"
+        },
+        "hashDomain": "Actual data.content and transformedContent fields, not network bytes."
+      },
+      "canonicalControllerCapture": {
+        "kind": "Independent controller capture; NOT original author stdout or its event.",
+        "eventId": "6f7d8030-d3c2-4043-9a03-5db2193bf008",
+        "toolCallId": "call_G6gqfSB5h4bCCftZW8sxvIMw",
+        "startEventId": "a3719342-0904-4882-ba79-cf68a6dbedaa",
+        "shellId": "375",
+        "exitCode": 0,
+        "completedAt": "2026-12-13T13:51:55.454Z",
+        "returnedContentUtf8": {
+          "rawBytes": 9725,
+          "rawSha256": "d8792b899df37b89015034783f6328d4cd2190cfbf89be68f17ba60ca2b9d9d8"
+        },
+        "losslessRawArtifactContained": true,
+        "metadata": {
+          "captureKind": "New independent controller capture of a preserved author artifact, NOT the original author event.",
+          "capturingSessionId": "13642bc8-696a-4c1c-9798-49d651021b7a",
+          "sourceAuthorSessionId": "a4edc3ca-53f4-4b54-80f5-38e3dceee0b9",
+          "file": "w57-author-correction-return-003.json",
+          "rawBytes": 9044,
+          "rawSha256": "30bc0a9e44513e0ce467ae92b148f6d8f317c910bc86950cfa3a9a809f0045ec",
+          "originalAuthorStdoutAndAttemptHistory": "UNVERIFIED",
+          "qualification": "Original003's private-guard claim is corrected by the separately preserved 003-repair erratum. Author's shell100 was a NEW reprint, not original93. No file or Git mutation."
+        },
+        "hashDomain": "Unnormalized actual result.content UTF-8, including the controller metadata and footer."
+      },
+      "originalAuthorStdout": "UNVERIFIED",
+      "originalAttemptCountHistory": "UNVERIFIED; any counts inside the historical author record are author-reported."
+    },
+    "003-repair": {
+      "originalArtifact": {
+        "file": "w57-author-correction-return-003-repair.json",
+        "rawBytes": 5172,
+        "rawSha256": "ae5b695c24120ed8e561bb5cd36846dd7010eee6a00c7039b3140f343d9f8438",
+        "LFOnly": true
+      },
+      "authorReportedRecord": {
+        "wave": "W57",
+        "correction": "003 private-check repair",
+        "status": "Private occurrence-specific checks removed; existing signed runtime checkpoint unchanged.",
+        "erratum": {
+          "preservedReceipt": "w57-author-correction-return-003.json",
+          "preservedRawSha256": "30bc0a9e44513e0ce467ae92b148f6d8f317c910bc86950cfa3a9a809f0045ec",
+          "incorrectHistoricalClaim": "P01 walked-home しまって [48,52) unchanged, not reclassified or guarded",
+          "correction": "The original private check() DID separately pin the deferred P01 exercise and its span/gloss. The claim that it was not guarded was therefore inaccurate. Those checks are now removed, while general exact raw-delta/projection checks remain. The original receipt is preserved, not rewritten.",
+          "scope": "This erratum concerns correction003 only; it neither approves nor rejects any later coordinator ruling."
+        },
+        "snapshot": {
+          "commit": "a0ee606071c10505a1091e817224ccf64988b724",
+          "tree": "05ff7b8092c6f7c6b7014a04cb6aab8ecd7b1400",
+          "parent": "43c18b21f5841e924719df26e28e676986a92aef",
+          "signatureStatus": "G",
+          "keyId": "9D94B9D311BD26A7",
+          "fingerprint": "D4C9A275A218AF747B787AFA9D94B9D311BD26A7",
+          "verifyCommitExit": 0,
+          "coauthorVerified": true,
+          "repairCommitAttempts": 0,
+          "statusPorcelain": ""
+        },
+        "scriptRepair": {
+          "path": "w57_correction_003.py",
+          "beforeRawSha256": "57e782b400f151a6d58f9a3f9366badbe5a5d68f44747c7b28edd439588d6b53",
+          "afterRawSha256": "50224655d038d882e34e1aeb8f6bc93346d6e1e21a2470e7923413d9d91d1283",
+          "edits": "Remove P01 from per-exercise checks, remove its two-line span/gloss assertion, and replace the misleading generator phrase.",
+          "diff": "w57-correction-003-private-script-repair.diff",
+          "diffRawSha256": "304993c1c03c898bc4e79c5c055a3e28ba9cd871fe00cf276f604365649f49ab",
+          "deltaProof": "Reversing only these script edits reconstructs the exact historical script hash.",
+          "redExit": 1,
+          "greenExit": 0
+        },
+        "freshChecks": {
+          "runtime": "Existing exact five-field raw-delta, source/order, operation, Japanese-run, partition and article checks passed after removing the added private guard.",
+          "replayBoundary": "Only historical function definitions were loaded. The pre-authoring HEAD==base assertion was replaced by independent actual signed HEAD/tree/parent checks; remaining content checks ran unchanged. No checkpoint/commit path executed.",
+          "validatorCommand": "python -X utf8 -B tools\\validate.py",
+          "validatorExit": 0,
+          "validatorStdout": "0 error(s)",
+          "originalRedClaim": "Earlier before-edit RED remains historical receipt evidence, not rerun or newly asserted here."
+        },
+        "files": [
+          {
+            "path": "articles/hearsay-naming-and-topic-frames.md",
+            "gitBlob": "af4aaa0b050bb6cd1d53c684fd53a4670bea8556",
+            "rawBytes": 20689,
+            "rawSha256": "104cb3e571dbcf312b30625549b334702187018ea4a6689c77e3cc67bcec396e"
+          },
+          {
+            "path": "grammar/hearsay-naming-frames.json",
+            "gitBlob": "06efb8911ac55c7c973cb4b32230905b54ad6286",
+            "rawBytes": 250504,
+            "rawSha256": "fb0d12265de4a94520411f588608f778ff8dc5eb4e9f604b4b2803e4905f6942"
+          },
+          {
+            "path": "articles/basis-field-and-viewpoint.md",
+            "gitBlob": "29d3e49d37c763286db769ee2e91d93d2c9c68c3",
+            "rawBytes": 19513,
+            "rawSha256": "3c5cc542f89900525737c2111f4345938dfc2a307f8ea0383d9c912ff78cbb9b"
+          }
+        ],
+        "coverage": {
+          "exercises": 61,
+          "candidateSpans": 364,
+          "sourceSpans": 365,
+          "acceptedStrings": 195,
+          "cuePartitions": 26,
+          "singletons": 17,
+          "wordLinks": 0
+        },
+        "runtimeDiff": {
+          "path": "w57-correction-003.diff",
+          "rawBytes": 4677,
+          "rawSha256": "d4d2f41c5eb460698369e83e89f368c21a7b4b06a62cf5c825948a32cb53eb88"
+        },
+        "commands": [
+          {
+            "command": "git --no-optional-locks rev-parse HEAD",
+            "exit": 0
+          },
+          {
+            "command": "git --no-optional-locks rev-parse HEAD^{tree}",
+            "exit": 0
+          },
+          {
+            "command": "git --no-optional-locks -c core.quotePath=false status --porcelain=v1 --untracked-files=all",
+            "exit": 0
+          },
+          {
+            "command": "git --no-optional-locks log -1 --format=%H%n%T%n%P%n%G?%n%GK%n%GF%n%B",
+            "exit": 0
+          },
+          {
+            "command": "git --no-optional-locks verify-commit --raw a0ee606071c10505a1091e817224ccf64988b724",
+            "exit": 0
+          },
+          {
+            "command": "git --no-optional-locks rev-parse 43c18b21f5841e924719df26e28e676986a92aef^{tree}",
+            "exit": 0
+          },
+          {
+            "command": "git --no-optional-locks diff --cached --name-only",
+            "exit": 0
+          },
+          {
+            "command": "python -X utf8 -B tools\\validate.py",
+            "exit": 0
+          }
+        ],
+        "limits": [
+          "No runtime or repository-support edits; no new signature, signing/configuration change, process control, workers, push or publication.",
+          "All previous receipts, original runtime diff and precommit map preserved byte-for-byte.",
+          "Implementation/evidence repair only; no retained-reviewer resolution."
+        ],
+        "evidenceDomain": "New LF erratum printed separately through read-only stdout; artifact hash is not the canonical returned-content hash."
+      },
+      "actualHandoff": {
+        "eventId": "eb40989b-d674-4585-89ac-f2978a4d4565",
+        "timestamp": "2026-12-13T13:40:47.911Z",
+        "fromSessionId": "a4edc3ca-53f4-4b54-80f5-38e3dceee0b9",
+        "sourceToolCallId": "call_5V9Cmk83ztJ7uae8bPAiRejK",
+        "messageId": "b1b9b342-6536-4f06-83f4-11d7d9e02ea6",
+        "actualBodyUtf8": {
+          "rawBytes": 1048,
+          "rawSha256": "973fceb3c58dce1b288668d7679bb31c0eceaac299e330287d6f8d6d3f738a53"
+        },
+        "actualTransformedEnvelopeUtf8": {
+          "rawBytes": 2364,
+          "rawSha256": "2f27091e177320969593bdd6c7bf76f133f9a2af97a5e9f271bbdeddf1f618f2"
+        },
+        "hashDomain": "Actual data.content and transformedContent fields, not network bytes."
+      },
+      "canonicalControllerCapture": {
+        "kind": "Independent controller capture; NOT original author stdout or its event.",
+        "eventId": "4258a74e-ddfe-41e1-84cd-bd15d3338781",
+        "toolCallId": "call_U84eP4krRCwFrZks9ihkSCja",
+        "startEventId": "a7d2c0fd-3a16-46e2-ad42-f72c22dc593a",
+        "shellId": "374",
+        "exitCode": 0,
+        "completedAt": "2026-12-13T13:51:55.035Z",
+        "returnedContentUtf8": {
+          "rawBytes": 5860,
+          "rawSha256": "a305d435e5739dc230fcd0a6fc68c5a302d7dfb11132937762861039e83136fa"
+        },
+        "losslessRawArtifactContained": true,
+        "metadata": {
+          "captureKind": "New independent controller capture of a preserved author artifact, NOT the original author event.",
+          "capturingSessionId": "13642bc8-696a-4c1c-9798-49d651021b7a",
+          "sourceAuthorSessionId": "a4edc3ca-53f4-4b54-80f5-38e3dceee0b9",
+          "file": "w57-author-correction-return-003-repair.json",
+          "rawBytes": 5172,
+          "rawSha256": "ae5b695c24120ed8e561bb5cd36846dd7010eee6a00c7039b3140f343d9f8438",
+          "originalAuthorStdoutAndAttemptHistory": "UNVERIFIED",
+          "qualification": "Original003's private-guard claim is corrected by the separately preserved 003-repair erratum. Author's shell100 was a NEW reprint, not original93. No file or Git mutation."
+        },
+        "hashDomain": "Unnormalized actual result.content UTF-8, including the controller metadata and footer."
+      },
+      "originalAuthorStdout": "UNVERIFIED",
+      "originalAttemptCountHistory": "UNVERIFIED; any counts inside the historical author record are author-reported."
+    },
+    "004": {
+      "originalArtifact": {
+        "file": "w57-author-correction-return-004.json",
+        "rawBytes": 9211,
+        "rawSha256": "5162dbbf217f7ffa6e9d7dc30f817b33e9f9a3aff5afdd73cac8f387c7093b24",
+        "LFOnly": true
+      },
+      "authorReportedRecord": {
+        "wave": "W57",
+        "correction": "004",
+        "role": "same single author",
+        "status": "Exact authorized occurrence removed; signed local checkpoint; implementation only, retained-reviewer recheck pending.",
+        "authorization": {
+          "coordinatorRulingEvent": "a62c9a47-3478-455b-b84c-4dbedc5fadf0",
+          "finding": "W57-L3-P01",
+          "category": "exact auxiliary/function disposition, NOT #195 answer-bearing removal",
+          "boundary": "Only this occurrence. Segmentation/classification records belong to the later reviewer/controller. No blanket auxiliary rule or gloss guard."
+        },
+        "snapshot": {
+          "base": "a0ee606071c10505a1091e817224ccf64988b724",
+          "baseTree": "05ff7b8092c6f7c6b7014a04cb6aab8ecd7b1400",
+          "source": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+          "commit": "8994116ebbb7d5ecac4ead84af2ab4403ffe526e",
+          "precommitTree": "d352a52758a13d117de87ce6d05693707b042e8f",
+          "commitTree": "d352a52758a13d117de87ce6d05693707b042e8f",
+          "parent": "a0ee606071c10505a1091e817224ccf64988b724",
+          "treeEquality": true,
+          "signatureStatus": "G",
+          "keyId": "9D94B9D311BD26A7",
+          "fingerprint": "D4C9A275A218AF747B787AFA9D94B9D311BD26A7",
+          "verifyCommitExit": 0,
+          "coauthorTrailer": "Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>",
+          "commitAttempts": 1,
+          "statusPorcelain": ""
+        },
+        "change": {
+          "path": "grammar/hearsay-naming-frames.json",
+          "exerciseId": "hearsay-naming-frames-walked-home",
+          "removedSpan": {
+            "start": 48,
+            "end": 52,
+            "text": "しまって",
+            "reading": "しまって",
+            "headword": "しまう",
+            "gloss": "в итоге (так вышло); здесь — て-форма"
+          },
+          "removedRawBytes": 273,
+          "contextSha256BeforeAndAfter": "fa5bce8eb5f2cba4713c8ba6951b907ac44560a52949863832d13472c1cf0f5e",
+          "retainedTapCount": 12,
+          "retainedTapTexts": [
+            "どうして",
+            "タクシー",
+            "帰らなかった",
+            "僕",
+            "歩いて",
+            "帰って",
+            "きた",
+            "終電",
+            "もう",
+            "出て",
+            "お金",
+            "足りなかった"
+          ],
+          "otherBytes": "Both articles, all other exercises, all twelve remaining taps, prompt, grading, accepted strings, feedback, cues, source order, groups and previous corrections raw-identical to base. O01 unchanged."
+        },
+        "files": [
+          {
+            "path": "grammar/hearsay-naming-frames.json",
+            "gitBlob": "b2966498e4b483737a899bbb88bd2e386593382b",
+            "rawBytes": 250231,
+            "rawSha256": "ccded3dc0cdbf0ed2f391b21a8b05c75f3d2f61743c34296991b9a3b23f301bd"
+          },
+          {
+            "path": "articles/hearsay-naming-and-topic-frames.md",
+            "gitBlob": "af4aaa0b050bb6cd1d53c684fd53a4670bea8556",
+            "rawBytes": 20689,
+            "rawSha256": "104cb3e571dbcf312b30625549b334702187018ea4a6689c77e3cc67bcec396e"
+          },
+          {
+            "path": "articles/basis-field-and-viewpoint.md",
+            "gitBlob": "29d3e49d37c763286db769ee2e91d93d2c9c68c3",
+            "rawBytes": 19513,
+            "rawSha256": "3c5cc542f89900525737c2111f4345938dfc2a307f8ea0383d9c912ff78cbb9b"
+          }
+        ],
+        "coverage": {
+          "exercises": 61,
+          "sourceSpans": 365,
+          "candidateSpans": 363,
+          "acceptedStrings": 195,
+          "cuePartitions": 26,
+          "singletons": 17,
+          "wordLinks": 0
+        },
+        "checks": {
+          "exactDelta": {
+            "command": "python -X utf8 -B [local temporary path] --check",
+            "beforeExit": 1,
+            "afterExit": 0,
+            "proof": "Remove only the unique authorized raw span block from signed003; resulting bytes exactly equal candidate."
+          },
+          "context": "Existing digest/context_hash functions loaded unchanged from tools/grammar_vocabulary.py; no inventory mutation.",
+          "projection": "Existing projection/partitions functions reused unchanged. Only the previously approved three-hours span and this exact auxiliary occurrence removed from an in-memory fixed-source copy; nine registered next omissions preserved. Source/order/operation/Japanese cue checks passed.",
+          "validatorExit": 0,
+          "validatorStdout": "0 error(s)",
+          "scriptRawSha256": "43f95fb52f5dde06a866010177fabf0a4f102a0fb0261e4fbebf9a6c2d708116"
+        },
+        "commands": [
+          {
+            "command": "git --no-optional-locks rev-parse HEAD",
+            "exit": 0
+          },
+          {
+            "command": "git --no-optional-locks rev-parse a0ee606071c10505a1091e817224ccf64988b724^{tree}",
+            "exit": 0
+          },
+          {
+            "command": "git --no-optional-locks diff --cached --name-only",
+            "exit": 0
+          },
+          {
+            "command": "git --no-optional-locks -c core.quotePath=false status --porcelain=v1 --untracked-files=all",
+            "exit": 0
+          },
+          {
+            "command": "[local temporary path] -X utf8 -B tools\\validate.py",
+            "exit": 0
+          },
+          {
+            "command": "git --no-optional-locks config --get user.signingkey",
+            "exit": 0
+          },
+          {
+            "command": "git --no-optional-locks add -- grammar\\hearsay-naming-frames.json",
+            "exit": 0
+          },
+          {
+            "command": "git --no-optional-locks write-tree",
+            "exit": 0
+          },
+          {
+            "command": "git --no-optional-locks diff --exit-code",
+            "exit": 0
+          },
+          {
+            "command": "git --no-optional-locks diff --cached --binary --full-index -- grammar\\hearsay-naming-frames.json",
+            "exit": 0
+          },
+          {
+            "command": "git -c core.quotePath=false commit -S -m \"Remove approved W57 auxiliary vocabulary occurrence\" -m \"Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\"",
+            "exit": 0
+          },
+          {
+            "command": "git --no-optional-locks log -1 --format=%H%n%T%n%P%n%G?%n%GK%n%GF%n%GP",
+            "exit": 0
+          },
+          {
+            "command": "git --no-optional-locks verify-commit --raw 8994116ebbb7d5ecac4ead84af2ab4403ffe526e",
+            "exit": 0
+          },
+          {
+            "command": "git --no-optional-locks diff --cached --exit-code",
+            "exit": 0
+          },
+          {
+            "command": "git --no-optional-locks log -1 --format=%B",
+            "exit": 0
+          },
+          {
+            "command": "git --no-optional-locks diff-tree --no-commit-id --name-only -r a0ee606071c10505a1091e817224ccf64988b724 8994116ebbb7d5ecac4ead84af2ab4403ffe526e",
+            "exit": 0
+          },
+          {
+            "command": "git --no-optional-locks rev-parse 8994116ebbb7d5ecac4ead84af2ab4403ffe526e:grammar/hearsay-naming-frames.json",
+            "exit": 0
+          },
+          {
+            "command": "git --no-optional-locks rev-parse 8994116ebbb7d5ecac4ead84af2ab4403ffe526e:articles/hearsay-naming-and-topic-frames.md",
+            "exit": 0
+          },
+          {
+            "command": "git --no-optional-locks rev-parse 8994116ebbb7d5ecac4ead84af2ab4403ffe526e:articles/basis-field-and-viewpoint.md",
+            "exit": 0
+          }
+        ],
+        "artifacts": [
+          {
+            "file": "w57-correction-004-precommit.json",
+            "rawBytes": 506,
+            "rawSha256": "cdd83d7b3d27d6da21641e857c18b87a8bca247cffa5b319b6f41a30b08265f0"
+          },
+          {
+            "file": "w57-correction-004.diff",
+            "rawBytes": 767,
+            "rawSha256": "70bb202dc8910d41af1825c8ed22f81bb0be9b79d9174fc2f6ffd4d08bd274ab"
+          },
+          {
+            "file": "w57-correction-004-prior-artifacts.json",
+            "rawBytes": 3682,
+            "rawSha256": "9874330c2d0e7311f74e94616d483fe88891386b144f6bd12f69e6b69bbb8351"
+          }
+        ],
+        "correction003EvidenceRepair": {
+          "receipt": "w57-author-correction-return-003-repair.json",
+          "rawSha256": "ae5b695c24120ed8e561bb5cd36846dd7010eee6a00c7039b3140f343d9f8438",
+          "boundary": "Documents removal of the earlier unauthorized private guard and corrects the original003 claim without rewriting its receipt. Separate from this later004 authorization."
+        },
+        "canonicalAttribution": {
+          "appProjectSessionId": "2418e137-fc82-40e3-afd3-d47b314f0fa2",
+          "activeNativeSessionIdFromGetSession": "a4edc3ca-53f4-4b54-80f5-38e3dceee0b9",
+          "observedJournal": "[local temporary path]",
+          "lastCanonicalCompletionAtReturnCreation": {
+            "eventId": "866f3ba1-7d25-4380-be91-0bb91d48e474",
+            "timestamp": "2026-12-13T12:08:26.358Z",
+            "toolCallId": "call_zyP4Enm0Lc5Oj2ePoq9sXQTU"
+          },
+          "originalShell93Matches": [],
+          "correction003Reprint": "Explicitly NEW read-only reprint, shell100; not attributed to original shell93; old guard claim qualified by the erratum.",
+          "limit": "Known native journal is live for hook events but the observed canonical tool completions lag. Original93 and this not-yet-printed004 stdout are not assigned invented event IDs. A final read-only journal check follows stdout."
+        },
+        "limits": [
+          "No support/registry/inventory or historical zero/one-exception checker edits in004; amended closure remains controller-owned.",
+          "No new sessions/workers, signing/configuration/process change, retry, GitHub writes, pushes or publication.",
+          "All prior artifacts preserved byte-for-byte by the accompanying manifest; no retained-reviewer resolution claimed."
+        ],
+        "evidenceDomain": "Return is LF and <=11000 bytes; complete read-only stdout follows. Artifact SHA256 is not a canonical returned-content or network hash."
+      },
+      "actualHandoff": {
+        "eventId": "5f7edc65-ef69-470d-93b5-390c43875165",
+        "timestamp": "2026-12-13T13:45:32.107Z",
+        "fromSessionId": "a4edc3ca-53f4-4b54-80f5-38e3dceee0b9",
+        "sourceToolCallId": "call_qAif5rAMnju3MiVmEGFlWaE0",
+        "messageId": "4d45d7e6-55b8-45e1-ad90-09b42497e58e",
+        "actualBodyUtf8": {
+          "rawBytes": 2303,
+          "rawSha256": "ea6aafe1569075e09b19a940f13151dbf3b16061e2132e6ff1e0a7aeaa2d2973"
+        },
+        "actualTransformedEnvelopeUtf8": {
+          "rawBytes": 3619,
+          "rawSha256": "0cb4c340f21c6742906f19168b9052970ab536283b3d5c4c72523fc920f472af"
+        },
+        "hashDomain": "Actual data.content and transformedContent fields, not network bytes."
+      },
+      "canonicalControllerCapture": {
+        "kind": "Independent controller capture; NOT original author stdout or its event.",
+        "eventId": "0e3d1c49-c168-4559-b355-86c64affb740",
+        "toolCallId": "call_THN0xGuDfUhAQ6k8fLxXFbZv",
+        "startEventId": "64dd1c57-29d3-4ad9-8ef4-b519c6507786",
+        "shellId": "377",
+        "exitCode": 0,
+        "completedAt": "2026-12-13T13:51:55.895Z",
+        "returnedContentUtf8": {
+          "rawBytes": 9892,
+          "rawSha256": "107c1f7065775a528c2a6f96ff91001351d36c51f3fb350e4bf9945a9dae0c97"
+        },
+        "losslessRawArtifactContained": true,
+        "metadata": {
+          "captureKind": "New independent controller capture of a preserved author artifact, NOT the original author event.",
+          "capturingSessionId": "13642bc8-696a-4c1c-9798-49d651021b7a",
+          "sourceAuthorSessionId": "a4edc3ca-53f4-4b54-80f5-38e3dceee0b9",
+          "file": "w57-author-correction-return-004.json",
+          "rawBytes": 9211,
+          "rawSha256": "5162dbbf217f7ffa6e9d7dc30f817b33e9f9a3aff5afdd73cac8f387c7093b24",
+          "originalAuthorStdoutAndAttemptHistory": "UNVERIFIED",
+          "qualification": "Original003's private-guard claim is corrected by the separately preserved 003-repair erratum. Author's shell100 was a NEW reprint, not original93. No file or Git mutation."
+        },
+        "hashDomain": "Unnormalized actual result.content UTF-8, including the controller metadata and footer."
+      },
+      "originalAuthorStdout": "UNVERIFIED",
+      "originalAttemptCountHistory": "UNVERIFIED; any counts inside the historical author record are author-reported."
+    },
+    "004-observation": {
+      "originalArtifact": {
+        "file": "w57-correction-004-provenance-observation.json",
+        "rawBytes": 2938,
+        "rawSha256": "6f288308329e3499c6391fc4b04bb9e8a02bf71a63e72e582b4bf5ce4466dbd3",
+        "LFOnly": true
+      },
+      "authorReportedRecord": {
+        "type": "W57 correction004 post-stdout provenance observation",
+        "appProjectSessionId": "2418e137-fc82-40e3-afd3-d47b314f0fa2",
+        "activeNativeSessionId": "a4edc3ca-53f4-4b54-80f5-38e3dceee0b9",
+        "identityEvidence": "Fresh get_session(2418e137-fc82-40e3-afd3-d47b314f0fa2) returned this id and active_session_id, this W57 worktree, and controller 13642bc8-696a-4c1c-9798-49d651021b7a.",
+        "journalPath": "[local temporary path]",
+        "journalBytesAtRead": 5618300,
+        "lastEvent": {
+          "id": "705c9a84-3b82-404f-ba3d-c2ec6d1bd1b7",
+          "type": "hook.end",
+          "timestamp": "2026-12-13T13:44:30.699Z"
+        },
+        "lastToolExecutionComplete": {
+          "id": "866f3ba1-7d25-4380-be91-0bb91d48e474",
+          "type": "tool.execution_complete",
+          "timestamp": "2026-12-13T12:08:26.358Z",
+          "toolCallId": "call_zyP4Enm0Lc5Oj2ePoq9sXQTU"
+        },
+        "matchingCanonicalCompletionsForShell93_100_105_106": [],
+        "observedShells": [
+          {
+            "shellId": 102,
+            "exit": 1,
+            "purpose": "Exact approved-delta RED"
+          },
+          {
+            "shellId": 103,
+            "exit": 0,
+            "purpose": "Exact approved-delta GREEN and invariants"
+          },
+          {
+            "shellId": 104,
+            "exit": 0,
+            "purpose": "git diff --check, stat and exact one-block diff"
+          },
+          {
+            "shellId": 105,
+            "exit": 0,
+            "purpose": "Validator, single signed checkpoint and return creation",
+            "command": "python -X utf8 -B [local temporary path] --checkpoint"
+          },
+          {
+            "shellId": 106,
+            "exit": 0,
+            "purpose": "Complete correction004 receipt read-only stdout; 9211 LF bytes, SHA256 5162dbbf217f7ffa6e9d7dc30f817b33e9f9a3aff5afdd73cac8f387c7093b24"
+          }
+        ],
+        "limit": "Shell IDs and tool results were observed in this conversation, but original003 shell93, its explicitly new reprint shell100, and correction004 shell105/106 do not have matching persisted canonical completions in the accessible journal. No alternative live canonical journal is established. Do not invent event attribution or conflate artifact hashes with canonical output/network hashes.",
+        "mutationBoundary": "No earlier receipt or journal rewritten; no signing retry or additional runtime change.",
+        "finalGitCommands": [
+          {
+            "command": "git --no-optional-locks rev-parse HEAD",
+            "exit": 0,
+            "stdout": "8994116ebbb7d5ecac4ead84af2ab4403ffe526e"
+          },
+          {
+            "command": "git --no-optional-locks rev-parse HEAD^{tree}",
+            "exit": 0,
+            "stdout": "d352a52758a13d117de87ce6d05693707b042e8f"
+          },
+          {
+            "command": "git --no-optional-locks status --porcelain=v1 --untracked-files=all",
+            "exit": 0,
+            "stdout": ""
+          },
+          {
+            "command": "git --no-optional-locks log -1 \"--format=%G? %GK\"",
+            "exit": 0,
+            "stdout": "G 9D94B9D311BD26A7"
+          }
+        ]
+      },
+      "actualHandoff": {
+        "eventId": "5f7edc65-ef69-470d-93b5-390c43875165",
+        "timestamp": "2026-12-13T13:45:32.107Z",
+        "fromSessionId": "a4edc3ca-53f4-4b54-80f5-38e3dceee0b9",
+        "sourceToolCallId": "call_qAif5rAMnju3MiVmEGFlWaE0",
+        "messageId": "4d45d7e6-55b8-45e1-ad90-09b42497e58e",
+        "actualBodyUtf8": {
+          "rawBytes": 2303,
+          "rawSha256": "ea6aafe1569075e09b19a940f13151dbf3b16061e2132e6ff1e0a7aeaa2d2973"
+        },
+        "actualTransformedEnvelopeUtf8": {
+          "rawBytes": 3619,
+          "rawSha256": "0cb4c340f21c6742906f19168b9052970ab536283b3d5c4c72523fc920f472af"
+        },
+        "hashDomain": "Actual data.content and transformedContent fields, not network bytes."
+      },
+      "canonicalControllerCapture": {
+        "kind": "Independent controller capture; NOT original author stdout or its event.",
+        "eventId": "e0eccefb-03d6-4bc2-91ac-5838418ba756",
+        "toolCallId": "call_ASTyab46PVMfNp8d3lRNeDzJ",
+        "startEventId": "f061254d-e9d8-4471-a6a3-6ad5d01daa48",
+        "shellId": "376",
+        "exitCode": 0,
+        "completedAt": "2026-12-13T13:51:56.289Z",
+        "returnedContentUtf8": {
+          "rawBytes": 3628,
+          "rawSha256": "60ad06a27055bdc17dcec56ab97150967a2d0a9352a09e37fd3a7a4b50967b2c"
+        },
+        "losslessRawArtifactContained": true,
+        "metadata": {
+          "captureKind": "New independent controller capture of a preserved author artifact, NOT the original author event.",
+          "capturingSessionId": "13642bc8-696a-4c1c-9798-49d651021b7a",
+          "sourceAuthorSessionId": "a4edc3ca-53f4-4b54-80f5-38e3dceee0b9",
+          "file": "w57-correction-004-provenance-observation.json",
+          "rawBytes": 2938,
+          "rawSha256": "6f288308329e3499c6391fc4b04bb9e8a02bf71a63e72e582b4bf5ce4466dbd3",
+          "originalAuthorStdoutAndAttemptHistory": "UNVERIFIED",
+          "qualification": "Original003's private-guard claim is corrected by the separately preserved 003-repair erratum. Author's shell100 was a NEW reprint, not original93. No file or Git mutation."
+        },
+        "hashDomain": "Unnormalized actual result.content UTF-8, including the controller metadata and footer."
+      },
+      "originalAuthorStdout": "UNVERIFIED",
+      "originalAttemptCountHistory": "UNVERIFIED; any counts inside the historical author record are author-reported."
+    }
+  },
+  "coordinatorProvenanceDispositions": [
+    {
+      "eventId": "fde1fa21-8659-484b-9d2e-955d2b775a0c",
+      "timestamp": "2026-12-13T13:49:30.486Z",
+      "fromSessionId": "c940353e-ef4e-43a2-98f8-f6fa3890de0d",
+      "sourceToolCallId": "toolu_01EJi4QmXC6ru6XMEVsWoGJg",
+      "messageId": "e25e844f-5aa5-4459-a24d-6ee01e44929a",
+      "actualBodyUtf8": {
+        "rawBytes": 867,
+        "rawSha256": "1a569995e48977ad4a20155180c448c3f743929ebca0e642225cfd75819f4621"
+      },
+      "actualTransformedEnvelopeUtf8": {
+        "rawBytes": 1987,
+        "rawSha256": "9f3bebfa896c5cd80fb3356d7b254679e2b24da9dcb2cfe38f476e5dcb309dd6"
+      },
+      "hashDomain": "Actual data.content and transformedContent fields, not network bytes.",
+      "actualDecisionBody": "Provenance disposition for author003: APPROVED as you describe, if author tool completions remain unavailable after the single post-004 check. Do the following:\n- Preserve the original raw returns, their hashes and the actual cross-session source-tool-call binding.\n- Independently capture those bytes in controller canonical stdout, labelled as a controller capture and not as the original author event.\n- Explicitly mark the original author stdout and attempt-count history for shell93 as UNVERIFIED.\n- If the author issues a fresh 003 reprint, label it as a reprint.\n\nNo mutation retry. The signed objects, exact-delta checks, author erratum/repair record and the retained learner's own exact-byte recheck and seal stay mandatory. The 003 erratum and the ae5b695c repair record are noted; with no runtime or commit change, nothing more is needed. Proceed with 004."
+    },
+    {
+      "eventId": "fd8e327a-13ce-4ec8-b488-23ffc5fcbbd0",
+      "timestamp": "2026-12-13T14:00:08.767Z",
+      "fromSessionId": "c940353e-ef4e-43a2-98f8-f6fa3890de0d",
+      "sourceToolCallId": "toolu_01ULgmNjkD4qL5So4iuSuh9S",
+      "messageId": "22f743b9-2cc0-44e2-90fb-8f47429fe166",
+      "actualBodyUtf8": {
+        "rawBytes": 585,
+        "rawSha256": "ac2583be7a5cd87142f4cc973d02c357742e14bdd0c512a267b41adbad5bf9ca"
+      },
+      "actualTransformedEnvelopeUtf8": {
+        "rawBytes": 1705,
+        "rawSha256": "be1620217f9c0221392dcd8ee6dfced4c55289d8e91070a19559c841edc79fe5"
+      },
+      "hashDomain": "Actual data.content and transformedContent fields, not network bytes.",
+      "actualDecisionBody": "Confirmed: the same boundary applies to 004 and to the 003 reprint (shell100).\n- Preserve the original 004 return (9211 B, sha 5162dbbf…) and the post-check observation (2938 B, sha 6f288308…).\n- Keep the actual handoff source call_qAif5rAMnju3MiVmEGFlWaE0.\n- Store controller captures labelled as captures.\n- Mark the original author stdout and attempt history for shells 93, 100, 105 and 106 as UNVERIFIED.\nNo mutation retry or semantic-review substitution. The signed 8994116e snapshot, exact-delta checks and the retained learner's exact-byte recheck and seal remain mandatory."
+    }
+  ],
+  "author004DispositionStatus": "Exact separate coordinator disposition recorded below.",
+  "controllerVerification": {
+    "schemaVersion": 1,
+    "wave": "W57",
+    "correction": "004",
+    "controllerVerified": true,
+    "exactRawRemovalBytes": 273,
+    "allOtherRawBytesUnchanged": true,
+    "twelveRetainedSpansUnchanged": true,
+    "contextSha256": "fa5bce8eb5f2cba4713c8ba6951b907ac44560a52949863832d13472c1cf0f5e",
+    "rawReturn": {
+      "rawBytes": 9211,
+      "rawSha256": "5162dbbf217f7ffa6e9d7dc30f817b33e9f9a3aff5afdd73cac8f387c7093b24"
+    },
+    "files": [
+      {
+        "path": "grammar/hearsay-naming-frames.json",
+        "gitBlob": "b2966498e4b483737a899bbb88bd2e386593382b",
+        "rawBytes": 250231,
+        "rawSha256": "ccded3dc0cdbf0ed2f391b21a8b05c75f3d2f61743c34296991b9a3b23f301bd"
+      },
+      {
+        "path": "articles/hearsay-naming-and-topic-frames.md",
+        "gitBlob": "af4aaa0b050bb6cd1d53c684fd53a4670bea8556",
+        "rawBytes": 20689,
+        "rawSha256": "104cb3e571dbcf312b30625549b334702187018ea4a6689c77e3cc67bcec396e"
+      },
+      {
+        "path": "articles/basis-field-and-viewpoint.md",
+        "gitBlob": "29d3e49d37c763286db769ee2e91d93d2c9c68c3",
+        "rawBytes": 19513,
+        "rawSha256": "3c5cc542f89900525737c2111f4345938dfc2a307f8ea0383d9c912ff78cbb9b"
+      }
+    ],
+    "counts": {
+      "exercises": 61,
+      "currentSpans": 363,
+      "sourceSpans": 365,
+      "acceptedStrings": 195,
+      "cuePartitions": 26,
+      "singletons": 17,
+      "wordLinks": 0
+    },
+    "immutableSourceClosureErrors": [],
+    "signatures": [
+      {
+        "revision": "a0ee606071c10505a1091e817224ccf64988b724",
+        "tree": "05ff7b8092c6f7c6b7014a04cb6aab8ecd7b1400",
+        "parent": "43c18b21f5841e924719df26e28e676986a92aef",
+        "signature": "G",
+        "key": "9D94B9D311BD26A7",
+        "verifyCommitExit": 0,
+        "coauthorVerified": true
+      },
+      {
+        "revision": "8994116ebbb7d5ecac4ead84af2ab4403ffe526e",
+        "tree": "d352a52758a13d117de87ce6d05693707b042e8f",
+        "parent": "a0ee606071c10505a1091e817224ccf64988b724",
+        "signature": "G",
+        "key": "9D94B9D311BD26A7",
+        "verifyCommitExit": 0,
+        "coauthorVerified": true
+      }
+    ],
+    "limits": [
+      "Original author stdout event and signing-attempt process history remain unverified; this is independent controller verification of returned files and signed Git objects.",
+      "Retained learner recheck and seal pending; no semantic acceptance."
+    ]
+  },
+  "controllerVerificationCanonical": {
+    "shellId": "373",
+    "exitCode": 0,
+    "completeEventId": "9cfee5ac-bd55-4729-b412-3f7bd46dc358",
+    "toolCallId": "call_gIpHmztEpKeFJ1NfDeQR1LKT",
+    "startEventId": "9d4e3e14-36fb-4f53-aa44-01006f1748d7",
+    "returnedContentUtf8": {
+      "rawBytes": 2491,
+      "rawSha256": "963aad8b81c7eb6239e494a0a26b8acca3ce87d89e893550ee85a5433a8f7ac1"
+    }
+  },
+  "controllerVerificationOriginal": {
+    "file": "w57-author-correction-004-verification.json",
+    "rawBytes": 2291,
+    "rawSha256": "7d037f7292bb732cf844643db5c6e86c39a5f653c316b75382211e70b75c57ca"
+  },
+  "controller003Verification": {
+    "shellId": "361",
+    "exitCode": 0,
+    "completeEventId": "45063229-1853-4d8c-a165-217721081fff",
+    "toolCallId": "call_wUzSW1NDOJcdMGHeU4VuwmYZ",
+    "startEventId": "b5dd4357-cebd-461f-ae35-da8f1479972f",
+    "returnedContentUtf8": {
+      "rawBytes": 212,
+      "rawSha256": "0558f965998d79742fa635fde7e4eaefee37b8b36df6a38304809fe9a90c0a2d"
+    },
+    "scope": "Exact five-field raw reconstruction from43c18b21; every other runtime byte and Japanese run unchanged; parent runtime equals reviewed192c1758."
+  },
+  "sourceAndScope": {
+    "sourceRevision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+    "initialBaseline": "b6329de4c0f024fee0f26ffdb5787c43ef8ae842",
+    "retainedReviewerId": "80330654-fe3b-48e9-b952-fe39164bbd01",
+    "runtimePaths": [
+      "grammar/hearsay-naming-frames.json",
+      "articles/hearsay-naming-and-topic-frames.md",
+      "articles/basis-field-and-viewpoint.md"
+    ],
+    "reviewSubject": "Combined signed snapshot, bound separately after signing; not either author's support-free tree."
+  },
+  "boundaries": [
+    "Controller stdout captures are independently observable but do not recover or replace the missing original author events.",
+    "Signed object identities, signatures, exact deltas and current closure are independently verified; author-reported attempt/process history remains UNVERIFIED.",
+    "Author shell100 was an explicitly new003 reprint, never original93.",
+    "No signing or mutation retry, journal rewrite, worker replacement or semantic-review substitution.",
+    "P01 is the exact coordinator-approved function segment, not #195 or a blanket auxiliary rule.",
+    "O01 remains optional and deferred; all earlier corrections and the bounded U01 ruling remain."
+  ],
+  "redactions": [
+    {
+      "pointer": "/authorRecords/003/authorReportedRecord/commands/2/command",
+      "reason": "Identifying local filesystem path",
+      "originalFieldUtf8": {
+        "rawBytes": 143,
+        "rawSha256": "38df3bb0ccce1dca14c2e651817d71e416a8a9a5ad06f1b1c5b6152f440f649a"
+      }
+    },
+    {
+      "pointer": "/authorRecords/004/authorReportedRecord/checks/exactDelta/command",
+      "reason": "Identifying local filesystem path",
+      "originalFieldUtf8": {
+        "rawBytes": 130,
+        "rawSha256": "d89884b26f447925fc36c1b1faba23b26b98cf7ad8dc5ae8d0450433a5e76836"
+      }
+    },
+    {
+      "pointer": "/authorRecords/004/authorReportedRecord/commands/4/command",
+      "reason": "Identifying local filesystem path",
+      "originalFieldUtf8": {
+        "rawBytes": 143,
+        "rawSha256": "38df3bb0ccce1dca14c2e651817d71e416a8a9a5ad06f1b1c5b6152f440f649a"
+      }
+    },
+    {
+      "pointer": "/authorRecords/004/authorReportedRecord/canonicalAttribution/observedJournal",
+      "reason": "Identifying local filesystem path",
+      "originalFieldUtf8": {
+        "rawBytes": 89,
+        "rawSha256": "cc4817271d57cac147df81a5a8dbd79e664dbb0dcc81b35cdccc75a60efb0753"
+      }
+    },
+    {
+      "pointer": "/authorRecords/004-observation/authorReportedRecord/journalPath",
+      "reason": "Identifying local filesystem path",
+      "originalFieldUtf8": {
+        "rawBytes": 89,
+        "rawSha256": "cc4817271d57cac147df81a5a8dbd79e664dbb0dcc81b35cdccc75a60efb0753"
+      }
+    },
+    {
+      "pointer": "/authorRecords/004-observation/authorReportedRecord/observedShells/3/command",
+      "reason": "Identifying local filesystem path",
+      "originalFieldUtf8": {
+        "rawBytes": 135,
+        "rawSha256": "a05cf3b54a6e9efb21f0049186d39f462cd38aeadabee138441098f04b915ff3"
+      }
+    }
+  ]
+}
