@@ -1,0 +1,208 @@
+{
+  "record": "W55 tooling freeze; no runtime authoring, learner acceptance or publication acceptance",
+  "baselineCommit": "89d2d3992c8d819f88fc499d391eee00b786cff3",
+  "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "toolingCommit": "cc753ac0ac16b48ac2227672e81a598852be4382",
+  "red": {
+    "command": "python -B -X utf8 -m unittest tools.test_w55_closure -q",
+    "toolCallId": "call_HlVohmrAbtTqumgZgwmzIdW9",
+    "completionEventId": "27ac8d0d-31f5-4582-94e2-3a438c49e05f",
+    "completedAt": "2026-12-13T07:20:07.548Z",
+    "exitCode": 1,
+    "canonicalReturnedContentUtf8Bytes": 17350,
+    "canonicalReturnedContentUtf8Sha256": "e969792c2cb725cda345bb7e60a03dde0e8224726e28a00233659017fc5a49fc",
+    "hashDomain": "Canonical tool.execution_complete result.content encoded as UTF-8, not the event wrapper or network bytes.",
+    "tests": 15,
+    "failures": 15,
+    "reason": "Required W55 checker functions did not exist."
+  },
+  "intermediate": {
+    "command": "python -B -X utf8 -m unittest tools.test_w55_closure -q",
+    "toolCallId": "call_JBBdzjwbIVys1q2QjpRU56jX",
+    "completionEventId": "395470d3-7984-4c43-9fe1-874f07324b21",
+    "completedAt": "2026-12-13T07:22:14.502Z",
+    "exitCode": 1,
+    "canonicalReturnedContentUtf8Bytes": 1949,
+    "canonicalReturnedContentUtf8Sha256": "e18156073fcacd9826d56264fac389172058c14a71fa8e62784c201c590ebbff",
+    "hashDomain": "Canonical tool.execution_complete result.content encoded as UTF-8, not the event wrapper or network bytes.",
+    "tests": 15,
+    "failures": 2,
+    "resolution": "Two fixture defects: shared dictionary alias invalidated the changed-byte negative case; the historical owner fixture omitted its already-accepted coverage/status fields. Fixtures were corrected without weakening production guards."
+  },
+  "immutableOwnerFinding": {
+    "initial": {
+      "command": "python -B -X utf8 -",
+      "toolCallId": "call_djA8FWQbJyyxIifYFLjHDHJO",
+      "completionEventId": "bc067e10-df99-4ba0-9cc6-55ddd50a96b8",
+      "completedAt": "2026-12-13T07:26:18.047Z",
+      "exitCode": 1,
+      "canonicalReturnedContentUtf8Bytes": 129,
+      "canonicalReturnedContentUtf8Sha256": "53e48e54e56e04fbc6784c8824ec928cfaf38d426b40b53c7277f054ae603513",
+      "hashDomain": "Canonical tool.execution_complete result.content encoded as UTF-8, not the event wrapper or network bytes.",
+      "reason": "Real EN owner URLs contain heading fragments; exact URL equality did not count their two target-file links."
+    },
+    "reproduced": {
+      "command": "python -B -X utf8 -m unittest tools.test_w55_closure.W55ImmutableScope.test_exact_two_wrappers_include_a_multiline_label -q",
+      "toolCallId": "call_KqFQ04JDNlW3yMkZmKdzrVLJ",
+      "completionEventId": "7c77bbc8-c003-4d8f-8cf1-d720f774e6cc",
+      "completedAt": "2026-12-13T07:26:53.572Z",
+      "exitCode": 1,
+      "canonicalReturnedContentUtf8Bytes": 1180,
+      "canonicalReturnedContentUtf8Sha256": "50608e62961ecc6c4860bafde29d018d56d683c111487d09844ba6baf7b0796f",
+      "hashDomain": "Canonical tool.execution_complete result.content encoded as UTF-8, not the event wrapper or network bytes.",
+      "tests": 1,
+      "failures": 1
+    },
+    "resolution": "Count source links by file target before #fragment. RU wrappers remain exactly the approved two bare-file links and must reverse to baseline bytes."
+  },
+  "green": {
+    "command": "python -B -X utf8 -m unittest tools.test_w39_closure tools.test_w45_closure tools.test_w49_closure tools.test_w51_closure tools.test_w55_closure -q",
+    "toolCallId": "call_QNHHwdMOI6l3KmI6O8CR79Mg",
+    "completionEventId": "df015aea-12bc-4db7-bf82-8ab75b23b5b6",
+    "completedAt": "2026-12-13T07:27:14.173Z",
+    "exitCode": 0,
+    "canonicalReturnedContentUtf8Bytes": 306,
+    "canonicalReturnedContentUtf8Sha256": "f6fe779bdcf94866e4f20850d4724478e4ac2be2772590ccd867563127d73d65",
+    "hashDomain": "Canonical tool.execution_complete result.content encoded as UTF-8, not the event wrapper or network bytes.",
+    "tests": 91,
+    "failures": 0,
+    "summary": "Ran 91 tests in 0.074s\n\nOK"
+  },
+  "hermeticRun": {
+    "command": "python -B -X utf8 -",
+    "toolCallId": "call_QNHHwdMOI6l3KmI6O8CR79Mg",
+    "completionEventId": "df015aea-12bc-4db7-bf82-8ab75b23b5b6",
+    "completedAt": "2026-12-13T07:27:14.173Z",
+    "exitCode": 0,
+    "canonicalReturnedContentUtf8Bytes": 306,
+    "canonicalReturnedContentUtf8Sha256": "f6fe779bdcf94866e4f20850d4724478e4ac2be2772590ccd867563127d73d65",
+    "hashDomain": "Canonical tool.execution_complete result.content encoded as UTF-8, not the event wrapper or network bytes.",
+    "tests": 15,
+    "failures": 0,
+    "errors": 0,
+    "stdin": "import os,unittest\nos.environ['PATH']=''\nsuite=unittest.defaultTestLoader.loadTestsFromName('tools.test_w55_closure')\nresult=unittest.TextTestRunner(verbosity=1).run(suite)\nprint('W55_HERMETIC_WITHOUT_GIT',result.testsRun,'tests',len(result.failures),'failures',len(result.errors),'errors')\nraise SystemExit(not result.wasSuccessful())\n",
+    "summary": "W55_HERMETIC_WITHOUT_GIT 15 tests 0 failures 0 errors"
+  },
+  "preflightCorrections": [
+    {
+      "command": "python -B -X utf8 [local temporary path]",
+      "toolCallId": "call_VWcWfdrGu027km5aryj4ldhD",
+      "completionEventId": "f18e41ab-45a5-447d-94fd-a598800fee32",
+      "completedAt": "2026-12-13T07:27:37.462Z",
+      "exitCode": 1,
+      "canonicalReturnedContentUtf8Bytes": 734,
+      "canonicalReturnedContentUtf8Sha256": "27641775d4fcd723e30157ea6cf168f62793f74c3dacd1d220b5628966fcdc8e",
+      "hashDomain": "Canonical tool.execution_complete result.content encoded as UTF-8, not the event wrapper or network bytes.",
+      "resolution": "Private path scan falsely treated the tail of https:/ as a drive prefix. Added a left boundary and positive Windows/UNC/POSIX plus negative HTTPS controls."
+    },
+    {
+      "command": "python -B -X utf8 [local temporary path]",
+      "toolCallId": "call_I6crk5ImEcaST5rySWlQ0ADi",
+      "completionEventId": "ea87555a-aa1c-4705-b841-c1f52c829bf4",
+      "completedAt": "2026-12-13T07:27:59.868Z",
+      "exitCode": 1,
+      "canonicalReturnedContentUtf8Bytes": 1121,
+      "canonicalReturnedContentUtf8Sha256": "e887963490f974b79ffbc35a68bd1062dd2d0774efec40a477ff6a0c841a1d54",
+      "hashDomain": "Canonical tool.execution_complete result.content encoded as UTF-8, not the event wrapper or network bytes.",
+      "resolution": "Public issue body and author brief were created with CRLF. Normalized just those named files to LF, then remeasured them; no content rewrite."
+    }
+  ],
+  "immutableSourcePreflight": {
+    "command": "python -B -X utf8 [local temporary path]",
+    "toolCallId": "call_LCdXPu9nCREoqFnKKuQKN4yE",
+    "completionEventId": "0aa59ea6-2c7b-4d97-b731-6eb0366aed83",
+    "completedAt": "2026-12-13T07:28:17.889Z",
+    "exitCode": 0,
+    "canonicalReturnedContentUtf8Bytes": 1608,
+    "canonicalReturnedContentUtf8Sha256": "0492a5aa35c94b8abc06abb8191cc4b4acdef436787576a94b97249d7897638d",
+    "hashDomain": "Canonical tool.execution_complete result.content encoded as UTF-8, not the event wrapper or network bytes.",
+    "sourceBindingsChecked": 3,
+    "ownerWrapperOccurrences": 2,
+    "externalLinks": 15,
+    "omittedArticleOccurrences": 7,
+    "articleSourceLines": 256,
+    "runtimeFilesWritten": []
+  },
+  "committedSourcePreflight": {
+    "command": "python -B -X utf8 docs\\translation-batches\\w55-closure-check.py --preflight --revision HEAD",
+    "toolCallId": "call_xfwNqJ3gRxyoVFPULqMBz4K7",
+    "completionEventId": "bab556e0-eef5-45b7-b9db-7a44e4fc58e6",
+    "completedAt": "2026-12-13T07:28:41.545Z",
+    "exitCode": 0,
+    "canonicalReturnedContentUtf8Bytes": 3279,
+    "canonicalReturnedContentUtf8Sha256": "197bad6447a0e67be45cea8ac51758500d7b54e2972d480bad506bfb8bb8284d",
+    "hashDomain": "Canonical tool.execution_complete result.content encoded as UTF-8, not the event wrapper or network bytes.",
+    "revision": "cc753ac0ac16b48ac2227672e81a598852be4382",
+    "errors": [],
+    "sourceCounts": {
+      "exercises": 62,
+      "spans": 265,
+      "constructions": 17,
+      "relationships": 8,
+      "groups": 8,
+      "cuePartitions": 57,
+      "singletons": 56,
+      "extraCorrectOptions": 0,
+      "acceptedAnswers": 161,
+      "ordinaryOptions": 138,
+      "next": 8
+    },
+    "verifiedLedger": false
+  },
+  "pathHygiene": {
+    "scannedPaths": [
+      "docs/translation-batches/w55-closure-check.py",
+      "docs/translation-batches/w55-grammar-scope.json",
+      "docs/translation-batches/w55-span-changes.json",
+      "tools/test_w55_closure.py"
+    ],
+    "introducedFlags": [],
+    "limit": "Bounded filesystem-path-pattern scan, not a security audit."
+  },
+  "bindings": {
+    "docs/translation-batches/w55-closure-check.py": {
+      "rawBytes": 26217,
+      "rawSha256": "25761c507323554007fbfd252809a6e45b17e2e92385d53d018e9b3867e85492",
+      "CRLF": 0
+    },
+    "docs/translation-batches/w55-grammar-scope.json": {
+      "rawBytes": 27543,
+      "rawSha256": "385c006573122745df236241c93c655f6f084712f2f6122db556a8804c055cb2",
+      "CRLF": 0
+    },
+    "docs/translation-batches/w55-span-changes.json": {
+      "rawBytes": 48,
+      "rawSha256": "85569759eceab63224f25443c8cdeb205e91740f78af01a23cd3f60422c4f3aa",
+      "CRLF": 0
+    },
+    "tools/test_w55_closure.py": {
+      "rawBytes": 21056,
+      "rawSha256": "8e41d3b76f0d5090242c2e88dff83c7f78c9c03974c1cf577dee04bf137b81aa",
+      "CRLF": 0
+    }
+  },
+  "issueBody": {
+    "location": "[local temporary path]",
+    "rawBytes": 3540,
+    "rawSha256": "1352e49a398206bdc402f8ea0b876ab63b675fa4574a10b2b179b202287529dd",
+    "CRLF": 0
+  },
+  "authorBrief": {
+    "location": "[local temporary path]",
+    "rawBytes": 4743,
+    "rawSha256": "be972bc3ff99e1b391218ecdbfefc8acb0a983072b6ba1b256ab2cf656acabb9",
+    "CRLF": 0
+  },
+  "authorGate": "Tooling/body ready; handoff to parent precedes the one-author launch.",
+  "learnerGate": "Awaiting parent W53 technical-reviewer completion signal.",
+  "adoptionGate": "Independent exact-byte acceptance; reconcile on actual main and record publication baseline.",
+  "runtimeFilesAuthored": 0,
+  "spanExceptionsApproved": 0,
+  "limits": [
+    "Only W55 and four directly related inherited helper suites ran, not the full project suite.",
+    "Pure mechanical guards do not establish Russian semantic correctness or absence of disclosure.",
+    "The committed-source preflight does not exercise a full authored-candidate or adoption snapshot yet.",
+    "No learner/technical review, actual-reader/device test, paid media or publication occurred.",
+    "Historical checkers were not changed; the independent review pin remains absent and adoption must reject it."
+  ]
+}
