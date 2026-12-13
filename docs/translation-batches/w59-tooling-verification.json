@@ -1,0 +1,231 @@
+{
+  "schemaVersion": 1,
+  "wave": "W59",
+  "stage": "tooling-only",
+  "issue": 254,
+  "recordedAt": "2026-12-13",
+  "testedCommit": "c03e945debe11ca8c3c48d46c403f1f16c82af6c",
+  "testedTree": "af4485141404d31a900891845bfb0eb3a7598433",
+  "baselineCommit": "1e036f0c95f55d5ebec6dffeece0ee0459e23f30",
+  "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "snapshotBoundary": "The signed tested commit contains the checker, tests, scope, empty span registry and initial takeover record. This receipt and the takeover link to it are later documentation only. No self-referential commit or tree is claimed.",
+  "testedFiles": [
+    {
+      "path": "docs/translation-batches/w59-closure-check.py",
+      "bytes": 42411,
+      "rawSha256": "9bd207d2611c35f57852e64494ef93b4ee319df4761530a74dad650c28b3ab37"
+    },
+    {
+      "path": "tools/test_w59_closure.py",
+      "bytes": 49070,
+      "rawSha256": "b254421f670d2bf5c675ecb9ac6ef6889862fad68c9fd133522ecb1c13813fcb"
+    },
+    {
+      "path": "docs/translation-batches/w59-grammar-scope.json",
+      "bytes": 50758,
+      "rawSha256": "d0b776c56868acfdd07b1307de6401b679c41c06d34ee4d82e57ca13106117e0"
+    },
+    {
+      "path": "docs/translation-batches/w59-span-changes.json",
+      "bytes": 120,
+      "rawSha256": "32bb8ee9ef68c248c897c6df11bcedf6eeef52d4958e26ee8857e132da88a021"
+    },
+    {
+      "path": "docs/translation-batches/w59-handoff.md",
+      "bytes": 11582,
+      "rawSha256": "5e9ee968dd1ac746fde8fb04c65aac26e5073b0a3920e760b40ae5633792607c"
+    }
+  ],
+  "commands": [
+    {
+      "argv": ["git", "diff", "--cached", "--check"],
+      "exitCode": 0,
+      "atTree": "af4485141404d31a900891845bfb0eb3a7598433"
+    },
+    {
+      "argv": ["git", "write-tree"],
+      "exitCode": 0,
+      "stdout": "af4485141404d31a900891845bfb0eb3a7598433\n"
+    },
+    {
+      "argv": ["python", "-X", "utf8", "-B", "-m", "unittest", "discover", "-s", "tools", "-p", "test_w59_closure.py"],
+      "exitCode": 0,
+      "testsRun": 27,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "logBytes": 131,
+      "logSha256": "e29f8610134e256a8405384911e9a9c80f6e8e745b55e04d78f3af137d492026"
+    },
+    {
+      "argv": [
+        "python", "-X", "utf8", "-B", "-c",
+        "import sys, unittest, json\nfrom unittest.mock import patch\nsys.path.insert(0, \"tools\")\nwith patch(\"subprocess.Popen\", side_effect=AssertionError(\"real subprocess forbidden in hermetic tests\")):\n    suite = unittest.defaultTestLoader.loadTestsFromNames([\"test_w53_closure\", \"test_w59_closure\"])\n    result = unittest.TextTestRunner(stream=sys.stdout, verbosity=2).run(suite)\nprint(json.dumps({\"testsRun\": result.testsRun, \"failures\": len(result.failures), \"errors\": len(result.errors), \"skips\": len(result.skipped)}))\nraise SystemExit(not result.wasSuccessful())\n"
+      ],
+      "exitCode": 0,
+      "testsRun": 49,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "subprocessDeniedBeforeTestImports": true,
+      "logBytes": 9086,
+      "logSha256": "08c49886df1bb9f21de885463b57f16fe5c66890df6f8e890b5a3d36bf8d5e58"
+    },
+    {
+      "argv": [
+        "python", "-X", "utf8", "-B", "docs\\translation-batches\\w59-closure-check.py",
+        "--preflight", "--tree", "af4485141404d31a900891845bfb0eb3a7598433",
+        "--output", "[local temporary path]\\w59-tooling-preflight-tree-001.json"
+      ],
+      "exitCode": 0,
+      "resultBytes": 1574,
+      "resultRawSha256": "a5187ef5e544f28f9940595f31f3913415b6b27b86e6745cdea8661b90340876",
+      "snapshotKind": "tree",
+      "candidateAncestryChecked": false,
+      "verifiedContract": true,
+      "verifiedLedger": false,
+      "errors": []
+    },
+    {
+      "argv": [
+        "git", "commit", "-S",
+        "-m", "Prepare W59 quantity grammar contract and closure tooling",
+        "-m", "Freeze the six-file scope and source evidence; retain explicit W57 authoring and review gates. No runtime content is changed.",
+        "-m", "Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>"
+      ],
+      "exitCode": 0,
+      "commit": "c03e945debe11ca8c3c48d46c403f1f16c82af6c",
+      "treeEqualsTestedTree": true
+    },
+    {
+      "argv": ["git", "verify-commit", "HEAD"],
+      "resolvedHead": "c03e945debe11ca8c3c48d46c403f1f16c82af6c",
+      "exitCode": 0
+    },
+    {
+      "argv": [
+        "python", "-X", "utf8", "-B", "docs\\translation-batches\\w59-closure-check.py",
+        "--preflight", "--revision", "c03e945debe11ca8c3c48d46c403f1f16c82af6c",
+        "--output", "[local temporary path]\\w59-tooling-preflight-commit-001.json"
+      ],
+      "exitCode": 0,
+      "resultBytes": 1613,
+      "resultRawSha256": "2e8028435ac5ed169431d3e73f629191b9d8eac01e1eb68e335281fc60fa4af3",
+      "snapshotKind": "commit",
+      "candidateAncestryChecked": true,
+      "verifiedContract": true,
+      "verifiedLedger": false,
+      "errors": []
+    },
+    {
+      "argv": ["gh", "api", "--hostname", "github.com", "repos/stop-cran/learning-japanese-ru/issues/254"],
+      "exitCode": 0,
+      "url": "https://github.com/stop-cran/learning-japanese-ru/issues/254",
+      "state": "open",
+      "author": "stop-cran",
+      "bodyBytes": 5443,
+      "bodyRawSha256": "4ee29f9f7b19099b9cbb25695a8dc00d3935a14cd24460ed44bb9cf283516751",
+      "bodyCRLF": 0
+    }
+  ],
+  "signature": {
+    "localStatus": "G",
+    "fingerprint": "D4C9A275A218AF747B787AFA9D94B9D311BD26A7",
+    "key": "9D94B9D311BD26A7",
+    "githubVerification": null,
+    "pushed": false
+  },
+  "byteDomains": {
+    "commands": "Argument arrays reproduce the executed commands; only local output directories are replaced by the approved [local temporary path] placeholder.",
+    "testLogs": "Raw child-process stdout bytes followed by raw stderr bytes, captured before decoding. These hashes are not canonical tool-return or network-payload hashes. Private original logs are retained; elapsed times can change on rerun.",
+    "preflightResults": "Raw bytes of the checker-written JSON file, not its console wrapper.",
+    "sourceAndWorkingBytes": "The five tested files are LF-only and were checked raw-equal between working files and staged blobs before the tests and commit."
+  },
+  "developmentHistory": [
+    {
+      "phase": "initial-red",
+      "testsRun": 15,
+      "failures": 15,
+      "errors": 0,
+      "exitCode": 1,
+      "reason": "The fifteen requested W59 behaviors did not yet exist."
+    },
+    {
+      "phase": "initial-green",
+      "testsRun": 15,
+      "failures": 0,
+      "errors": 0,
+      "exitCode": 0
+    },
+    {
+      "phase": "snapshot-red",
+      "testsRun": 27,
+      "failures": 12,
+      "errors": 0,
+      "exitCode": 1,
+      "reason": "Immutable snapshot, gate, ledger and attribution controls were not yet implemented."
+    },
+    {
+      "phase": "fixture-correction",
+      "remainingFailures": 1,
+      "reason": "The test factory omitted required vocabulary schemaVersion: 1. A read-only comparison with the pinned source and unchanged validator isolated the fixture defect. Only the fixture was corrected."
+    },
+    {
+      "phase": "support-inventory-red",
+      "testsRun": 27,
+      "failures": 2,
+      "errors": 0,
+      "exitCode": 1,
+      "reason": "Extra source bindings and binary/nested support paths were not rejected yet."
+    },
+    {
+      "phase": "support-inventory-green",
+      "testsRun": 27,
+      "failures": 0,
+      "errors": 0,
+      "exitCode": 0
+    }
+  ],
+  "sourceCounts": {
+    "sets": 3,
+    "exercises": 64,
+    "spans": 621,
+    "vocabularyObjects": 64,
+    "wordLinks": 0,
+    "constructions": 18,
+    "relationships": 9,
+    "groups": 9,
+    "ordinaryOptions": 128,
+    "extraCorrectBranches": 0,
+    "acceptedOccurrences": 136,
+    "sumPerSetDistinctAccepted": 37,
+    "globalDistinctAccepted": 29,
+    "sumPerSetCuePartitions": 22,
+    "globalDistinctCues": 21,
+    "singletonCues": 16,
+    "next": 0
+  },
+  "pathHygiene": {
+    "scope": "All lines in the five tested Git blobs listed above.",
+    "patterns": {
+      "windowsDriveAbsolute": "(?<!\\w)[A-Za-z]:[\\\\/]",
+      "unixUserOrTemporaryRoot": "/(?:Users|home|mnt|tmp|private)/",
+      "fileUrl": "file://"
+    },
+    "introducedFlags": [],
+    "limits": "Only these filesystem-path patterns were checked; this is not a general secret or personal-data audit. Branch names are not treated as filesystem paths."
+  },
+  "remainingGates": {
+    "runtime": ["w57LearnerAcceptedTree"],
+    "learner": ["w57LearnerAcceptedTree", "w57TechnicalClearedTree"],
+    "ledger": ["w57LearnerAcceptedTree", "w57TechnicalClearedTree", "w57MergeCommit", "publicationBaselineCommit"]
+  },
+  "limits": [
+    "Only the W59 module and related W53 regression module were run: 27 and 49 tests respectively, not the entire repository suite.",
+    "Preflight verifies the source contract and tooling boundary, not Russian semantic acceptance.",
+    "No W59 author or reviewer has started. No W59 runtime content, ledger adoption, manifest generation or runtime budget check exists at this snapshot.",
+    "The configured authoring baseline remains 1e036f0c; observing the later W55 merge does not silently rebase this branch.",
+    "Fragment checks concern repository navigation integrity in GitHub rendering, not Android anchor support or device behavior.",
+    "No push, pull request or publication was performed by this controller."
+  ]
+}

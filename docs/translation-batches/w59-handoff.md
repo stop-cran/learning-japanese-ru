@@ -8,6 +8,8 @@ This is a tooling-only snapshot. No W59 author or reviewer has started, no Russi
 
 The durable contract is [w59-grammar-scope.json](w59-grammar-scope.json), the checker is [w59-closure-check.py](w59-closure-check.py), and the empty exception registry is [w59-span-changes.json](w59-span-changes.json). Tests are in `tools/test_w59_closure.py`. These records contain the scope needed for another PC; private intake files are not execution prerequisites. Private English-source concern notes remain private and are not accepted exception decisions.
 
+The tooling was signed in `c03e945debe11ca8c3c48d46c403f1f16c82af6c`, with its tree raw-equal to the tested `af4485141404d31a900891845bfb0eb3a7598433`. The [tooling verification record](w59-tooling-verification.json) preserves exact commands, exit codes, byte domains, local signature verification, the 27-case W59 run and the 49-case hermetic W53/W59 run. Tree and commit preflights passed the contract only; they explicitly leave authoring, learner and adoption gates blocked. This receipt is not an independent technical review or learner acceptance.
+
 Tooling is based on RU `1e036f0c95f55d5ebec6dffeece0ee0459e23f30`. W55 has since merged in #253 at `2cf9fa7238659d13c594265ebc6eb0ca080ab954`, tree `d37e2f611d6485d6857cc1b7254d9685970a1002`. All three W55 runtime files match the intake's reconciled tree `d3dd15d8b123fb4284c831bdbdc6da3b9ef59bf0`. The projection therefore adds only W57's authored tree `14edbcc6376c368773717f25b6d4b5f7b8834af0` to that main. W57 learner acceptance and technical clearance have **not** been signaled at this snapshot.
 
 ## Resume safely
