@@ -1,0 +1,165 @@
+{
+  "batch": "W46",
+  "reviewSnapshot": "46314aa0789a91b424acd81cda83c8c993fc201d",
+  "decisionsRevision": "e6d08a872eb82b25598da0c17fd705e275852ede",
+  "fixedSource": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "w46Base": "8ded5ad6697db2f3cc88976502a644bb5448be63",
+  "acceptedTitlePool": "af6ee676f8f607293617b39214309da1d1c083dc",
+  "reviewerSessionId": "b8ccc022-e93f-4107-bd06-0f49b0ad6f40",
+  "reviewerModel": "Auto mode; concrete model not identified",
+  "verdict": "complete-assigned-review-not-acceptance",
+  "verdicts": {
+    "correctness": "UNVERIFIED",
+    "coverage": "CLEAN",
+    "russianComprehensibility": "CLEAN",
+    "japaneseMeaningPreservation": "CLEAN"
+  },
+  "additionalFacets": {
+    "titlePoolAnswerSafety": "UNVERIFIED",
+    "sourcePresenceAdaptations": "CLEAN",
+    "wrapperPlacements": "CLEAN",
+    "strokeRawIdentity": "CLEAN",
+    "unchangedWordProse": "NOT_REVIEWED"
+  },
+  "counts": {
+    "newWholeLessons": 34,
+    "wrapperOwners": 32,
+    "wrapperPlacements": 32,
+    "reviewedPaths": 66,
+    "verifiedAssets": 34,
+    "acceptedTitlePool": 1232,
+    "titlePairFindingCandidates": 1
+  },
+  "acceptanceIssued": false,
+  "runtimeEdited": false,
+  "reviewedPaths": [
+    "kanji/乏.md", "kanji/亜.md", "kanji/沖.md", "kanji/炎.md", "kanji/狭.md",
+    "kanji/症.md", "kanji/癖.md", "kanji/盾.md", "kanji/睡.md", "kanji/碁.md",
+    "kanji/磁.md", "kanji/礎.md", "kanji/秀.md", "kanji/稼.md", "kanji/穀.md",
+    "kanji/穏.md", "kanji/穫.md", "kanji/紀.md", "kanji/紫.md", "kanji/紺.md",
+    "kanji/絹.md", "kanji/継.md", "kanji/綱.md", "kanji/縄.md", "kanji/縛.md",
+    "kanji/縦.md", "kanji/織.md", "kanji/翻.md", "kanji/翼.md", "kanji/耗.md",
+    "kanji/胡.md", "kanji/腐.md", "kanji/臨.md", "kanji/臭.md",
+    "words/世紀.md", "words/優秀.md", "words/収穫.md", "words/基礎.md",
+    "words/沖.md", "words/消耗.md", "words/炎.md", "words/狭い.md",
+    "words/症状.md", "words/癖.md", "words/睡眠.md", "words/矛盾.md",
+    "words/碁.md", "words/磁石.md", "words/稼ぐ.md", "words/穀物.md",
+    "words/穏やか.md", "words/紫.md", "words/紺.md", "words/組織.md",
+    "words/絹.md", "words/継続.md", "words/綱.md", "words/縄.md",
+    "words/縛る.md", "words/縦.md", "words/翻訳.md", "words/翼.md",
+    "words/胡椒.md", "words/腐る.md", "words/臨時.md", "words/臭い.md"
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "low",
+      "facet": "quiz-answer disambiguation",
+      "status": "unresolved",
+      "owner": "秀",
+      "value": "勝",
+      "locations": ["kanji/秀.md:3,23,34", "kanji/勝.md:3,24,37"],
+      "titles": {
+        "秀": "выдающийся; превосходный",
+        "勝": "побеждать; превосходить"
+      },
+      "evidence": "Fixed source d63eadf:kanji/秀.md:23,34 gives 秀でる as excel/surpass/be superior; accepted-pool kanji/勝.md:24,37 gives 勝る as surpass/outweigh. The Japanese sense overlap is direct; the Russian adjective/verb distinction reduces certainty.",
+      "recommendedDisposition": "Coordinator to assess a symmetric direct quiz exclusion; reviewer did not add or approve a guard.",
+      "limitations": "Ordinary quiz incidence, answer acceptance behavior, and runtime presentation were not tested.",
+      "confidence": "medium"
+    }
+  ],
+  "screenedPairs": [
+    {"pair": "乏-欠", "disposition": "no-confirmed-collision", "basis": "«скудный; недостаточный» versus «нехватка; пробел»; related shortage concepts, but no direct title equivalence."},
+    {"pair": "乏-貧", "disposition": "qualified-residual", "basis": "The lesson notes financial-hardship overlap; titles «скудный; недостаточный» and «бедный; испытывающий нужду» differ in what is described. Ordinary quiz necessity remains unverified."},
+    {"pair": "乏-少", "disposition": "no-confirmed-collision", "basis": "«скудный» versus «мало; немного»; amount is related but not synonymous."},
+    {"pair": "睡-夢", "disposition": "no-confirmed-collision", "basis": "New title uses verbs «спать; дремать»; accepted title is noun «сон; мечта»."},
+    {"pair": "沖-登", "disposition": "no-confirmed-collision", "basis": "Skyward «взмывать ввысь» versus «подниматься; взбираться»."},
+    {"pair": "礎-由", "disposition": "no-confirmed-collision", "basis": "Foundation/cornerstone versus cause/grounds; the Russian polysemy of «основание» is noted, but full titles and taught contexts differ."},
+    {"pair": "秀-勝", "disposition": "unresolved-finding-F1", "basis": "Shared Japanese surpass/superior sense; differing Russian parts of speech do not fully settle answer safety."},
+    {"pair": "穏-軟", "disposition": "no-confirmed-collision", "basis": "Calm/peaceful/moderate versus soft/pliant."},
+    {"pair": "狭-込", "disposition": "no-confirmed-collision", "basis": "Adjective «тесный» versus verbs «тесниться; входить внутрь»."},
+    {"pair": "礎-玉", "disposition": "no-confirmed-collision", "basis": "Whole phrase «краеугольный камень; фундамент» versus «драгоценный камень; шар»; shared noun does not establish a shared character meaning."},
+    {"pair": "綱-厚", "disposition": "no-confirmed-collision", "basis": "Whole phrase «толстый канат» versus «толстый; сердечный»; modifier alone is not the full answer."},
+    {"pair": "綱-太", "disposition": "no-confirmed-collision", "basis": "Whole phrase «толстый канат» versus «толстый; полный»; 太い can describe a rope, but 太 does not mean 綱/rope."}
+  ],
+  "findingDispositions": [
+    {"findingId": "F1", "status": "unresolved"}
+  ],
+  "toolChecks": [
+    {
+      "command": "python -X utf8 -B tools\\validate.py",
+      "exitCode": 0,
+      "result": "0 error(s)"
+    },
+    {
+      "command": "python -X utf8 -B docs\\translation-batches\\w46-closure-check.py --revision 46314aa0789a91b424acd81cda83c8c993fc201d --decisions-revision e6d08a872eb82b25598da0c17fd705e275852ede --base af6ee676f8f607293617b39214309da1d1c083dc",
+      "exitCode": 0,
+      "result": {
+        "objects": 100,
+        "errors": [],
+        "verifiedLedger": false,
+        "omittedOptionalLinks": [51, 26],
+        "omittedQuizExclusions": [42, 23],
+        "omittedQuizReadings": [3, 2]
+      }
+    }
+  ],
+  "verifiedAssets": {
+    "strokes/乏.json": "d73dc9f37e61cc91e6a8319b9d26dc84583ef2294084912cddc0594076e7bdab",
+    "strokes/亜.json": "870beeadaebf58d083dad9d795e1371ed8808787169de96acc42472df2ebfff1",
+    "strokes/沖.json": "fe2536579196239d857655c678b40971684c21bb264a4df496bfc01e3585e594",
+    "strokes/炎.json": "ed6b3c1dcad529be9003275a1cf6ad34f6ab0975f6f6d5bc62c859d69e0b160d",
+    "strokes/狭.json": "680894d97bbf074d7b936b15fdedffe0b84d18e14bae1c124748c31037b7e80e",
+    "strokes/症.json": "193142fac5ccec8584eac2a8cef5f209489480502fea6016f62b4700e6d04f8a",
+    "strokes/癖.json": "e0895e88a6109bca854c40271852135a12f4d86c9c22ed3cbcb917d797c8f57a",
+    "strokes/盾.json": "aa08f41cacc789085cd3f56d2337796e386685507ba5b3d6752e31c139ae255a",
+    "strokes/睡.json": "059e46a7e73656fab946e11775c7600a9254a679245bb23a4d05650f63cbd95f",
+    "strokes/碁.json": "253ef0048c9e676424e8a61e408e3746203487aa87d4dad5ec84515b7dab0d94",
+    "strokes/磁.json": "681a77e4c6285111268e1d39c10313613a47b91f01958bcb4d2f53baa9a4a9de",
+    "strokes/礎.json": "97d9c0fad5715cb00360ca6d3f8bb2a0b8abe3498c43b8abbc6b3e369983e82b",
+    "strokes/秀.json": "03405d0640f38180e8aea8040f3dc0be7fb7bc1d37a892931307b37fb37a0266",
+    "strokes/稼.json": "28a09845effd501d7e778ca7ce9ced0b2ff61b80ba1177e1b4a3889289a8169f",
+    "strokes/穀.json": "190a4c43009c8f5de27057c68b395cfe97b485297436952f8b195176bc03b971",
+    "strokes/穏.json": "0125eac4281e35382b06d8e6a50e1cee975324e7b1d0f8d34e663e42c4ecf588",
+    "strokes/穫.json": "29a8f2d6c93d148dbce836936d21a2b90ad5c67e8c5da00309898ec73d75818c",
+    "strokes/紀.json": "e049afd9e90c84fd3c85ec9513a092b9fef19661d1a65e941e3970ec7fc61a56",
+    "strokes/紫.json": "642dff22e554b1b22cfdb4082da9158720ae5c8d108721bd3cc30f7bc1192161",
+    "strokes/紺.json": "fdaca21c41c610755fd2ae26547a7081d92c3e49c4f5e27853ee1fa4ef9cd9d5",
+    "strokes/絹.json": "ecf91052376b5c827c2fb84c64ca3f6eec874d1af51e347f8eebbf118bd95ba3",
+    "strokes/継.json": "9341fb2810ef126511ad486da7a02d26751a3eb226dc2db4b9459a59b07b0033",
+    "strokes/綱.json": "e8a79335d3e9c7dfdb9f2a9e9a754b977e489312c233d0cbc966178b2bc377ae",
+    "strokes/縄.json": "2c8385fc556e20b050d5094e623b821fc6b1119cfd6d9ea0e02f82637861f0e5",
+    "strokes/縛.json": "0b977cf5cf7a02553d436341f89071706e2e4a40f7aae53110895e544951a07c",
+    "strokes/縦.json": "e64c64e5c2b974ebed0e016bc1bacc321d56883102ccdb0ae4c50bedd09df4e5",
+    "strokes/織.json": "2291d987aa389166cf90e4df75930d3fc4e74c70516ddb11cfde4f42fc276fb5",
+    "strokes/翻.json": "dae59efd43115f18406dc28d0b20b7aef3e52fe1ca71b2edc5520eafe727c502",
+    "strokes/翼.json": "f2e76beebf3092c2f548d692221923eb29c43e3656bfb500e553a52bcf94231c",
+    "strokes/耗.json": "547e760fb2255ab4ec729b2505d175d2550c4bf96d5c1c4d82bb18be7f7e80e1",
+    "strokes/胡.json": "ab183c9eb0133f071276defb5d323ea81ceed6efaaf2dc9170907e36079594e5",
+    "strokes/腐.json": "ba1a62e8b777a46f40d7b9358b5b5feb2262ce9c0c4ebeb353de90d625854d9c",
+    "strokes/臨.json": "f222c73b2a6e963a75132b9b9afcff4d58e327e7ca38ced53481b7592556ac4b",
+    "strokes/臭.json": "39ff2aa64b253ecdea0680647b14d36ccd206dfc1c986df5224777c92368ed0a"
+  },
+  "qualifications": [
+    "Review covers only the assigned W46 learner scope; no publication, checkpoint, device, media, activation, or release authority.",
+    "Candidate runtime and author decisions at reviewSnapshot are byte-identical to candidateRevision; fixed source was never repinned.",
+    "The sole unresolved matter is the qualified direct title-pair candidate F1; no new RU-only guard has been approved or applied.",
+    "All 34 stroke assets match the fixed source byte-for-byte; no visual inspection.",
+    "No learner UI, app, device, archive, media, quiz-incidence, or native-speaker test; no proficiency or learning-effectiveness claim.",
+    "The three review artifacts are LF UTF-8. Full path/range/hash detail is in w46-learner-coverage-001.json."
+  ],
+  "report": "w46-learner-review-001.md",
+  "coverage": "w46-learner-coverage-001.json",
+  "evidence": "w46-learner-result-001.json",
+  "authority": {
+    "checkpointReady": false,
+    "checkpointAuthority": null,
+    "deviceMediaReleaseOrOrdinaryActivationApproval": false,
+    "device": false,
+    "media": false,
+    "native": false,
+    "ordinaryActivation": false,
+    "release": false,
+    "runtimePublication": false
+  }
+}
