@@ -68,6 +68,70 @@ def next_fixture(path):
             for target, importance in entries]} for name, entries in groups]}
 
 
+def reviewed_hint_fixture():
+    # Bounded F1/F2 fields; the closure CLI checks the complete immutable files.
+    source, changes = next_fixture(ABILITY), []
+    rows = [
+        ("ability-perception-swim-training", "弟は水泳を習ったので、長い距離を泳げます。→____", [
+            (2, "水泳", "すいえい", "水泳", "swimming", False),
+            (5, "習った", "ならった", "習う", "learned", True),
+            (11, "長い", "ながい", "長い", "long", False),
+            (13, "距離", "きょり", "距離", "distance", False),
+        ]),
+        ("ability-perception-play-training", "兄は毎日練習したので、難しい曲も弾けます。→____", [
+            (2, "毎日", "まいにち", "毎日", "every day", False),
+            (4, "練習", "れんしゅう", "練習", "practice", True),
+        ]),
+        ("ability-perception-room-reservation", "この予約で、夕方まで会議室を使えます。→____", [
+            (2, "予約", "よやく", "予約", "reservation", True),
+            (6, "夕方", "ゆうがた", "夕方", "evening", False),
+            (10, "会議室", "かいぎしつ", "会議室", "meeting room", False),
+        ]),
+        ("ability-perception-airport-ticket", "この切符で、空港まで行けます。→____", [
+            (2, "切符", "きっぷ", "切符", "ticket", True),
+            (6, "空港", "くうこう", "空港", "airport", False),
+        ]),
+        ("ability-perception-recording-machine", "この機械で昔の録音が聞けます。→____", [
+            (2, "機械", "きかい", "機械", "machine", True),
+            (5, "昔", "むかし", "昔", "the past", False),
+            (7, "録音", "ろくおん", "録音", "recording", False),
+        ]),
+        ("transfer-piano-training", "練習場所は前から使えました。練習を続けたので、今は両手で弾けます。\n____", [
+            (0, "練習場所", "れんしゅうばしょ", "練習場所", "practice place", False),
+            (14, "練習", "れんしゅう", "練習", "practice", True),
+            (17, "続けた", "つづけた", "続ける", "continued", True),
+        ]),
+        ("transfer-road-access", "運転は前からできました。新しい道ができたので、今は村まで車で行けます。\n____", [
+            (0, "運転", "うんてん", "運転", "driving", False),
+            (12, "新しい", "あたらしい", "新しい", "new", True),
+            (15, "道", "みち", "道", "road", True),
+            (17, "できた", "できた", "できる", "was built", True),
+        ]),
+        ("ability-perception-buy-ticket", "この店で切符が____。", [
+            (4, "切符", "きっぷ", "切符", "ticket", False),
+        ]),
+        ("ability-perception-buy-negative", "この店で切符が____。", [
+            (4, "切符", "きっぷ", "切符", "ticket", False),
+        ]),
+    ]
+    for identity, prompt, entries in rows:
+        spans = []
+        for start, text, reading, headword, gloss, removed in entries:
+            span = {"start": start, "end": start + len(text), "text": text,
+                    "reading": reading, "headword": headword, "gloss": gloss}
+            spans.append(span)
+            if removed:
+                changes.append({"exerciseId": identity, "op": "remove", "span": deepcopy(span),
+                                "finding": "F2" if text == "機械" else "F1",
+                                "reason": "Exact answer-bearing occurrence independently identified."})
+        source["exercises"].append({
+            "id": identity, "prompt": prompt,
+            "vocabulary": {"schemaVersion": 1, "promptSha256": sha256(prompt.encode()).hexdigest(),
+                           "spans": spans},
+        })
+    return source, changes
+
+
 class W47Cues(unittest.TestCase):
     def assert_rejected_mutations(self, path, source, russian, mutations):
         self.assertEqual(invoke(self, "cue_problems", path, source, russian), [])
@@ -205,22 +269,58 @@ class W47ProjectionAndNavigation(unittest.TestCase):
         self.assertTrue(invoke(self, "adjusted_source", ABILITY, moved, [],
                                {g["id"] for g in moved["introductionGroups"]})[1])
 
-    def test_hint_candidates_are_not_self_authorizing_exceptions(self):
-        span = {"start": 2, "end": 4, "text": "機械", "reading": "きかい",
-                "headword": "機械", "gloss": "machine"}
-        change = {"exerciseId": "ability-perception-recording-machine", "op": "remove",
-                  "span": span, "finding": "candidate", "reason": "Intake pointer only"}
+    def test_reviewed_hint_exceptions_require_all_ten_exact_occurrences(self):
+        _, changes = reviewed_hint_fixture()
+        self.assertEqual(invoke(self, "span_change_errors", {ABILITY: changes}, True), [])
         self.assertEqual(invoke(self, "span_change_errors", {REQUESTS: [], ABILITY: []}, False), [])
-        self.assertEqual(invoke(self, "span_change_errors", {REQUESTS: [], ABILITY: []}, True), [])
-        self.assertTrue(invoke(self, "span_change_errors", {ABILITY: [change]}, False))
-        source = next_fixture(ABILITY)
-        source["exercises"] = [{"id": change["exerciseId"], "vocabulary": {"spans": [span]}}]
+        self.assertTrue(invoke(self, "span_change_errors", {REQUESTS: [], ABILITY: []}, True))
+        self.assertTrue(invoke(self, "span_change_errors", {REQUESTS: changes}, True))
+        for index, change in enumerate(changes):
+            for altered in (
+                changes[:index] + changes[index + 1:],
+                changes + [change],
+                changes[:index] + [{**change, "op": "add"}] + changes[index + 1:],
+                changes[:index] + [{**change, "exerciseId": "unregistered"}] + changes[index + 1:],
+                changes[:index] + [{**change, "span": {**change["span"], "start": 1}}] + changes[index + 1:],
+                changes[:index] + [{**change, "span": {**change["span"], "text": "別"}}] + changes[index + 1:],
+            ):
+                with self.subTest(exercise=change["exerciseId"], span=change["span"]["text"]):
+                    self.assertTrue(invoke(self, "span_change_errors", {ABILITY: altered}, True))
+
+    def test_registered_removals_preserve_scene_help_and_other_uses_of_the_same_word(self):
+        source, changes = reviewed_hint_fixture()
         available = {g["id"] for g in source["introductionGroups"]}
-        adjusted, errors = invoke(self, "adjusted_source", ABILITY, source, [change], available)
+        adjusted, errors = invoke(self, "adjusted_source", ABILITY, source, changes, available)
         self.assertEqual(errors, [])
-        self.assertEqual(adjusted["exercises"][0]["vocabulary"]["spans"], [])
-        changed = {**change, "span": {**span, "start": 1}}
-        self.assertTrue(invoke(self, "adjusted_source", ABILITY, source, [changed], available)[1])
+        self.assertEqual([[s["text"] for s in e["vocabulary"]["spans"]] for e in adjusted["exercises"]],
+                         [["水泳", "長い", "距離"], ["毎日"], ["夕方", "会議室"], ["空港"],
+                          ["昔", "録音"], ["練習場所"], ["運転"], ["切符"], ["切符"]])
+        self.assertEqual(source, reviewed_hint_fixture()[0])
+        russian = deepcopy(adjusted)
+        for group in russian["introductionGroups"]:
+            for entry in group["next"]:
+                entry["reason"] = "Следующая тема."
+        for exercise in russian["exercises"]:
+            for span in exercise["vocabulary"]["spans"]:
+                span["gloss"] = "Лексическая подсказка."
+        self.assertEqual(invoke(self, "projection_errors", adjusted, russian), [])
+        for exercise_index, exercise in enumerate(russian["exercises"]):
+            for span_index, span in enumerate(exercise["vocabulary"]["spans"]):
+                with self.subTest(exercise=exercise["id"], protected=span["text"]):
+                    extra = {"exerciseId": exercise["id"], "op": "remove", "span": span,
+                             "finding": "unreviewed", "reason": "Unregistered extra removal"}
+                    self.assertTrue(invoke(self, "span_change_errors", {ABILITY: changes + [extra]}, True))
+                    changed = deepcopy(russian)
+                    changed["exercises"][exercise_index]["vocabulary"]["spans"].pop(span_index)
+                    self.assertTrue(invoke(self, "projection_errors", adjusted, changed))
+                    for field, replacement in (("start", span["start"] + 1), ("end", span["end"] + 1),
+                                               ("text", "別"), ("reading", "べつ"), ("headword", "別")):
+                        changed = deepcopy(russian)
+                        changed["exercises"][exercise_index]["vocabulary"]["spans"][span_index][field] = replacement
+                        self.assertTrue(invoke(self, "projection_errors", adjusted, changed))
+        wrong = deepcopy(changes)
+        wrong[0]["span"]["reading"] = "べつ"
+        self.assertTrue(invoke(self, "adjusted_source", ABILITY, source, wrong, available)[1])
 
     def test_two_article_omission_lists_preserve_repeated_links_and_raw_visible_japanese(self):
         omissions = {

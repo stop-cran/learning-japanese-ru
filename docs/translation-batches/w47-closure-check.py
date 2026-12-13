@@ -65,7 +65,20 @@ OMITTED_ARTICLES = {
         "desire-actions-and-outcomes.md": 1,
     },
 }
-SPAN_EXCEPTIONS = {}
+SPAN_EXCEPTIONS = {
+    SETS[1]: (
+        ("ability-perception-swim-training", "remove", 5, 8, "習った"),
+        ("ability-perception-play-training", "remove", 4, 6, "練習"),
+        ("ability-perception-room-reservation", "remove", 2, 4, "予約"),
+        ("ability-perception-airport-ticket", "remove", 2, 4, "切符"),
+        ("ability-perception-recording-machine", "remove", 2, 4, "機械"),
+        ("transfer-piano-training", "remove", 14, 16, "練習"),
+        ("transfer-piano-training", "remove", 17, 20, "続けた"),
+        ("transfer-road-access", "remove", 12, 15, "新しい"),
+        ("transfer-road-access", "remove", 15, 16, "道"),
+        ("transfer-road-access", "remove", 17, 20, "できた"),
+    ),
+}
 # Pin only independently delivered acceptance; intake pointers authorize no exceptions.
 REVIEW_PIN = None
 JAPANESE = re.compile(r"[ぁ-ゖァ-ヺ一-龯々〆ー]+")
