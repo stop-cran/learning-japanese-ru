@@ -1,4 +1,8 @@
-"""Check W57's immutable source and review boundaries, not linguistic acceptance."""
+"""Check W57's immutable source and review boundaries, not linguistic acceptance.
+
+Tree snapshots support pre-adoption work while signing is unavailable. Ledger
+acceptance still requires a commit; tree inspection does not establish ancestry.
+"""
 
 import argparse
 from collections import Counter
@@ -43,11 +47,14 @@ DROPPED_NEXT = {
     PREFIX + "kato": {1: "reports-questions-reports"},
     PREFIX + "cleft": {0: "reports-questions-content-noticing"},
 }
-SPAN_EXCEPTIONS = {SET: ()}
+SPAN_EXCEPTIONS = {SET: (
+    (PREFIX + "three-hours", "remove", 25, 28, "じゃあ"),
+)}
 REVIEW_PIN = None
 JAPANESE = re.compile(r"[ぁ-ゖァ-ヺ一-龯々〆ー]+")
 RUSSIAN = re.compile("[А-Яа-яЁё]")
 KANA_WORD = r"\bкан(?:а|е|у|ой|ою)\b"
+ACCEPTS = r"(?<!\bне )\b(?:принима|допуска|засчитыв)"
 LINK = re.compile(r"(?<!!)\[([^]]*)\]\(([^()\s]+)\)")
 FORMATION = {"sou-sense", "hearsay-endings"}
 INTERPRETATION = {"tkd-sense", "datte-sense", "toiunowa-sense", "judgment-vs-saying"}
@@ -128,35 +135,38 @@ def cue_problems(path, source, russian):
                 requirements.extend(("сохран", "полярност|утвердительн.*отриц|отриц.*утвердительн"))
         elif relation == "source-vs-topic":
             requirements.extend(("только", r"перед\s+пропуск", "источник", "сведен|информац|сообщен", "действ",
-                                 "вариант|написан", "принима|допуска"))
+                                 "вариант|написан", ACCEPTS))
         elif relation == "naming-slot":
             requirements.extend(("только", "назван|имя|имен", "существительн", "тем", "объясн|поясн",
-                                 "оцен", "принима|допуска",
-                                 r"сокращ[^.;]*не\s+(?:принима|допуска)|не\s+(?:принима|допуска)[^.;]*сокращ"))
+                                 "оцен", ACCEPTS,
+                                 r"(?:сокращ|стяж[её]н)[^.;]*не\s+(?:принима|допуска|засчитыв)"
+                                 r"|не\s+(?:принима|допуска|засчитыв)[^.;]*(?:сокращ|стяж[её]н)"
+                                 r"|(?:сокращ|стяж[её]н)[^.,;]*[—–-]\s*нет\b"))
         elif relation == "association-vs-topic":
-            requirements.extend(("только", "ассоциац|вспом|напомин", "тем", "действ", "принима|допуска"))
+            requirements.extend(("только", "ассоциац|вспом|напомин|напомн", "тем", "действ", ACCEPTS))
         elif relation == "kato-sense":
-            requirements.extend(("только", "вопрос", "ответ", "осторож|предварительн|скорее",
-                                 "предпочт|оцен", "принима|допуска"))
+            requirements.extend(("только", "вопрос", "ответ|отвеч", "осторож|предварительн|скорее",
+                                 "предпочт|оцен", ACCEPTS))
         elif relation == "cleft-person":
             requirements.extend(("выдел|подч[её]рк|выдвиг", "того|человек|участник|лиц",
-                                 KANA_WORD, "принима|допуска"))
+                                 KANA_WORD, ACCEPTS))
         elif relation == "tkd-sense":
             definitions = [("伝聞", "結論", "услыш|прочита|чужих слов|сообщен"), ("結論", None, "факт")]
         elif relation == "datte-sense":
             definitions = [("伝聞", "理由", "чужих слов|говорят|сообщен"),
                            ("理由", "強調", "причин|оправдан"), ("強調", None, "даже")]
         elif relation == "toiunowa-sense":
-            definitions = [("定義", "理由", "значен|означа"),
+            definitions = [("定義", "理由", "значен|означа|значит"),
                            ("理由", None, "причин"), ("理由", None, "только что|предшеств|сказан")]
         elif relation == "judgment-vs-saying":
-            requirements.extend(("чья|чь[её]|кому", "напечатан|данн.*оконч"))
+            requirements.extend((r"чья|чь[её]|\bчью\b|кому", "напечатан|данн.*оконч"))
             definitions = [("話し手", "一般", "собствен|самого"), ("話し手", "一般", "говорящ"),
                            ("一般", None, "общ|передан|сообщ")]
         if relation in INTERPRETATION and any(option["label"] not in cue for option in original["options"]):
             errors.append(f"{identity}: category label missing")
+        normalized_cue = re.sub(r"\s+", " ", cue)
         errors.extend(f"{identity}: cue loses source requirement {rule}"
-                      for rule in requirements if not re.search(rule, cue, re.I))
+                      for rule in requirements if not re.search(rule, normalized_cue, re.I))
         for left, right, rule in definitions:
             start, end = cue.find(left), cue.find(right) if right else len(cue)
             if start < 0 or end <= start or not re.search(rule, cue[start:end], re.I):
@@ -407,10 +417,13 @@ def source_counts(data):
     }
 
 
-def scope_snapshot(revision):
-    revision = git("rev-parse", "--verify", revision + "^{commit}").decode().strip()
+def scope_snapshot(revision, tree_only=False):
+    revision = git("rev-parse", "--verify", revision + ("^{tree}" if tree_only else "^{commit}")).decode().strip()
+    tree = revision if tree_only else git("rev-parse", "--verify", revision + "^{tree}").decode().strip()
     present = set(filter(None, git("ls-tree", "-r", "--name-only", "-z", revision).decode().split("\0")))
-    result = {"revision": revision, "source": SOURCE, "records": {}, "errors": [],
+    result = {"snapshot": revision, "revision": None if tree_only else revision, "tree": tree,
+              "snapshotKind": "tree" if tree_only else "commit", "candidateAncestryChecked": False,
+              "source": SOURCE, "records": {}, "errors": [],
               "verifiedContract": False, "verifiedLedger": False}
     errors = result["errors"]
     if SCOPE not in present:
@@ -423,9 +436,12 @@ def scope_snapshot(revision):
         errors.append("baseline must be an immutable full commit")
         return result, scope, present, {}, {}
     result.update(base=base, publicationBaselineRecorded=bool(scope.get("publicationBaselineCommit")))
-    if (git("merge-base", BASE, base).decode().strip() != BASE
-            or git("merge-base", base, revision).decode().strip() != base):
-        errors.append("baseline must descend from intake main and be an ancestor of candidate")
+    if git("merge-base", BASE, base).decode().strip() != BASE:
+        errors.append("baseline must descend from intake main")
+    if not tree_only:
+        result["candidateAncestryChecked"] = True
+        if git("merge-base", base, revision).decode().strip() != base:
+            errors.append("baseline must be an ancestor of candidate")
     base_paths = set(git("ls-tree", "-r", "--name-only", "-z", base).decode().split("\0"))
     errors.extend(f"{path}: new object already exists at baseline" for path in NEW if path in base_paths)
     if OWNER not in base_paths:
@@ -469,13 +485,15 @@ def scope_snapshot(revision):
     return result, scope, present, source, prior
 
 
-def snapshot(revision, ledger=False, preflight=False):
-    result, scope, present, source, prior = scope_snapshot(revision)
+def snapshot(revision, ledger=False, preflight=False, tree_only=False):
+    if ledger and tree_only:
+        raise ValueError("ledger acceptance requires a committed snapshot")
+    result, scope, present, source, prior = scope_snapshot(revision, tree_only)
     errors = result["errors"]
     if errors or preflight:
         return result
     errors.extend(phase_errors(scope, "ledger" if ledger else "runtime"))
-    revision, base = result["revision"], result["base"]
+    revision, base = result["snapshot"], result["base"]
     if ledger and not errors and git("merge-base", scope["w55MergeCommit"], base).decode().strip() != scope["w55MergeCommit"]:
         errors.append("adoption baseline must contain the coordinator-confirmed W55 merge")
     errors.extend(f"{path}: missing W57 file" for path in (*RUNTIME, CHANGES) if path not in present)
@@ -553,17 +571,23 @@ def snapshot(revision, ledger=False, preflight=False):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--revision", default="HEAD")
+    target = parser.add_mutually_exclusive_group()
+    target.add_argument("--revision", default="HEAD")
+    target.add_argument("--tree", help="Signature-free pre-adoption snapshot; no commit ancestry or ledger acceptance")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--preflight", action="store_true")
     modes.add_argument("--ledger", action="store_true")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args(argv)
-    result = snapshot(args.revision, args.ledger, args.preflight)
+    if args.ledger and args.tree is not None:
+        parser.error("--ledger requires a committed snapshot, not --tree")
+    result = snapshot(args.tree if args.tree is not None else args.revision,
+                      args.ledger, args.preflight, tree_only=args.tree is not None)
     if args.output:
         args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps({key: result.get(key) for key in (
-        "revision", "errors", "sourceCounts", "verifiedContract", "verifiedLedger", "phaseBlocks")}, ensure_ascii=False))
+        "revision", "tree", "snapshotKind", "candidateAncestryChecked", "errors", "sourceCounts",
+        "verifiedContract", "verifiedLedger", "phaseBlocks")}, ensure_ascii=False))
     return int(bool(result["errors"]))
 
 

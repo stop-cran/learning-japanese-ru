@@ -1,11 +1,11 @@
 {
   "wave": "W57",
-  "status": "tooling freeze; no runtime authoring or learner acceptance",
+  "status": "author gate released; tree-bound preparation; learner and adoption gates pending",
   "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
   "intakeBaselineCommit": "b6329de4c0f024fee0f26ffdb5787c43ef8ae842",
   "authoringBaselineCommit": "b6329de4c0f024fee0f26ffdb5787c43ef8ae842",
   "publicationBaselineCommit": null,
-  "w55LearnerAcceptedRevision": null,
+  "w55LearnerAcceptedRevision": "ffc8a04eb027f6f712aaa34214aa3f0387dbffad",
   "w55TechnicalClearedRevision": null,
   "w55MergeCommit": null,
   "authorization": {
@@ -13,6 +13,8 @@
     "speedUpRuling": "https://github.com/stop-cran/learning-japanese-ru/issues/7#issuecomment-7651748470",
     "recordedHintCategories": "https://github.com/stop-cran/learning-japanese-ru/issues/195#issuecomment-7570718913",
     "executionHandoffEventId": "896f58ba-4cf8-4b4f-bad4-9087176db34c",
+    "authorGateEventId": "4140b70d-cc4f-4730-ad86-a10984bb01a7",
+    "treeSnapshotRulingEventId": "6c59e586-054f-4cff-aed6-c617be044295",
     "approvedIntakeMarkdownSha256": "83daf9d966298ada6a7c2c2709c7651541b0579f062a8a1b5cb84a8b7a8fc7d1",
     "approvedIntakeJsonSha256": "d6a54759bd94bba982cbcd0652645ff5f83de8078e69e63e0416360b46638244",
     "boundary": "One companion approved; no multi-article composition. Controller does not push or publish."
@@ -609,9 +611,15 @@
   "articlePolicy": [
     "Retain all twelve Bunpro URLs and the present basis-field-and-viewpoint.md link.",
     "Flatten only the four absent wrappers into related topics. Do not add not-translated-yet prose.",
-    "Neutralize the related-article instruction at source lines 84-86 while retaining the らしい/とか comparison.",
-    "Preserve the recognition-only limit at source line 107 and the actual practice scope at lines 182-196."
+    "Neutralize the related-article instruction in source lines 83-85 while retaining the らしい/とか comparison.",
+    "Preserve the recognition-only limit in source lines 104-106 and the actual practice scope at lines 185-196."
   ],
+  "articleLineReferenceClarification": {
+    "sourceGitBlob": "3716871974ad1ac3971770a65e45d91235a94c18",
+    "earlierCitationRanges": [[84, 86], [107, 107], [182, 196]],
+    "verifiedParagraphRanges": [[83, 85], [104, 106], [185, 196]],
+    "boundary": "Navigation-only correction from the same immutable source bytes. Whole-companion scope, serial slices and substantive requirements do not change. Historical intake and initial scope snapshots remain preserved."
+  },
   "ownerPolicy": {
     "path": "articles/basis-field-and-viewpoint.md",
     "line": 219,
@@ -625,7 +633,23 @@
   "sourceProjectionSha256": "bf002295f8fdd763fb688e5599bac2fad60a3863c196abbece4bc170e725d7b9",
   "omissionAdjustedSourceProjectionSha256": "b89e13ed36cb7f641680a06fa4f63de784dbd1e38587e9cdf442889b4c37968c",
   "spanPolicy": {
-    "approvedExceptions": [],
+    "approvedExceptions": [
+      {
+        "category": "answer-bearing removal",
+        "path": "grammar/hearsay-naming-frames.json",
+        "exerciseId": "hearsay-naming-frames-three-hours",
+        "start": 25,
+        "end": 28,
+        "text": "じゃあ",
+        "finding": "W57-L1-F02",
+        "reviewerId": "80330654-fe3b-48e9-b952-fe39164bbd01",
+        "reviewedTree": "14edbcc6376c368773717f25b6d4b5f7b8834af0",
+        "status": "Controller-approved correction under #195; exact-byte learner recheck pending.",
+        "boundary": "Occurrence-specific protection of answer-bearing evidence, not an auxiliary/function reclassification. Other spans, Japanese prompts, accepted answers and after-answer feedback remain unchanged."
+      }
+    ],
+    "sourceSpanCount": 365,
+    "expectedRuntimeSpanCountAfterApprovedCorrections": 364,
     "recordedCategories": [
       "answer-bearing removal",
       "missing lexical addition"
@@ -633,7 +657,7 @@
     "requirements": "Exact occurrence identity, registry entry, independent finding and reject/remove-too-much/retained controls.",
     "parentApprovalRequired": "Any other category, auxiliary/function reclassification, gloss change used as a guard or RU-only exception needs exact-value approval before adoption.",
     "glossGuardsApproved": [],
-    "candidateStatus": "Disclosure candidates remain private hypotheses for the retained reviewer; they are not accepted exceptions."
+    "candidateStatus": "Only the listed occurrence has been approved for correction. All other candidates remain private hypotheses; the corrected bytes are not yet learner-accepted."
   },
   "cuePolicy": [
     "Freeze source order, all 26 exact cue partitions, 17 singleton memberships, prompts, keys, labels and 195 accepted strings.",

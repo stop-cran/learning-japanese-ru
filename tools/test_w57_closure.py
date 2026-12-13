@@ -1,11 +1,14 @@
 """Hermetic controls for W57's operation, omission and exact-review boundaries."""
 
 from copy import deepcopy
-from hashlib import sha256
+from contextlib import redirect_stderr, redirect_stdout
+from hashlib import sha1, sha256
+from io import StringIO
 import json
 from pathlib import Path
 import runpy
 import unittest
+from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -120,16 +123,53 @@ def cue_rows(rows):
     return source, russian
 
 
+def disclosure_fixture():
+    source, russian = grammar_fixture()
+    prompt = "A：「三時に始まって、六時に終わります。」\nB：「じゃあ、三時間もかかるということですね。」→____"
+    rows = [
+        (3, 5, "三時", "さんじ", "三時", "three o'clock", "три часа (время на часах)"),
+        (6, 10, "始まって", "はじまって", "始まる", "start (te-form)", "начинаться; здесь — て-форма"),
+        (11, 13, "六時", "ろくじ", "六時", "six o'clock", "шесть часов (время на часах)"),
+        (14, 19, "終わります", "おわります", "終わる", "end", "заканчиваться"),
+        (25, 28, "じゃあ", "じゃあ", "じゃあ", "then; in that case", "тогда; в таком случае"),
+        (29, 32, "三時間", "さんじかん", "三時間", "three hours", "три часа (продолжительность)"),
+        (33, 36, "かかる", "かかる", "かかる", "take (time)", "занимать (время)"),
+    ]
+    cues = (
+        "Read the Japanese and type the role of its ということだ／ということです: "
+        "伝聞（でんぶん, a report of something heard or read）or 結論（けつろん, what the facts given mean）.",
+        "Определите роль ということだ／ということです в японском тексте и введите её название: "
+        "伝聞（でんぶん, передача услышанного или прочитанного） или 結論（けつろん, что означают приведённые факты）.",
+    )
+    for index, data in enumerate((source, russian)):
+        exercise = data["exercises"][0]
+        exercise.update(id=PREFIX + "three-hours", target="tkd-conclusion", relationship="tkd-sense",
+                        prompt=prompt, translation=cues[index], answer="tkd-conclusion",
+                        acceptedAnswers=["結論", "けつろん"])
+        exercise["options"] = [
+            {"id": "tkd-hearsay", "label": "伝聞", "rationale": ("Report", "Пересказ")[index]},
+            {"id": "tkd-conclusion", "label": "結論", "rationale": ("Conclusion", "Вывод")[index]},
+        ]
+        exercise["vocabulary"] = {
+            "schemaVersion": 1, "promptSha256": sha256(prompt.encode()).hexdigest(),
+            "spans": [{"start": start, "end": end, "text": text, "reading": reading,
+                       "headword": headword, "gloss": (en, ru)[index]}
+                      for start, end, text, reading, headword, en, ru in rows],
+        }
+    return source, russian
+
+
 class W57Cues(unittest.TestCase):
     def test_insertion_preserves_both_operands_and_recognized_variants(self):
         source, russian = grammar_fixture()
         self.assertEqual(invoke(self, "cue_problems", SET, source, russian), [])
         for old, new in (("Вставьте", "Образуйте"), ("перед пропуском", "после пропуска"),
                          ("источник сведений", "место"), ("тему действия", "признак предмета"),
-                         ("написания принимаются", "написания запрещены")):
+                         ("написания принимаются", "написания запрещены"),
+                         ("написания принимаются", "написания не принимаются")):
             changed = deepcopy(russian)
             changed["exercises"][0]["translation"] = INSERT_RU.replace(old, new)
-            with self.subTest(old=old):
+            with self.subTest(old=old, new=new):
                 self.assertTrue(invoke(self, "cue_problems", SET, source, changed))
 
     def test_formation_preserves_time_polarity_and_supplied_ending_operands(self):
@@ -226,6 +266,71 @@ class W57Cues(unittest.TestCase):
             with self.subTest(index=index, old=old):
                 self.assertTrue(invoke(self, "cue_problems", SET, source, changed))
 
+    def test_author_cue_inflections_preserve_requirements_without_forcing_wording(self):
+        rows = [
+            ("forecast-snow", "source-vs-topic", INSERT_EN,
+             "Вставьте только によると или について. Определите, называет ли сочетание перед пропуском "
+             "источник сведений или то, чему посвящено действие. Признанные варианты написания засчитываются.",
+             ["によると"], ["によると", "について"]),
+            ("yamada-call", "naming-slot",
+             "Insert only という or というのは. Decide whether the blank links a name to the noun that follows "
+             "it, or sets up a word or idea as the topic that the rest of the sentence explains or evaluates. "
+             "Spellings with 言う are accepted; contracted spoken forms are not.",
+             "Вставьте только という или というのは. Определите, связывает ли пропуск название со следующим "
+             "за ним существительным или выдвигает слово либо мысль как тему, которую остальная часть "
+             "предложения объясняет или оценивает. Написания с 言う засчитываются, разговорные стяжённые формы — нет.",
+             ["という"], ["という", "というのは"]),
+            ("kotatsu-def", "toiunowa-sense",
+             "Read the Japanese and type the role of its というのは: 定義（ていぎ, it explains what a word means）"
+             "or 理由（りゆう, it introduces the reason for what was just said）.",
+             "Определите роль というのは в японском тексте и введите её название: 定義（ていぎ, объясняет, "
+             "что значит слово） или 理由（りゆう, вводит причину того, что только что было сказано）.",
+             ["定義"], ["定義", "理由"]),
+            ("kyoto-temples", "association-vs-topic",
+             "Insert only といえば or について. Decide whether the blank picks up a topic to bring to mind "
+             "something associated with it, or marks what an action is about. と言えば, というと and といったら "
+             "are also accepted.",
+             "Вставьте только といえば или について. Определите, подхватывает ли пропуск тему, чтобы напомнить "
+             "о чём-то с ней связанном, или обозначает то, чему посвящено действие. Также засчитываются "
+             "と言えば, というと и といったら.",
+             ["といえば"], ["といえば", "について"]),
+            ("breakfast-survey", "judgment-vs-saying",
+             "Read the Japanese and type whose assessment its printed ending presents: 話し手（はなして, "
+             "the speaker's own judgment）or 一般（いっぱん, a general or reported view）.",
+             "Определите, чью оценку представляет напечатанное окончание японского предложения, и введите: "
+             "話し手（はなして, собственное суждение говорящего） или 一般（いっぱん, общее или передаваемое мнение）.",
+             ["話し手"], ["話し手", "一般"]),
+            ("why-japanese", "kato-sense",
+             "Insert only なぜ or どちら to complete the かというと frame. Decide whether the sentence poses "
+             "a question and then answers it, or gives a tentative preference or judgment. どうして／なんで and "
+             "どっち are also accepted.",
+             "Вставьте только なぜ или どちら, чтобы завершить рамку かというと. Определите, ставит ли "
+             "предложение вопрос и затем отвечает на него или осторожно выражает предпочтение либо суждение. "
+             "Также засчитываются どうして／なんで и どっち.",
+             ["なぜ"], ["なぜ", "どちら"]),
+            ("arrived-early", "cleft-person",
+             "Insert the person whom the のは…の方だ frame singles out. Answer with 私（わたし） or あなた; "
+             "kana spellings are accepted.",
+             "Вставьте того, кого выделяет рамка のは…の方だ. Ответьте: 私（わたし） или あなた; написание "
+             "каной тоже засчитывается.",
+             ["私"], ["私", "あなた"]),
+        ]
+        source, russian = cue_rows(rows)
+        self.assertEqual(invoke(self, "cue_problems", SET, source, russian), [])
+        for index, old, new in (
+            (0, "засчитываются", "не засчитываются"),
+            (1, "формы — нет", "формы — да"),
+            (2, "значит", "напечатано"),
+            (3, "напомнить", "рассказать"),
+            (4, "чью", "ночью"),
+            (5, "отвечает", "повторяет"),
+            (6, "засчитывается", "не  засчитывается"),
+        ):
+            changed = deepcopy(russian)
+            changed["exercises"][index]["translation"] = changed["exercises"][index]["translation"].replace(old, new)
+            with self.subTest(index=index, old=old):
+                self.assertTrue(invoke(self, "cue_problems", SET, source, changed))
+
     def test_partition_memberships_cannot_split_or_merge(self):
         rows = [("one", "source-vs-topic", INSERT_EN, INSERT_RU, ["によると"], ["によると", "について"]),
                 ("two", "source-vs-topic", INSERT_EN, INSERT_RU, ["について"], ["によると", "について"])]
@@ -294,7 +399,6 @@ class W57SourceClosure(unittest.TestCase):
 
     def test_no_hint_exception_is_implicitly_authorized_and_retained_spans_stay(self):
         source, russian = grammar_fixture()
-        self.assertEqual(invoke(self, "span_change_errors", {SET: []}, True), [])
         span = source["exercises"][0]["vocabulary"]["spans"][0]
         for op in ("remove", "add", "replace"):
             change = {"exerciseId": "one", "op": op, "span": deepcopy(span), "reason": "Claim", "finding": "candidate"}
@@ -304,6 +408,57 @@ class W57SourceClosure(unittest.TestCase):
         self.assertEqual(errors, [])
         self.assertEqual(adjusted["exercises"][0]["vocabulary"]["spans"], [span])
         self.assertEqual(invoke(self, "check_set", SET, source, russian, [], available_groups())[1], [])
+
+    def test_reviewed_jaa_removal_is_exact_required_and_cannot_remove_premises(self):
+        source, russian = disclosure_fixture()
+        original = deepcopy(source)
+        span = source["exercises"][0]["vocabulary"]["spans"][4]
+        change = {"exerciseId": PREFIX + "three-hours", "op": "remove", "span": deepcopy(span),
+                  "reason": "Answer-bearing inference cue in this occurrence.", "finding": "W57-L1-F02"}
+        self.assertEqual(invoke(self, "span_change_errors", {SET: [change]}, True), [])
+        self.assertTrue(invoke(self, "span_change_errors", {SET: []}, True))
+        self.assertTrue(invoke(self, "span_change_errors", {SET: [change, change]}, True))
+        restored = deepcopy(russian)
+        del russian["exercises"][0]["vocabulary"]["spans"][4]
+        report, errors = invoke(self, "check_set", SET, source, russian, [change], available_groups())
+        self.assertEqual(errors, [])
+        self.assertEqual(report["spans"], 6)
+        self.assertEqual(source, original)
+        self.assertTrue(invoke(self, "check_set", SET, source, restored, [change], available_groups())[1])
+        self.assertTrue(invoke(self, "check_set", SET, source, russian, [], available_groups())[1])
+        for index, retained in enumerate(russian["exercises"][0]["vocabulary"]["spans"]):
+            with self.subTest(retained=retained["text"]):
+                changed = deepcopy(russian)
+                del changed["exercises"][0]["vocabulary"]["spans"][index]
+                self.assertTrue(invoke(self, "check_set", SET, source, changed, [change], available_groups())[1])
+                extra = deepcopy(change)
+                extra["span"] = deepcopy(retained)
+                self.assertTrue(invoke(self, "span_change_errors", {SET: [change, extra]}, False))
+        for field, value in (("reading", "じゃ"), ("gloss", "a different source gloss")):
+            changed = deepcopy(change)
+            changed["span"][field] = value
+            self.assertTrue(invoke(self, "check_set", SET, source, russian, [changed], available_groups())[1])
+        for field in ("reason", "finding"):
+            changed = deepcopy(change)
+            changed[field] = ""
+            self.assertTrue(invoke(self, "check_set", SET, source, russian, [changed], available_groups())[1])
+
+    def test_jaa_exception_does_not_authorize_temporal_or_negated_evidence_removal(self):
+        source, russian = disclosure_fixture()
+        change = {"exerciseId": PREFIX + "three-hours", "op": "remove",
+                  "span": deepcopy(source["exercises"][0]["vocabulary"]["spans"][4]),
+                  "reason": "Answer-bearing inference cue.", "finding": "W57-L1-F02"}
+        self.assertEqual(invoke(self, "span_change_errors", {SET: [change]}, True), [])
+        controls = [
+            ("museum-closed", 7, 10, "月曜日"), ("museum-closed", 15, 17, "今日"),
+            ("museum-closed", 18, 21, "月曜日"), ("museum-closed", 25, 27, "今日"),
+            ("museum-closed", 28, 32, "入れない"), ("rain-any-moment", 10, 13, "今にも"),
+        ]
+        for suffix, start, end, text in controls:
+            with self.subTest(exercise=suffix, span=(start, end, text)):
+                extra = deepcopy(change)
+                extra.update(exerciseId=PREFIX + suffix, span={"start": start, "end": end, "text": text})
+                self.assertTrue(invoke(self, "span_change_errors", {SET: [change, extra]}, False))
 
     def test_reviewed_cues_bind_current_bytes_and_complete_once_only_membership(self):
         source, russian = grammar_fixture()
@@ -397,6 +552,118 @@ def provenance_fixture():
     reviewed = {"revision": revision, "tree": tree, "ancestor": True, "files": dict(files)}
     artifacts = {evidence: b"review", resolution: b"{}", proposal_path: proposal, registry_path: raw_registry}
     return receipt, cues, artifacts, reviewed, files, pin
+
+
+def snapshot_git_fixture():
+    commit, tree = "1" * 40, "2" * 40
+    source, _ = grammar_fixture()
+    omitted = ["embedded-questions-and-reports.md", "appearance-resemblance-and-impressions.md",
+               "explanations-quotations-and-endings.md", "advice-certainty-and-partial-denial.md"]
+    urls = [*omitted, "basis-field-and-viewpoint.md"]
+    raw = {SET: encoded(source), ARTICLE: "".join(f"[Topic]({url})\n" for url in urls).encode(),
+           OWNER: b"Source owner\n"}
+    owner = b"Reviewed owner\n"
+    scope = scope_fixture()
+
+    def binding(path, value, revision, repository):
+        return {"path": path, "revision": revision, "repository": repository,
+                "gitBlob": sha1(f"blob {len(value)}\0".encode() + value).hexdigest(),
+                "rawSha256": sha256(value).hexdigest(), "lfSha256": sha256(value).hexdigest(),
+                "rawBytes": len(value), "lines": len(value.splitlines()),
+                "CRLF": 0, "bareLF": value.count(b"\n")}
+
+    scope.update(
+        sourceBindings={path: binding(path, value, SOURCE, "stop-cran/learning-japanese")
+                        for path, value in raw.items()},
+        ownerBindings={OWNER: binding(OWNER, owner, BASE, "stop-cran/learning-japanese-ru")},
+        sourceCounts={"exercises": 1, "spans": 1, "vocabularyObjects": 1, "wordLinks": 0,
+                      "constructions": 1, "relationships": 1, "groups": 8, "cuePartitions": 1,
+                      "singletons": 1, "acceptedAnswers": 3, "distinctAcceptedAnswers": 3,
+                      "ordinaryOptions": 2, "extraCorrectOptions": 0, "next": 17},
+        cuePartitions=[{"sourceCue": INSERT_EN, "exerciseIds": ["one"]}],
+        effectiveRequires={PREFIX + suffix: [] for suffix in
+                           ("source", "sou", "endings", "datte", "naming", "topic", "kato", "cleft")},
+        articleLinks=urls, articleOmissions=sorted(omitted),
+    )
+    replies = {
+        ("rev-parse", "--verify", commit + "^{commit}"): commit.encode(),
+        ("rev-parse", "--verify", commit + "^{tree}"): tree.encode(),
+        ("rev-parse", "--verify", tree + "^{tree}"): tree.encode(),
+        ("merge-base", BASE, BASE): BASE.encode(),
+        ("merge-base", BASE, commit): BASE.encode(),
+        ("ls-tree", "-r", "--name-only", "-z", BASE): (OWNER + "\0").encode(),
+        ("show", f"{BASE}:{OWNER}"): owner,
+        ("rev-parse", f"{BASE}:{OWNER}"): scope["ownerBindings"][OWNER]["gitBlob"].encode(),
+    }
+    for reference in (commit, tree):
+        replies["ls-tree", "-r", "--name-only", "-z", reference] = (CHECK["SCOPE"] + "\0" + OWNER + "\0").encode()
+    for path, value in raw.items():
+        replies["show", f"{SOURCE}:{path}"] = value
+        replies["rev-parse", f"{SOURCE}:{path}"] = scope["sourceBindings"][path]["gitBlob"].encode()
+
+    def git(*args):
+        if args in (("show", f"{commit}:{CHECK['SCOPE']}"), ("show", f"{tree}:{CHECK['SCOPE']}")):
+            return encoded(scope)
+        if args not in replies:
+            raise AssertionError(f"Unexpected Git object query: {args}")
+        return replies[args]
+
+    return commit, tree, scope, replies, git
+
+
+class W57TreeSnapshots(unittest.TestCase):
+    def run_cli(self, args, git):
+        output, errors = StringIO(), StringIO()
+        with patch.dict(CHECK["main"].__globals__, {"git": git}), redirect_stdout(output), redirect_stderr(errors):
+            try:
+                code = CHECK["main"](args)
+            except SystemExit as exc:
+                code = exc.code
+        return code, json.loads(output.getvalue()) if output.getvalue() else None, errors.getvalue()
+
+    def test_tree_preflight_binds_source_without_inventing_commit_ancestry(self):
+        _, tree, scope, _, git = snapshot_git_fixture()
+        code, result, _ = self.run_cli(["--preflight", "--tree", tree], git)
+        self.assertEqual(code, 0)
+        self.assertIsNone(result["revision"])
+        self.assertEqual(result["tree"], tree)
+        self.assertEqual(result["snapshotKind"], "tree")
+        self.assertFalse(result["candidateAncestryChecked"])
+        self.assertTrue(result["verifiedContract"])
+        scope["sourceBindings"][SET]["rawSha256"] = "0" * 64
+        code, result, _ = self.run_cli(["--preflight", "--tree", tree], git)
+        self.assertEqual(code, 1)
+        self.assertFalse(result["verifiedContract"])
+        self.assertTrue(result["errors"])
+
+    def test_commit_preflight_still_rejects_an_unrelated_candidate(self):
+        commit, tree, _, replies, git = snapshot_git_fixture()
+        code, result, _ = self.run_cli(["--preflight", "--revision", commit], git)
+        self.assertEqual(code, 0)
+        self.assertEqual(result["revision"], commit)
+        self.assertIn("tree", result)
+        self.assertEqual(result["tree"], tree)
+        self.assertTrue(result["candidateAncestryChecked"])
+        replies["merge-base", BASE, commit] = b"3" * 40
+        code, result, _ = self.run_cli(["--preflight", "--revision", commit], git)
+        self.assertEqual(code, 1)
+        self.assertFalse(result["verifiedContract"])
+
+    def test_tree_runtime_does_not_bypass_the_author_gate(self):
+        _, tree, _, _, git = snapshot_git_fixture()
+        code, result, _ = self.run_cli(["--tree", tree], git)
+        self.assertEqual(code, 1)
+        self.assertIn("runtime requires the coordinator-confirmed immutable w55LearnerAcceptedRevision",
+                      result["errors"])
+        self.assertFalse(result["verifiedLedger"])
+
+    def test_tree_snapshot_cannot_authorize_adoption(self):
+        _, tree, _, _, git = snapshot_git_fixture()
+        code, _, errors = self.run_cli(["--ledger", "--tree", tree], git)
+        self.assertEqual(code, 2)
+        self.assertIn("committed snapshot", errors)
+        with self.assertRaisesRegex(ValueError, "committed snapshot"):
+            CHECK["snapshot"](tree, ledger=True, tree_only=True)
 
 
 class W57Adoption(unittest.TestCase):
