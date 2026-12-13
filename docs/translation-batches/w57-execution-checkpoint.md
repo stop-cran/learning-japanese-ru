@@ -132,9 +132,9 @@ honest missing-ID limitation without inventing a blind replay.
 
 | Finding | Exact correction or disposition | Current status |
 |---|---|---|
-| W57-L3-F01 | Article L161, film-boring explanation/correct rationale and kato group label: replace the misleading tentative-preference idiom | Implemented in 003; retained-learner recheck pending |
-| W57-L3-F02 | Explain why `あなた` assigns early arrival to A, without asserting lateness or punctuality | Implemented in 003; retained-learner recheck pending |
-| W57-L3-P01 | Remove only walked-home `しまって` [48,52); classify that exact segment as `function` | Coordinator approved; implemented in 004; retained-learner recheck pending |
+| W57-L3-F01 | Article L161, film-boring explanation/correct rationale and kato group label: replace the misleading tentative-preference idiom | Resolved by retained-learner recheck 002 |
+| W57-L3-F02 | Explain why `あなた` assigns early arrival to A, without asserting lateness or punctuality | Resolved by retained-learner recheck 002 |
+| W57-L3-P01 | Remove only walked-home `しまって` [48,52); classify that exact segment as `function` | Resolved within the exact coordinator-approved boundary |
 | W57-L3-O01 | Optional role-neutral apology-mine rationale | Deferred optional; no confirmed pre-answer gender leak |
 
 Correction 003 changes exactly five Russian string fields; correction 004
@@ -148,14 +148,32 @@ it creates no blanket auxiliary policy, analogy or gloss guard. In particular,
 [Focused controls](w57-auxiliary-boundary-001.json) preserve the actual
 two-test RED, 69-test related GREEN and 32-test hermetic run.
 
-The next steps use the same retained reviewer, not a replacement:
+Recheck 002 returned on signed `6efb51a8`, tree `db320d4d`, with F01/F02
+resolved and P01 resolved within its narrow classification boundary.
+Its three CLEAN verdicts cover **only the assigned recheck**, not the whole
+wave: eight current contexts (51–58), 59 taps, 35 accepted strings,
+16 options/rationales, three complete segmentations and two complete cue
+partitions covering seven members. The full affected metadata and article
+sections were included; earlier findings remain resolved without claiming a
+new review of every unchanged context.
 
-1. Recheck the five corrected fields, exact auxiliary removal/function
-   segmentation and retained controls on signed `6efb51a8`, tree `db320d4d`.
-   This is assigned as retained-reviewer turn 4 / recheck 002; its result is
-   not yet accepted in this checkpoint.
-2. Obtain the same reviewer's whole-scope seal, complete vocabulary proposal,
-   cue registry and exact revision/tree/hash attribution.
+The four original artifacts and controller provenance are preserved as
+raw-identical LF files: [report](w57-learner-recheck-002-report.json),
+[coverage](w57-learner-recheck-002-coverage.json),
+[segmentations](w57-learner-recheck-002-segmentation.json),
+[cue partitions](w57-learner-recheck-002-cues.json) and
+[actual-return provenance](w57-learner-recheck-002-provenance.json).
+The controller recovered the original H51 return in shell 384, P51/H52 in
+388 and P52/H53 in 391. Together with the recorded continuation, these
+establish all eight ordered H→P returns. This supplements the report's
+honest pre-compaction provenance limitation; later complete rereads are not
+called blind. The exact five-field/span delta and all twelve retained taps
+were verified independently.
+
+The same retained reviewer is now assigned turn 5: the separate whole-scope
+seal, complete 61-context vocabulary proposal and 26-partition cue registry.
+Its subject remains `6efb51a8`/`db320d4d`, not a silently substituted later
+documentation-only tree. No whole-scope seal is accepted in this checkpoint.
 
 The original slice-2 report's U01 uncertainty is preserved. The coordinator
 subsequently resolved it for the isolated definitional operation, with no

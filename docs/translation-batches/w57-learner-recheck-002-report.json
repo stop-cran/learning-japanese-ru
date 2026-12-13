@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "w57-hearsay-learner",
+  "snapshotKind": "commit",
+  "reviewedRevision": "6efb51a802d9a6ba7df2e496e0b6e7f4d906de9d",
+  "reviewedTree": "db320d4d72e0b4c759ee6b6d76f8a12d433c173b",
+  "baselineCommit": "b6329de4c0f024fee0f26ffdb5787c43ef8ae842",
+  "sourceRevision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "priorReviewedRevision": "192c1758c181febdd13da476354428eae9a45280",
+  "status": "Corrected-byte recheck002 complete; stop before explicit whole-scope seal.",
+  "scope": "Fresh contexts 51-58: all 59 current taps, 35 accepted strings, 16 options/rationales, cues, evidence and feedback. Changed contexts: walked-home, film-boring, arrived-early. Complete kato group and cleft metadata; companion current L6-20/L152-183 and fixed EN L152-183. Two complete affected cue partitions (7 members); apology-mine is an unchanged adjacent control.",
+  "verdicts": {
+    "correctness": {
+      "verdict": "CLEAN",
+      "reason": "Both confirmed slice-3 defects are corrected in full contexts; the narrow authorized function exclusion is exact. No consequential regression observed in this recheck."
+    },
+    "scopeCoverage": {
+      "verdict": "CLEAN",
+      "reason": "Only this bounded recheck: complete current contexts/partitions and three full segmentations verified; provenance recovery is qualified below. No whole-wave seal."
+    },
+    "russianComprehensibility": {
+      "verdict": "CLEAN",
+      "reason": "Tentative evaluation now has natural Russian wording; arrival feedback no longer invents a scheduling fact. O01 remains optional."
+    }
+  },
+  "findings": [
+    {
+      "id": "W57-L3-F01",
+      "status": "resolved",
+      "severity": "medium",
+      "facet": "meaning / Russian comprehensibility",
+      "locations": [
+        "articles/hearsay-naming-and-topic-frames.md:161",
+        "grammar/hearsay-naming-frames.json:4647,4662 (film-boring)",
+        "grammar/hearsay-naming-frames.json:5674 (kato group label)"
+      ],
+      "recheck": "Full L152-170, all six kato contexts and complete group read. «если выбирать» agrees with adjacent hedging explanation. Both film feedback fields now say «Хм, пожалуй, скорее скучный». Group explicitly covers preference or evaluation. L18 remains the earlier corrected «скорее; если выбирать» control. Japanese, cues, accepted forms and film taps unchanged.",
+      "evidence": "Actual current/fixed-EN section and current contexts; earlier directly read Bunpro/MAS evidence carried from preserved slice-3 coverage. No new live-source certification.",
+      "confidence": "high within stated uses, not a universal rule about every contextual Russian idiom"
+    },
+    {
+      "id": "W57-L3-F02",
+      "status": "resolved",
+      "severity": "minor",
+      "facet": "Japanese-context correctness / distractor feedback",
+      "location": "grammar/hearsay-naming-frames.json:4740 (arrived-early options[cleft-other].rationale)",
+      "recheck": "Rejected あなた now assigns TOO-EARLY arrival to A, whereas B’s ううん declines the apology and assigns early arrival to B. Neither lateness nor punctuality is asserted. Full dialogue, five taps, both options/rationales and seven accepted forms read; article L172-183 and adjacent apology-mine checked. No unsupported participant gender added.",
+      "evidence": "Actual dialogue and corrected rationale; prior fixed-source review carried. Key and grading bytes unchanged.",
+      "confidence": "high; no new corpus or device claim"
+    }
+  ],
+  "classification": {
+    "id": "W57-L3-P01",
+    "status": "resolved within exact approved boundary",
+    "eventId": "a62c9a47-3478-455b-b84c-4dbedc5fadf0",
+    "ruling": "docs/translation-batches/w57-walked-home-ruling-001.json",
+    "rulingRawSha256": "199a34ab42eaf28d042af958f3d610ca7c8cd17bc461c886555bee07be6c9bac",
+    "recheck": "Only walked-home しまって [48,52), reading しまって / headword しまう / «в итоге (так вышло); здесь — て-форма», removed. Full segmentation records [\"しまって\",\"function\"], NOT grammar-target. All twelve other taps and every field survive, including きた [33,35). Hidden/shown operation, prompt, five accepted forms and both rationales unchanged.",
+    "contextSha256": "fa5bce8eb5f2cba4713c8ba6951b907ac44560a52949863832d13472c1cf0f5e",
+    "boundary": "Coordinator-approved auxiliary/function classification, NOT #195; no blanket rule, analogy or gloss guard. Reported corpus count attributed to coordinator, not re-counted here."
+  },
+  "adjudication": {
+    "id": "W57-L2-U01",
+    "status": "resolved by coordinator adjudication only",
+    "eventId": "b33da1ce-2189-4e64-9645-b9d2fab24318",
+    "ruling": "w57-hanami-ruling-001.json",
+    "rulingRawSha256": "9fdb563be3eff1ffa264a06cd528cbc29a1d3e9bb1fe255211882bfb87309743",
+    "boundedLimitation": "context-dependent elliptical naming reading of という (topicless 「花見」という、…ことです) is not graded; coordinator adjudication, not an external corpus certification"
+  },
+  "optional": [
+    {
+      "id": "W57-L3-O01",
+      "status": "optional; deferred",
+      "location": "grammar/hearsay-naming-frames.json:4818 (apology-mine rationale)",
+      "note": "Unchanged whole context rechecked as control. Speaker-label wording is not a confirmed gender leak, blocker or instruction to edit."
+    }
+  ],
+  "verification": [
+    "shell413/420: four grammar strings, article L161 and one span block differ; reversing them restores prior grammar/article raw bytes. Owner and prior-correction bytes unchanged.",
+    "shell421: Three full human-reviewed segmentations reproduce all 22 current taps via immutable helpers. Film and arrival context hashes are fresh. Walked-home context is equal because vocabulary is excluded; its new vocabulary bytes were separately checked.",
+    "Mechanical invariants: 61 exercises, 363 current/365 source taps, 195 accepted strings, 26 partitions/17 singletons, 91 current slice-3 taps, zero card buttons. Frozen Japanese grading equals fixed EN. Counts are not new semantic acceptance."
+  ],
+  "readEvidence": "Ordered continuation: shell391 (checkpoint-carried P52/H53), 393,394,396,397,399,402. Complete non-blind current recoveries: shell409 (51),410 (52),412 (53). Current/fixed-EN article: shell403; full metadata: shell402; maps/bindings: shell415; complete rulings: shell416. Exact ranges/fields in coverage.",
+  "carryForward": "Exercises 1-50 and 59-61, other article/source-dossier sections and owner semantics are carried from preserved reviews, not freshly reaccepted. Prior correction bytes unchanged. Article models and earlier feedback scaffold later items; no independent learning/transfer claim.",
+  "limits": [
+    "Opening replay retained from this worker’s pre-compaction turn; its raw events were not re-read. Complete recoveries close content coverage but are not blind replay or guessed call IDs. Listed bounded returns were complete.",
+    "Non-blind editorial review, not actual reader/Android/device/native-speaker testing or external corpus certification. Source concerns remain private.",
+    "No author proposals/defenses, delegation, repository/index/ref mutations, init/apply, signing, support edits or publication. Originals preserved.",
+    "Private-file raw hashes are not tool-return or transport-wrapper hashes. New files are literal LF."
+  ],
+  "stop": "Await separate same-worker seal assignment. No whole-scope seal or final proposal.",
+  "repository": "stop-cran/learning-japanese-ru",
+  "runtimeBindings": [
+    {
+      "path": "grammar/hearsay-naming-frames.json",
+      "gitBlob": "b2966498e4b483737a899bbb88bd2e386593382b",
+      "rawBytes": 250231,
+      "rawSha256": "ccded3dc0cdbf0ed2f391b21a8b05c75f3d2f61743c34296991b9a3b23f301bd",
+      "LFOnly": true
+    },
+    {
+      "path": "articles/hearsay-naming-and-topic-frames.md",
+      "gitBlob": "af4aaa0b050bb6cd1d53c684fd53a4670bea8556",
+      "rawBytes": 20689,
+      "rawSha256": "104cb3e571dbcf312b30625549b334702187018ea4a6689c77e3cc67bcec396e",
+      "LFOnly": true
+    },
+    {
+      "path": "articles/basis-field-and-viewpoint.md",
+      "gitBlob": "29d3e49d37c763286db769ee2e91d93d2c9c68c3",
+      "rawBytes": 19513,
+      "rawSha256": "3c5cc542f89900525737c2111f4345938dfc2a307f8ea0383d9c912ff78cbb9b",
+      "LFOnly": true
+    }
+  ],
+  "carriedFindings": [
+    {
+      "id": "W57-L1-F01",
+      "status": "resolved"
+    },
+    {
+      "id": "W57-L1-F02",
+      "status": "resolved"
+    },
+    {
+      "id": "W57-L2-F01",
+      "status": "resolved"
+    },
+    {
+      "id": "W57-L2-F02",
+      "status": "resolved"
+    },
+    {
+      "id": "W57-L2-F03",
+      "status": "resolved"
+    }
+  ],
+  "newConsequentialRegressions": [],
+  "artifacts": [
+    {
+      "file": "w57-learner-recheck-002-coverage.json",
+      "rawBytes": 62856,
+      "rawSha256": "3c1535369b378b11a938fbda8227d436f216af5c164ff8c44a456d6748a43a8f",
+      "LFOnly": true,
+      "CRLFCount": 0,
+      "LFCount": 1692,
+      "finalLF": true
+    },
+    {
+      "file": "w57-learner-recheck-002-segmentation.json",
+      "rawBytes": 21680,
+      "rawSha256": "be51292cdef0a16530314a1c241cadf7ffaeeb5a758743e2f6753a01580d24a2",
+      "LFOnly": true,
+      "CRLFCount": 0,
+      "LFCount": 745,
+      "finalLF": true
+    },
+    {
+      "file": "w57-learner-recheck-002-cues.json",
+      "rawBytes": 15830,
+      "rawSha256": "c377a825da60fb3f7d91de4920f0fe8880fedc6fec8fe1e80275825a26ac3b2d",
+      "LFOnly": true,
+      "CRLFCount": 0,
+      "LFCount": 201,
+      "finalLF": true
+    }
+  ]
+}
