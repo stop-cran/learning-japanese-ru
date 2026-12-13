@@ -59,7 +59,7 @@ ARTIFACTS = {INTAKE, DECISIONS, RECEIPT, ACCEPTANCE} | {
 intake.py closure-check.py tooling-contract.md reconciliation.md controller-preflight-001.json
 controller-author-launch-001.json author-reading-provenance-001.json controller-read-provenance-001.json
 controller-learner-read-provenance-001.json controller-delta-read-provenance-002.json
-guard-fix-verification-001.json
+guard-fix-verification-001.json formal-handoff.json learner-acceptance-proposal-002.json
 learner-review-001.md learner-coverage-001.json learner-result-001.json
 learner-recheck-002.md learner-recheck-002-coverage.json learner-recheck-002-result.json
 adoption-verification-001.json technical-review-001.md technical-evidence-001.json
