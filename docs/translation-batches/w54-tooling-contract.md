@@ -175,11 +175,31 @@ Preserve all 19 scoped Russian-only word-guard values:
 
 All existing guards outside the cohort remain unchanged, including W50's
 弐→二, 嗣→紹, 煩→悔, 趣→品/要, 坪→畝, 叙情→現れ and 壇→スタンド.
-**No new W54 Russian-only guards are approved.** Any proposal needs the
-coordinator's exact-value approval, independent learner evidence, a
-single-value registry entry, a rejecting mutation test and the same
-reviewer's recheck. Exclusions are symmetric in the app; they are not
-transitive equivalence classes.
+No new W54 Russian-only guards were preapproved at the intake freeze.
+The subsequent coordinator ruling `toolu_01UqwPvYHDcuyKkpj1GKQBjP` approves
+exactly 20 append-only values on 15 new W54 lessons, based on independent
+learner review-001 F1 (14 pointers) and F2 (6 additional findings):
+
+- Kanji: 併→組; 侍→奉/奴; 俗→慣; 嘱→願; 寡→乏; 岐→支; 廃→停;
+  沼→泥; 爽→冴; 竜→蛇; 訳→意/説/因/由.
+- Words: 分岐→相違; 委嘱→頼む; 指摘→指定/注意; 摘む→採る.
+
+The checker binds each single value, append position, independent evidence
+row and confidence to the unchanged [review evidence](w54-learner-result-001.json).
+The [compact report](w54-learner-review-001.md) and
+[actual-return corroboration](w54-controller-learner-read-provenance-001.json)
+retain the original scope and limits. These are Russian displayed-answer
+protections, not Japanese-synonymy claims; 竜→蛇 rests on Russian «змей».
+Weaker UNVERIFIED candidates are not approved. Titles and inherited
+exclusions stay unchanged. The same learner must recheck corrected bytes;
+this ruling alone is not acceptance.
+
+Every further proposal still needs coordinator exact-value approval,
+independent evidence, a single-value registry entry, a rejecting mutation
+test and the same reviewer's recheck. Recheck no-self, live-target,
+drawing-distractor and exact-title constraints on actual W52 main
+`d63d88111ac12a029980c243d4ed2ace71508ee2` before adoption. Exclusions
+are symmetric in the app, not transitive equivalence classes.
 
 ## Omission ledger
 

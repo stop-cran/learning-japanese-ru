@@ -22,12 +22,44 @@ DECISIONS = "docs/translation-batches/w54-author-decisions.json"
 RECEIPT = "docs/translation-batches/w54-reviewed-source.json"
 ACCEPTANCE = "docs/translation-batches/w54-learner-acceptance.json"
 REVIEW_REPORT_COMMIT = None
-GUARD_AMENDMENTS = {}
+
+
+def _guard(value, position, section, index, confidence="high"):
+    return {
+        "value": value, "position": position,
+        "review": "docs/translation-batches/w54-learner-result-001.json",
+        "reviewRawSha256": "1b47dbfce80f374e93d3862814d94ff3cd9e57c0c2066f5a36f0d62387ab5b13",
+        "findingSection": section, "findingIndex": index, "confidence": confidence,
+        "approvalSourceToolCallId": "toolu_01UqwPvYHDcuyKkpj1GKQBjP",
+        "reason": "Direct Russian displayed-answer protection; exact labels, sense evidence and limits "
+                  "are in the bound independent row. This does not assert Japanese synonymy.",
+    }
+
+
+GUARD_AMENDMENTS = {
+    "kanji/併.md": [_guard("組", 10, "pointers", 0)],
+    "kanji/侍.md": [_guard("奉", 5, "pointers", 1), _guard("奴", 6, "independentFindings", 0)],
+    "kanji/俗.md": [_guard("慣", 1, "pointers", 2)],
+    "kanji/嘱.md": [_guard("願", 5, "pointers", 3)],
+    "kanji/寡.md": [_guard("乏", 1, "independentFindings", 1)],
+    "kanji/岐.md": [_guard("支", 2, "pointers", 4)],
+    "kanji/廃.md": [_guard("停", 3, "pointers", 5)],
+    "kanji/沼.md": [_guard("泥", 2, "independentFindings", 2)],
+    "kanji/爽.md": [_guard("冴", 8, "pointers", 6)],
+    "kanji/竜.md": [_guard("蛇", 1, "pointers", 9)],
+    "kanji/訳.md": [_guard("意", 0, "pointers", 7), _guard("説", 1, "pointers", 8),
+                   _guard("因", 2, "independentFindings", 3), _guard("由", 3, "independentFindings", 4)],
+    "words/分岐.md": [_guard("相違", 2, "independentFindings", 5, "medium-high")],
+    "words/委嘱.md": [_guard("頼む", 2, "pointers", 10, "medium-high")],
+    "words/指摘.md": [_guard("指定", 2, "pointers", 11), _guard("注意", 3, "pointers", 12)],
+    "words/摘む.md": [_guard("採る", 3, "pointers", 13)],
+}
 ARTIFACTS = {INTAKE, DECISIONS, RECEIPT, ACCEPTANCE} | {
     f"docs/translation-batches/w54-{name}" for name in """
 intake.py closure-check.py tooling-contract.md reconciliation.md controller-preflight-001.json
 controller-author-launch-001.json author-reading-provenance-001.json controller-read-provenance-001.json
 controller-learner-read-provenance-001.json controller-delta-read-provenance-002.json
+guard-fix-verification-001.json
 learner-review-001.md learner-coverage-001.json learner-result-001.json
 learner-recheck-002.md learner-recheck-002-coverage.json learner-recheck-002-result.json
 adoption-verification-001.json technical-review-001.md technical-evidence-001.json
@@ -35,6 +67,39 @@ technical-resolution-001.json technical-recheck-002.md technical-recheck-002-evi
 """.split()}
 ru_hunks, title_index, title_errors, title_duplicates = (
     W50[key] for key in ("ru_hunks", "title_index", "title_errors", "title_duplicates"))
+
+
+def guard_evidence_errors(read):
+    reviews = {(entry["review"], entry["reviewRawSha256"])
+               for values in GUARD_AMENDMENTS.values() for entry in values}
+    return [f"{review}: Russian guard evidence differs from the approved bytes"
+            for review, expected in sorted(reviews)
+            if (data := read(review)) is None or digest(data) != expected]
+
+
+def guard_finding_errors(read):
+    reports = {}
+    for review in sorted({entry["review"] for values in GUARD_AMENDMENTS.values() for entry in values}):
+        try:
+            result = json.loads(read(review) or b"{}")
+        except ValueError:
+            result = {}
+        reports[review] = result if isinstance(result, dict) else {}
+    errors = []
+    for path, entries in sorted(GUARD_AMENDMENTS.items()):
+        for entry in entries:
+            section, index = entry.get("findingSection"), entry.get("findingIndex")
+            rows = reports[entry["review"]].get(section, [])
+            row = (rows[index] if isinstance(rows, list) and type(index) is int
+                   and 0 <= index < len(rows) else {})
+            target = f"{path.split('/')[0]}/{entry['value']}.md"
+            if (section not in ("pointers", "independentFindings") or not isinstance(row, dict)
+                    or (row.get("owner"), row.get("target"), row.get("confidence"))
+                    != (path, target, entry.get("confidence"))
+                    or section == "pointers" and row.get("disposition") != "accept"):
+                errors.append(f"{path}: Russian guard {entry['value']} finding or confidence differs "
+                              "from independent review")
+    return errors
 
 
 def mechanical_replay(path, base, record):
@@ -84,8 +149,17 @@ def new_card(path, source, data, present):
     if "quiz_exclusions" in expected:
         expected["quiz_exclusions"] = [value for value in expected["quiz_exclusions"]
                                        if value not in row["omittedQuizExclusions"]]
-    if GUARD_AMENDMENTS:
-        errors.append("W54 has no parent-approved guard amendments; an evidence-bound checker amendment is required")
+    amendments = GUARD_AMENDMENTS.get(path, [])
+    for amendment in amendments:
+        guards, value = expected.get("quiz_exclusions", []), amendment["value"]
+        if (len(guards) != amendment["position"] or value in guards or value == Path(path).stem
+                or f"{path.split('/')[0]}/{value}.md" not in present
+                or value in expected.get("distractors", [])):
+            errors.append(f"{path}: Russian guard {value} no longer fits its approved position or target")
+        else:
+            expected["quiz_exclusions"] = [*guards, value]
+    if amendments:
+        row["activeRussianGuardAmendments"] = amendments
     for field, omitted in row["omittedQuizReadings"].items():
         expected[field] = [value for value in expected[field] if value not in omitted]
     if actual != expected:
@@ -181,6 +255,8 @@ def audit(revision, decisions_revision, base=BASE, ledger=False):
     if not I["W52_SET"] <= orig.keys():
         raise ValueError("candidate proof requires a real W52-containing baseline, not the intake overlay")
     errors, rows = [], {}
+    read = lambda path: git("cat-file", "blob", revision + ":" + path)
+    errors += guard_evidence_errors(read) + guard_finding_errors(read)
     if now.keys() != orig.keys() | NEW | STROKES:
         errors.append("runtime inventory differs from 42 lesson and 21 stroke additions")
     changed = set(git("diff", "--name-only", "--no-renames", "-z", base, revision).decode().split("\0")) - {""}

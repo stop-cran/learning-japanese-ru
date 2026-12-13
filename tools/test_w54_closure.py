@@ -1,6 +1,7 @@
 """W54 mutations: exact rebinds, the 訳 closure and the single 周囲 exception."""
 from copy import deepcopy
 from hashlib import sha256
+import json
 from pathlib import Path
 import runpy
 import unittest
@@ -120,6 +121,7 @@ class W54Closure(unittest.TestCase):
         self.assertTrue(check(good + b"[link](../articles/koto-wake-and-formal-nouns.md)\n")[0])
 
     def test_new_kanji_omits_only_absent_guards_and_rejects_unapproved_guard(self):
+        self.check["GUARD_AMENDMENTS"].clear()
         source = card((("kanji", "侍"), ("title", "samurai"), ("quiz_exclusions", "[士, 仕, 武, 臣]"),
                        ("distractors", "[持, 待]")), "侍（さむらい）\n")
         good = source.replace(b"title: samurai", "title: самурай; вассал".encode()).replace(
@@ -131,6 +133,116 @@ class W54Closure(unittest.TestCase):
         for guards in ("[仕, 武, 臣, 官]", "[武, 臣]", "[武, 仕, 臣]", "[士, 仕, 武, 臣]"):
             self.assertTrue(check(good.replace("[仕, 武, 臣]".encode(), guards.encode()))[0])
         self.assertTrue(check(good.replace("侍（さむらい）".encode(), "侍（じ）".encode()))[0])
+
+    def test_each_approved_guard_requires_its_own_registry_entry(self):
+        cases = {
+            "kanji/併.md": ("合 兼 結 並 共 協 接 括 統 斉", "組"),
+            "kanji/侍.md": ("士 武 臣 仕 僕 兵", "奉 奴"),
+            "kanji/俗.md": ("凡 卑", "慣"),
+            "kanji/嘱.md": ("委 頼 任 預 請 求", "願"),
+            "kanji/寡.md": ("少", "乏"),
+            "kanji/岐.md": ("枝 分", "支"),
+            "kanji/廃.md": ("止 捨 絶", "停"),
+            "kanji/沼.md": ("池 沢 湖", "泥"),
+            "kanji/爽.md": ("清 涼 明 晴 快 鮮 昭 朗", "冴"),
+            "kanji/竜.md": ("辰", "蛇"),
+            "kanji/訳.md": (None, "意 説 因 由"),
+            "words/分岐.md": ("分かれる 分ける", "相違"),
+            "words/委嘱.md": ("依頼 任せる", "頼む"),
+            "words/指摘.md": ("指す 示す", "指定 注意"),
+            "words/摘む.md": ("拾う 切る 取る", "採る"),
+        }
+        absent = {"士", "凡", "請", "沢"}
+        listed = lambda values: "[" + ", ".join(values) + "]"
+        registry = self.check["GUARD_AMENDMENTS"]
+        for path, (source_guards, appended) in cases.items():
+            group, owner = path[:-3].split("/")
+            approved = appended.split()
+            original = None if source_guards is None else source_guards.split()
+            retained = [value for value in original or [] if value not in absent]
+            meta = [("kanji", owner), ("title", "source")] if group == "kanji" else [
+                ("word", owner), ("reading", "よみ"), ("title", "source"), ("kanji", listed(owner))]
+            source = card(meta + ([] if original is None else [("quiz_exclusions", listed(original))]), "本文\n")
+            russian = lambda values: card(
+                [(key, "русский" if key == "title" else value) for key, value in meta]
+                + [("quiz_exclusions", listed(values))], "本文\n")
+            present = {path, f"{group}/別.md"} | {f"kanji/{char}.md" for char in owner} | {
+                f"{group}/{value}.md" for value in retained + approved}
+            check = lambda raw, inventory=present: self.check["new_card"](path, source, raw, inventory)
+            final = retained + approved
+            with self.subTest(path=path):
+                errors, row = check(russian(final))
+                self.assertEqual(errors, [])
+                self.assertEqual(row["omittedQuizExclusions"], [v for v in original or [] if v in absent])
+                for index, value in enumerate(approved):
+                    with self.subTest(path=path, value=value):
+                        entry = registry[path].pop(index)
+                        try:
+                            self.assertTrue(check(russian(final))[0])
+                        finally:
+                            registry[path].insert(index, entry)
+                        self.assertTrue(check(russian([v for v in final if v != value]))[0])
+                        self.assertTrue(check(russian(final), present - {f"{group}/{value}.md"})[0])
+                for values in (final + ["別"], final + approved[-1:], approved + retained,
+                               retained + approved[::-1]):
+                    if values != final:
+                        self.assertTrue(check(russian(values))[0])
+
+    def test_guard_append_rejects_wrong_position_self_and_drawing_distractor(self):
+        registry = self.check["GUARD_AMENDMENTS"]
+        registry.clear()
+        entry = {"value": "乙", "position": 1}
+        registry["kanji/例.md"] = [entry]
+        present = {f"kanji/{char}.md" for char in "例甲乙字"}
+
+        def check(value="乙", distractor="字", inventory=present):
+            source = card((("kanji", "例"), ("title", "source"), ("quiz_exclusions", "[甲, 未]"),
+                           ("distractors", f"[{distractor}]")), "本文\n")
+            raw = source.replace(b"title: source", "title: русский".encode()).replace(
+                "[甲, 未]".encode(), f"[甲, {value}]".encode())
+            return self.check["new_card"]("kanji/例.md", source, raw, inventory)[0]
+
+        self.assertEqual(check(), [])
+        for position in (0, 2):
+            entry["position"] = position
+            self.assertTrue(check())
+        entry["position"] = 1
+        self.assertTrue(check(inventory=present - {"kanji/乙.md"}))
+        self.assertTrue(check(distractor="乙"))
+        for value in ("例", "甲"):
+            entry["value"] = value
+            self.assertTrue(check(value=value))
+
+    def test_guard_evidence_binds_each_independent_pair_and_confidence(self):
+        evidence = self.check.get("guard_evidence_errors")
+        findings = self.check.get("guard_finding_errors")
+        self.assertTrue(callable(evidence), "missing exact guard evidence binding")
+        self.assertTrue(callable(findings), "missing independent pair binding")
+        path = "docs/translation-batches/w54-learner-result-001.json"
+        raw = (ROOT / path).read_bytes()
+        read = lambda requested: raw if requested == path else None
+        self.assertEqual(evidence(read), [])
+        self.assertEqual(findings(read), [])
+        self.assertTrue(evidence(lambda requested: None))
+        self.assertTrue(evidence(lambda requested: raw + b"\n"))
+        self.assertEqual(len(findings(lambda requested: None)), 20)
+        registry = self.check["GUARD_AMENDMENTS"]
+        for owner, entries in registry.items():
+            for index, entry in enumerate(entries):
+                for key, value in (("findingIndex", -1), ("findingIndex", entry["findingIndex"] + 1),
+                                   ("findingSection", "unknown"), ("confidence", "wrong"), ("value", "別")):
+                    entries[index] = entry | {key: value}
+                    try:
+                        with self.subTest(owner=owner, value=entry["value"], mutation=key):
+                            self.assertEqual(len(findings(read)), 1)
+                    finally:
+                        entries[index] = entry
+        for key, value in (("owner", "kanji/別.md"), ("target", "kanji/別.md"),
+                           ("confidence", "medium"), ("disposition", "reject")):
+            changed = json.loads(raw)
+            changed["pointers"][0][key] = value
+            with self.subTest(field=key):
+                self.assertEqual(len(findings(lambda requested: json.dumps(changed).encode())), 1)
 
     def test_owner_binding_distinguishes_each_accepted_pin_and_raw_lf_domains(self):
         intake = self.check["I"]
