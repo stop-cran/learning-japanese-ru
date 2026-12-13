@@ -1,6 +1,7 @@
 # W52 card lane: 42 new lessons, 33 owners and exact inbound closure
 
 Program: [RU #7](https://github.com/stop-cran/learning-japanese-ru/issues/7).
+Tracker: [W52 #247](https://github.com/stop-cran/learning-japanese-ru/issues/247).
 The parent's execution handoff freezes **100 runtime paths / 100 prospective
 reviewed-current gains**, of which **60 objects carry substantive new or
 changed learner prose**: 42 new lessons, 17 prose owners and 1 presence edit.
