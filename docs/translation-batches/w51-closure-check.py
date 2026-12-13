@@ -66,7 +66,7 @@ SOURCE_URLS = {
     for name in ("grammar-plans-goals-sources.json", "grammar-hopes-wishes-sources.json")
 }
 SPAN_EXCEPTIONS = {}
-W49_REVIEWED = None
+W49_REVIEWED = "ba51a7ca1f8d9a3a61d066e3a01f1524ce61dc4e"
 REVIEW_PIN = None
 JAPANESE = re.compile(r"[ぁ-ゖァ-ヺ一-龯々〆ー]+")
 RUSSIAN = re.compile("[А-Яа-яЁё]")

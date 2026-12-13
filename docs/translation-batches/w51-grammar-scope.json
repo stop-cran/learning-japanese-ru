@@ -1,21 +1,28 @@
 {
   "schemaVersion": 1,
   "wave": "W51",
-  "status": "tooling only; author and reviewer timing gates remain closed",
+  "status": "authoring gate released on accepted W49 bytes; learner-reviewer timing gate remains closed",
   "sourceRepository": "stop-cran/learning-japanese",
   "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
   "intakeBaselineCommit": "e799afccfcaac20945853488c94c740fd96cde6c",
   "toolingBaselineCommit": "869779517ff6eb433f8f560312a35b9d6f725a37",
   "projectedW49ControllerCommit": "b6db1018b66a727842cfba78875ef366cfac364c",
-  "w49AcceptedRevision": null,
-  "authoringStackCommit": null,
+  "w49AcceptedRevision": "ba51a7ca1f8d9a3a61d066e3a01f1524ce61dc4e",
+  "w49AcceptedTree": "728977276a71b0c29276a876a79817587e3e2578",
+  "authoringMainCommit": "23fda3a4b326b9522a62fcea1fbe6067792ab452",
+  "authoringStackCommit": "8d4a0f3518f7f8dd7b21e6c72ff0d27ca37752bd",
   "publicationBaselineCommit": null,
   "authority": {
     "program": "https://github.com/stop-cran/learning-japanese-ru/issues/7",
     "publicationRuling": "https://github.com/stop-cran/learning-japanese-ru/issues/7#issuecomment-7417096606",
     "speedupRuling": "https://github.com/stop-cran/learning-japanese-ru/issues/7#issuecomment-7651748470",
     "spanExceptionRuling": "https://github.com/stop-cran/learning-japanese-ru/issues/195#issuecomment-7570718913",
-    "composition": "Coordinating parent explicitly approved both whole sets and both whole articles in the W51 execution handoff."
+    "composition": "Coordinating parent explicitly approved both whole sets and both whole articles in the W51 execution handoff.",
+    "authorGate": {
+      "status": "released-by-coordinating-parent",
+      "sourceToolCallId": "toolu_01VA2Bc4DHPYUv8oJcS5pUva",
+      "acceptedW49Revision": "ba51a7ca1f8d9a3a61d066e3a01f1524ce61dc4e"
+    }
   },
   "issue": "https://github.com/stop-cran/learning-japanese-ru/issues/240",
   "runtimePaths": [
@@ -155,7 +162,7 @@
   ],
   "ownerBindings": {
     "articles/benefactive-actions.md": {
-      "baseCommit": "869779517ff6eb433f8f560312a35b9d6f725a37",
+      "baseCommit": "23fda3a4b326b9522a62fcea1fbe6067792ab452",
       "gitBlob": "d2ded94dbd91c0bd29f9bd35ce358d4ce72cfd1f",
       "ruRawSha256": "bdfe9bfe3d829cc7a6c24e546b8b95289d76a9a4e75decc21b1b4d2ef51c1ecf",
       "ruSha256": "bdfe9bfe3d829cc7a6c24e546b8b95289d76a9a4e75decc21b1b4d2ef51c1ecf",
@@ -163,7 +170,7 @@
       "status": "published-main"
     },
     "articles/japanese-requests-permission-and-rules.md": {
-      "baseCommit": "869779517ff6eb433f8f560312a35b9d6f725a37",
+      "baseCommit": "23fda3a4b326b9522a62fcea1fbe6067792ab452",
       "gitBlob": "05235dbd8c98adaecc9cfcd27f40a3c4c5a881cc",
       "ruRawSha256": "067f307c7c25ae866d6235ce7d1f5b32bbd5a3f4f377cf02518803624fde81e6",
       "ruSha256": "067f307c7c25ae866d6235ce7d1f5b32bbd5a3f4f377cf02518803624fde81e6",
@@ -171,12 +178,12 @@
       "status": "published-main"
     },
     "articles/sentence-composition-and-text-grammar.md": {
-      "baseCommit": "b6db1018b66a727842cfba78875ef366cfac364c",
+      "baseCommit": "ba51a7ca1f8d9a3a61d066e3a01f1524ce61dc4e",
       "gitBlob": "c8994515468a4af293f7db57f3fc84f9fc5fb0e0",
       "ruRawSha256": "76dd9c221c94c3a423db3d17e034d7d81680e1dd052b48736ccce649d28d82e9",
       "ruSha256": "76dd9c221c94c3a423db3d17e034d7d81680e1dd052b48736ccce649d28d82e9",
       "rawBytes": 40183,
-      "status": "projected-W49-author-candidate; not learner accepted"
+      "status": "accepted-W49-learner-bytes; publication raw comparison still required"
     }
   },
   "sets": {
@@ -1789,7 +1796,7 @@
         "ruPhrase": "Намерение, планы и цели",
         "ruContext": "См. тему «Намерение, планы и цели».",
         "plannedWrapper": "[Намерение, планы и цели](volition-plans-and-goals.md)",
-        "status": "post-W49 sequential restoration; bind accepted bytes before authoring"
+        "status": "bound to accepted W49 bytes; compare published merge before adoption"
       },
       {
         "owner": "articles/sentence-composition-and-text-grammar.md",
@@ -1800,7 +1807,7 @@
         "ruPhrase": "Намерение, планы и цели",
         "ruContext": "тему «Намерение, планы и цели».",
         "plannedWrapper": "[Намерение, планы и цели](volition-plans-and-goals.md)",
-        "status": "post-W49 sequential restoration; bind accepted bytes before authoring"
+        "status": "bound to accepted W49 bytes; compare published merge before adoption"
       }
     ],
     "next": []
@@ -2211,7 +2218,7 @@
     "recheck": "Same author and reviewer; additional review only for changed, regenerated or previously unverified content."
   },
   "lifecycle": {
-    "author": "Wait for the parent's explicit W49 learner-acceptance signal.",
+    "author": "Parent released the single author on ba51a7ca1f8d9a3a61d066e3a01f1524ce61dc4e; seven runtime paths only.",
     "learner": "Wait for W49 technical reviewer completion; one read-only reviewer at a time in the lane.",
     "adoption": "Actual main after W49 merge; raw-compare the W49 owner to accepted bytes, replay and same-reviewer recheck if changed.",
     "technical": "One technical reviewer and final-delta clearance on the regenerated tree.",
