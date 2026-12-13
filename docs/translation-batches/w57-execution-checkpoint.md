@@ -1,8 +1,9 @@
 # W57 execution checkpoint and takeover
 
-This is a **qualified learner-acceptance checkpoint**, not an adopted content
-package or publication request. Actual-main adoption and technical review remain
-pending. Finish W57; do not start another wave from this handover.
+This is an **actual-main adoption candidate**, not a publication request.
+Qualified learner acceptance and the required working-tree checks are recorded;
+technical review and publication remain pending. Finish W57; do not start another
+wave from this handover.
 Work item: [#251](https://github.com/stop-cran/learning-japanese-ru/issues/251).
 Publication remains parent-serialized under
 [#7 ruling 7651748470](https://github.com/stop-cran/learning-japanese-ru/issues/7#issuecomment-7651748470).
@@ -30,8 +31,9 @@ reserved paths are in [w57-grammar-scope.json](w57-grammar-scope.json).
 | Author correction 003 | `a0ee606071c10505a1091e817224ccf64988b724` | `05ff7b8092c6f7c6b7014a04cb6aab8ecd7b1400` |
 | Author correction 004 | `8994116ebbb7d5ecac4ead84af2ab4403ffe526e` | `d352a52758a13d117de87ce6d05693707b042e8f` |
 | Combined slice-three corrections | `6efb51a802d9a6ba7df2e496e0b6e7f4d906de9d` | `db320d4d72e0b4c759ee6b6d76f8a12d433c173b` |
+| Whole learner seal and derived pin | `d7226cf4fc8e2e37c59136ed857b6b6f9ea14d23` | `1a1e463b83b0c92c8c3d1c86ae6cdf263de5fca9` |
 
-All eleven have recorded local verification with signature status `G` and key
+All twelve have recorded local verification with signature status `G` and key
 `9D94B9D311BD26A7`; no remote verification is claimed. The first combined commit has
 the support and runtime commits as its two parents. The second combines
 the signed takeover checkpoint `749dd2334d67076d216ffd043f3df6db0fc2c413`
@@ -255,7 +257,11 @@ Adoption must use that commit or a later actual main, not `fad4d1ef`.
 The exact coordinator message and source-call binding are preserved in the
 combined slice-three mapping; the report is not a substitute for fetching
 and checking actual ancestry.
-Actual fetch/ancestry verification and adoption have not happened.
+Actual main was fetched as `186a3107` after the learner seal. W55/W52/W54
+ancestry and all 404 paths changed since intake were checked; none intersects
+the three W57 runtime paths. The conflict-free local merge preserves both
+lineages and all accepted runtime bytes. See
+[actual-main reconciliation](w57-main-reconciliation-001.json).
 The scope now records the already-released technical gate as
 `w55TechnicalClearedTree` = `d3dd15d8b123fb4284c831bdbdc6da3b9ef59bf0`;
 the commit/revision field remains null. The W57-only phase check accepts that
@@ -276,21 +282,33 @@ The later recheck checkpoint
 `93b898ea9645ffecf0347896c9665936afd668b0`) has been sent for fast-forward
 backup; this record does not yet have a confirmation of that newer remote head.
 
-With learner acceptance recorded, reconcile against actual `origin/main`, preserving
-all other lanes. Verify W55, W52 and W54 ancestry and exact three-path disjointness again.
-Recompute real tracking, progress, nested reading counts and manifest from
-that tree; do not add projected totals. The manifest at this checkpoint is
-still the draft baseline's manifest, not a generated W57 publication package.
+The actual-main tracking envelope, row order and unrelated records are
+preserved. The owner history is extended rather than replaced, and only the
+new ARTICLE then SET rows are appended. The current manifest and progress
+were generated from that candidate; no projected totals are used.
 
-Do not run vocabulary `init`. Require the retained reviewer's complete
-61-context segmentation, current context hashes and individual notes, then
-apply its accepted proposal with `--require-complete`. The first-slice
-segmentation records its old tap and is not an applicable final proposal.
+[Required working-tree checks](w57-adoption-verification-001.json) record
+validator success, manifest/progress generation, 927 passing tests and the
+archive budget after generation. Accounting is 7906 adopted entries:
+7505 `reviewed-current`, 401 `source-changed`, 3143 `pending`, and two
+`draft-reviewed-runtime-blocked`. `checkpointReady` remains false.
+The corpus has 33 grammar sets / 1146 exercises / 25 articles.
+Optional omissions are 1162 values / 697 owners; quiz omissions 277 / 153;
+selected readings 27 / 21, counting individual readings, not category keys.
+The manifest's `files` array has 7901 entries; its three images and two scene
+catalogs bring total content entries to 7906.
+
+Vocabulary `init` was not used. The retained reviewer's complete 61-context
+proposal was applied with `--require-complete`: all 1085 baseline records and
+the inventory envelope are unchanged, 61 records are added, and the grammar
+is raw-identical to the accepted seal. See
+[vocabulary application](w57-vocabulary-application-001.json).
+The first-slice segmentation records its old tap and is not an applicable final proposal.
 The context hash excludes vocabulary, so the removed tap still requires an
 explicit segmentation update even though its context hash is unchanged.
 
-Run the current closure `--ledger`, required validator/generator/progress
-checks and relevant tests; measure archive budget **after** the final manifest.
+The immutable committed closure `--ledger` is the remaining adoption boundary;
+the working-tree receipt does not claim that later result.
 Then use exactly one technical reviewer, with no nested workers. Resolve
 verified findings with that same reviewer. Send the coordinator a publication
 request with exact commit/tree, actual counts, evidence and an LF PR body

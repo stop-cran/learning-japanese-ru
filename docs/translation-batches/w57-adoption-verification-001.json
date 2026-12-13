@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "status": "working-tree-adoption-gates-passed; committed-ledger check pending",
+  "publicationBaseline": "186a3107c105c34022cd07d892c3c9f58d1af056",
+  "commands": [
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "-B",
+        "tools\\validate.py"
+      ],
+      "exitCode": 0,
+      "stdout": "0 error(s)\r\n",
+      "stderr": "",
+      "stdoutRaw": {
+        "rawBytes": 12,
+        "rawSha256": "c87d0897e6616b01474906213df2ff35e9e0eeb5e6e86eaa0367145b271abcc5"
+      },
+      "stderrRaw": {
+        "rawBytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "hashDomain": "Actual unredacted command streams; the private progress output path is replaced in displayed text only."
+    },
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "-B",
+        "tools\\build_manifest.py"
+      ],
+      "exitCode": 0,
+      "stdout": "manifest.json: 7906 files incl. 3 images, 2 scene catalogs, 0 listening passages, 0 curriculum catalogs, 0 listening tasks, version 48f6032914f23cee\r\n",
+      "stderr": "",
+      "stdoutRaw": {
+        "rawBytes": 150,
+        "rawSha256": "25065b90c32bbdf6dbc77565df7fb2dc90951eb9e50ddadd4a50a209065580c3"
+      },
+      "stderrRaw": {
+        "rawBytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "hashDomain": "Actual unredacted command streams; the private progress output path is replaced in displayed text only."
+    },
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "-B",
+        "tools\\translation_progress.py",
+        "report",
+        "--before",
+        "docs\\translation-batches\\w1-en-6af98cb-inventory.json",
+        "--after",
+        "docs\\translation-batches\\w1-en-d63eadf-inventory.json",
+        "--ledger",
+        "docs\\translation-tracking.json",
+        "--output",
+        "[local temporary path]"
+      ],
+      "exitCode": 0,
+      "stdout": "report: [local temporary path]\r\n",
+      "stderr": "",
+      "stdoutRaw": {
+        "rawBytes": 120,
+        "rawSha256": "44a7dfe332811c20cdf44e321ba13c6471e3999a9eb429fda3a18bd50dee1f6e"
+      },
+      "stderrRaw": {
+        "rawBytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "hashDomain": "Actual unredacted command streams; the private progress output path is replaced in displayed text only."
+    },
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "-B",
+        "tools\\check_content_budget.py"
+      ],
+      "exitCode": 0,
+      "stdout": "{'files': 7915, 'entries': 7924, 'retainedBytes': 29537846, 'inflatedBytes': 29556010, 'localZipBytes': 12593325, 'listeningTaskMediaBytes': 0}\r\n",
+      "stderr": "",
+      "stdoutRaw": {
+        "rawBytes": 145,
+        "rawSha256": "1208c56e0e7576d598d4e65cc67e65670b0e34eab80c154837de577ea4414f07"
+      },
+      "stderrRaw": {
+        "rawBytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "hashDomain": "Actual unredacted command streams; the private progress output path is replaced in displayed text only."
+    },
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_*.py"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "...............................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................\r\n----------------------------------------------------------------------\r\nRan 927 tests in 113.761s\r\n\r\nOK\r\n",
+      "stdoutRaw": {
+        "rawBytes": 0,
+        "rawSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderrRaw": {
+        "rawBytes": 1034,
+        "rawSha256": "1c3d3c6f88f42b945ae1d9a0ffed7200cdbb47da632d298623ba8f32ea7c2153"
+      },
+      "hashDomain": "Actual unredacted command streams; the private progress output path is replaced in displayed text only."
+    }
+  ],
+  "fullSuiteTests": 927,
+  "budgetAfterManifestGeneration": {
+    "files": 7915,
+    "entries": 7924,
+    "retainedBytes": 29537846,
+    "inflatedBytes": 29556010,
+    "localZipBytes": 12593325,
+    "listeningTaskMediaBytes": 0
+  },
+  "generatedArtifacts": {
+    "manifest.json": {
+      "rawBytes": 709271,
+      "rawSha256": "074ec977ecec63a831108fb7e6efb9a706a016dd3c54ec39c79e7266411cbe8a"
+    },
+    "docs/translation-progress.json": {
+      "rawBytes": 11978624,
+      "rawSha256": "bf1a2c205b4be631e9bd2a5e3bdc6b1ab06b269687b3df6478e2a1c2bce1444d"
+    }
+  },
+  "accountingBefore": {
+    "adoptedEntries": 7904,
+    "statuses": {
+      "draft-reviewed-runtime-blocked": 2,
+      "pending": 3145,
+      "reviewed-current": 7503,
+      "source-changed": 401
+    },
+    "checkpointReady": false,
+    "checkpointAuthority": null
+  },
+  "accounting": {
+    "adoptedEntries": 7906,
+    "statuses": {
+      "draft-reviewed-runtime-blocked": 2,
+      "pending": 3143,
+      "reviewed-current": 7505,
+      "source-changed": 401
+    },
+    "checkpointReady": false,
+    "checkpointAuthority": null
+  },
+  "runtimeCorpus": {
+    "surface": "W57 actual-main candidate working tree, not an Android/device run",
+    "manifestFilesArrayEntries": 7901,
+    "manifestTotalContentEntries": 7906,
+    "grammarSets": 33,
+    "exercises": 1146,
+    "articles": 25
+  },
+  "omissions": {
+    "omittedOptionalLinks": {
+      "before": [
+        1159,
+        696
+      ],
+      "after": [
+        1162,
+        697
+      ],
+      "delta": [
+        3,
+        1
+      ]
+    },
+    "omittedQuizExclusions": {
+      "before": [
+        277,
+        153
+      ],
+      "after": [
+        277,
+        153
+      ],
+      "delta": [
+        0,
+        0
+      ]
+    },
+    "omittedQuizReadings": {
+      "before": [
+        27,
+        21
+      ],
+      "after": [
+        27,
+        21
+      ],
+      "delta": [
+        0,
+        0
+      ]
+    }
+  },
+  "selectedReadingUnit": "Individual readings inside every category array, not category-key count.",
+  "limits": "Required mechanical commands only. Learner acceptance is separately recorded; no device, ordinary RU activation or release claim."
+}

@@ -1,0 +1,205 @@
+{
+  "batch": "W52",
+  "phase": "controller tooling preparation; no authored runtime or review acceptance",
+  "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "acceptedOwnerSource": "6af98cb717755690a9ca793e5454a96ebd7a8f9f",
+  "acceptedOwnerSourceQualifications": {
+    "words/人口.md": {
+      "recordedSourceCommit": "3196c3a273b9db8375bb79bede01ab8db5bce0d0",
+      "relation": "recorded commit bytes equal the 6af98cb7 bytes; the generator requires that equality"
+    }
+  },
+  "initialRussianMain": "89d2d3992c8d819f88fc499d391eee00b786cff3",
+  "measurementMain": "fe6e9ec910d869ca59e5bd0bcbac36abac343004",
+  "baseMoveCheck": "the W51 merge changes articles, grammar, docs, manifest and one tool only; all 100 cohort records regenerate identically",
+  "projectedW50RuntimeHead": "0009f4b56a4501d63e51def3d323e96c39d40acc",
+  "projectedW50Freeze": {
+    "path": "docs/translation-batches/w50-intake.json",
+    "rawSha256": "f809180597bc63d779f2be34fc3ee66c58b65dacc9fa340674f2ccdb8cbe15b5"
+  },
+  "intake": {
+    "path": "docs/translation-batches/w52-intake.json",
+    "bytes": 126063,
+    "rawSha256": "0aa9f371996a92cc4ec76849a6d583554a1f44bf887791149914439456a80282",
+    "runtimeObjects": 100,
+    "newKanji": 25,
+    "newWords": 17,
+    "rawStrokes": 25,
+    "proseOwners": 17,
+    "presenceEditOwners": 1,
+    "linkOnlyOwners": 15,
+    "linkOnlyWrappers": 6,
+    "byteExactRebinds": 10,
+    "prospectiveReviewedCurrentGain": 100,
+    "substantiveProseObjects": 60
+  },
+  "commands": [
+    {
+      "command": "python -X utf8 -B -m unittest discover -s tools -p test_w52_closure.py",
+      "exitCode": 1,
+      "tests": 17,
+      "purpose": "RED before implementation",
+      "failure": "all 17 tests failed with missing W52 closure implementation"
+    },
+    {
+      "command": "python -X utf8 -B -m unittest discover -s tools -p test_w52_closure.py",
+      "exitCode": 0,
+      "tests": 17,
+      "purpose": "GREEN after implementation; rerun on the W51 merge"
+    },
+    {
+      "command": "python -X utf8 -B -m unittest discover -s tools -p 'test_w4[068]_closure.py'",
+      "exitCode": 0,
+      "tests": 45,
+      "purpose": "related published W40/W46/W48 regression controls"
+    },
+    {
+      "command": "python -X utf8 -B -m unittest discover -s tools -p 'test_w3[6]_closure.py'",
+      "exitCode": 0,
+      "tests": 8,
+      "purpose": "published W36 helper regression control"
+    },
+    {
+      "command": "python -X utf8 -B -m unittest discover -s tools -p 'test_w5[12]_closure.py'",
+      "exitCode": 0,
+      "tests": 41,
+      "purpose": "W51 published controls plus the 17 W52 tests"
+    },
+    {
+      "command": "python -X utf8 -B tools\\validate.py",
+      "exitCode": 0,
+      "purpose": "initial main validator with the prepared W52 tooling",
+      "result": "0 error(s)"
+    },
+    {
+      "command": "python -X utf8 -B docs\\translation-batches\\w52-intake.py --output [local temporary path]",
+      "exitCode": 0,
+      "purpose": "regenerate the immutable-source freeze and compare bytes",
+      "result": "byte-identical to the committed freeze"
+    },
+    {
+      "command": "python -X utf8 -B [local temporary path] [local temporary path]",
+      "exitCode": 0,
+      "purpose": "full audit dry run on a dangling synthetic main+W50 base and W52 candidate: fifteen link-only replays, eighteen synthetic prose and presence owner candidates and 42 adapted fixed-source lessons",
+      "result": "100 records, 90 changed runtime paths, no errors; eleven mutants rejected for their intended reasons; the intake overlay is refused as a candidate base; no branch or runtime file changed"
+    }
+  ],
+  "additionalObservedChecks": {
+    "freezeRegenerationByteIdentical": true,
+    "mutationReasonsInspected": true,
+    "linkOnlyWrapperSites": 6,
+    "byteExactRebinds": [
+      "words/お弁当.md",
+      "words/お風呂.md",
+      "words/一応.md",
+      "words/主義.md",
+      "words/事故.md",
+      "words/人口.md",
+      "words/休憩.md",
+      "words/休暇.md",
+      "words/価値.md",
+      "words/価格.md"
+    ],
+    "earlierLedgerRestorations": 0,
+    "staleLedgerCleanups": [
+      {"owner": "words/お弁当.md", "field": "omittedOptionalLinks", "dropped": "../kanji/当.md"},
+      {"owner": "words/お風呂.md", "field": "omittedOptionalLinks", "dropped": "../kanji/風.md"},
+      {"owner": "words/渡る.md", "field": "omittedOptionalLinks", "dropped": "../kanji/渡.md"}
+    ],
+    "staleLedgerCleanupReason": "the Russian base already links each target",
+    "falsePresenceSentences": [
+      "words/透明.md:30"
+    ],
+    "sourceAvailabilityAssertions": [
+      "kanji/唱.md:39",
+      "kanji/渓.md:41"
+    ],
+    "retainedTrueSourceStatements": [
+      "kanji/藤.md:34",
+      "kanji/魔.md:42"
+    ],
+    "newLessonSourcePresenceHits": {
+      "kanji/吉.md": "this card",
+      "kanji/透.md": "this card"
+    },
+    "unchangedOwnerLinesWithPresenceWords": [
+      "words/一.md:22",
+      "kanji/和.md:36",
+      "kanji/戸.md:24",
+      "kanji/戸.md:44"
+    ],
+    "unchangedOwnerDictionaryLinesWithoutSameLineLink": [
+      "kanji/交.md:68",
+      "kanji/和.md:71",
+      "kanji/婚.md:54",
+      "kanji/想.md:64",
+      "kanji/欠.md:74",
+      "kanji/計.md:57"
+    ],
+    "w10ExamplePairsInNewSources": 33,
+    "w10FalseEnglishExampleParses": 0,
+    "exactTitleRepeatsOnProjectedBase": {
+      "russianKanjiTitles": 1330,
+      "russianKanjiRepeatGroups": 0,
+      "russianWordTitleGroups": 50,
+      "appEvidence": "app 2919dd40: QuizBuilder.kt:26 checks exclusions in both directions; Words.kt:190-201 keeps same-title word options apart; DrawScreen.kt:130 shows the kanji title as the drawing prompt"
+    },
+    "russianOnlyLinks": {"entries": 7, "occurrences": 8},
+    "russianOnlyGuardValues": 14,
+    "newOmissionValues": {"optionalLinks": [29, 22], "quizExclusions": [12, 6], "selectedReadings": [9, 7]},
+    "omissionTotalsAfterW50AndW52": {"optionalLinks": [1134, 673], "quizExclusions": [269, 144], "selectedReadings": [27, 21]},
+    "w50Dependencies": [
+      {"owner": "kanji/累.md", "fields": ["quiz_exclusions", "link"], "target": "kanji/煩.md", "presentOnMain": false},
+      {"owner": "kanji/民.md", "fields": ["distractors"], "target": "kanji/母.md", "presentOnMain": true},
+      {"owner": "words/一応.md", "fields": ["quiz_exclusions"], "target": "words/およそ.md", "presentOnMain": true}
+    ],
+    "preparedFilesAndIssueBodyLF": true,
+    "runtimeIntersections": {
+      "W50": [],
+      "W51": [],
+      "W53": [],
+      "W53ReadOnly": [],
+      "formalNoun": [],
+      "deferredFormalNounClosure": []
+    }
+  },
+  "rawDomainQualifications": [
+    {
+      "path": "kanji/入.md",
+      "actualGitRawSha256": "ae2b423bfd0f42f3b29d5316ebde0738dd4e5d67455a5ddbd06861162606b1b7",
+      "historicalRawSha256": "159132c4024e948edd7bd337bdf8fd90203ace5b20da1ba64f966209c3d53d60",
+      "relation": "historical raw equals exact CRLF replay of current LF Git bytes; no ruGitRawSha256 recorded"
+    },
+    {
+      "path": "words/人口.md",
+      "actualGitRawSha256": "d8ea2d8de81f75012050eeb34c9bc35cab5f65d6fd4df88c31be7e71bd307c9e",
+      "historicalRawSha256": "3c9709a0df33ed21aef58c46613d393a6115c4183e32d6237794cff560a502a0",
+      "relation": "historical raw equals exact CRLF replay of current LF Git bytes; no ruGitRawSha256 recorded"
+    }
+  ],
+  "rawDomainHistoryPolicy": "preserve immutable receipts and prior evidence/adaptations; bind the new delta to actual Git bytes",
+  "fixedSourceCrlfTargets": [
+    "kanji/入.md",
+    "kanji/内.md",
+    "words/人口.md"
+  ],
+  "crlfStrokes": 0,
+  "deferred": {
+    "paths": ["kanji/訳.md", "strokes/訳.json"],
+    "reason": "the inbound closure edits the reserved words/訳.md; planned with the formal-noun wave by the parent"
+  },
+  "laneGates": {
+    "authorRelease": "parent W50 learner-acceptance signal and final W50 title pool; bind to the W50 accepted revision",
+    "learnerRelease": "await W50 technical reviewer completion",
+    "adoptionRelease": "actual main after W50 merge plus W52 independent learner acceptance"
+  },
+  "limits": [
+    "Preparation and rejecting structural controls are not acceptance of authored Russian lessons.",
+    "The W50 projection is not acceptance or publication of W50; refresh its accepted titles and guards before authoring.",
+    "The dry-run candidate uses synthetic placeholder Russian; it proves checker behaviour, not authorable text.",
+    "No new RU-only guard has been approved; GUARD_AMENDMENTS is empty.",
+    "Full validator, corpus tests, ledger proof and final-manifest budget follow authored acceptance and adoption.",
+    "Exact subprocess logs remain private; the public command spelling redacts local executable and temporary-file paths.",
+    "No checkpoint, device, paid media, ordinary RU activation or release authority."
+  ]
+}
