@@ -1,0 +1,151 @@
+{
+ "schemaVersion": 1,
+ "batch": "W46",
+ "review": {
+  "base": "869779517ff6eb433f8f560312a35b9d6f725a37",
+  "startingHead": "4bfcdd57cd9320e4b2482c36ac006fa2b4cb0da9",
+  "adoptionCommit": "d143bb8dc3882acea9e087049aac78e97dbabb57",
+  "fixedSource": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "acceptedRuntimeAndDecisions": "4bb4c7060a4ff7a7fa0cbbbb20921ceb67744f87",
+  "independentAcceptanceCommit": "5e1f05c6607b8aaae60e859e7fbf599d752c787e",
+  "startWorktreeClean": true,
+  "finalInputCommitAddsOnly": "docs/translation-batches/w46-adoption-verification-001.json"
+ },
+ "scope": {
+  "changedPaths": 123,
+  "runtimePaths": 100,
+  "newKanji": 34,
+  "rawStrokes": 34,
+  "wordWrappers": 32,
+  "sourcePinned": true,
+  "runtimeExactlyMatchesAcceptedRevision": true,
+  "strokesExactlyMatchFixedSource": true,
+  "wrapperReplayAndProtectedSpans": "exact",
+  "wordGuardValuesPreserved": 23,
+  "w43W44W45Intersections": [],
+  "w47ScopedRuntimePathCount": 9,
+  "w47Intersection": []
+ },
+ "omissions": {
+  "optionalLinks": {
+   "values": 51,
+   "owners": 26,
+   "sourceLinkOccurrencesFlattened": 59,
+   "totalsBefore": [987, 592],
+   "totalsAfter": [1038, 618]
+  },
+  "quizExclusions": {
+   "values": 42,
+   "owners": 23,
+   "totalsBefore": [160, 85],
+   "totalsAfter": [202, 108]
+  },
+  "selectedReadings": {
+   "values": 3,
+   "owners": 2,
+   "totalsBefore": [11, 10],
+   "totalsAfter": [14, 12]
+  },
+  "historicalRestorations": []
+ },
+ "guardAmendment": {
+  "path": "kanji/秀.md",
+  "line": 14,
+  "value": "勝",
+  "indexZeroBased": 8,
+  "reverseCardUnchanged": true,
+  "finding": "Parent-approved conservative Russian-answer protection; not Japanese equivalence or observed quiz incidence."
+ },
+ "accounting": {
+  "adoptedRecords": [7547, 7615],
+  "unrelatedRecordsPreserved": 7515,
+  "updatedExisting": 32,
+  "appended": 68,
+  "reviewedCurrent": [6997, 7097],
+  "sourceChanged": [550, 518],
+  "pending": [3502, 3434],
+  "runtimeBlocked": [2, 2]
+ },
+ "checks": [
+  {
+   "command": "python -X utf8 -B tools\\validate.py",
+   "result": "exit 0; 0 errors"
+  },
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p \"test_w46_closure.py\"",
+   "result": "15 tests; OK"
+  },
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p \"test_*.py\"",
+   "result": "736 tests; OK; no skips reported"
+  },
+  {
+   "command": "python -X utf8 -B docs\\translation-batches\\w46-closure-check.py --revision 4bfcdd57cd9320e4b2482c36ac006fa2b4cb0da9 --decisions-revision 4bb4c7060a4ff7a7fa0cbbbb20921ceb67744f87 --base 869779517ff6eb433f8f560312a35b9d6f725a37 --ledger",
+   "result": "100 objects; verifiedLedger true; errors []"
+  },
+  {
+   "command": "python -X utf8 -B tools\\check_content_budget.py",
+   "result": "files 7624; entries 7633; retainedBytes 27237970; inflatedBytes 27256134; localZipBytes 11953268; task media 0; after final manifest"
+  },
+  {
+   "command": "git diff --check 869779517ff6eb433f8f560312a35b9d6f725a37 4bfcdd57cd9320e4b2482c36ac006fa2b4cb0da9",
+   "result": "exit 0"
+  },
+  {
+   "command": "Pure APIs: build_manifest.build_manifest and translation_progress.current_report",
+   "result": "both outputs byte-identical to committed files"
+  },
+  {
+   "command": "Private syntactic introduced-blob path scan through review HEAD",
+   "result": "140 introduced blobs; 0 flagged; baseline 10942 blobs / 194 inherited flags"
+  }
+ ],
+ "generated": {
+  "contentVersion": "2bbf92d9c6823cda",
+  "manifestRawSha256": "f78a0e6cd07ddc81cdd4f06e098c7622af3f045c3b7285a7826413c3558eca14",
+  "progressRawSha256": "a74956401f90af96a309def8c4d5f02012bc63544094f5a2c4da22f32450f211"
+ },
+ "provenance": {
+  "initialAuthorObjects": 130,
+  "initialLearnerObjects": 100,
+  "initialLearnerNonblankLines": [3952, 3952],
+  "freshRecheckScope": [
+   "corrected kanji/秀.md full card",
+   "exact returned author decision-note hit",
+   "appended reconciliation section"
+  ],
+  "comparisonKanji勝ReturnedThroughLine": 70,
+  "comparisonKanji勝TotalLines": 71,
+  "finalLineQualification": "Attribution line 71 unobserved; no new 勝 acceptance inferred."
+ },
+ "rawDomains": {
+  "strokes/乏.json": {
+   "rawSha256": "d73dc9f37e61cc91e6a8319b9d26dc84583ef2294084912cddc0594076e7bdab",
+   "crlf": true
+  },
+  "words/縄.md": {
+   "baseGitRawSha256": "e498d97e9b8b2dba55b8310cd3034582827a1c5df50c12d3815a883c6c42c01b",
+   "historicalCrlfReplaySha256": "f77c404b9f2144c92bdc3ffb051d274c41cdf590de8b717ad1da7c821df9b761"
+  },
+  "crlfSourceProseToLfRussian": ["乏", "紫", "絹", "耗"]
+ },
+ "pathScanLimit": "Syntactic local-path patterns only; not comprehensive secret or PII detection.",
+ "finding": {
+  "id": "W46-T1",
+  "status": "unresolved",
+  "severity": "medium",
+  "facet": "checker scope enforcement",
+  "location": "docs/translation-batches/w46-closure-check.py:162",
+  "confidence": "high",
+  "evidence": "allowed() returns true for docs/translation-batches/w46-unexpected.json and w46-unreviewed.py; current candidate has no such extra file; the out-of-scope test lacks this case.",
+  "impact": "Unregistered W46-prefixed documentation can pass the candidate changed-path scope check.",
+  "recommendation": "Bind allowed W46 non-runtime paths to a bounded explicit inventory and add a rejecting mutation test."
+ },
+ "technicalVerdict": "NEEDS FIX",
+ "limits": [
+  "Learner acceptance was not semantically reopened; no fresh Japanese/Russian prose audit.",
+  "The carried evidence retains the EN 亜:53 return-boundary qualification and prior 乏–貧 residual.",
+  "No visual stroke, reader/UI, app, device, public archive, media, activation, release, native-speaker, proficiency, or learning-effectiveness validation.",
+  "Local content budget and syntactic path scan do not establish publication or release readiness."
+ ]
+}
