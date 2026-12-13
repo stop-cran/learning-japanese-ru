@@ -80,7 +80,12 @@ SPAN_EXCEPTIONS = {
     ),
 }
 # Pin only independently delivered acceptance; intake pointers authorize no exceptions.
-REVIEW_PIN = None
+REVIEW_PIN = {
+    "revision": "d96a019756ffe154d33a52aa62ef58977ebdd6f1",
+    "tree": "5a4175854b534a1544b430741ae75ded04002493",
+    "proposalSha256": "98aa86bb3e4f153833c4f78893b10c776785e686b05855c9d56f124fd02785f0",
+    "cueRegistrySha256": "82c777a1c2453477e0e32b1240c0bb4425b90f5ce6357d2feee225e4ae136101",
+}
 JAPANESE = re.compile(r"[ぁ-ゖァ-ヺ一-龯々〆ー]+")
 RUSSIAN = re.compile("[А-Яа-яЁё]")
 LINK = re.compile(r"(?<!!)\[[^]\n]*\]\(([^()\s]+)\)")
