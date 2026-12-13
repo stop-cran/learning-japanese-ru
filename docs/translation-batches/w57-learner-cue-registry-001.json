@@ -1,0 +1,1266 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "w57-hearsay-learner",
+  "reviewerAgentId": "80330654-fe3b-48e9-b952-fe39164bbd01",
+  "snapshotKind": "commit",
+  "reviewedRevision": "6efb51a802d9a6ba7df2e496e0b6e7f4d906de9d",
+  "reviewedTree": "db320d4d72e0b4c759ee6b6d76f8a12d433c173b",
+  "sourceRevision": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "baselineCommit": "b6329de4c0f024fee0f26ffdb5787c43ef8ae842",
+  "method": "Three serial source-order editorial slices plus two corrected-byte rechecks, reconciled here; no new blind/full replay.",
+  "memberCoverageArtifact": "w57-learner-seal-001-coverage.json",
+  "sets": {
+    "grammar/hearsay-naming-frames.json": [
+      {
+        "exerciseIds": [
+          "hearsay-naming-frames-forecast-snow",
+          "hearsay-naming-frames-friend-ramen",
+          "hearsay-naming-frames-paper-hospital",
+          "hearsay-naming-frames-doctor-medicine",
+          "hearsay-naming-frames-news-talk",
+          "hearsay-naming-frames-town-history"
+        ],
+        "cue": "Вставьте только によると или について. Определите, называет ли сочетание перед пропуском источник сведений или то, чему посвящено действие. Признанные варианты написания засчитываются.",
+        "cueSha256": "ee13a82a428167e1d0d544081a0d792ad4de8f47082213e2d7d2acb07a1bbb41",
+        "hiddenOptions": "1 forecast, 2 friend's account, 3 newspaper and 4 doctor are sources of reported information under そうだ/らしい/ということだ/そうです. 5 news is what a conversation concerns, and 6 history is what research concerns. These relations remain to be read; the cue does not translate a completed instance.",
+        "shownOptions": "Both Japanese options remain unglossed choices. All 28 accepted-string occurrences across these members were read, including によれば and the retained kanji variants; no valid alternative is rejected merely as a different spelling. Every rationale matches its own scenario.",
+        "taps": "All 36 spans, including readings/headwords/glosses, read; zero card buttons. 話 in 2, 話した in 5 and 調べた in 6 provide lexical content without adding the missing relation. 飲んだ in 4 is taking medicine in an advisory frame, not an invented completed dose; ほうがいい and the reporting ending remain untapped. No homophone/quantity/gender key is exposed.",
+        "priorFeedback": "1 has only the companion's forecast model before it. Feedback from 1-4 repeatedly teaches source marking; the article also models 2 and 5. Item 5 changes to a personal action/topic and item 6 reuses that relation with research. This is scaffolded practice, not six independent transfer contexts; no shared-passage answer is silently credited.",
+        "findingIds": [],
+        "assessment": "CLEAN: six source/topic insertion members; symmetric operands do not disclose an individual answer.",
+        "evidenceLineage": [
+          {
+            "artifact": "w57-learner-slice-01-cues.json",
+            "pointer": "/sets/grammar~1hearsay-naming-frames.json/0",
+            "cueMatchesCurrent": true
+          }
+        ],
+        "selectedCueEvidence": {
+          "artifact": "w57-learner-slice-01-cues.json",
+          "recordIndex": 0
+        },
+        "memberJudgments": [
+          {
+            "exerciseId": "hearsay-naming-frames-forecast-snow",
+            "currentContextSha256": "dacf15d058ecebd088b922e46942779920cf2f95a4f722e634d9e996dce546a2",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/0",
+            "finalNotesField": "finalContextSpecificNotes"
+          },
+          {
+            "exerciseId": "hearsay-naming-frames-friend-ramen",
+            "currentContextSha256": "f7ab65d65e9b6b95eb080588edac997bdab0ba6e2a20ef56505ae00033b77d82",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/1",
+            "finalNotesField": "finalContextSpecificNotes"
+          },
+          {
+            "exerciseId": "hearsay-naming-frames-paper-hospital",
+            "currentContextSha256": "3fc74718a41319b0541a267626873a574f81d2fd2b72c215ce3a7e15ab8cd8d9",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/2",
+            "finalNotesField": "finalContextSpecificNotes"
+          },
+          {
+            "exerciseId": "hearsay-naming-frames-doctor-medicine",
+            "currentContextSha256": "045e112247640c09ae0ec5fecea60cc37d2c19c58065d40593eb76e8661bf554",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/3",
+            "finalNotesField": "finalContextSpecificNotes"
+          },
+          {
+            "exerciseId": "hearsay-naming-frames-news-talk",
+            "currentContextSha256": "2186464ee281d04d6ebb7e17b5ef61d0c85c49827bcc0af791831d67a5cbf8af",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/4",
+            "finalNotesField": "finalContextSpecificNotes"
+          },
+          {
+            "exerciseId": "hearsay-naming-frames-town-history",
+            "currentContextSha256": "e27c184e471a0cd7a69c63727a3a893b380f6c5310fa2638bac3f35388b2c16b",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/5",
+            "finalNotesField": "finalContextSpecificNotes"
+          }
+        ],
+        "findingDispositions": {}
+      },
+      {
+        "exerciseIds": [
+          "hearsay-naming-frames-sister-cold",
+          "hearsay-naming-frames-window-cold"
+        ],
+        "cue": "Образуйте форму от 寒い（さむい, «холодный; холодно»）: добавьте そうだ передачи сведений (с чужих слов) или そうだ внешнего вида (по тому, как это выглядит) в простом стиле и во времени, которого требует контекст. Засчитывается запись каной или кандзи.",
+        "cueSha256": "5bab2135d5318212b39fdae6fda14cedd5e4269d5e6d87664af1f1d898d7bc83",
+        "hiddenOptions": "7 combines a named sister source with yesterday to form past hearsay. 13 combines a narrated window observation with morning to form past appearance. The cue supplies the base and both sense definitions symmetrically, not either completed form.",
+        "shownOptions": "7 contrasts 寒かったそうだ with 寒そうだ; 13 contrasts 寒かったそうだ with 寒そうだった. All four accepted-string occurrences and all rationales read. Past time alone does not solve both members.",
+        "taps": "Ten spans read; zero card buttons. 昨日 is a formation time operand, not the final answer. 姉 legitimately establishes an older sister. 見たら retains both Russian gender endings and supplies observation vocabulary, not the required conjugation.",
+        "priorFeedback": "7 follows six source/topic examples; 13 follows two appearance examples and remembers 7's competing past form. Article L45-61 explicitly teaches the tense placement and even the past appearance form. Treat this as worked/scaffolded contrast, not an unassisted assessment.",
+        "findingIds": [],
+        "assessment": "CLEAN: nonadjacent cold members at source positions 7 and 13 retain one cue and require opposite sense choices.",
+        "evidenceLineage": [
+          {
+            "artifact": "w57-learner-slice-01-cues.json",
+            "pointer": "/sets/grammar~1hearsay-naming-frames.json/1",
+            "cueMatchesCurrent": true
+          }
+        ],
+        "selectedCueEvidence": {
+          "artifact": "w57-learner-slice-01-cues.json",
+          "recordIndex": 1
+        },
+        "memberJudgments": [
+          {
+            "exerciseId": "hearsay-naming-frames-sister-cold",
+            "currentContextSha256": "3aebc8ff3c4da9d4a1dbbc51dcca933196f5bf29d9c159c9087405703d258fc8",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/6",
+            "finalNotesField": "finalContextSpecificNotes"
+          },
+          {
+            "exerciseId": "hearsay-naming-frames-window-cold",
+            "currentContextSha256": "bc3365b952c4eb87a2a4a357f3e7fb355f0903f8a1d7b673c0b46bf7ba4cb121",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/12",
+            "finalNotesField": "finalContextSpecificNotes"
+          }
+        ],
+        "findingDispositions": {}
+      },
+      {
+        "exerciseIds": [
+          "hearsay-naming-frames-station-fire"
+        ],
+        "cue": "Образуйте форму от ある（ある, «быть, иметься; происходить»）: добавьте そうだ передачи сведений (с чужих слов) или そうだ внешнего вида (по тому, как это выглядит) в простом стиле и во времени, которого требует контекст. Засчитывается запись каной или кандзи.",
+        "cueSha256": "015ad385e020e201a2ef0c8e662d2c7147aef0f3491bc63e8d26d6ea16ff7613",
+        "hiddenOptions": "News source and yesterday night locate a completed event; learner forms the past of supplied ある plus reported そうだ.",
+        "shownOptions": "あったそうだ and 有ったそうだ accepted; ありそうだ is the other offered operation. Both rationales read and tied to the actual past report.",
+        "taps": "Six spans read, no card buttons. News/time/place/fire vocabulary does not supply あった or a sense label. Time glosses remain necessary operands.",
+        "priorFeedback": "Item 7 has just taught past hearsay for an adjective; here the past verb changes. Article L60 supplies the general rule, not an independent-test condition.",
+        "findingIds": [],
+        "assessment": "CLEAN: supplied ある and the two categories are legitimate formation inputs.",
+        "evidenceLineage": [
+          {
+            "artifact": "w57-learner-slice-01-cues.json",
+            "pointer": "/sets/grammar~1hearsay-naming-frames.json/2",
+            "cueMatchesCurrent": true
+          }
+        ],
+        "selectedCueEvidence": {
+          "artifact": "w57-learner-slice-01-cues.json",
+          "recordIndex": 2
+        },
+        "memberJudgments": [
+          {
+            "exerciseId": "hearsay-naming-frames-station-fire",
+            "currentContextSha256": "f0622b996ceaf1799cca5129ea68f87b293e922964e8ea824e93f85663947a5e",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/7",
+            "finalNotesField": "finalContextSpecificNotes"
+          }
+        ],
+        "findingDispositions": {}
+      },
+      {
+        "exerciseIds": [
+          "hearsay-naming-frames-town-quiet"
+        ],
+        "cue": "Образуйте форму от 静かだ（しずかだ, «тихий»）: добавьте そうだ передачи сведений (с чужих слов) или そうだ внешнего вида (по тому, как это выглядит) в простом стиле и во времени, которого требует контекст. Засчитывается запись каной или кандзи.",
+        "cueSha256": "6c1fa75d7eb6d4b98d2221a3c1a7281e2c3a9bcf0bc3336b9d93380a019ad7a9",
+        "hiddenOptions": "Guidebook source and 五十年前まで identify a past state; learner supplies past copula and hearsay rather than a visual stem.",
+        "shownOptions": "All four 静か/しずか + だった/であった variants and both options/rationales read; recognized alternatives preserved.",
+        "taps": "Five spans read, zero card buttons. The fifty-year phrase is temporal support, not a numeric answer. まで remains Japanese grammatical context.",
+        "priorFeedback": "7-8 have taught past reporting; this changes adjective class rather than establishing a wholly independent context. Companion noun/na rows supply the attachment rule.",
+        "findingIds": [],
+        "assessment": "CLEAN: the na-adjective base and symmetric categories are legitimate formation inputs.",
+        "evidenceLineage": [
+          {
+            "artifact": "w57-learner-slice-01-cues.json",
+            "pointer": "/sets/grammar~1hearsay-naming-frames.json/3",
+            "cueMatchesCurrent": true
+          }
+        ],
+        "selectedCueEvidence": {
+          "artifact": "w57-learner-slice-01-cues.json",
+          "recordIndex": 3
+        },
+        "memberJudgments": [
+          {
+            "exerciseId": "hearsay-naming-frames-town-quiet",
+            "currentContextSha256": "7ebb9bdfa430d7c2f07aa9157332bc5c1978b09268558436a4c09191161a4a87",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/8",
+            "finalNotesField": "finalContextSpecificNotes"
+          }
+        ],
+        "findingDispositions": {}
+      },
+      {
+        "exerciseIds": [
+          "hearsay-naming-frames-exam-not-hard"
+        ],
+        "cue": "Образуйте форму от 難しくない（むずかしくない, «нетрудный»）: добавьте そうだ передачи сведений (с чужих слов) или そうだ внешнего вида (по тому, как это выглядит) в простом стиле и во времени, которого требует контекст. Засчитывается запись каной или кандзи.",
+        "cueSha256": "e667cc6c9c1afca5ce32f6925710ae50440a0ed74925757f546071601136b0fb",
+        "hiddenOptions": "The task is to form the contextual past report from an already negative base; teacher source and last year provide the relation/time.",
+        "shownOptions": "Both accepted negative-past spellings and the negative appearance distractor/rationale read. No valid accepted form was discarded.",
+        "taps": "Four spans read, zero card buttons. それほど includes a parenthetical negative because the supplied base is already negative; it does not reveal a protected yes/no or polarity choice. 去年 supplies time.",
+        "priorFeedback": "Prior past-source examples scaffold; article L59-61 already contrasts the negative formations and tense placement.",
+        "findingIds": [],
+        "assessment": "CLEAN: negative base is an intentional formation operand, not leaked polarity interpretation.",
+        "evidenceLineage": [
+          {
+            "artifact": "w57-learner-slice-01-cues.json",
+            "pointer": "/sets/grammar~1hearsay-naming-frames.json/4",
+            "cueMatchesCurrent": true
+          }
+        ],
+        "selectedCueEvidence": {
+          "artifact": "w57-learner-slice-01-cues.json",
+          "recordIndex": 4
+        },
+        "memberJudgments": [
+          {
+            "exerciseId": "hearsay-naming-frames-exam-not-hard",
+            "currentContextSha256": "d2a0f28b5c440bb3781cb816b9e431d817e900134a8640b9f96131f065b56831",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/9",
+            "finalNotesField": "finalContextSpecificNotes"
+          }
+        ],
+        "findingDispositions": {}
+      },
+      {
+        "exerciseIds": [
+          "hearsay-naming-frames-rain-any-moment"
+        ],
+        "cue": "Образуйте форму от 降る（ふる, «идти (о дожде)»）: добавьте そうだ передачи сведений (с чужих слов) или そうだ внешнего вида (по тому, как это выглядит) в простом стиле и во времени, которого требует контекст. Засчитывается запись каной или кандзи.",
+        "cueSha256": "3c830e6a8dccbd94e28fe77579541346026e6f2e0f7b9111eb1160978b803bb5",
+        "hiddenOptions": "The darkening sky and imminent event support a visual prediction, but learner still forms the stem of 降る plus the right そうだ. The cue offers both senses symmetrically.",
+        "shownOptions": "降りそうだ/ふりそうだ versus reported 降るそうだ and all feedback read.",
+        "taps": "Five spans read, zero card buttons. 今にも [10,13) gives 'вот-вот', not the conjugated key or a Russian sense label; lexical imminence can occur in statements with different information sources. The current whole なってきた span was not split or reclassified. Removing temporal support is not proposed as a surrogate for fixing item 23's discourse hint.",
+        "priorFeedback": "Previous reporting forms are contrasted with a current visual situation. Article L55-57 is a near-worked version; label the result scaffolded rather than independent.",
+        "findingIds": [],
+        "assessment": "CLEAN: contextual formation retains lexical imminence 今にも; no blanket stage-adverb removal.",
+        "evidenceLineage": [
+          {
+            "artifact": "w57-learner-slice-01-cues.json",
+            "pointer": "/sets/grammar~1hearsay-naming-frames.json/5",
+            "cueMatchesCurrent": true
+          }
+        ],
+        "selectedCueEvidence": {
+          "artifact": "w57-learner-slice-01-cues.json",
+          "recordIndex": 5
+        },
+        "memberJudgments": [
+          {
+            "exerciseId": "hearsay-naming-frames-rain-any-moment",
+            "currentContextSha256": "3ee6431905dae68a42c4850a5cdb9eb5b4c93b01bd03994cd30e248ac3d10487",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/10",
+            "finalNotesField": "finalContextSpecificNotes"
+          }
+        ],
+        "findingDispositions": {}
+      },
+      {
+        "exerciseIds": [
+          "hearsay-naming-frames-restaurant-pricey"
+        ],
+        "cue": "Образуйте форму от 高い（たかい, «дорогой»）: добавьте そうだ передачи сведений (с чужих слов) или そうだ внешнего вида (по тому, как это выглядит) в простом стиле и во времени, которого требует контекст. Засчитывается запись каной или кандзи.",
+        "cueSha256": "892e67a197f69c632dda69bd9021c2406f908e819cccf6f112229c7c4c3959b8",
+        "hiddenOptions": "The learner must interpret 外から見ると and form appearance from 高い; base/reading is intentionally available.",
+        "shownOptions": "Both accepted appearance spellings and reported alternative/rationales read. The high-price sense fits the restaurant context.",
+        "taps": "Five spans read, zero card buttons. 外 and 見る give lexical actions/location, not a completed 'seems expensive' statement; ずいぶん supplies intensity.",
+        "priorFeedback": "Item 11 has just taught an appearance prediction; this adjective case is guided repetition of the mechanism, not a file-count claim of transfer.",
+        "findingIds": [],
+        "assessment": "CLEAN: the price gloss disambiguates the base without naming the selected sense.",
+        "evidenceLineage": [
+          {
+            "artifact": "w57-learner-slice-01-cues.json",
+            "pointer": "/sets/grammar~1hearsay-naming-frames.json/6",
+            "cueMatchesCurrent": true
+          }
+        ],
+        "selectedCueEvidence": {
+          "artifact": "w57-learner-slice-01-cues.json",
+          "recordIndex": 6
+        },
+        "memberJudgments": [
+          {
+            "exerciseId": "hearsay-naming-frames-restaurant-pricey",
+            "currentContextSha256": "12df175e80667e773e99888518b5f38c50f4c807570c037376e0dd36ca8e7bdd",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/11",
+            "finalNotesField": "finalContextSpecificNotes"
+          }
+        ],
+        "findingDispositions": {}
+      },
+      {
+        "exerciseIds": [
+          "hearsay-naming-frames-school-holiday"
+        ],
+        "cue": "Образуйте от 休み（やすみ, «выходной», существительное） окончание передачи сведений んだって в простом стиле, сохранив время и утвердительность или отрицательность. Засчитывается запись каной или кандзи.",
+        "cueSha256": "ed3a8c3db07304891bfad9dd8f410d1013a07a61f6a1bc44c8853b5d246404f3",
+        "hiddenOptions": "The noun and ending are given, but the learner must produce the な join and preserve the noun's nonpast affirmative content.",
+        "shownOptions": "Both accepted spellings and three options/rationales read. Other endings are expressly grammatical but outside the named task; shown mode can recognize the requested ending with lower demand than typed formation.",
+        "taps": "Two ordinary time/school spans; zero card buttons and no answer-bearing lexical tap.",
+        "priorFeedback": "The operation changes after the sense-selection sequence. Article L79-81 supplies exactly the completed school model; record worked practice, not an unassisted test.",
+        "findingIds": [],
+        "assessment": "CLEAN: naming んだって is necessary for this named-ending formation operation.",
+        "evidenceLineage": [
+          {
+            "artifact": "w57-learner-slice-01-cues.json",
+            "pointer": "/sets/grammar~1hearsay-naming-frames.json/7",
+            "cueMatchesCurrent": true
+          }
+        ],
+        "selectedCueEvidence": {
+          "artifact": "w57-learner-slice-01-cues.json",
+          "recordIndex": 7
+        },
+        "memberJudgments": [
+          {
+            "exerciseId": "hearsay-naming-frames-school-holiday",
+            "currentContextSha256": "62823420d66c2ed6d523d5fd576413efab2aaaffc0b326bea6f7f823a562cf72",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/13",
+            "finalNotesField": "finalContextSpecificNotes"
+          }
+        ],
+        "findingDispositions": {}
+      },
+      {
+        "exerciseIds": [
+          "hearsay-naming-frames-cake-tasty"
+        ],
+        "cue": "Образуйте от おいしい（おいしい, «вкусный»） окончание передачи сведений んだって в простом стиле, сохранив время и утвердительность или отрицательность. Засчитывается запись каной или кандзи.",
+        "cueSha256": "157f3dfff66a1cd1fe6b03fef97e4a10d4a51d4df7d3351ff05a8b7ee43c538b",
+        "hiddenOptions": "Keep the supplied i-adjective and attach んだって directly, unlike the previous noun's な join.",
+        "shownOptions": "おいしい/美味しい variants and all three branches read. Other well-formed endings fail the explicit operand, not Japanese grammar generally.",
+        "taps": "Four location/shop/cake/intensity spans read, no cards. No tapped phrase names a report category independently of the already requested ending.",
+        "priorFeedback": "Item 14's noun explanation supplies the comparison; companion L71 supplies the same adjective join. Guided formation, not new assessment evidence.",
+        "findingIds": [],
+        "assessment": "CLEAN: adjective plus named ending is the intended formation operation, not an interpretation leak.",
+        "evidenceLineage": [
+          {
+            "artifact": "w57-learner-slice-01-cues.json",
+            "pointer": "/sets/grammar~1hearsay-naming-frames.json/8",
+            "cueMatchesCurrent": true
+          }
+        ],
+        "selectedCueEvidence": {
+          "artifact": "w57-learner-slice-01-cues.json",
+          "recordIndex": 8
+        },
+        "memberJudgments": [
+          {
+            "exerciseId": "hearsay-naming-frames-cake-tasty",
+            "currentContextSha256": "a38027a52ecdbeaa7fbe134626f67432b16fa1a06b080097def03026bc4ef53a",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/14",
+            "finalNotesField": "finalContextSpecificNotes"
+          }
+        ],
+        "findingDispositions": {}
+      },
+      {
+        "exerciseIds": [
+          "hearsay-naming-frames-tanaka-moved"
+        ],
+        "cue": "Образуйте от 引っ越した（ひっこした, «переехать (на новое место жительства)», прошедшее время） окончание передачи сведений んだって в простом стиле, сохранив время и утвердительность или отрицательность. Засчитывается запись каной или кандзи.",
+        "cueSha256": "c1d6237f2cc437c0099dcb532564c651f93009b1fc7fe19e5e54cde1bf2d3812",
+        "hiddenOptions": "Retain the given past 引っ越した and attach the specified ending; the surname and week do not supply an answer string.",
+        "shownOptions": "All three spelling variants and three rationales read; unknown gender remains переехал(а) in feedback.",
+        "taps": "Two spans, zero cards. 田中さん remains a surname rather than Mr/Ms or a gendered pronoun. 先週 supports the already supplied past time.",
+        "priorFeedback": "The preceding adjective's direct attachment generalizes to a past verb; the cue does not pretend to require independent register selection.",
+        "findingIds": [],
+        "assessment": "CLEAN: supplied past operand and named ending are legitimate; no unsupported personal gender assigned.",
+        "evidenceLineage": [
+          {
+            "artifact": "w57-learner-slice-01-cues.json",
+            "pointer": "/sets/grammar~1hearsay-naming-frames.json/9",
+            "cueMatchesCurrent": true
+          }
+        ],
+        "selectedCueEvidence": {
+          "artifact": "w57-learner-slice-01-cues.json",
+          "recordIndex": 9
+        },
+        "memberJudgments": [
+          {
+            "exerciseId": "hearsay-naming-frames-tanaka-moved",
+            "currentContextSha256": "6aca8c749a39242c03179b4abeab36a299b0aff1b9168070901c585e8c3a2580",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/15",
+            "finalNotesField": "finalContextSpecificNotes"
+          }
+        ],
+        "findingDispositions": {}
+      },
+      {
+        "exerciseIds": [
+          "hearsay-naming-frames-meeting-postponed"
+        ],
+        "cue": "Образуйте от 延びる（のびる, «откладываться; переноситься на более поздний срок»） окончание передачи сведений ということだ в простом стиле, сохранив время и утвердительность или отрицательность. Засчитывается запись каной или кандзи.",
+        "cueSha256": "ec4ef0e3522ac752bc8e4e030ea6b6f7e66fe6e6fd3642908a09d0633220721a",
+        "hiddenOptions": "Form the specified report ending from 延びる with postponement sense; time/polarity preserved.",
+        "shownOptions": "Eight accepted combinations of verb spelling/いう/言う/こと/事 and all three branches read; legitimate variants not artificially excluded.",
+        "taps": "Four department/source/meeting/week spans read, zero cards. 話 is lexical support in a formation task; no gendered participant pronoun is supplied.",
+        "priorFeedback": "Earlier んだって practice shows attachment; article L75-77 supplies this complete meeting example. This is worked practice even with options hidden.",
+        "findingIds": [],
+        "assessment": "CLEAN: named-ending formation, not classification of source versus conclusion.",
+        "evidenceLineage": [
+          {
+            "artifact": "w57-learner-slice-01-cues.json",
+            "pointer": "/sets/grammar~1hearsay-naming-frames.json/10",
+            "cueMatchesCurrent": true
+          }
+        ],
+        "selectedCueEvidence": {
+          "artifact": "w57-learner-slice-01-cues.json",
+          "recordIndex": 10
+        },
+        "memberJudgments": [
+          {
+            "exerciseId": "hearsay-naming-frames-meeting-postponed",
+            "currentContextSha256": "86667dda9c43e90f81febdb0a041536f6973926ce2f6fe4e357bc80cd9ab7fea",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/16",
+            "finalNotesField": "finalContextSpecificNotes"
+          }
+        ],
+        "findingDispositions": {}
+      },
+      {
+        "exerciseIds": [
+          "hearsay-naming-frames-no-damage"
+        ],
+        "cue": "Образуйте от なかった（なかった, «не было»） окончание передачи сведений ということだ в простом стиле, сохранив время и утвердительность или отрицательность. Засчитывается запись каной или кандзи.",
+        "cueSha256": "ebda3f775492892c4e60d9e9e23a78bdb977b66242eafa268da90ba855b948b5",
+        "hiddenOptions": "Keep the negative past and form the named ということだ ending, rather than infer the event's polarity.",
+        "shownOptions": "All eight spelling combinations and three branches read; rationales consistently distinguish grammatical alternatives from the named operation.",
+        "taps": "Three lexical spans read, no cards. News, earthquake and damage supply content but neither a hidden negative answer nor the requested ending.",
+        "priorFeedback": "Item 17's attachment rule carries directly to a past-negative base. The degree of scaffold is explicit; no new proficiency claim.",
+        "findingIds": [],
+        "assessment": "CLEAN: negative past is supplied intentionally and must be preserved in formation.",
+        "evidenceLineage": [
+          {
+            "artifact": "w57-learner-slice-01-cues.json",
+            "pointer": "/sets/grammar~1hearsay-naming-frames.json/11",
+            "cueMatchesCurrent": true
+          }
+        ],
+        "selectedCueEvidence": {
+          "artifact": "w57-learner-slice-01-cues.json",
+          "recordIndex": 11
+        },
+        "memberJudgments": [
+          {
+            "exerciseId": "hearsay-naming-frames-no-damage",
+            "currentContextSha256": "e0c2bf8780374c95084166b1ed364425da1b8a9c086f03808c67aeeef1177c23",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/17",
+            "finalNotesField": "finalContextSpecificNotes"
+          }
+        ],
+        "findingDispositions": {}
+      },
+      {
+        "exerciseIds": [
+          "hearsay-naming-frames-weekend-rain"
+        ],
+        "cue": "Образуйте от 雨（あめ, «дождь», существительное） окончание передачи сведений そうだ в простом стиле, сохранив время и утвердительность или отрицательность. Засчитывается запись каной или кандзи.",
+        "cueSha256": "fb2c3cf2be6b49435eb3a35cbb3b23392ca10a63b53e600a132099fac17eebc9",
+        "hiddenOptions": "Supply だ between 雨 and そうだ; preserve nonpast affirmative time/polarity.",
+        "shownOptions": "Both accepted noun spellings and all three ending options/rationales read. Wrong alternatives remain acknowledged as grammatical.",
+        "taps": "Two spans read; forecast/weekend lexicon has no card button or answer string. Weekend is explicitly end of week, not an arbitrary holiday.",
+        "priorFeedback": "Earlier school noun exercise and article L45/L69 supply attachment contrasts; recognition with shown options is easier than typed formation.",
+        "findingIds": [],
+        "assessment": "CLEAN: noun base and named hearsay ending are necessary operands.",
+        "evidenceLineage": [
+          {
+            "artifact": "w57-learner-slice-01-cues.json",
+            "pointer": "/sets/grammar~1hearsay-naming-frames.json/12",
+            "cueMatchesCurrent": true
+          }
+        ],
+        "selectedCueEvidence": {
+          "artifact": "w57-learner-slice-01-cues.json",
+          "recordIndex": 12
+        },
+        "memberJudgments": [
+          {
+            "exerciseId": "hearsay-naming-frames-weekend-rain",
+            "currentContextSha256": "8a4a6419cb6ed17bcdf0f4ed5edf9a3a23a10a19f1e584f96f8a870104b1f4c9",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/18",
+            "finalNotesField": "finalContextSpecificNotes"
+          }
+        ],
+        "findingDispositions": {}
+      },
+      {
+        "exerciseIds": [
+          "hearsay-naming-frames-concert-good"
+        ],
+        "cue": "Образуйте от よかった（よかった, «был хорошим; было хорошо»） окончание передачи сведений そうだ в простом стиле, сохранив время и утвердительность или отрицательность. Засчитывается запись каной или кандзи.",
+        "cueSha256": "9f0f763d594e30c7d45f03e88f20fb7b130e9a5e1fc09df8af90437b00e95303",
+        "hiddenOptions": "Preserve the supplied past of よい and add the named report ending; no independent choice of register or evidential sense is demanded.",
+        "shownOptions": "よかった/良かった variants and all three rationales read. Other valid report endings fail the named-operation constraint only.",
+        "taps": "Three spans read, zero cards. Yesterday/concert/intensity give context; Russian adjective gender agrees with a concert, not an unknown person.",
+        "priorFeedback": "Item 19's noun join contrasts with direct past-adjective attachment; article's plain-form rule and earlier past items scaffold the answer.",
+        "findingIds": [],
+        "assessment": "CLEAN: the supplied evaluation is a formation operand rather than the sought interpretation.",
+        "evidenceLineage": [
+          {
+            "artifact": "w57-learner-slice-01-cues.json",
+            "pointer": "/sets/grammar~1hearsay-naming-frames.json/13",
+            "cueMatchesCurrent": true
+          }
+        ],
+        "selectedCueEvidence": {
+          "artifact": "w57-learner-slice-01-cues.json",
+          "recordIndex": 13
+        },
+        "memberJudgments": [
+          {
+            "exerciseId": "hearsay-naming-frames-concert-good",
+            "currentContextSha256": "ce9295ccf8a17472823d7963c1ab08088ab276db84561194cb5341f2d97cfcd6",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/19",
+            "finalNotesField": "finalContextSpecificNotes"
+          }
+        ],
+        "findingDispositions": {}
+      },
+      {
+        "exerciseIds": [
+          "hearsay-naming-frames-bus-fare-report",
+          "hearsay-naming-frames-class-cancelled-mail",
+          "hearsay-naming-frames-three-hours",
+          "hearsay-naming-frames-museum-closed"
+        ],
+        "cue": "Определите роль ということだ／ということです в японском тексте и введите её название: 伝聞（でんぶん, передача услышанного или прочитанного） или 結論（けつろん, что означают приведённые факты）.",
+        "cueSha256": "b04a18dd92043a2f833703f76ef184a3e46e1e15cef7d8e1466321b72bf9ce11",
+        "hiddenOptions": "Three-hours now requires interpreting the visible but untapped じゃあ and B's inference from the start/end times. Museum's two premises and negative conclusion remain legible. The cue supplies both category names without choosing one.",
+        "shownOptions": "Both options and all accepted category strings are unchanged and fit the stated interpretation operation. Numeric 三時間 is not itself the requested answer.",
+        "taps": "Three-hours has exactly six unchanged time/action/duration taps. Museum retains all eight, including both 月曜日 occurrences [7,10), [18,21), both 今日 occurrences [15,17), [25,27), and 入れない [28,32). No word buttons.",
+        "priorFeedback": "The earlier bus-fare/class-mail cases and companion scaffold the report/conclusion contrast. Three-hours' unchanged feedback still explains じゃあ and ね and then scaffolds the analogous museum inference. This is not evidence of independent transfer.",
+        "findingIds": [
+          "W57-L1-F02"
+        ],
+        "assessment": "CLEAN: W57-L1-F02 resolved by only three-hours じゃあ removal; numeric, temporal and negative premises retained.",
+        "evidenceLineage": [
+          {
+            "artifact": "w57-learner-slice-01-cues.json",
+            "pointer": "/sets/grammar~1hearsay-naming-frames.json/14",
+            "cueMatchesCurrent": true
+          },
+          {
+            "artifact": "w57-learner-recheck-001-cues.json",
+            "pointer": "/sets/grammar~1hearsay-naming-frames.json/0",
+            "cueMatchesCurrent": true
+          }
+        ],
+        "selectedCueEvidence": {
+          "artifact": "w57-learner-recheck-001-cues.json",
+          "recordIndex": 0
+        },
+        "memberJudgments": [
+          {
+            "exerciseId": "hearsay-naming-frames-bus-fare-report",
+            "currentContextSha256": "5d382cfd773ffc1b2e3e94371f0a2d8dc3160d2e9abe077a8393c2ef572cae72",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/20",
+            "finalNotesField": "finalContextSpecificNotes"
+          },
+          {
+            "exerciseId": "hearsay-naming-frames-class-cancelled-mail",
+            "currentContextSha256": "2bb5485d8b6a554dfaba84757973cb016d357aed11d898b07338a08021e80440",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/21",
+            "finalNotesField": "finalContextSpecificNotes"
+          },
+          {
+            "exerciseId": "hearsay-naming-frames-three-hours",
+            "currentContextSha256": "c7f70a9c1b001976b8357ec5f6c1893093242fddafb1dc4c2d0e767722f061ad",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/22",
+            "finalNotesField": "finalContextSpecificNotes"
+          },
+          {
+            "exerciseId": "hearsay-naming-frames-museum-closed",
+            "currentContextSha256": "96e6f329e3f97a2b835b2230a9400e4791d70faa04735d2239b8e5c4d14c6efa",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/23",
+            "finalNotesField": "finalContextSpecificNotes"
+          }
+        ],
+        "findingDispositions": {
+          "W57-L1-F02": "resolved"
+        },
+        "categoryBoundary": "Only じゃあ [25,28) is grammar-target under #195; the six other three-hours taps and all neighboring museum/rain controls remain."
+      },
+      {
+        "exerciseIds": [
+          "hearsay-naming-frames-fever-absent",
+          "hearsay-naming-frames-everyone-cried",
+          "hearsay-naming-frames-bitter-medicine",
+          "hearsay-naming-frames-early-bed",
+          "hearsay-naming-frames-child-knows",
+          "hearsay-naming-frames-teacher-mistake"
+        ],
+        "cue": "Определите роль だって в японском тексте и введите её название: 伝聞（でんぶん, «говорят»）, 理由（りゆう, «но ведь; потому что» перед причиной или оправданием） или 強調（きょうちょう, «даже X»）.",
+        "cueSha256": "0593d0f4fd37ea91093f10a1d48523b8fb70a0b5595dfd4b36f986d3df566cfd",
+        "hiddenOptions": "The source sentences retain the relevant position/attachment of だって. Article L100-106 supplies the three patterns, and the six items are grouped as two reports, two reasons, two emphasis examples. This is supported pattern recognition, not six independent assessments.",
+        "shownOptions": "All 18 options/rationales and 12 accepted kanji/kana strings read. Choice labels repeat the symmetric categories in the cue; alternatives are assessed against each completed sentence rather than rejected merely for differing from the key.",
+        "taps": "All 33 occurrences checked in both modes, with text, reading, headword, gloss and zero word buttons. No current tap translates だって or its protected grammatical frame. どうして, もう and clock time remain operation-specific controls, not blanket exclusions.",
+        "priorFeedback": "Slice-1 ending/meaning feedback is retained but does not choose the first だって role. Each subsequent item has already encountered the three-way positional contrast in earlier feedback. The repeated same-role pairs and explicit article models are recorded, not called independent transfer.",
+        "findingIds": [],
+        "assessment": "CLEAN: all six だって members use symmetric interpretation labels/readings, not a uniquely disclosed answer.",
+        "evidenceLineage": [
+          {
+            "artifact": "w57-learner-slice-02-cues.json",
+            "pointer": "/sets/grammar~1hearsay-naming-frames.json/0",
+            "cueMatchesCurrent": true
+          }
+        ],
+        "selectedCueEvidence": {
+          "artifact": "w57-learner-slice-02-cues.json",
+          "recordIndex": 0
+        },
+        "memberJudgments": [
+          {
+            "exerciseId": "hearsay-naming-frames-fever-absent",
+            "currentContextSha256": "198617a1f4f3d9a12ca8942ec665c3925365adb2feacf3f57fdc74fc871529a1",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/24",
+            "finalNotesField": "finalContextSpecificNotes"
+          },
+          {
+            "exerciseId": "hearsay-naming-frames-everyone-cried",
+            "currentContextSha256": "c9fb67fa1475c91ea6f44f089f4f6107bf68c535bc9d02d8d0ed118b8d7e2c81",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/25",
+            "finalNotesField": "finalContextSpecificNotes"
+          },
+          {
+            "exerciseId": "hearsay-naming-frames-bitter-medicine",
+            "currentContextSha256": "32d03b35853f4975f6531d0b9f44041a4a3178cfbdccece7999f6c710872c4c0",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/26",
+            "finalNotesField": "finalContextSpecificNotes"
+          },
+          {
+            "exerciseId": "hearsay-naming-frames-early-bed",
+            "currentContextSha256": "ac5e63f030dcfcec4ca6b710de71f67c05eb38ff15dce451c6d8192f50d35cc4",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/27",
+            "finalNotesField": "finalContextSpecificNotes"
+          },
+          {
+            "exerciseId": "hearsay-naming-frames-child-knows",
+            "currentContextSha256": "d847dea0625131fddaf579fd890994a8070dc972770879f121cb1c47b4196e6e",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/28",
+            "finalNotesField": "finalContextSpecificNotes"
+          },
+          {
+            "exerciseId": "hearsay-naming-frames-teacher-mistake",
+            "currentContextSha256": "d7bf9f76dcc1ea29bfd4ebd7a42ff5cf83aed789629b331453cafeb3b24708db",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/29",
+            "finalNotesField": "finalContextSpecificNotes"
+          }
+        ],
+        "findingDispositions": {}
+      },
+      {
+        "exerciseIds": [
+          "hearsay-naming-frames-yamada-call",
+          "hearsay-naming-frames-midori-cafe",
+          "hearsay-naming-frames-tanabata-festival",
+          "hearsay-naming-frames-hanami-meaning",
+          "hearsay-naming-frames-ryugaku-meaning",
+          "hearsay-naming-frames-living-alone"
+        ],
+        "cue": "Вставьте только という или というのは. Определите, связывает ли пропуск название со следующим за ним существительным или выдвигает слово либо мысль как тему, которую остальная часть предложения объясняет или оценивает. Написания с 言う засчитываются, разговорные стяжённые формы — нет.",
+        "cueSha256": "35b6091102b8b4633348492a48e1ba9b2925efcb4c468d12d15c2d604a532fda",
+        "hiddenOptions": "Both forms are named symmetrically. Surnames, cafe/festival names and lexical meanings do not by themselves identify the missing syntactic relation. The first three naming and next three topic items follow the teaching order; two complete topic examples are already in the article.",
+        "shownOptions": "All 12 options/rationales and 18 accepted strings read. Kana, 言う and 云う spellings are retained; the cue's no-contractions boundary is observed without claiming contractions are bad Japanese. Hanami's alternative exclusion is bounded solely by that coordinator ruling, not independently corpus-certified.",
+        "taps": "All 29 occurrences checked in both modes; no card buttons. Stem and inflected spans retain the source's exact boundaries. No word/meaning hint or occurrence of 言う is automatically banned merely because this is an insertion contrast.",
+        "priorFeedback": "Each naming item reinforces the previous relation; hanami-meaning then introduces the topical definition, followed by a meaning question and activity evaluation. Article L110-123 includes the main models, so this is scaffolded comparison.",
+        "findingIds": [
+          "W57-L2-U01"
+        ],
+        "assessment": "CLEAN within the coordinator-defined isolated-sentence grading boundary; U01 is resolved by adjudication only. context-dependent elliptical naming reading of という (topicless 「花見」という、…ことです) is not graded; coordinator adjudication, not an external corpus certification.",
+        "evidenceLineage": [
+          {
+            "artifact": "w57-learner-slice-02-cues.json",
+            "pointer": "/sets/grammar~1hearsay-naming-frames.json/1",
+            "cueMatchesCurrent": true
+          }
+        ],
+        "selectedCueEvidence": {
+          "artifact": "w57-learner-slice-02-cues.json",
+          "recordIndex": 1
+        },
+        "memberJudgments": [
+          {
+            "exerciseId": "hearsay-naming-frames-yamada-call",
+            "currentContextSha256": "b92671920721bc41bf01aa2f5a1ca78c767d5f3e51a58801c9c704c1e81e86a1",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/30",
+            "finalNotesField": "finalContextSpecificNotes"
+          },
+          {
+            "exerciseId": "hearsay-naming-frames-midori-cafe",
+            "currentContextSha256": "1c9666463ba50eb476214257522c1853fe27c7372f79b17f2560a03b2e2ba099",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/31",
+            "finalNotesField": "finalContextSpecificNotes"
+          },
+          {
+            "exerciseId": "hearsay-naming-frames-tanabata-festival",
+            "currentContextSha256": "8ef369ad9cc5ce2c56119d7208a575548051fe01337698edc494c993e3f0ea60",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/32",
+            "finalNotesField": "finalContextSpecificNotes"
+          },
+          {
+            "exerciseId": "hearsay-naming-frames-hanami-meaning",
+            "currentContextSha256": "56d9aff37ae1e9743ec3d60b027cff781b8c3654fce75d91c71818a39d493474",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/33",
+            "finalNotesField": "finalContextSpecificNotes"
+          },
+          {
+            "exerciseId": "hearsay-naming-frames-ryugaku-meaning",
+            "currentContextSha256": "7d26b6abfd70331090e049e624197a772156cdab5255056571e1fcde8c281ea7",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/34",
+            "finalNotesField": "finalContextSpecificNotes"
+          },
+          {
+            "exerciseId": "hearsay-naming-frames-living-alone",
+            "currentContextSha256": "98c2e4ed091cffd5676a6fdc39ac0395518276414a056e38c7afa528a8bb004e",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/35",
+            "finalNotesField": "finalContextSpecificNotes"
+          }
+        ],
+        "findingDispositions": {
+          "W57-L2-U01": "resolved"
+        },
+        "coordinatorAdjudication": {
+          "eventId": "b33da1ce-2189-4e64-9645-b9d2fab24318",
+          "limitation": "context-dependent elliptical naming reading of という (topicless 「花見」という、…ことです) is not graded; coordinator adjudication, not an external corpus certification",
+          "externalCorpusCertification": false,
+          "runtimeChange": "none"
+        }
+      },
+      {
+        "exerciseIds": [
+          "hearsay-naming-frames-kotatsu-def",
+          "hearsay-naming-frames-nekojita-def",
+          "hearsay-naming-frames-party-reason",
+          "hearsay-naming-frames-dog-walk-reason"
+        ],
+        "cue": "Определите роль というのは в японском тексте и введите её название: 定義（ていぎ, объясняет, что значит слово） или 理由（りゆう, вводит причину того, что только что было сказано）.",
+        "cueSha256": "164671dcf741e698bf25fe67f2853d0aa6b0512ad2f0e62b2a6d0d71ceca362c",
+        "hiddenOptions": "Kotatsu puts the expression after the named object and ends in のことです. Dog-walk instead opens a new explanatory sentence and ends in のだ. Both remain decidable from discourse function rather than a compulsory ending.",
+        "shownOptions": "定義/理由 and all accepted strings remain unchanged. The new обычно qualification is compatible with the dog-walk key 理由 despite final のだ.",
+        "taps": "All seven kotatsu taps and eleven dog-walk taps remain. Dog-walk 来てから is temporal, not the final causal から whose usual pattern is discussed. No category reclassification or card buttons.",
+        "priorFeedback": "Corrected kotatsu rationale agrees with companion L125-126 and can be carried through the unchanged middle examples into dog-walk without the old false restriction. Earlier naming/definition examples already scaffold recognition.",
+        "findingIds": [
+          "W57-L2-F01"
+        ],
+        "assessment": "CLEAN: qualified kotatsu feedback and unchanged dog-walk のだ ending agree; W57-L2-F01 resolved.",
+        "evidenceLineage": [
+          {
+            "artifact": "w57-learner-slice-02-cues.json",
+            "pointer": "/sets/grammar~1hearsay-naming-frames.json/2",
+            "cueMatchesCurrent": true
+          },
+          {
+            "artifact": "w57-learner-recheck-001-cues.json",
+            "pointer": "/sets/grammar~1hearsay-naming-frames.json/1",
+            "cueMatchesCurrent": true
+          }
+        ],
+        "selectedCueEvidence": {
+          "artifact": "w57-learner-recheck-001-cues.json",
+          "recordIndex": 1
+        },
+        "memberJudgments": [
+          {
+            "exerciseId": "hearsay-naming-frames-kotatsu-def",
+            "currentContextSha256": "e107cb9e7e2149a1b880117b933d715670de442a2f79c8ace8b6fb52a7d165ae",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/36",
+            "finalNotesField": "finalContextSpecificNotes"
+          },
+          {
+            "exerciseId": "hearsay-naming-frames-nekojita-def",
+            "currentContextSha256": "9f337f61b8058b2dca1c6f7d57e8743e6edd6ab7795bed815bd815a42ffcee58",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/37",
+            "finalNotesField": "finalContextSpecificNotes"
+          },
+          {
+            "exerciseId": "hearsay-naming-frames-party-reason",
+            "currentContextSha256": "997fe5a6f65e62be58cb5c54d8f1709b3f9e8fc4e93e6a5dc2b38242402af4ea",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/38",
+            "finalNotesField": "finalContextSpecificNotes"
+          },
+          {
+            "exerciseId": "hearsay-naming-frames-dog-walk-reason",
+            "currentContextSha256": "13e689268d3d627c8f5d807847933d1c4e013102764ca3e73788ea01d4261c68",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/39",
+            "finalNotesField": "finalContextSpecificNotes"
+          }
+        ],
+        "findingDispositions": {
+          "W57-L2-F01": "resolved"
+        }
+      },
+      {
+        "exerciseIds": [
+          "hearsay-naming-frames-kyoto-temples",
+          "hearsay-naming-frames-summer-fireworks",
+          "hearsay-naming-frames-yamada-wedding",
+          "hearsay-naming-frames-essay-comments",
+          "hearsay-naming-frames-shop-plan"
+        ],
+        "cue": "Вставьте только といえば или について. Определите, подхватывает ли пропуск тему, чтобы напомнить о чём-то с ней связанном, или обозначает то, чему посвящено действие. Также засчитываются と言えば, というと и といったら.",
+        "cueSha256": "d3e1a454aa5121e73d1ab4493a85ca3b23b06d15d7a84000f51e70a5b644bba6",
+        "hiddenOptions": "The answer picks up the name from the preceding turn to add associated news. The cue gives both competing connectors and permitted alternatives, which are operands of this insertion task rather than an answer disclosure.",
+        "shownOptions": "Both options, six accepted forms and both rationales read. The changed について rationale now distinguishes reporting the marriage from discussing Yamada, consistently with the unchanged correct explanation.",
+        "taps": "All six taps retained. Both surname occurrences, neutral past 会った, and the marriage gloss do not assign Yamada's or either speaker's gender. No card buttons.",
+        "priorFeedback": "Kyoto/summer and companion L134-139 already scaffold the association pattern. Corrected Yamada feedback preserves that pattern before the later topic-action cases; their unchanged observations are carried, not a new replay.",
+        "findingIds": [
+          "W57-L2-F02"
+        ],
+        "assessment": "CLEAN: insertion operands and accepted alternatives preserved; corrected Yamada feedback resolves W57-L2-F02.",
+        "evidenceLineage": [
+          {
+            "artifact": "w57-learner-slice-02-cues.json",
+            "pointer": "/sets/grammar~1hearsay-naming-frames.json/3",
+            "cueMatchesCurrent": true
+          },
+          {
+            "artifact": "w57-learner-recheck-001-cues.json",
+            "pointer": "/sets/grammar~1hearsay-naming-frames.json/2",
+            "cueMatchesCurrent": true
+          }
+        ],
+        "selectedCueEvidence": {
+          "artifact": "w57-learner-recheck-001-cues.json",
+          "recordIndex": 2
+        },
+        "memberJudgments": [
+          {
+            "exerciseId": "hearsay-naming-frames-kyoto-temples",
+            "currentContextSha256": "f297bd2642ce41e31a545aed1563e34656cbded5c2fc96848efb3081d580775d",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/40",
+            "finalNotesField": "finalContextSpecificNotes"
+          },
+          {
+            "exerciseId": "hearsay-naming-frames-summer-fireworks",
+            "currentContextSha256": "7a6779cfea2fa7a6553c5c10735cf7d3c96db0c797ac11b14b7b9483a707a09a",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/41",
+            "finalNotesField": "finalContextSpecificNotes"
+          },
+          {
+            "exerciseId": "hearsay-naming-frames-yamada-wedding",
+            "currentContextSha256": "c04e02145bb9bf92734c5fe45f55fa9a055cf7aa4a2a21cfdd1697d9a195f822",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/42",
+            "finalNotesField": "finalContextSpecificNotes"
+          },
+          {
+            "exerciseId": "hearsay-naming-frames-essay-comments",
+            "currentContextSha256": "52b9c3e7995d1a158544bb153fa66a43cfc44b32a4698b920286c817722979c3",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/43",
+            "finalNotesField": "finalContextSpecificNotes"
+          },
+          {
+            "exerciseId": "hearsay-naming-frames-shop-plan",
+            "currentContextSha256": "4f7791d41e9ac3aa977775be97d50119e1ad2c11c3e4d1820595624e73c26a8d",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/44",
+            "finalNotesField": "finalContextSpecificNotes"
+          }
+        ],
+        "findingDispositions": {
+          "W57-L2-F02": "resolved"
+        }
+      },
+      {
+        "exerciseIds": [
+          "hearsay-naming-frames-breakfast-survey",
+          "hearsay-naming-frames-overall-success",
+          "hearsay-naming-frames-practice-enough",
+          "hearsay-naming-frames-early-bird",
+          "hearsay-naming-frames-hot-spring-skin"
+        ],
+        "cue": "Определите, чью оценку представляет напечатанная в японском тексте конструкция с глаголом «говорить», и введите: 話し手（はなして, собственное суждение говорящего） или 一般（いっぱん, общее или передаваемое мнение）.",
+        "cueSha256": "18dd9d3f0f210bd6408d2b48531263a479a668c0425b43022624b76af6af5371",
+        "hiddenOptions": "The instruction identifies the construction to interpret without choosing either symmetric category. In hot-spring it now points to internal と言われている [17,24), not 本当かどうか分からない. Both the reported assertion and the following uncertainty remain visible.",
+        "shownOptions": "All ten options/rationales and ten accepted strings rechecked. The first three contexts retain 話し手 and the last two 一般. Hot-spring evidence and its 話し手 rationale explicitly distinguish the assessed reported construction from the speaker's later uncertainty.",
+        "taps": "All 37 taps in these five exercises retained: 8, 5, 11, 5, 8. In hot-spring, preserve 本当 [26,28), 分からない [32,37), and the other six taps. No lexical removal/addition, gloss-only guard or card button.",
+        "priorFeedback": "Companion L141-146 teaches the contrast and directly models practice-enough. Breakfast maps と言える to speaker judgment; overall/practice repeat it. Earlier wrong-option feedback teaches と言われている; early-bird then scaffolds hot-spring. This remains guided recognition, not proof of independent learning or transfer.",
+        "findingIds": [
+          "W57-L2-F03"
+        ],
+        "assessment": "CLEAN: all five copies identify the saying construction, including the internal hot-spring report; W57-L2-F03 resolved without hiding uncertainty.",
+        "evidenceLineage": [
+          {
+            "artifact": "w57-learner-slice-02-cues.json",
+            "pointer": "/sets/grammar~1hearsay-naming-frames.json/4",
+            "cueMatchesCurrent": false
+          },
+          {
+            "artifact": "w57-learner-recheck-001-cues.json",
+            "pointer": "/sets/grammar~1hearsay-naming-frames.json/3",
+            "cueMatchesCurrent": true
+          }
+        ],
+        "selectedCueEvidence": {
+          "artifact": "w57-learner-recheck-001-cues.json",
+          "recordIndex": 3
+        },
+        "memberJudgments": [
+          {
+            "exerciseId": "hearsay-naming-frames-breakfast-survey",
+            "currentContextSha256": "02da81a50f98e9b0c9319f3434314dcbf00a7dc73e784ff8f75d758a99d02102",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/45",
+            "finalNotesField": "finalContextSpecificNotes"
+          },
+          {
+            "exerciseId": "hearsay-naming-frames-overall-success",
+            "currentContextSha256": "848a3051dd8746ee24f1d7fbc9245cd1c37ac2ff4b18b29f89dd7fa42e34a270",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/46",
+            "finalNotesField": "finalContextSpecificNotes"
+          },
+          {
+            "exerciseId": "hearsay-naming-frames-practice-enough",
+            "currentContextSha256": "3f39f9c80ffb057d0392ba22ebe6d8a3bead2bc7751a7cb982aee43c8c038258",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/47",
+            "finalNotesField": "finalContextSpecificNotes"
+          },
+          {
+            "exerciseId": "hearsay-naming-frames-early-bird",
+            "currentContextSha256": "759cd84413c7715140902c73ffde0344918f7843921c09598283b98b02416ab2",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/48",
+            "finalNotesField": "finalContextSpecificNotes"
+          },
+          {
+            "exerciseId": "hearsay-naming-frames-hot-spring-skin",
+            "currentContextSha256": "ea48ea14a9d6c46aff93b311cf86c2cb8aaece14a7f4a7168dc7be5fafe0295d",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/49",
+            "finalNotesField": "finalContextSpecificNotes"
+          }
+        ],
+        "findingDispositions": {
+          "W57-L2-F03": "resolved"
+        }
+      },
+      {
+        "exerciseIds": [
+          "hearsay-naming-frames-why-japanese",
+          "hearsay-naming-frames-walked-home",
+          "hearsay-naming-frames-village-school",
+          "hearsay-naming-frames-dog-or-cat",
+          "hearsay-naming-frames-night-person",
+          "hearsay-naming-frames-film-boring"
+        ],
+        "cue": "Вставьте только なぜ или どちら, чтобы завершить рамку かというと. Определите, ставит ли предложение вопрос и затем отвечает на него или осторожно выражает предпочтение либо суждение. Также засчитываются どうして／なんで и どっち.",
+        "cueSha256": "9fd1a0e902988b361907b4a9ffd8701d81a6ea03664ff81d76cfe8c48aa26bfc",
+        "hiddenOptions": "Both candidate stems and accepted variants are legitimate operands. Clause position and complete question/preference/evaluation context remain the task; no new asymmetric hint.",
+        "shownOptions": "All member options, accepted strings and rationales read. F01 feedback and group wording now agree with tentative preference/evaluation.",
+        "taps": "All 47 available taps checked; only exact approved しまって is absent. Twelve remaining walked-home taps, including きた, retained. No card buttons.",
+        "priorFeedback": "Article and earlier member feedback scaffold later selections. Article L168-170 models night-person. This is not independent-transfer evidence.",
+        "findingIds": [
+          "W57-L3-F01",
+          "W57-L3-P01"
+        ],
+        "assessment": "CLEAN: complete six-member reason/hedge partition reconciled with corrected evaluation feedback/group caption and the exact approved function exclusion.",
+        "evidenceLineage": [
+          {
+            "artifact": "w57-learner-slice-03-cues.json",
+            "pointer": "/sets/grammar~1hearsay-naming-frames.json/0",
+            "cueMatchesCurrent": true
+          },
+          {
+            "artifact": "w57-learner-recheck-002-cues.json",
+            "pointer": "/sets/grammar~1hearsay-naming-frames.json/0",
+            "cueMatchesCurrent": true
+          }
+        ],
+        "selectedCueEvidence": {
+          "artifact": "w57-learner-recheck-002-cues.json",
+          "recordIndex": 0
+        },
+        "memberJudgments": [
+          {
+            "exerciseId": "hearsay-naming-frames-why-japanese",
+            "currentContextSha256": "31ac4556a66d1da7acbbf48965e1f00ab63e4916739f944d5df45d0c19f6290b",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/50",
+            "finalNotesField": "finalContextSpecificNotes"
+          },
+          {
+            "exerciseId": "hearsay-naming-frames-walked-home",
+            "currentContextSha256": "fa5bce8eb5f2cba4713c8ba6951b907ac44560a52949863832d13472c1cf0f5e",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/51",
+            "finalNotesField": "finalContextSpecificNotes"
+          },
+          {
+            "exerciseId": "hearsay-naming-frames-village-school",
+            "currentContextSha256": "be4a59ca2e8e536b78e79f0ff4b67f76e13ed9918d8b725530216408a5b112b9",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/52",
+            "finalNotesField": "finalContextSpecificNotes"
+          },
+          {
+            "exerciseId": "hearsay-naming-frames-dog-or-cat",
+            "currentContextSha256": "381c72b7852d8c94a756e070175ff7c991b196a0ce11e4675337d498d5212ae4",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/53",
+            "finalNotesField": "finalContextSpecificNotes"
+          },
+          {
+            "exerciseId": "hearsay-naming-frames-night-person",
+            "currentContextSha256": "3da762f3f45e64e0f76c8145ab6ba204632bbbc46d03c44f9fc4a9c3b05ad4fe",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/54",
+            "finalNotesField": "finalContextSpecificNotes"
+          },
+          {
+            "exerciseId": "hearsay-naming-frames-film-boring",
+            "currentContextSha256": "90ea7c382843605b84512e714a3fd980a8394e7da86f9b7cc70116a6c3b2930e",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/55",
+            "finalNotesField": "finalContextSpecificNotes"
+          }
+        ],
+        "findingDispositions": {
+          "W57-L3-F01": "resolved",
+          "W57-L3-P01": "resolved"
+        },
+        "classificationBoundary": {
+          "eventId": "a62c9a47-3478-455b-b84c-4dbedc5fadf0",
+          "exactSegment": [
+            "しまって",
+            "function"
+          ],
+          "offsets": [
+            48,
+            52
+          ],
+          "not195": true,
+          "kiTaRetained": true,
+          "noBlanketRuleOrGlossGuard": true
+        }
+      },
+      {
+        "exerciseIds": [
+          "hearsay-naming-frames-arrived-early"
+        ],
+        "cue": "Вставьте того, кого выделяет рамка のは…の方だ. Ответьте: 私（わたし） или あなた; написание каной тоже засчитывается.",
+        "cueSha256": "4e1828198c670b4045b0a14821002bf33eca306307f056b4f0bff8097325c3b1",
+        "hiddenOptions": "Cue names both persons; select the focused person from the whole apology dialogue. No invented gender or timetable fact.",
+        "shownOptions": "Both options/rationales and seven accepted first-person forms read. F02 now explains early-arrival attribution without asserting lateness or punctuality.",
+        "taps": "All five taps retained and checked; ううん does not itself name the blank person. No card buttons.",
+        "priorFeedback": "Article L177-179 supplies the worked answer; later apology-mine repeats self-focus with different operands. Its distinct singleton is a control, not an affected partition.",
+        "findingIds": [
+          "W57-L3-F02"
+        ],
+        "assessment": "CLEAN: corrected early-arrival attribution explains both options without claiming lateness or punctuality; W57-L3-F02 resolved.",
+        "evidenceLineage": [
+          {
+            "artifact": "w57-learner-slice-03-cues.json",
+            "pointer": "/sets/grammar~1hearsay-naming-frames.json/1",
+            "cueMatchesCurrent": true
+          },
+          {
+            "artifact": "w57-learner-recheck-002-cues.json",
+            "pointer": "/sets/grammar~1hearsay-naming-frames.json/1",
+            "cueMatchesCurrent": true
+          }
+        ],
+        "selectedCueEvidence": {
+          "artifact": "w57-learner-recheck-002-cues.json",
+          "recordIndex": 1
+        },
+        "memberJudgments": [
+          {
+            "exerciseId": "hearsay-naming-frames-arrived-early",
+            "currentContextSha256": "4484904594196ff7fe0b9869aa14c9340f56fd22c059bd9cff6c1201eec61ee7",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/56",
+            "finalNotesField": "finalContextSpecificNotes"
+          }
+        ],
+        "findingDispositions": {
+          "W57-L3-F02": "resolved"
+        }
+      },
+      {
+        "exerciseIds": [
+          "hearsay-naming-frames-apology-mine"
+        ],
+        "cue": "Вставьте того, кого выделяет рамка のは…の方だ. Ответьте: 僕（ぼく） или 君（きみ）; написание каной тоже засчитывается.",
+        "cueSha256": "e5ebf15b7f3e7e0e1bfa11d7140efaff78ebd442369b09c2c327dc4e3b90c821",
+        "hiddenOptions": "A apologizes for yesterday's words; B's reply redirects the obligation to apologize. The two pronouns and their readings are given operands, not a request to discover them unaided.",
+        "shownOptions": "All seven first-person accepted strings and both rationales read. The obligation and colloquial なきゃいけない are coherent. Optional O01 would neutralize the rationale's gender-marked должен; no answer-side generic label is treated as proof of a participant's sex.",
+        "taps": "All seven retained. こと is the content/thing said here, not the separately tested naming frame; 謝ら is the visible lexical stem. いや does not assign gender or literally name the inserted person.",
+        "priorFeedback": "Corrected arrived-early feedback still scaffolds self-reference when declining an apology; recheck002 removed the prior unsupported lateness/punctuality claim. This member remains unchanged.",
+        "findingIds": [
+          "W57-L3-O01"
+        ],
+        "assessment": "CLEAN for consequential defects: O01 remains deferred OPTIONAL; no confirmed gender leakage or grading defect.",
+        "evidenceLineage": [
+          {
+            "artifact": "w57-learner-slice-03-cues.json",
+            "pointer": "/sets/grammar~1hearsay-naming-frames.json/2",
+            "cueMatchesCurrent": true
+          }
+        ],
+        "selectedCueEvidence": {
+          "artifact": "w57-learner-slice-03-cues.json",
+          "recordIndex": 2
+        },
+        "memberJudgments": [
+          {
+            "exerciseId": "hearsay-naming-frames-apology-mine",
+            "currentContextSha256": "519326b1c3e7a737e461b5b38538bcfa54052ef940b0e95877f6b852c61c7112",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/57",
+            "finalNotesField": "finalContextSpecificNotes"
+          }
+        ],
+        "findingDispositions": {
+          "W57-L3-O01": "optional"
+        },
+        "optionalDisposition": "O01 deferred OPTIONAL, not a confirmed gender leak or blocker."
+      },
+      {
+        "exerciseIds": [
+          "hearsay-naming-frames-dog-lover"
+        ],
+        "cue": "Вставьте того, кого выделяет рамка のは…の方だ. Ответьте: 私（わたし） или 妹（いもうと）; написание каной тоже засчитывается.",
+        "cueSha256": "5f4b63c5ddc157a3ebcc8b3904953a6927d9316a06660009359099e6b7117491",
+        "hiddenOptions": "Read the distinction between the addressee and the addressee's sister, then the sister's contrasting dog/cat preferences. The operation is filling the focused person, not translating a protected polarity expression.",
+        "shownOptions": "All seven accepted first-person forms and both rationales read. 妹 establishes the sister's female role; it does not establish the sex of the speaker. The Russian version avoids EN's unsupported speaker-specific her/herself.",
+        "taps": "All 12 retained. The repeated animal and preference vocabulary supports the premises; no tap states that the blank means 私. 妹/いもうと is already a named candidate. 女/男 or a gendered past verb is not introduced as a hint.",
+        "priorFeedback": "Two earlier clefts already favor self-reference; this third self item remains a scaffolded comparison, not three independent grammatical operations.",
+        "findingIds": [],
+        "assessment": "CLEAN: the sister's established gender is distinct from the speaker's unspecified gender; full cleft context retained.",
+        "evidenceLineage": [
+          {
+            "artifact": "w57-learner-slice-03-cues.json",
+            "pointer": "/sets/grammar~1hearsay-naming-frames.json/3",
+            "cueMatchesCurrent": true
+          }
+        ],
+        "selectedCueEvidence": {
+          "artifact": "w57-learner-slice-03-cues.json",
+          "recordIndex": 3
+        },
+        "memberJudgments": [
+          {
+            "exerciseId": "hearsay-naming-frames-dog-lover",
+            "currentContextSha256": "a3253c317648ad484818a2f867577568d18c6a93b339da5aa12a10a87a4dccaa",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/58",
+            "finalNotesField": "finalContextSpecificNotes"
+          }
+        ],
+        "findingDispositions": {}
+      },
+      {
+        "exerciseIds": [
+          "hearsay-naming-frames-tv-left-on"
+        ],
+        "cue": "Вставьте того, кого выделяет рамка のは…の方だ. Ответьте: 僕（ぼく） или 妹（いもうと）; написание каной тоже засчитывается.",
+        "cueSha256": "c4b19920f9b9e4a17cd66e32e8beea4e11cc9fcaa530e894cb83d5a3574f0988",
+        "hiddenOptions": "B explicitly denies self-involvement and names the sister's watching. Read the negation and the cleft rather than following the preceding three self answers.",
+        "shownOptions": "Both accepted sister spellings and both rationales read. The explanation preserves the speaker's accusation as discourse content; it is not independent proof of who actually left the television on.",
+        "taps": "All nine retained, including both つけた occurrences, 僕, さっき and した. The decisive じゃない remains unglossed; 見てた gives past ongoing watching without inventing a gender. The sister's female references in feedback are supported by 妹.",
+        "priorFeedback": "This switches from self to other, so a remembered self-answer is insufficient. The same cleft mechanism remains scaffolded by the article and previous items.",
+        "findingIds": [],
+        "assessment": "CLEAN: the speaker's negation and accusation are retained as discourse, not independent proof of who left the TV on.",
+        "evidenceLineage": [
+          {
+            "artifact": "w57-learner-slice-03-cues.json",
+            "pointer": "/sets/grammar~1hearsay-naming-frames.json/4",
+            "cueMatchesCurrent": true
+          }
+        ],
+        "selectedCueEvidence": {
+          "artifact": "w57-learner-slice-03-cues.json",
+          "recordIndex": 4
+        },
+        "memberJudgments": [
+          {
+            "exerciseId": "hearsay-naming-frames-tv-left-on",
+            "currentContextSha256": "896bbfb5e197250fb2d8213c15f9a4d4814ef7e8c57536e7f6f77692cd3b371f",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/59",
+            "finalNotesField": "finalContextSpecificNotes"
+          }
+        ],
+        "findingDispositions": {}
+      },
+      {
+        "exerciseIds": [
+          "hearsay-naming-frames-senpai-idea"
+        ],
+        "cue": "Вставьте того, кого выделяет рамка のは…の方だ. Ответьте: 私（わたし） или 先輩（せんぱい）; написание каной тоже засчитывается.",
+        "cueSha256": "33f28a85af6fc282eb9d19653f216b4f0aa94f1b566e80f448829f9581beaa0e",
+        "hiddenOptions": "Read thanks followed by contrast and the speaker's limited helping contribution. The senior colleague is introduced before the blank; gender is not given.",
+        "shownOptions": "Both accepted senior-colleague spellings and both complete rationales read. The Russian author-of-the-idea wording avoids forcing a past-tense gender onto 先輩; помог(ла) keeps the speaker unspecified.",
+        "taps": "All 11 retained. でも marks contrast but not the selected person; 少し/手伝った describe the contribution while だけ and the cleft stay Japanese. Candidate reading せんぱい is deliberately already available in the cue.",
+        "priorFeedback": "Article L181-183 supplies the complete answer-side clause. The previous other-person blame example is followed by credit attribution, not a claim of independent proficiency.",
+        "findingIds": [],
+        "assessment": "CLEAN: credit attribution retains the senior colleague's unspecified gender and all legitimate pronoun/name operands.",
+        "evidenceLineage": [
+          {
+            "artifact": "w57-learner-slice-03-cues.json",
+            "pointer": "/sets/grammar~1hearsay-naming-frames.json/5",
+            "cueMatchesCurrent": true
+          }
+        ],
+        "selectedCueEvidence": {
+          "artifact": "w57-learner-slice-03-cues.json",
+          "recordIndex": 5
+        },
+        "memberJudgments": [
+          {
+            "exerciseId": "hearsay-naming-frames-senpai-idea",
+            "currentContextSha256": "689a05e124f326f6cef8e5f3a736ef12bdd854d424131eaf33366375d61040bd",
+            "coverageArtifact": "w57-learner-seal-001-coverage.json",
+            "coveragePointer": "/exercises/60",
+            "finalNotesField": "finalContextSpecificNotes"
+          }
+        ],
+        "findingDispositions": {}
+      }
+    ]
+  }
+}

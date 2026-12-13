@@ -1,7 +1,8 @@
 # W57 execution checkpoint and takeover
 
-This is an **unfinished review checkpoint**, not an accepted content package or
-publication request. Finish W57; do not start another wave from this handover.
+This is a **qualified learner-acceptance checkpoint**, not an adopted content
+package or publication request. Actual-main adoption and technical review remain
+pending. Finish W57; do not start another wave from this handover.
 Work item: [#251](https://github.com/stop-cran/learning-japanese-ru/issues/251).
 Publication remains parent-serialized under
 [#7 ruling 7651748470](https://github.com/stop-cran/learning-japanese-ru/issues/7#issuecomment-7651748470).
@@ -170,15 +171,31 @@ honest pre-compaction provenance limitation; later complete rereads are not
 called blind. The exact five-field/span delta and all twelve retained taps
 were verified independently.
 
-The same retained reviewer is now assigned turn 5: the separate whole-scope
-seal, complete 61-context vocabulary proposal and 26-partition cue registry.
-Its subject remains `6efb51a8`/`db320d4d`, not a silently substituted later
-documentation-only tree. No whole-scope seal is accepted in this checkpoint.
+The same retained reviewer's turn-5 whole-scope seal is now accepted on
+`6efb51a8`/`db320d4d`, not a silently substituted documentation-only tree.
+Correctness, coverage and Russian comprehensibility are CLEAN **within the
+recorded limits**. All confirmed findings are resolved; U01 remains bounded
+coordinator adjudication and O01 remains optional.
+
+The four original LF artifacts are preserved raw-identically:
+[seal report](w57-learner-seal-001-report.json),
+[complete coverage](w57-learner-seal-001-coverage.json),
+[61-context vocabulary proposal](w57-vocabulary-proposal-001.json) and
+[26-partition reviewer registry](w57-learner-cue-registry-001.json).
+[Controller provenance](w57-learner-seal-001-provenance.json) binds the actual
+report return in shell 461/event `f71980b3-9222-4e1f-99ab-07346dfb4707`.
+It verifies all 61 exact context/segmentation mappings, 363 hints, 891 manual
+segments, 41 metadata units, all 224 companion lines and the sole owner
+wrapper reversal. Twenty-nine historical artifact hashes remain unchanged.
+The [cue wrapper](w57-cue-review.json) preserves the original registry's
+identical `sets`; the closure's final pin is derived from that actual delivery.
+These are carried-forward judgments from three serial slices and two rechecks,
+not a new blind full replay or a second linguistic review by the controller.
 
 The original slice-2 report's U01 uncertainty is preserved. The coordinator
 subsequently resolved it for the isolated definitional operation, with no
 runtime edit, in event `b33da1ce-2189-4e64-9645-b9d2fab24318`. Carry this exact
-bounded limitation into the seal:
+bounded limitation, also retained in the seal:
 
 > context-dependent elliptical naming reading of という (topicless
 > 「花見」という、…ことです) is not graded; coordinator adjudication, not an
@@ -208,8 +225,8 @@ This is source-order editorial replay (hidden options, shown options, earlier
 feedback), **not** an actual-reader, Android, device, native-speaker or learner
 study. Returned tool contents/order are mechanically observable; cognition and
 independent assessment are not inferred from them. Preserve the first slice's
-bounded report and original tree attribution rather than claiming all 61
-contexts accepted. The bounded report, coverage, cue/segmentation records,
+bounded report and original tree attribution rather than retroactively calling
+that historical slice a whole-scope acceptance. The bounded report, coverage, cue/segmentation records,
 disposition and observable-return provenance are preserved together in
 [w57-learner-slice-01-record.json](w57-learner-slice-01-record.json). It is an
 explicit LF public projection, with original raw hashes and one private
@@ -254,10 +271,12 @@ The coordinator also reported a takeover backup of
 That is a branch backup, not a PR or runtime publication. Continue with signed
 checkpoints and ask the coordinator to fast-forward that backup; never rewrite
 or force-push the published history.
-The combined `6efb51a8` checkpoint has been sent for fast-forward backup;
-this record does not yet have a confirmation of that newer remote head.
+The later recheck checkpoint
+`ad18c029a6c23210ade9bfa0ddcffaa45e2ef16f` (tree
+`93b898ea9645ffecf0347896c9665936afd668b0`) has been sent for fast-forward
+backup; this record does not yet have a confirmation of that newer remote head.
 
-After learner acceptance, reconcile against actual `origin/main`, preserving
+With learner acceptance recorded, reconcile against actual `origin/main`, preserving
 all other lanes. Verify W55, W52 and W54 ancestry and exact three-path disjointness again.
 Recompute real tracking, progress, nested reading counts and manifest from
 that tree; do not add projected totals. The manifest at this checkpoint is

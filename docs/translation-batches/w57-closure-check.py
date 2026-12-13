@@ -51,7 +51,13 @@ SPAN_EXCEPTIONS = {SET: (
     (PREFIX + "three-hours", "remove", 25, 28, "じゃあ"),
     (PREFIX + "walked-home", "remove", 48, 52, "しまって"),
 )}
-REVIEW_PIN = None
+REVIEW_PIN = {
+    "reviewer": "w57-hearsay-learner",
+    "revision": "6efb51a802d9a6ba7df2e496e0b6e7f4d906de9d",
+    "tree": "db320d4d72e0b4c759ee6b6d76f8a12d433c173b",
+    "proposalSha256": "32e546e52e0c2c6b77fa21e1b060281b7517e7c8231a46facec9b408d982224b",
+    "cueRegistrySha256": "cb0b83a1b7ae3dbf75dae8fdd435fe0fe7670d2b1005637ef5d7d3d9f3701575",
+}
 JAPANESE = re.compile(r"[ぁ-ゖァ-ヺ一-龯々〆ー]+")
 RUSSIAN = re.compile("[А-Яа-яЁё]")
 KANA_WORD = r"\bкан(?:а|е|у|ой|ою)\b"
