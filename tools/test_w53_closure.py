@@ -285,6 +285,34 @@ class W53Boundaries(unittest.TestCase):
         wrong[0]["span"]["start"] = 32
         self.assertTrue(invoke(self, "span_change_errors", {CAUSE: wrong, HOPE: []}, True))
 
+    def test_actual_photo_registry_applies_to_full_source_objects(self):
+        changes = json.loads((ROOT / CHANGES).read_text(encoding="utf-8"))[CAUSE]
+        source = next_fixture()
+        safe = {"start": 64, "end": 67, "text": "答えて", "reading": "こたえて",
+                "headword": "答える", "gloss": "answered"}
+        source["exercises"] = [{
+            "id": "transfer-photo-permission",
+            "vocabulary": {"spans": [
+                {"start": 33, "end": 37, "text": "撮りたい", "reading": "とりたい",
+                 "headword": "撮る", "gloss": "want to take"},
+                {"start": 57, "end": 59, "text": "いい", "reading": "いい",
+                 "headword": "いい", "gloss": "fine"},
+                safe,
+            ]},
+        }]
+        available = {g["id"] for g in source["introductionGroups"]} | {
+            "n5-verb-foundations-finite", "passive-participants-formation"}
+        adjusted, errors = invoke(self, "adjusted_source", CAUSE, source, changes, available)
+        self.assertEqual(errors, [])
+        self.assertEqual(adjusted["exercises"][0]["vocabulary"]["spans"], [safe])
+        self.assertEqual(len(source["exercises"][0]["vocabulary"]["spans"]), 3)
+        for mutate in (lambda c: c[0].pop("finding"),
+                       lambda c: c[0]["span"].pop("reading"),
+                       lambda c: c[0]["span"].update(gloss="хочет сфотографировать")):
+            bad = deepcopy(changes)
+            mutate(bad)
+            self.assertTrue(invoke(self, "adjusted_source", CAUSE, source, bad, available)[1])
+
     def test_incoming_next_is_third_and_reverse_delta_preserves_every_prior_byte(self):
         old = [{"groupId": "benefactive-requests-benefit-direction", "importance": 1, "reason": "Сохранить один."},
                {"groupId": "passive-participants-roles", "importance": 1, "reason": "Сохранить два."}]
