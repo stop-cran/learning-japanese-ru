@@ -224,6 +224,15 @@ class W46Closure(unittest.TestCase):
         for path in ("manifest.json", "docs/translation-tracking.json", "docs/translation-progress.json"):
             self.assertFalse(self.check["allowed"](path, False))
 
+    def test_scope_rejects_unregistered_w46_prefixed_artifacts(self):
+        for ledger in (False, True):
+            for path in ("docs/translation-batches/w46-unexpected.json",
+                         "docs/translation-batches/w46-unreviewed.py",
+                         "docs/translation-batches/w46-technical-review-999.md",
+                         "docs/translation-batches/w46-author-decisions.json.bak"):
+                with self.subTest(path=path, ledger=ledger):
+                    self.assertFalse(self.check["allowed"](path, ledger))
+
     def test_acceptance_binds_reviewed_scope_hashes_dispositions_and_no_authority(self):
         path, asset = "kanji/乏.md", "strokes/乏.json"
         rows = {p: {k: "h" for k in self.check["HASHES"]} for p in (path, asset)}

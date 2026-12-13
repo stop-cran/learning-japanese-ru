@@ -22,6 +22,31 @@ DECISIONS = "docs/translation-batches/w46-author-decisions.json"
 RECEIPT = "docs/translation-batches/w46-reviewed-source.json"
 ACCEPTANCE = "docs/translation-batches/w46-learner-acceptance.json"
 REVIEW_REPORT_COMMIT = "5e1f05c6607b8aaae60e859e7fbf599d752c787e"
+ARTIFACTS = {INTAKE, DECISIONS, RECEIPT, ACCEPTANCE} | {
+    f"docs/translation-batches/{name}" for name in (
+        "w46-adoption-verification-001.json",
+        "w46-author-reading-provenance-001.json",
+        "w46-closure-check.py",
+        "w46-controller-delta-read-provenance-002.json",
+        "w46-controller-learner-read-provenance-001.json",
+        "w46-controller-preflight-001.json",
+        "w46-controller-read-provenance-001.json",
+        "w46-intake.py",
+        "w46-learner-coverage-001.json",
+        "w46-learner-recheck-002-coverage.json",
+        "w46-learner-recheck-002-result.json",
+        "w46-learner-recheck-002.md",
+        "w46-learner-result-001.json",
+        "w46-learner-review-001.md",
+        "w46-reconciliation.md",
+        "w46-technical-evidence-001.json",
+        "w46-technical-recheck-002-evidence.json",
+        "w46-technical-recheck-002.md",
+        "w46-technical-resolution-001.json",
+        "w46-technical-review-001.md",
+        "w46-tooling-contract.md",
+    )
+}
 # Exact parent-approved values only; each entry binds position and independent evidence.
 GUARD_AMENDMENTS = {
     "kanji/秀.md": [{
@@ -159,7 +184,7 @@ def acceptance_errors(base, rows, receipt, acceptance, independent):
 
 
 def allowed(path, ledger):
-    if path in RUNTIME or path == "tools/test_w46_closure.py" or path.startswith("docs/translation-batches/w46-"):
+    if path in RUNTIME or path == "tools/test_w46_closure.py" or path in ARTIFACTS:
         return True
     return ledger and path in (I["TRACKING"], I["PROGRESS"], "manifest.json")
 
