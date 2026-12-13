@@ -1,0 +1,272 @@
+{
+ "schemaVersion": 1,
+ "batch": "W52",
+ "issue": 247,
+ "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+ "publishedBaseline": "1e036f0c95f55d5ebec6dffeece0ee0459e23f30",
+ "adoptionRevision": "3c442f0a8c032b0fce05162bb945ff428ad84a93",
+ "acceptedRuntimeAndDecisionsRevision": "6e54110b825890f14423756c9b61fcae15960b9a",
+ "independentLearnerReportCommit": "6d7b58ba68f99b3637d5a503fcc44aae408178bf",
+ "guardRegistryCommit": "14de204281007bddcbcf4869a446e5742d680356",
+ "signedCommits": [
+  {
+   "commit": "14de204281007bddcbcf4869a446e5742d680356",
+   "role": "C0: guard registry, tests and learner review 001 (tree T0)",
+   "tree": "ea1d84c7f1fcc636ef2b4ad7a059f59d690ceaf4",
+   "parents": [
+    "af77e11c697109d11558e633e370b7a3d34c7999"
+   ],
+   "signature": "G",
+   "signingKey": "9D94B9D311BD26A7"
+  },
+  {
+   "commit": "6e54110b825890f14423756c9b61fcae15960b9a",
+   "role": "C1: learner-accepted runtime and decisions (tree T1)",
+   "tree": "15dc63b13bda1ff2c88301e60072b92314755ce4",
+   "parents": [
+    "14de204281007bddcbcf4869a446e5742d680356"
+   ],
+   "signature": "G",
+   "signingKey": "9D94B9D311BD26A7"
+  },
+  {
+   "commit": "6d7b58ba68f99b3637d5a503fcc44aae408178bf",
+   "role": "C2: independent learner report commit (recheck 002 and acceptance, bytes unchanged)",
+   "tree": "053e1673aeb15b67a18e7f78c444855f6b0b6a58",
+   "parents": [
+    "6e54110b825890f14423756c9b61fcae15960b9a"
+   ],
+   "signature": "G",
+   "signingKey": "9D94B9D311BD26A7"
+  },
+  {
+   "commit": "148f67cf99d79d30983927ac5bb6e24e2a34f176",
+   "role": "C3: controller read provenance and technical-review option O1 tests (tree R2 plus acceptance)",
+   "tree": "dd1f88eb7856bbc45cd60f7f15cdff42330358c7",
+   "parents": [
+    "6d7b58ba68f99b3637d5a503fcc44aae408178bf"
+   ],
+   "signature": "G",
+   "signingKey": "9D94B9D311BD26A7"
+  },
+  {
+   "commit": "3c442f0a8c032b0fce05162bb945ff428ad84a93",
+   "role": "Adoption merge: first parent published main, second parent C3",
+   "tree": "1e18f80724b745603faf68208d7e24700932abd3",
+   "parents": [
+    "1e036f0c95f55d5ebec6dffeece0ee0459e23f30",
+    "148f67cf99d79d30983927ac5bb6e24e2a34f176"
+   ],
+   "signature": "G",
+   "signingKey": "9D94B9D311BD26A7"
+  }
+ ],
+ "clearedTreeBinding": {
+  "technicallyClearedTree": "b2e8effec473ac9e2452f606c0d051650fd2ea7e",
+  "adoptionTree": "1e18f80724b745603faf68208d7e24700932abd3",
+  "difference": [
+   "M\tdocs/translation-batches/w52-closure-check.py",
+   "A\tdocs/translation-batches/w52-learner-acceptance.json",
+   "A\tdocs/translation-batches/w52-reviewed-source.json"
+  ],
+  "statement": "The adoption tree equals the technically cleared tree plus exactly the independent acceptance, the reviewed-source receipt and the checker's REVIEW_PIN and two new technical-recheck-003 artifact names. Tracking, progress and manifest are byte-unchanged; the receipt's records and reviewEvidence equal those that generated tracking."
+ },
+ "accounting": {
+  "adoptedEntries": 7839,
+  "runtimeEntries": 11051,
+  "statuses": {
+   "draft-reviewed-runtime-blocked": 2,
+   "pending": 3210,
+   "reviewed-current": 7408,
+   "source-changed": 431
+  },
+  "reviewedCurrentGain": 100
+ },
+ "omissions": {
+  "omittedOptionalLinks": {
+   "after": [
+    1134,
+    673
+   ],
+   "before": [
+    1108,
+    654
+   ],
+   "cohort": [
+    29,
+    22
+   ],
+   "removed": [
+    3,
+    3
+   ]
+  },
+  "omittedQuizExclusions": {
+   "after": [
+    269,
+    144
+   ],
+   "before": [
+    257,
+    138
+   ],
+   "cohort": [
+    12,
+    6
+   ],
+   "removed": [
+    0,
+    0
+   ]
+  },
+  "omittedQuizReadings": {
+   "after": [
+    27,
+    21
+   ],
+   "before": [
+    18,
+    14
+   ],
+   "cohort": [
+    9,
+    7
+   ],
+   "removed": [
+    0,
+    0
+   ]
+  }
+ },
+ "checks": [
+  {
+   "command": "python -X utf8 -B docs\\translation-batches\\w52-closure-check.py --revision 3c442f0a8c032b0fce05162bb945ff428ad84a93 --decisions-revision 6e54110b825890f14423756c9b61fcae15960b9a --base 1e036f0c95f55d5ebec6dffeece0ee0459e23f30 --ledger --output [local temporary path]",
+   "exitCode": 0,
+   "objects": 100,
+   "verifiedLedger": true,
+   "errors": []
+  },
+  {
+   "command": "python -X utf8 -B tools\\validate.py",
+   "exitCode": 0,
+   "result": "0 error(s)"
+  },
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p test_*.py",
+   "exitCode": 0,
+   "result": "OK; 861 tests in 204.064s; no skips reported"
+  },
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p test_w52_closure.py",
+   "exitCode": 0,
+   "result": "OK; 19 tests"
+  },
+  {
+   "command": "python -X utf8 -B tools\\build_manifest.py",
+   "exitCode": 0,
+   "result": "Regenerated manifest.json byte-identical to the committed file"
+  },
+  {
+   "command": "python -X utf8 -B tools\\translation_progress.py report --before docs\\translation-batches\\w1-en-6af98cb-inventory.json --after docs\\translation-batches\\w1-en-d63eadf-inventory.json --ledger docs\\translation-tracking.json --russian-root . --output [local temporary path]",
+   "exitCode": 0,
+   "result": "Byte-identical to the committed progress report"
+  },
+  {
+   "command": "python -X utf8 -B tools\\check_content_budget.py",
+   "exitCode": 0,
+   "result": "Run twice; identical measurements"
+  },
+  {
+   "command": "git diff --check 1e036f0c95f55d5ebec6dffeece0ee0459e23f30 3c442f0a8c032b0fce05162bb945ff428ad84a93",
+   "exitCode": 0
+  }
+ ],
+ "archiveBudgetAfterFinalManifest": {
+  "files": 7848,
+  "entries": 7857,
+  "retainedBytes": 28867988,
+  "inflatedBytes": 28886152,
+  "localZipBytes": 12420923,
+  "listeningTaskMediaBytes": 0
+ },
+ "artifactIdentities": {
+  "docs/translation-batches/w52-learner-acceptance.json": {
+   "gitBlob": "4b6ae8b4872f17c310bab517919b115e9ca8bdc2",
+   "bytes": 10763,
+   "crlf": false,
+   "rawSha256": "3fc11893737f03566ffb7d532007f7298ec2e5f8f7cc70991789a84011f0d84c"
+  },
+  "docs/translation-batches/w52-reviewed-source.json": {
+   "gitBlob": "9ec97362f69c19379cf6822e3f0601315dce28ff",
+   "bytes": 126139,
+   "crlf": false,
+   "rawSha256": "a20c4465731104265247fdf0b498d9d87cdb3e600355bc95f7b4d7f21dc80574"
+  },
+  "docs/translation-batches/w52-closure-check.py": {
+   "gitBlob": "5aaddaf3113f80530605022d2df0520525ebb37e",
+   "bytes": 27111,
+   "crlf": false,
+   "rawSha256": "090a4b37615adec6436f6d895e89e79b3da3ceade3a6167755af82ee93f7482f"
+  },
+  "docs/translation-tracking.json": {
+   "gitBlob": "84271766f181d9c06dfe95026f05dd4e5984473a",
+   "bytes": 17685021,
+   "crlf": false,
+   "rawSha256": "7c80f00b4c8d336157eb35015542b526b25539b117d5f2f2733fea5202522179"
+  },
+  "docs/translation-progress.json": {
+   "gitBlob": "fbf9cbb6fa82ac375bc18a851fab58e0b0fcb672",
+   "bytes": 11875288,
+   "crlf": false,
+   "rawSha256": "fb12e94adaefa403c3ebbe6b0addf42db67dddab76ddc839cb52633521999798"
+  },
+  "manifest.json": {
+   "gitBlob": "71780bb3b5a965307070e698fa4b62eef81641ce",
+   "bytes": 703275,
+   "crlf": false,
+   "rawSha256": "32d4b6e4eaacd8ec12d290be2eb2469346aae8822abafaf8ac3ade84735b8bba"
+  }
+ },
+ "introducedPathHygiene": {
+  "base": "1e036f0c95f55d5ebec6dffeece0ee0459e23f30",
+  "head": "3c442f0a8c032b0fce05162bb945ff428ad84a93",
+  "introducedBlobCount": 139,
+  "flaggedIntroducedOccurrences": 0,
+  "findings": [],
+  "fileCount": 0,
+  "flaggedFileOccurrences": 0,
+  "fileFindings": []
+ },
+ "technicalReviewPrecisions": [
+  {
+   "id": "P1",
+   "subject": "w52-adoption-verification-001.json, A0 closure-audit check",
+   "precision": "Its \"tree M\" is the rebuilt merge tree M2 cfe346edae096f1b58a090e93161de706f5bfcee named in treeDerivation; the claim holds for both merge trees."
+  },
+  {
+   "id": "P2",
+   "subject": "w52-technical-resolution-001.json, reviewerSessionId",
+   "precision": "The value is the technical reviewer's background agent ID."
+  },
+  {
+   "id": "P3",
+   "subject": "w52-technical-resolution-001.json, O4 reason",
+   "precision": "INTAKE_HASH pins w52-intake.json, not the path constants in w52-intake.py; the operative reason for not taking O4 is that removing the duplicate listing changes no tool output."
+  }
+ ],
+ "pending": [
+  "Same-reviewer final-delta technical clearance of this adoption and this record",
+  "Publication by the parent"
+ ],
+ "authority": {
+  "checkpointAuthority": null,
+  "checkpointReady": false,
+  "deviceMediaReleaseOrOrdinaryActivationApproval": false,
+  "runtimePublication": false
+ },
+ "limits": [
+  "Measured against published main 1e036f0c including W50, W51 and W53; W55 has not been published.",
+  "Structural and byte-identity checks do not extend learner acceptance or establish device, native, media, activation or release approval.",
+  "The 13 RU-only guards are conservative direct Russian-answer protection, not Japanese equivalence or observed quiz incidence; the learner acceptance qualifications stand."
+ ]
+}
