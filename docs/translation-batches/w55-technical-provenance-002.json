@@ -1,0 +1,57 @@
+{
+  "status": "corrected-technical-report-return-bound-not-signed-commit-clearance",
+  "reviewer": "a79929c9-336c-49ce-a983-19127f556f14",
+  "reviewedObjectKind": "tree",
+  "reviewedTree": "d3dd15d8b123fb4284c831bdbdc6da3b9ef59bf0",
+  "publicationBaseline": "1e036f0c95f55d5ebec6dffeece0ee0459e23f30",
+  "intendedSignedMergeParents": [
+    "c52ab875906d0e58f23895cc8eb685a495ee54f5",
+    "1e036f0c95f55d5ebec6dffeece0ee0459e23f30"
+  ],
+  "report": {
+    "path": "docs/translation-batches/w55-technical-review-002.md",
+    "rawBytes": 10868,
+    "rawSha256": "5c7ba13d0145fd6ba4cea02439b7547863001a64631a24221e823002c1de26c9",
+    "CRLF": 0
+  },
+  "preservedInitialReport": {
+    "path": "docs/translation-batches/w55-technical-review-001.md",
+    "rawBytes": 10007,
+    "rawSha256": "5dcc34b6ab8686c8a39f650729d3e9bab972dca7b32cf22cf768410086abc9cc",
+    "CRLF": 0,
+    "qualification": "Superseded compliance and ancestry claims; not the final technical disposition.",
+    "canonicalReturnBoundHere": false
+  },
+  "canonicalReturn": {
+    "toolName": "powershell",
+    "toolCallId": "call_Mv17n2HrvcSr4foCqaOKSABR",
+    "startEventId": "5dbbc8d0-059d-4272-863c-6c9d660f5e4f",
+    "completionEventId": "06c6da9b-c886-441c-b2cc-9b95daa4385c",
+    "startedAt": "2026-12-13T10:12:46.263Z",
+    "completedAt": "2026-12-13T10:12:46.263Z",
+    "eventTimestampQualification": "These are the persisted canonical event timestamps after the turn flushed, not a measured zero-duration execution. The observed pre/post-tool hooks are at 10:11:54.483Z and 10:11:56.201Z on the same date.",
+    "command": "@'\nimport hashlib,sys\nfrom pathlib import Path\nb=Path(r'[local temporary path]\\files\\w55-technical-review-002.md').read_bytes()\nassert len(b)==10868 and b'\\r' not in b and hashlib.sha256(b).hexdigest()=='5c7ba13d0145fd6ba4cea02439b7547863001a64631a24221e823002c1de26c9'\nsys.stdout.buffer.write(b)\nsys.stdout.buffer.flush()\n'@ | python -B -X utf8 -",
+    "exitCode": 0,
+    "actualReturnedContent": {
+      "rawBytes": 10933,
+      "rawSha256": "104a71f46b7ef26f7497a584d92c28d00b846ccc299cc0dfa823a23bd667f2c6",
+      "CRLF": 0
+    },
+    "reportEqualsCompleteReturnedStdoutText": true,
+    "onlyFollowingContent": "Tool shell-completion wrapper",
+    "hashDomain": "Actual tool.execution_complete result.content UTF-8; not report-file bytes, event JSON or network transport."
+  },
+  "proceduralCorrectionEvidence": {
+    "preToolUseEvent": "8990b87d-96b8-496b-b5a8-4cbdda705fa7",
+    "postToolUseEvent": "b1fd66a4-72ef-4fb2-ad22-4da66356ae9a",
+    "toolCallId": "toolu_013cYLctzkqWYDM8VxCiRCDR",
+    "scope": "Private scratch Git initialization/configuration/index operations; not evidence of a mutation of the real checkout.",
+    "returnTextQualification": "The recorded post-hook result is an elided placeholder, not captured output bytes."
+  },
+  "limits": [
+    "The corrected report controls its findings, actual scope, carried evidence and limits; this receipt adds no semantic verdict.",
+    "No simulated ancestry is accepted as actual candidate-commit ancestry or a passing signed-commit CLI ledger check.",
+    "Any tree change after this review requires the retained reviewer's bounded final-delta clearance.",
+    "Signed commit/tree/ordered-parent equality, real CLI ledger closure and GitHub verification remain deferred."
+  ]
+}
