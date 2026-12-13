@@ -1,0 +1,124 @@
+{
+  "record": "W49 controller preparation, not authoring or learner/publication acceptance",
+  "timestamp": "2026-12-13T00:52:05.499686+00:00",
+  "sourceCommit": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "intakeBaselineCommit": "93e063d80c29da1523ad7c098b8875df232c0192",
+  "toolingBaselineCommit": "e799afccfcaac20945853488c94c740fd96cde6c",
+  "projectedW47ControllerCommit": "892be31c37babf43a30b5ae3c2d74a351c78f7c0",
+  "w47AcceptedRevision": null,
+  "controllerFiles": {
+    "docs/translation-batches/w49-grammar-scope.json": {
+      "rawBytes": 77868,
+      "rawSha256": "3751009ef9950639403af1866b66dd112731beded25262923a940aa1a1c2ae93"
+    },
+    "docs/translation-batches/w49-span-changes.json": {
+      "rawBytes": 89,
+      "rawSha256": "93fc0475699c2f1e29bd5e33dbfb6fd341b4ad73d919ec708626f5f30464674a"
+    },
+    "docs/translation-batches/w49-closure-check.py": {
+      "rawBytes": 34229,
+      "rawSha256": "32625f5e7df83209765705809f5dc542daa7636c9214077ece83390b693be21e"
+    },
+    "tools/test_w49_closure.py": {
+      "rawBytes": 43814,
+      "rawSha256": "d382390a98041cdfba43a3420a87e3c38a23988157716f5f6649d1ce3d2201ed"
+    }
+  },
+  "checks": [
+    {
+      "command": "python -X utf8 -B -m unittest tools.test_w49_closure -q",
+      "exitCode": 1,
+      "tests": 18,
+      "privateLogSha256": "40a880e7f41b4b76fa787ceee18d62b63880c7fb9b4e9dc728f29e776b188621"
+    },
+    {
+      "command": "python -X utf8 -B -m unittest tools.test_w49_closure tools.test_w45_closure -q",
+      "exitCode": 1,
+      "tests": 35,
+      "privateLogSha256": "9c3cbdd753d5c56d0e5dec3e4da555c244c7424c86a3671963c68e0dfa9f0890"
+    },
+    {
+      "command": "python -X utf8 -B -m unittest tools.test_w49_closure -q",
+      "exitCode": 1,
+      "tests": 19,
+      "privateLogSha256": "951c4a75e006ec4262e13d8df7a691cd0ab2bbebaa1a1b9ee1cda220276f5419"
+    },
+    {
+      "command": "python -X utf8 -B -m unittest tools.test_w49_closure tools.test_w45_closure -q",
+      "exitCode": 0,
+      "tests": 36,
+      "privateLogSha256": "3a51f579dc9be8445ed00f24a02286a39c8ad68b6e8184b87588deafd6eb34ca"
+    },
+    {
+      "command": "python -X utf8 -B -m unittest discover -s tools -p test_*.py",
+      "exitCode": 0,
+      "tests": 709,
+      "privateLogSha256": "90dbc55f8315ffc01ea762741e7b23fab3763af883f2e6d18f02b43f44fcc714"
+    },
+    {
+      "command": "GIT_OBJECT_DIRECTORY=[local temporary path]; GIT_ALTERNATE_OBJECT_DIRECTORIES=; python -X utf8 -B -m unittest tools.test_w49_closure -q",
+      "exitCode": 0,
+      "tests": 19,
+      "privateLogSha256": "8a85416624b6f94b7d76d80845227abaf03b00275b037f1af65b2cb96cdee161"
+    },
+    {
+      "command": "python -X utf8 -B -m unittest discover -s tools -p test_*.py",
+      "exitCode": 0,
+      "tests": 723,
+      "privateLogSha256": "144820185243f3c0df47e9069de4323bbb102f2b0f41ca4b5b0d39cb54fc231f"
+    },
+    {
+      "command": "GIT_OBJECT_DIRECTORY=[local temporary path]; GIT_ALTERNATE_OBJECT_DIRECTORIES=; GIT_NO_REPLACE_OBJECTS=1; python -X utf8 -B -m unittest tools.test_w49_closure -q",
+      "exitCode": 0,
+      "tests": 19,
+      "privateLogSha256": "8a85416624b6f94b7d76d80845227abaf03b00275b037f1af65b2cb96cdee161"
+    }
+  ],
+  "sourceIntegration": {
+    "command": "python -X utf8 -B [local temporary path]\\w49_preflight.py",
+    "exitCode": 0,
+    "privateReceiptSha256": "cb1e2446eb2a1669adaf1c9b9b7e65f533df3d64051a925a1aa29f60f3f457a5",
+    "sourceBindings": "14 matched",
+    "ownerReverseDeltas": "all 10 matched",
+    "exercises": 62,
+    "sourceSpans": 163,
+    "nextKept": 9,
+    "nextOmitted": 2,
+    "articleOmittedOccurrences": 6,
+    "articleExternalUrls": 12,
+    "qualification": "In-memory English/adapted fixtures only, not authored Russian runtime. This private integration check reads the fixed EN objects; CI unit fixtures do not."
+  },
+  "pathHygiene": {
+    "base": "e799afccfcaac20945853488c94c740fd96cde6c",
+    "head": "e799afccfcaac20945853488c94c740fd96cde6c",
+    "introducedNetFlags": 0,
+    "workingFileFlags": 0,
+    "issueBodyFlags": 0,
+    "workingFiles": [
+      "docs/translation-batches/w49-grammar-scope.json",
+      "docs/translation-batches/w49-span-changes.json",
+      "docs/translation-batches/w49-closure-check.py",
+      "tools/test_w49_closure.py"
+    ],
+    "rejectingControls": 11,
+    "scope": "Four new uncommitted controller files and the private issue body; base-to-HEAD diff is empty.",
+    "qualification": "Common absolute-local-path pattern scan only, not a general secret or semantic privacy audit.",
+    "command": "python -X utf8 -B [local temporary path]\\w49_preflight.py",
+    "exitCode": 0,
+    "privateReceiptSha256": "09855b62dc060a8ab4ced38b75328222d7a3025e14401fa4917bccce443949d9"
+  },
+  "observations": [
+    "Initial 18 tests failed for missing W49 behavior; the new replay-proof test separately failed before implementation.",
+    "The first implementation exposed a nonhonorific guard matching a negative syllable inside another word; word-boundary correction passes the rejecting control.",
+    "Published-owner raw differences require independently pinned same-learner-reviewer evidence, not permanent blocking or automatic acceptance.",
+    "Both source articles preserve separate Git raw and LF-normalized identities; code and public body files were normalized to LF.",
+    "The controller branch fast-forwarded from the completed intake base to published W44 main. Grammar/article bytes did not change; the original intake pin is retained separately."
+  ],
+  "limits": [
+    "The W47 learner-acceptance and technical-completion launch gates remain closed; no author or reviewer has started.",
+    "The projected W47 controller is not an accepted learner baseline; the accepted pin and authoring stack remain unset.",
+    "No hint exception, independent W49 delivery, vocabulary proposal, actual-main adoption, generated runtime accounting, technical clearance or publication is claimed.",
+    "W48 disjointness awaits the coordinator's reservation check against all 14 runtime paths.",
+    "The path scan covers only new preparatory files; each later child integration and publication delta still needs its own scan."
+  ]
+}
