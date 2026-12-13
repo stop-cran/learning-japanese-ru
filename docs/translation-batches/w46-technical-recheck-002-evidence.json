@@ -1,0 +1,93 @@
+{
+ "schemaVersion": 1,
+ "batch": "W46",
+ "review": {
+  "base": "869779517ff6eb433f8f560312a35b9d6f725a37",
+  "input": "0167db229d039368fec7a488e9ed2f6368bd6546",
+  "priorReviewCommit": "44bf4e7a64a4b582aa636ec8d258f5f8c4e0a72f",
+  "adoptionCommit": "d143bb8dc3882acea9e087049aac78e97dbabb57",
+  "acceptedRuntimeAndDecisions": "4bb4c7060a4ff7a7fa0cbbbb20921ceb67744f87",
+  "fixedSource": "d63eadfadc0f2615c8266870c5c8a3d61ddf273f",
+  "independentAcceptanceCommit": "5e1f05c6607b8aaae60e859e7fbf599d752c787e"
+ },
+ "correctionPaths": {
+  "docs/translation-batches/w46-closure-check.py": "218c6436a7a235cf4678bc39513e443e3982c0461995725735eba7d2c4bf8b59",
+  "tools/test_w46_closure.py": "e8493f1bb0064e6a3a874f59809d63eb816573040e98b2f7e272e6aefb3009d8",
+  "docs/translation-batches/w46-tooling-contract.md": "52741058e194cade4ffb71f1519b56beab8e9f71681092711c8c6ac058eb5f99",
+  "docs/translation-batches/w46-technical-resolution-001.json": "b628e60921effa32bb50b503517026cefa6a7a35db9ab8a524102f01d3fccdf8"
+ },
+ "finding": {
+  "id": "W46-T1",
+  "priorStatus": "unresolved",
+  "status": "resolved",
+  "location": "docs/translation-batches/w46-closure-check.py:186",
+  "inventoryEntries": 25,
+  "unregisteredNamesRejected": [
+   "docs/translation-batches/w46-unexpected.json",
+   "docs/translation-batches/w46-unreviewed.py",
+   "docs/translation-batches/w46-technical-review-999.md",
+   "docs/translation-batches/w46-author-decisions.json.bak"
+  ],
+  "ledgerModesTested": [false, true],
+  "regressionTest": "W46Closure.test_scope_rejects_unregistered_w46_prefixed_artifacts",
+  "focusedTests": 16,
+  "focusedFailures": 0
+ },
+ "preservation": {
+  "runtimePaths": 100,
+  "runtimeMatchesAcceptedRevision": true,
+  "authorDecisionsUnchanged": true,
+  "learnerAcceptanceUnchanged": true,
+  "trackingUnchanged": true,
+  "manifestUnchanged": true,
+  "progressUnchanged": true,
+  "originalTechnicalReviewArtifactsUnchanged": true,
+  "mainToCorrectionChangedPaths": 126,
+  "mainToCorrectionPathsRejectedByCorrectedScope": []
+ },
+ "checks": [
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p \"test_w46_closure.py\"",
+   "result": "16 tests; OK"
+  },
+  {
+   "command": "python -X utf8 -B -m unittest discover -s tools -p \"test_*.py\"",
+   "result": "737 tests; OK"
+  },
+  {
+   "command": "python -X utf8 -B tools\\validate.py",
+   "result": "exit 0; 0 errors"
+  },
+  {
+   "command": "python -X utf8 -B docs\\translation-batches\\w46-closure-check.py --revision 0167db229d039368fec7a488e9ed2f6368bd6546 --decisions-revision 4bb4c7060a4ff7a7fa0cbbbb20921ceb67744f87 --base 869779517ff6eb433f8f560312a35b9d6f725a37 --ledger",
+   "result": "100 objects; verifiedLedger true; errors []"
+  },
+  {
+   "command": "Pure API replay: manifest and progress",
+   "result": "byte-identical to committed outputs"
+  },
+  {
+   "command": "python -X utf8 -B tools\\check_content_budget.py",
+   "result": "after final manifest: 7624 files; 7633 entries; retainedBytes 27237970; inflatedBytes 27256134; localZipBytes 11953268; task media 0"
+  },
+  {
+   "command": "git diff --check 869779517ff6eb433f8f560312a35b9d6f725a37 0167db229d039368fec7a488e9ed2f6368bd6546",
+   "result": "exit 0"
+  },
+  {
+   "command": "Introduced-history syntactic path scan",
+   "result": "146 introduced blobs; 0 flags; baseline 10942 blobs / 194 inherited flags"
+  }
+ ],
+ "generated": {
+  "contentVersion": "2bbf92d9c6823cda",
+  "manifestRawSha256": "f78a0e6cd07ddc81cdd4f06e098c7622af3f045c3b7285a7826413c3558eca14",
+  "progressRawSha256": "a74956401f90af96a309def8c4d5f02012bc63544094f5a2c4da22f32450f211"
+ },
+ "limits": [
+  "No learner prose was re-reviewed; no new semantic Japanese/Russian claim.",
+  "Clearance is bounded technical final-delta clearance, not publication, merge, activation, device, media, archive-fetch or release approval.",
+  "Path scanning is syntactic and not a comprehensive secret or PII detector."
+ ],
+ "technicalVerdict": "CLEARED_WITHIN_BOUNDED_W46_TECHNICAL_SCOPE"
+}
